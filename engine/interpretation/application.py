@@ -268,8 +268,9 @@ def require_activated_snapshot(registry: rule_registry.RuleRegistry) -> None:
 
 def require_activated_record(item: rule_registry.RegistryRule) -> None:
     identity: RuleId = item.rule
-    if item.synthetic is not False or (identity.number, item.version, item.variant, item.content_hash) not in \
-            ACTIVATED_SOURCED_RECORDS:
+    # The content hash covers every published field, the synthetic marking and the school included, so a record that
+    # matches one of the twelve is that genuine Parashari record; require_content then binds the item to its hash.
+    if (identity.number, item.version, item.variant, item.content_hash) not in ACTIVATED_SOURCED_RECORDS:
         raise ApplicationError(f"{item.rule} version {item.version} variant {item.variant!r} is not one of the twelve "
                                f"records ADR-0135 activates (RUL, version, variant and content hash)")
 
@@ -281,7 +282,6 @@ def admit_sourced(item: rule_registry.RegistryRule, registry: rule_registry.Rule
         raise ApplicationError("only a published registry rule is applied")
     require_activated_snapshot(registry)
     require_activated_record(item)
-    require_school(item)
     require_content(item)
 
 

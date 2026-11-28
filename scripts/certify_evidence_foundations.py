@@ -4516,7 +4516,8 @@ def gate_aa_sourced_rule_application():
             item = sourced.lookup(rules[number], 1, record.variant)
             source = [entry for entry in sourced.sources() if entry.id == item.citation.source][0]
             text = "\n".join(render(record, chart))
-            if not (item.statement in text and item.citation.locator in text and source.edition in text and
+            if not (f"Statement, from the citation-only sourced publication: {item.statement}" in text and
+                    item.citation.locator in text and source.edition in text and
                     source.witness_sha256 in text and interpretation_explanation.SOURCED_TEXT in text and
                     "transcription fidelity declared by author" in text and "applicability not assessed" in text and
                     interpretation_explanation.NON_CLAIM_TEXT in text and not Z_DATE.search(text)):
@@ -4584,6 +4585,24 @@ def gate_aa_sourced_rule_application():
                                                 "0" * 64, sourced.sources())
     refuses("the activated records under another snapshot", lambda: interpretation.apply_sourced_from(
         chart, other_snapshot, rules[5], 1), "only from the publication ADR-0135 activates")
+    tampered = _aa_forged(item, sourced.sources())
+    object.__setattr__(tampered, "statement", "A statement changed after publication.")
+    tampered_registry = rule_registry.RuleRegistry((tampered,), interpretation.ACTIVATED_SOURCED_SNAPSHOT,
+                                                   sourced.sources())
+    refuses("an activated record whose content was changed after publication", lambda: interpretation.apply_sourced_from(
+        chart, tampered_registry, rules[5], 1), "does not match its content hash")
+    unactivated = interpretation._record(rewritten, rewritten_registry, chart)
+    real_sourced = rule_registry.sourced
+
+    def verified_against_a_republication():
+        rule_registry.sourced = lambda: rewritten_registry
+        try:
+            return render(unactivated, chart)
+        finally:
+            rule_registry.sourced = real_sourced
+
+    refuses("a record of an unactivated republication, verified against that republication",
+            verified_against_a_republication, "not one of the twelve records")
     synthetic = pinned.lookup(RuleId.from_number(1), 1, "base")
     synthetic_registry = rule_registry.RuleRegistry((synthetic,), interpretation.ACTIVATED_SOURCED_SNAPSHOT)
     refuses("a synthetic rule under the activated publication", lambda: interpretation.apply_sourced_from(
@@ -4614,6 +4633,11 @@ def gate_aa_sourced_rule_application():
     weakened("a rewritten record is applied without require_activated_record", interpretation,
              "require_activated_record", lambda entry: None, lambda: bool(interpretation.apply_sourced_from(
                  chart, rewritten_registry, rules[5], 1).records))
+    weakened("a record changed after publication is applied without require_content", interpretation,
+             "require_content", lambda entry: None, lambda: bool(interpretation.apply_sourced_from(
+                 chart, tampered_registry, rules[5], 1).records))
+    weakened("an unactivated republication's record renders without sourced admission", interpretation,
+             "admit_sourced", lambda entry, registry: None, lambda: bool(verified_against_a_republication()))
     weakened("another snapshot's records are applied without require_activated_snapshot", interpretation,
              "require_activated_snapshot", lambda registry: None, lambda: bool(interpretation.apply_sourced_from(
                  chart, other_snapshot, rules[5], 1).records))

@@ -84,4 +84,4 @@ def test_gate_aa_passes_with_its_refusals_and_controls():
     import certify_evidence_foundations
 
     result = certify_evidence_foundations.gate_aa_sourced_rule_application()
-    assert (result["refusals_verified"], result["legitimate_reads_preserved"], result["controls_rejected"]) == (14, 5, 4)
+    assert (result["refusals_verified"], result["legitimate_reads_preserved"], result["controls_rejected"]) == (16, 5, 6)
