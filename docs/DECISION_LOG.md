@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | ACTIVE REGISTER. **ACCEPTED (47): ADR-0001, ADR-0002, ADR-0005 through ADR-0012, ADR-0015, ADR-0016, ADR-0017, ADR-0033 through ADR-0037, ADR-0039 through ADR-0042, ADR-0044, ADR-0045, ADR-0046, ADR-0048 through ADR-0069**, owner-ratified across 2026-08-13, 2026-08-14, 2026-08-17, 2026-08-18, 2026-08-19, 2026-08-20, 2026-08-21 and 2026-08-22. **`ADR-0069` ratifies `DP-016` Option 1: H-05 closed via a new hermetic-tier test file (`engine/tests/test_vimshottari_hermetic_baseline.py`) freezing the already-oracle-validated Vimshottari anchor construction for five seed cases, plus a genuine negative control independently verified by actually mutating and reverting the production line in-session. No certified value changes; `certify_vimshottari.py`/`VIMSHOTTARI_V1_certification.json` untouched; M-03 scan surface confirmed unaffected. H-06/H-08/M-02/dasha boundary-proximity indicator not touched.** **`ADR-0068` records the owner's ratification of the FOUNDATION-exit readiness audit: "CEO RATIFICATION — FOUNDATION EXIT. I ratify ADR-0068 and declare FOUNDATION EXITED." All six `Q8_CLOSURE_MATRIX.md` s4 implementation-scope items have a settled, ratified disposition (rise/set, panchanga, `TRIKALAM_V1` certified and checkpointed; H-01/H-02 resolved; boundary-proximity indicators and civil-date rendering explicitly decoupled from the checkpoint by their own ratified decisions, `ADR-0067` and the `ADR-0063` addendum). **FOUNDATION IS FORMALLY EXITED AS OF 2026-08-22.** This does NOT authorize JATAKA - `Q8_CLOSURE_MATRIX.md` s5's own entry criteria (the Dasha roadmap's six steps, `docs/DASHA_CERTIFICATION_ROADMAP.md`, `Status: PROPOSED`) remain separately unmet. No certified calculation changed; no FOUNDATION item reopened; `phase-g-governance` not merged to `main`.** **`ADR-0067` ratifies `DP-015`: H-01/`ADR-0066`'s Q8 carve-out reading confirmed textually valid but novel, no precedent claimed; the carve-out's general reach beyond H-01/H-02 confirmed genuinely ambiguous, not silently generalized to any other FOUNDATION item; boundary-proximity indicators decoupled from the current FOUNDATION-exit checkpoint via `DP-015` §F "Option 3 (AMENDED)", ratified exactly as written - explicitly tracked as future work, not certified, does not gate exit, no future consumer may treat it as certified, any future consumer must certify first or explicitly refuse/gate, no certified values changed, no methodology specified here, a future decision paper determines it.** **`ADR-0066` ratifies `DP-014` Option 2: `find_crossings()` now raises `UnsupportedNodePolicyError` for Rahu/Ketu under any `node_policy` other than the certified mean node, converting H-01's silent transit-event incompleteness into an explicit refusal. No certified `TRANSIT_V1` value changes (confirmed by isolated-venv regeneration - only the already-understood ULP noise and volatile fields differed, and that regenerated artifact was discarded, not committed); Options 1/3 not chosen; Tier-0's Locked scope not touched.** **`ADR-0065` ratifies `DP-013`'s H-02 fix Option 1: `TransitEvent.declared_division`, an additive field classified from the exact `target_longitude`, with a new Gate E (genuine negative control) in `certify_transits.py`. No certified `TRANSIT_V1` value changes; Options 2/3 not chosen; Tier-0's Locked scope not touched.** **`ADR-0063` ratifies `DP-012` Option C: civil-date rendering for dasha boundaries is explicitly deferred, not authorized for implementation - `DP-012` itself unedited, per the established "paper is not the decision" discipline. A 2026-08-22 addendum to `ADR-0063` (**ratified**, `Status: ACCEPTED`, per the owner's "CEO RATIFICATION — ADR-0063 ADDENDUM" instruction) records a narrow qualification - `ADR-0063`'s original claim of independently satisfying `Q8_CLOSURE_MATRIX.md` s4 must not be relied upon without it, following `DP-015`'s finding that the carve-out's general reach is genuinely ambiguous - and explicitly decouples civil-date rendering from the current FOUNDATION-exit checkpoint, matching `ADR-0067`'s equivalent treatment of boundary-proximity indicators.** `ADR-0064` ratifies `DP-013` Option C (independent reference + PyJHora) and records the executed reproduction: H-02 independently confirmed for the Sun (2 of 12 sankranti, exact match to the original audit), PyJHora recorded as an evidenced limitation (cannot resolve the defect's own precision scale, by either method tested) rather than manufactured agreement. `TRANSIT_V1` unmodified by the reproduction itself; **pushed and CI-confirmed green** (run `32375941348`, all four jobs, both new steps genuinely executed under the hash-pinned oracle environment). A fix option was chosen 2026-08-21 - see `ADR-0065`.** **`ADR-0062` adds the permanent ACE execution-state mechanism (`docs/ACE_EXECUTION_STATE.md`) plus an explicit prohibition on the user relaying reports between Claude and ChatGPT - operationalizes `ADR-0056`'s already-ratified s11 point 3, does not reopen it.** **`ADR-0060` ratifies `DP-011` Option C seeded by Option B: Rahu Kalam/Yamaganda/Gulika become named, profile-selectable variants; the PyJHora 4.8.7 `trikalam()` convention is independently inspected, transcribed and frozen as the seed variant `PYJHORA_TRIKALAM_V1`. Authorizes only that one variant's implementation/certification work - does not itself certify it, does not authorize a second variant, and does not authorize Muhurta-specific consumption. `ADR-0061` records that implementation as built, locally verified, then **pushed and CI-confirmed green** (run `32358109807`, all four jobs, oracle job genuinely executing `TRIKALAM_V1`'s Gate F) - a 2026-08-20 evidence addendum records the CI confirmation and a recovered, expected M-03 drift finding (177->180, same class as `ADR-0053`/`ADR-0054`); a second 2026-08-20 addendum records a genuine ULP battery added to Gate C (exact sunrise weekday-rollover instant, with negative control), remediating a CEO-audit finding that the prior Gate C was a pinning/tolerance check, not a true ULP battery - **pushed and CI-confirmed green** (run `32361308330`, all four jobs, oracle-job log directly confirming `ulp_boundary_checked: True, ulp_negative_control_verified: True`). A third 2026-08-20 addendum records the **owner's acceptance of `TRIKALAM_V1`'s FOUNDATION per-capability checkpoint** - `TRIKALAM_V1` is now FOUNDATION checkpoint-accepted / production-certified. FOUNDATION's own phase-exit criteria remain open: civil-date rendering is now explicitly deferred by decision (`ADR-0063`, `DP-012` Option C), not implemented; H-01 and H-02 still lack any ratified decision paper.** **`ADR-0056` formalizes the four-role AI collaboration model (USER/CLAUDE/CHATGPT/CODEX); Codex is explicitly excluded from the ACE workflow. `ADR-0057` (CEO-audit HOLD remediation) adds ACE interaction mode and mandatory session-start audit to `specs/CLAUDE_WORKFLOW.md`. `ADR-0058` adds an execution-continuity rule (do not stop prematurely; five terminal stop conditions) to the same document; its `specs/CLAUDE_WORKFLOW.md` edit is committed (`20a9589e3d567bbf86e36b13bf2d61ca734e728e`). `ADR-0059` records the CEO-approved `PANCHANGA_V1` Gate F (genuine PyJHora external-oracle comparison for tithi/yoga/karana, nakshatra explicitly excluded): implemented, committed (`4177d6108236e64d07f6b23499307001f0d7c421`), pushed, and **CI-confirmed green** (run `32242462766`, all four jobs, oracle job genuinely executing Gate F: 66 comparisons, 0 mismatches, negative control verified) under the hash-pinned oracle environment. A 2026-08-19 evidence addendum to `ADR-0059` records the owner's acceptance of Panchanga's FOUNDATION per-capability checkpoint (`Q8_CLOSURE_MATRIX.md` s4); this does not close FOUNDATION's own phase-exit criteria, which still require Rahu Kalam/Yamaganda/Gulika, H-01, and H-02.** Tier-0 is **FORMALLY LOCKED** (ADR-0034), the only s12 Locked artifact. The registry vargas and the sign conventions are **owner-ratified but NOT s12 Locked** (ADR-0035 D3, ADR-0036 D3). **Q8 is now CLOSED** (ADR-0048); **Phase G exited and FOUNDATION entry criteria were independently confirmed satisfied** (this session's evidence reports). **FOUNDATION's first work package, rise/set, is CERTIFIED (`ADR-0054`, `RISE_SET_V1`)**: five owner-ratified conventions (upper-limb disc, standard -50' refraction, elevation accounted for, structured NO_RISE/NO_SET, conventions in `CalculationProfile`/`BirthData`), zero calculation impact on any existing certified capability, two genuine defects found and fixed during its own construction (recorded in the entry). **Panchanga classification-only work (tithi/vara/nakshatra/yoga/karana at a given instant) is now authorised (`ADR-0055`)**: engine-wide 1e-10 promote-up boundary convention, vara consumes the certified rise/set layer, element transition-timing deferred. **Rahu Kalam/Yamaganda/Gulika: `DP-011` (`ADR-0055` item 2's authorized paper) is now ratified (`ADR-0060`, Option C seeded by Option B) and its seed variant `PYJHORA_TRIKALAM_V1` is implemented and CI-confirmed (`ADR-0061`); a second variant remains explicitly NOT authorised.** No later phase (Muhurta, Varshaphal, Prashna, Mundane, BTR, Interpretation, Convergence, UI, ML) is thereby authorised - `docs/Q8_CLOSURE_MATRIX.md` s4 requires its own per-capability checkpoint for each. **Still PROPOSED: ADR-0003, ADR-0004, ADR-0013, ADR-0014, ADR-0018 through ADR-0032, ADR-0038, and ADR-0047.** **`ADR-0079` (`KP_SIGNIFICATOR_V1` certification-integrity repair) is now `ACCEPTED`, ratified 2026-08-28 per the owner's "CEO AUTHORIZATION — ADR-0079 RATIFICATION" instruction, recorded in the "Ratification of ADR-0079" sub-entry - `DP-030`'s own separate primary-source question remains fully open and unaddressed by this ratification.** `ADR-0047`'s originally-reported G5 sample accounting (22/22 complete, 16 independent, 4 ADB_MATCH, 2 unresolved, 14 events) was briefly, and **erroneously**, corrected to "12/22 attempted" by a 2026-08-18 addendum that has since been found (owner-directed forensic reconciliation) to rest on a conflation of the 22-person sample with an unrelated 5-person bridging pilot; a second, later 2026-08-18 addendum **restores 22/22 as the authoritative state** (16 independent, 4 ADB_MATCH: Fichera/Aimar/Serantoni/Bobet, 2 unresolved: Veen/Perquier, 14 independent events) and marks the "12/22" addendum SUPERSEDED/RETRACTED, preserved unedited. `ADR-0047` remains PROPOSED, not ratified, throughout. Ratification is per-entry; an owner existing is not the register being ratified. Includes the ADR-0018 remote-CI evidence addendum (2026-08-11), the ADR-0047 "12/22" addendum (2026-08-18, now retracted), and the ADR-0047 restoration addendum (2026-08-18). |
-| Version | 4.21.0 |
+| Version | 4.22.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-11-26 (ADR-0133 ACCEPTED (PR #69, `main` `5715c34`); ADR-0134 ACCEPTED: D6 untimed natal evidence and WP-I2, criteria U1 to U10 fixed before coding) |
+| Last updated | 2026-11-28 (ADR-0134 WP-I2 closed (PR #70, `main` `dd102b5`); ADR-0135 ACCEPTED: D2 activated for synthetic testing, WP-I3 criteria S1 to S10 fixed before coding) |
 | Review cadence | TBD |
 
 # Decision Log (ADR register)
@@ -13575,6 +13575,106 @@ Do not reopen WP-I1 or begin WP-I3.
 - **Consequences:** untimed natal evidence can be persisted, read, graphed, related and explained without any fabricated timing; every
   dated record and gate is unchanged.
 - **Evidence:** the WP-I2 draft PR, its tests, regenerated certificates and CI. The owner's text exists as session input, not as a
+  repository file.
+
+---
+
+## ADR-0135 - WP-I3: ADR-0133 D2 activated for synthetic testing only: the six provisional BPHS rules (RUL 5 to 10, all 12 variants) applied to governed synthetic charts, with the activation scope and acceptance criteria fixed before coding
+
+- **Date:** 2026-11-28
+- **Status:** **ACCEPTED, on the owner's authorization quoted in s1.** It records the owner's activation of `ADR-0133` D2 for WP-I3, fixes
+  the exact activation scope and WP-I3's acceptance criteria before coding, as that authorization requires, and records the closure of
+  WP-I2. WP-I3 merges only on an independent CEO PASS and the owner's separate approval. **S2-3 remains UNMET.**
+- **Context:**
+  - `ADR-0133` D2 (ACCEPTED) approved, as a future conditional synthetic-testing exception to `ADR-0132` s4, evaluating RUL 5 to 10 on
+    synthetic charts and rendering them as application records, with every claim state unchanged; activation needed its separately
+    reviewed implementation.
+  - WP-I2 (`ADR-0134`) merged as PR #70 at `main` `dd102b5453a94c4349394d00c09e6441a80c9d22` (parents `5715c34`, `1ac331f`) after the
+    CEO PASS at `1ac331f29939a7098eff3ac771c83220fb3ff819`.
+
+### 1. The owner's authorization (exact text)
+
+```text
+ACE — WP-I2 Closure and WP-I3 Authorization
+
+CEO PASS granted for PR #70 at `1ac331f29939a7098eff3ac771c83220fb3ff819`. CI independently verified 4/4 PASS. Gates A–Y preserved.
+
+I authorize:
+
+1. Normal merge of PR #70, pinned to the approved head, after confirming unchanged base and green CI. Verify the merged SHA and post-merge CI.
+2. Close WP-I2 and reconcile canonical execution-state and handoff records.
+3. Begin WP-I3 under the conditional D2 exception of ADR-0133: implement and certify application of RUL 5–10, all 12 source variants, exclusively on governed synthetic charts.
+4. Record the exact activation scope and fixed acceptance criteria before coding. Preserve every source-certification claim state, variant disagreement, non-fire outcome and citation.
+5. Verify complete condition coverage, deterministic evaluation, explanation integrity and synthetic-data isolation, with committed negative controls.
+
+S2-3 remains UNMET. No human-verification claims, real-person use, genuine-rule projection into persisted evidence, prediction, confidence or production activation.
+
+Preserve existing certifications. Do not reopen WP-I1 or WP-I2.
+
+Implement continuously, certify and return one draft PR for independent CEO audit. No merge of WP-I3 without separate approval.
+```
+
+### 2. What is decided
+
+- **WP-I2 is closed** at `main` `dd102b5`.
+- **D2 is activated, for WP-I3's synthetic testing only.** It permits nothing beyond s3.
+
+### 3. The exact activation scope
+
+- **The publication:** the citation-only sourced snapshot pinned at
+  `e5a9bfbc87d402391c31d24fcfad7c8b2db96d201e7dad1a15e9ffea175c4f91` (`ADR-0132`; `engine/evidence/rule_registry.py`
+  `SOURCED_PINNED_SNAPSHOT_SHA256`).
+- **The twelve records, each by RUL, version, variant and content hash, and nothing else:**
+
+| RUL | Version | Variant | Content hash |
+|---|---|---|---|
+| 5 | 1 | sharma-1999 | `4fb9c4b4b31a823822f25977fd7dd083a47d226c048b0b817dc2d73fdc33d206` |
+| 5 | 1 | jha-1982 | `e69ebccb01310a35fd2864985feeaafa167a294078a60767c74b993d55406d19` |
+| 6 | 1 | sharma-1999 | `f59705e911010c8a665f8a0fda9755c9ffa173190a9cc9bbbc6b2eff6ec4e660` |
+| 6 | 1 | jha-1982 | `1bf5416c4792e672a8da09f4637e490655fd5c91155f2ccd20b361efd62769a9` |
+| 7 | 1 | sharma-1999 | `8a5bcffaae7dce55cb8f986ae40f34eb2e56684d98ac4e463d5aa150c6f68ff1` |
+| 7 | 1 | jha-1982 | `32e77f6167987e9d0c4a8713b75b8b682a256dc0a0dd2c120379213bef193450` |
+| 8 | 1 | sharma-1999 | `cc73ecfaac830b25de9944011fd41bd972bd1afe68e3fd39452447937285bc67` |
+| 8 | 1 | jha-1982 | `b60ffc756173d42dfbbdc3dacafb03312aeec26fe5f0b850afc64027461db1af` |
+| 9 | 1 | sharma-1999 | `05a7fef7d2cea36eca21e7d903d96cc5650e82de63ce1aca7d1084df5bd11558` |
+| 9 | 1 | jha-1982 | `352902e1d73d8b39e41b3d4f67d272a3fe1112bf64faa0246f3329870ff521f3` |
+| 10 | 1 | sharma-1999 | `385e57a83a9dc47e8424163fc88837dc2514858ff1f1b2bc5537e2762719c9e5` |
+| 10 | 1 | jha-1982 | `f1441b778bb1668b97a04c79198e0eb16adc50d416980c610e0d39dc568e4a3f` |
+
+- **What may be done with them:** evaluated on a governed synthetic chart (`engine/interpretation/application.py` `SyntheticChart`:
+  a `ChartOrigin` declared synthetic, whose facts PARASHARI_HOUSE_LORD_V1 recomputes), giving in-memory application records, and
+  rendered as explanations. House counting is `ADR-0133` D3's whole-sign convention.
+- **What stays prohibited:** any other rule, version, variant, content or snapshot; projection into evidence or any persistence; a
+  real person's chart; a claim of human verification, or of any claim state other than as published; prediction; confidence;
+  production use. `rule_version()` still refuses every genuine rule, so no genuine rule can be registered as evidence.
+
+### 4. Acceptance criteria (fixed before coding)
+
+| # | Criterion | Measured by |
+|---|---|---|
+| S1 | Only the twelve records of s3 are admitted, from the publication pinned at `e5a9bfbc...` | Refused: a synthetic rule, another snapshot, a republished or rewritten record (another content hash), another version or variant |
+| S2 | A separate entry point, `apply_sourced`; `apply_rule` and `apply_published` are unchanged and still refuse every genuine rule | Gate Y byte-identical; its genuine-rule refusals unchanged |
+| S3 | Synthetic charts only, and nothing persisted | A chart not declared synthetic is refused; registering or projecting a sourced rule as evidence is refused |
+| S4 | Every claim state as published: transcription and attribution declared by the author, applicability not assessed, no measured performance | Each record's claims equal the publication's; a record claiming any other state is refused when verified |
+| S5 | Variant handling: each rule identity applied with both variants, one record each, none preferred; each renders its own statement and citation; verse 109's RUL-5 (positive) and RUL-6 (negative) fire together and are both kept | Gate AA |
+| S6 | Non-fire outcomes: a record for every variant on every chart, fired or not, and a record that did not fire is never presented as its opposite | Gate AA |
+| S7 | Complete condition coverage: every record on every Lagna sign and every house of the 10th lord (144 charts), against a closed-form recomputation; each fires exactly when the 10th lord is in its house | Gate AA |
+| S8 | Determinism and binding: repeated application byte-identical; every record content-hashed and verified against the chart it came from | Gate AA |
+| S9 | Explanation integrity: rendered only from the verified record, its chart and the sourced publication: the statement, the citation with its edition, locator and witness hash, the four claim states, and fixed sentences that no human has verified the rule (S2-3 unmet), that applicability is not assessed, and that this is not a prediction; no text input | Gate AA, with a control showing a tampered claim would render without the published-rule check |
+| S10 | Certification preserved | `EVIDENCE_FOUNDATIONS_V1` gates A to Z byte-identical; gate AA with refusals and single-check weakening controls; a mutation audit; C2, C3, C4, artifact drift, and pytest with zero skips |
+
+### 5. What this entry does not do
+
+- **It does not satisfy S2-3**, verify any transcription, or change any claim state.
+- **It projects nothing into evidence** and persists nothing. Untimed natal evidence (`ADR-0134`) stays synthetic-rule only.
+- **No real data, prediction, confidence or production use.** WP-I1 and WP-I2 are not reopened. INTERPRETATION's phase exit is not
+  decided.
+- **It edits no earlier entry.**
+
+- **Decision:** as s2 to s4.
+- **Consequences:** the six provisional BPHS rules can be evaluated and explained on synthetic charts, with their citations, variants
+  and unverified status kept in every output.
+- **Evidence:** the WP-I3 draft PR, its tests, regenerated certificates and CI. The owner's text exists as session input, not as a
   repository file.
 
 ---
