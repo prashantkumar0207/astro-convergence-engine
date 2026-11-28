@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | INDEX ONLY - navigation aid, not evidence. See "What this file is" below. |
-| Version | 9.68.0 |
+| Version | 9.69.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-11-26 (INTERPRETATION entered; WP-I1 closed at `5715c34`; `ADR-0134` WP-I2 in a draft PR.) |
+| Last updated | 2026-11-28 (WP-I2 closed at `dd102b5`; `ADR-0135` WP-I3 in a draft PR.) |
 | Review cadence | Regenerate at the start of a session if stale; not load-bearing if it isn't. |
 
 # AI handoff: current state index
@@ -68,6 +68,18 @@ python scripts/check_adr_numbering.py             # highest issued ADR number
 - `CLAUDE.md` and `.claude/rules/*.md` - operating rules for an AI collaborator in this repository.
 
 ## Task handoff log (Claude -> ChatGPT, most recent first)
+
+### 2026-11-28 - WP-I2 closed; WP-I3 (`ADR-0135`) in a draft PR
+
+- **WP-I2 (PR #70):** merged normally at `dd102b5453a94c4349394d00c09e6441a80c9d22` (parents `5715c34`, `1ac331f`) after the CEO PASS at
+  `1ac331f` (following the U6 HOLD at `4a420f1`). Post-merge CI `46142692455`: all four jobs passed. Gate Z on `main`.
+- **`ADR-0135` ACCEPTED, WP-I3 (branch `interpretation-wp-i3`):** `ADR-0133` D2 activated for synthetic testing only. Exactly the
+  twelve published records of RUL 5 to 10 (by RUL, version, variant and content hash, from the sourced publication pinned at
+  `e5a9bfbc`) are applied, through a separate `apply_sourced`, to synthetic charts; claim states stay as published; every explanation
+  states that no human has verified the rule. Gate AA. Criteria S1 to S10 fixed before coding.
+- **Not done:** S2-3 UNMET; no sourced rule persisted or projected into evidence; no human-verification claim, real data, prediction,
+  confidence or production use; WP-I1 and WP-I2 not reopened.
+- **Next:** the CEO audit of the WP-I3 draft PR, then the owner's merge decision.
 
 ### 2026-11-26 - INTERPRETATION entered; WP-I1 closed; WP-I2 (`ADR-0134`) in a draft PR
 
