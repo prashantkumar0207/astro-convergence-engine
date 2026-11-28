@@ -593,6 +593,16 @@ ARTIFACT_DECLARATIONS = {
                  _fn("engine.evidence.evidence.require_projection_timing", "Z_untimed_natal_evidence"),
                  _fn("engine.evidence.evidence_store.require_governed_verifier", "Z_untimed_natal_evidence"),
                  _fn("engine.projection.natal.require_expected", "Z_untimed_natal_evidence")),
+            # ADR-0135 WP-I3: ADR-0133 D2 activated; the twelve provisional source records on synthetic charts only.
+            _cap("interpretation.sourced_application",
+                 _fn("engine.interpretation.application.apply_sourced", "AA_sourced_rule_application"),
+                 _fn("engine.interpretation.application.apply_sourced_from", "AA_sourced_rule_application"),
+                 _fn("engine.interpretation.application.admit_sourced", "AA_sourced_rule_application"),
+                 _fn("engine.interpretation.application.require_activated_snapshot", "AA_sourced_rule_application"),
+                 _fn("engine.interpretation.application.require_activated_record", "AA_sourced_rule_application"),
+                 _fn("engine.interpretation.application.is_sourced", "AA_sourced_rule_application"),
+                 _fn("engine.interpretation.explanation.render", "AA_sourced_rule_application"),
+                 _fn("engine.interpretation.explanation.render_application", "AA_sourced_rule_application")),
         ],
         "empty_exercises": {
             "F_negative_controls": "runs the other gates' comparators against planted wrong functions, so no "

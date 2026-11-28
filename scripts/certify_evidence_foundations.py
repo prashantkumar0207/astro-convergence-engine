@@ -4428,6 +4428,205 @@ def gate_z_untimed_natal_evidence():
             "refused": sorted(refused), "preserved": sorted(preserved), "controls": sorted(controls)}
 
 
+# --------------------------------------------------------------- Gate AA: ADR-0133 D2 activated, WP-I3 (ADR-0135)
+
+#: The house each activated rule's condition places the 10th lord in, and its declared polarity (sourced_snapshot.json).
+AA_HOUSE = {5: 1, 6: 1, 7: 2, 8: 3, 9: 4, 10: 5}
+AA_POLARITY = {5: "positive", 6: "negative", 7: "positive", 8: "positive", 9: "positive", 10: "positive"}
+AA_VARIANTS = ("jha-1982", "sharma-1999")
+AA_PUBLISHED_CLAIMS = (("transcription_fidelity", "declared_by_author"), ("source_attribution", "declared_by_author"),
+                       ("applicability_conditions", "not_assessed"), ("measured_performance", None))
+
+
+def _aa_chart(provenance, asc_sign: int, lord_house: int) -> interpretation.SyntheticChart:
+    """A synthetic chart with the given Lagna sign and the 10th lord placed in the given whole-sign house."""
+
+    tenth = (asc_sign + 8) % 12 + 1
+    lord = Y_SIGN_LORDS[tenth - 1]
+    longitudes = {graha: 75.0 for graha in Y_GRAHAS}
+    longitudes[lord] = ((asc_sign + lord_house - 2) % 12) * 30.0 + 17.5
+    return interpretation.SyntheticChart(interpretation.ChartOrigin.from_snapshot(
+        _y_snapshot(provenance, (asc_sign - 1) * 30.0 + 12.5, longitudes)), DataClass.SYNTHETIC)
+
+
+def _aa_forged(item, sources, **content):
+    record = {**rule_registry.content_record(item), **content}
+    record["content_hash"] = hashlib.sha256(rule_registry.canonical(record)).hexdigest()
+    return rule_registry.rule_from_record(record, sources)
+
+
+def gate_aa_sourced_rule_application():
+    """WP-I3: the twelve activated records of RUL 5 to 10 applied to synthetic charts only, every variant and every
+    non-fire outcome kept, every claim state as published, every explanation stating that no human has verified the rule,
+    and nothing else genuine admitted or persisted. Each refusing check, weakened, admits what it refuses (ADR-0135
+    S1 to S10)."""
+
+    refused, controls, preserved = {}, {}, {}
+    Refusal = (interpretation.ApplicationError, interpretation_conditions.ConditionError, rule_registry.RegistryError,
+               natal.ProjectionError)
+
+    def refuses(label, action, reason):
+        try:
+            action()
+        except Refusal as exc:
+            if reason not in str(exc):
+                fail(f"Gate AA: {label} was refused for another reason: {exc}")
+            refused[label] = True
+            return
+        fail(f"Gate AA: not refused: {label}")
+
+    def weakened(label, owner, name, replacement, action):
+        original = getattr(owner, name)
+        setattr(owner, name, replacement)
+        try:
+            outcome = action()
+        except Refusal as exc:
+            fail(f"Gate AA control {label!r} still refused, so the weakened check is not the one that refuses: {exc}")
+        finally:
+            setattr(owner, name, original)
+        if not outcome:
+            fail(f"Gate AA control {label!r} did not admit the violation")
+        controls[label] = True
+
+    sourced = rule_registry.sourced()
+    pinned = rule_registry.pinned()
+    if sourced.snapshot_sha256 != interpretation.ACTIVATED_SOURCED_SNAPSHOT or len(
+            interpretation.ACTIVATED_SOURCED_RECORDS) != 12:
+        fail("Gate AA: the activation does not name the pinned sourced publication and exactly twelve records")
+    if {(item.rule.number, item.version, item.variant, item.content_hash) for item in sourced.rules()} != \
+            interpretation.ACTIVATED_SOURCED_RECORDS:
+        fail("Gate AA: the activated records are not exactly the sourced publication's twelve")
+    preserved["the activation names exactly the pinned publication's twelve records"] = True
+    kernel = calculate(BirthData(2021, 1, 28, 5, 40, 0.0, 13.0827, 80.2707, "UTC"), profile=PARASHARI_LAHIRI).snapshot
+    provenance = kernel.provenance
+    render, render_application = interpretation_explanation.render, interpretation_explanation.render_application
+    rules = {number: RuleId.from_number(number) for number in AA_HOUSE}
+
+    # ---- legitimate: every record, its claims, variants and outcome
+    for number, house in AA_HOUSE.items():
+        chart = _aa_chart(provenance, 1, house)
+        applied = interpretation.apply_sourced(chart, rules[number], 1)
+        if tuple(record.variant for record in applied.records) != AA_VARIANTS or applied.variants_disagree or any(
+                not record.fired or record.claims != AA_PUBLISHED_CLAIMS or record.declared_polarity != AA_POLARITY[number]
+                or record.registry_snapshot_sha256 != interpretation.ACTIVATED_SOURCED_SNAPSHOT
+                for record in applied.records):
+            fail(f"Gate AA: RUL-{number}'s two variants do not each fire, with their published claims, on its chart")
+        lines = render_application(applied, chart)
+        for record in applied.records:
+            item = sourced.lookup(rules[number], 1, record.variant)
+            source = [entry for entry in sourced.sources() if entry.id == item.citation.source][0]
+            text = "\n".join(render(record, chart))
+            if not (item.statement in text and item.citation.locator in text and source.edition in text and
+                    source.witness_sha256 in text and interpretation_explanation.SOURCED_TEXT in text and
+                    "transcription fidelity declared by author" in text and "applicability not assessed" in text and
+                    interpretation_explanation.NON_CLAIM_TEXT in text and not Z_DATE.search(text)):
+                fail(f"Gate AA: RUL-{number} {record.variant}'s explanation is not its statement, citation, source, "
+                     f"claims and fixed sentences")
+        if not any("are separate source readings; each is stated as its source gives it, and none is preferred" in line
+                   for line in lines):
+            fail(f"Gate AA: RUL-{number}'s variants are not stated as separate, unpreferred readings")
+    preserved["each of the twelve records fires on its chart, with its published claims, citation and source"] = True
+    verse = [sourced.lookup(rules[5], 1, variant).statement for variant in AA_VARIANTS]
+    if verse[0] == verse[1]:
+        fail("Gate AA: verse 109's two readings are expected to differ")
+    first_house = _aa_chart(provenance, 1, 1)
+    positive = interpretation.apply_sourced(first_house, rules[5], 1)
+    negative = interpretation.apply_sourced(first_house, rules[6], 1)
+    if not all(record.fired for record in positive.records + negative.records) or \
+            {record.declared_polarity for record in positive.records + negative.records} != {"positive", "negative"}:
+        fail("Gate AA: verse 109's positive and negative identities do not fire together and both stay kept")
+    preserved["verse 109's positive and negative identities fire together, and both readings are kept"] = True
+
+    # ---- legitimate: complete condition coverage, non-fire outcomes, determinism
+    cases = 0
+    for asc_sign in range(1, 13):
+        for lord_house in range(1, 13):
+            chart = _aa_chart(provenance, asc_sign, lord_house)
+            for number, house in AA_HOUSE.items():
+                applied = interpretation.apply_sourced_from(chart, sourced, rules[number], 1)
+                cases += 1
+                if [record.fired for record in applied.records] != [lord_house == house] * 2:
+                    fail(f"Gate AA: RUL-{number} on Lagna sign {asc_sign}, 10th lord in house {lord_house}, disagrees "
+                         f"with the closed form")
+    preserved[f"{cases} applications agree with the closed form, fired and not fired alike"] = True
+    real = interpretation.SyntheticChart(interpretation.ChartOrigin.from_snapshot(kernel), DataClass.SYNTHETIC)
+    for number in AA_HOUSE:
+        applied = interpretation.apply_sourced(real, rules[number], 1)
+        if any(record.fired for record in applied.records) or len(applied.records) != 2 or not all(
+                "the rule did not fire" in "\n".join(render(record, real)) for record in applied.records):
+            fail(f"Gate AA: RUL-{number}'s non-fire outcome on a kernel chart is not kept and stated")
+        again = interpretation.apply_sourced(real, rules[number], 1)
+        if [interpretation.canonical(record) for record in applied.records] != [
+                interpretation.canonical(record) for record in again.records] or \
+                render_application(applied, real) != render_application(again, real):
+            fail(f"Gate AA: RUL-{number}'s application is not byte-identical when repeated")
+    preserved["on a kernel chart where no rule fires, every non-fire record is kept, stated and reproducible"] = True
+
+    # ---- refusals
+    chart = _aa_chart(provenance, 1, 1)
+    record = interpretation.apply_sourced(chart, rules[5], 1).records[1]
+    refuses("a sourced rule through the synthetic entry point", lambda: interpretation.apply_rule(chart, rules[5], 1),
+            "not published by the evidence-pinned registry")
+    refuses("a synthetic rule through the sourced entry point", lambda: interpretation.apply_sourced(
+        chart, RuleId.from_number(1), 1), "not published by the sourced publication")
+    item = sourced.lookup(rules[5], 1, "sharma-1999")
+    rewritten = _aa_forged(item, sourced.sources(), statement="A rewritten reading of verse 109.")
+    rewritten_registry = rule_registry.RuleRegistry((rewritten,), interpretation.ACTIVATED_SOURCED_SNAPSHOT,
+                                                    sourced.sources())
+    refuses("a rewritten record under the activated publication", lambda: interpretation.apply_sourced_from(
+        chart, rewritten_registry, rules[5], 1), "not one of the twelve records")
+    republished = _aa_forged(item, sourced.sources(), version=2)
+    republished_registry = rule_registry.RuleRegistry((republished,), interpretation.ACTIVATED_SOURCED_SNAPSHOT,
+                                                      sourced.sources())
+    refuses("a republished version", lambda: interpretation.apply_sourced_from(chart, republished_registry, rules[5], 2),
+            "not one of the twelve records")
+    other_snapshot = rule_registry.RuleRegistry(tuple(entry for entry in sourced.rules() if entry.rule == rules[5]),
+                                                "0" * 64, sourced.sources())
+    refuses("the activated records under another snapshot", lambda: interpretation.apply_sourced_from(
+        chart, other_snapshot, rules[5], 1), "only from the publication ADR-0135 activates")
+    synthetic = pinned.lookup(RuleId.from_number(1), 1, "base")
+    synthetic_registry = rule_registry.RuleRegistry((synthetic,), interpretation.ACTIVATED_SOURCED_SNAPSHOT)
+    refuses("a synthetic rule under the activated publication", lambda: interpretation.apply_sourced_from(
+        chart, synthetic_registry, RuleId.from_number(1), 1), "not one of the twelve records")
+    refuses("a chart not declared synthetic", lambda: interpretation.apply_sourced(
+        interpretation.SyntheticChart(chart.origin, "real"), rules[5], 1), "only a chart declared synthetic")
+    refuses("a sourced rule's evidence rule version", lambda: sourced.rule_version(rules[5], 1, "sharma-1999"),
+            "is a genuine rule")
+    refuses("a sourced rule's projected natal evidence", lambda: natal.expected_item(
+        EntityId.from_number(1), ChartReference(1, "natal"), _z_chart("natal", Z_FIRING),
+        RuleReference(rule=rules[5], version=1, variant="sharma-1999")), "not a published synthetic rule")
+    claimed = _y_rehashed(record, claims=(("transcription_fidelity", "independently_checked"),) + record.claims[1:])
+    refuses("a sourced record claiming independent verification", lambda: render(claimed, chart),
+            "does not match the published rule")
+    refuses("a sourced record verified against another chart", lambda: render(record, _aa_chart(provenance, 1, 2)),
+            "not produced from this chart")
+    renamed = _y_rehashed(record, variant="mishra")
+    refuses("a sourced record naming an unpublished variant", lambda: render(renamed, chart), "does not publish")
+    repinned = _y_rehashed(record, registry_snapshot_sha256=pinned.snapshot_sha256)
+    refuses("a sourced record claiming the evidence-pinned registry", lambda: render(repinned, chart),
+            "does not publish")
+    applied = interpretation.apply_sourced(chart, rules[5], 1)
+    missing = dataclasses.replace(applied, records=applied.records[:1])
+    refuses("a sourced application missing a variant", lambda: render_application(missing, chart),
+            "every published variant")
+
+    # ---- controls: each refusing check, weakened alone
+    weakened("a rewritten record is applied without require_activated_record", interpretation,
+             "require_activated_record", lambda entry: None, lambda: bool(interpretation.apply_sourced_from(
+                 chart, rewritten_registry, rules[5], 1).records))
+    weakened("another snapshot's records are applied without require_activated_snapshot", interpretation,
+             "require_activated_snapshot", lambda registry: None, lambda: bool(interpretation.apply_sourced_from(
+                 chart, other_snapshot, rules[5], 1).records))
+    weakened("a claim of independent verification renders without the published-rule match", interpretation,
+             "check_published", lambda entry: sourced.lookup(rules[5], 1, "sharma-1999"),
+             lambda: "transcription fidelity independently checked" in "\n".join(render(claimed, chart)))
+    weakened("a sourced application missing a variant renders without check_coverage", interpretation,
+             "check_coverage", lambda entry: None, lambda: bool(render_application(missing, chart)))
+    return {"classification": "negative_control", "refusals_verified": len(refused),
+            "legitimate_reads_preserved": len(preserved), "controls_rejected": len(controls),
+            "refused": sorted(refused), "preserved": sorted(preserved), "controls": sorted(controls)}
+
+
 def main():
     tee = support.start_transcript()
     preconditions = support.preflight()
@@ -4458,10 +4657,11 @@ def main():
         "X_provisional_sourced_publication": gate_x_provisional_sourced_publication(),
         "Y_rule_application": gate_y_rule_application(),
         "Z_untimed_natal_evidence": gate_z_untimed_natal_evidence(),
+        "AA_sourced_rule_application": gate_aa_sourced_rule_application(),
     }
     report = {
         "schema": "evidence_foundations_v1_certification",
-        "adr": "ADR-0115 s4; ADR-0116 s4; ADR-0119 s3, s5; ADR-0120 s4, s6; ADR-0121; ADR-0122 s4, s6; ADR-0124; ADR-0125; ADR-0127; ADR-0130; ADR-0132; ADR-0133; ADR-0134",
+        "adr": "ADR-0115 s4; ADR-0116 s4; ADR-0119 s3, s5; ADR-0120 s4, s6; ADR-0121; ADR-0122 s4, s6; ADR-0124; ADR-0125; ADR-0127; ADR-0130; ADR-0132; ADR-0133; ADR-0134; ADR-0135",
         "date": str(date.today()),
         "scope": ("Structural certification of the EVIDENCE foundations: the H0 entity model, append-only entity store "
                   "and ENT issuer (ADR-0114 WP-E1), and the H1 event model, append-only event store, separate "
@@ -4473,7 +4673,8 @@ def main():
                   "and the governed RUL authoring process (ADR-0120 WP-E5; ADR-0121), and the provenance graph "
                   "recorded at evidence-creation time (ADR-0122 WP-E6); and, for INTERPRETATION work package WP-I1, the synthetic "
                   "application of Parashari fixture rules and its deterministic explanation (ADR-0133; gate Y), and the "
-                  "untimed natal evidence projected from it (ADR-0134 WP-I2; gate Z)."),
+                  "untimed natal evidence projected from it (ADR-0134 WP-I2; gate Z), and the synthetic application of the "
+                  "twelve activated provisional source records (ADR-0135 WP-I3; gate AA)."),
         "reference": {
             "structure": "the model contracts of ADR-0114 s3, ADR-0115 s5, ADR-0116 s5, ADR-0119 s5, ADR-0120 s6 "
                          "and ADR-0122 s6, exercised on synthetic records",
@@ -4509,6 +4710,10 @@ def main():
             "or projected into evidence, and the fixture rules carry no interpretive meaning",
             "RUL issuance is append-only against the base commit in CI; the gate cannot see allocations made in an "
             "unreviewed fork that was never merged",
+            "gate AA (ADR-0135 WP-I3) applies the twelve activated, provisional, citation-only BPHS records (RUL 5 to 10) "
+            "to synthetic charts only: S2-3 is unmet, no human has verified any transcription or attribution, applicability "
+            "is not assessed, every claim state stays as published, and no sourced rule is persisted or projected into "
+            "evidence",
             "gate Y's application records are never persisted; gate Z (ADR-0134 WP-I2) projects only fired synthetic "
             "Parashari fixture rules on synthetic charts into untimed natal evidence, re-derived from the entity chart by "
             "the certified kernel; every other evidence item is a synthetic record exercising the model, and no chart is "

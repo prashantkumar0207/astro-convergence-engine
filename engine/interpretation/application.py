@@ -19,6 +19,11 @@ Refused, fail closed, each by one named check:
 A chart carries no caller text. It is identified by the digest of its origin, and its certified facts are always
 recomputed from that origin by PARASHARI_HOUSE_LORD_V1, never taken from the caller (CEO HOLD H1, H2 on PR #69).
 
+`apply_sourced()` (ADR-0135, WP-I3) is the one other entry point: ADR-0133 D2, activated for synthetic testing only. It
+applies exactly the twelve published records of RUL 5 to 10 that ACTIVATED_SOURCED_RECORDS names, by RUL, version, variant
+and content hash, from the sourced publication pinned at ACTIVATED_SOURCED_SNAPSHOT, to synthetic charts. Their claim
+states stay as published, and nothing is persisted or projected into evidence (`rule_version()` still refuses them).
+
 A record carries no event class, timing, window, issuance, confidence or performance field (I6). It is held in memory
 and never persisted, and it is not an evidence item (ADR-0133 D6). Its content hash covers every other field (I9).
 verify() and verify_application() check a record, or a whole application, against the chart it came from before
@@ -48,6 +53,25 @@ RECORD_FIELDS = ("schema", "rule", "version", "variant", "key", "school", "regis
 #: Field names a record must never carry: each would make it a prediction or a measure of one (ADR-0133 I6).
 FORBIDDEN_FIELDS = ("event_class", "timing", "window", "start", "end", "issuance", "issued", "confidence",
                     "performance", "probability", "score", "weight", "prediction")
+
+
+#: ADR-0135 s3: the sourced publication D2's activation covers, pinned here, apart from the registry's own pin.
+ACTIVATED_SOURCED_SNAPSHOT = "e5a9bfbc87d402391c31d24fcfad7c8b2db96d201e7dad1a15e9ffea175c4f91"
+#: ADR-0135 s3: the twelve activated records, as (RUL number, version, variant, content hash). Nothing else genuine applies.
+ACTIVATED_SOURCED_RECORDS = frozenset({
+    (5, 1, "sharma-1999", "4fb9c4b4b31a823822f25977fd7dd083a47d226c048b0b817dc2d73fdc33d206"),
+    (5, 1, "jha-1982", "e69ebccb01310a35fd2864985feeaafa167a294078a60767c74b993d55406d19"),
+    (6, 1, "sharma-1999", "f59705e911010c8a665f8a0fda9755c9ffa173190a9cc9bbbc6b2eff6ec4e660"),
+    (6, 1, "jha-1982", "1bf5416c4792e672a8da09f4637e490655fd5c91155f2ccd20b361efd62769a9"),
+    (7, 1, "sharma-1999", "8a5bcffaae7dce55cb8f986ae40f34eb2e56684d98ac4e463d5aa150c6f68ff1"),
+    (7, 1, "jha-1982", "32e77f6167987e9d0c4a8713b75b8b682a256dc0a0dd2c120379213bef193450"),
+    (8, 1, "sharma-1999", "cc73ecfaac830b25de9944011fd41bd972bd1afe68e3fd39452447937285bc67"),
+    (8, 1, "jha-1982", "b60ffc756173d42dfbbdc3dacafb03312aeec26fe5f0b850afc64027461db1af"),
+    (9, 1, "sharma-1999", "05a7fef7d2cea36eca21e7d903d96cc5650e82de63ce1aca7d1084df5bd11558"),
+    (9, 1, "jha-1982", "352902e1d73d8b39e41b3d4f67d272a3fe1112bf64faa0246f3329870ff521f3"),
+    (10, 1, "sharma-1999", "385e57a83a9dc47e8424163fc88837dc2514858ff1f1b2bc5537e2762719c9e5"),
+    (10, 1, "jha-1982", "f1441b778bb1668b97a04c79198e0eb16adc50d416980c610e0d39dc568e4a3f"),
+})
 
 
 class ApplicationError(ValueError):
@@ -235,6 +259,32 @@ def admit(item: rule_registry.RegistryRule) -> None:
     require_content(item)
 
 
+def require_activated_snapshot(registry: rule_registry.RuleRegistry) -> None:
+    if registry.snapshot_sha256 != ACTIVATED_SOURCED_SNAPSHOT or \
+            rule_registry.SOURCED_PINNED_SNAPSHOT_SHA256 != ACTIVATED_SOURCED_SNAPSHOT:
+        raise ApplicationError(f"sourced rules are applied only from the publication ADR-0135 activates, pinned at "
+                               f"{ACTIVATED_SOURCED_SNAPSHOT}; this registry is {registry.snapshot_sha256}")
+
+
+def require_activated_record(item: rule_registry.RegistryRule) -> None:
+    identity: RuleId = item.rule
+    if item.synthetic is not False or (identity.number, item.version, item.variant, item.content_hash) not in \
+            ACTIVATED_SOURCED_RECORDS:
+        raise ApplicationError(f"{item.rule} version {item.version} variant {item.variant!r} is not one of the twelve "
+                               f"records ADR-0135 activates (RUL, version, variant and content hash)")
+
+
+def admit_sourced(item: rule_registry.RegistryRule, registry: rule_registry.RuleRegistry) -> None:
+    """Every check an activated sourced record must pass before it is applied (ADR-0135 S1)."""
+
+    if type(item) is not rule_registry.RegistryRule:
+        raise ApplicationError("only a published registry rule is applied")
+    require_activated_snapshot(registry)
+    require_activated_record(item)
+    require_school(item)
+    require_content(item)
+
+
 def _evaluate_all(item: rule_registry.RegistryRule, chart: SyntheticChart) -> tuple:
     try:
         facts = chart.chart()
@@ -288,6 +338,36 @@ def apply_rule(chart: SyntheticChart, rule: RuleId, version: int) -> Application
     return apply_published(chart, rule_registry.pinned(), rule, version)
 
 
+def apply_sourced_from(chart: SyntheticChart, registry: rule_registry.RuleRegistry, rule: RuleId,
+                       version: int) -> Application:
+    """Apply every published variant of one activated sourced rule version from the given registry. apply_sourced() is
+    the entry point: it passes only the sourced publication."""
+
+    if type(chart) is not SyntheticChart:
+        raise ApplicationError("rules are applied only to a SyntheticChart (ADR-0133 I7; ADR-0135 S3)")
+    if not isinstance(rule, RuleId):
+        raise ApplicationError("a rule is named by its RUL identifier")
+    try:
+        items = tuple(registry.lookup(rule, version, variant) for variant in registry.variants(rule, version))
+    except rule_registry.RegistryError as exc:
+        raise ApplicationError(f"{rule} version {version} is not published by the sourced publication: {exc}") from exc
+    for item in items:
+        admit_sourced(item, registry)
+    records = tuple(_record(item, registry, chart) for item in items)
+    return Application(rule=rule.value, version=version, records=records,
+                       variants_disagree=len({record.declared_polarity for record in records}) > 1)
+
+
+def apply_sourced(chart: SyntheticChart, rule: RuleId, version: int) -> Application:
+    """Apply every variant of one activated sourced rule version to one synthetic chart (ADR-0133 D2; ADR-0135)."""
+
+    return apply_sourced_from(chart, rule_registry.sourced(), rule, version)
+
+
+def is_sourced(snapshot_sha256: str) -> bool:
+    return snapshot_sha256 == ACTIVATED_SOURCED_SNAPSHOT
+
+
 # --------------------------------------------------------------- verification
 
 def check_shape(record: ApplicationRecord) -> None:
@@ -309,12 +389,17 @@ def check_identity(record: ApplicationRecord) -> None:
 
 
 def check_published(record: ApplicationRecord) -> rule_registry.RegistryRule:
-    registry = rule_registry.pinned()
+    sourced = is_sourced(record.registry_snapshot_sha256)
+    registry = rule_registry.sourced() if sourced else rule_registry.pinned()
     try:
         item = registry.lookup(RuleId(record.rule), record.version, record.variant)
     except (rule_registry.RegistryError, ValueError) as exc:
-        raise ApplicationError(f"the record names a rule the evidence-pinned registry does not publish: {exc}") from exc
-    admit(item)
+        publisher = "sourced publication" if sourced else "evidence-pinned registry"
+        raise ApplicationError(f"the record names a rule the {publisher} does not publish: {exc}") from exc
+    if sourced:
+        admit_sourced(item, registry)
+    else:
+        admit(item)
     if (record.registry_snapshot_sha256, record.rule_content_hash, record.key, record.school,
             record.declared_polarity, record.claims) != (registry.snapshot_sha256, item.content_hash, item.key,
                                                           item.school.value, item.polarity.value, claims_of(item)):
@@ -361,7 +446,9 @@ def verify(record: ApplicationRecord, chart: SyntheticChart) -> rule_registry.Re
 def check_coverage(application: Application) -> None:
     """Every published variant of the rule version is present, once, in the registry's order (ADR-0133 I3)."""
 
-    variants = rule_registry.pinned().variants(RuleId(application.rule), application.version)
+    registry = rule_registry.sourced() if is_sourced(application.records[0].registry_snapshot_sha256) else \
+        rule_registry.pinned()
+    variants = registry.variants(RuleId(application.rule), application.version)
     if tuple(record.variant for record in application.records) != variants:
         raise ApplicationError(f"an application carries every published variant of its rule version, in order: "
                                f"{variants}")
