@@ -41,7 +41,7 @@ docs/VALIDATION_STANDARD.md s1. Do not edit: regenerate.
 - **X_provisional_sourced_publication**: classification=negative_control, refusals_verified=41, legitimate_reads_preserved=2, controls_rejected=11
 - **Y_rule_application**: classification=negative_control, refusals_verified=48, legitimate_reads_preserved=9, controls_rejected=14
 - **Z_untimed_natal_evidence**: classification=negative_control, refusals_verified=40, legitimate_reads_preserved=9, controls_rejected=12
-- **AA_sourced_rule_application**: classification=negative_control, refusals_verified=14, legitimate_reads_preserved=5, controls_rejected=4
+- **AA_sourced_rule_application**: classification=negative_control, refusals_verified=16, legitimate_reads_preserved=5, controls_rejected=6
 
 ## Capabilities (ADR-0101 s2)
 

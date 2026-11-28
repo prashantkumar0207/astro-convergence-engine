@@ -2505,10 +2505,9 @@
    "status": "IN_USE_COVERED"
   },
   "engine.interpretation.application.require_school": {
-   "caller_count": 2,
+   "caller_count": 1,
    "callers": [
-    "engine.interpretation.application.admit",
-    "engine.interpretation.application.admit_sourced"
+    "engine.interpretation.application.admit"
    ],
    "covered": true,
    "file": "engine/interpretation/application.py",

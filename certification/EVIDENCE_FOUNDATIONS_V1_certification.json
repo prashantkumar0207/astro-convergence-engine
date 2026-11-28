@@ -1293,11 +1293,12 @@
   },
   "AA_sourced_rule_application": {
    "classification": "negative_control",
-   "refusals_verified": 14,
+   "refusals_verified": 16,
    "legitimate_reads_preserved": 5,
-   "controls_rejected": 4,
+   "controls_rejected": 6,
    "refused": [
     "a chart not declared synthetic",
+    "a record of an unactivated republication, verified against that republication",
     "a republished version",
     "a rewritten record under the activated publication",
     "a sourced application missing a variant",
@@ -1310,6 +1311,7 @@
     "a sourced rule's projected natal evidence",
     "a synthetic rule through the sourced entry point",
     "a synthetic rule under the activated publication",
+    "an activated record whose content was changed after publication",
     "the activated records under another snapshot"
    ],
    "preserved": [
@@ -1321,8 +1323,10 @@
    ],
    "controls": [
     "a claim of independent verification renders without the published-rule match",
+    "a record changed after publication is applied without require_content",
     "a rewritten record is applied without require_activated_record",
     "a sourced application missing a variant renders without check_coverage",
+    "an unactivated republication's record renders without sourced admission",
     "another snapshot's records are applied without require_activated_snapshot"
    ],
    "exercises": [
