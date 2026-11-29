@@ -105,4 +105,4 @@ def test_a_verified_record_projects_into_untimed_evidence_on_a_kernel_chart():
 
 def test_gate_ab_passes_with_its_refusals_and_controls():
     result = certifier.gate_ab_verified_rule_evidence()
-    assert (result["refusals_verified"], result["legitimate_reads_preserved"], result["controls_rejected"]) == (36, 8, 12)
+    assert (result["refusals_verified"], result["legitimate_reads_preserved"], result["controls_rejected"]) == (41, 8, 12)

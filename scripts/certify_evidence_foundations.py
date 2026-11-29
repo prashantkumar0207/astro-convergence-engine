@@ -4975,7 +4975,7 @@ def gate_ab_verified_rule_evidence():
                         item.citation.locator in text and source.edition in text and source.witness_sha256 in text and
                         "Claims: transcription fidelity independently checked; source attribution independently checked; "
                         "applicability not assessed; measured performance none." in text and
-                        f"a human review attestation by Project Owner (ADR-0136) of version 1, content hash "
+                        f"Attestation: a human review attestation by Project Owner (ADR-0136) of version 1, content hash "
                         f"{attested[(item.rule, 2, item.variant)].reviewed_record}" in text and
                         "no transcription was made" in text and interpretation_explanation.VERIFIED_TEXT in text and
                         interpretation_explanation.NON_CLAIM_TEXT in text and
@@ -5007,6 +5007,9 @@ def gate_ab_verified_rule_evidence():
         other_provenance = dataclasses.replace(genuine_spec.provenance, schema_version=rule_registry.SNAPSHOT_SCHEMA)
         refuses("a genuine rule version under another provenance", lambda: dataclasses.replace(
             genuine_spec, provenance=other_provenance), "synthetic structural references only")
+        elsewhere = rule_registry.RuleRegistry((jha, sharma), "0" * 64, sources)
+        refuses("an admitted record under another pin, as a rule version",
+                lambda: elsewhere.rule_version(rules[5], 2, "sharma-1999"), "is a genuine rule")
         marked = RuleVersion(rule=rules[5], version=2, spec=dataclasses.replace(genuine_spec, synthetic_reference=True))
         refuses("a version-2 rule version registered as synthetic", lambda: store.register_rule(marked),
                 "the synthetic marking differs")
@@ -5024,6 +5027,15 @@ def gate_ab_verified_rule_evidence():
             "the version 1 that was reviewed")
         refuses("a missing version-1 record in the verified publication", lambda: _ab_load(
             lambda rules_: [record for record in rules_ if record != first_sharma]), "the version 1 that was reviewed")
+        extra = _ab_rehashed_record(first_sharma, variant="mishra", known_variants=["jha-1982", "mishra", "sharma-1999"])
+        refuses("an extra version-1 record in the verified publication", lambda: _ab_load(
+            lambda rules_: rules_ + [extra]), "version-1 records are not the citation-only publication's")
+        second_sharma = [record for record in records if (record["rule"], record["version"], record["variant"]) ==
+                         (5, 2, "sharma-1999")][0]
+        stronger = _ab_rehashed_record(second_sharma, declared_strength="a stronger declared strength")
+        refuses("a version 2 with another declared strength", lambda: _ab_load(
+            lambda rules_: [stronger if record == second_sharma else record for record in rules_]),
+            "not exactly the twelve ADR-0136 admits")
 
         # ---- refusals: claim states and the attestation (E2, E3)
         everything, attestations = published.rules(), published.attestations()
@@ -5083,6 +5095,18 @@ def gate_ab_verified_rule_evidence():
 
         refuses("a confirmation whose text no longer matches its SHA-256", altered_attestations,
                 "its SHA-256 is not that of its text")
+        shortened = json.loads(source_file)
+        shortened["attestations"][0]["confirmations"] = shortened["attestations"][0]["confirmations"][:1]
+        shortened_raw = author_rule_registry.pretty(shortened)
+
+        def shortened_attestations():
+            with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as place:
+                path = Path(place) / rule_registry.ATTESTATIONS_NAME
+                path.write_bytes(shortened_raw)
+                return rule_registry.load_attestations(path, hashlib.sha256(shortened_raw).hexdigest())
+
+        refuses("an attestation that does not name every confirmation", shortened_attestations,
+                "names every one of the owner's recorded confirmations")
 
         # ---- refusals: application (E4, E5)
         refuses("a version-1 record through the verified entry point", lambda: interpretation.apply_verified(
@@ -5099,6 +5123,9 @@ def gate_ab_verified_rule_evidence():
             chart, partial, rules[5], 2), "carries every admitted variant")
         refuses("a chart not declared synthetic", lambda: interpretation.apply_verified(
             interpretation.SyntheticChart(chart.origin, "real"), rules[5], 2), "only a chart declared synthetic")
+        first_record = interpretation._record(published.lookup(rules[5], 1, "sharma-1999"), published, chart)
+        refuses("a version-1 record of the verified publication, rendered", lambda: render(first_record, chart),
+                "not one of the twelve version-2 records")
         record = interpretation.apply_verified(chart, rules[5], 2).records[1]
         claimed = _y_rehashed(record, claims=(("transcription_fidelity", "declared_by_author"),) + record.claims[1:])
         refuses("a verified record with rehashed claim states", lambda: render(claimed, chart),

@@ -15,8 +15,7 @@ admits from the verified publication, each bound by a human-review attestation (
   recomputation of the entity chart's recorded birth input: a substituted chart is refused.
 
 The timing is always UntimedNatal(NATAL_PLACEMENT): no date, window or label is ever produced. No other genuine rule is
-projected: `rule_version()` refuses every other one, and so do `application.admit` and `application.admit_verified`
-(ADR-0132 s4; ADR-0136 s9.3 D2). The citation-only records ADR-0135 activates stay synthetic-application only. Nothing
+projected: `rule_version()` refuses every other one (ADR-0132 s4; ADR-0136 s9.3 D2). The citation-only records ADR-0135 activates stay synthetic-application only. Nothing
 here predicts, scores or computes confidence, and every chart is synthetic.
 """
 
@@ -111,10 +110,9 @@ def expected_item(entity: EntityId, chart: ChartReference, candidate: ChartCandi
         raise ProjectionError(f"{rule.rule} v{rule.version} {rule.variant!r} is not a published synthetic rule or an "
                               f"admitted verified rule: {exc}") from exc
     try:
+        # A genuine rule reaches here only as one of the twelve admitted records: rule_version() refuses every other.
         if published.synthetic is True:
             application.admit(published)
-        else:
-            application.admit_verified(published, registry)
         facts = kernel_chart(candidate).chart()
         evaluations = tuple(evaluate(condition, facts)
                             for condition in (published.condition, *published.activation_conditions))

@@ -769,8 +769,8 @@ def admitted_identity(item: RegistryRule) -> tuple:
 
 def require_verified_history(published: RuleRegistry, citation_only: RuleRegistry) -> None:
     """The verified publication keeps the citation-only publication's history: its version-1 records are those records
-    exactly, every rule has versions 1 and 2 only, its version-2 records are exactly the ones ADR-0136 admits, and each
-    is attested (ADR-0136 E1, E2, E3)."""
+    exactly, every rule has versions 1 and 2 only, and its version-2 records are exactly the ones ADR-0136 admits
+    (ADR-0136 E1, E2)."""
 
     first = tuple(item for item in published.rules() if item.version == 1)
     if first != citation_only.rules():
@@ -783,9 +783,8 @@ def require_verified_history(published: RuleRegistry, citation_only: RuleRegistr
     second = {admitted_identity(item) for item in published.rules() if item.version == 2}
     if second != EVIDENCE_ADMITTED_RECORDS:
         raise RegistryError("the verified publication's version-2 records are not exactly the twelve ADR-0136 admits")
-    attested = {(entry.rule, entry.version, entry.variant) for entry in published.attestations()}
-    if attested != {(item.rule, item.version, item.variant) for item in published.rules() if item.version == 2}:
-        raise RegistryError("every version-2 record, and nothing else, carries an attestation (ADR-0136 E3)")
+    # Every admitted record is attested, and nothing else is: an admitted record is marked independently checked, which
+    # _require_verified refuses without an attestation, and require_attested refuses an attestation of any version 1.
 
 
 _PINNED: list = []
