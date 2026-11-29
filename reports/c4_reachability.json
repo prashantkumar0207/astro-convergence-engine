@@ -2000,9 +2000,8 @@
    "status": "IN_USE_COVERED"
   },
   "engine.evidence.rule_registry.RuleRegistry.attestations": {
-   "caller_count": 2,
+   "caller_count": 1,
    "callers": [
-    "engine.evidence.rule_registry.require_verified_history",
     "engine.interpretation.explanation.render"
    ],
    "covered": true,
@@ -2530,11 +2529,10 @@
    "status": "IN_USE_COVERED"
   },
   "engine.interpretation.application.admit_verified": {
-   "caller_count": 3,
+   "caller_count": 2,
    "callers": [
     "engine.interpretation.application.apply_verified_from",
-    "engine.interpretation.application.check_published",
-    "engine.projection.natal.expected_item"
+    "engine.interpretation.application.check_published"
    ],
    "covered": true,
    "file": "engine/interpretation/application.py",
