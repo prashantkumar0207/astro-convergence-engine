@@ -13,7 +13,8 @@ that chart, and the rule must fire. A rule that does not fire is not evidence of
   recomputation of the entity chart's recorded birth input: a substituted chart is refused.
 
 The timing is always UntimedNatal(NATAL_PLACEMENT): no date, window or label is ever produced. No genuine rule is
-applied (`rule_version()` and `application.admit` both refuse one; ADR-0132 s4; ADR-0133 D2 inactive). Nothing here
+projected (`rule_version()` and `application.admit` both refuse one; ADR-0132 s4): ADR-0135 activates ADR-0133 D2 for
+synthetic application only, never for evidence. Nothing here
 predicts, scores or computes confidence, and every chart is synthetic.
 """
 

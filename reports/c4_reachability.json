@@ -1238,11 +1238,13 @@
    "status": "IN_USE_COVERED"
   },
   "engine.evidence.evidence_identifiers.RuleId.number": {
-   "caller_count": 3,
+   "caller_count": 5,
    "callers": [
     "engine.evidence.evidence_store.EvidenceStore._require_issued",
     "engine.evidence.rule_registry.content_record",
-    "engine.evidence.rule_registry.load_registry"
+    "engine.evidence.rule_registry.load_registry",
+    "engine.interpretation.application.require_activated_record",
+    "engine.interpretation.application.require_complete_activation"
    ],
    "covered": true,
    "file": "engine/evidence/evidence_identifiers.py",
@@ -1999,7 +2001,7 @@
     "engine.evidence.explanation_boundary._published",
     "engine.evidence.rule_registry.RuleRegistry.rule_version",
     "engine.interpretation.application.apply_published",
-    "engine.interpretation.application.check_published"
+    "engine.interpretation.application.apply_sourced_from"
    ],
    "covered": true,
    "file": "engine/evidence/rule_registry.py",
@@ -2027,9 +2029,10 @@
    "status": "IN_USE_COVERED"
   },
   "engine.evidence.rule_registry.RuleRegistry.sources": {
-   "caller_count": 1,
+   "caller_count": 2,
    "callers": [
-    "engine.evidence.rule_registry.sourced"
+    "engine.evidence.rule_registry.sourced",
+    "engine.interpretation.explanation.render"
    ],
    "covered": true,
    "file": "engine/evidence/rule_registry.py",
@@ -2039,7 +2042,7 @@
    "caller_count": 2,
    "callers": [
     "engine.interpretation.application.apply_published",
-    "engine.interpretation.application.check_coverage"
+    "engine.interpretation.application.apply_sourced_from"
    ],
    "covered": true,
    "file": "engine/evidence/rule_registry.py",
@@ -2165,9 +2168,13 @@
    "status": "IN_USE_COVERED"
   },
   "engine.evidence.rule_registry.sourced": {
-   "caller_count": 1,
+   "caller_count": 5,
    "callers": [
-    "engine.evidence.rule_registry.load_registry"
+    "engine.evidence.rule_registry.load_registry",
+    "engine.interpretation.application.apply_sourced",
+    "engine.interpretation.application.check_coverage",
+    "engine.interpretation.application.check_published",
+    "engine.interpretation.explanation.render"
    ],
    "covered": true,
    "exported_by": [
@@ -2328,6 +2335,16 @@
    "file": "engine/interpretation/application.py",
    "status": "IN_USE_COVERED"
   },
+  "engine.interpretation.application.admit_sourced": {
+   "caller_count": 2,
+   "callers": [
+    "engine.interpretation.application.apply_sourced_from",
+    "engine.interpretation.application.check_published"
+   ],
+   "covered": true,
+   "file": "engine/interpretation/application.py",
+   "status": "IN_USE_COVERED"
+  },
   "engine.interpretation.application.apply_published": {
    "caller_count": 1,
    "callers": [
@@ -2341,6 +2358,20 @@
    "covered": true,
    "file": "engine/interpretation/application.py",
    "status": "NOT_IN_USE"
+  },
+  "engine.interpretation.application.apply_sourced": {
+   "covered": true,
+   "file": "engine/interpretation/application.py",
+   "status": "NOT_IN_USE"
+  },
+  "engine.interpretation.application.apply_sourced_from": {
+   "caller_count": 1,
+   "callers": [
+    "engine.interpretation.application.apply_sourced"
+   ],
+   "covered": true,
+   "file": "engine/interpretation/application.py",
+   "status": "IN_USE_COVERED"
   },
   "engine.interpretation.application.canonical": {
    "caller_count": 1,
@@ -2424,6 +2455,18 @@
    "file": "engine/interpretation/application.py",
    "status": "IN_USE_COVERED"
   },
+  "engine.interpretation.application.is_sourced": {
+   "caller_count": 4,
+   "callers": [
+    "engine.interpretation.application.check_coverage",
+    "engine.interpretation.application.check_published",
+    "engine.interpretation.explanation.render",
+    "engine.interpretation.explanation.render_application"
+   ],
+   "covered": true,
+   "file": "engine/interpretation/application.py",
+   "status": "IN_USE_COVERED"
+  },
   "engine.interpretation.application.record_hash": {
    "caller_count": 2,
    "callers": [
@@ -2434,10 +2477,38 @@
    "file": "engine/interpretation/application.py",
    "status": "IN_USE_COVERED"
   },
-  "engine.interpretation.application.require_content": {
+  "engine.interpretation.application.require_activated_record": {
    "caller_count": 1,
    "callers": [
-    "engine.interpretation.application.admit"
+    "engine.interpretation.application.admit_sourced"
+   ],
+   "covered": true,
+   "file": "engine/interpretation/application.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.interpretation.application.require_activated_snapshot": {
+   "caller_count": 1,
+   "callers": [
+    "engine.interpretation.application.admit_sourced"
+   ],
+   "covered": true,
+   "file": "engine/interpretation/application.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.interpretation.application.require_complete_activation": {
+   "caller_count": 1,
+   "callers": [
+    "engine.interpretation.application.apply_sourced_from"
+   ],
+   "covered": true,
+   "file": "engine/interpretation/application.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.interpretation.application.require_content": {
+   "caller_count": 2,
+   "callers": [
+    "engine.interpretation.application.admit",
+    "engine.interpretation.application.admit_sourced"
    ],
    "covered": true,
    "file": "engine/interpretation/application.py",
@@ -3270,8 +3341,8 @@
  },
  "schema": "ace-c4-reachability-v1",
  "summary": {
-  "IN_USE_COVERED": 249,
-  "NOT_IN_USE": 145
+  "IN_USE_COVERED": 255,
+  "NOT_IN_USE": 146
  },
  "universe_exclusions": {
   "engine.main.": "API route handlers: callers and exports, not capabilities",
