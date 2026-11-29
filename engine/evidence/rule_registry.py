@@ -738,7 +738,8 @@ def require_attested(item: RegistryRule, attestation: Attestation, genuine: dict
     the source's witness and the record's locator (ADR-0136 s9.1, s9.2)."""
 
     identity: RuleId = item.rule
-    reviewed = genuine.get((item.rule, 1, item.variant))
+    first = (item.rule, 1, item.variant)
+    reviewed = genuine[first] if first in genuine else None
     if item.version != 2 or reviewed is None or attestation.reviewed_record != reviewed.content_hash:
         raise RegistryError(f"{identity} v{item.version} {item.variant!r}: an attestation binds a version 2 to the "
                             f"version 1 that was reviewed, by its content hash (ADR-0136 s9.1)")

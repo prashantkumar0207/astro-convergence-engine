@@ -4873,6 +4873,7 @@ def gate_ab_verified_rule_evidence():
         fail("Gate AB: the version-2 records, and nothing else, are not each attested once")
     for item in second:
         entry = attested[(item.rule, 2, item.variant)]
+        rule_registry.require_unassisted(entry.ai_assistance)
         if (entry.verifier, entry.method, entry.ai_assistance, entry.reviewed, entry.reviewed_record, entry.source,
                 entry.witness_sha256, entry.locator, entry.decision, entry.confirmations) != (
                 "Project Owner", "human_review_attestation", "none", AB_ASPECTS,
@@ -4885,6 +4886,7 @@ def gate_ab_verified_rule_evidence():
     # ---- legitimate: admission (E4)
     for item in second:
         spec = published.rule_version(item.rule, 2, item.variant).spec
+        evidence_module.require_structural_reference(spec)
         if (spec.synthetic_reference, spec.provenance.schema_version, spec.knowledge_snapshot_hash, spec.content_hash,
                 spec.data_class) != (False, "ace-rule-snapshot-v2", pin, item.content_hash, DataClass.SYNTHETIC):
             fail(f"Gate AB: {item.rule} v2 {item.variant}'s rule version is not the genuine, verified-pin form")
