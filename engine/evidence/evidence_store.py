@@ -412,7 +412,8 @@ class EvidenceStore:
         if not isinstance(claimed, RuleVersion):
             raise StoreError("a rule version is registered from the registry's RuleVersion")
         try:
-            published = rule_registry.pinned().rule_version(claimed.rule, claimed.version, claimed.spec.variant)
+            published = rule_registry.for_evidence(claimed.rule, claimed.version, claimed.spec.variant).rule_version(
+                claimed.rule, claimed.version, claimed.spec.variant)
         except rule_registry.RegistryError as exc:
             raise StoreError(f"{exc}; the store records only rules the pinned registry publishes (ADR-0121)") from exc
         for name, mine, theirs in (("school", claimed.spec.school, published.spec.school),
@@ -588,7 +589,7 @@ class EvidenceStore:
         RUL, under its school, and a version still published unchanged (ADR-0127)."""
 
         rule = self.rule_version(item.rule)
-        registry = rule_registry.pinned()
+        registry = rule_registry.for_evidence(item.rule.rule, item.rule.version, item.rule.variant)
         if rule.spec.knowledge_snapshot_hash == registry.snapshot_sha256:
             self._require_published(item, rule, registry)
         else:
@@ -605,7 +606,8 @@ class EvidenceStore:
             raise StoreError("an untimed natal item is written and read only by a store holding the natal verifier "
                              "(ADR-0134 U6)")
         require_governed_verifier(self._natal_verifier)
-        published = rule_registry.pinned().lookup(item.rule.rule, item.rule.version, item.rule.variant)
+        published = rule_registry.for_evidence(item.rule.rule, item.rule.version, item.rule.variant).lookup(
+            item.rule.rule, item.rule.version, item.rule.variant)
         kinds = [condition.kind for condition in (published.condition, *published.activation_conditions)]
         if any(kind not in NATAL_PLACEMENT_KINDS for kind in kinds):
             raise StoreError(f"an untimed item's rule has only natal placement conditions; {item.rule.rule} needs "
@@ -630,7 +632,7 @@ class EvidenceStore:
         rule version, the chart it names at its entity revision, and that revision's parent link."""
 
         rule = self.rule_version(item.rule)
-        registry = rule_registry.pinned()
+        registry = rule_registry.for_evidence(item.rule.rule, item.rule.version, item.rule.variant)
         if rule.spec.knowledge_snapshot_hash != registry.snapshot_sha256:
             raise StoreError(f"{item.rule.rule} v{item.rule.version} was registered from another snapshot; new evidence "
                              f"names only rules of the pinned snapshot in force (ADR-0120 AC8)")

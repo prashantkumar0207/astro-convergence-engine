@@ -11,11 +11,14 @@
   under a declared schema and never code; activation conditions; effect, polarity and domain; named
   variants, selected explicitly, with no default (ADR-0120 D4); and a certification level whose four
   claims are separate (H5 s4).
-- Publication only (ADR-0130, narrowly superseding ADR-0120 D1 and AC11): a rule not marked synthetic is published
+- Publication (ADR-0130, narrowly superseding ADR-0120 D1 and AC11): a rule not marked synthetic is published
   only if its citation names an authorized source of its own school, listed in a sourced snapshot, with a locator
-  naming chapter, verse and page. It is published for citation and never projected into evidence: rule_version()
-  refuses it, so no evidence can name it before INTERPRETATION is entered. The pinned snapshot lists no source, so
-  every rule it publishes is a synthetic fixture rule.
+  naming chapter, verse and page. The pinned snapshot lists no source, so every rule it publishes is a synthetic
+  fixture rule. rule_version() refuses every genuine rule but one set: the twelve version-2 records of RUL 5 to 10 in
+  the verified publication (ADR-0136), each bound by a human-review attestation, may become rule versions in evidence.
+- Independent checks (H5 s4; ADR-0130; ADR-0136 s9.2): a genuine claim marked independently checked needs exactly
+  one Verification, which pins the verifier's transcription, or exactly one Attestation, which records a human review
+  bound to the reviewed record, its source references and the owner's confirmations, with no transcription.
 
 Nothing here evaluates a condition, applies a rule, reads a chart, scores or divides.
 """
@@ -31,7 +34,9 @@ from enum import Enum
 from pathlib import Path
 
 from engine.evidence.entity import DataClass, RecordProvenance
-from engine.evidence.evidence import Domain, Polarity, ProducingSystem, RuleSpec, RuleVersion
+from engine.evidence.evidence import (
+    GENUINE_RULE_PROVENANCE_SCHEMA, Domain, Polarity, ProducingSystem, RuleSpec, RuleVersion,
+)
 from engine.evidence.evidence_identifiers import RUL_LAST, RuleId
 
 #: A snapshot of rules alone. Its name is also the provenance schema of every projection rule_version() makes, so
@@ -39,6 +44,7 @@ from engine.evidence.evidence_identifiers import RUL_LAST, RuleId
 SNAPSHOT_SCHEMA = "ace-rule-snapshot-v1"
 #: A snapshot that also lists its authorized sources and independent verifications (ADR-0130).
 SOURCED_SNAPSHOT_SCHEMA = "ace-rule-snapshot-v2"
+assert SOURCED_SNAPSHOT_SCHEMA == GENUINE_RULE_PROVENANCE_SCHEMA
 #: What an independent verifier reviews before a genuine rule's claims may be marked independently checked.
 VERIFIED_ASPECTS = ("statement", "locator", "condition", "domain", "polarity")
 #: A genuine rule's locator, in its edition: "chapter 24, verse 109, page 325" or "chapter 24, verses 109-110, page 325".
@@ -54,6 +60,34 @@ PINNED_SNAPSHOT_SHA256 = "ea8d185ff0786e1c2d68b8010b45b9721367e8e55efca49a4c1a4b
 #: A second, citation-only publication. Its pin and manifest never replace the synthetic evidence registry.
 SOURCED_PINNED_SNAPSHOT_SHA256 = "e5a9bfbc87d402391c31d24fcfad7c8b2db96d201e7dad1a15e9ffea175c4f91"
 SOURCED_MANIFEST_NAME = "SOURCED_MANIFEST.json"
+#: The third publication (ADR-0136 s9.3 D1): the twelve sourced records at version 1, byte for byte, and at version 2
+#: with independently checked claims. Its pin and manifest never replace the other two.
+VERIFIED_PINNED_SNAPSHOT_SHA256 = "c13512a815788b605534889d861321a139fa19ec5f030684865e36a29a9c0f45"
+VERIFIED_MANIFEST_NAME = "VERIFIED_MANIFEST.json"
+#: The human-review attestations (ADR-0136 s9.1), a separately pinned file the authoring process generates.
+ATTESTATION_SCHEMA = "ace-human-review-attestation-v1"
+ATTESTATIONS_NAME = "attestations.json"
+ATTESTATIONS_SHA256 = "a36c992eaa7bc352a75c84802dfb123f760e39f954bdcbc0e26b908d27d2e865"
+ATTESTATION_METHOD = "human_review_attestation"
+ATTESTATION_DECISION = "ADR-0136"
+#: What the owner reviewed for each attested record (ADR-0136 s2; s8, P1).
+ATTESTED_ASPECTS = ("statement", "locator", "condition", "domain", "polarity", "machine_reading", "edition_differences")
+#: ADR-0136 s9.3 D2: the only genuine records that may become rule versions in evidence, as (RUL number, version,
+#: variant, content hash) under the verified pin.
+EVIDENCE_ADMITTED_RECORDS = frozenset({
+    (5, 2, "jha-1982", "a1f7aea0fcc0041835ee3788e3a6c0e8c0d70c79001cbd34bb6e38a16663f0d7"),
+    (5, 2, "sharma-1999", "9cb397ec21666ba73257c3c6bbe0c46329beed461a7c96ceb1f52c637e66a5fd"),
+    (6, 2, "jha-1982", "182312c004eace1015d710656d6b713e2852c3f08db073eaab4fabc846f8091c"),
+    (6, 2, "sharma-1999", "77543f4ac8b1de7c9290ee7cd0cb8649343c9cb7b9ad05930d9958d2969c69fa"),
+    (7, 2, "jha-1982", "f61dad36a6265381df4269aa965f1936cc24d8275a7b2a325ba74c5c2a836b0d"),
+    (7, 2, "sharma-1999", "e2b21857725ea323a868cb42b54c7ef7b075e90088d7f64d84906203fab04530"),
+    (8, 2, "jha-1982", "69eb7bc1e219e4c44e28dc803afb8a1b4d030a8e9ea1983811532a581b7c353e"),
+    (8, 2, "sharma-1999", "830da21f788daa4e86ea77a96c1fdb22e4f13cf5529926f757e31258662a4d6a"),
+    (9, 2, "jha-1982", "8906a7aceb8835e8d8f41ae7986f27cfd36c024d68b26f2157ccf8d8ce2f344c"),
+    (9, 2, "sharma-1999", "1e5d6eefa8dd2f731162a7c1eb9347e9ec5f99b6a77e475f5e3f6b45b0bb4cf7"),
+    (10, 2, "jha-1982", "a027b63cfde7cc7ae14bddb3234665bd63d66eb0f53c4318ac4903c2f6bb0c7d"),
+    (10, 2, "sharma-1999", "e7d67b5b9bab8665608424398e3927dfdb11ca507741800e56688e72eb38e1e9"),
+})
 
 PLANETS = ("Sun", "Moon", "Mars", "Mercury", "Jupiter", "Venus", "Saturn", "Rahu", "Ketu")
 #: The declared condition schema: each kind, and the type of each parameter. A condition is data, never code.
@@ -292,6 +326,98 @@ class Verification:
             raise RegistryError(f"a verification reviews exactly {list(VERIFIED_ASPECTS)}")
 
 
+@dataclass(frozen=True, slots=True)
+class Attestation:
+    """One human review of one genuine rule version and variant, with no transcription (ADR-0136 s9.1)."""
+
+    rule: RuleId
+    version: int
+    variant: str
+    verifier: str
+    method: str
+    ai_assistance: str
+    reviewed: tuple
+    reviewed_record: str
+    source: str
+    witness_sha256: str
+    locator: str
+    decision: str
+    confirmations: tuple
+
+    def __post_init__(self):
+        if not isinstance(self.rule, RuleId) or isinstance(self.version, bool) or not isinstance(self.version, int):
+            raise RegistryError("an attestation names a rule version")
+        for name in ("variant", "verifier", "source", "locator"):
+            _text(f"attestation {name}", self.__getattribute__(name))
+        if self.method != ATTESTATION_METHOD or self.decision != ATTESTATION_DECISION:
+            raise RegistryError(f"an attestation is a {ATTESTATION_METHOD} under {ATTESTATION_DECISION}")
+        require_unassisted(self.ai_assistance)
+        if self.reviewed != ATTESTED_ASPECTS:
+            raise RegistryError(f"an attestation reviews exactly {list(ATTESTED_ASPECTS)}")
+        for name in ("reviewed_record", "witness_sha256"):
+            value = self.__getattribute__(name)
+            if not isinstance(value, str) or _SHA256.fullmatch(value) is None:
+                raise RegistryError(f"an attestation pins its {name.replace('_', ' ')} by SHA-256")
+        if not isinstance(self.confirmations, tuple) or not self.confirmations or \
+                any(not isinstance(item, str) or _SHA256.fullmatch(item) is None for item in self.confirmations):
+            raise RegistryError("an attestation names the owner's confirmations by SHA-256")
+
+
+def require_unassisted(ai_assistance) -> None:
+    if ai_assistance != "none":
+        raise RegistryError("an attestation records a review made without AI assistance (ADR-0136 s8, P1)")
+
+
+def require_confirmation(entry: dict) -> None:
+    _text("confirmation text", entry["text"])
+    if hashlib.sha256(entry["text"].encode("utf-8")).hexdigest() != entry["sha256"]:
+        raise RegistryError(f"confirmation {entry['id']!r}: its SHA-256 is not that of its text")
+
+
+ATTESTATION_FIELDS = ("rule", "version", "variant", "verifier", "method", "ai_assistance", "reviewed", "reviewed_record",
+                      "source", "witness_sha256", "locator", "decision", "confirmations")
+
+
+def attestation_from_record(data) -> Attestation:
+    data = _exact("an attestation", data, ATTESTATION_FIELDS)
+    number = data["rule"]
+    if isinstance(number, bool) or not isinstance(number, int) or not 1 <= number <= RUL_LAST:
+        raise RegistryError(f"an attestation names an issued rule number: {number!r}")
+    if not isinstance(data["reviewed"], list) or not isinstance(data["confirmations"], list):
+        raise RegistryError("an attestation lists what was reviewed and the confirmations")
+    return Attestation(**{**data, "rule": RuleId.from_number(number), "reviewed": tuple(data["reviewed"]),
+                          "confirmations": tuple(data["confirmations"])})
+
+
+def load_attestations(path: Path, pinned_sha256: str) -> tuple:
+    """The pinned attestations: the file's bytes match the pin; every confirmation's SHA-256 is that of its exact text;
+    every attestation names all of them. Anything else fails closed."""
+
+    try:
+        raw = path.read_bytes()
+    except OSError as exc:
+        raise RegistryError(f"the attestations cannot be read: {exc}") from exc
+    if hashlib.sha256(raw).hexdigest() != pinned_sha256:
+        raise RegistryError("the attestations' bytes do not match the pinned hash; refusing to load")
+    try:
+        data = json.loads(raw)
+    except ValueError as exc:
+        raise RegistryError(f"the attestations are not valid JSON: {exc}") from exc
+    data = _exact("the attestations", data, ("schema", "decision", "confirmations", "attestations"))
+    if data["schema"] != ATTESTATION_SCHEMA or data["decision"] != ATTESTATION_DECISION or \
+            not isinstance(data["confirmations"], list) or not isinstance(data["attestations"], list):
+        raise RegistryError("not an attestation file of this schema")
+    hashes = []
+    for entry in data["confirmations"]:
+        entry = _exact("a confirmation", entry, ("id", "text", "sha256"))
+        require_confirmation(entry)
+        hashes.append(entry["sha256"])
+    attestations = tuple(attestation_from_record(record) for record in data["attestations"])
+    if any(item.confirmations != tuple(hashes) for item in attestations):
+        raise RegistryError("every attestation names every one of the owner's recorded confirmations (ADR-0136 s9.1)")
+    return attestations
+
+
 def statement_digest(statement: str) -> str:
     """The SHA-256 of a statement after the declared normalisation: Unicode NFC, whitespace collapsed."""
 
@@ -404,11 +530,16 @@ def read_history(path: Path) -> dict:
 class RuleRegistry:
     """The published rules of one verified snapshot. Construct only through load_registry or pinned()."""
 
-    def __init__(self, rules: tuple, snapshot_sha256: str, sources: tuple = (), verifications: tuple = ()):
+    def __init__(self, rules: tuple, snapshot_sha256: str, sources: tuple = (), verifications: tuple = (),
+                 attestations: tuple = ()):
         self._rules = {(item.rule, item.version, item.variant): item for item in rules}
         self.snapshot_sha256 = snapshot_sha256
         self._sources = tuple(sources)
         self._verifications = tuple(verifications)
+        self._attestations = tuple(attestations)
+
+    def attestations(self) -> tuple:
+        return self._attestations
 
     def sources(self) -> tuple:
         return self._sources
@@ -453,8 +584,7 @@ class RuleRegistry:
 
         item = self.lookup(rule, version, variant)
         if item.synthetic is not True:
-            raise RegistryError(f"{rule} version {version} variant {variant!r} is a genuine rule: published for citation "
-                                f"and never projected into evidence until INTERPRETATION is entered (ADR-0130)")
+            return self._admitted_genuine(item)
         return RuleVersion(rule=item.rule, version=item.version, spec=RuleSpec(
             school=item.school, content_hash=item.content_hash, knowledge_snapshot_hash=self.snapshot_sha256,
             declared_strength=item.declared_strength, variant=item.variant,
@@ -463,7 +593,28 @@ class RuleRegistry:
             data_class=DataClass.SYNTHETIC))
 
 
-def load_registry(directory: Path, pinned_sha256: str, manifest_name: str = MANIFEST_NAME) -> RuleRegistry:
+    def _admitted_genuine(self, item: RegistryRule) -> RuleVersion:
+        """A genuine rule's rule version: only one of the twelve version-2 records ADR-0136 admits, from the verified
+        publication itself, identified as genuine by its provenance (P4(a)). Everything else is refused."""
+
+        identity: RuleId = item.rule
+        if self.snapshot_sha256 != VERIFIED_PINNED_SNAPSHOT_SHA256 or \
+                (identity.number, item.version, item.variant, item.content_hash) not in EVIDENCE_ADMITTED_RECORDS:
+            raise RegistryError(f"{item.rule} version {item.version} variant {item.variant!r} is a genuine rule: "
+                                f"published for citation and never projected into evidence until INTERPRETATION is "
+                                f"entered (ADR-0130)")
+        require_verified_record(item)
+        return RuleVersion(rule=item.rule, version=item.version, spec=RuleSpec(
+            school=item.school, content_hash=item.content_hash, knowledge_snapshot_hash=self.snapshot_sha256,
+            declared_strength=item.declared_strength, variant=item.variant,
+            provenance=RecordProvenance(source="the verified sourced publication",
+                                        method="published snapshot; human-review attestation (ADR-0136)",
+                                        schema_version=SOURCED_SNAPSHOT_SCHEMA),
+            data_class=DataClass.SYNTHETIC, synthetic_reference=False))
+
+
+def load_registry(directory: Path, pinned_sha256: str, manifest_name: str = MANIFEST_NAME,
+                  attestations: tuple = ()) -> RuleRegistry:
     """Load and verify a snapshot. A missing file, a changed byte, a changed pin, a schema violation, an identity
     the history never issued, or a rebinding each fails closed (ADR-0120 AC5; ADR-0121)."""
 
@@ -501,7 +652,10 @@ def load_registry(directory: Path, pinned_sha256: str, manifest_name: str = MANI
         if len({item.id for item in sources}) != len(sources):
             raise RegistryError("an authorized source is listed once")
     rules = tuple(rule_from_record(record, sources) for record in data["rules"])
-    _require_verified(rules, verifications)
+    if attestations:
+        _require_verified(rules, verifications, attestations, sources)
+    else:
+        _require_verified(rules, verifications)
     issued = read_history(directory / HISTORY_NAME)
     identities = set()
     for item in rules:
@@ -520,12 +674,13 @@ def load_registry(directory: Path, pinned_sha256: str, manifest_name: str = MANI
         versions = sorted({item.version for item in rules if item.rule == rule})
         if versions != list(range(1, len(versions) + 1)):
             raise RegistryError(f"{rule}'s published versions are not 1..n: {versions}")
-    return RuleRegistry(rules, pinned_sha256, sources, verifications)
+    return RuleRegistry(rules, pinned_sha256, sources, verifications, attestations)
 
 
-def _require_verified(rules: tuple, verifications: tuple) -> None:
+def _require_verified(rules: tuple, verifications: tuple, attestations: tuple = (), sources: tuple = ()) -> None:
     """A genuine rule's claim marked independently checked needs a verification of that exact version and variant,
-    whose transcription matches the published statement; a verification names a published genuine rule (H5 s4)."""
+    whose transcription matches the published statement; a verification names a published genuine rule (H5 s4). Or,
+    instead, exactly one human-review attestation that binds it (ADR-0136 s9.2): never both."""
 
     genuine = {(item.rule, item.version, item.variant): item for item in rules if item.synthetic is not True}
     checked = {}
@@ -535,7 +690,15 @@ def _require_verified(rules: tuple, verifications: tuple) -> None:
             raise RegistryError(f"{entry.rule} v{entry.version} {entry.variant!r}: a verification names one published "
                                 f"genuine rule, once")
         checked[identity] = entry
+    attested = {}
+    for entry in attestations:
+        identity = (entry.rule, entry.version, entry.variant)
+        require_single_check(identity, genuine, checked, attested)
+        attested[identity] = entry
     for identity, item in genuine.items():
+        if identity in attested:
+            require_attested(item, attested[identity], genuine, sources)
+            continue
         certification = item.certification
         claims = (certification.transcription_fidelity, certification.source_attribution,
                   certification.applicability_conditions)
@@ -549,7 +712,83 @@ def _require_verified(rules: tuple, verifications: tuple) -> None:
                                 f"match the published statement (ADR-0130)")
 
 
+def require_single_check(identity: tuple, genuine: dict, checked: dict, attested: dict) -> None:
+    """An attestation names one published genuine rule, once, and never one that a verification also checks."""
+
+    rule, version, variant = identity
+    if identity not in genuine or identity in attested:
+        raise RegistryError(f"{rule} v{version} {variant!r}: an attestation names one published genuine rule, once "
+                            f"(ADR-0136 s9.1)")
+    if identity in checked:
+        raise RegistryError(f"{rule} v{version} {variant!r} is both verified and attested; a record has one independent "
+                            f"check (ADR-0136 s9.2)")
+
+
+def require_verified_record(item: RegistryRule) -> None:
+    """The record is the verified publication's own, field for field: a record built or changed elsewhere is refused."""
+
+    if item != verified().lookup(item.rule, item.version, item.variant):
+        raise RegistryError(f"{item.rule} version {item.version} variant {item.variant!r} is not the verified "
+                            f"publication's record (ADR-0136 s9.3 D2)")
+
+
+def require_attested(item: RegistryRule, attestation: Attestation, genuine: dict, sources: tuple) -> None:
+    """An attested record is a version 2 that differs from the version 1 that was reviewed only in its claim states and
+    declared strength; its claims are those P2 approves; and the attestation names that version 1, the record's source,
+    the source's witness and the record's locator (ADR-0136 s9.1, s9.2)."""
+
+    identity: RuleId = item.rule
+    reviewed = genuine.get((item.rule, 1, item.variant))
+    if item.version != 2 or reviewed is None or attestation.reviewed_record != reviewed.content_hash:
+        raise RegistryError(f"{identity} v{item.version} {item.variant!r}: an attestation binds a version 2 to the "
+                            f"version 1 that was reviewed, by its content hash (ADR-0136 s9.1)")
+    unchanged = ("version", "certification", "declared_strength")
+    if {name: value for name, value in content_record(item).items() if name not in unchanged} != \
+            {name: value for name, value in content_record(reviewed).items() if name not in unchanged}:
+        raise RegistryError(f"{identity} v2 {item.variant!r} differs from the reviewed version 1 in more than its claim "
+                            f"states and declared strength (ADR-0136 s9.3 D1)")
+    level = item.certification
+    if (level.transcription_fidelity, level.source_attribution, level.applicability_conditions) != \
+            (ClaimState.INDEPENDENTLY_CHECKED, ClaimState.INDEPENDENTLY_CHECKED, ClaimState.NOT_ASSESSED):
+        raise RegistryError(f"{identity} v2 {item.variant!r}: an attested record's transcription fidelity and source "
+                            f"attribution are independently checked and its applicability is not assessed (ADR-0136 P2)")
+    witness = [source.witness_sha256 for source in sources if source.id == item.citation.source]
+    if (attestation.source, attestation.locator) != (item.citation.source, item.citation.locator) or \
+            witness != [attestation.witness_sha256]:
+        raise RegistryError(f"{identity} v2 {item.variant!r}: the attestation's source, witness or locator is not the "
+                            f"record's (ADR-0136 s9.1)")
+
+
+def admitted_identity(item: RegistryRule) -> tuple:
+    """A record as EVIDENCE_ADMITTED_RECORDS lists it: (RUL number, version, variant, content hash)."""
+
+    identity: RuleId = item.rule
+    return identity.number, item.version, item.variant, item.content_hash
+
+
+def require_verified_history(published: RuleRegistry, citation_only: RuleRegistry) -> None:
+    """The verified publication keeps the citation-only publication's history: its version-1 records are those records
+    exactly, every rule has versions 1 and 2 only, its version-2 records are exactly the ones ADR-0136 admits, and each
+    is attested (ADR-0136 E1, E2, E3)."""
+
+    first = tuple(item for item in published.rules() if item.version == 1)
+    if first != citation_only.rules():
+        raise RegistryError("the verified publication's version-1 records are not the citation-only publication's, "
+                            "exactly (ADR-0136 E1)")
+    for rule in {item.rule for item in published.rules()}:
+        if published.versions(rule) != (1, 2):
+            raise RegistryError(f"{rule} has versions {published.versions(rule)} in the verified publication; it has "
+                                f"versions 1 and 2 only (ADR-0136 E1)")
+    second = {admitted_identity(item) for item in published.rules() if item.version == 2}
+    if second != EVIDENCE_ADMITTED_RECORDS:
+        raise RegistryError("the verified publication's version-2 records are not exactly the twelve ADR-0136 admits")
+    attested = {(entry.rule, entry.version, entry.variant) for entry in published.attestations()}
+    if attested != {(item.rule, item.version, item.variant) for item in published.rules() if item.version == 2}:
+        raise RegistryError("every version-2 record, and nothing else, carries an attestation (ADR-0136 E3)")
+
+
 _PINNED: list = []
+_VERIFIED: list = []
 
 
 def sourced() -> RuleRegistry:
@@ -569,8 +808,43 @@ def pinned() -> RuleRegistry:
     return _PINNED[0]
 
 
+def verified() -> RuleRegistry:
+    """The verified publication (ADR-0136 s9.3 D1), with its attestations and its history checked. It is not the
+    synthetic evidence registry: only its twelve admitted version-2 records reach evidence, through rule_version()."""
+
+    if not _VERIFIED:
+        attestations = load_attestations(DATA_DIR / ATTESTATIONS_NAME, ATTESTATIONS_SHA256)
+        published = load_registry(DATA_DIR, VERIFIED_PINNED_SNAPSHOT_SHA256, VERIFIED_MANIFEST_NAME, attestations)
+        if not published.sources() or any(item.synthetic for item in published.rules()):
+            raise RegistryError("the verified publication is not genuinely sourced")
+        require_verified_history(published, sourced())
+        _VERIFIED.append(published)
+    return _VERIFIED[0]
+
+
+def publishes(registry: RuleRegistry, rule: RuleId) -> bool:
+    return any(item.rule == rule for item in registry.rules())
+
+
+def for_evidence(rule: RuleId, version: int, variant: str) -> RuleRegistry:
+    """The publication evidence resolves this rule version from: the verified publication for exactly the twelve
+    identities ADR-0136 admits, unless the synthetic registry publishes the rule; the synthetic registry for everything
+    else, so every other lookup, and its refusal, is unchanged (ADR-0136 s9.3 D2)."""
+
+    synthetic = pinned()
+    admitted = {(number, published, name) for number, published, name, _hash in EVIDENCE_ADMITTED_RECORDS}
+    if (rule.number, version, variant) in admitted and not publishes(synthetic, rule):
+        return verified()
+    return synthetic
+
+
 __all__ = ["CONDITION_SCHEMA", "Citation", "ClaimState", "CertificationLevel", "Condition", "RegistryError",
            "RegistryRule", "RuleRegistry", "content_hash", "content_record", "canonical", "load_registry", "pinned",
            "read_history", "rule_from_record", "PINNED_SNAPSHOT_SHA256", "DATA_DIR", "AuthorizedSource", "Verification",
            "LOCATOR_PATTERN", "SOURCED_SNAPSHOT_SCHEMA", "VERIFIED_ASPECTS", "source_from_record", "statement_digest",
-           "verification_from_record", "SOURCED_PINNED_SNAPSHOT_SHA256", "SOURCED_MANIFEST_NAME", "sourced"]
+           "verification_from_record", "SOURCED_PINNED_SNAPSHOT_SHA256", "SOURCED_MANIFEST_NAME", "sourced",
+           "Attestation", "ATTESTED_ASPECTS", "ATTESTATION_SCHEMA", "ATTESTATIONS_NAME", "ATTESTATIONS_SHA256",
+           "EVIDENCE_ADMITTED_RECORDS", "VERIFIED_MANIFEST_NAME", "VERIFIED_PINNED_SNAPSHOT_SHA256", "attestation_from_record",
+           "for_evidence", "load_attestations", "publishes", "require_attested", "require_verified_history", "verified",
+           "require_confirmation", "require_single_check", "require_unassisted", "require_verified_record",
+           "admitted_identity"]

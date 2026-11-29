@@ -1,0 +1,364 @@
+{
+ "attestations": [
+  {
+   "ai_assistance": "none",
+   "confirmations": [
+    "8aa80a55c1f018526d8cbcc6792e3707e5e6e3f7f233ba092092a32a8fe3f066",
+    "1b80fd0c6ce9bddd642545da1505e106b820fde9ec6fbc5688531c4a11180620",
+    "2ebbbbb07480a2ad1dd09f33e69a111bc10f83a14187d17b73dbc7d9a0e879a8",
+    "d9c5a65c9c08a7cb386320b9e866abc36f5136e9f2fb5c60c065ae2fca48b6ba"
+   ],
+   "decision": "ADR-0136",
+   "locator": "chapter 26, verse 109, page 325",
+   "method": "human_review_attestation",
+   "reviewed": [
+    "statement",
+    "locator",
+    "condition",
+    "domain",
+    "polarity",
+    "machine_reading",
+    "edition_differences"
+   ],
+   "reviewed_record": "4fb9c4b4b31a823822f25977fd7dd083a47d226c048b0b817dc2d73fdc33d206",
+   "rule": 5,
+   "source": "W1-BPHS-Sharma-1999",
+   "variant": "sharma-1999",
+   "verifier": "Project Owner",
+   "version": 2,
+   "witness_sha256": "3c63c1a22d5fec46624dd0f865e4cf35c2ac63e61b84485622f81b4a8175c3af"
+  },
+  {
+   "ai_assistance": "none",
+   "confirmations": [
+    "8aa80a55c1f018526d8cbcc6792e3707e5e6e3f7f233ba092092a32a8fe3f066",
+    "1b80fd0c6ce9bddd642545da1505e106b820fde9ec6fbc5688531c4a11180620",
+    "2ebbbbb07480a2ad1dd09f33e69a111bc10f83a14187d17b73dbc7d9a0e879a8",
+    "d9c5a65c9c08a7cb386320b9e866abc36f5136e9f2fb5c60c065ae2fca48b6ba"
+   ],
+   "decision": "ADR-0136",
+   "locator": "chapter 25, verse 109, page 136",
+   "method": "human_review_attestation",
+   "reviewed": [
+    "statement",
+    "locator",
+    "condition",
+    "domain",
+    "polarity",
+    "machine_reading",
+    "edition_differences"
+   ],
+   "reviewed_record": "e69ebccb01310a35fd2864985feeaafa167a294078a60767c74b993d55406d19",
+   "rule": 5,
+   "source": "W2-BPHS-Jha-1982",
+   "variant": "jha-1982",
+   "verifier": "Project Owner",
+   "version": 2,
+   "witness_sha256": "60f2407c3e924b3052ff2f92f912ad6c1c859eb9e9b9de9550d59664e4f8f54e"
+  },
+  {
+   "ai_assistance": "none",
+   "confirmations": [
+    "8aa80a55c1f018526d8cbcc6792e3707e5e6e3f7f233ba092092a32a8fe3f066",
+    "1b80fd0c6ce9bddd642545da1505e106b820fde9ec6fbc5688531c4a11180620",
+    "2ebbbbb07480a2ad1dd09f33e69a111bc10f83a14187d17b73dbc7d9a0e879a8",
+    "d9c5a65c9c08a7cb386320b9e866abc36f5136e9f2fb5c60c065ae2fca48b6ba"
+   ],
+   "decision": "ADR-0136",
+   "locator": "chapter 26, verse 109, page 325",
+   "method": "human_review_attestation",
+   "reviewed": [
+    "statement",
+    "locator",
+    "condition",
+    "domain",
+    "polarity",
+    "machine_reading",
+    "edition_differences"
+   ],
+   "reviewed_record": "f59705e911010c8a665f8a0fda9755c9ffa173190a9cc9bbbc6b2eff6ec4e660",
+   "rule": 6,
+   "source": "W1-BPHS-Sharma-1999",
+   "variant": "sharma-1999",
+   "verifier": "Project Owner",
+   "version": 2,
+   "witness_sha256": "3c63c1a22d5fec46624dd0f865e4cf35c2ac63e61b84485622f81b4a8175c3af"
+  },
+  {
+   "ai_assistance": "none",
+   "confirmations": [
+    "8aa80a55c1f018526d8cbcc6792e3707e5e6e3f7f233ba092092a32a8fe3f066",
+    "1b80fd0c6ce9bddd642545da1505e106b820fde9ec6fbc5688531c4a11180620",
+    "2ebbbbb07480a2ad1dd09f33e69a111bc10f83a14187d17b73dbc7d9a0e879a8",
+    "d9c5a65c9c08a7cb386320b9e866abc36f5136e9f2fb5c60c065ae2fca48b6ba"
+   ],
+   "decision": "ADR-0136",
+   "locator": "chapter 25, verse 109, page 136",
+   "method": "human_review_attestation",
+   "reviewed": [
+    "statement",
+    "locator",
+    "condition",
+    "domain",
+    "polarity",
+    "machine_reading",
+    "edition_differences"
+   ],
+   "reviewed_record": "1bf5416c4792e672a8da09f4637e490655fd5c91155f2ccd20b361efd62769a9",
+   "rule": 6,
+   "source": "W2-BPHS-Jha-1982",
+   "variant": "jha-1982",
+   "verifier": "Project Owner",
+   "version": 2,
+   "witness_sha256": "60f2407c3e924b3052ff2f92f912ad6c1c859eb9e9b9de9550d59664e4f8f54e"
+  },
+  {
+   "ai_assistance": "none",
+   "confirmations": [
+    "8aa80a55c1f018526d8cbcc6792e3707e5e6e3f7f233ba092092a32a8fe3f066",
+    "1b80fd0c6ce9bddd642545da1505e106b820fde9ec6fbc5688531c4a11180620",
+    "2ebbbbb07480a2ad1dd09f33e69a111bc10f83a14187d17b73dbc7d9a0e879a8",
+    "d9c5a65c9c08a7cb386320b9e866abc36f5136e9f2fb5c60c065ae2fca48b6ba"
+   ],
+   "decision": "ADR-0136",
+   "locator": "chapter 26, verse 110, page 325",
+   "method": "human_review_attestation",
+   "reviewed": [
+    "statement",
+    "locator",
+    "condition",
+    "domain",
+    "polarity",
+    "machine_reading",
+    "edition_differences"
+   ],
+   "reviewed_record": "8a5bcffaae7dce55cb8f986ae40f34eb2e56684d98ac4e463d5aa150c6f68ff1",
+   "rule": 7,
+   "source": "W1-BPHS-Sharma-1999",
+   "variant": "sharma-1999",
+   "verifier": "Project Owner",
+   "version": 2,
+   "witness_sha256": "3c63c1a22d5fec46624dd0f865e4cf35c2ac63e61b84485622f81b4a8175c3af"
+  },
+  {
+   "ai_assistance": "none",
+   "confirmations": [
+    "8aa80a55c1f018526d8cbcc6792e3707e5e6e3f7f233ba092092a32a8fe3f066",
+    "1b80fd0c6ce9bddd642545da1505e106b820fde9ec6fbc5688531c4a11180620",
+    "2ebbbbb07480a2ad1dd09f33e69a111bc10f83a14187d17b73dbc7d9a0e879a8",
+    "d9c5a65c9c08a7cb386320b9e866abc36f5136e9f2fb5c60c065ae2fca48b6ba"
+   ],
+   "decision": "ADR-0136",
+   "locator": "chapter 25, verse 110, page 136",
+   "method": "human_review_attestation",
+   "reviewed": [
+    "statement",
+    "locator",
+    "condition",
+    "domain",
+    "polarity",
+    "machine_reading",
+    "edition_differences"
+   ],
+   "reviewed_record": "32e77f6167987e9d0c4a8713b75b8b682a256dc0a0dd2c120379213bef193450",
+   "rule": 7,
+   "source": "W2-BPHS-Jha-1982",
+   "variant": "jha-1982",
+   "verifier": "Project Owner",
+   "version": 2,
+   "witness_sha256": "60f2407c3e924b3052ff2f92f912ad6c1c859eb9e9b9de9550d59664e4f8f54e"
+  },
+  {
+   "ai_assistance": "none",
+   "confirmations": [
+    "8aa80a55c1f018526d8cbcc6792e3707e5e6e3f7f233ba092092a32a8fe3f066",
+    "1b80fd0c6ce9bddd642545da1505e106b820fde9ec6fbc5688531c4a11180620",
+    "2ebbbbb07480a2ad1dd09f33e69a111bc10f83a14187d17b73dbc7d9a0e879a8",
+    "d9c5a65c9c08a7cb386320b9e866abc36f5136e9f2fb5c60c065ae2fca48b6ba"
+   ],
+   "decision": "ADR-0136",
+   "locator": "chapter 26, verse 111, page 326",
+   "method": "human_review_attestation",
+   "reviewed": [
+    "statement",
+    "locator",
+    "condition",
+    "domain",
+    "polarity",
+    "machine_reading",
+    "edition_differences"
+   ],
+   "reviewed_record": "cc73ecfaac830b25de9944011fd41bd972bd1afe68e3fd39452447937285bc67",
+   "rule": 8,
+   "source": "W1-BPHS-Sharma-1999",
+   "variant": "sharma-1999",
+   "verifier": "Project Owner",
+   "version": 2,
+   "witness_sha256": "3c63c1a22d5fec46624dd0f865e4cf35c2ac63e61b84485622f81b4a8175c3af"
+  },
+  {
+   "ai_assistance": "none",
+   "confirmations": [
+    "8aa80a55c1f018526d8cbcc6792e3707e5e6e3f7f233ba092092a32a8fe3f066",
+    "1b80fd0c6ce9bddd642545da1505e106b820fde9ec6fbc5688531c4a11180620",
+    "2ebbbbb07480a2ad1dd09f33e69a111bc10f83a14187d17b73dbc7d9a0e879a8",
+    "d9c5a65c9c08a7cb386320b9e866abc36f5136e9f2fb5c60c065ae2fca48b6ba"
+   ],
+   "decision": "ADR-0136",
+   "locator": "chapter 25, verse 111, page 136",
+   "method": "human_review_attestation",
+   "reviewed": [
+    "statement",
+    "locator",
+    "condition",
+    "domain",
+    "polarity",
+    "machine_reading",
+    "edition_differences"
+   ],
+   "reviewed_record": "b60ffc756173d42dfbbdc3dacafb03312aeec26fe5f0b850afc64027461db1af",
+   "rule": 8,
+   "source": "W2-BPHS-Jha-1982",
+   "variant": "jha-1982",
+   "verifier": "Project Owner",
+   "version": 2,
+   "witness_sha256": "60f2407c3e924b3052ff2f92f912ad6c1c859eb9e9b9de9550d59664e4f8f54e"
+  },
+  {
+   "ai_assistance": "none",
+   "confirmations": [
+    "8aa80a55c1f018526d8cbcc6792e3707e5e6e3f7f233ba092092a32a8fe3f066",
+    "1b80fd0c6ce9bddd642545da1505e106b820fde9ec6fbc5688531c4a11180620",
+    "2ebbbbb07480a2ad1dd09f33e69a111bc10f83a14187d17b73dbc7d9a0e879a8",
+    "d9c5a65c9c08a7cb386320b9e866abc36f5136e9f2fb5c60c065ae2fca48b6ba"
+   ],
+   "decision": "ADR-0136",
+   "locator": "chapter 26, verse 112, page 326",
+   "method": "human_review_attestation",
+   "reviewed": [
+    "statement",
+    "locator",
+    "condition",
+    "domain",
+    "polarity",
+    "machine_reading",
+    "edition_differences"
+   ],
+   "reviewed_record": "05a7fef7d2cea36eca21e7d903d96cc5650e82de63ce1aca7d1084df5bd11558",
+   "rule": 9,
+   "source": "W1-BPHS-Sharma-1999",
+   "variant": "sharma-1999",
+   "verifier": "Project Owner",
+   "version": 2,
+   "witness_sha256": "3c63c1a22d5fec46624dd0f865e4cf35c2ac63e61b84485622f81b4a8175c3af"
+  },
+  {
+   "ai_assistance": "none",
+   "confirmations": [
+    "8aa80a55c1f018526d8cbcc6792e3707e5e6e3f7f233ba092092a32a8fe3f066",
+    "1b80fd0c6ce9bddd642545da1505e106b820fde9ec6fbc5688531c4a11180620",
+    "2ebbbbb07480a2ad1dd09f33e69a111bc10f83a14187d17b73dbc7d9a0e879a8",
+    "d9c5a65c9c08a7cb386320b9e866abc36f5136e9f2fb5c60c065ae2fca48b6ba"
+   ],
+   "decision": "ADR-0136",
+   "locator": "chapter 25, verse 112, page 136",
+   "method": "human_review_attestation",
+   "reviewed": [
+    "statement",
+    "locator",
+    "condition",
+    "domain",
+    "polarity",
+    "machine_reading",
+    "edition_differences"
+   ],
+   "reviewed_record": "352902e1d73d8b39e41b3d4f67d272a3fe1112bf64faa0246f3329870ff521f3",
+   "rule": 9,
+   "source": "W2-BPHS-Jha-1982",
+   "variant": "jha-1982",
+   "verifier": "Project Owner",
+   "version": 2,
+   "witness_sha256": "60f2407c3e924b3052ff2f92f912ad6c1c859eb9e9b9de9550d59664e4f8f54e"
+  },
+  {
+   "ai_assistance": "none",
+   "confirmations": [
+    "8aa80a55c1f018526d8cbcc6792e3707e5e6e3f7f233ba092092a32a8fe3f066",
+    "1b80fd0c6ce9bddd642545da1505e106b820fde9ec6fbc5688531c4a11180620",
+    "2ebbbbb07480a2ad1dd09f33e69a111bc10f83a14187d17b73dbc7d9a0e879a8",
+    "d9c5a65c9c08a7cb386320b9e866abc36f5136e9f2fb5c60c065ae2fca48b6ba"
+   ],
+   "decision": "ADR-0136",
+   "locator": "chapter 26, verse 113, page 326",
+   "method": "human_review_attestation",
+   "reviewed": [
+    "statement",
+    "locator",
+    "condition",
+    "domain",
+    "polarity",
+    "machine_reading",
+    "edition_differences"
+   ],
+   "reviewed_record": "385e57a83a9dc47e8424163fc88837dc2514858ff1f1b2bc5537e2762719c9e5",
+   "rule": 10,
+   "source": "W1-BPHS-Sharma-1999",
+   "variant": "sharma-1999",
+   "verifier": "Project Owner",
+   "version": 2,
+   "witness_sha256": "3c63c1a22d5fec46624dd0f865e4cf35c2ac63e61b84485622f81b4a8175c3af"
+  },
+  {
+   "ai_assistance": "none",
+   "confirmations": [
+    "8aa80a55c1f018526d8cbcc6792e3707e5e6e3f7f233ba092092a32a8fe3f066",
+    "1b80fd0c6ce9bddd642545da1505e106b820fde9ec6fbc5688531c4a11180620",
+    "2ebbbbb07480a2ad1dd09f33e69a111bc10f83a14187d17b73dbc7d9a0e879a8",
+    "d9c5a65c9c08a7cb386320b9e866abc36f5136e9f2fb5c60c065ae2fca48b6ba"
+   ],
+   "decision": "ADR-0136",
+   "locator": "chapter 25, verse 113, page 136",
+   "method": "human_review_attestation",
+   "reviewed": [
+    "statement",
+    "locator",
+    "condition",
+    "domain",
+    "polarity",
+    "machine_reading",
+    "edition_differences"
+   ],
+   "reviewed_record": "f1441b778bb1668b97a04c79198e0eb16adc50d416980c610e0d39dc568e4a3f",
+   "rule": 10,
+   "source": "W2-BPHS-Jha-1982",
+   "variant": "jha-1982",
+   "verifier": "Project Owner",
+   "version": 2,
+   "witness_sha256": "60f2407c3e924b3052ff2f92f912ad6c1c859eb9e9b9de9550d59664e4f8f54e"
+  }
+ ],
+ "confirmations": [
+  {
+   "id": "s2-exchange",
+   "sha256": "8aa80a55c1f018526d8cbcc6792e3707e5e6e3f7f233ba092092a32a8fe3f066",
+   "text": "Owner's initial statement:\n\"yes correctly captured\"\n\nCEO's subsequent question:\n\"Have you independently checked verses 109\u2013113 in both the Sharma and Jha editions, and do you agree with all twelve rule variants, including their conditions, polarity, interpretation and edition differences, without any omissions or discrepancies?\"\n\nOwner's exact response:\n\"yes\""
+  },
+  {
+   "id": "P1",
+   "sha256": "1b80fd0c6ce9bddd642545da1505e106b820fde9ec6fbc5688531c4a11180620",
+   "text": "P1: Independent review confirmed for all twelve variants, including locators, domain, conditions, polarity, interpretation and machine-reading conventions. No AI assistance was used during source reading."
+  },
+  {
+   "id": "P2",
+   "sha256": "2ebbbbb07480a2ad1dd09f33e69a111bc10f83a14187d17b73dbc7d9a0e879a8",
+   "text": "P2: Approve independently checked source fidelity and attribution through the expressly ratified human-review attestation. Applicability remains not assessed; measured performance remains absent."
+  },
+  {
+   "id": "P3",
+   "sha256": "d9c5a65c9c08a7cb386320b9e866abc36f5136e9f2fb5c60c065ae2fca48b6ba",
+   "text": "P3: I did not produce an independent transcription. Authorize the CEO-recommended human-review attestation as a distinct verification mechanism, bound to the exact reviewed records, source references and my actual confirmations. Do not manufacture transcription evidence. Preserve the existing transcription mechanism and its gates."
+  }
+ ],
+ "decision": "ADR-0136",
+ "schema": "ace-human-review-attestation-v1"
+}

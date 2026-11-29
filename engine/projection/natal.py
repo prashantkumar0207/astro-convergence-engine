@@ -4,6 +4,8 @@ An untimed natal evidence item has exactly one correct form for its chart and it
 the entity chart's recorded birth input is run through the certified kernel (engine.calculations.calculate under
 PARASHARI_LAHIRI, then PARASHARI_HOUSE_LORD_V1), the published synthetic Parashari rule's conditions are evaluated on
 that chart, and the rule must fire. A rule that does not fire is not evidence of its opposite, and no item is made.
+The rule is a published synthetic Parashari rule, or one of the twelve version-2 records of RUL 5 to 10 that ADR-0136
+admits from the verified publication, each bound by a human-review attestation (rule_registry.for_evidence).
 
 - verify_natal_item() is the store's natal verifier: on every persist and every checked read of an untimed item, it
   rebuilds the expected item from the entity chart and refuses any difference. Forged facts, chart context, polarity,
@@ -12,10 +14,10 @@ that chart, and the rule must fire. A rule that does not fire is not evidence of
 - project() turns one verified, fired application record into evidence, only if the record's chart is the kernel's
   recomputation of the entity chart's recorded birth input: a substituted chart is refused.
 
-The timing is always UntimedNatal(NATAL_PLACEMENT): no date, window or label is ever produced. No genuine rule is
-projected (`rule_version()` and `application.admit` both refuse one; ADR-0132 s4): ADR-0135 activates ADR-0133 D2 for
-synthetic application only, never for evidence. Nothing here
-predicts, scores or computes confidence, and every chart is synthetic.
+The timing is always UntimedNatal(NATAL_PLACEMENT): no date, window or label is ever produced. No other genuine rule is
+projected: `rule_version()` refuses every other one, and so do `application.admit` and `application.admit_verified`
+(ADR-0132 s4; ADR-0136 s9.3 D2). The citation-only records ADR-0135 activates stay synthetic-application only. Nothing
+here predicts, scores or computes confidence, and every chart is synthetic.
 """
 
 from __future__ import annotations
@@ -99,16 +101,20 @@ def natal_context(evaluations: tuple) -> ChartContext:
 
 def expected_item(entity: EntityId, chart: ChartReference, candidate: ChartCandidate, rule: RuleReference) -> EvidenceItem:
     """The one untimed item the certified kernel and the published rule give for this chart. Refused when the rule is
-    not a published synthetic Parashari rule, or does not fire on the chart."""
+    neither a published synthetic Parashari rule nor an admitted verified one, or does not fire on the chart."""
 
-    registry = rule_registry.pinned()
+    registry = rule_registry.for_evidence(rule.rule, rule.version, rule.variant)
     try:
         published = registry.lookup(rule.rule, rule.version, rule.variant)
         version = registry.rule_version(rule.rule, rule.version, rule.variant)
     except rule_registry.RegistryError as exc:
-        raise ProjectionError(f"{rule.rule} v{rule.version} {rule.variant!r} is not a published synthetic rule: {exc}") from exc
+        raise ProjectionError(f"{rule.rule} v{rule.version} {rule.variant!r} is not a published synthetic rule or an "
+                              f"admitted verified rule: {exc}") from exc
     try:
-        application.admit(published)
+        if published.synthetic is True:
+            application.admit(published)
+        else:
+            application.admit_verified(published, registry)
         facts = kernel_chart(candidate).chart()
         evaluations = tuple(evaluate(condition, facts)
                             for condition in (published.condition, *published.activation_conditions))

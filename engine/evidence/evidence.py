@@ -116,6 +116,21 @@ def _member(name: str, value, enum) -> None:
         raise EvidenceModelError(f"{name} must be a {enum.__name__}")
 
 
+#: The one provenance a genuine rule version may carry, with its synthetic marking false: the verified publication's
+#: (ADR-0136 s9.3 D2, P4(a)). The rule registry admits exactly twelve such versions; the data class stays synthetic.
+GENUINE_RULE_PROVENANCE_SCHEMA = "ace-rule-snapshot-v2"
+
+
+def require_structural_reference(spec) -> None:
+    """A rule version is a synthetic structural reference, or, with its synthetic marking false, a genuine rule version
+    under the verified publication's provenance (ADR-0136 s9.3 D2). Nothing else."""
+
+    if spec.synthetic_reference is not True and (spec.synthetic_reference is not False or
+                                                 spec.provenance.schema_version != GENUINE_RULE_PROVENANCE_SCHEMA):
+        raise EvidenceModelError("rule versions are synthetic structural references only; real rules need their own "
+                                 "authorization (ADR-0119 D1, AC3; ADR-0120 D1)")
+
+
 @dataclass(frozen=True, slots=True)
 class RuleSpec:
     """What is registered for one rule version. No rule text, condition or application logic is admitted."""
@@ -140,9 +155,7 @@ class RuleSpec:
         if not isinstance(self.provenance, RecordProvenance):
             raise EvidenceModelError("a rule version records its provenance")
         _synthetic(self.data_class)
-        if self.synthetic_reference is not True:
-            raise EvidenceModelError("rule versions are synthetic structural references only; real rules need their own "
-                                     "authorization (ADR-0119 D1, AC3; ADR-0120 D1)")
+        require_structural_reference(self)
 
 
 @dataclass(frozen=True, slots=True)

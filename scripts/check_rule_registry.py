@@ -9,6 +9,7 @@ It fails when:
       (scripts/author_rule_registry.py) produces from the committed source, so nothing is hand-edited;
   G3  against the base commit's registry: the allocation history is not an unchanged prefix (a number
       dropped, reused or rebound), or a version or variant published there is rewritten or withdrawn.
+Each applies to the verified publication and its attestations too (ADR-0136 E1), once they exist.
 
   python scripts/check_rule_registry.py --base HEAD^1
   python scripts/check_rule_registry.py --dir DIR --pin SHA --previous-history F --previous-snapshot F [--previous-sourced SOURCED_F]
@@ -49,6 +50,16 @@ def check_load(directory: Path, pin: str) -> list[str]:
                                    registry.SOURCED_MANIFEST_NAME)
         except registry.RegistryError as exc:
             return [f"G1 sourced publication: {exc}"]
+    if (directory / registry.VERIFIED_MANIFEST_NAME).exists():
+        try:
+            attestations = registry.load_attestations(directory / registry.ATTESTATIONS_NAME,
+                                                      registry.ATTESTATIONS_SHA256)
+            published = registry.load_registry(directory, registry.VERIFIED_PINNED_SNAPSHOT_SHA256,
+                                               registry.VERIFIED_MANIFEST_NAME, attestations)
+            registry.require_verified_history(published, registry.load_registry(
+                directory, registry.SOURCED_PINNED_SNAPSHOT_SHA256, registry.SOURCED_MANIFEST_NAME))
+        except registry.RegistryError as exc:
+            return [f"G1 verified publication: {exc}"]
     return []
 
 
@@ -64,11 +75,21 @@ def check_authored(directory: Path) -> list[str]:
         if not path.exists() or path.read_bytes() != expected:
             errors.append(f"G2 {name} is not exactly what the authoring process produces; it was edited by hand or "
                           f"allocated outside the process")
+    if (directory / author.VERIFIED_SOURCE_NAME).exists():
+        try:
+            verified = author.build_verified(directory)
+        except SystemExit as exc:
+            return errors + [f"G2 the authoring process refuses the committed verified source: {exc}"]
+        for name, expected in zip((author.VERIFIED_SNAPSHOT_NAME, registry.VERIFIED_MANIFEST_NAME,
+                                   registry.ATTESTATIONS_NAME), verified):
+            path = directory / name
+            if not path.exists() or path.read_bytes() != expected:
+                errors.append(f"G2 {name} is not exactly what the authoring process produces; it was edited by hand")
     return errors
 
 
 def check_against(previous_history: dict, previous_snapshot: dict, directory: Path,
-                  previous_sourced: dict | None = None) -> list[str]:
+                  previous_sourced: dict | None = None, previous_verified: dict | None = None) -> list[str]:
     errors = []
     current = json.loads((directory / registry.HISTORY_NAME).read_bytes())["allocations"]
     before = previous_history["allocations"]
@@ -97,6 +118,17 @@ def check_against(previous_history: dict, previous_snapshot: dict, directory: Pa
                 errors.append(f"G3 sourced RUL {item['rule']} v{item['version']} was withdrawn")
             elif published_sourced[identity] != item["content_hash"]:
                 errors.append(f"G3 sourced RUL {item['rule']} v{item['version']} was rewritten")
+    if previous_verified is not None:
+        path = directory / author.VERIFIED_SNAPSHOT_NAME
+        current_verified = json.loads(path.read_bytes()) if path.exists() else {"rules": []}
+        published_verified = {(item["rule"], item["version"], item["variant"]): item["content_hash"]
+                              for item in current_verified["rules"]}
+        for item in previous_verified["rules"]:
+            identity = (item["rule"], item["version"], item["variant"])
+            if identity not in published_verified:
+                errors.append(f"G3 verified RUL {item['rule']} v{item['version']} was withdrawn")
+            elif published_verified[identity] != item["content_hash"]:
+                errors.append(f"G3 verified RUL {item['rule']} v{item['version']} was rewritten")
     return errors
 
 
@@ -128,7 +160,8 @@ def main(argv: list[str]) -> int:
             elif history is None or snapshot is None:
                 errors.append(f"G3 the base {base} has a partial registry; refusing to compare")
             else:
-                errors += check_against(history, snapshot, directory, _at(base, author.SOURCED_SNAPSHOT_NAME))
+                errors += check_against(history, snapshot, directory, _at(base, author.SOURCED_SNAPSHOT_NAME),
+                                        _at(base, author.VERIFIED_SNAPSHOT_NAME))
                 note = f"; append-only against {base}"
     else:
         errors.append("G3 no base given: pass --base REF, or --previous-history and --previous-snapshot")
