@@ -1,4 +1,4 @@
-"""Closed condition evaluation (ADR-0133 I2; PROPOSED).
+"""Closed condition evaluation (ADR-0133 I2; ACCEPTED).
 
 A rule's condition is data (engine/evidence/rule_registry.py, Condition). This module answers it for one chart, and
 only for the kinds whose every input is a certified PARASHARI_HOUSE_LORD_V1 fact:

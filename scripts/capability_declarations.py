@@ -600,6 +600,7 @@ ARTIFACT_DECLARATIONS = {
                  _fn("engine.interpretation.application.admit_sourced", "AA_sourced_rule_application"),
                  _fn("engine.interpretation.application.require_activated_snapshot", "AA_sourced_rule_application"),
                  _fn("engine.interpretation.application.require_activated_record", "AA_sourced_rule_application"),
+                 _fn("engine.interpretation.application.require_complete_activation", "AA_sourced_rule_application"),
                  _fn("engine.interpretation.application.is_sourced", "AA_sourced_rule_application"),
                  _fn("engine.interpretation.explanation.render", "AA_sourced_rule_application"),
                  _fn("engine.interpretation.explanation.render_application", "AA_sourced_rule_application")),

@@ -4571,8 +4571,12 @@ def gate_aa_sourced_rule_application():
     refuses("a synthetic rule through the sourced entry point", lambda: interpretation.apply_sourced(
         chart, RuleId.from_number(1), 1), "not published by the sourced publication")
     item = sourced.lookup(rules[5], 1, "sharma-1999")
+    other_variant = sourced.lookup(rules[5], 1, "jha-1982")
+    partial = rule_registry.RuleRegistry((item,), interpretation.ACTIVATED_SOURCED_SNAPSHOT, sourced.sources())
+    refuses("a registry holding one unchanged activated variant of a rule version, not both",
+            lambda: interpretation.apply_sourced_from(chart, partial, rules[5], 1), "carries every activated variant")
     rewritten = _aa_forged(item, sourced.sources(), statement="A rewritten reading of verse 109.")
-    rewritten_registry = rule_registry.RuleRegistry((rewritten,), interpretation.ACTIVATED_SOURCED_SNAPSHOT,
+    rewritten_registry = rule_registry.RuleRegistry((other_variant, rewritten), interpretation.ACTIVATED_SOURCED_SNAPSHOT,
                                                     sourced.sources())
     refuses("a rewritten record under the activated publication", lambda: interpretation.apply_sourced_from(
         chart, rewritten_registry, rules[5], 1), "not one of the twelve records")
@@ -4587,7 +4591,7 @@ def gate_aa_sourced_rule_application():
         chart, other_snapshot, rules[5], 1), "only from the publication ADR-0135 activates")
     tampered = _aa_forged(item, sourced.sources())
     object.__setattr__(tampered, "statement", "A statement changed after publication.")
-    tampered_registry = rule_registry.RuleRegistry((tampered,), interpretation.ACTIVATED_SOURCED_SNAPSHOT,
+    tampered_registry = rule_registry.RuleRegistry((other_variant, tampered), interpretation.ACTIVATED_SOURCED_SNAPSHOT,
                                                    sourced.sources())
     refuses("an activated record whose content was changed after publication", lambda: interpretation.apply_sourced_from(
         chart, tampered_registry, rules[5], 1), "does not match its content hash")
@@ -4633,6 +4637,9 @@ def gate_aa_sourced_rule_application():
     weakened("a rewritten record is applied without require_activated_record", interpretation,
              "require_activated_record", lambda entry: None, lambda: bool(interpretation.apply_sourced_from(
                  chart, rewritten_registry, rules[5], 1).records))
+    weakened("an application missing an activated variant is returned without require_complete_activation",
+             interpretation, "require_complete_activation", lambda rule, version, entries: None,
+             lambda: len(interpretation.apply_sourced_from(chart, partial, rules[5], 1).records) == 1)
     weakened("a record changed after publication is applied without require_content", interpretation,
              "require_content", lambda entry: None, lambda: bool(interpretation.apply_sourced_from(
                  chart, tampered_registry, rules[5], 1).records))

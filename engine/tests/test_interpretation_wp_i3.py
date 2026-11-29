@@ -68,6 +68,14 @@ def test_sourced_rules_stay_out_of_the_synthetic_path_and_out_of_evidence():
         application.apply_sourced(chart, RuleId.from_number(1), 1)
 
 
+def test_a_registry_missing_an_activated_variant_gives_no_application():
+    sourced = rule_registry.sourced()
+    partial = rule_registry.RuleRegistry((sourced.lookup(RuleId.from_number(5), 1, "sharma-1999"),),
+                                         application.ACTIVATED_SOURCED_SNAPSHOT, sourced.sources())
+    with pytest.raises(application.ApplicationError, match="carries every activated variant"):
+        application.apply_sourced_from(_chart(1, 1), partial, RuleId.from_number(5), 1)
+
+
 def test_a_sourced_record_claiming_independent_verification_is_refused():
     chart = _chart(1, 1)
     record = application.apply_sourced(chart, RuleId.from_number(5), 1).records[1]
@@ -84,4 +92,4 @@ def test_gate_aa_passes_with_its_refusals_and_controls():
     import certify_evidence_foundations
 
     result = certify_evidence_foundations.gate_aa_sourced_rule_application()
-    assert (result["refusals_verified"], result["legitimate_reads_preserved"], result["controls_rejected"]) == (16, 5, 6)
+    assert (result["refusals_verified"], result["legitimate_reads_preserved"], result["controls_rejected"]) == (17, 5, 7)

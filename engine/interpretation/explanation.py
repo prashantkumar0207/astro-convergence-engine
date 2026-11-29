@@ -1,11 +1,12 @@
-"""Deterministic explanation of an application record (ADR-0133 I5; Q8 s7; H5 s3; PROPOSED).
+"""Deterministic explanation of an application record (ADR-0133 I5; Q8 s7; H5 s3; ADR-0135; ACCEPTED).
 
 render() takes a record and the chart it came from, and nothing else. There is no text input of any kind: the chart
 is numbers only and is identified by its origin digest, so no caller or generated text can add a rule, generalise one,
 change a calculated value or make a claim (CEO HOLD H1). The record is verified first (application.verify): its content
 hash, the published rule it names, the chart's origin, and every evaluation recomputed from that chart (CEO HOLD H2).
-Every sentence is then built from the verified record, the chart's certified facts and the evidence-pinned registry,
-from fixed templates.
+Every sentence is then built from the verified record, the chart's certified facts and the registry that published the
+rule (the evidence-pinned registry, or the sourced publication ADR-0135 activates), from fixed templates. A sourced
+rule's explanation also states its source and that no human has verified it (S2-3 is unmet).
 
 The fixed closing sentence states what the record is not: a prediction, a timing, a confidence or a measured
 performance. There is no LLM client and no network access here.

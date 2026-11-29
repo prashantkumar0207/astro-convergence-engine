@@ -1,4 +1,4 @@
-"""Synthetic rule application (ADR-0133 I3, I4, I6, I7, I8, I9; PROPOSED).
+"""Synthetic rule application (ADR-0133 I3, I4, I6, I7, I8, I9; ADR-0135; both ACCEPTED).
 
 `apply_rule()` applies every published variant of one rule version, from the evidence-pinned registry, to one
 synthetic chart. Each variant gives exactly one record, fired or not fired, and none is chosen over another (H5 s2,
@@ -6,9 +6,9 @@ s7). When the variants state different polarities, the application says so and k
 
 A rule fires when its condition and every one of its activation conditions hold (H5 s2).
 
-Refused, fail closed, each by one named check:
+`apply_rule()` refuses, fail closed, each by one named check:
 - a rule version the evidence-pinned registry does not publish. Every genuine rule is in that case: genuine rules are
-  published separately, for citation only (ADR-0132 s4), and ADR-0133 D2 is not active;
+  published separately, for citation only (ADR-0132 s4), and ADR-0133 D2 is active only through `apply_sourced()`;
 - a genuine rule, however it arrives (`require_synthetic`; ADR-0132 s4);
 - a rule of another school (`require_school`): this package applies Parashari rules only (ADR-0133 I8);
 - a rule whose content does not match its content hash (`require_content`);
@@ -23,6 +23,8 @@ recomputed from that origin by PARASHARI_HOUSE_LORD_V1, never taken from the cal
 applies exactly the twelve published records of RUL 5 to 10 that ACTIVATED_SOURCED_RECORDS names, by RUL, version, variant
 and content hash, from the sourced publication pinned at ACTIVATED_SOURCED_SNAPSHOT, to synthetic charts. Their claim
 states stay as published, and nothing is persisted or projected into evidence (`rule_version()` still refuses them).
+An application carries every activated variant of its rule version, by ADR-0135's list and never by the registry's
+(`require_complete_activation`; S5). S2-3 is unmet: no human has verified any of the twelve.
 
 A record carries no event class, timing, window, issuance, confidence or performance field (I6). It is held in memory
 and never persisted, and it is not an evidence item (ADR-0133 D6). Its content hash covers every other field (I9).
@@ -275,6 +277,19 @@ def require_activated_record(item: rule_registry.RegistryRule) -> None:
                                f"records ADR-0135 activates (RUL, version, variant and content hash)")
 
 
+def require_complete_activation(rule: RuleId, version: int, items: tuple) -> None:
+    """An application of an activated rule version carries every variant ADR-0135 activates for it, once each, in order
+    (S5). The expected variants come from ACTIVATED_SOURCED_RECORDS, never from the registry supplied, so a registry
+    holding only some of the activated records gives no application."""
+
+    expected = tuple(sorted(variant for number, published, variant, _hash in ACTIVATED_SOURCED_RECORDS
+                            if (number, published) == (rule.number, version)))
+    supplied = tuple(item.variant for item in items)
+    if supplied != expected:
+        raise ApplicationError(f"an application of {rule} version {version} carries every activated variant, {expected}; "
+                               f"the registry supplied gives {supplied}")
+
+
 def admit_sourced(item: rule_registry.RegistryRule, registry: rule_registry.RuleRegistry) -> None:
     """Every check an activated sourced record must pass before it is applied (ADR-0135 S1)."""
 
@@ -340,8 +355,9 @@ def apply_rule(chart: SyntheticChart, rule: RuleId, version: int) -> Application
 
 def apply_sourced_from(chart: SyntheticChart, registry: rule_registry.RuleRegistry, rule: RuleId,
                        version: int) -> Application:
-    """Apply every published variant of one activated sourced rule version from the given registry. apply_sourced() is
-    the entry point: it passes only the sourced publication."""
+    """Apply every activated variant of one activated sourced rule version, read from the given registry. Each record
+    is admitted (admit_sourced), and the variants must be exactly those ADR-0135 activates for the version
+    (require_complete_activation). apply_sourced() is the entry point: it passes only the sourced publication."""
 
     if type(chart) is not SyntheticChart:
         raise ApplicationError("rules are applied only to a SyntheticChart (ADR-0133 I7; ADR-0135 S3)")
@@ -353,6 +369,7 @@ def apply_sourced_from(chart: SyntheticChart, registry: rule_registry.RuleRegist
         raise ApplicationError(f"{rule} version {version} is not published by the sourced publication: {exc}") from exc
     for item in items:
         admit_sourced(item, registry)
+    require_complete_activation(rule, version, items)
     records = tuple(_record(item, registry, chart) for item in items)
     return Application(rule=rule.value, version=version, records=records,
                        variants_disagree=len({record.declared_polarity for record in records}) > 1)

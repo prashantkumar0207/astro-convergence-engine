@@ -1,5 +1,5 @@
 """
-House lordship and whole-sign placement (PARASHARI_HOUSE_LORD_V1, ADR-0133 D3, D5; PROPOSED).
+House lordship and whole-sign placement (PARASHARI_HOUSE_LORD_V1, ADR-0133 D3, D5; ACCEPTED).
 
 For a natal D1 chart under the PARASHARI_LAHIRI profile this module gives, for each of the twelve houses, the
 house's sign, its lord, and the sign and house the lord occupies; and, for each of the nine grahas, the sign and
