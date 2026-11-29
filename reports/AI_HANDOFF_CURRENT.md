@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | INDEX ONLY - navigation aid, not evidence. See "What this file is" below. |
-| Version | 9.71.0 |
+| Version | 9.72.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-11-29 (`ADR-0136` PROPOSED: S2-3 closure and WP-I4; worksheet 0.2.0; owner packet open.) |
+| Last updated | 2026-11-29 (`ADR-0136` ACCEPTED as amended; WP-I4 in PR #73; S2-3 recorded met for the twelve records.) |
 | Review cadence | Regenerate at the start of a session if stale; not load-bearing if it isn't. |
 
 # AI handoff: current state index
@@ -68,6 +68,19 @@ python scripts/check_adr_numbering.py             # highest issued ADR number
 - `CLAUDE.md` and `.claude/rules/*.md` - operating rules for an AI collaborator in this repository.
 
 ## Task handoff log (Claude -> ChatGPT, most recent first)
+
+### 2026-11-29 - WP-I4 (`ADR-0136`) in PR #73; S2-3 recorded met for the twelve records
+
+- **PR #72:** merged at `55fb186` (parents `36aaadc`, `5007e4f`) after the CEO PASS at `5007e4f`; post-merge CI `46283876710` passed.
+- **`ADR-0136`:** the owner's decisions P1 to P8 quoted in s8; s9 amends the design and E1 to E12 for the human-review attestation
+  before any code (`980933d`); s10 records S2-3 met for the twelve records after E1 to E12 were demonstrated.
+- **WP-I4 (`3b2d8d6`):** the verified publication (version 1 byte for byte; version 2 with independently checked claims), one
+  attestation per version 2, admission of exactly those twelve into untimed natal evidence on synthetic charts, gate AB (41/8/12, 1,728
+  projection checks). Gates A to AA byte-identical; mutation audit 32 of 32 caught; pytest 2463 passed, 0 skipped; CI
+  `46289071591` 4/4.
+- **Not done:** no real data, prediction, confidence, measured performance or production activation; P8 deferred; the version-1
+  records' WP-I3 explanation sentence (S2-3 unmet) unchanged, for the owner.
+- **Next:** the CEO audit of PR #73, then the owner's merge decision.
 
 ### 2026-11-29 - `ADR-0136` PROPOSED: S2-3 closure and WP-I4; the worksheet partly completed
 

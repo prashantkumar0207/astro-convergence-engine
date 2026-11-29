@@ -3,8 +3,8 @@ Document status header - keep current on every edit.
 -->
 | Field | Value |
 |---|---|
-| Status | **COMPLETED from the owner's recorded confirmations only: the s5.1 exchange and the owner's P1 (`ADR-0136` s8).** Verifier details the owner did not supply read "Not recorded" (P6). S2-3 is recorded met only in `ADR-0136` s10, once its amended requirements are demonstrated; until then it is UNMET. |
-| Version | 0.3.0 |
+| Status | **COMPLETED from the owner's recorded confirmations only: the s5.1 exchange and the owner's P1 (`ADR-0136` s8).** Verifier details the owner did not supply read "Not recorded" (P6). **S2-3 is recorded met for these twelve records in `ADR-0136` s10**, by human-review attestation, after its amended requirements were demonstrated. |
+| Version | 0.4.0 |
 | Owner | Project Owner (`ADR-0051` D4) |
 | Last updated | 2026-11-29 |
 | Review cadence | On each verifier entry, and on any change to a witness, a locator or a sourced record |
@@ -296,6 +296,7 @@ its RUL, version, variant and content hash; `ADR-0135` s3 lists the same twelve.
 
 | Version | Date | Change |
 |---|---|---|
+| 0.4.0 | 2026-11-29 | Status: S2-3 recorded met in `ADR-0136` s10. No entry changed. |
 | 0.3.0 | 2026-11-29 | Completed from the owner's P1 and P3 (`ADR-0136` s8): T and s4.6 marked A‡; AI assistance none; no transcription made. Other unrecorded details stay "Not recorded" (P6). |
 | 0.2.0 | 2026-11-29 | Partly completed from the owner's recorded confirmation (s5.1) only: C, P, I, verse 109 and the edition checks marked A†; T and s4.6 marked NC; unrecorded verifier details marked as such. |
 | 0.1.0 | 2026-11-29 | Prepared, unfilled, on the owner's instruction after WP-I3 closed (PR #71). |
