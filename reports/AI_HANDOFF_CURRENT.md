@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | INDEX ONLY - navigation aid, not evidence. See "What this file is" below. |
-| Version | 9.70.0 |
+| Version | 9.71.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-11-29 (WP-I3 closed at `36aaadc`; S2-3 verification worksheet prepared, unfilled.) |
+| Last updated | 2026-11-29 (`ADR-0136` PROPOSED: S2-3 closure and WP-I4; worksheet 0.2.0; owner packet open.) |
 | Review cadence | Regenerate at the start of a session if stale; not load-bearing if it isn't. |
 
 # AI handoff: current state index
@@ -68,6 +68,18 @@ python scripts/check_adr_numbering.py             # highest issued ADR number
 - `CLAUDE.md` and `.claude/rules/*.md` - operating rules for an AI collaborator in this repository.
 
 ## Task handoff log (Claude -> ChatGPT, most recent first)
+
+### 2026-11-29 - `ADR-0136` PROPOSED: S2-3 closure and WP-I4; the worksheet partly completed
+
+- **Recorded:** the owner's S2-3 exchange, verbatim as the CEO recorded it (worksheet s5.1; `ADR-0136` s2). The worksheet (0.2.0)
+  marks C, P, I, verse 109 and the edition checks A† (by that general confirmation) and the locator check T and the machine reading
+  NC (not separately confirmed); every unrecorded verifier detail reads "Not recorded".
+- **`ADR-0136` (PROPOSED):** s2 maps the confirmation against S2-3 and the registry's `Verification` requirements; s3 proposes S2-3
+  closure for the twelve records only; s4 the WP-I4 design (a third, verified publication with version-2 records and one
+  `Verification` each; the `e5a9bfbc` publication and gate AA unchanged); s5 criteria E1 to E12; s6 the owner packet P1 to P8.
+- **Not done:** S2-3 UNMET; no `Verification`, claim-state change or transcription record; no WP-I4 code; PR #72 not merged (owner
+  authorization pending); no real data, prediction, confidence or production use.
+- **Next:** the CEO audit of this draft PR; the owner's P1 to P8 and the PR #72 merge decision.
 
 ### 2026-11-29 - WP-I3 closed; S2-3 verification worksheet prepared
 
