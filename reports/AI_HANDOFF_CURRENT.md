@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | INDEX ONLY - navigation aid, not evidence. See "What this file is" below. |
-| Version | 9.69.0 |
+| Version | 9.70.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-11-28 (WP-I2 closed at `dd102b5`; `ADR-0135` WP-I3 in a draft PR.) |
+| Last updated | 2026-11-29 (WP-I3 closed at `36aaadc`; S2-3 verification worksheet prepared, unfilled.) |
 | Review cadence | Regenerate at the start of a session if stale; not load-bearing if it isn't. |
 
 # AI handoff: current state index
@@ -68,6 +68,19 @@ python scripts/check_adr_numbering.py             # highest issued ADR number
 - `CLAUDE.md` and `.claude/rules/*.md` - operating rules for an AI collaborator in this repository.
 
 ## Task handoff log (Claude -> ChatGPT, most recent first)
+
+### 2026-11-29 - WP-I3 closed; S2-3 verification worksheet prepared
+
+- **WP-I3 (PR #71):** merged normally at `36aaadc4c2413df69712309ac77d08adc89d086b` (parents `dd102b5`, `5dfaa53`) after the CEO PASS at `5dfaa53`
+  (following the S5 finding at `531ce9b`: `apply_sourced_from` now takes variant completeness from `ACTIVATED_SOURCED_RECORDS`).
+  Post-merge CI `46275558162`: all four jobs passed. Gate AA (17/5/7) on `main`.
+- **S2-3 worksheet:** `docs/INTERPRETATION_S2_3_VERIFICATION_WORKSHEET.md`, generated from the pinned sourced publication
+  (`e5a9bfbc`): both witnesses by SHA-256, every locator with its PDF page, the twelve statements, conditions, polarities and
+  content hashes, both effects of verse 109, the edition differences, and blank T/C/P/I checks and a verifier record. Where to
+  obtain the two files was given to the owner outside the repository.
+- **Not done:** S2-3 UNMET and not claimed; no rule changed; no genuine-rule evidence projection; no real data, prediction,
+  confidence or production use; WP-I1, WP-I2 and WP-I3 not reopened.
+- **Next:** the CEO audit of this draft PR; the owner's reading and worksheet entries; then the S2-3 decision.
 
 ### 2026-11-28 - WP-I2 closed; WP-I3 (`ADR-0135`) in a draft PR
 
