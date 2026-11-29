@@ -3,8 +3,8 @@ Document status header - keep current on every edit.
 -->
 | Field | Value |
 |---|---|
-| Status | **OPEN. Prepared for the verifier; not yet filled in. S2-3 is UNMET, and completing this worksheet does not by itself meet it.** |
-| Version | 0.1.0 |
+| Status | **PARTLY COMPLETED, from the owner's recorded confirmation of 2026-11-29 (s5.1) only.** Two checks are not separately confirmed (s4, T; s4.6), and several verifier details are not recorded (s5). S2-3 is UNMET until the owner decides it (`ADR-0136`, PROPOSED). |
+| Version | 0.2.0 |
 | Owner | Project Owner (`ADR-0051` D4) |
 | Last updated | 2026-11-29 |
 | Review cadence | On each verifier entry, and on any change to a witness, a locator or a sourced record |
@@ -72,6 +72,10 @@ All twelve records have the same machine reading (`ADR-0133` D3; `PARASHARI_HOUS
 Mark each cell **A** (agree), **D** (disagree) or **U** (unsure), and explain every D or U in the notes below the
 table.
 
+As filled in on 2026-11-29: **A†** means agreed by the owner's recorded general confirmation (s5.1), entered by Claude from
+that record, not a cell-by-cell entry by the verifier. **NC** means not separately confirmed: the confirmation does not
+name that check, so nothing is inferred for it.
+
 - **T, transcription and locator:** at this locator in this witness, the verse with this number is the one on the
   10th lord in the stated house, and the edition, chapter, verse and page are right.
 - **C, condition:** the verse's condition is the 10th lord placed in that house, with no further condition that the
@@ -91,22 +95,22 @@ table.
 
 | Check | RUL 5 W1 | RUL 5 W2 | RUL 6 W1 | RUL 6 W2 |
 |---|---|---|---|---|
-| T |   |   |   |   |
-| C |   |   |   |   |
-| P |   |   |   |   |
-| I |   |   |   |   |
+| T | NC | NC | NC | NC |
+| C | A† | A† | A† | A† |
+| P | A† | A† | A† | A† |
+| I | A† | A† | A† | A† |
 
 Verse 109 states two effects, and ACE keeps both as separate single-polarity rules that fire together on the same placement: RUL 5 (`positive`, later-life prosperity) and RUL 6 (`negative`, childhood illness). Also check:
 
 | Verse 109 check | W1 | W2 |
 |---|---|---|
-| The verse states both a favourable effect, for later life, and illness in childhood | | |
-| Splitting it into one positive and one negative rule, each with its life-stage qualifier, is a fair reading | | |
-| The first part differs between the editions as recorded (W1: learning, fame, wealth and poetry; W2: learning and good qualities), and the rest of the verse agrees | | |
+| The verse states both a favourable effect, for later life, and illness in childhood | A† | A† |
+| Splitting it into one positive and one negative rule, each with its life-stage qualifier, is a fair reading | A† | A† |
+| The first part differs between the editions as recorded (W1: learning, fame, wealth and poetry; W2: learning and good qualities), and the rest of the verse agrees | A† | A† |
 
 Notes on verse 109:
 
-> (verifier's notes)
+> No omissions or discrepancies reported (s5.1). T is not separately confirmed: the confirmation covers the verses in both editions, the conditions, polarity, interpretation and edition differences, and does not name the locator or the page.
 
 ### 4.2 Verse 110: the 10th lord in the 2nd house (RUL 7)
 
@@ -117,20 +121,20 @@ Notes on verse 109:
 
 | Check | RUL 7 W1 | RUL 7 W2 |
 |---|---|---|
-| T |   |   |
-| C |   |   |
-| P |   |   |
-| I |   |   |
+| T | NC | NC |
+| C | A† | A† |
+| P | A† | A† |
+| I | A† | A† |
 
 ACE's two statements for verse 110 differ in wording. Check whether the two editions really differ here, or whether the difference is only ACE's wording:
 
 | Verse 110 edition check | Finding |
 |---|---|
-| The editions agree, or differ, as ACE's statements suggest | |
+| The editions agree, or differ, as ACE's statements suggest | A† (edition differences confirmed, s5.1) |
 
 Notes on verse 110:
 
-> (verifier's notes)
+> No omissions or discrepancies reported (s5.1). T is not separately confirmed: the confirmation covers the verses in both editions, the conditions, polarity, interpretation and edition differences, and does not name the locator or the page.
 
 ### 4.3 Verse 111: the 10th lord in the 3rd house (RUL 8)
 
@@ -141,20 +145,20 @@ Notes on verse 110:
 
 | Check | RUL 8 W1 | RUL 8 W2 |
 |---|---|---|
-| T |   |   |
-| C |   |   |
-| P |   |   |
-| I |   |   |
+| T | NC | NC |
+| C | A† | A† |
+| P | A† | A† |
+| I | A† | A† |
 
 ACE's two statements for verse 111 are identical. Check whether the two editions really agree here:
 
 | Verse 111 edition check | Finding |
 |---|---|
-| The editions agree, or differ, as ACE's statements suggest | |
+| The editions agree, or differ, as ACE's statements suggest | A† (edition differences confirmed, s5.1) |
 
 Notes on verse 111:
 
-> (verifier's notes)
+> No omissions or discrepancies reported (s5.1). T is not separately confirmed: the confirmation covers the verses in both editions, the conditions, polarity, interpretation and edition differences, and does not name the locator or the page.
 
 ### 4.4 Verse 112: the 10th lord in the 4th house (RUL 9)
 
@@ -165,20 +169,20 @@ Notes on verse 111:
 
 | Check | RUL 9 W1 | RUL 9 W2 |
 |---|---|---|
-| T |   |   |
-| C |   |   |
-| P |   |   |
-| I |   |   |
+| T | NC | NC |
+| C | A† | A† |
+| P | A† | A† |
+| I | A† | A† |
 
 ACE's two statements for verse 112 differ in wording. Check whether the two editions really differ here, or whether the difference is only ACE's wording:
 
 | Verse 112 edition check | Finding |
 |---|---|
-| The editions agree, or differ, as ACE's statements suggest | |
+| The editions agree, or differ, as ACE's statements suggest | A† (edition differences confirmed, s5.1) |
 
 Notes on verse 112:
 
-> (verifier's notes)
+> No omissions or discrepancies reported (s5.1). T is not separately confirmed: the confirmation covers the verses in both editions, the conditions, polarity, interpretation and edition differences, and does not name the locator or the page.
 
 ### 4.5 Verse 113: the 10th lord in the 5th house (RUL 10)
 
@@ -189,48 +193,70 @@ Notes on verse 112:
 
 | Check | RUL 10 W1 | RUL 10 W2 |
 |---|---|---|
-| T |   |   |
-| C |   |   |
-| P |   |   |
-| I |   |   |
+| T | NC | NC |
+| C | A† | A† |
+| P | A† | A† |
+| I | A† | A† |
 
 ACE's two statements for verse 113 are identical. Check whether the two editions really agree here:
 
 | Verse 113 edition check | Finding |
 |---|---|
-| The editions agree, or differ, as ACE's statements suggest | |
+| The editions agree, or differ, as ACE's statements suggest | A† (edition differences confirmed, s5.1) |
 
 Notes on verse 113:
 
-> (verifier's notes)
+> No omissions or discrepancies reported (s5.1). T is not separately confirmed: the confirmation covers the verses in both editions, the conditions, polarity, interpretation and edition differences, and does not name the locator or the page.
 
 ### 4.6 The machine reading (s3)
 
 | Check | Finding |
 |---|---|
-| "The lord of the 10th in house N" in these verses means houses counted from the Lagna, which whole-sign houses give | |
-| The seven classical lords are the right lords here (no Rahu or Ketu co-lordship) | |
-| No further condition (strength, dignity, aspect, conjunction or timing) is stated in any of verses 109 to 113 | |
+| "The lord of the 10th in house N" in these verses means houses counted from the Lagna, which whole-sign houses give || NC |
+| The seven classical lords are the right lords here (no Rahu or Ketu co-lordship) || NC |
+| No further condition (strength, dignity, aspect, conjunction or timing) is stated in any of verses 109 to 113 || NC |
 
 Notes:
 
-> (verifier's notes)
+> Not separately confirmed: the CEO's record lists "separate confirmation of the detailed machine-reading conventions" as not established.
 
 ## 5. Verifier record
 
 | Field | Entry |
 |---|---|
-| Verifier's name | |
-| Not Claude, and not any AI system (yes or no) | |
-| Relation to the project | |
-| Date or dates of the reading | |
-| SHA-256 of the W1 copy read, computed by the verifier | |
-| SHA-256 of the W2 copy read, computed by the verifier | |
-| What was read: the Sanskrit verses, Sharma's English translation, Jha's Hindi commentary, or which combination | |
-| Any AI tool used during the reading (if yes, which and for what) | |
-| SHA-256 of the verifier's own transcription, if one was made (kept outside the repository) | |
-| Overall: every record agreed, or the records with a D or U | |
-| Signature (the verifier's own statement that the entries above are theirs) | |
+| Verifier's name | Project Owner (the public designation the CEO's record gives) |
+| Not Claude, and not any AI system (yes or no) | The verifier is the project owner, a person; recorded by the CEO as the owner's own review |
+| Relation to the project | Owner |
+| Date or dates of the reading | Not recorded. The confirmation was given on 2026-11-29 |
+| SHA-256 of the W1 copy read, computed by the verifier | Not recorded |
+| SHA-256 of the W2 copy read, computed by the verifier | Not recorded |
+| What was read: the Sanskrit verses, Sharma's English translation, Jha's Hindi commentary, or which combination | Not recorded |
+| Any AI tool used during the reading (if yes, which and for what) | Not recorded |
+| SHA-256 of the verifier's own transcription, if one was made (kept outside the repository) | Not recorded |
+| Overall: every record agreed, or the records with a D or U | All twelve agreed, with no omissions or discrepancies reported (s5.1); T and s4.6 not separately confirmed |
+| Signature (the verifier's own statement that the entries above are theirs) | Not recorded. The owner's recorded words are in s5.1 |
+
+### 5.1 The owner's confirmation (verbatim, as the CEO recorded it)
+
+The CEO recorded the following exchange, which took place in the ChatGPT CEO workspace on 29 November 2026, and directed that it
+be recorded verbatim as the owner's explicit confirmation. The message that the owner's first statement answered is not part of
+the record.
+
+```text
+Owner's initial statement:
+"yes correctly captured"
+
+CEO's subsequent question:
+"Have you independently checked verses 109–113 in both the Sharma and Jha editions, and do you agree with all twelve rule variants, including their conditions, polarity, interpretation and edition differences, without any omissions or discrepancies?"
+
+Owner's exact response:
+"yes"
+```
+
+The CEO's record lists as not independently established: the exact reading dates; SHA-256 computed personally by the verifier;
+whether any AI assistance was used during reading; whether the Sanskrit, the English translation or the Hindi commentary was read;
+separate confirmation of the detailed machine-reading conventions; and a formal signature statement. None of these is inferred
+here.
 
 ## 6. Binding: the records this worksheet covers
 
@@ -266,4 +292,5 @@ its RUL, version, variant and content hash; `ADR-0135` s3 lists the same twelve.
 
 | Version | Date | Change |
 |---|---|---|
+| 0.2.0 | 2026-11-29 | Partly completed from the owner's recorded confirmation (s5.1) only: C, P, I, verse 109 and the edition checks marked A†; T and s4.6 marked NC; unrecorded verifier details marked as such. |
 | 0.1.0 | 2026-11-29 | Prepared, unfilled, on the owner's instruction after WP-I3 closed (PR #71). |
