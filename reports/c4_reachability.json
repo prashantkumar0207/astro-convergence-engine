@@ -1238,12 +1238,13 @@
    "status": "IN_USE_COVERED"
   },
   "engine.evidence.evidence_identifiers.RuleId.number": {
-   "caller_count": 4,
+   "caller_count": 5,
    "callers": [
     "engine.evidence.evidence_store.EvidenceStore._require_issued",
     "engine.evidence.rule_registry.content_record",
     "engine.evidence.rule_registry.load_registry",
-    "engine.interpretation.application.require_activated_record"
+    "engine.interpretation.application.require_activated_record",
+    "engine.interpretation.application.require_complete_activation"
    ],
    "covered": true,
    "file": "engine/evidence/evidence_identifiers.py",
@@ -2494,6 +2495,15 @@
    "file": "engine/interpretation/application.py",
    "status": "IN_USE_COVERED"
   },
+  "engine.interpretation.application.require_complete_activation": {
+   "caller_count": 1,
+   "callers": [
+    "engine.interpretation.application.apply_sourced_from"
+   ],
+   "covered": true,
+   "file": "engine/interpretation/application.py",
+   "status": "IN_USE_COVERED"
+  },
   "engine.interpretation.application.require_content": {
    "caller_count": 2,
    "callers": [
@@ -3331,7 +3341,7 @@
  },
  "schema": "ace-c4-reachability-v1",
  "summary": {
-  "IN_USE_COVERED": 254,
+  "IN_USE_COVERED": 255,
   "NOT_IN_USE": 146
  },
  "universe_exclusions": {
