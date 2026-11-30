@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | INDEX ONLY - navigation aid, not evidence. See "What this file is" below. |
-| Version | 9.72.0 |
+| Version | 9.73.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-11-29 (`ADR-0136` ACCEPTED as amended; WP-I4 in PR #73; S2-3 recorded met for the twelve records.) |
+| Last updated | 2026-11-30 (WP-I4 closed at `e7eb8cb`; S2-3 MET for the twelve records; `ADR-0137` WP-I5 in a draft PR.) |
 | Review cadence | Regenerate at the start of a session if stale; not load-bearing if it isn't. |
 
 # AI handoff: current state index
@@ -68,6 +68,19 @@ python scripts/check_adr_numbering.py             # highest issued ADR number
 - `CLAUDE.md` and `.claude/rules/*.md` - operating rules for an AI collaborator in this repository.
 
 ## Task handoff log (Claude -> ChatGPT, most recent first)
+
+### 2026-11-30 - WP-I4 closed; WP-I5 (`ADR-0137`, the explanation-boundary correction) in a draft PR
+
+- **WP-I4 (PR #73):** merged normally at `e7eb8cb69a57e9a15641d475bfc9e53a94b0480d` (parents `55fb186`, `b990466`) after the CEO PASS
+  at `b990466`. Post-merge CI `46354617589`: all four jobs passed. S2-3 MET for the twelve verified version-2 records only.
+- **The CEO's LLM-boundary checkpoint:** correct the explanation boundary before exit. `ADR-0137` records it verbatim, with criteria
+  B1 to B10 fixed before coding, and the Q8 s7 exit assessment (s6).
+- **WP-I5:** `explanation_boundary.py` resolves every rule through `rule_registry.for_evidence()`, the resolver the checked read uses;
+  a caller-supplied registry must publish the same record or is refused; new `claim_states` segment; genuine citations carry work,
+  edition and witness; a genuine statement needs its claim states; `render_layers()` with fixed fact, interpretation and limitation
+  layers and a closing non-prediction sentence. Gate AC. Gates A to AB, gate W included, byte-identical.
+- **Not done:** INTERPRETATION exit not decided; no LLM integration, real data, prediction or confidence; WP-I1 to WP-I4 not reopened.
+- **Next:** the CEO audit of the WP-I5 draft PR, then the exit approval.
 
 ### 2026-11-29 - WP-I4 (`ADR-0136`) in PR #73; S2-3 recorded met for the twelve records
 
