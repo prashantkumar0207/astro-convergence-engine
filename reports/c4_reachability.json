@@ -1252,9 +1252,9 @@
    "callers": [
     "engine.evidence.evidence_store.EvidenceStore._require_issued",
     "engine.evidence.rule_registry.RuleRegistry._admitted_genuine",
+    "engine.evidence.rule_registry.admitted",
     "engine.evidence.rule_registry.admitted_identity",
-    "engine.evidence.rule_registry.content_record",
-    "engine.evidence.rule_registry.for_evidence"
+    "engine.evidence.rule_registry.content_record"
    ],
    "covered": true,
    "file": "engine/evidence/evidence_identifiers.py",
@@ -2083,6 +2083,20 @@
     "engine.evidence.rule_registry.require_verified_history"
    ],
    "covered": true,
+   "file": "engine/evidence/rule_registry.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.evidence.rule_registry.admitted": {
+   "caller_count": 3,
+   "callers": [
+    "engine.evidence.evidence_store.EvidenceStore._require_genuine_untimed",
+    "engine.evidence.evidence_store.EvidenceStore._require_verified_pin",
+    "engine.evidence.rule_registry.for_evidence"
+   ],
+   "covered": true,
+   "exported_by": [
+    "engine/evidence/rule_registry.py:__all__"
+   ],
    "file": "engine/evidence/rule_registry.py",
    "status": "IN_USE_COVERED"
   },
@@ -3599,7 +3613,7 @@
  },
  "schema": "ace-c4-reachability-v1",
  "summary": {
-  "IN_USE_COVERED": 277,
+  "IN_USE_COVERED": 278,
   "NOT_IN_USE": 146
  },
  "universe_exclusions": {
