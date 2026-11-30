@@ -1,8 +1,8 @@
 {
  "schema": "evidence_foundations_v1_certification",
- "adr": "ADR-0115 s4; ADR-0116 s4; ADR-0119 s3, s5; ADR-0120 s4, s6; ADR-0121; ADR-0122 s4, s6; ADR-0124; ADR-0125; ADR-0127; ADR-0130; ADR-0132; ADR-0133; ADR-0134; ADR-0135; ADR-0136; ADR-0137",
+ "adr": "ADR-0115 s4; ADR-0116 s4; ADR-0119 s3, s5; ADR-0120 s4, s6; ADR-0121; ADR-0122 s4, s6; ADR-0124; ADR-0125; ADR-0127; ADR-0130; ADR-0132; ADR-0133; ADR-0134; ADR-0135; ADR-0136; ADR-0137; ADR-0139",
  "date": "2026-11-30",
- "scope": "Structural certification of the EVIDENCE foundations: the H0 entity model, append-only entity store and ENT issuer (ADR-0114 WP-E1), and the H1 event model, append-only event store, separate confirmation records, EVR issuer and seeded event-class vocabulary (ADR-0115 WP-E2), and the H2 historical ledger, protected holdouts, pre-registered protocols and purpose-declared access log (ADR-0116 WP-E3), and the H4 evidence model, append-only evidence store, EVD and RUL issuers, provenance-checked joins, decomposable aggregates and structural relationship records (ADR-0119 WP-E4), and the H5 interpretation rule registry, its hash-pinned fail-closed snapshot and the governed RUL authoring process (ADR-0120 WP-E5; ADR-0121), and the provenance graph recorded at evidence-creation time (ADR-0122 WP-E6); and, for INTERPRETATION work package WP-I1, the synthetic application of Parashari fixture rules and its deterministic explanation (ADR-0133; gate Y), and the untimed natal evidence projected from it (ADR-0134 WP-I2; gate Z), and the synthetic application of the twelve activated provisional source records (ADR-0135 WP-I3; gate AA), and the untimed natal evidence of their twelve attested version-2 records on synthetic charts (ADR-0136 WP-I4; gate AB), and the explanation boundary's authoritative rendering of synthetic and verified evidence (ADR-0137 WP-I5; gate AC).",
+ "scope": "Structural certification of the EVIDENCE foundations: the H0 entity model, append-only entity store and ENT issuer (ADR-0114 WP-E1), and the H1 event model, append-only event store, separate confirmation records, EVR issuer and seeded event-class vocabulary (ADR-0115 WP-E2), and the H2 historical ledger, protected holdouts, pre-registered protocols and purpose-declared access log (ADR-0116 WP-E3), and the H4 evidence model, append-only evidence store, EVD and RUL issuers, provenance-checked joins, decomposable aggregates and structural relationship records (ADR-0119 WP-E4), and the H5 interpretation rule registry, its hash-pinned fail-closed snapshot and the governed RUL authoring process (ADR-0120 WP-E5; ADR-0121), and the provenance graph recorded at evidence-creation time (ADR-0122 WP-E6); and, for INTERPRETATION work package WP-I1, the synthetic application of Parashari fixture rules and its deterministic explanation (ADR-0133; gate Y), and the untimed natal evidence projected from it (ADR-0134 WP-I2; gate Z), and the synthetic application of the twelve activated provisional source records (ADR-0135 WP-I3; gate AA), and the untimed natal evidence of their twelve attested version-2 records on synthetic charts (ADR-0136 WP-I4; gate AB), and the explanation boundary's authoritative rendering of synthetic and verified evidence (ADR-0137 WP-I5; gate AC), and KP as a second, isolated analytical system on two synthetic KP fixtures (ADR-0139 WP-K1 stage S1; gate AD).",
  "reference": {
   "structure": "the model contracts of ADR-0114 s3, ADR-0115 s5, ADR-0116 s5, ADR-0119 s5, ADR-0120 s6 and ADR-0122 s6, exercised on synthetic records",
   "event_classes": "knowledge/hlkg/domains/career/CAREER_EVENT_REGISTRY.md s3, read by this runner independently of the code"
@@ -385,7 +385,7 @@
    "variant_records": 6,
    "rules_with_two_variants": 1,
    "schools": 3,
-   "rul_numbers_issued": 10,
+   "rul_numbers_issued": 12,
    "snapshot_sha256": "ea8d185ff0786e1c2d68b8010b45b9721367e8e55efca49a4c1a4b8402643d0d",
    "mismatches": 0,
    "controls_rejected": 14,
@@ -1453,6 +1453,67 @@
    "exercises": [
     "evidence.explanation_boundary_authoritative"
    ]
+  },
+  "AD_kp_second_system": {
+   "classification": "negative_control",
+   "refusals_verified": 25,
+   "legitimate_reads_preserved": 8,
+   "controls_rejected": 7,
+   "refused": [
+    "a KP chart given to the Parashari evaluator",
+    "a KP chart not declared synthetic",
+    "a KP chart under another profile",
+    "a KP fixture publication with an uncertified condition",
+    "a KP item and a Parashari item about one entity related as one",
+    "a KP item on the Parashari basis",
+    "a KP item relabelled to the rule that does not fire on its chart",
+    "a KP item with dated timing",
+    "a KP record made on a substituted chart",
+    "a KP record that did not fire",
+    "a KP record verified against another chart",
+    "a KP record with rehashed claim states",
+    "a Parashari chart given to the KP evaluator",
+    "a Parashari item on the KP basis",
+    "a Parashari rule through the KP entry point",
+    "a forged KP fact persisted directly",
+    "a genuine rule under the KP fixture pin",
+    "a later allocation bound to another key",
+    "a part of the promise group",
+    "a reordered allocation among the first ten",
+    "a store given a permissive KP verifier",
+    "a thirteenth allocation with no KP fixture",
+    "an untimed KP item read by a store without the KP verifier",
+    "the KP fixtures under another pin",
+    "the tenth cusp's sub-lord"
+   ],
+   "preserved": [
+    "144 KP-kernel charts: every answer equals judge_marriage and the independent intersection, with the retrograde qualifier, and every verdict is exhibited",
+    "MIXED keeps both indications, neither conflicting with nor independent of the other",
+    "a KP item renders its statement, claim states and KP untimed sentence from its publication",
+    "every fired KP record projects to an untimed KP item that loads verified and reproduces",
+    "no import crosses between the KP path and the Parashari path, in either direction",
+    "promise fires alone on PROMISED, denial alone on DENIED, both on MIXED, neither on UNDETERMINED",
+    "the two KP fixtures are RUL 11 and 12, allocated after ADR-0132's ten, in their own publication",
+    "two independent runs give byte-identical KP rows and graphs"
+   ],
+   "controls": [
+    "a KP chart under another profile is answered without require_kp_chart",
+    "a genuine rule applies under the KP pin without require_kp_synthetic",
+    "a later allocation bound to another key passes without later_allocation_failures",
+    "a permissive KP verifier is held without require_governed_kp_verifier",
+    "a substituted chart projects without require_entity_origin",
+    "the KP fixtures apply under another pin without require_fixture_publication",
+    "the tenth cusp is answered without require_certified_condition"
+   ],
+   "verdicts_exhibited": {
+    "DENIED": 28,
+    "MIXED": 100,
+    "PROMISED": 13,
+    "UNDETERMINED": 3
+   },
+   "exercises": [
+    "interpretation.kp_second_system"
+   ]
   }
  },
  "explicit_non_claims": [
@@ -1469,6 +1530,7 @@
   "rule-version references are synthetic structural references: not proof of registration or validation in a future real-rule registry, and they authorize no interpretation",
   "the evidence-pinned registry still publishes synthetic fixture rules only, with no interpretive meaning; the separately pinned sourced registry publishes provisional citation-only variants, with attribution and transcription author-declared, applicability unassessed, no human verification, no measured performance",
   "no genuine rule is projected into evidence except the twelve version-2 records of RUL 5 to 10 that ADR-0136 admits; the explanation boundary renders only trusted data and contains no LLM client, so no generated text is evaluated here",
+  "gate AD (ADR-0139 WP-K1 stage S1) applies and projects two synthetic KP fixture rules, on the 7th cusp's sub-lord and its two certified groups only, to KP-kernel charts of synthetic birth inputs; no genuine KP rule is applied or admitted, the fixtures carry no interpretive meaning, and nothing is predicted",
   "gate AC (ADR-0137 WP-I5) certifies that the explanation boundary states each rule as the publication bound to its checked evidence gives it, with citations, claim states and fixed output layers; there is still no LLM client, so no generated text is evaluated, and the boundary is verified structurally",
   "gate AB (ADR-0136 WP-I4) projects the twelve attested version-2 records into untimed natal evidence on synthetic charts only: their transcription fidelity and source attribution are independently checked by the owner's human-review attestation, with no transcription; applicability is not assessed, no performance is measured, nothing is predicted, and no real person's chart is used",
   "gate Y (ADR-0133 WP-I1) evaluates synthetic Parashari fixture rules on synthetic charts and checks the application records and their rendering; no genuine rule is evaluated or applied, no record is persisted or projected into evidence, and the fixture rules carry no interpretive meaning",
@@ -1509,7 +1571,7 @@
    "residual_limitation": "coordinated edits to every repository-held trust record cannot be cryptographically prevented by an in-repository trust anchor; only upstream provenance would anchor this, and it is out of M1 scope"
   },
   "anti_fitting": {
-   "modules_scanned": 229,
+   "modules_scanned": 233,
    "findings": [],
    "justified_exceptions": [
     "Frozen holdout declarations and oracle imports are permitted only outside engine/; all scanned sources remain subject to suspicious-identifier detection."
@@ -3110,6 +3172,259 @@
      "disposition": "GATED",
      "exercised_by": [
       "AA_sourced_rule_application"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "interpretation.kp_second_system",
+   "members": [
+    {
+     "callable": "engine.kp_interpretation.conditions.evaluate",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AD_kp_second_system"
+     ]
+    },
+    {
+     "callable": "engine.kp_interpretation.conditions.require_kp_chart",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AD_kp_second_system"
+     ]
+    },
+    {
+     "callable": "engine.kp_interpretation.conditions.require_certified_condition",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AD_kp_second_system"
+     ]
+    },
+    {
+     "callable": "engine.kp_interpretation.application.KpOrigin.birth_data",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AD_kp_second_system"
+     ]
+    },
+    {
+     "callable": "engine.kp_interpretation.application.KpOrigin.digest",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AD_kp_second_system"
+     ]
+    },
+    {
+     "callable": "engine.kp_interpretation.application.KpSyntheticChart.chart",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AD_kp_second_system"
+     ]
+    },
+    {
+     "callable": "engine.kp_interpretation.application.require_fixture_publication",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AD_kp_second_system"
+     ]
+    },
+    {
+     "callable": "engine.kp_interpretation.application.require_kp_synthetic",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AD_kp_second_system"
+     ]
+    },
+    {
+     "callable": "engine.kp_interpretation.application.require_content",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AD_kp_second_system"
+     ]
+    },
+    {
+     "callable": "engine.kp_interpretation.application.admit",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AD_kp_second_system"
+     ]
+    },
+    {
+     "callable": "engine.kp_interpretation.application.apply_kp_from",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AD_kp_second_system"
+     ]
+    },
+    {
+     "callable": "engine.kp_interpretation.application.apply_kp_rule",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AD_kp_second_system"
+     ]
+    },
+    {
+     "callable": "engine.kp_interpretation.application.verify",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AD_kp_second_system"
+     ]
+    },
+    {
+     "callable": "engine.kp_interpretation.application.canonical",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AD_kp_second_system"
+     ]
+    },
+    {
+     "callable": "engine.kp_interpretation.application.record_hash",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AD_kp_second_system"
+     ]
+    },
+    {
+     "callable": "engine.kp_interpretation.application.claims_of",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AD_kp_second_system"
+     ]
+    },
+    {
+     "callable": "engine.kp_interpretation.application.dataclasses_replace_hash",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AD_kp_second_system"
+     ]
+    },
+    {
+     "callable": "engine.projection.kp_natal.kp_origin",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AD_kp_second_system"
+     ]
+    },
+    {
+     "callable": "engine.projection.kp_natal.kernel_chart",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AD_kp_second_system"
+     ]
+    },
+    {
+     "callable": "engine.projection.kp_natal.fact_text",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AD_kp_second_system"
+     ]
+    },
+    {
+     "callable": "engine.projection.kp_natal.expected_kp_item",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AD_kp_second_system"
+     ]
+    },
+    {
+     "callable": "engine.projection.kp_natal.verify_kp_item",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AD_kp_second_system"
+     ]
+    },
+    {
+     "callable": "engine.projection.kp_natal.kp_store",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AD_kp_second_system"
+     ]
+    },
+    {
+     "callable": "engine.projection.kp_natal.entity_chart",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AD_kp_second_system"
+     ]
+    },
+    {
+     "callable": "engine.projection.kp_natal.require_entity_origin",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AD_kp_second_system"
+     ]
+    },
+    {
+     "callable": "engine.projection.kp_natal.project_kp",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AD_kp_second_system"
+     ]
+    },
+    {
+     "callable": "engine.evidence.evidence_store.require_governed_kp_verifier",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AD_kp_second_system"
+     ]
+    },
+    {
+     "callable": "engine.evidence.evidence_store.EvidenceStore._require_kp_untimed",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AD_kp_second_system"
+     ]
+    },
+    {
+     "callable": "engine.evidence.evidence_store.EvidenceStore.kp_verifier",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AD_kp_second_system"
+     ]
+    },
+    {
+     "callable": "engine.evidence.rule_registry.kp_fixtures",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AD_kp_second_system"
+     ]
+    },
+    {
+     "callable": "engine.evidence.rule_registry.require_kp_fixtures",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AD_kp_second_system"
      ]
     }
    ]
