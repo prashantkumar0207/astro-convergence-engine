@@ -5391,6 +5391,9 @@ def gate_ac_explanation_boundary_verified():
                                           {"kind": "claim_states", "evidence": first.value}])
         refuses("a supplied registry with substituted content for a verified rule",
                 lambda: boundary.render(disclosed, store, forged), "publishes other content")
+        claims_only = _candidate((first,), [{"kind": "claim_states", "evidence": first.value}])
+        refuses("claim states admitted with a substituted registry", lambda: boundary.admit(
+            boundary.parse(claims_only), store, forged), "publishes other content")
         forged_fixture = _forged_rule(fixture, statement="A substituted fixture statement.")
         fixture_registry = rule_registry.RuleRegistry((forged_fixture,), pinned.snapshot_sha256)
         refuses("a supplied registry with substituted content for a synthetic rule",
