@@ -5740,11 +5740,39 @@ def gate_ad_kp_second_system():
                                       content_hash=hashlib.sha256(rule_registry.canonical(content)).hexdigest())
         genuine_registry = rule_registry.RuleRegistry((genuine,), rule_registry.KP_FIXTURE_PINNED_SNAPSHOT_SHA256)
         refuses("a genuine rule under the KP fixture pin", lambda: kp_application.apply_kp_from(
-            mixed_chart, genuine_registry, promise, 1), "is a genuine rule")
+            mixed_chart, genuine_registry, promise, 1), "is not exactly a record of the KP fixture publication")
         parashari_registry = rule_registry.RuleRegistry((pinned.lookup(RuleId.from_number(1), 1, "base"),),
                                                         rule_registry.KP_FIXTURE_PINNED_SNAPSHOT_SHA256)
         refuses("a Parashari rule under the KP fixture pin", lambda: kp_application.apply_kp_from(
-            mixed_chart, parashari_registry, RuleId.from_number(1), 1), "belongs to the parashari school")
+            mixed_chart, parashari_registry, RuleId.from_number(1), 1), "not published by the KP fixture publication")
+
+        # CEO HOLD H1 on PR #75: a caller-supplied registry under the right label, with a substituted rule rehashed to
+        # match itself, or with a variant set other than the authoritative publication's.
+        def rehashed(item, **changes):
+            changed = dataclasses.replace(item)
+            for name, value in changes.items():
+                object.__setattr__(changed, name, value)
+            return dataclasses.replace(changed, content_hash=hashlib.sha256(rule_registry.canonical(
+                rule_registry.content_record(changed))).hexdigest())
+
+        substituted_rule = rehashed(base, polarity=fixtures.lookup(denial, 1, "base").polarity)
+        substituted_registry = rule_registry.RuleRegistry((substituted_rule, fixtures.lookup(denial, 1, "base")),
+                                                          rule_registry.KP_FIXTURE_PINNED_SNAPSHOT_SHA256)
+        if rule_registry.content_hash(substituted_rule) != substituted_rule.content_hash:
+            fail("Gate AD: the substituted rule is not self-consistently rehashed, so H1 is not exercised")
+        refuses("a substituted KP rule rehashed to match itself, under the KP fixture pin", lambda:
+                kp_application.apply_kp_from(mixed_chart, substituted_registry, promise, 1),
+                "is not exactly a record of the KP fixture publication")
+        extra_registry = rule_registry.RuleRegistry((*fixtures.rules(), rehashed(base, variant="extra", known_variants=("base", "extra"))),
+                                                    rule_registry.KP_FIXTURE_PINNED_SNAPSHOT_SHA256)
+        refuses("a registry adding a variant to a KP fixture, under the KP fixture pin", lambda:
+                kp_application.apply_kp_from(mixed_chart, extra_registry, promise, 1),
+                "carries exactly the KP fixture publication's variants")
+        copied = rule_registry.RuleRegistry(fixtures.rules(), rule_registry.KP_FIXTURE_PINNED_SNAPSHOT_SHA256)
+        if kp_application.apply_kp_from(mixed_chart, copied, promise, 1) != kp_application.apply_kp_rule(
+                mixed_chart, promise, 1):
+            fail("Gate AD: an exact copy of the KP fixture publication is not applied as the publication itself")
+        preserved["a registry holding exactly the KP fixture publication's records applies as the publication"] = True
         tampered = dataclasses.replace(base)
         object.__setattr__(tampered, "statement", "A statement changed after publication.")
         tampered_registry = rule_registry.RuleRegistry((tampered,), rule_registry.KP_FIXTURE_PINNED_SNAPSHOT_SHA256)
@@ -5783,6 +5811,25 @@ def gate_ad_kp_second_system():
         window = TimingContext(kind=TimingKind.WINDOW, label="a synthetic window", start="2010-01-01", end="2011-01-01")
         refuses("a KP item with dated timing", lambda: dataclasses.replace(projected, timing=window),
                 "cannot carry the verified")
+        # CEO HOLD H2 on PR #75: the same item made dated under substituted provenance constructs, but is refused by
+        # the rule identity it names, on write and on a checked read of a row written past persist.
+        dated_kp = dataclasses.replace(projected, timing=window, provenance=PROVENANCE)
+        refuses("a dated KP-fixture item under substituted provenance, persisted", lambda: store.persist(dated_kp),
+                "is a KP fixture identity")
+        dated_row = evidence_store_kp.item_to_record(stored[("PROMISED", 11)], dated_kp)
+        dated_row_id = EvidenceId.from_number(9_000_000_011)  # never issued here, so no later persist collides
+        dated_row["id"] = dated_row_id.value
+        store._db.execute("INSERT INTO evidence_items (evidence_id, entity_id, recomputes, payload) VALUES (?, ?, ?, ?)",
+                          (dated_row_id.value, owners["PROMISED"].value, None,
+                           json.dumps(dated_row, sort_keys=True, separators=(",", ":"))))
+        refuses("a dated KP-fixture row written past persist, read", lambda: store.load(dated_row_id),
+                "is a KP fixture identity")
+        legacy = dataclasses.replace(store.load(cross[1]), timing=window, provenance=PROVENANCE)
+        legacy_id = store.persist(legacy)
+        if store.load(legacy_id) != legacy:
+            fail("Gate AD: a dated item naming a pinned fixture rule no longer persists and loads")
+        preserved["dated evidence naming the pinned fixture rules persists and loads unchanged; only KP fixture "
+                  "identities are restricted"] = True
         substitute = kp_application.KpSyntheticChart(_ad_origin(examples["MIXED"]), DataClass.SYNTHETIC)
         substituted = kp_application.apply_kp_rule(substitute, promise, 1).records[0]
         refuses("a KP record made on a substituted chart", lambda: kp_natal.project_kp(
@@ -5843,9 +5890,26 @@ def gate_ad_kp_second_system():
         weakened("the KP fixtures apply under another pin without require_fixture_publication", kp_application,
                  "require_fixture_publication", lambda registry: None,
                  lambda: bool(kp_application.apply_kp_from(mixed_chart, elsewhere, promise, 1).records))
-        weakened("a genuine rule applies under the KP pin without require_kp_synthetic", kp_application,
-                 "require_kp_synthetic", lambda item: None,
+        weakened("a genuine rule applies under the KP pin without require_published_fixture", kp_application,
+                 "require_published_fixture", lambda item: None,
                  lambda: bool(kp_application.apply_kp_from(mixed_chart, genuine_registry, promise, 1).records))
+        weakened("a substituted, rehashed KP rule applies under the KP pin without require_published_fixture",
+                 kp_application, "require_published_fixture", lambda item: None,
+                 lambda: kp_application.apply_kp_from(mixed_chart, substituted_registry, promise, 1).records[0]
+                 .declared_polarity == "negative")
+        weakened("a registry adding a variant applies without require_complete_fixture", kp_application,
+                 "require_complete_fixture", lambda rule, version, supplied: fixtures.variants(rule, version),
+                 lambda: bool(kp_application.apply_kp_from(mixed_chart, extra_registry, promise, 1).records))
+        written = []
+        weakened("a dated KP-fixture item persists without _require_kp_identity_untimed", EvidenceStore,
+                 "_require_kp_identity_untimed", staticmethod(lambda item: None),
+                 lambda: written.append(store.persist(dated_kp)) or store.load(written[0]) == dated_kp)
+        # The row just written, with its graph recorded, is refused on every checked read once the check is restored.
+        refuses("a dated KP-fixture item with its graph recorded, read", lambda: store.load(written[0]),
+                "is a KP fixture identity")
+        weakened("a dated KP-fixture item with its graph recorded loads without _require_kp_identity_untimed",
+                 EvidenceStore, "_require_kp_identity_untimed", staticmethod(lambda item: None),
+                 lambda: store.load(written[0]) == dated_kp)
         weakened("a permissive KP verifier is held without require_governed_kp_verifier", evidence_store_kp,
                  "require_governed_kp_verifier", lambda verifier: None,
                  lambda: EvidenceStore(Path(folder) / "evidence.sqlite", kp_verifier=lambda item, candidate: None)

@@ -619,6 +619,19 @@ class EvidenceStore:
                              f"naming it is untimed natal evidence only, re-derived by the natal verifier (ADR-0136 E10)")
 
     @staticmethod
+    def _require_kp_identity_untimed(item: EvidenceItem) -> None:
+        """Evidence naming a KP fixture identity is untimed KP evidence only, whatever timing or provenance it
+        declares, so the governed KP verifier recomputes it through the KP kernel on every write and every checked
+        read. Decided by the rule identity it names, never by the item's own declarations (CEO HOLD H2 on PR #75).
+        The basis needs no check here: a KP item's untimed basis can only be KP_CUSP_SIGNIFICATION (EvidenceItem), and
+        evidence naming a KP rule is a KP item (_require_fit). Other identities, the legacy fixtures', are unaffected."""
+
+        identity: RuleId = item.rule.rule
+        if rule_registry.kp_fixture_identity(identity) and not _untimed(item):
+            raise StoreError(f"{identity} is a KP fixture identity: evidence naming it is untimed KP evidence only, on "
+                             f"the KP basis, recomputed by the governed KP verifier (ADR-0139 KD5; CEO HOLD H2 on PR #75)")
+
+    @staticmethod
     def _require_verified_pin(item: EvidenceItem, rule: RuleVersion) -> None:
         """An admitted genuine rule version is read only under the verified publication's exact pin: ADR-0127's
         allowance for rows of an earlier snapshot covers synthetic snapshots only (ADR-0136 E10; CEO finding H2)."""
@@ -703,6 +716,7 @@ class EvidenceStore:
         rule version, the chart it names at its entity revision, and that revision's parent link."""
 
         self._require_genuine_untimed(item)
+        self._require_kp_identity_untimed(item)
         rule = self.rule_version(item.rule)
         registry = rule_registry.for_evidence(item.rule.rule, item.rule.version, item.rule.variant)
         if rule.spec.knowledge_snapshot_hash != registry.snapshot_sha256:
@@ -874,6 +888,7 @@ class EvidenceStore:
         stored_id, item = item_from_record(json.loads(row[2]))
         self._require_row_identity(evidence_id, stored_id, item, row[0], row[1])
         self._require_genuine_untimed(item)
+        self._require_kp_identity_untimed(item)
         if _untimed(item):
             self._require_untimed(item, self._candidate(item))
         return item

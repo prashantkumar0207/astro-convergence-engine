@@ -1,6 +1,8 @@
 """WP-K1 stage S1 (ADR-0139): KP as the second analytical system, on two synthetic KP fixtures, isolated from the
 Parashari path in both directions."""
 
+import dataclasses
+import hashlib
 import sys
 from pathlib import Path
 
@@ -48,5 +50,37 @@ def test_no_import_crosses_between_the_kp_and_parashari_paths():
 
 def test_gate_ad_passes_with_its_refusals_and_controls():
     result = certifier.gate_ad_kp_second_system()
-    assert (result["refusals_verified"], result["legitimate_reads_preserved"], result["controls_rejected"]) == (29, 8, 7)
+    assert (result["refusals_verified"], result["legitimate_reads_preserved"], result["controls_rejected"]) == (34, 10, 11)
     assert sorted(result["verdicts_exhibited"]) == ["DENIED", "MIXED", "PROMISED", "UNDETERMINED"]
+
+
+def _rehashed(item, **changes):
+    changed = dataclasses.replace(item)
+    for name, value in changes.items():
+        object.__setattr__(changed, name, value)
+    return dataclasses.replace(changed, content_hash=hashlib.sha256(
+        rule_registry.canonical(rule_registry.content_record(changed))).hexdigest())
+
+
+def test_a_substituted_rehashed_rule_under_the_kp_pin_is_refused():
+    """CEO HOLD H1 on PR #75: the right snapshot label and a self-consistent hash admit nothing by themselves."""
+
+    fixtures = rule_registry.kp_fixtures()
+    promise = fixtures.lookup(RuleId.from_number(11), 1, "base")
+    flipped = _rehashed(promise, polarity=fixtures.lookup(RuleId.from_number(12), 1, "base").polarity)
+    assert rule_registry.content_hash(flipped) == flipped.content_hash
+    forged = rule_registry.RuleRegistry((flipped,), rule_registry.KP_FIXTURE_PINNED_SNAPSHOT_SHA256)
+    chart = application.KpSyntheticChart(application.KpOrigin("2021-01-28T05:40:00", "UTC", 13.0827, 80.2707),
+                                         DataClass.SYNTHETIC)
+    with pytest.raises(application.KpApplicationError, match="not exactly a record of the KP fixture publication"):
+        application.apply_kp_from(chart, forged, RuleId.from_number(11), 1)
+    extra = rule_registry.RuleRegistry((promise, _rehashed(promise, variant="extra", known_variants=("base", "extra"))),
+                                       rule_registry.KP_FIXTURE_PINNED_SNAPSHOT_SHA256)
+    with pytest.raises(application.KpApplicationError, match="carries exactly the KP fixture publication's variants"):
+        application.apply_kp_from(chart, extra, RuleId.from_number(11), 1)
+
+
+def test_only_kp_fixture_identities_are_restricted_to_untimed_kp_evidence():
+    """CEO HOLD H2 on PR #75: decided by the rule identity, so the pinned fixtures keep their dated evidence."""
+
+    assert [number for number in range(1, 13) if rule_registry.kp_fixture_identity(RuleId.from_number(number))] == [11, 12]

@@ -856,6 +856,13 @@ def publishes(registry: RuleRegistry, rule: RuleId) -> bool:
     return any(item.rule == rule for item in registry.rules())
 
 
+def kp_fixture_identity(rule: RuleId) -> bool:
+    """Whether evidence resolves this RUL identity from the KP fixture publication: it publishes the rule and the
+    evidence-pinned registry does not (ADR-0139 s9.2). Every version and variant of such an identity is KP evidence."""
+
+    return not publishes(pinned(), rule) and publishes(kp_fixtures(), rule)
+
+
 def admitted(rule: RuleId, version: int, variant: str) -> bool:
     """Whether this rule version is one of the twelve genuine identities ADR-0136 admits into evidence."""
 
@@ -871,7 +878,7 @@ def for_evidence(rule: RuleId, version: int, variant: str) -> RuleRegistry:
     synthetic = pinned()
     if admitted(rule, version, variant) and not publishes(synthetic, rule):
         return verified()
-    if not publishes(synthetic, rule) and publishes(kp_fixtures(), rule):
+    if kp_fixture_identity(rule):
         return kp_fixtures()
     return synthetic
 
@@ -886,4 +893,4 @@ __all__ = ["CONDITION_SCHEMA", "Citation", "ClaimState", "CertificationLevel", "
            "for_evidence", "load_attestations", "publishes", "require_attested", "require_verified_history", "verified",
            "require_confirmation", "require_single_check", "require_unassisted", "require_verified_record",
            "admitted_identity", "admitted", "KP_CERTIFIED_CONDITIONS", "KP_FIXTURE_MANIFEST_NAME",
-           "KP_FIXTURE_PINNED_SNAPSHOT_SHA256", "kp_fixtures", "require_kp_fixtures"]
+           "KP_FIXTURE_PINNED_SNAPSHOT_SHA256", "kp_fixture_identity", "kp_fixtures", "require_kp_fixtures"]

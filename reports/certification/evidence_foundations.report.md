@@ -44,7 +44,7 @@ docs/VALIDATION_STANDARD.md s1. Do not edit: regenerate.
 - **AA_sourced_rule_application**: classification=negative_control, refusals_verified=17, legitimate_reads_preserved=5, controls_rejected=7
 - **AB_verified_rule_evidence**: classification=negative_control, refusals_verified=44, legitimate_reads_preserved=8, controls_rejected=14
 - **AC_explanation_boundary_verified**: classification=negative_control, refusals_verified=11, legitimate_reads_preserved=7, controls_rejected=5
-- **AD_kp_second_system**: classification=negative_control, refusals_verified=29, legitimate_reads_preserved=8, controls_rejected=7
+- **AD_kp_second_system**: classification=negative_control, refusals_verified=34, legitimate_reads_preserved=10, controls_rejected=11
 
 ## Capabilities (ADR-0101 s2)
 
@@ -59,7 +59,7 @@ docs/VALIDATION_STANDARD.md s1. Do not edit: regenerate.
 - **interpretation.rule_application**: 26 members; GATED
 - **evidence.untimed_natal**: 21 members; GATED
 - **interpretation.sourced_application**: 9 members; GATED
-- **interpretation.kp_second_system**: 31 members; GATED
+- **interpretation.kp_second_system**: 34 members; GATED
 - **evidence.explanation_boundary_authoritative**: 10 members; GATED
 - **evidence.verified_rule_evidence**: 26 members; GATED
 

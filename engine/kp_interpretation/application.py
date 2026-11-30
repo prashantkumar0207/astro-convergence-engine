@@ -9,8 +9,12 @@ longitude), and its facts are always recomputed from that origin by the KP kerne
 never taken from the caller (ADR-0139 K1). verify() checks a record against the chart it came from before anything
 uses it: its hash, the published rule it names, the chart's origin and every evaluation recomputed now.
 
-Refused, each by one named check: a rule the KP fixture publication does not publish; a genuine rule (stage S1 applies
-none); a rule of another school; changed content; a chart not declared synthetic; a non-KP condition or chart.
+Refused, each by one named check: a registry not labelled with the KP fixture publication's pin; a record that is not,
+by identity and content hash, a record of the authoritative KP fixture publication (so a genuine rule, a rule of another
+school, or a substituted rule rehashed to match itself, under the right label: CEO HOLD H1 on PR #75); a variant set
+other than the authoritative publication's; changed content; a chart not declared synthetic; a non-KP condition or chart.
+The authoritative publication is `rule_registry.kp_fixtures()`, loaded from its pinned files and checked to hold
+synthetic KP fixtures only (`require_kp_fixtures`); a caller-supplied registry is trusted for nothing it does not match.
 A record carries no event, timing, window, confidence or performance field, and is never persisted.
 """
 
@@ -152,13 +156,35 @@ def require_fixture_publication(registry: rule_registry.RuleRegistry) -> None:
                                  f"{rule_registry.KP_FIXTURE_PINNED_SNAPSHOT_SHA256}, in stage S1 (ADR-0139 s9.1)")
 
 
-def require_kp_synthetic(item: rule_registry.RegistryRule) -> None:
-    if item.synthetic is not True:
-        raise KpApplicationError(f"{item.rule} is a genuine rule: stage S1 applies synthetic KP fixtures only "
-                                 f"(ADR-0139 s9.1)")
-    if item.school.value != APPLIED_SCHOOL:
-        raise KpApplicationError(f"{item.rule} belongs to the {item.school.value} school; this package applies KP rules "
-                                 f"only (ADR-0139 K7)")
+def require_published_fixture(item: rule_registry.RegistryRule) -> None:
+    """The record is, by identity and content hash, a record of the authoritative KP fixture publication, whatever the
+    supplied registry says: the authoritative publication holds synthetic KP fixtures only (require_kp_fixtures), so
+    this refuses a genuine rule, a rule of another school and a substituted rule rehashed to match itself (CEO HOLD H1
+    on PR #75). require_content then binds the record's content to that hash."""
+
+    try:
+        published = rule_registry.kp_fixtures().lookup(item.rule, item.version, item.variant)
+    except rule_registry.RegistryError as exc:
+        raise KpApplicationError(f"{item.rule} version {item.version} variant {item.variant!r} is not exactly a record "
+                                 f"of the KP fixture publication: {exc} (ADR-0139 s9.1, s9.2)") from exc
+    if item.content_hash != published.content_hash:
+        raise KpApplicationError(f"{item.rule} version {item.version} variant {item.variant!r} is not exactly a record "
+                                 f"of the KP fixture publication: its content hash is not the published one; stage S1 "
+                                 f"applies the two synthetic KP fixtures only (ADR-0139 s9.1, s9.2)")
+
+
+def require_complete_fixture(rule: RuleId, version: int, supplied: tuple) -> tuple:
+    """The supplied registry carries exactly the variants the authoritative KP fixture publication publishes for this
+    rule version, no fewer and no more; the variants applied are the authoritative ones (CEO HOLD H1 on PR #75)."""
+
+    try:
+        expected = rule_registry.kp_fixtures().variants(rule, version)
+    except rule_registry.RegistryError as exc:
+        raise KpApplicationError(f"{rule} version {version} is not published by the KP fixture publication: {exc}") from exc
+    if tuple(supplied) != tuple(expected):
+        raise KpApplicationError(f"an application of {rule} version {version} carries exactly the KP fixture "
+                                 f"publication's variants, {expected}; the registry supplied gives {tuple(supplied)}")
+    return tuple(expected)
 
 
 def require_content(item: rule_registry.RegistryRule) -> None:
@@ -170,7 +196,7 @@ def admit(item: rule_registry.RegistryRule, registry: rule_registry.RuleRegistry
     if type(item) is not rule_registry.RegistryRule:
         raise KpApplicationError("only a published registry rule is applied")
     require_fixture_publication(registry)
-    require_kp_synthetic(item)
+    require_published_fixture(item)
     require_content(item)
 
 
@@ -211,9 +237,11 @@ def apply_kp_from(chart: KpSyntheticChart, registry: rule_registry.RuleRegistry,
     if not isinstance(rule, RuleId):
         raise KpApplicationError("a rule is named by its RUL identifier")
     try:
-        items = tuple(registry.lookup(rule, version, variant) for variant in registry.variants(rule, version))
+        supplied = registry.variants(rule, version)
     except rule_registry.RegistryError as exc:
         raise KpApplicationError(f"{rule} version {version} is not published by the KP fixture publication: {exc}") from exc
+    variants = require_complete_fixture(rule, version, supplied)
+    items = tuple(registry.lookup(rule, version, variant) for variant in variants)
     for item in items:
         admit(item, registry)
     return KpApplication(rule=rule.value, version=version, records=tuple(_record(item, registry, chart) for item in items))
@@ -257,4 +285,5 @@ def verify(record: KpApplicationRecord, chart: KpSyntheticChart) -> rule_registr
 
 __all__ = ["APPLIED_SCHOOL", "KpApplication", "KpApplicationError", "KpApplicationRecord", "KpOrigin",
            "KpSyntheticChart", "RECORD_FIELDS", "RECORD_SCHEMA", "admit", "apply_kp_from", "apply_kp_rule", "canonical",
-           "claims_of", "record_hash", "require_content", "require_fixture_publication", "require_kp_synthetic", "verify"]
+           "claims_of", "record_hash", "require_complete_fixture", "require_content", "require_fixture_publication",
+           "require_published_fixture", "verify"]

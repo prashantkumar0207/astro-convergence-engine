@@ -1456,9 +1456,9 @@
   },
   "AD_kp_second_system": {
    "classification": "negative_control",
-   "refusals_verified": 29,
-   "legitimate_reads_preserved": 8,
-   "controls_rejected": 7,
+   "refusals_verified": 34,
+   "legitimate_reads_preserved": 10,
+   "controls_rejected": 11,
    "refused": [
     "a KP chart given to the Parashari evaluator",
     "a KP chart not declared synthetic",
@@ -1478,12 +1478,17 @@
     "a Parashari item on the KP basis",
     "a Parashari rule through the KP entry point",
     "a Parashari rule under the KP fixture pin",
+    "a dated KP-fixture item under substituted provenance, persisted",
+    "a dated KP-fixture item with its graph recorded, read",
+    "a dated KP-fixture row written past persist, read",
     "a forged KP fact persisted directly",
     "a genuine rule under the KP fixture pin",
     "a later allocation bound to another key",
     "a part of the promise group",
+    "a registry adding a variant to a KP fixture, under the KP fixture pin",
     "a reordered allocation among the first ten",
     "a store given a permissive KP verifier",
+    "a substituted KP rule rehashed to match itself, under the KP fixture pin",
     "a thirteenth allocation with no KP fixture",
     "an untimed KP item read by a store without the KP verifier",
     "an untimed KP item whose rule has a condition kind outside the KP significations",
@@ -1494,6 +1499,8 @@
     "144 KP-kernel charts: every answer equals judge_marriage and the independent intersection, with the retrograde qualifier, and every verdict is exhibited",
     "MIXED keeps both indications, neither conflicting with nor independent of the other",
     "a KP item renders its statement, claim states and KP untimed sentence from its publication",
+    "a registry holding exactly the KP fixture publication's records applies as the publication",
+    "dated evidence naming the pinned fixture rules persists and loads unchanged; only KP fixture identities are restricted",
     "every fired KP record projects to an untimed KP item that loads verified and reproduces",
     "no import crosses between the KP path and the Parashari path, in either direction",
     "promise fires alone on PROMISED, denial alone on DENIED, both on MIXED, neither on UNDETERMINED",
@@ -1502,10 +1509,14 @@
    ],
    "controls": [
     "a KP chart under another profile is answered without require_kp_chart",
-    "a genuine rule applies under the KP pin without require_kp_synthetic",
+    "a dated KP-fixture item persists without _require_kp_identity_untimed",
+    "a dated KP-fixture item with its graph recorded loads without _require_kp_identity_untimed",
+    "a genuine rule applies under the KP pin without require_published_fixture",
     "a later allocation bound to another key passes without later_allocation_failures",
     "a permissive KP verifier is held without require_governed_kp_verifier",
+    "a registry adding a variant applies without require_complete_fixture",
     "a substituted chart projects without require_entity_origin",
+    "a substituted, rehashed KP rule applies under the KP pin without require_published_fixture",
     "the KP fixtures apply under another pin without require_fixture_publication",
     "the tenth cusp is answered without require_certified_condition"
    ],
@@ -3240,7 +3251,15 @@
      ]
     },
     {
-     "callable": "engine.kp_interpretation.application.require_kp_synthetic",
+     "callable": "engine.kp_interpretation.application.require_published_fixture",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AD_kp_second_system"
+     ]
+    },
+    {
+     "callable": "engine.kp_interpretation.application.require_complete_fixture",
      "kind": "callable",
      "disposition": "GATED",
      "exercised_by": [
@@ -3408,6 +3427,14 @@
      ]
     },
     {
+     "callable": "engine.evidence.evidence_store.EvidenceStore._require_kp_identity_untimed",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AD_kp_second_system"
+     ]
+    },
+    {
      "callable": "engine.evidence.evidence_store.EvidenceStore.kp_verifier",
      "kind": "callable",
      "disposition": "GATED",
@@ -3417,6 +3444,14 @@
     },
     {
      "callable": "engine.evidence.rule_registry.kp_fixtures",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AD_kp_second_system"
+     ]
+    },
+    {
+     "callable": "engine.evidence.rule_registry.kp_fixture_identity",
      "kind": "callable",
      "disposition": "GATED",
      "exercised_by": [
