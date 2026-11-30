@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | INDEX ONLY - navigation aid, not evidence. See "What this file is" below. |
-| Version | 9.74.0 |
+| Version | 9.75.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-11-30 (INTERPRETATION exited at `c469d39` (`ADR-0138`); `ADR-0139` KP packet PROPOSED.) |
+| Last updated | 2026-11-30 (WP-K1 stage S1 in PR #75; the KP worksheet prepared.) |
 | Review cadence | Regenerate at the start of a session if stale; not load-bearing if it isn't. |
 
 # AI handoff: current state index
@@ -68,6 +68,18 @@ python scripts/check_adr_numbering.py             # highest issued ADR number
 - `CLAUDE.md` and `.claude/rules/*.md` - operating rules for an AI collaborator in this repository.
 
 ## Task handoff log (Claude -> ChatGPT, most recent first)
+
+### 2026-11-30 - WP-K1 stage S1 (`ADR-0139`): KP on synthetic fixtures; the KP worksheet
+
+- **`ADR-0139` ACCEPTED as amended** (s8 the owner's KD1 to KD7 verbatim; s9 the stage amendments, before code; s10 the record).
+- **Stage S1 (`e5094fb902a927087e744df175f3769bbebfaa20`):** RUL 11 and 12, two synthetic KP fixtures in their own pinned publication (the evidence-pinned snapshot kept);
+  an isolated KP evaluator (the 7th cusp and its two certified groups, intersection semantics, retrograde qualifier), KP application,
+  the additive H4 amendment (`KP_CUSP_SIGNIFICATION`) with a governed KP verifier and KP projection; gate AD (29/8/7, 144 KP-kernel
+  charts, every verdict exhibited). Gates A to AC as `main` but for gate M's declared count. CI `46386846522`.
+- **KD3:** `docs/KP_VERIFICATION_WORKSHEET.md`: Readers III and IV hashed and located; the proposed records in ACE's own words; the two
+  ACE-defined inferences kept apart.
+- **Not done:** no genuine KP rule; no CONVERGENCE; no prediction, real data or confidence; P8 deferred.
+- **Next:** the CEO audit of PR #75; the owner's KP review, a KP locator format and stage S2 activation.
 
 ### 2026-11-30 - INTERPRETATION exited; KP packet (`ADR-0139`) proposed
 

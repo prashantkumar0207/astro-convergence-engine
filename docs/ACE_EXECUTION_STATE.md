@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | **ACCEPTED (`ADR-0062`) - canonical, machine-checkable current-state record.** Regenerate/refresh on every meaningful implementation task, same discipline as `reports/AI_HANDOFF_CURRENT.md`. |
-| Version | 7.74.0 |
+| Version | 7.75.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-11-30 (**INTERPRETATION EXITED (`ADR-0138`), at `main` `c469d39` after PR #74 (WP-I5).** `ADR-0139` PROPOSED: KP as the second independently certified analytical system, work package WP-K1, in a draft PR for the owner's decisions.) |
+| Last updated | 2026-11-30 (**`ADR-0139` ACCEPTED as amended; WP-K1 stage S1 (synthetic KP) implemented in PR #75; the KP human-review worksheet prepared.** Stage S2 awaits the owner.) |
 | Review cadence | Refresh at the start of a session if stale; not load-bearing if it isn't. |
 
 # ACE execution state
@@ -43,22 +43,22 @@ independently is in these fields plus the pointers they name.
 | Field | Value |
 |---|---|
 | `CURRENT_PHASE` | **INTERPRETATION entered** (`ADR-0133`, owner-ratified 2026-11-26, from `main` `e043e75`), synthetic-only. EVIDENCE exited (`ADR-0129`). Phase exit (Q8 s7) is not decided. |
-| `CURRENT_MILESTONE` | INTERPRETATION EXITED (`ADR-0138`; WP-I1 to WP-I5 closed). Next: KP as the second analytical system, WP-K1 (`ADR-0139`, PROPOSED), toward CONVERGENCE's prerequisites. |
-| `CURRENT_AUTHORIZED_TASK` | Prepare the KP implementation authorization packet (`ADR-0139`) and this records reconciliation. Not authorized: any KP code, source pinning, RUL allocation, attestation or H4 amendment before the owner decides `ADR-0139` s5; any CONVERGENCE implementation; prediction, real data, measured performance or confidence claims. |
-| `TASK_OWNER` | USER (`ADR-0139` s5, KD1 to KD7, and its ratification), then CLAUDE (WP-K1), then CHATGPT (CEO audit). |
+| `CURRENT_MILESTONE` | INTERPRETATION EXITED. KP as the second analytical system: WP-K1 stage S1 (two synthetic KP fixtures, gate AD) in PR #75 for CEO audit; stage S2 (genuine KP records) awaits the owner's attestation and activation. |
+| `CURRENT_AUTHORIZED_TASK` | `ADR-0139` WP-K1 stage S1 (synthetic) and the KD3 worksheet. Not authorized: stage S2 (any genuine KP record, its publication, verification or admission) before the owner's completed attestation and explicit activation; merge; CONVERGENCE; prediction, real data, measured performance or confidence. |
+| `TASK_OWNER` | CHATGPT (CEO audit of PR #75), USER (the KP worksheet and stage S2 activation; the merge decision). |
 | `STATUS` | INTERPRETATION entered, synthetic-only. WP-I1 closed: certified house-lord placement (`PARASHARI_HOUSE_LORD_V1`, certified support), closed condition evaluation, synthetic rule application and deterministic explanation (gate Y). `ADR-0133` D1, D3, D4 and D5 accepted; D2 active for synthetic application (`ADR-0135`, WP-I3 closed, gate AA). `ADR-0136` (WP-I4 closed, PR #73, `e7eb8cb`): the twelve attested version-2 records of RUL 5 to 10 in untimed natal evidence on synthetic charts, gate AB; S2-3 MET for them only (s10). `ADR-0137` (WP-I5 closed, PR #74, `c469d39`): the explanation boundary over the publication bound to checked evidence, gate AC. **INTERPRETATION EXITED (`ADR-0138`).** `ADR-0134` resolves D6: H4 2.1.0 adds explicitly untimed natal evidence (s13). Every other genuine rule is still refused (`ADR-0132` s4). `EVIDENCE_FOUNDATIONS_V1` passes gates A to AC on `main`. Every certified calculation is unchanged. Limitations carried: L2, the qualifications X1, X2, X3 and I4, every certification non-claim, the three `TRANSIT_V1` overclaims, and prediction issuance without a roadmap placement. The product contract's canonical text is `specs/PROJECT_CHARTER.md` v1.4.0 (owner-ratified, `ADR-0117` and its addendum); the product-objective definition is CLOSED (`ADR-0118` s2). Neither is restated here. |
-| `LAST_COMPLETED_ACTION` | PR #74 (WP-I5) merged normally at `c469d39` after the CEO PASS at `a128076`; INTERPRETATION exited on the owner's ratification, with the CEO's LLM-boundary and exit approvals recorded (`ADR-0138`). |
+| `LAST_COMPLETED_ACTION` | WP-K1 stage S1 implemented and certified (gate AD); the KP witnesses hashed and located for the worksheet. |
 | `LAST_COMMIT` (main) | `c469d395c824b225d61a5b98c00c153a407c124a` (PR #74 merge; parents `e7eb8cb` and `a128076`). |
 | `LAST_COMMIT` (kp-wp-k1) | This branch, from `main` `c469d395c824b225d61a5b98c00c153a407c124a`; check its head live. |
 | `LAST_CI_RUN` | `46377123744` at `c469d39`: push to `main`, success on all four jobs. |
 | `LAST_CEO_DECISION` | PASS on PR #74 at `a128076`, for combined WP-I5 and INTERPRETATION exit approval. |
-| `NEXT_AUTHORIZED_ACTION` | The owner's decisions KD1 to KD7 and ratification of `ADR-0139`; then WP-K1 within it, in this work package's PR. CONVERGENCE entry needs, after KP: the five `EVIDENCE_INDEPENDENCE_DESIGN.md` s11 decisions, the design's approval and H8's ratification (`ADR-0139` s6). Deferred (P8): a roadmap placement for prediction issuance, the retirement of `SUPPORT_PATHS_V1` gates H and I, any real-data use. |
-| `WAITING_FOR` | USER: `ADR-0139` s5 and its ratification. |
-| `BLOCKER` | WP-K1 waits for the owner's decisions; K-B also needs the KP source witness pinned (KD3) and the owner's attestation (KD4). |
-| `CEO_APPROVAL_REQUIRED` | WP-K1's PR, when implemented; later, CONVERGENCE entry, its independence-computation checkpoint and exit. |
+| `NEXT_AUTHORIZED_ACTION` | The CEO audit of PR #75. The owner's KP human review (`docs/KP_VERIFICATION_WORKSHEET.md`), a KP locator format, and an explicit stage S2 activation, before any genuine KP rule. CONVERGENCE entry needs, after KP, the five independence-design decisions, the design's approval and H8's ratification (`ADR-0139` s6). Deferred (P8). |
+| `WAITING_FOR` | CHATGPT: the CEO audit of PR #75. USER: the KP worksheet, the KP locator format and stage S2 activation. |
+| `BLOCKER` | Stage S2 needs the owner's attestation and activation, and a KP locator format. |
+| `CEO_APPROVAL_REQUIRED` | PR #75 (WP-K1 stage S1); later stage S2; later CONVERGENCE entry, its checkpoint and exit. |
 | `CLAUDE_ACTION_REQUIRED` | None until the owner decides `ADR-0139` s5. Every relevant specification, milestone and review carries the Charter-compliance statement. |
-| `CHATGPT_ACTION_REQUIRED` | Review the `ADR-0139` packet, if the owner asks. |
-| `USER_ACTION_REQUIRED` | Decide `ADR-0139` s5 (KD1 to KD7) and ratify it. Later: the five independence-design decisions, the design's approval, H8's ratification, and the P8 items. |
+| `CHATGPT_ACTION_REQUIRED` | Audit PR #75. |
+| `USER_ACTION_REQUIRED` | The KP human review and its worksheet; a KP locator format; the stage S2 activation decision; the PR #75 merge decision after the CEO audit. |
 | `HANDOFF_REQUIRED` | None beyond this file and the latest entry in `reports/AI_HANDOFF_CURRENT.md`. |
 
 ## How to independently verify every field above
@@ -79,6 +79,7 @@ exactly as `reports/AI_HANDOFF_CURRENT.md` already requires of itself.
 
 | Version | Date | Change |
 |---|---|---|
+| 7.75.0 | 2026-11-30 | **`ADR-0139` ACCEPTED as amended; WP-K1 stage S1 in PR #75; the KP worksheet prepared.** Current-status fields reconciled. |
 | 7.74.0 | 2026-11-30 | **WP-I5 closed (PR #74 at `c469d39`); INTERPRETATION EXITED (`ADR-0138`); `ADR-0139` PROPOSED (KP, WP-K1).** Current-status fields reconciled. |
 | 7.73.0 | 2026-11-30 | **WP-I4 closed (PR #73 at `e7eb8cb`); S2-3 MET for the twelve records; `ADR-0137` WP-I5 in a draft PR; the INTERPRETATION exit assessment.** Current-status fields reconciled. |
 | 7.72.0 | 2026-11-29 | **`ADR-0136` ACCEPTED as amended; WP-I4 in PR #73; S2-3 recorded met for the twelve records (s10).** Current-status fields reconciled. |
