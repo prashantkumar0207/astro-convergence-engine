@@ -2863,6 +2863,9 @@ TEST_SOURCE = {"id": "SRC-TEST-0001", "school": "parashari", "work": "Test work,
                "edition": "Test edition", "language": "test", "witness_url": "https://example.invalid/witness",
                "witness_sha256": "0" * 64, "rights_basis": "test fixture; contains no source text"}
 TEST_LOCATOR = "chapter 24, verse 109, page 325"
+#: KP-P's operative locator (docs/KP_VERIFICATION_WORKSHEET.md L4), in the six-part format ADR-0139 s12 approves.
+KP_P_LOCATOR = ('W-KP4; edition not stated; Reader IV; ch. 38 "When will I marry", heading "Is Marriage Promised?"; '
+                'printed p. 121; PDF p. 125')
 
 
 def _write_json(path: Path, data) -> None:
@@ -5880,6 +5883,27 @@ def gate_ad_kp_second_system():
         refuses("a KP fixture publication with an uncertified condition", lambda: rule_registry.require_kp_fixtures(
             uncertified), "not a synthetic KP fixture on a certified KP condition")
 
+        # ---- the KP locator format (ADR-0139 s12): checked by school; BPHS's format unchanged
+        kp_source = rule_registry.AuthorizedSource(
+            id="SRC-KP-TEST", school=ProducingSystem.KP, work="Test KP work, written for these checks", edition="edition not stated",
+            language="test", witness_url="https://example.invalid/kp-witness", witness_sha256="0" * 64,
+            rights_basis="test fixture; contains no source text")
+
+        def kp_cited(school, locator):
+            rule_registry._require_authorized({"synthetic": False, "school": school, "citation": {
+                "source": kp_source.id if school == "kp" else TEST_SOURCE["id"], "locator": locator}}, (kp_source, parashari_source))
+            return True
+
+        parashari_source = rule_registry.AuthorizedSource(**{**TEST_SOURCE, "school": ProducingSystem.PARASHARI})
+        if not (kp_cited("kp", KP_P_LOCATOR) and kp_cited("parashari", TEST_LOCATOR)):
+            fail("Gate AD: the approved KP locator, or a BPHS locator for its own school, is not accepted")
+        preserved["the approved six-part KP locator is accepted for a KP source; BPHS's locator still for its school"] = True
+        refuses("a KP source cited at a BPHS-shaped locator", lambda: kp_cited("kp", TEST_LOCATOR), "a genuine KP rule's locator")
+        refuses("a KP locator with no PDF page", lambda: kp_cited("kp", KP_P_LOCATOR.rsplit("; ", 1)[0]),
+                "a genuine KP rule's locator")
+        refuses("a Parashari source cited at a KP locator", lambda: kp_cited("parashari", KP_P_LOCATOR),
+                "names chapter, verse and page")
+
         # ---- controls: each refusing check, weakened alone
         weakened("a KP chart under another profile is answered without require_kp_chart", kp_conditions,
                  "require_kp_chart", lambda chart: None,
@@ -5917,6 +5941,8 @@ def gate_ad_kp_second_system():
         weakened("a substituted chart projects without require_entity_origin", kp_natal, "require_entity_origin",
                  lambda chart, candidate: None,
                  lambda: bool(kp_natal.project_kp(store, substituted, substitute, owners["PROMISED"], at)))
+        weakened("a KP source cited at a BPHS-shaped locator passes without require_locator", rule_registry,
+                 "require_locator", lambda school, locator: None, lambda: kp_cited("kp", TEST_LOCATOR))
         weakened("a later allocation bound to another key passes without later_allocation_failures",
                  sys.modules[__name__], "later_allocation_failures", lambda planted, publication: [],
                  lambda: later_check({**later, 12: ("synthetic.kp.something-else", ProducingSystem.KP)}))

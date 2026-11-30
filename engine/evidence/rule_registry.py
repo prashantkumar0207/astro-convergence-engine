@@ -49,6 +49,10 @@ assert SOURCED_SNAPSHOT_SCHEMA == GENUINE_RULE_PROVENANCE_SCHEMA
 VERIFIED_ASPECTS = ("statement", "locator", "condition", "domain", "polarity")
 #: A genuine rule's locator, in its edition: "chapter 24, verse 109, page 325" or "chapter 24, verses 109-110, page 325".
 LOCATOR_PATTERN = re.compile(r"chapter [1-9][0-9]*, verses? [1-9][0-9]*(-[1-9][0-9]*)?, pages? [1-9][0-9]*(-[1-9][0-9]*)?")
+#: A KP source's locator, in the six parts the owner approved (ADR-0139 s12): witness; edition; Reader; chapter, heading or
+#: question; printed page; PDF page. The edition may be "edition not stated", as the copies show. BPHS keeps LOCATOR_PATTERN.
+KP_LOCATOR_PATTERN = re.compile(r"W-KP[1-9][0-9]*; (edition not stated|edition [^;]+); Reader (I|II|III|IV|V|VI); [^;]+; "
+                                r"printed pp?\. [1-9][0-9]*(-[1-9][0-9]*)?; PDF pp?\. [1-9][0-9]*(-[1-9][0-9]*)?")
 _SHA256 = re.compile(r"[0-9a-f]{64}")
 MANIFEST_SCHEMA = "ace-rule-snapshot-manifest-v1"
 HISTORY_SCHEMA = "ace-rul-allocation-history-v1"
@@ -466,7 +470,18 @@ def _require_authorized(data: dict, sources: tuple) -> None:
     if not listed or listed[0].school.value != data["school"]:
         raise RegistryError("the registry publishes synthetic rules only, unless a rule cites an authorized source of "
                             "its own school (ADR-0120 D1, AC11; ADR-0130)")
-    locator = citation["locator"] if "locator" in citation else None
+    require_locator(data["school"], citation["locator"] if "locator" in citation else None)
+
+
+def require_locator(school: str, locator) -> None:
+    """A genuine rule's locator is in its school's format: a KP source's in the six approved parts (KP_LOCATOR_PATTERN;
+    ADR-0139 s12), every other school's naming chapter, verse and page (LOCATOR_PATTERN; ADR-0130), unchanged."""
+
+    if school == ProducingSystem.KP.value:
+        if not isinstance(locator, str) or KP_LOCATOR_PATTERN.fullmatch(locator) is None:
+            raise RegistryError(f"a genuine KP rule's locator names witness; edition; Reader; chapter, heading or question; "
+                                f"printed page; PDF page: {locator!r} (ADR-0139 s12)")
+        return
     if not isinstance(locator, str) or LOCATOR_PATTERN.fullmatch(locator) is None:
         raise RegistryError(f"a genuine rule's locator names chapter, verse and page in its edition: {locator!r} "
                             f"(ADR-0130)")
@@ -893,4 +908,4 @@ __all__ = ["CONDITION_SCHEMA", "Citation", "ClaimState", "CertificationLevel", "
            "for_evidence", "load_attestations", "publishes", "require_attested", "require_verified_history", "verified",
            "require_confirmation", "require_single_check", "require_unassisted", "require_verified_record",
            "admitted_identity", "admitted", "KP_CERTIFIED_CONDITIONS", "KP_FIXTURE_MANIFEST_NAME",
-           "KP_FIXTURE_PINNED_SNAPSHOT_SHA256", "kp_fixture_identity", "kp_fixtures", "require_kp_fixtures"]
+           "KP_FIXTURE_PINNED_SNAPSHOT_SHA256", "KP_LOCATOR_PATTERN", "require_locator", "kp_fixture_identity", "kp_fixtures", "require_kp_fixtures"]

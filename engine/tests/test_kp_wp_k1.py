@@ -50,7 +50,7 @@ def test_no_import_crosses_between_the_kp_and_parashari_paths():
 
 def test_gate_ad_passes_with_its_refusals_and_controls():
     result = certifier.gate_ad_kp_second_system()
-    assert (result["refusals_verified"], result["legitimate_reads_preserved"], result["controls_rejected"]) == (34, 10, 11)
+    assert (result["refusals_verified"], result["legitimate_reads_preserved"], result["controls_rejected"]) == (37, 11, 12)
     assert sorted(result["verdicts_exhibited"]) == ["DENIED", "MIXED", "PROMISED", "UNDETERMINED"]
 
 

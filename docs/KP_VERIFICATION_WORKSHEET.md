@@ -3,18 +3,18 @@ Document status header - keep current on every edit.
 -->
 | Field | Value |
 |---|---|
-| Status | **OPEN. Prepared for the owner's human review (`ADR-0139` KD3, KD4); not yet filled in.** No genuine KP rule is published, verified or admitted until the owner completes it and explicitly authorizes activation (`ADR-0139` s9.1, stage S2). |
-| Version | 0.2.0 |
+| Status | **OPEN. The final KP-P-only human-review worksheet (`ADR-0139` s12); not yet filled in.** No genuine KP rule is published, verified or admitted until the owner completes it and explicitly authorizes activation. KP-D is deferred (s4.4). |
+| Version | 0.3.0 |
 | Owner | Project Owner (`ADR-0051` D4) |
 | Last updated | 2026-11-30 |
 | Review cadence | On each verifier entry, and on any change to a witness, a locator or a proposed record |
 
-# KP human-review packet: the 7th cusp's sub-lord and its two groups (stage S2)
+# KP human-review worksheet: KP-P, the 7th cusp's sub-lord and the promise group (stage S2)
 
 ## 1. Purpose and limits
 
-This packet prepares the owner's human-review attestation (`ADR-0136` s9.1, reused by `ADR-0139` KD4) for two proposed genuine KP
-rules on the 7th cusp's sub-lord: the promise group (2, 7, 11) and the denial group (1, 6, 10, 12). It reuses the completed research
+This packet prepares the owner's human-review attestation (`ADR-0136` s9.1, reused by `ADR-0139` KD4) for the one genuine KP rule
+stage S2 may admit (`ADR-0139` s12): KP-P, the 7th cusp's sub-lord signifying the promise group (2, 7, 11). It reuses the completed research
 (`docs/KP_SIGNIFICATOR_SPEC.md` s19, `DP-030` s11, `ADR-0080`) and adds only what KD3 asks: exact witness hashes, the editions as far as
 the copies show them, and exact page locators, each checked against the rendered page (s3).
 
@@ -46,7 +46,7 @@ the copies show them, and exact page locators, each checked against the rendered
 
 ## 3. The passages
 
-Locators use the format proposed in s6: witness; edition; Reader; chapter, heading or question; printed page; PDF page.
+Locators use the six-part KP format the owner approved (`ADR-0139` s12; `rule_registry.KP_LOCATOR_PATTERN`): witness; edition; Reader; chapter, heading or question; printed page; PDF page.
 
 | # | Locator | Context | What the passage does, in ACE's words |
 |---|---|---|---|
@@ -70,37 +70,37 @@ Notes on the passages:
 
 Mark each **A** (agree), **D** (disagree) or **U** (unsure), and explain every D or U.
 
-### 4.1 The proposed records, in ACE's own words
+### 4.1 The proposed record, in ACE's own words
 
-| Record | Condition | Polarity | Proposed statement | Source statement cited to | Inferences |
+| Record | Condition | Polarity | Proposed statement | Source statement cited to | Inference |
 |---|---|---|---|---|---|
 | KP-P | `cusp_sublord_signifies` (cusp 7, houses 2, 7, 11) | positive | When the sub-lord of the seventh cusp signifies the second, seventh or eleventh house, marriage is described as promised. | L4 (operative, natal); L2, L3 (rationale) | N2 |
-| KP-D | `cusp_sublord_signifies` (cusp 7, houses 1, 6, 10, 12) | negative | In a horary judgement of a particular proposed marriage, when the sub-lord of the seventh cusp signifies the first, sixth, tenth or twelfth house, that marriage is described as not taking place with that party. | L1 only | N1, N2 |
 
-KP-D's earlier wording ("marriage is described as denied", cited to L1 and L5) stated more than any passage does, so it is withdrawn:
-- L1 is horary and concerns one party.
-- L5 concerns significators' sub-lords.
-- L6, the only natal denial passage, names 4, 6 and 10.
-
-Any natal use of KP-D is therefore the ACE inference N1, never a source statement.
+KP-P's citation, in the approved format, is L4's locator (s3). When KP-P does not fire, nothing is claimed: the absence of the promise
+is never read as a denial (`ADR-0139` s12).
 
 ### 4.2 Source statements (independently reviewable)
 
-| Check | KP-P | KP-D |
-|---|---|---|
-| T: each cited passage is at its locator in the pinned witness | | |
-| C: the passage's condition is the 7th cusp's sub-lord signifying that group | | |
-| P: the effect is favourable (KP-P) or adverse (KP-D) | | |
-| I: the statement describes the passage fairly, adding nothing material, its context (s3) included | | |
-| The groups are exactly 2, 7, 11 and 1, 6, 10, 12 | | |
+| Check | KP-P |
+|---|---|
+| T: each cited passage (L2, L3, L4) is at its locator in the pinned witness | |
+| C: L4's condition is the 7th cusp's sub-lord signifying 2, 7 or 11 | |
+| P: L4's effect is favourable: marriage promised | |
+| I: the statement describes L4 fairly, adding nothing material, its natal context included | |
+| The group is exactly 2, 7, 11 | |
 
-### 4.3 ACE-defined inferences (reviewed as inferences; never marked independently checked)
+### 4.3 ACE-defined inference (reviewed as an inference; never marked independently checked)
 
 | Inference | The owner's note |
 |---|---|
-| N1: applying KP-D to a natal chart, when L1 is a horary judgement about one party, and L6, the natal passage, names a different group (4, 6, 10) | |
 | N2: the aspect convention used to decide signification (`ADR-0078`) | |
-| MIXED (both groups signified) keeps both indications; UNDETERMINED fires neither (`ADR-0139` KD6) | |
+| KP-P not firing claims nothing; RUL 11 and 12 and the synthetic four-way judgment stay as certified (`ADR-0139` KD6, s12) | |
+
+### 4.4 Deferred: KP-D and the denial passages (not reviewed for admission)
+
+KP-D's natal activation is deferred (`ADR-0139` s12). The passages keep their distinct scopes for any future, separately certified work:
+L1 is horary and concerns one party; L5 concerns significators' sub-lords; L6 is a separate candidate natal denial rule (4, 6, 10),
+which would need its own certification. Nothing here reconciles them.
 
 ## 5. Verifier record
 
@@ -119,21 +119,16 @@ Any natal use of KP-D is therefore the ACE inference N1, never a source statemen
 
 ## 6. What activation then needs (stage S2; not done here)
 
-- **A KP locator format, approved by the owner.** The registry's genuine-rule locator is "chapter N, verse N, page N" (`LOCATOR_PATTERN`,
-  BPHS-shaped); the Readers have no verses.
-  - The CEO's recommendation, used in s3, gives six parts, in order: witness; edition; Reader; chapter, heading or question; printed
-    page; PDF page.
-  - Proposed:
-    - It would be a second, separately named pattern, checked by its own gate, applying to KP-school sources only.
-    - `LOCATOR_PATTERN` and every BPHS citation stay unchanged.
-    - The edition part may read "edition not stated", which is what the copies show.
-- **Decisions on KP-D (s4.1):** whether N1 is accepted, given L6; or whether stage S2 admits KP-P alone and defers KP-D.
-- Two new genuine RUL identities, allocated by the governed authoring process; a citation-only publication, then the attested version;
-  their admission list; and an explicit activation authorization, each before any genuine KP rule is applied or projected.
+- The KP locator format is approved and implemented (`rule_registry.KP_LOCATOR_PATTERN`, checked by school by `require_locator`;
+  gate AD). BPHS's format (`LOCATOR_PATTERN`) is unchanged.
+- This worksheet completed and signed by the owner (s4, s5), with each copy's edition ("not stated in the copy" if so) and the rights basis.
+- One new genuine RUL identity for KP-P, allocated by the governed authoring process; a citation-only publication, then the attested
+  version; its admission; and an explicit activation authorization, each before KP-P is applied or projected.
 
 ## Change history
 
 | Version | Date | Change |
 |---|---|---|
+| 0.3.0 | 2026-11-30 | KP-P only (`ADR-0139` s12): the checks, verifier record and activation steps cover KP-P alone; KP-D deferred, with L1, L5 and L6 kept in their distinct scopes; the approved KP locator format applied and implemented. |
 | 0.2.0 | 2026-11-30 | Locators resolved against the rendered pages of the owner's reference copies (hashes recomputed and equal), in the CEO-recommended citation format. W-KP4's locators are corrected: L4 is printed p. 121 only; L5 concerns significators' sub-lords. New L6 is a natal denial passage on 4, 6 and 10. KP-D is reworded to L1's horary, single-party scope, with natal use an inference (N1). Edition and rights basis recorded as far as the copies show. |
 | 0.1.0 | 2026-11-30 | Prepared, unfilled, on `ADR-0139` KD3: witness hashes and locators added to the completed research. |

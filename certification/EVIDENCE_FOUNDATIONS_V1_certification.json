@@ -1456,9 +1456,9 @@
   },
   "AD_kp_second_system": {
    "classification": "negative_control",
-   "refusals_verified": 34,
-   "legitimate_reads_preserved": 10,
-   "controls_rejected": 11,
+   "refusals_verified": 37,
+   "legitimate_reads_preserved": 11,
+   "controls_rejected": 12,
    "refused": [
     "a KP chart given to the Parashari evaluator",
     "a KP chart not declared synthetic",
@@ -1469,15 +1469,18 @@
     "a KP item on the Parashari basis",
     "a KP item relabelled to the rule that does not fire on its chart",
     "a KP item with dated timing",
+    "a KP locator with no PDF page",
     "a KP record made on a substituted chart",
     "a KP record that did not fire",
     "a KP record verified against another chart",
     "a KP record verified against the same time at another latitude",
     "a KP record with rehashed claim states",
+    "a KP source cited at a BPHS-shaped locator",
     "a Parashari chart given to the KP evaluator",
     "a Parashari item on the KP basis",
     "a Parashari rule through the KP entry point",
     "a Parashari rule under the KP fixture pin",
+    "a Parashari source cited at a KP locator",
     "a dated KP-fixture item under substituted provenance, persisted",
     "a dated KP-fixture item with its graph recorded, read",
     "a dated KP-fixture row written past persist, read",
@@ -1504,11 +1507,13 @@
     "every fired KP record projects to an untimed KP item that loads verified and reproduces",
     "no import crosses between the KP path and the Parashari path, in either direction",
     "promise fires alone on PROMISED, denial alone on DENIED, both on MIXED, neither on UNDETERMINED",
+    "the approved six-part KP locator is accepted for a KP source; BPHS's locator still for its school",
     "the two KP fixtures are RUL 11 and 12, allocated after ADR-0132's ten, in their own publication",
     "two independent runs give byte-identical KP rows and graphs"
    ],
    "controls": [
     "a KP chart under another profile is answered without require_kp_chart",
+    "a KP source cited at a BPHS-shaped locator passes without require_locator",
     "a dated KP-fixture item persists without _require_kp_identity_untimed",
     "a dated KP-fixture item with its graph recorded loads without _require_kp_identity_untimed",
     "a genuine rule applies under the KP pin without require_published_fixture",
@@ -3452,6 +3457,14 @@
     },
     {
      "callable": "engine.evidence.rule_registry.kp_fixture_identity",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AD_kp_second_system"
+     ]
+    },
+    {
+     "callable": "engine.evidence.rule_registry.require_locator",
      "kind": "callable",
      "disposition": "GATED",
      "exercised_by": [

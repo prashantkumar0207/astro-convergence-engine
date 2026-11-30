@@ -11,10 +11,10 @@ docs/VALIDATION_STANDARD.md s1. Do not edit: regenerate.
 
 ## Run metadata
 
-- source_revision: c22c5fcb11ca5ad716f8b9e8a4e35df6c6ff1843
+- source_revision: 66ca9667599308eacb2dde5c63fc6b07953c97ad
 - working_tree_dirty: False
 - engine_version: 0.3.0
-- executed_utc: 2026-11-30T11:31:58Z
+- executed_utc: 2026-11-30T13:00:54Z
 - python: 3.11.17
 - holdout_cases: H1_london_1823, H2_newyork_1900, H3_sydney_1946, H4_delhi_1979, H5_reykjavik_1992, H6_quito_2010, H7_tokyo_2033, H8_mumbai_2077, H9_paris_2350, H10_boundary_moon_a, H11_boundary_moon_b
 - reference_binary: swetest 2.10.03 (bundled, version-verified at runtime)

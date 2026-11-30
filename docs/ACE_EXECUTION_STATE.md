@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | **ACCEPTED (`ADR-0062`) - canonical, machine-checkable current-state record.** Regenerate/refresh on every meaningful implementation task, same discipline as `reports/AI_HANDOFF_CURRENT.md`. |
-| Version | 7.76.0 |
+| Version | 7.77.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-11-30 (**The CEO's HOLD on PR #75 remediated (H1, H2); the KP human-review packet resolved against the reference copies.** Stage S2 awaits the owner.) |
+| Last updated | 2026-11-30 (**CEO PASS on WP-K1 stage S1; `ADR-0139` s12: stage S2 scope KP-P only, the KP locator format approved and implemented; `ADR-0140`: the reference library and source-first research.** Stage S2 awaits the owner's attestation and activation.) |
 | Review cadence | Refresh at the start of a session if stale; not load-bearing if it isn't. |
 
 # ACE execution state
@@ -43,22 +43,22 @@ independently is in these fields plus the pointers they name.
 | Field | Value |
 |---|---|
 | `CURRENT_PHASE` | **INTERPRETATION entered** (`ADR-0133`, owner-ratified 2026-11-26, from `main` `e043e75`), synthetic-only. EVIDENCE exited (`ADR-0129`). Phase exit (Q8 s7) is not decided. |
-| `CURRENT_MILESTONE` | INTERPRETATION EXITED. KP as the second analytical system: WP-K1 stage S1 (two synthetic KP fixtures, gate AD), with the CEO's HOLD remediated, in PR #75 for CEO re-audit; stage S2 (genuine KP records) awaits the owner. |
-| `CURRENT_AUTHORIZED_TASK` | `ADR-0139` WP-K1 stage S1 (synthetic) and the KD3 worksheet. Not authorized: stage S2 (any genuine KP record, its publication, verification or admission) before the owner's completed attestation and explicit activation; merge; CONVERGENCE; prediction, real data, measured performance or confidence. |
+| `CURRENT_MILESTONE` | INTERPRETATION EXITED. KP as the second analytical system: WP-K1 stage S1 passed by the CEO (PR #75, not merged); stage S2 (KP-P only) prepared, awaiting the owner's attestation and activation. |
+| `CURRENT_AUTHORIZED_TASK` | `ADR-0139` s12 stage S2 preparation (KP-P-only worksheet, KP locator format) and `ADR-0140` (reference library, source-first policy), within PR #75. Not authorized: any genuine KP rule's allocation, publication or admission before the owner's attestation and activation; KP-D or an L6 rule; merge; CONVERGENCE; prediction, real data, measured performance or confidence. |
 | `TASK_OWNER` | CHATGPT (CEO audit of PR #75), USER (the KP worksheet and stage S2 activation; the merge decision). |
 | `STATUS` | INTERPRETATION entered, synthetic-only. WP-I1 closed: certified house-lord placement (`PARASHARI_HOUSE_LORD_V1`, certified support), closed condition evaluation, synthetic rule application and deterministic explanation (gate Y). `ADR-0133` D1, D3, D4 and D5 accepted; D2 active for synthetic application (`ADR-0135`, WP-I3 closed, gate AA). `ADR-0136` (WP-I4 closed, PR #73, `e7eb8cb`): the twelve attested version-2 records of RUL 5 to 10 in untimed natal evidence on synthetic charts, gate AB; S2-3 MET for them only (s10). `ADR-0137` (WP-I5 closed, PR #74, `c469d39`): the explanation boundary over the publication bound to checked evidence, gate AC. **INTERPRETATION EXITED (`ADR-0138`).** `ADR-0134` resolves D6: H4 2.1.0 adds explicitly untimed natal evidence (s13). Every other genuine rule is still refused (`ADR-0132` s4). `EVIDENCE_FOUNDATIONS_V1` passes gates A to AC on `main`. Every certified calculation is unchanged. Limitations carried: L2, the qualifications X1, X2, X3 and I4, every certification non-claim, the three `TRANSIT_V1` overclaims, and prediction issuance without a roadmap placement. The product contract's canonical text is `specs/PROJECT_CHARTER.md` v1.4.0 (owner-ratified, `ADR-0117` and its addendum); the product-objective definition is CLOSED (`ADR-0118` s2). Neither is restated here. |
-| `LAST_COMPLETED_ACTION` | H1 and H2 reproduced and remediated (gate AD 34/10/11; mutation audit clean); the KP packet's locators checked against the rendered pages, with L5 corrected, a natal 4/6/10 denial passage (L6) found, and KP-D reworded to its horary scope. |
+| `LAST_COMPLETED_ACTION` | The KP locator format implemented (gate AD 37/11/12); the KP-P-only worksheet; the whole reference library catalogued read-only outside Git (37 PDFs); the source-first policy recorded. |
 | `LAST_COMMIT` (main) | `c469d395c824b225d61a5b98c00c153a407c124a` (PR #74 merge; parents `e7eb8cb` and `a128076`). |
 | `LAST_COMMIT` (kp-wp-k1) | This branch, from `main` `c469d395c824b225d61a5b98c00c153a407c124a`; check its head live. |
 | `LAST_CI_RUN` | `46377123744` at `c469d39`: push to `main`, success on all four jobs. |
 | `LAST_CEO_DECISION` | PASS on PR #74 at `a128076`, for combined WP-I5 and INTERPRETATION exit approval. |
-| `NEXT_AUTHORIZED_ACTION` | The CEO re-audit of PR #75. The owner's decisions for stage S2: the KP locator format; KP-D (accept N1 given L6, or admit KP-P alone); the attestation with editions and the rights basis; activation. CONVERGENCE entry needs, after KP, the five independence-design decisions, the design's approval and H8's ratification (`ADR-0139` s6). Deferred (P8). |
-| `WAITING_FOR` | CHATGPT: the re-audit of PR #75. USER: the KP locator format, the KP-D decision, the attestation and stage S2 activation. |
-| `BLOCKER` | Stage S2 needs the owner's attestation and activation, and a KP locator format. |
+| `NEXT_AUTHORIZED_ACTION` | The owner completes `docs/KP_VERIFICATION_WORKSHEET.md` 0.3.0 for KP-P and decides activation; then KP-P's governed allocation, citation-only publication, attested version and admission. The PR #75 merge decision (CEO PASS given; the owner's separate approval needed). Deferred: KP-D, L6, CONVERGENCE, P8. |
+| `WAITING_FOR` | USER: the KP-P attestation (with each copy's edition and the rights basis), stage S2 activation, and the PR #75 merge decision. |
+| `BLOCKER` | Stage S2 needs the owner's completed KP-P attestation and an explicit activation authorization. |
 | `CEO_APPROVAL_REQUIRED` | PR #75 (WP-K1 stage S1); later stage S2; later CONVERGENCE entry, its checkpoint and exit. |
 | `CLAUDE_ACTION_REQUIRED` | None until the owner decides `ADR-0139` s5. Every relevant specification, milestone and review carries the Charter-compliance statement. |
-| `CHATGPT_ACTION_REQUIRED` | Re-audit PR #75 (H1, H2 remediation; the KP packet). |
-| `USER_ACTION_REQUIRED` | The KP human review (`docs/KP_VERIFICATION_WORKSHEET.md` 0.2.0); the KP locator format; the KP-D decision; the stage S2 activation decision; the PR #75 merge decision after the CEO's PASS. |
+| `CHATGPT_ACTION_REQUIRED` | Review the stage S2 preparation and ADR-0140 on PR #75 if required. |
+| `USER_ACTION_REQUIRED` | Complete the KP-P worksheet and its verifier record; decide stage S2 activation; decide the PR #75 merge. |
 | `HANDOFF_REQUIRED` | None beyond this file and the latest entry in `reports/AI_HANDOFF_CURRENT.md`. |
 
 ## How to independently verify every field above
@@ -79,6 +79,7 @@ exactly as `reports/AI_HANDOFF_CURRENT.md` already requires of itself.
 
 | Version | Date | Change |
 |---|---|---|
+| 7.77.0 | 2026-11-30 | **CEO PASS on stage S1; `ADR-0139` s12 (stage S2: KP-P only; KP locator format); `ADR-0140` (reference library; source-first research).** Current-status fields reconciled. |
 | 7.76.0 | 2026-11-30 | **The CEO's HOLD on PR #75 remediated (H1, H2); the KP packet resolved against the reference copies.** Current-status fields reconciled. |
 | 7.75.0 | 2026-11-30 | **`ADR-0139` ACCEPTED as amended; WP-K1 stage S1 in PR #75; the KP worksheet prepared.** Current-status fields reconciled. |
 | 7.74.0 | 2026-11-30 | **WP-I5 closed (PR #74 at `c469d39`); INTERPRETATION EXITED (`ADR-0138`); `ADR-0139` PROPOSED (KP, WP-K1).** Current-status fields reconciled. |

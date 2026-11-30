@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | INDEX ONLY - navigation aid, not evidence. See "What this file is" below. |
-| Version | 9.76.0 |
+| Version | 9.77.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-11-30 (PR #75: the CEO's HOLD remediated; the KP packet resolved.) |
+| Last updated | 2026-11-30 (Stage S1 passed; stage S2 prepared, KP-P only; ADR-0140.) |
 | Review cadence | Regenerate at the start of a session if stale; not load-bearing if it isn't. |
 
 # AI handoff: current state index
@@ -68,6 +68,18 @@ python scripts/check_adr_numbering.py             # highest issued ADR number
 - `CLAUDE.md` and `.claude/rules/*.md` - operating rules for an AI collaborator in this repository.
 
 ## Task handoff log (Claude -> ChatGPT, most recent first)
+
+### 2026-11-30 - CEO PASS on stage S1; stage S2 prepared (KP-P only); the reference library (`ADR-0139` s12, `ADR-0140`)
+
+- **`ADR-0139` s12:** the owner's S2 scope, verbatim. KP-P is the only genuine rule for S2. KP-D is deferred, with L1, L5 and L6 kept
+  distinct. The absence of the promise claims no denial. RUL 11 and 12 are unchanged.
+- **KP locator format:** approved, and implemented as `rule_registry.KP_LOCATOR_PATTERN`, checked by school (`require_locator`). BPHS's
+  `LOCATOR_PATTERN` and its message are unchanged. Gate AD is now 37/11/12.
+- **Worksheet:** `docs/KP_VERIFICATION_WORKSHEET.md` 0.3.0, KP-P only, unfilled.
+- **`ADR-0140`:** the owner's library and source-first text, verbatim. The policy is in `docs/INTERPRETATION_SOURCE_WITNESSES.md` s6
+  and s7. The library is catalogued read-only outside Git: 37 PDFs, with incremental SHA-256.
+- **Not done:** no genuine KP rule allocated, published or admitted; no merge; no CONVERGENCE; P8 deferred.
+- **Next:** the owner's KP-P attestation and stage S2 activation; the PR #75 merge decision.
 
 ### 2026-11-30 - PR #75: CEO HOLD H1 and H2 remediated; the KP human-review packet (`ADR-0139` s11)
 

@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | ACTIVE REGISTER. **ACCEPTED (47): ADR-0001, ADR-0002, ADR-0005 through ADR-0012, ADR-0015, ADR-0016, ADR-0017, ADR-0033 through ADR-0037, ADR-0039 through ADR-0042, ADR-0044, ADR-0045, ADR-0046, ADR-0048 through ADR-0069**, owner-ratified across 2026-08-13, 2026-08-14, 2026-08-17, 2026-08-18, 2026-08-19, 2026-08-20, 2026-08-21 and 2026-08-22. **`ADR-0069` ratifies `DP-016` Option 1: H-05 closed via a new hermetic-tier test file (`engine/tests/test_vimshottari_hermetic_baseline.py`) freezing the already-oracle-validated Vimshottari anchor construction for five seed cases, plus a genuine negative control independently verified by actually mutating and reverting the production line in-session. No certified value changes; `certify_vimshottari.py`/`VIMSHOTTARI_V1_certification.json` untouched; M-03 scan surface confirmed unaffected. H-06/H-08/M-02/dasha boundary-proximity indicator not touched.** **`ADR-0068` records the owner's ratification of the FOUNDATION-exit readiness audit: "CEO RATIFICATION — FOUNDATION EXIT. I ratify ADR-0068 and declare FOUNDATION EXITED." All six `Q8_CLOSURE_MATRIX.md` s4 implementation-scope items have a settled, ratified disposition (rise/set, panchanga, `TRIKALAM_V1` certified and checkpointed; H-01/H-02 resolved; boundary-proximity indicators and civil-date rendering explicitly decoupled from the checkpoint by their own ratified decisions, `ADR-0067` and the `ADR-0063` addendum). **FOUNDATION IS FORMALLY EXITED AS OF 2026-08-22.** This does NOT authorize JATAKA - `Q8_CLOSURE_MATRIX.md` s5's own entry criteria (the Dasha roadmap's six steps, `docs/DASHA_CERTIFICATION_ROADMAP.md`, `Status: PROPOSED`) remain separately unmet. No certified calculation changed; no FOUNDATION item reopened; `phase-g-governance` not merged to `main`.** **`ADR-0067` ratifies `DP-015`: H-01/`ADR-0066`'s Q8 carve-out reading confirmed textually valid but novel, no precedent claimed; the carve-out's general reach beyond H-01/H-02 confirmed genuinely ambiguous, not silently generalized to any other FOUNDATION item; boundary-proximity indicators decoupled from the current FOUNDATION-exit checkpoint via `DP-015` §F "Option 3 (AMENDED)", ratified exactly as written - explicitly tracked as future work, not certified, does not gate exit, no future consumer may treat it as certified, any future consumer must certify first or explicitly refuse/gate, no certified values changed, no methodology specified here, a future decision paper determines it.** **`ADR-0066` ratifies `DP-014` Option 2: `find_crossings()` now raises `UnsupportedNodePolicyError` for Rahu/Ketu under any `node_policy` other than the certified mean node, converting H-01's silent transit-event incompleteness into an explicit refusal. No certified `TRANSIT_V1` value changes (confirmed by isolated-venv regeneration - only the already-understood ULP noise and volatile fields differed, and that regenerated artifact was discarded, not committed); Options 1/3 not chosen; Tier-0's Locked scope not touched.** **`ADR-0065` ratifies `DP-013`'s H-02 fix Option 1: `TransitEvent.declared_division`, an additive field classified from the exact `target_longitude`, with a new Gate E (genuine negative control) in `certify_transits.py`. No certified `TRANSIT_V1` value changes; Options 2/3 not chosen; Tier-0's Locked scope not touched.** **`ADR-0063` ratifies `DP-012` Option C: civil-date rendering for dasha boundaries is explicitly deferred, not authorized for implementation - `DP-012` itself unedited, per the established "paper is not the decision" discipline. A 2026-08-22 addendum to `ADR-0063` (**ratified**, `Status: ACCEPTED`, per the owner's "CEO RATIFICATION — ADR-0063 ADDENDUM" instruction) records a narrow qualification - `ADR-0063`'s original claim of independently satisfying `Q8_CLOSURE_MATRIX.md` s4 must not be relied upon without it, following `DP-015`'s finding that the carve-out's general reach is genuinely ambiguous - and explicitly decouples civil-date rendering from the current FOUNDATION-exit checkpoint, matching `ADR-0067`'s equivalent treatment of boundary-proximity indicators.** `ADR-0064` ratifies `DP-013` Option C (independent reference + PyJHora) and records the executed reproduction: H-02 independently confirmed for the Sun (2 of 12 sankranti, exact match to the original audit), PyJHora recorded as an evidenced limitation (cannot resolve the defect's own precision scale, by either method tested) rather than manufactured agreement. `TRANSIT_V1` unmodified by the reproduction itself; **pushed and CI-confirmed green** (run `32375941348`, all four jobs, both new steps genuinely executed under the hash-pinned oracle environment). A fix option was chosen 2026-08-21 - see `ADR-0065`.** **`ADR-0062` adds the permanent ACE execution-state mechanism (`docs/ACE_EXECUTION_STATE.md`) plus an explicit prohibition on the user relaying reports between Claude and ChatGPT - operationalizes `ADR-0056`'s already-ratified s11 point 3, does not reopen it.** **`ADR-0060` ratifies `DP-011` Option C seeded by Option B: Rahu Kalam/Yamaganda/Gulika become named, profile-selectable variants; the PyJHora 4.8.7 `trikalam()` convention is independently inspected, transcribed and frozen as the seed variant `PYJHORA_TRIKALAM_V1`. Authorizes only that one variant's implementation/certification work - does not itself certify it, does not authorize a second variant, and does not authorize Muhurta-specific consumption. `ADR-0061` records that implementation as built, locally verified, then **pushed and CI-confirmed green** (run `32358109807`, all four jobs, oracle job genuinely executing `TRIKALAM_V1`'s Gate F) - a 2026-08-20 evidence addendum records the CI confirmation and a recovered, expected M-03 drift finding (177->180, same class as `ADR-0053`/`ADR-0054`); a second 2026-08-20 addendum records a genuine ULP battery added to Gate C (exact sunrise weekday-rollover instant, with negative control), remediating a CEO-audit finding that the prior Gate C was a pinning/tolerance check, not a true ULP battery - **pushed and CI-confirmed green** (run `32361308330`, all four jobs, oracle-job log directly confirming `ulp_boundary_checked: True, ulp_negative_control_verified: True`). A third 2026-08-20 addendum records the **owner's acceptance of `TRIKALAM_V1`'s FOUNDATION per-capability checkpoint** - `TRIKALAM_V1` is now FOUNDATION checkpoint-accepted / production-certified. FOUNDATION's own phase-exit criteria remain open: civil-date rendering is now explicitly deferred by decision (`ADR-0063`, `DP-012` Option C), not implemented; H-01 and H-02 still lack any ratified decision paper.** **`ADR-0056` formalizes the four-role AI collaboration model (USER/CLAUDE/CHATGPT/CODEX); Codex is explicitly excluded from the ACE workflow. `ADR-0057` (CEO-audit HOLD remediation) adds ACE interaction mode and mandatory session-start audit to `specs/CLAUDE_WORKFLOW.md`. `ADR-0058` adds an execution-continuity rule (do not stop prematurely; five terminal stop conditions) to the same document; its `specs/CLAUDE_WORKFLOW.md` edit is committed (`20a9589e3d567bbf86e36b13bf2d61ca734e728e`). `ADR-0059` records the CEO-approved `PANCHANGA_V1` Gate F (genuine PyJHora external-oracle comparison for tithi/yoga/karana, nakshatra explicitly excluded): implemented, committed (`4177d6108236e64d07f6b23499307001f0d7c421`), pushed, and **CI-confirmed green** (run `32242462766`, all four jobs, oracle job genuinely executing Gate F: 66 comparisons, 0 mismatches, negative control verified) under the hash-pinned oracle environment. A 2026-08-19 evidence addendum to `ADR-0059` records the owner's acceptance of Panchanga's FOUNDATION per-capability checkpoint (`Q8_CLOSURE_MATRIX.md` s4); this does not close FOUNDATION's own phase-exit criteria, which still require Rahu Kalam/Yamaganda/Gulika, H-01, and H-02.** Tier-0 is **FORMALLY LOCKED** (ADR-0034), the only s12 Locked artifact. The registry vargas and the sign conventions are **owner-ratified but NOT s12 Locked** (ADR-0035 D3, ADR-0036 D3). **Q8 is now CLOSED** (ADR-0048); **Phase G exited and FOUNDATION entry criteria were independently confirmed satisfied** (this session's evidence reports). **FOUNDATION's first work package, rise/set, is CERTIFIED (`ADR-0054`, `RISE_SET_V1`)**: five owner-ratified conventions (upper-limb disc, standard -50' refraction, elevation accounted for, structured NO_RISE/NO_SET, conventions in `CalculationProfile`/`BirthData`), zero calculation impact on any existing certified capability, two genuine defects found and fixed during its own construction (recorded in the entry). **Panchanga classification-only work (tithi/vara/nakshatra/yoga/karana at a given instant) is now authorised (`ADR-0055`)**: engine-wide 1e-10 promote-up boundary convention, vara consumes the certified rise/set layer, element transition-timing deferred. **Rahu Kalam/Yamaganda/Gulika: `DP-011` (`ADR-0055` item 2's authorized paper) is now ratified (`ADR-0060`, Option C seeded by Option B) and its seed variant `PYJHORA_TRIKALAM_V1` is implemented and CI-confirmed (`ADR-0061`); a second variant remains explicitly NOT authorised.** No later phase (Muhurta, Varshaphal, Prashna, Mundane, BTR, Interpretation, Convergence, UI, ML) is thereby authorised - `docs/Q8_CLOSURE_MATRIX.md` s4 requires its own per-capability checkpoint for each. **Still PROPOSED: ADR-0003, ADR-0004, ADR-0013, ADR-0014, ADR-0018 through ADR-0032, ADR-0038, and ADR-0047.** **`ADR-0079` (`KP_SIGNIFICATOR_V1` certification-integrity repair) is now `ACCEPTED`, ratified 2026-08-28 per the owner's "CEO AUTHORIZATION — ADR-0079 RATIFICATION" instruction, recorded in the "Ratification of ADR-0079" sub-entry - `DP-030`'s own separate primary-source question remains fully open and unaddressed by this ratification.** `ADR-0047`'s originally-reported G5 sample accounting (22/22 complete, 16 independent, 4 ADB_MATCH, 2 unresolved, 14 events) was briefly, and **erroneously**, corrected to "12/22 attempted" by a 2026-08-18 addendum that has since been found (owner-directed forensic reconciliation) to rest on a conflation of the 22-person sample with an unrelated 5-person bridging pilot; a second, later 2026-08-18 addendum **restores 22/22 as the authoritative state** (16 independent, 4 ADB_MATCH: Fichera/Aimar/Serantoni/Bobet, 2 unresolved: Veen/Perquier, 14 independent events) and marks the "12/22" addendum SUPERSEDED/RETRACTED, preserved unedited. `ADR-0047` remains PROPOSED, not ratified, throughout. Ratification is per-entry; an owner existing is not the register being ratified. Includes the ADR-0018 remote-CI evidence addendum (2026-08-11), the ADR-0047 "12/22" addendum (2026-08-18, now retracted), and the ADR-0047 restoration addendum (2026-08-18). |
-| Version | 4.29.0 |
+| Version | 4.30.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-11-30 (ADR-0139 s11: the CEO's HOLD on PR #75 (H1, H2) remediated; the KP human-review packet resolved against the reference copies; stage S2 awaits the owner) |
+| Last updated | 2026-11-30 (ADR-0139 s12: S1 passed; S2 scope KP-P only, KP-D deferred, KP locator format approved and implemented. ADR-0140: the reference library and source-first research requirements) |
 | Review cadence | TBD |
 
 # Decision Log (ADR register)
@@ -14370,6 +14370,92 @@ it on two findings. Both were reproduced on that head before any change, and bot
 Still the owner's, before any genuine KP rule: the KP locator format (the worksheet's s6); for KP-D, whether N1 is accepted given the
 natal 4, 6, 10 passage, or stage S2 admits KP-P alone; the completed attestation, with each copy's edition and the rights basis; and
 explicit activation.
+
+### 12. Stage S1 closure, the stage S2 scope and the KP locator format (owner decision, 2026-11-30)
+
+The CEO passed stage S1 at `4e018e2f71dc7ebe1dbf4fca60736754b30491df` (H1 and H2 resolved, gate AD accepted, earlier gates preserved,
+CI 4/4 independently verified). The owner's decision on the stage S2 scope, verbatim:
+
+> - Approve the six-part KP citation format. Preserve existing BPHS citation formats.
+> - Prepare KP-P as the only genuine rule for S2 admission, subject to completed human attestation and explicit activation authorization.
+> - Defer KP-D natal activation. Preserve L1 as horary-specific, L5 as significator-specific and L6 as a separate candidate natal denial rule requiring future certification.
+> - Preserve RUL 11/12 and the existing certified synthetic four-way judgment.
+> - Absence of positive evidence must not imply denial.
+> - Amend ADR-0139 and applicable exit criteria only where necessary. Preserve existing certified calculation lineage.
+
+**12.1 Amendments to s9 (fixed before stage S2 work).**
+
+- **9.1, stage S2.** K-B admits one genuine KP record only: KP-P (`cusp_sublord_signifies`, cusp 7, houses 2, 7, 11, `positive`). It is
+  admitted only after the owner's completed attestation on `docs/KP_VERIFICATION_WORKSHEET.md` (0.3.0, KP-P only) and an explicit
+  activation authorization.
+- **KP-D is deferred.** No genuine denial record is allocated, published or admitted, and nothing reconciles L1, L5 and L6:
+  - L1 stays horary-specific;
+  - L5 stays significator-specific;
+  - L6 is a separate candidate natal denial rule, on 4, 6 and 10, needing its own future certification.
+- **No denial from absence.** A chart on which KP-P does not fire gives no claim. Its unfired record is never projected
+  (`project_kp`), and nothing reads the absence of the promise as a denial.
+- **K5.** It applies to KP-P only, whose one ACE-defined inference is N2, the aspect convention. N1 (natal application of a denial) no
+  longer arises in stage S2.
+- **Unchanged.** RUL 11 and 12, their publication and gate AD's synthetic four-way judgment stay exactly as certified, as does every
+  certified calculation and its lineage.
+- **The KP locator format.** This is the six parts approved above: witness; edition; Reader; chapter, heading or question; printed page;
+  PDF page. The edition may read "edition not stated".
+  - It is implemented as `rule_registry.KP_LOCATOR_PATTERN`, checked by school by `require_locator` for every genuine rule.
+  - KP sources use it. Every other school keeps `LOCATOR_PATTERN` (`ADR-0130`), byte for byte, with its refusal message unchanged.
+  - Gate AD adds the approved locator accepted, three refusals (a KP source at a BPHS locator, a KP locator without its PDF page, and a
+    Parashari source at a KP locator), and a single-check control.
+
+**12.2 Not decided here.** Stage S2's activation; KP-D or any L6 rule; CONVERGENCE (s6); P8.
+
+---
+
+## ADR-0140 - The ACE reference library and source-first research requirements (owner decision)
+
+- **Date:** 2026-11-30
+- **Status:** **ACCEPTED** (owner decision, quoted verbatim below, 2026-11-30).
+- **Context:** The owner keeps a private reference library of astrology works (37 PDFs across 11 subject folders on 2026-11-30, and
+  growing). `ADR-0139` s11 first configured read-only access to its KP folder for the KP human review.
+- **Decision (owner text, verbatim):**
+
+> ## 2. Permanent reference library
+>
+> Extend the existing read-only reference configuration from KP alone to the entire library root.
+>
+> - Verify recursive filesystem access and inventory all available PDFs.
+> - Maintain an incremental SHA-256 reference catalogue outside Git, avoiding unnecessary rehashing of unchanged files.
+> - Configure persistent discovery for future Claude Code sessions.
+> - Record the generic reference-access policy in existing governed project documentation.
+> - Keep absolute machine paths, private Drive links and copyrighted PDFs outside public Git.
+>
+> ## 3. Permanent source-first research requirements
+>
+> For every future astrological calculation, interpretation, rule or methodology:
+>
+> - Consult applicable primary reference books before relying on AI knowledge or secondary sources.
+> - Compare relevant editions, commentaries and competing methodologies where necessary.
+> - Record source identity, edition, witness hash, exact page locator, conditions, exceptions and applicable context.
+> - Distinguish explicit source statements, author interpretations, ACE-defined inferences and empirical findings.
+> - Preserve contradictory teachings rather than arbitrarily reconciling them.
+> - Maintain separation between astrology schools and domain architectures.
+> - Never treat multiple books repeating the same teaching as independent evidence.
+> - Never treat textual authority as proof of predictive accuracy.
+> - Where available books are insufficient, identify the specific missing source and research gap.
+>
+> Apply these requirements across Parashari, KP, Jaimini, Nadi, Lal Kitab, Numerology, Muhurta, Prashna, Varshaphal and BTR.
+>
+> Do not reopen previously certified milestones merely because additional books become available. Record material discrepancies for governed resolution.
+
+(The owner's message also gave the library's Windows and WSL locations. They are machine paths, kept outside Git under the decision's
+own last clause; the owner's message holds them.)
+
+- **Consequences:**
+  - **Where the policy lives.** `docs/INTERPRETATION_SOURCE_WITNESSES.md` s6 (reference access) and s7 (source-first research).
+  - **Outside Git.** Access, the catalogue and session discovery are configured per machine; no path, link or PDF is recorded here.
+  - **Applies forward.** The requirements bind future work in every school. No certified milestone is reopened by them alone; a
+    material discrepancy is recorded for governed resolution.
+- **Evidence:** the library was walked recursively through the read-only mount: 37 PDFs (Parashari 14, KP 22, Jaimini 1), with folders
+  04 to 11 empty on 2026-11-30. All 37 were catalogued by SHA-256, and a second run rehashed none. The 21 KP hashes of `ADR-0139` s11 are
+  unchanged; one KP book was added since.
 
 ---
 

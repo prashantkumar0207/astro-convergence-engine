@@ -639,6 +639,7 @@ ARTIFACT_DECLARATIONS = {
                  _fn("engine.evidence.evidence_store.EvidenceStore.kp_verifier", "AD_kp_second_system"),
                  _fn("engine.evidence.rule_registry.kp_fixtures", "AD_kp_second_system"),
                  _fn("engine.evidence.rule_registry.kp_fixture_identity", "AD_kp_second_system"),
+                 _fn("engine.evidence.rule_registry.require_locator", "AD_kp_second_system"),
                  _fn("engine.evidence.rule_registry.require_kp_fixtures", "AD_kp_second_system")),
             # ADR-0137 WP-I5: the explanation boundary over the publication bound to checked evidence.
             _cap("evidence.explanation_boundary_authoritative",
