@@ -21,6 +21,9 @@ chose and the boundary cannot verify, so a candidate that offers one is refused.
 - render() produces every sentence deterministically from that trusted data. Nothing in a candidate becomes text.
 - render_layers() gives each sentence its one fixed layer, fact, interpretation or limitation, and ends with a fixed
   sentence stating that nothing is a prediction (B5). There is no prediction layer.
+- render_segment() renders one segment of a synthetic rule's evidence, as before. It refuses every rule segment of a
+  genuine rule: those render only inside render(), after checked admission and claim disclosure (CEO finding F2 on
+  PR #74).
 
 There is no LLM client and no network access here. A later LLM may only submit a candidate; what a user reads is
 always what render() produces from the evidence and the registry.
@@ -89,9 +92,13 @@ LAYER_OF = {
     SegmentKind.POLARITY: Layer.INTERPRETATION, SegmentKind.CLAIM_STATES: Layer.INTERPRETATION,
     SegmentKind.UNCERTAINTY: Layer.LIMITATION, SegmentKind.NO_ANSWER: Layer.LIMITATION,
 }
-#: The sentence every layered explanation ends with.
-NON_PREDICTION_TEXT = ("Nothing here is a prediction: no event, timing window or confidence is stated, and no performance has "
-                       "been measured.")
+#: The sentence every layered explanation ends with. It is true whatever the segments state: a dated item's timing and
+#: any supplied confidence or performance are restated as recorded, never computed here (CEO finding F1 on PR #74).
+NON_PREDICTION_TEXT = ("This explanation issues no prediction: it restates recorded evidence and published rules, and any "
+                       "timing, confidence or performance it states is carried as recorded, never computed by ACE, and "
+                       "claims no predictive accuracy.")
+#: The segment kinds that state a rule.
+RULE_KINDS = (SegmentKind.RULE_STATEMENT, SegmentKind.RULE_CITATION, SegmentKind.CLAIM_STATES)
 CLAIM_LABELS = (("transcription_fidelity", "transcription fidelity"), ("source_attribution", "source attribution"),
                 ("applicability_conditions", "applicability"))
 FIELDS = {SegmentKind.CHART_FACT: CHART_FIELDS, SegmentKind.UNCERTAINTY: UNCERTAINTY_FIELDS}
@@ -266,11 +273,9 @@ def _claims(published: rule_registry.RegistryRule) -> str:
     return sentence
 
 
-def render_segment(segment: Segment, item: EvidenceItem | None, registry: rule_registry.RuleRegistry | None) -> str:
-    """One sentence, built only from the evidence item and the publication bound to it."""
+def _rule_sentence(segment: Segment, item: EvidenceItem, registry: rule_registry.RuleRegistry | None) -> str:
+    """The sentence of one rule segment, from the publication bound to the item."""
 
-    if segment.kind is SegmentKind.NO_ANSWER:
-        return ABSTENTION_TEXT
     reference = item.rule
     if segment.kind is SegmentKind.RULE_STATEMENT:
         published = _published(item, registry)
@@ -281,8 +286,37 @@ def render_segment(segment: Segment, item: EvidenceItem | None, registry: rule_r
         extra = "" if source is None else f" ({source.work}, {source.edition}; witness SHA-256 {source.witness_sha256})"
         return f"{reference.rule} v{reference.version} ({reference.variant}) is cited to {published.citation.source}, " \
                f"{published.citation.locator}{extra}."
-    if segment.kind is SegmentKind.CLAIM_STATES:
-        return _claims(_published(item, registry))
+    return _claims(_published(item, registry))
+
+
+def require_admitted_path(segment: Segment, item: EvidenceItem | None) -> None:
+    """A genuine rule's segments render only inside render(), after checked admission and claim disclosure (F2)."""
+
+    if segment.kind in RULE_KINDS and _authoritative(item).synthetic is not True:
+        raise BoundaryError(f"{item.rule.rule} v{item.rule.version} {item.rule.variant!r} is a genuine rule: its sentences "
+                            f"are rendered only through render(), after checked admission and claim disclosure "
+                            f"(ADR-0137 B4)")
+
+
+def _render_admitted(segment: Segment, item: EvidenceItem | None, registry: rule_registry.RuleRegistry | None) -> str:
+    """Inside render() only, after admit(): a genuine rule's sentences come from _rule_sentence, every other one from
+    render_segment()."""
+
+    if segment.kind in RULE_KINDS and _authoritative(item).synthetic is not True:
+        return _rule_sentence(segment, item, registry)
+    return render_segment(segment, item, registry)
+
+
+def render_segment(segment: Segment, item: EvidenceItem | None, registry: rule_registry.RuleRegistry | None) -> str:
+    """One sentence, built only from the evidence item and the publication bound to it. A genuine rule's segments are
+    refused here (require_admitted_path)."""
+
+    if segment.kind is SegmentKind.NO_ANSWER:
+        return ABSTENTION_TEXT
+    reference = item.rule
+    if segment.kind in RULE_KINDS:
+        require_admitted_path(segment, item)
+        return _rule_sentence(segment, item, registry)
     if segment.kind is SegmentKind.CHART_FACT:
         value = item.chart_context.__getattribute__(segment.field)
         shown = value if isinstance(value, str) else _join(value)
@@ -310,7 +344,7 @@ def render(candidate, store: EvidenceStore, registry: rule_registry.RuleRegistry
 
     explanation = parse(candidate)
     items = admit(explanation, store, registry)
-    return tuple(render_segment(segment, None if segment.evidence is None else items[segment.evidence], registry)
+    return tuple(_render_admitted(segment, None if segment.evidence is None else items[segment.evidence], registry)
                  for segment in explanation.segments)
 
 
@@ -332,4 +366,4 @@ def render_layers(candidate, store: EvidenceStore, registry: rule_registry.RuleR
 
 __all__ = ["ABSTENTION_TEXT", "EXPLANATION_SCHEMA", "BoundaryError", "Explanation", "Segment", "SegmentKind", "admit",
            "parse", "render", "render_segment", "Layer", "LAYER_OF", "NON_PREDICTION_TEXT", "layer_of", "render_layers",
-           "require_claims_disclosed", "require_unsubstituted"]
+           "require_claims_disclosed", "require_unsubstituted", "require_admitted_path", "RULE_KINDS"]

@@ -5379,6 +5379,38 @@ def gate_ac_explanation_boundary_verified():
             fail("Gate AC: the boundary does not render byte-identically twice")
         preserved["the same candidate renders byte-identically twice"] = True
 
+        # ---- legitimate: the limitation is true of dated and supplied-value evidence too (CEO finding F1)
+        window = TimingContext(kind=TimingKind.WINDOW, label="a synthetic window", start="2010-01-01", end="2011-01-01")
+        supplied = Supplied(value="0.4 as supplied", provenance=PROVENANCE)
+        dated = store.persist(dataclasses.replace(
+            item, timing=window, provenance=PROVENANCE, confidence=dataclasses.replace(
+                item.confidence, rule_confidence=supplied),
+            historical_performance=Performance(value="0.6 as supplied", sample_size=12, provenance=PROVENANCE)))
+        recorded = _candidate((dated, first), [
+            {"kind": "timing", "evidence": dated.value},
+            {"kind": "uncertainty", "evidence": dated.value, "field": "rule_confidence"},
+            {"kind": "uncertainty", "evidence": dated.value, "field": "historical_performance"},
+            {"kind": "rule_statement", "evidence": dated.value}, {"kind": "rule_statement", "evidence": first.value},
+            {"kind": "claim_states", "evidence": first.value}])
+        stated = explanation_boundary.render_layers(recorded, store)
+        if [layer for layer, _line in stated] != ["fact", "limitation", "limitation", "interpretation", "interpretation",
+                                                  "interpretation", "limitation"] or \
+                "2010-01-01 to 2011-01-01" not in stated[0][1] or "0.4 as supplied" not in stated[1][1] or \
+                "0.6 as supplied over 12 cases" not in stated[2][1] or \
+                stated[-1] != ("limitation", explanation_boundary.NON_PREDICTION_TEXT) or any(
+                denial in explanation_boundary.NON_PREDICTION_TEXT for denial in (
+                    "no event, timing window or confidence is stated", "no timing", "no confidence")):
+            fail("Gate AC: a dated, supplied-value and verified explanation is not layered with a true limitation")
+        preserved["a dated synthetic item with supplied confidence and performance, with a verified item, renders in "
+                  "its layers under a limitation true of both"] = True
+
+        # ---- legitimate: render_segment() renders a synthetic rule exactly as before (legacy output)
+        statement_segment = explanation_boundary.Segment(kind=explanation_boundary.SegmentKind.RULE_STATEMENT,
+                                                         evidence=synthetic)
+        if explanation_boundary.render_segment(statement_segment, item, pinned) != f"{reference}: {fixture.statement}":
+            fail("Gate AC: render_segment() does not render a synthetic rule's statement exactly as before")
+        preserved["render_segment() renders a synthetic rule's statement exactly as before"] = True
+
         # ---- refusals
         statement_only = _candidate((first,), [{"kind": "rule_statement", "evidence": first.value}])
         refuses("a genuine rule's statement without its claim states", lambda: explanation_boundary.render(statement_only, store),
@@ -5403,6 +5435,13 @@ def gate_ac_explanation_boundary_verified():
                 lambda: explanation_boundary.render(plain, store, published), "is not registered")
         refuses("a claim_states segment carrying text", lambda: explanation_boundary.render(_candidate((first,), [
             {"kind": "claim_states", "evidence": first.value, "text": "independently proven"}]), store), "carries exactly")
+        verified_item = store.load(first)
+        refuses("a genuine rule's statement through render_segment()", lambda: explanation_boundary.render_segment(
+            explanation_boundary.Segment(kind=explanation_boundary.SegmentKind.RULE_STATEMENT, evidence=first),
+            verified_item, None), "rendered only through render()")
+        refuses("a genuine rule's claim states through render_segment()", lambda: explanation_boundary.render_segment(
+            explanation_boundary.Segment(kind=explanation_boundary.SegmentKind.CLAIM_STATES, evidence=first),
+            verified_item, None), "rendered only through render()")
         refuses("claim states of an item outside the scope", lambda: explanation_boundary.render(_candidate((synthetic,), [
             {"kind": "claim_states", "evidence": first.value}]), store), "not in the explanation's scope")
         complete = dict(explanation_boundary.LAYER_OF)
@@ -5416,6 +5455,10 @@ def gate_ac_explanation_boundary_verified():
                      lambda kind: explanation_boundary.Layer.FACT, lambda: bool(explanation_boundary.render_layers(every, store)))
         finally:
             explanation_boundary.LAYER_OF = complete
+        weakened("a genuine statement renders outside render() without require_admitted_path", explanation_boundary,
+                 "require_admitted_path", lambda segment, entry: None,
+                 lambda: sharma.statement in explanation_boundary.render_segment(explanation_boundary.Segment(
+                     kind=explanation_boundary.SegmentKind.RULE_STATEMENT, evidence=first), verified_item, None))
         weakened("a genuine statement renders without its claims without require_claims_disclosed", explanation_boundary,
                  "require_claims_disclosed", lambda explanation, items: None,
                  lambda: bool(explanation_boundary.render(statement_only, store)))

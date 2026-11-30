@@ -42,4 +42,4 @@ def test_a_verified_item_renders_from_its_own_publication_and_a_substitute_is_re
 
 def test_gate_ac_passes_with_its_refusals_and_controls():
     result = certifier.gate_ac_explanation_boundary_verified()
-    assert (result["refusals_verified"], result["legitimate_reads_preserved"], result["controls_rejected"]) == (9, 5, 4)
+    assert (result["refusals_verified"], result["legitimate_reads_preserved"], result["controls_rejected"]) == (11, 7, 5)
