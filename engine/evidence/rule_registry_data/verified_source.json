@@ -1,0 +1,53 @@
+{
+ "attestation": {
+  "ai_assistance": "none",
+  "confirmations": [
+   {
+    "id": "s2-exchange",
+    "text": "Owner's initial statement:\n\"yes correctly captured\"\n\nCEO's subsequent question:\n\"Have you independently checked verses 109\u2013113 in both the Sharma and Jha editions, and do you agree with all twelve rule variants, including their conditions, polarity, interpretation and edition differences, without any omissions or discrepancies?\"\n\nOwner's exact response:\n\"yes\""
+   },
+   {
+    "id": "P1",
+    "text": "P1: Independent review confirmed for all twelve variants, including locators, domain, conditions, polarity, interpretation and machine-reading conventions. No AI assistance was used during source reading."
+   },
+   {
+    "id": "P2",
+    "text": "P2: Approve independently checked source fidelity and attribution through the expressly ratified human-review attestation. Applicability remains not assessed; measured performance remains absent."
+   },
+   {
+    "id": "P3",
+    "text": "P3: I did not produce an independent transcription. Authorize the CEO-recommended human-review attestation as a distinct verification mechanism, bound to the exact reviewed records, source references and my actual confirmations. Do not manufacture transcription evidence. Preserve the existing transcription mechanism and its gates."
+   }
+  ],
+  "method": "human_review_attestation",
+  "reviewed": [
+   "statement",
+   "locator",
+   "condition",
+   "domain",
+   "polarity",
+   "machine_reading",
+   "edition_differences"
+  ],
+  "verifier": "Project Owner"
+ },
+ "decision": "ADR-0136",
+ "keys": [
+  "sourced.parashari.tenth-lord-first-favourable",
+  "sourced.parashari.tenth-lord-first-childhood-illness",
+  "sourced.parashari.tenth-lord-second-favourable",
+  "sourced.parashari.tenth-lord-third-favourable",
+  "sourced.parashari.tenth-lord-fourth-favourable",
+  "sourced.parashari.tenth-lord-fifth-favourable"
+ ],
+ "schema": "ace-verified-rule-source-v1",
+ "version_2": {
+  "certification": {
+   "applicability_conditions": "not_assessed",
+   "measured_performance": null,
+   "source_attribution": "independently_checked",
+   "transcription_fidelity": "independently_checked"
+  },
+  "declared_strength": "independently checked by human-review attestation (ADR-0136), with no transcription; applicability and measured predictive performance not assessed"
+ }
+}

@@ -412,7 +412,8 @@ class EvidenceStore:
         if not isinstance(claimed, RuleVersion):
             raise StoreError("a rule version is registered from the registry's RuleVersion")
         try:
-            published = rule_registry.pinned().rule_version(claimed.rule, claimed.version, claimed.spec.variant)
+            published = rule_registry.for_evidence(claimed.rule, claimed.version, claimed.spec.variant).rule_version(
+                claimed.rule, claimed.version, claimed.spec.variant)
         except rule_registry.RegistryError as exc:
             raise StoreError(f"{exc}; the store records only rules the pinned registry publishes (ADR-0121)") from exc
         for name, mine, theirs in (("school", claimed.spec.school, published.spec.school),
@@ -581,6 +582,27 @@ class EvidenceStore:
             raise StoreError(f"{identity} v{rule.version} {rule.spec.variant!r}: the recorded version contradicts its "
                              f"immutable publication (ADR-0120 AC2; ADR-0127)")
 
+    @staticmethod
+    def _require_genuine_untimed(item: EvidenceItem) -> None:
+        """Evidence naming an admitted genuine rule version is untimed natal evidence only, whatever provenance it
+        declares, so the natal verifier re-derives it through the certified kernel on every write and every read
+        (ADR-0136 E10; CEO finding H1 on PR #73)."""
+
+        if rule_registry.admitted(item.rule.rule, item.rule.version, item.rule.variant) and not _untimed(item):
+            raise StoreError(f"{item.rule.rule} v{item.rule.version} {item.rule.variant!r} is a genuine rule: evidence "
+                             f"naming it is untimed natal evidence only, re-derived by the natal verifier (ADR-0136 E10)")
+
+    @staticmethod
+    def _require_verified_pin(item: EvidenceItem, rule: RuleVersion) -> None:
+        """An admitted genuine rule version is read only under the verified publication's exact pin: ADR-0127's
+        allowance for rows of an earlier snapshot covers synthetic snapshots only (ADR-0136 E10; CEO finding H2)."""
+
+        if rule_registry.admitted(item.rule.rule, item.rule.version, item.rule.variant) and \
+                rule.spec.knowledge_snapshot_hash != rule_registry.VERIFIED_PINNED_SNAPSHOT_SHA256:
+            raise StoreError(f"{item.rule.rule} v{item.rule.version} {item.rule.variant!r} is a genuine rule version: it "
+                             f"is read only under the verified publication's pin, "
+                             f"{rule_registry.VERIFIED_PINNED_SNAPSHOT_SHA256} (ADR-0136 E10)")
+
     def _admitted_rule(self, item: EvidenceItem) -> RuleVersion:
         """The registered rule version a stored item names, refused unless it fits the item (H4 s4; ADR-0124). A row
         claiming the snapshot in force must be exactly what that snapshot publishes. A row recorded under an earlier
@@ -588,7 +610,8 @@ class EvidenceStore:
         RUL, under its school, and a version still published unchanged (ADR-0127)."""
 
         rule = self.rule_version(item.rule)
-        registry = rule_registry.pinned()
+        self._require_verified_pin(item, rule)
+        registry = rule_registry.for_evidence(item.rule.rule, item.rule.version, item.rule.variant)
         if rule.spec.knowledge_snapshot_hash == registry.snapshot_sha256:
             self._require_published(item, rule, registry)
         else:
@@ -605,7 +628,8 @@ class EvidenceStore:
             raise StoreError("an untimed natal item is written and read only by a store holding the natal verifier "
                              "(ADR-0134 U6)")
         require_governed_verifier(self._natal_verifier)
-        published = rule_registry.pinned().lookup(item.rule.rule, item.rule.version, item.rule.variant)
+        published = rule_registry.for_evidence(item.rule.rule, item.rule.version, item.rule.variant).lookup(
+            item.rule.rule, item.rule.version, item.rule.variant)
         kinds = [condition.kind for condition in (published.condition, *published.activation_conditions)]
         if any(kind not in NATAL_PLACEMENT_KINDS for kind in kinds):
             raise StoreError(f"an untimed item's rule has only natal placement conditions; {item.rule.rule} needs "
@@ -629,8 +653,9 @@ class EvidenceStore:
         """Every refusal before an item is written. Returns the records its graph is recorded from: the registered
         rule version, the chart it names at its entity revision, and that revision's parent link."""
 
+        self._require_genuine_untimed(item)
         rule = self.rule_version(item.rule)
-        registry = rule_registry.pinned()
+        registry = rule_registry.for_evidence(item.rule.rule, item.rule.version, item.rule.variant)
         if rule.spec.knowledge_snapshot_hash != registry.snapshot_sha256:
             raise StoreError(f"{item.rule.rule} v{item.rule.version} was registered from another snapshot; new evidence "
                              f"names only rules of the pinned snapshot in force (ADR-0120 AC8)")
@@ -799,6 +824,7 @@ class EvidenceStore:
             raise StoreError(f"no such evidence item: {evidence_id}")
         stored_id, item = item_from_record(json.loads(row[2]))
         self._require_row_identity(evidence_id, stored_id, item, row[0], row[1])
+        self._require_genuine_untimed(item)
         if _untimed(item):
             self._require_untimed(item, self._candidate(item))
         return item

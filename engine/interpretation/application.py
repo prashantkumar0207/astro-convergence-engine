@@ -24,7 +24,12 @@ applies exactly the twelve published records of RUL 5 to 10 that ACTIVATED_SOURC
 and content hash, from the sourced publication pinned at ACTIVATED_SOURCED_SNAPSHOT, to synthetic charts. Their claim
 states stay as published, and nothing is persisted or projected into evidence (`rule_version()` still refuses them).
 An application carries every activated variant of its rule version, by ADR-0135's list and never by the registry's
-(`require_complete_activation`; S5). S2-3 is unmet: no human has verified any of the twelve.
+(`require_complete_activation`; S5).
+
+`apply_verified()` (ADR-0136, WP-I4) applies, the same way, exactly the twelve version-2 records of RUL 5 to 10 that
+rule_registry.EVIDENCE_ADMITTED_RECORDS names, from the verified publication pinned at ADMITTED_VERIFIED_SNAPSHOT, each
+bound by a human-review attestation. They alone among genuine rules may be projected into untimed natal evidence
+(engine/projection/natal.py), on synthetic charts only.
 
 A record carries no event class, timing, window, issuance, confidence or performance field (I6). It is held in memory
 and never persisted, and it is not an evidence item (ADR-0133 D6). Its content hash covers every other field (I9).
@@ -74,6 +79,10 @@ ACTIVATED_SOURCED_RECORDS = frozenset({
     (10, 1, "sharma-1999", "385e57a83a9dc47e8424163fc88837dc2514858ff1f1b2bc5537e2762719c9e5"),
     (10, 1, "jha-1982", "f1441b778bb1668b97a04c79198e0eb16adc50d416980c610e0d39dc568e4a3f"),
 })
+
+#: ADR-0136 s9.3 D2: the verified publication whose admitted version-2 records apply, pinned here, apart from the
+#: registry's own pin.
+ADMITTED_VERIFIED_SNAPSHOT = "c13512a815788b605534889d861321a139fa19ec5f030684865e36a29a9c0f45"
 
 
 class ApplicationError(ValueError):
@@ -300,6 +309,43 @@ def admit_sourced(item: rule_registry.RegistryRule, registry: rule_registry.Rule
     require_content(item)
 
 
+def require_admitted_snapshot(registry: rule_registry.RuleRegistry) -> None:
+    if registry.snapshot_sha256 != ADMITTED_VERIFIED_SNAPSHOT or \
+            rule_registry.VERIFIED_PINNED_SNAPSHOT_SHA256 != ADMITTED_VERIFIED_SNAPSHOT:
+        raise ApplicationError(f"verified rules are applied only from the publication ADR-0136 admits, pinned at "
+                               f"{ADMITTED_VERIFIED_SNAPSHOT}; this registry is {registry.snapshot_sha256}")
+
+
+def require_admitted_record(item: rule_registry.RegistryRule) -> None:
+    identity: RuleId = item.rule
+    if (identity.number, item.version, item.variant, item.content_hash) not in rule_registry.EVIDENCE_ADMITTED_RECORDS:
+        raise ApplicationError(f"{item.rule} version {item.version} variant {item.variant!r} is not one of the twelve "
+                               f"version-2 records ADR-0136 admits (RUL, version, variant and content hash)")
+
+
+def require_complete_admission(rule: RuleId, version: int, items: tuple) -> None:
+    """An application of an admitted rule version carries every variant ADR-0136 admits for it, once each, in order,
+    from rule_registry.EVIDENCE_ADMITTED_RECORDS, never from the registry supplied."""
+
+    expected = tuple(sorted(variant for number, published, variant, _hash in rule_registry.EVIDENCE_ADMITTED_RECORDS
+                            if (number, published) == (rule.number, version)))
+    supplied = tuple(item.variant for item in items)
+    if supplied != expected:
+        raise ApplicationError(f"an application of {rule} version {version} carries every admitted variant, {expected}; "
+                               f"the registry supplied gives {supplied}")
+
+
+def admit_verified(item: rule_registry.RegistryRule, registry: rule_registry.RuleRegistry) -> None:
+    """Every check an admitted verified record must pass before it is applied (ADR-0136 s9.3 D2, D3)."""
+
+    if type(item) is not rule_registry.RegistryRule:
+        raise ApplicationError("only a published registry rule is applied")
+    require_admitted_snapshot(registry)
+    require_admitted_record(item)
+    # Each admitted record is attested in the verified publication: rule_registry.verified() refuses to load otherwise.
+    require_content(item)
+
+
 def _evaluate_all(item: rule_registry.RegistryRule, chart: SyntheticChart) -> tuple:
     try:
         facts = chart.chart()
@@ -385,6 +431,49 @@ def is_sourced(snapshot_sha256: str) -> bool:
     return snapshot_sha256 == ACTIVATED_SOURCED_SNAPSHOT
 
 
+def apply_verified_from(chart: SyntheticChart, registry: rule_registry.RuleRegistry, rule: RuleId,
+                        version: int) -> Application:
+    """Apply every admitted variant of one admitted verified rule version, read from the given registry. Each record is
+    admitted (admit_verified), and the variants must be exactly those ADR-0136 admits for the version
+    (require_complete_admission). apply_verified() is the entry point: it passes only the verified publication."""
+
+    if type(chart) is not SyntheticChart:
+        raise ApplicationError("rules are applied only to a SyntheticChart (ADR-0133 I7; ADR-0136 s9.3 D6)")
+    if not isinstance(rule, RuleId):
+        raise ApplicationError("a rule is named by its RUL identifier")
+    try:
+        items = tuple(registry.lookup(rule, version, variant) for variant in registry.variants(rule, version))
+    except rule_registry.RegistryError as exc:
+        raise ApplicationError(f"{rule} version {version} is not published by the verified publication: {exc}") from exc
+    for item in items:
+        admit_verified(item, registry)
+    require_complete_admission(rule, version, items)
+    records = tuple(_record(item, registry, chart) for item in items)
+    return Application(rule=rule.value, version=version, records=records,
+                       variants_disagree=len({record.declared_polarity for record in records}) > 1)
+
+
+def apply_verified(chart: SyntheticChart, rule: RuleId, version: int) -> Application:
+    """Apply every variant of one admitted verified rule version to one synthetic chart (ADR-0136 s9.3 D3)."""
+
+    return apply_verified_from(chart, rule_registry.verified(), rule, version)
+
+
+def is_verified(snapshot_sha256: str) -> bool:
+    return snapshot_sha256 == ADMITTED_VERIFIED_SNAPSHOT
+
+
+def publication_of(snapshot_sha256: str) -> rule_registry.RuleRegistry:
+    """The publication a record names by its snapshot: the citation-only sourced one, the verified one, or else the
+    evidence-pinned registry."""
+
+    if is_sourced(snapshot_sha256):
+        return rule_registry.sourced()
+    if is_verified(snapshot_sha256):
+        return rule_registry.verified()
+    return rule_registry.pinned()
+
+
 # --------------------------------------------------------------- verification
 
 def check_shape(record: ApplicationRecord) -> None:
@@ -406,15 +495,17 @@ def check_identity(record: ApplicationRecord) -> None:
 
 
 def check_published(record: ApplicationRecord) -> rule_registry.RegistryRule:
-    sourced = is_sourced(record.registry_snapshot_sha256)
-    registry = rule_registry.sourced() if sourced else rule_registry.pinned()
+    sourced, verified = is_sourced(record.registry_snapshot_sha256), is_verified(record.registry_snapshot_sha256)
+    registry = publication_of(record.registry_snapshot_sha256)
     try:
         item = registry.lookup(RuleId(record.rule), record.version, record.variant)
     except (rule_registry.RegistryError, ValueError) as exc:
-        publisher = "sourced publication" if sourced else "evidence-pinned registry"
+        publisher = "sourced publication" if sourced else "verified publication" if verified else "evidence-pinned registry"
         raise ApplicationError(f"the record names a rule the {publisher} does not publish: {exc}") from exc
     if sourced:
         admit_sourced(item, registry)
+    elif verified:
+        admit_verified(item, registry)
     else:
         admit(item)
     if (record.registry_snapshot_sha256, record.rule_content_hash, record.key, record.school,
@@ -463,8 +554,7 @@ def verify(record: ApplicationRecord, chart: SyntheticChart) -> rule_registry.Re
 def check_coverage(application: Application) -> None:
     """Every published variant of the rule version is present, once, in the registry's order (ADR-0133 I3)."""
 
-    registry = rule_registry.sourced() if is_sourced(application.records[0].registry_snapshot_sha256) else \
-        rule_registry.pinned()
+    registry = publication_of(application.records[0].registry_snapshot_sha256)
     variants = registry.variants(RuleId(application.rule), application.version)
     if tuple(record.variant for record in application.records) != variants:
         raise ApplicationError(f"an application carries every published variant of its rule version, in order: "

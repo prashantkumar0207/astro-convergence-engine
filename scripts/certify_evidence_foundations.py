@@ -4658,6 +4658,596 @@ def gate_aa_sourced_rule_application():
             "refused": sorted(refused), "preserved": sorted(preserved), "controls": sorted(controls)}
 
 
+# --------------------------------------------------------------- Gate AB: the attested BPHS records in evidence, WP-I4 (ADR-0136)
+
+#: Synthetic birth inputs (UTC, 13.0827 N, 80.2707 E), one for each (Lagna sign, house of the 10th lord), each found with
+#: the Lagna and the 10th lord at least 2 degrees from a sign edge. The gate checks the kernel's recomputation of each.
+AB_BIRTHS = {
+    (1, 1): "1998-05-04T00:20:00", (1, 2): "2000-06-25T20:20:00", (1, 3): "2002-08-20T16:20:00",
+    (1, 4): "2004-09-29T14:20:00", (1, 5): "2007-08-03T18:20:00", (1, 6): "2009-09-27T14:20:00",
+    (1, 7): "2011-12-04T10:20:00", (1, 8): "2014-11-21T10:20:00", (1, 9): "1990-01-01T08:20:00",
+    (1, 10): "1991-01-02T08:20:00", (1, 11): "1993-03-25T02:20:00", (1, 12): "1996-03-06T04:20:00",
+    (2, 1): "2000-06-25T22:20:00", (2, 2): "2002-08-11T20:20:00", (2, 3): "2004-09-29T16:20:00",
+    (2, 4): "2007-08-03T20:20:00", (2, 5): "2009-09-27T16:20:00", (2, 6): "2011-12-04T12:20:00",
+    (2, 7): "2014-11-21T12:20:00", (2, 8): "1990-01-01T10:20:00", (2, 9): "1991-01-02T10:20:00",
+    (2, 10): "1993-03-25T04:20:00", (2, 11): "1996-03-06T06:20:00", (2, 12): "1998-05-04T02:20:00",
+    (3, 1): "1990-01-01T12:20:00", (3, 2): "1990-07-30T22:20:00", (3, 3): "1991-08-24T20:20:00",
+    (3, 4): "1992-09-23T18:20:00", (3, 5): "1993-10-24T16:20:00", (3, 6): "1994-11-21T14:20:00",
+    (3, 7): "1995-12-16T12:20:00", (3, 8): "1997-01-06T12:20:00", (3, 9): "1998-01-19T10:20:00",
+    (3, 10): "1998-06-12T02:20:00", (3, 11): "1999-06-07T02:20:00", (3, 12): "2000-06-13T02:20:00",
+    (4, 1): "1991-05-23T04:20:00", (4, 2): "1991-07-10T02:20:00", (4, 3): "1991-08-27T22:20:00",
+    (4, 4): "1991-10-11T20:20:00", (4, 5): "1990-01-01T14:20:00", (4, 6): "1990-01-25T12:20:00",
+    (4, 7): "1990-03-08T10:20:00", (4, 8): "1990-04-16T08:20:00", (4, 9): "1990-05-28T04:20:00",
+    (4, 10): "1990-07-09T02:20:00", (4, 11): "1990-08-23T22:20:00", (4, 12): "1991-03-27T08:20:00",
+    (5, 1): "1990-09-04T00:20:00", (5, 2): "1990-09-28T22:20:00", (5, 3): "1990-10-22T20:20:00",
+    (5, 4): "1990-11-15T20:20:00", (5, 5): "1990-02-03T14:20:00", (5, 6): "1990-01-01T16:20:00",
+    (5, 7): "1990-04-04T10:20:00", (5, 8): "1990-05-01T08:20:00", (5, 9): "1990-05-28T06:20:00",
+    (5, 10): "1990-06-24T04:20:00", (5, 11): "1990-07-18T04:20:00", (5, 12): "1990-08-11T02:20:00",
+    (6, 1): "1990-10-04T00:20:00", (6, 2): "1990-10-22T22:20:00", (6, 3): "1990-11-09T22:20:00",
+    (6, 4): "1990-01-07T18:20:00", (6, 5): "1990-02-09T16:20:00", (6, 6): "1990-03-02T14:20:00",
+    (6, 7): "1990-03-23T12:20:00", (6, 8): "1990-04-04T12:20:00", (6, 9): "1990-06-09T08:20:00",
+    (6, 10): "1990-06-27T06:20:00", (6, 11): "1990-07-12T06:20:00", (6, 12): "1990-07-27T04:20:00",
+    (7, 1): "1990-02-15T18:20:00", (7, 2): "1990-01-22T18:20:00", (7, 3): "1990-02-21T16:20:00",
+    (7, 4): "1990-04-19T14:20:00", (7, 5): "1990-01-01T20:20:00", (7, 6): "1990-01-04T20:20:00",
+    (7, 7): "1990-03-29T14:20:00", (7, 8): "1990-01-07T20:20:00", (7, 9): "1990-01-10T20:20:00",
+    (7, 10): "1990-02-09T18:20:00", (7, 11): "1990-01-13T20:20:00", (7, 12): "1990-01-16T20:20:00",
+    (8, 1): "1990-11-21T02:20:00", (8, 2): "1990-01-01T22:20:00", (8, 3): "1990-01-16T22:20:00",
+    (8, 4): "1990-02-15T20:20:00", (8, 5): "1990-03-17T18:20:00", (8, 6): "1990-04-16T16:20:00",
+    (8, 7): "1990-05-19T14:20:00", (8, 8): "1990-06-18T12:20:00", (8, 9): "1990-07-21T10:20:00",
+    (8, 10): "1990-08-20T08:20:00", (8, 11): "1990-09-19T06:20:00", (8, 12): "1990-10-22T04:20:00",
+    (9, 1): "1990-01-07T00:20:00", (9, 2): "1990-01-01T00:20:00", (9, 3): "1990-03-02T20:20:00",
+    (9, 4): "1990-03-17T20:20:00", (9, 5): "1990-04-04T18:20:00", (9, 6): "1990-06-09T14:20:00",
+    (9, 7): "1990-06-30T12:20:00", (9, 8): "1990-07-12T12:20:00", (9, 9): "1990-07-30T10:20:00",
+    (9, 10): "1990-10-04T06:20:00", (9, 11): "1990-10-22T06:20:00", (9, 12): "1990-11-09T04:20:00",
+    (10, 1): "1990-01-01T02:20:00", (10, 2): "1990-04-04T20:20:00", (10, 3): "1990-05-01T18:20:00",
+    (10, 4): "1990-05-31T16:20:00", (10, 5): "1990-06-21T16:20:00", (10, 6): "1990-07-18T14:20:00",
+    (10, 7): "1990-08-11T12:20:00", (10, 8): "1990-09-04T10:20:00", (10, 9): "1990-10-01T08:20:00",
+    (10, 10): "1990-10-22T08:20:00", (10, 11): "1990-11-15T06:20:00", (10, 12): "1990-02-03T00:20:00",
+    (11, 1): "1990-04-16T22:20:00", (11, 2): "1990-05-28T18:20:00", (11, 3): "1990-07-06T16:20:00",
+    (11, 4): "1990-08-29T12:20:00", (11, 5): "1991-03-30T22:20:00", (11, 6): "1991-05-29T18:20:00",
+    (11, 7): "1991-07-10T16:20:00", (11, 8): "1991-08-30T12:20:00", (11, 9): "1991-10-11T10:20:00",
+    (11, 10): "1990-01-01T04:20:00", (11, 11): "1990-01-28T02:20:00", (11, 12): "1990-03-08T00:20:00",
+    (12, 1): "1998-06-12T20:20:00", (12, 2): "1999-06-07T20:20:00", (12, 3): "2000-06-13T20:20:00",
+    (12, 4): "1990-01-01T06:20:00", (12, 5): "1990-07-30T16:20:00", (12, 6): "1991-08-24T14:20:00",
+    (12, 7): "1992-09-23T12:20:00", (12, 8): "1993-10-24T10:20:00", (12, 9): "1994-11-24T08:20:00",
+    (12, 10): "1995-12-25T06:20:00", (12, 11): "1997-01-06T06:20:00", (12, 12): "1998-01-22T04:20:00",
+}
+#: What each attestation records the owner reviewed (ADR-0136 s9.1).
+AB_ASPECTS = ("statement", "locator", "condition", "domain", "polarity", "machine_reading", "edition_differences")
+#: The claim states ADR-0136 P2 approves for version 2.
+AB_CLAIMS = (("transcription_fidelity", "independently_checked"), ("source_attribution", "independently_checked"),
+             ("applicability_conditions", "not_assessed"), ("measured_performance", None))
+
+
+def ab_adr_text(root: Path = ROOT) -> str:
+    log = (root / "docs" / "DECISION_LOG.md").read_text(encoding="utf-8")
+    start = log.index("## ADR-0136 - ")
+    return log[start:log.index("\n## ADR", start + 10)]
+
+
+def _ab_rehashed_record(record: dict, **changes) -> dict:
+    changed = {**{name: value for name, value in record.items() if name != "content_hash"}, **changes}
+    return {**changed, "content_hash": hashlib.sha256(rule_registry.canonical(changed)).hexdigest()}
+
+
+def _ab_load(mutate):
+    """The verified publication, loaded by rule_registry.verified() itself from a copy of the registry data whose
+    verified snapshot `mutate` has changed, re-pinned so only the change is tested."""
+
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as folder:
+        directory = Path(folder) / "data"
+        shutil.copytree(rule_registry.DATA_DIR, directory)
+        path = directory / author_rule_registry.VERIFIED_SNAPSHOT_NAME
+        data = json.loads(path.read_bytes())
+        data["rules"] = mutate(data["rules"])
+        raw = author_rule_registry.pretty(data)
+        path.write_bytes(raw)
+        (directory / rule_registry.VERIFIED_MANIFEST_NAME).write_bytes(
+            author_rule_registry.manifest(raw, author_rule_registry.VERIFIED_SNAPSHOT_NAME))
+        saved = (rule_registry.DATA_DIR, rule_registry.VERIFIED_PINNED_SNAPSHOT_SHA256, list(rule_registry._VERIFIED))
+        rule_registry.DATA_DIR = directory
+        rule_registry.VERIFIED_PINNED_SNAPSHOT_SHA256 = hashlib.sha256(raw).hexdigest()
+        rule_registry._VERIFIED.clear()
+        try:
+            return rule_registry.verified()
+        finally:
+            rule_registry.DATA_DIR, rule_registry.VERIFIED_PINNED_SNAPSHOT_SHA256 = saved[0], saved[1]
+            rule_registry._VERIFIED[:] = saved[2]
+
+
+def _ab_project_all(folder: str):
+    """A natal store with the 144 synthetic entity charts. Every admitted record is applied to each chart's kernel
+    recomputation; a fired record is projected and stored, and an unfired one must be refused. Returns the store, the
+    owners and, for each (Lagna sign, house, RUL, variant), the stored item's identifier or None."""
+
+    store = natal.natal_store(Path(folder) / "evidence.sqlite")
+    published = rule_registry.verified()
+    for item in published.rules():
+        if item.version == 2:
+            store.register_rule(published.rule_version(item.rule, 2, item.variant))
+    owners, outcome = {}, {}
+    at = ChartReference(1, "natal")
+    for key, when in sorted(AB_BIRTHS.items()):
+        owner = store.entities.persist(_z_person(_z_chart("natal", when)))
+        owners[key] = owner
+        candidate = natal.entity_chart(store, owner, at)
+        chart = natal.kernel_chart(candidate)
+        facts = chart.chart()
+        if (facts.ascendant_sign, facts.lordship(10).lord_house) != key:
+            fail(f"Gate AB: the kernel recomputes {when} to {(facts.ascendant_sign, facts.lordship(10).lord_house)}, "
+                 f"not {key}")
+        for number in AA_HOUSE:
+            for record in interpretation.apply_verified(chart, RuleId.from_number(number), 2).records:
+                index = (*key, number, record.variant)
+                if record.fired:
+                    outcome[index] = natal.project(store, record, chart, owner, at)
+                    continue
+                try:
+                    natal.expected_item(owner, at, candidate, RuleReference(rule=RuleId.from_number(number), version=2,
+                                                                            variant=record.variant))
+                except natal.ProjectionError as exc:
+                    if "does not fire" not in str(exc):
+                        fail(f"Gate AB: an unfired record {index} was refused for another reason: {exc}")
+                    outcome[index] = None
+                else:
+                    fail(f"Gate AB: an unfired record {index} gave natal evidence")
+    return store, owners, outcome
+
+
+def _ab_plant(store, evidence_id: EvidenceId, item, rule: RuleVersion) -> EvidenceId:
+    """Write an item, and the graph its own records justify, past persist(), as a forger with database access would."""
+
+    candidate = natal.entity_chart(store, item.entity, ChartReference(1, "natal"))
+    store._db.execute("INSERT INTO evidence_items (evidence_id, entity_id, recomputes, payload) VALUES (?, ?, NULL, ?)",
+                      (evidence_id.value, item.entity.value, json.dumps(evidence_store_module.item_to_record(
+                          evidence_id, item), sort_keys=True, separators=(",", ":"))))
+    graph = provenance_graph.record_graph(evidence_id, item, candidate, None, rule, {})
+    for node in graph.nodes:
+        store._db.execute("INSERT OR IGNORE INTO graph_nodes (node_key, kind, payload) VALUES (?, ?, ?)",
+                          provenance_graph.node_to_row(node))
+    for edge in graph.edges:
+        store._db.execute("INSERT OR IGNORE INTO graph_edges (source_key, kind, target_key, position) VALUES (?, ?, ?, ?)",
+                          (edge.source.key, edge.kind.value, edge.target.key, edge.position))
+    return evidence_id
+
+
+def _ab_rows(store) -> tuple:
+    return tuple(store._db.execute(query).fetchall() for query in (
+        "SELECT evidence_id, payload FROM evidence_items ORDER BY evidence_id",
+        "SELECT node_key, kind, payload FROM graph_nodes ORDER BY node_key",
+        "SELECT source_key, kind, target_key, position FROM graph_edges ORDER BY source_key, kind, target_key"))
+
+
+def gate_ab_verified_rule_evidence():
+    """WP-I4: the twelve version-2 records of RUL 5 to 10, independently checked by the owner's human-review attestation,
+    enter untimed natal evidence on synthetic charts only, with their history, variants, lineage and explanations kept,
+    and nothing else genuine admitted. Each refusing check, weakened alone, admits what it refuses (ADR-0136 E1 to E12)."""
+
+    refused, controls, preserved = {}, {}, {}
+    Refusal = (StoreError, EvidenceModelError, natal.ProjectionError, interpretation.ApplicationError,
+               rule_registry.RegistryError, ValueError)
+
+    def refuses(label, action, reason):
+        try:
+            action()
+        except Refusal as exc:
+            if reason not in str(exc):
+                fail(f"Gate AB: {label} was refused for another reason: {exc}")
+            refused[label] = True
+            return
+        fail(f"Gate AB: not refused: {label}")
+
+    def weakened(label, owner, name, replacement, action):
+        # A class's own entry, so a staticmethod is restored as one.
+        original = owner.__dict__[name] if isinstance(owner, type) and name in owner.__dict__ else getattr(owner, name)
+        setattr(owner, name, replacement)
+        try:
+            outcome = action()
+        except Refusal as exc:
+            fail(f"Gate AB control {label!r} still refused, so the weakened check is not the one that refuses: {exc}")
+        finally:
+            setattr(owner, name, original)
+        if not outcome:
+            fail(f"Gate AB control {label!r} did not admit the violation")
+        controls[label] = True
+
+    sourced, published, pinned = rule_registry.sourced(), rule_registry.verified(), rule_registry.pinned()
+    sources = published.sources()
+    rules = {number: RuleId.from_number(number) for number in AA_HOUSE}
+    pin = rule_registry.VERIFIED_PINNED_SNAPSHOT_SHA256
+    unchanged = ("version", "certification", "declared_strength")
+
+    # ---- legitimate: history and claim states (E1, E2)
+    if rule_registry.SOURCED_PINNED_SNAPSHOT_SHA256 != interpretation.ACTIVATED_SOURCED_SNAPSHOT or \
+            interpretation.ADMITTED_VERIFIED_SNAPSHOT != pin:
+        fail("Gate AB: the citation-only pin or the verified pin is not the one ADR-0135 and ADR-0136 name")
+    if tuple(item for item in published.rules() if item.version == 1) != sourced.rules() or \
+            any(published.versions(rule) != (1, 2) for rule in rules.values()):
+        fail("Gate AB: the verified publication does not keep the twelve citation-only records at version 1, exactly")
+    second = [item for item in published.rules() if item.version == 2]
+    if len(second) != 12 or {(item.rule.number, 2, item.variant, item.content_hash) for item in second} != \
+            rule_registry.EVIDENCE_ADMITTED_RECORDS:
+        fail("Gate AB: the version-2 records are not exactly the twelve ADR-0136 admits")
+    for item in second:
+        reviewed = published.lookup(item.rule, 1, item.variant)
+        if {name: value for name, value in rule_registry.content_record(item).items() if name not in unchanged} != \
+                {name: value for name, value in rule_registry.content_record(reviewed).items() if name not in unchanged} \
+                or interpretation.claims_of(item) != AB_CLAIMS:
+            fail(f"Gate AB: {item.rule} v2 {item.variant} differs from its version 1 in more than its claim states")
+    preserved["version 1 is the citation-only publication byte for byte; version 2 differs only in claim states and "
+              "declared strength"] = True
+
+    # ---- legitimate: the attestations (E3)
+    confirmations = json.loads((rule_registry.DATA_DIR / rule_registry.ATTESTATIONS_NAME).read_bytes())["confirmations"]
+    adr = ab_adr_text()
+    if [entry["id"] for entry in confirmations] != ["s2-exchange", "P1", "P2", "P3"] or any(
+            entry["text"] not in adr or hashlib.sha256(entry["text"].encode("utf-8")).hexdigest() != entry["sha256"]
+            for entry in confirmations):
+        fail("Gate AB: the owner's confirmations are not the four recorded verbatim in ADR-0136, each with its SHA-256")
+    hashes = tuple(entry["sha256"] for entry in confirmations)
+    witness = {source.id: source.witness_sha256 for source in sources}
+    attested = {(entry.rule, entry.version, entry.variant): entry for entry in published.attestations()}
+    if set(attested) != {(item.rule, 2, item.variant) for item in second} or published.verifications():
+        fail("Gate AB: the version-2 records, and nothing else, are not each attested once")
+    for item in second:
+        entry = attested[(item.rule, 2, item.variant)]
+        rule_registry.require_unassisted(entry.ai_assistance)
+        if (entry.verifier, entry.method, entry.ai_assistance, entry.reviewed, entry.reviewed_record, entry.source,
+                entry.witness_sha256, entry.locator, entry.decision, entry.confirmations) != (
+                "Project Owner", "human_review_attestation", "none", AB_ASPECTS,
+                published.lookup(item.rule, 1, item.variant).content_hash, item.citation.source,
+                witness[item.citation.source], item.citation.locator, "ADR-0136", hashes):
+            fail(f"Gate AB: {item.rule} v2 {item.variant}'s attestation is not bound as ADR-0136 s9.1 requires")
+    preserved["each version-2 record has one attestation, bound to the reviewed version 1, its source, witness and "
+              "locator, and the owner's four confirmations"] = True
+
+    # ---- legitimate: admission (E4)
+    for item in second:
+        spec = published.rule_version(item.rule, 2, item.variant).spec
+        evidence_module.require_structural_reference(spec)
+        if (spec.synthetic_reference, spec.provenance.schema_version, spec.knowledge_snapshot_hash, spec.content_hash,
+                spec.data_class) != (False, "ace-rule-snapshot-v2", pin, item.content_hash, DataClass.SYNTHETIC):
+            fail(f"Gate AB: {item.rule} v2 {item.variant}'s rule version is not the genuine, verified-pin form")
+    for item in pinned.rules():
+        spec = pinned.rule_version(item.rule, item.version, item.variant).spec
+        if (spec.synthetic_reference, spec.provenance.schema_version, spec.knowledge_snapshot_hash) != (
+                True, rule_registry.SNAPSHOT_SCHEMA, pinned.snapshot_sha256):
+            fail(f"Gate AB: the synthetic rule version {item.rule} v{item.version} is not unchanged")
+    if rule_registry.for_evidence(RuleId.from_number(1), 1, "base") is not pinned or \
+            rule_registry.for_evidence(rules[5], 1, "sharma-1999") is not pinned or \
+            rule_registry.for_evidence(rules[5], 2, "sharma-1999") is not published:
+        fail("Gate AB: evidence does not resolve synthetic rules from the pinned registry and RUL 5 to 10 from the verified one")
+    preserved["the twelve version-2 records, and every synthetic rule unchanged, are the rule versions evidence can name"] = True
+
+    at = ChartReference(1, "natal")
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as folder, \
+            tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as again:
+        store, owners, outcome = _ab_project_all(folder)
+
+        # ---- legitimate: projection over every combination (E5)
+        if len(outcome) != 1728 or any((evidence_id is not None) != (house == AA_HOUSE[number])
+                                       for (_asc, house, number, _variant), evidence_id in outcome.items()):
+            fail("Gate AB: projection does not store an item exactly when the rule fires, over the 1,728 checks")
+        preserved["1728 checks: an untimed item is stored exactly when the rule fires, and refused when it does not"] = True
+
+        # ---- legitimate: lineage, provenance and isolation (E6, E11)
+        stored = sorted((key, evidence_id) for key, evidence_id in outcome.items() if evidence_id is not None)
+        for (asc, house, number, variant), evidence_id in stored:
+            item = store.load(evidence_id)
+            lord = natal.kernel_chart(natal.entity_chart(store, owners[(asc, house)], at)).chart().lordship(10)
+            fact = (f"house_lord_in_house (house {house}, lord_of 10): house_sign {lord.sign}, lord {lord.lord}, "
+                    f"lord_house {lord.lord_house}")
+            if [entry.fact for entry in item.lineage.inputs] != [fact] or item.rule != RuleReference(
+                    rule=rules[number], version=2, variant=variant) or item.polarity.value != AA_POLARITY[number] or \
+                    type(item.timing) is not UntimedNatal or item.data_class is not DataClass.SYNTHETIC or \
+                    item.historical_performance is not None or item.measured_reliability is not None or any(
+                    item.confidence.__getattribute__(name) is not None for name in evidence_module.CONFIDENCE_COMPONENTS):
+                fail(f"Gate AB: the stored item for {(asc, house, number, variant)} is not its chart's certified evidence")
+            if store.reproduce(evidence_id) != provenance_graph.recorded_fields(item):
+                fail(f"Gate AB: {evidence_id}'s recorded graph does not reproduce it")
+            nodes = [node.fields() for node in store.item_graph(evidence_id).nodes
+                     if node.kind is provenance_graph.NodeKind.RULE]
+            record = published.lookup(rules[number], 2, variant)
+            if len(nodes) != 1 or (nodes[0]["knowledge_snapshot_hash"], nodes[0]["content_hash"]) != (
+                    pin, record.content_hash) or (record.rule, 2, record.variant) not in attested:
+                fail(f"Gate AB: {evidence_id}'s rule node does not resolve to its attested verified record")
+        preserved["every stored item's facts are the kernel's, its graph reproduces, and its rule node resolves to the "
+                  "attested record, its source and witness"] = True
+
+        # ---- legitimate: variants and verse 109 (E7)
+        for (asc, house, number, variant), evidence_id in stored:
+            other = "jha-1982" if variant == "sharma-1999" else "sharma-1999"
+            if outcome[(asc, house, number, other)] is None:
+                fail(f"Gate AB: only one variant of RUL-{number} was stored on {(asc, house)}")
+        for asc in range(1, 13):
+            positive, negative = outcome[(asc, 1, 5, "sharma-1999")], outcome[(asc, 1, 6, "sharma-1999")]
+            pair, readings = store.classify(positive, negative), store.classify(
+                positive, outcome[(asc, 1, 5, "jha-1982")])
+            if pair.conflicting or pair.dependency is DependencyClass.INDEPENDENT or readings.conflicting or \
+                    readings.dependency is DependencyClass.INDEPENDENT:
+                fail(f"Gate AB: verse 109's items on Lagna sign {asc} conflict or are independent")
+        preserved["both variants are stored whenever a rule fires; verse 109's two effects are both kept, neither "
+                  "conflicting nor independent"] = True
+
+        # ---- legitimate: determinism (E8)
+        second_store, _owners, outcome_again = _ab_project_all(again)
+        if outcome_again != outcome or _ab_rows(second_store) != _ab_rows(store):
+            fail("Gate AB: a second, independent run does not give byte-identical rows and graphs")
+        second_store.close()
+
+        # ---- legitimate: explanations (E9)
+        render, render_application = interpretation_explanation.render, interpretation_explanation.render_application
+        for number, house in AA_HOUSE.items():
+            chart = natal.kernel_chart(natal.entity_chart(store, owners[(1, house)], at))
+            applied = interpretation.apply_verified(chart, rules[number], 2)
+            lines = render_application(applied, chart)
+            if lines != render_application(interpretation.apply_verified(chart, rules[number], 2), chart) or not any(
+                    "are separate source readings; each is stated as its source gives it, and none is preferred" in line
+                    for line in lines):
+                fail(f"Gate AB: RUL-{number}'s explanation is not deterministic or does not keep both readings")
+            for record in applied.records:
+                item = published.lookup(rules[number], 2, record.variant)
+                source = [entry for entry in sources if entry.id == item.citation.source][0]
+                text = "\n".join(render(record, chart))
+                if not (f"Statement, from the verified sourced publication: {item.statement}" in text and
+                        item.citation.locator in text and source.edition in text and source.witness_sha256 in text and
+                        "Claims: transcription fidelity independently checked; source attribution independently checked; "
+                        "applicability not assessed; measured performance none." in text and
+                        f"Attestation: a human review attestation by Project Owner (ADR-0136) of version 1, content hash "
+                        f"{attested[(item.rule, 2, item.variant)].reviewed_record}" in text and
+                        "no transcription was made" in text and interpretation_explanation.VERIFIED_TEXT in text and
+                        interpretation_explanation.NON_CLAIM_TEXT in text and
+                        interpretation_explanation.SOURCED_TEXT not in text and not Z_DATE.search(text)):
+                    fail(f"Gate AB: RUL-{number} v2 {record.variant}'s explanation is not its fixed, attested form")
+        preserved["every version-2 explanation states its statement, citation, source, claims and attestation, from "
+                  "fixed templates, deterministically"] = True
+        preserved["two independent runs give byte-identical stored rows and graphs"] = True
+
+        # ---- refusals: admission (E4)
+        owner = owners[(1, 1)]
+        candidate = natal.entity_chart(store, owner, at)
+        chart = natal.kernel_chart(candidate)
+        sharma, jha = published.lookup(rules[5], 2, "sharma-1999"), published.lookup(rules[5], 2, "jha-1982")
+        refuses("a verified publication's version-1 record as a rule version in evidence",
+                lambda: published.rule_version(rules[5], 1, "sharma-1999"), "is a genuine rule")
+        refuses("a citation-only record as a rule version in evidence",
+                lambda: sourced.rule_version(rules[5], 1, "sharma-1999"), "is a genuine rule")
+        rewritten = _aa_forged(sharma, sources, statement="A rewritten statement of verse 109.")
+        rewritten_registry = rule_registry.RuleRegistry((jha, rewritten), pin, sources)
+        refuses("a rewritten version-2 record under the verified pin, as a rule version",
+                lambda: rewritten_registry.rule_version(rules[5], 2, "sharma-1999"), "is a genuine rule")
+        tampered = _aa_forged(sharma, sources)
+        object.__setattr__(tampered, "statement", "A statement changed after publication.")
+        tampered_registry = rule_registry.RuleRegistry((jha, tampered), pin, sources)
+        refuses("a version-2 record changed after publication, as a rule version",
+                lambda: tampered_registry.rule_version(rules[5], 2, "sharma-1999"), "not the verified publication's record")
+        genuine_spec = published.rule_version(rules[5], 2, "sharma-1999").spec
+        other_provenance = dataclasses.replace(genuine_spec.provenance, schema_version=rule_registry.SNAPSHOT_SCHEMA)
+        refuses("a genuine rule version under another provenance", lambda: dataclasses.replace(
+            genuine_spec, provenance=other_provenance), "synthetic structural references only")
+        elsewhere = rule_registry.RuleRegistry((jha, sharma), "0" * 64, sources)
+        refuses("an admitted record under another pin, as a rule version",
+                lambda: elsewhere.rule_version(rules[5], 2, "sharma-1999"), "is a genuine rule")
+        marked = RuleVersion(rule=rules[5], version=2, spec=dataclasses.replace(genuine_spec, synthetic_reference=True))
+        refuses("a version-2 rule version registered as synthetic", lambda: store.register_rule(marked),
+                "the synthetic marking differs")
+
+        # ---- refusals: history (E1)
+        records = json.loads((rule_registry.DATA_DIR / author_rule_registry.VERIFIED_SNAPSHOT_NAME).read_bytes())["rules"]
+        first_sharma = [record for record in records if (record["rule"], record["version"], record["variant"]) ==
+                        (5, 1, "sharma-1999")][0]
+        third = _ab_rehashed_record(first_sharma, version=3)
+        refuses("a third version in the verified publication", lambda: _ab_load(lambda rules_: rules_ + [third]),
+                "versions 1 and 2 only")
+        edited = _ab_rehashed_record(first_sharma, statement="An edited version 1.")
+        refuses("an edited version-1 record in the verified publication", lambda: _ab_load(
+            lambda rules_: [edited if record == first_sharma else record for record in rules_]),
+            "the version 1 that was reviewed")
+        refuses("a missing version-1 record in the verified publication", lambda: _ab_load(
+            lambda rules_: [record for record in rules_ if record != first_sharma]), "the version 1 that was reviewed")
+        extra = _ab_rehashed_record(first_sharma, variant="mishra", known_variants=["jha-1982", "mishra", "sharma-1999"])
+        refuses("an extra version-1 record in the verified publication", lambda: _ab_load(
+            lambda rules_: rules_ + [extra]), "version-1 records are not the citation-only publication's")
+        second_sharma = [record for record in records if (record["rule"], record["version"], record["variant"]) ==
+                         (5, 2, "sharma-1999")][0]
+        stronger = _ab_rehashed_record(second_sharma, declared_strength="a stronger declared strength")
+        refuses("a version 2 with another declared strength", lambda: _ab_load(
+            lambda rules_: [stronger if record == second_sharma else record for record in rules_]),
+            "not exactly the twelve ADR-0136 admits")
+
+        # ---- refusals: claim states and the attestation (E2, E3)
+        everything, attestations = published.rules(), published.attestations()
+        mine = attested[(rules[5], 2, "sharma-1999")]
+
+        def check(rules_=everything, verifications=(), attestations_=attestations):
+            return rule_registry._require_verified(rules_, verifications, attestations_, sources)
+
+        def replacing(old, new):
+            return tuple(new if item is old else item for item in everything)
+
+        refuses("a version 2 with its statement changed", lambda: check(replacing(sharma, rewritten)),
+                "differs from the reviewed version 1")
+        applicable = _aa_forged(sharma, sources, certification={
+            "transcription_fidelity": "independently_checked", "source_attribution": "independently_checked",
+            "applicability_conditions": "independently_checked", "measured_performance": None})
+        refuses("a version 2 with applicability marked checked", lambda: check(replacing(sharma, applicable)),
+                "its applicability is not assessed")
+        refuses("a version 2 with a measured performance", lambda: _aa_forged(sharma, sources, certification={
+            "transcription_fidelity": "independently_checked", "source_attribution": "independently_checked",
+            "applicability_conditions": "not_assessed", "measured_performance": 0.5}), "measured performance is absent")
+        refuses("a version 2 marked independently checked with neither an attestation nor a verification",
+                lambda: check(attestations_=()), "marked independently checked with no independent verification")
+        other = attested[(rules[6], 2, "sharma-1999")]
+        refuses("an attestation naming another record's version 1", lambda: check(attestations_=tuple(
+            dataclasses.replace(entry, reviewed_record=other.reviewed_record) if entry is mine else entry
+            for entry in attestations)), "the version 1 that was reviewed")
+        refuses("an attestation with another locator", lambda: check(attestations_=tuple(
+            dataclasses.replace(entry, locator="chapter 26, verse 110, page 325") if entry is mine else entry
+            for entry in attestations)), "source, witness or locator")
+        refuses("an attestation with another witness", lambda: check(attestations_=tuple(
+            dataclasses.replace(entry, witness_sha256="0" * 64) if entry is mine else entry for entry in attestations)),
+            "source, witness or locator")
+        refuses("an attestation of an unpublished variant", lambda: check(attestations_=attestations + (
+            dataclasses.replace(mine, variant="mishra"),)), "names one published genuine rule, once")
+        refuses("a record attested twice", lambda: check(attestations_=attestations + (mine,)),
+                "names one published genuine rule, once")
+        verification = rule_registry.Verification(rule=rules[5], version=2, variant="sharma-1999", verifier="x",
+                                                  transcription_sha256=rule_registry.statement_digest(sharma.statement),
+                                                  reviewed=rule_registry.VERIFIED_ASPECTS)
+        refuses("a record both verified and attested", lambda: check(verifications=(verification,)),
+                "both verified and attested")
+        mistyped = dataclasses.replace(verification, transcription_sha256="0" * 64)
+        refuses("a verification whose transcription does not match, with no attestation", lambda: check(
+            verifications=(mistyped,), attestations_=tuple(entry for entry in attestations if entry is not mine)),
+            "the independent transcription does not match")
+        refuses("an attestation made with AI assistance", lambda: dataclasses.replace(mine, ai_assistance="assisted"),
+                "without AI assistance")
+        source_file = (rule_registry.DATA_DIR / rule_registry.ATTESTATIONS_NAME).read_bytes()
+        altered = source_file.replace(b'"yes correctly captured', b'"yes, correctly captured', 1)
+
+        def altered_attestations():
+            with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as place:
+                path = Path(place) / rule_registry.ATTESTATIONS_NAME
+                path.write_bytes(altered)
+                return rule_registry.load_attestations(path, hashlib.sha256(altered).hexdigest())
+
+        refuses("a confirmation whose text no longer matches its SHA-256", altered_attestations,
+                "its SHA-256 is not that of its text")
+        shortened = json.loads(source_file)
+        shortened["attestations"][0]["confirmations"] = shortened["attestations"][0]["confirmations"][:1]
+        shortened_raw = author_rule_registry.pretty(shortened)
+
+        def shortened_attestations():
+            with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as place:
+                path = Path(place) / rule_registry.ATTESTATIONS_NAME
+                path.write_bytes(shortened_raw)
+                return rule_registry.load_attestations(path, hashlib.sha256(shortened_raw).hexdigest())
+
+        refuses("an attestation that does not name every confirmation", shortened_attestations,
+                "names every one of the owner's recorded confirmations")
+
+        # ---- refusals: application (E4, E5)
+        refuses("a version-1 record through the verified entry point", lambda: interpretation.apply_verified(
+            chart, rules[5], 1), "not one of the twelve version-2 records")
+        refuses("a rewritten version-2 record through the verified entry point", lambda: interpretation.apply_verified_from(
+            chart, rewritten_registry, rules[5], 2), "not one of the twelve version-2 records")
+        refuses("a version-2 record changed after publication, applied", lambda: interpretation.apply_verified_from(
+            chart, tampered_registry, rules[5], 2), "does not match its content hash")
+        other_snapshot = rule_registry.RuleRegistry((jha, sharma), "0" * 64, sources)
+        refuses("the version-2 records under another snapshot", lambda: interpretation.apply_verified_from(
+            chart, other_snapshot, rules[5], 2), "only from the publication ADR-0136 admits")
+        partial = rule_registry.RuleRegistry((sharma,), pin, sources)
+        refuses("a registry holding one admitted variant of a rule version", lambda: interpretation.apply_verified_from(
+            chart, partial, rules[5], 2), "carries every admitted variant")
+        refuses("a chart not declared synthetic", lambda: interpretation.apply_verified(
+            interpretation.SyntheticChart(chart.origin, "real"), rules[5], 2), "only a chart declared synthetic")
+        first_record = interpretation._record(published.lookup(rules[5], 1, "sharma-1999"), published, chart)
+        refuses("a version-1 record of the verified publication, rendered", lambda: render(first_record, chart),
+                "not one of the twelve version-2 records")
+        record = interpretation.apply_verified(chart, rules[5], 2).records[1]
+        claimed = _y_rehashed(record, claims=(("transcription_fidelity", "declared_by_author"),) + record.claims[1:])
+        refuses("a verified record with rehashed claim states", lambda: render(claimed, chart),
+                "does not match the published rule")
+
+        # ---- refusals: projection and evidence integrity (E6, E10)
+        refuses("a version-1 record's natal evidence", lambda: natal.expected_item(
+            owner, at, candidate, RuleReference(rule=rules[5], version=1, variant="sharma-1999")),
+            "not a published synthetic rule or an admitted verified rule")
+        substitute = natal.kernel_chart(_z_chart("natal", AB_BIRTHS[(2, 1)]))
+        substituted = interpretation.apply_verified(substitute, rules[5], 2).records[1]
+        refuses("a verified record made on a substituted chart", lambda: natal.project(
+            store, substituted, substitute, owner, at), "not the certified kernel's recomputation")
+        projected = store.load(outcome[(1, 1, 5, "sharma-1999")])
+        first = projected.lineage.inputs[0]
+        moved = dataclasses.replace(projected, lineage=dataclasses.replace(projected.lineage, inputs=(
+            dataclasses.replace(first, fact=first.fact.replace("lord_house 1", "lord_house 4")),)))
+        refuses("a forged fact in a verified item", lambda: store.persist(moved), "not its chart's certified natal evidence")
+        refuses("a verified item relabelled to a rule that does not fire on its chart", lambda: store.persist(
+            dataclasses.replace(projected, rule=RuleReference(rule=rules[7], version=2, variant="sharma-1999"))),
+            "not its chart's certified natal evidence")
+        refuses("a version-1 item presented in place of version 2", lambda: store.persist(dataclasses.replace(
+            projected, rule=RuleReference(rule=rules[5], version=1, variant="sharma-1999"))), "is not registered")
+        window = TimingContext(kind=TimingKind.WINDOW, label="a synthetic window", start="2010-01-01", end="2011-01-01")
+        refuses("a verified item with dated timing", lambda: dataclasses.replace(projected, timing=window),
+                "cannot carry the verified natal projection's provenance")
+        forged_store = natal.natal_store(Path(again) / "forged.sqlite")
+        forged_store.entities.persist(_z_person(_z_chart("natal", AB_BIRTHS[(1, 1)])))
+        changed_row = evidence_store_module.rule_to_record(published.rule_version(rules[5], 2, "sharma-1999"))
+        changed_row["rule_version"]["provenance"]["method"] = "a changed attestation"
+        forged_store._db.execute("INSERT INTO registered_rule_versions (rule_id, version, variant, payload) VALUES "
+                                 "(?, ?, ?, ?)", (rules[5].value, 2, "sharma-1999",
+                                                  json.dumps(changed_row, sort_keys=True, separators=(",", ":"))))
+        refuses("a registered version-2 row whose provenance was changed", lambda: forged_store.persist(projected),
+                "differs from the pinned registry's publication")
+        forged_store.close()
+
+        # ---- refusals: genuine-rule evidence is untimed and kernel-verified, under the verified pin (E10; CEO H1, H2)
+        disguised = dataclasses.replace(projected, timing=window, provenance=PROVENANCE)
+        refuses("a dated item naming a version-2 rule, persisted under another provenance",
+                lambda: store.persist(disguised), "untimed natal evidence only")
+        registered = store.rule_version(projected.rule)
+        planted = _ab_plant(store, EvidenceId.from_number(store.issued_count(EVD_FAMILY) + 50), disguised, registered)
+        refuses("a planted dated row naming a version-2 rule, read", lambda: store.load(planted),
+                "untimed natal evidence only")
+        repinned = dataclasses.replace(registered, spec=dataclasses.replace(registered.spec, knowledge_snapshot_hash="0" * 64))
+        repinned_store = natal.natal_store(Path(again) / "repinned.sqlite")
+        repinned_store.entities.persist(_z_person(_z_chart("natal", AB_BIRTHS[(1, 1)])))
+        repinned_store._db.execute("INSERT INTO registered_rule_versions (rule_id, version, variant, payload) VALUES "
+                                   "(?, ?, ?, ?)", (rules[5].value, 2, "sharma-1999", json.dumps(
+                                       evidence_store_module.rule_to_record(repinned), sort_keys=True,
+                                       separators=(",", ":"))))
+        repinned_id = _ab_plant(repinned_store, EvidenceId.from_number(60), projected, repinned)
+        refuses("a version-2 row registered under another pin, read", lambda: repinned_store.load(repinned_id),
+                "read only under the verified publication's pin")
+
+        # ---- controls: each refusing check, weakened alone
+        weakened("a version-1 record is a rule version without the admitted list", rule_registry,
+                 "EVIDENCE_ADMITTED_RECORDS", rule_registry.EVIDENCE_ADMITTED_RECORDS | {
+                     (5, 1, "sharma-1999", published.lookup(rules[5], 1, "sharma-1999").content_hash)},
+                 lambda: published.rule_version(rules[5], 1, "sharma-1999").spec.synthetic_reference is False)
+        weakened("a record changed after publication is a rule version without require_verified_record", rule_registry,
+                 "require_verified_record", lambda item: None,
+                 lambda: bool(tampered_registry.rule_version(rules[5], 2, "sharma-1999")))
+        weakened("a genuine rule version under another provenance without require_structural_reference",
+                 evidence_module, "require_structural_reference", lambda spec: None,
+                 lambda: bool(dataclasses.replace(genuine_spec, provenance=other_provenance)))
+        weakened("a third version loads without require_verified_history", rule_registry, "require_verified_history",
+                 lambda publication, citation_only: None,
+                 lambda: _ab_load(lambda rules_: rules_ + [third]).versions(rules[5]) == (1, 2, 3))
+        weakened("a changed version 2 is accepted without require_attested", rule_registry, "require_attested",
+                 lambda item, entry, genuine, sources_: None, lambda: check(replacing(sharma, rewritten)) is None)
+        weakened("a record attested twice is accepted without require_single_check", rule_registry,
+                 "require_single_check", lambda identity, genuine, checked, attested_: None,
+                 lambda: check(attestations_=attestations + (mine,)) is None)
+        weakened("an AI-assisted attestation is built without require_unassisted", rule_registry, "require_unassisted",
+                 lambda value: None, lambda: bool(dataclasses.replace(mine, ai_assistance="assisted")))
+        weakened("an altered confirmation loads without require_confirmation", rule_registry, "require_confirmation",
+                 lambda entry: None, lambda: bool(altered_attestations()))
+        weakened("a rewritten version 2 is applied without require_admitted_record", interpretation,
+                 "require_admitted_record", lambda item: None,
+                 lambda: bool(interpretation.apply_verified_from(chart, rewritten_registry, rules[5], 2).records))
+        weakened("another snapshot's records are applied without require_admitted_snapshot", interpretation,
+                 "require_admitted_snapshot", lambda registry: None,
+                 lambda: bool(interpretation.apply_verified_from(chart, other_snapshot, rules[5], 2).records))
+        weakened("an application missing an admitted variant is returned without require_complete_admission",
+                 interpretation, "require_complete_admission", lambda rule, version, items: None,
+                 lambda: len(interpretation.apply_verified_from(chart, partial, rules[5], 2).records) == 1)
+        weakened("a changed version 2 is applied without require_content", interpretation, "require_content",
+                 lambda item: None,
+                 lambda: bool(interpretation.apply_verified_from(chart, tampered_registry, rules[5], 2).records))
+        weakened("a dated genuine-rule item persists without _require_genuine_untimed", EvidenceStore,
+                 "_require_genuine_untimed", staticmethod(lambda item: None),
+                 lambda: store.load(store.persist(disguised)).timing == window)
+        weakened("a version-2 row under another pin is read without _require_verified_pin", EvidenceStore,
+                 "_require_verified_pin", staticmethod(lambda item, rule: None),
+                 lambda: repinned_store.load(repinned_id) == projected)
+        repinned_store.close()
+        store.close()
+    return {"classification": "negative_control", "refusals_verified": len(refused),
+            "legitimate_reads_preserved": len(preserved), "controls_rejected": len(controls),
+            "refused": sorted(refused), "preserved": sorted(preserved), "controls": sorted(controls)}
+
+
 def main():
     tee = support.start_transcript()
     preconditions = support.preflight()
@@ -4689,10 +5279,11 @@ def main():
         "Y_rule_application": gate_y_rule_application(),
         "Z_untimed_natal_evidence": gate_z_untimed_natal_evidence(),
         "AA_sourced_rule_application": gate_aa_sourced_rule_application(),
+        "AB_verified_rule_evidence": gate_ab_verified_rule_evidence(),
     }
     report = {
         "schema": "evidence_foundations_v1_certification",
-        "adr": "ADR-0115 s4; ADR-0116 s4; ADR-0119 s3, s5; ADR-0120 s4, s6; ADR-0121; ADR-0122 s4, s6; ADR-0124; ADR-0125; ADR-0127; ADR-0130; ADR-0132; ADR-0133; ADR-0134; ADR-0135",
+        "adr": "ADR-0115 s4; ADR-0116 s4; ADR-0119 s3, s5; ADR-0120 s4, s6; ADR-0121; ADR-0122 s4, s6; ADR-0124; ADR-0125; ADR-0127; ADR-0130; ADR-0132; ADR-0133; ADR-0134; ADR-0135; ADR-0136",
         "date": str(date.today()),
         "scope": ("Structural certification of the EVIDENCE foundations: the H0 entity model, append-only entity store "
                   "and ENT issuer (ADR-0114 WP-E1), and the H1 event model, append-only event store, separate "
@@ -4705,7 +5296,8 @@ def main():
                   "recorded at evidence-creation time (ADR-0122 WP-E6); and, for INTERPRETATION work package WP-I1, the synthetic "
                   "application of Parashari fixture rules and its deterministic explanation (ADR-0133; gate Y), and the "
                   "untimed natal evidence projected from it (ADR-0134 WP-I2; gate Z), and the synthetic application of the "
-                  "twelve activated provisional source records (ADR-0135 WP-I3; gate AA)."),
+                  "twelve activated provisional source records (ADR-0135 WP-I3; gate AA), and the untimed natal evidence of their "
+                  "twelve attested version-2 records on synthetic charts (ADR-0136 WP-I4; gate AB)."),
         "reference": {
             "structure": "the model contracts of ADR-0114 s3, ADR-0115 s5, ADR-0116 s5, ADR-0119 s5, ADR-0120 s6 "
                          "and ADR-0122 s6, exercised on synthetic records",
@@ -4734,8 +5326,13 @@ def main():
             "the evidence-pinned registry still publishes synthetic fixture rules only, with no interpretive meaning; "
             "the separately pinned sourced registry publishes provisional citation-only variants, with attribution "
             "and transcription author-declared, applicability unassessed, no human verification, no measured performance",
-            "a genuine rule, once published, is never projected into evidence; the explanation boundary renders only "
-            "trusted data and contains no LLM client, so no generated text is evaluated here",
+            "no genuine rule is projected into evidence except the twelve version-2 records of RUL 5 to 10 that ADR-0136 "
+            "admits; the explanation boundary renders only trusted data and contains no LLM client, so no generated "
+            "text is evaluated here",
+            "gate AB (ADR-0136 WP-I4) projects the twelve attested version-2 records into untimed natal evidence on "
+            "synthetic charts only: their transcription fidelity and source attribution are independently checked by "
+            "the owner's human-review attestation, with no transcription; applicability is not assessed, no "
+            "performance is measured, nothing is predicted, and no real person's chart is used",
             "gate Y (ADR-0133 WP-I1) evaluates synthetic Parashari fixture rules on synthetic charts and checks "
             "the application records and their rendering; no genuine rule is evaluated or applied, no record is persisted "
             "or projected into evidence, and the fixture rules carry no interpretive meaning",

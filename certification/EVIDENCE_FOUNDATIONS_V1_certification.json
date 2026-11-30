@@ -1,8 +1,8 @@
 {
  "schema": "evidence_foundations_v1_certification",
- "adr": "ADR-0115 s4; ADR-0116 s4; ADR-0119 s3, s5; ADR-0120 s4, s6; ADR-0121; ADR-0122 s4, s6; ADR-0124; ADR-0125; ADR-0127; ADR-0130; ADR-0132; ADR-0133; ADR-0134; ADR-0135",
- "date": "2026-11-29",
- "scope": "Structural certification of the EVIDENCE foundations: the H0 entity model, append-only entity store and ENT issuer (ADR-0114 WP-E1), and the H1 event model, append-only event store, separate confirmation records, EVR issuer and seeded event-class vocabulary (ADR-0115 WP-E2), and the H2 historical ledger, protected holdouts, pre-registered protocols and purpose-declared access log (ADR-0116 WP-E3), and the H4 evidence model, append-only evidence store, EVD and RUL issuers, provenance-checked joins, decomposable aggregates and structural relationship records (ADR-0119 WP-E4), and the H5 interpretation rule registry, its hash-pinned fail-closed snapshot and the governed RUL authoring process (ADR-0120 WP-E5; ADR-0121), and the provenance graph recorded at evidence-creation time (ADR-0122 WP-E6); and, for INTERPRETATION work package WP-I1, the synthetic application of Parashari fixture rules and its deterministic explanation (ADR-0133; gate Y), and the untimed natal evidence projected from it (ADR-0134 WP-I2; gate Z), and the synthetic application of the twelve activated provisional source records (ADR-0135 WP-I3; gate AA).",
+ "adr": "ADR-0115 s4; ADR-0116 s4; ADR-0119 s3, s5; ADR-0120 s4, s6; ADR-0121; ADR-0122 s4, s6; ADR-0124; ADR-0125; ADR-0127; ADR-0130; ADR-0132; ADR-0133; ADR-0134; ADR-0135; ADR-0136",
+ "date": "2026-11-30",
+ "scope": "Structural certification of the EVIDENCE foundations: the H0 entity model, append-only entity store and ENT issuer (ADR-0114 WP-E1), and the H1 event model, append-only event store, separate confirmation records, EVR issuer and seeded event-class vocabulary (ADR-0115 WP-E2), and the H2 historical ledger, protected holdouts, pre-registered protocols and purpose-declared access log (ADR-0116 WP-E3), and the H4 evidence model, append-only evidence store, EVD and RUL issuers, provenance-checked joins, decomposable aggregates and structural relationship records (ADR-0119 WP-E4), and the H5 interpretation rule registry, its hash-pinned fail-closed snapshot and the governed RUL authoring process (ADR-0120 WP-E5; ADR-0121), and the provenance graph recorded at evidence-creation time (ADR-0122 WP-E6); and, for INTERPRETATION work package WP-I1, the synthetic application of Parashari fixture rules and its deterministic explanation (ADR-0133; gate Y), and the untimed natal evidence projected from it (ADR-0134 WP-I2; gate Z), and the synthetic application of the twelve activated provisional source records (ADR-0135 WP-I3; gate AA), and the untimed natal evidence of their twelve attested version-2 records on synthetic charts (ADR-0136 WP-I4; gate AB).",
  "reference": {
   "structure": "the model contracts of ADR-0114 s3, ADR-0115 s5, ADR-0116 s5, ADR-0119 s5, ADR-0120 s6 and ADR-0122 s6, exercised on synthetic records",
   "event_classes": "knowledge/hlkg/domains/career/CAREER_EVENT_REGISTRY.md s3, read by this runner independently of the code"
@@ -1334,6 +1334,87 @@
    "exercises": [
     "interpretation.sourced_application"
    ]
+  },
+  "AB_verified_rule_evidence": {
+   "classification": "negative_control",
+   "refusals_verified": 44,
+   "legitimate_reads_preserved": 8,
+   "controls_rejected": 14,
+   "refused": [
+    "a chart not declared synthetic",
+    "a citation-only record as a rule version in evidence",
+    "a confirmation whose text no longer matches its SHA-256",
+    "a dated item naming a version-2 rule, persisted under another provenance",
+    "a forged fact in a verified item",
+    "a genuine rule version under another provenance",
+    "a missing version-1 record in the verified publication",
+    "a planted dated row naming a version-2 rule, read",
+    "a record attested twice",
+    "a record both verified and attested",
+    "a registered version-2 row whose provenance was changed",
+    "a registry holding one admitted variant of a rule version",
+    "a rewritten version-2 record through the verified entry point",
+    "a rewritten version-2 record under the verified pin, as a rule version",
+    "a third version in the verified publication",
+    "a verification whose transcription does not match, with no attestation",
+    "a verified item relabelled to a rule that does not fire on its chart",
+    "a verified item with dated timing",
+    "a verified publication's version-1 record as a rule version in evidence",
+    "a verified record made on a substituted chart",
+    "a verified record with rehashed claim states",
+    "a version 2 marked independently checked with neither an attestation nor a verification",
+    "a version 2 with a measured performance",
+    "a version 2 with another declared strength",
+    "a version 2 with applicability marked checked",
+    "a version 2 with its statement changed",
+    "a version-1 item presented in place of version 2",
+    "a version-1 record of the verified publication, rendered",
+    "a version-1 record through the verified entry point",
+    "a version-1 record's natal evidence",
+    "a version-2 record changed after publication, applied",
+    "a version-2 record changed after publication, as a rule version",
+    "a version-2 row registered under another pin, read",
+    "a version-2 rule version registered as synthetic",
+    "an admitted record under another pin, as a rule version",
+    "an attestation made with AI assistance",
+    "an attestation naming another record's version 1",
+    "an attestation of an unpublished variant",
+    "an attestation that does not name every confirmation",
+    "an attestation with another locator",
+    "an attestation with another witness",
+    "an edited version-1 record in the verified publication",
+    "an extra version-1 record in the verified publication",
+    "the version-2 records under another snapshot"
+   ],
+   "preserved": [
+    "1728 checks: an untimed item is stored exactly when the rule fires, and refused when it does not",
+    "both variants are stored whenever a rule fires; verse 109's two effects are both kept, neither conflicting nor independent",
+    "each version-2 record has one attestation, bound to the reviewed version 1, its source, witness and locator, and the owner's four confirmations",
+    "every stored item's facts are the kernel's, its graph reproduces, and its rule node resolves to the attested record, its source and witness",
+    "every version-2 explanation states its statement, citation, source, claims and attestation, from fixed templates, deterministically",
+    "the twelve version-2 records, and every synthetic rule unchanged, are the rule versions evidence can name",
+    "two independent runs give byte-identical stored rows and graphs",
+    "version 1 is the citation-only publication byte for byte; version 2 differs only in claim states and declared strength"
+   ],
+   "controls": [
+    "a changed version 2 is accepted without require_attested",
+    "a changed version 2 is applied without require_content",
+    "a dated genuine-rule item persists without _require_genuine_untimed",
+    "a genuine rule version under another provenance without require_structural_reference",
+    "a record attested twice is accepted without require_single_check",
+    "a record changed after publication is a rule version without require_verified_record",
+    "a rewritten version 2 is applied without require_admitted_record",
+    "a third version loads without require_verified_history",
+    "a version-1 record is a rule version without the admitted list",
+    "a version-2 row under another pin is read without _require_verified_pin",
+    "an AI-assisted attestation is built without require_unassisted",
+    "an altered confirmation loads without require_confirmation",
+    "an application missing an admitted variant is returned without require_complete_admission",
+    "another snapshot's records are applied without require_admitted_snapshot"
+   ],
+   "exercises": [
+    "evidence.verified_rule_evidence"
+   ]
   }
  },
  "explicit_non_claims": [
@@ -1349,7 +1430,8 @@
   "no TEST record, performance measurement or validation-run result is certified: they need H5 and rule application",
   "rule-version references are synthetic structural references: not proof of registration or validation in a future real-rule registry, and they authorize no interpretation",
   "the evidence-pinned registry still publishes synthetic fixture rules only, with no interpretive meaning; the separately pinned sourced registry publishes provisional citation-only variants, with attribution and transcription author-declared, applicability unassessed, no human verification, no measured performance",
-  "a genuine rule, once published, is never projected into evidence; the explanation boundary renders only trusted data and contains no LLM client, so no generated text is evaluated here",
+  "no genuine rule is projected into evidence except the twelve version-2 records of RUL 5 to 10 that ADR-0136 admits; the explanation boundary renders only trusted data and contains no LLM client, so no generated text is evaluated here",
+  "gate AB (ADR-0136 WP-I4) projects the twelve attested version-2 records into untimed natal evidence on synthetic charts only: their transcription fidelity and source attribution are independently checked by the owner's human-review attestation, with no transcription; applicability is not assessed, no performance is measured, nothing is predicted, and no real person's chart is used",
   "gate Y (ADR-0133 WP-I1) evaluates synthetic Parashari fixture rules on synthetic charts and checks the application records and their rendering; no genuine rule is evaluated or applied, no record is persisted or projected into evidence, and the fixture rules carry no interpretive meaning",
   "RUL issuance is append-only against the base commit in CI; the gate cannot see allocations made in an unreviewed fork that was never merged",
   "gate AA (ADR-0135 WP-I3) applies the twelve activated, provisional, citation-only BPHS records (RUL 5 to 10) to synthetic charts only: S2-3 is unmet, no human has verified any transcription or attribution, applicability is not assessed, every claim state stays as published, and no sourced rule is persisted or projected into evidence",
@@ -2989,6 +3071,219 @@
      "disposition": "GATED",
      "exercised_by": [
       "AA_sourced_rule_application"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence.verified_rule_evidence",
+   "members": [
+    {
+     "callable": "engine.evidence.rule_registry.verified",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AB_verified_rule_evidence"
+     ]
+    },
+    {
+     "callable": "engine.evidence.rule_registry.admitted_identity",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AB_verified_rule_evidence"
+     ]
+    },
+    {
+     "callable": "engine.evidence.rule_registry.admitted",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AB_verified_rule_evidence"
+     ]
+    },
+    {
+     "callable": "engine.evidence.evidence_store.EvidenceStore._require_genuine_untimed",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AB_verified_rule_evidence"
+     ]
+    },
+    {
+     "callable": "engine.evidence.evidence_store.EvidenceStore._require_verified_pin",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AB_verified_rule_evidence"
+     ]
+    },
+    {
+     "callable": "engine.evidence.rule_registry.for_evidence",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AB_verified_rule_evidence"
+     ]
+    },
+    {
+     "callable": "engine.evidence.rule_registry.publishes",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AB_verified_rule_evidence"
+     ]
+    },
+    {
+     "callable": "engine.evidence.rule_registry.load_attestations",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AB_verified_rule_evidence"
+     ]
+    },
+    {
+     "callable": "engine.evidence.rule_registry.attestation_from_record",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AB_verified_rule_evidence"
+     ]
+    },
+    {
+     "callable": "engine.evidence.rule_registry.require_unassisted",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AB_verified_rule_evidence"
+     ]
+    },
+    {
+     "callable": "engine.evidence.rule_registry.require_confirmation",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AB_verified_rule_evidence"
+     ]
+    },
+    {
+     "callable": "engine.evidence.rule_registry.require_single_check",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AB_verified_rule_evidence"
+     ]
+    },
+    {
+     "callable": "engine.evidence.rule_registry.require_attested",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AB_verified_rule_evidence"
+     ]
+    },
+    {
+     "callable": "engine.evidence.rule_registry.require_verified_history",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AB_verified_rule_evidence"
+     ]
+    },
+    {
+     "callable": "engine.evidence.rule_registry.require_verified_record",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AB_verified_rule_evidence"
+     ]
+    },
+    {
+     "callable": "engine.evidence.rule_registry.RuleRegistry.attestations",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AB_verified_rule_evidence"
+     ]
+    },
+    {
+     "callable": "engine.evidence.rule_registry.RuleRegistry._admitted_genuine",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AB_verified_rule_evidence"
+     ]
+    },
+    {
+     "callable": "engine.evidence.evidence.require_structural_reference",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AB_verified_rule_evidence"
+     ]
+    },
+    {
+     "callable": "engine.interpretation.application.apply_verified",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AB_verified_rule_evidence"
+     ]
+    },
+    {
+     "callable": "engine.interpretation.application.apply_verified_from",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AB_verified_rule_evidence"
+     ]
+    },
+    {
+     "callable": "engine.interpretation.application.admit_verified",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AB_verified_rule_evidence"
+     ]
+    },
+    {
+     "callable": "engine.interpretation.application.require_admitted_snapshot",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AB_verified_rule_evidence"
+     ]
+    },
+    {
+     "callable": "engine.interpretation.application.require_admitted_record",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AB_verified_rule_evidence"
+     ]
+    },
+    {
+     "callable": "engine.interpretation.application.require_complete_admission",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AB_verified_rule_evidence"
+     ]
+    },
+    {
+     "callable": "engine.interpretation.application.is_verified",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AB_verified_rule_evidence"
+     ]
+    },
+    {
+     "callable": "engine.interpretation.application.publication_of",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AB_verified_rule_evidence"
      ]
     }
    ]

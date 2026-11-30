@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | **ACCEPTED (`ADR-0062`) - canonical, machine-checkable current-state record.** Regenerate/refresh on every meaningful implementation task, same discipline as `reports/AI_HANDOFF_CURRENT.md`. |
-| Version | 7.70.0 |
+| Version | 7.72.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-11-29 (**WP-I3 closed (PR #71 merged at `36aaadc`).** The S2-3 human-verification worksheet is prepared, unfilled, in a draft PR. S2-3 UNMET.) |
+| Last updated | 2026-11-29 (**`ADR-0136` ACCEPTED as amended; WP-I4 implemented in draft PR #73; S2-3 recorded met for the twelve BPHS records in `ADR-0136` s10.**) |
 | Review cadence | Refresh at the start of a session if stale; not load-bearing if it isn't. |
 
 # ACE execution state
@@ -43,22 +43,22 @@ independently is in these fields plus the pointers they name.
 | Field | Value |
 |---|---|
 | `CURRENT_PHASE` | **INTERPRETATION entered** (`ADR-0133`, owner-ratified 2026-11-26, from `main` `e043e75`), synthetic-only. EVIDENCE exited (`ADR-0129`). Phase exit (Q8 s7) is not decided. |
-| `CURRENT_MILESTONE` | INTERPRETATION WP-I1, WP-I2 and WP-I3 CLOSED (PR #69, `5715c34`; PR #70, `dd102b5`; PR #71, `36aaadc`). Next: the owner's S2-3 verification of the twelve sourced records, using `docs/INTERPRETATION_S2_3_VERIFICATION_WORKSHEET.md`. |
-| `CURRENT_AUTHORIZED_TASK` | Close WP-I3, reconcile these records, and prepare one S2-3 human-verification worksheet for RUL 5 to 10 and all twelve variants, with access instructions given to the owner outside the repository. Not authorized: changing any rule, claiming S2-3 met, genuine-rule evidence projection, real data, prediction, confidence, production use. |
-| `TASK_OWNER` | USER (the S2-3 reading and its findings), then CHATGPT (CEO review of the filled worksheet), then USER (the S2-3 decision). |
-| `STATUS` | INTERPRETATION entered, synthetic-only. WP-I1 closed: certified house-lord placement (`PARASHARI_HOUSE_LORD_V1`, certified support), closed condition evaluation, synthetic rule application and deterministic explanation (gate Y). `ADR-0133` D1, D3, D4 and D5 accepted; D2 active for synthetic application only (`ADR-0135`, WP-I3 closed: the twelve sourced records of RUL 5 to 10 applied to synthetic charts, gate AA). `ADR-0134` resolves D6: H4 2.1.0 adds explicitly untimed natal evidence (s13). Every other genuine rule is still refused, and no genuine rule enters evidence (`ADR-0132` s4); S2-3 UNMET. `EVIDENCE_FOUNDATIONS_V1` passes gates A to AA on `main`. Every certified calculation is unchanged. Limitations carried: L2, the qualifications X1, X2, X3 and I4, every certification non-claim, the three `TRANSIT_V1` overclaims, and prediction issuance without a roadmap placement. The product contract's canonical text is `specs/PROJECT_CHARTER.md` v1.4.0 (owner-ratified, `ADR-0117` and its addendum); the product-objective definition is CLOSED (`ADR-0118` s2). Neither is restated here. |
-| `LAST_COMPLETED_ACTION` | PR #71 (WP-I3) merged normally at `36aaadc` after the CEO PASS at `5dfaa53` (following the S5 remediation of `531ce9b`). The S2-3 worksheet prepared. |
-| `LAST_COMMIT` (main) | `36aaadc4c2413df69712309ac77d08adc89d086b` (PR #71 merge; parents `dd102b5` and `5dfaa53`). |
-| `LAST_COMMIT` (s2-3-verification-worksheet) | This branch, from `main` `36aaadc4c2413df69712309ac77d08adc89d086b`; check its head live. |
-| `LAST_CI_RUN` | `46275558162` at `36aaadc`: push to `main`, success on all four jobs. |
-| `LAST_CEO_DECISION` | PASS on PR #71 at `5dfaa53` (after the S5 finding at `531ce9b`). |
-| `NEXT_AUTHORIZED_ACTION` | The owner reads the two pinned witnesses and fills in the worksheet; the CEO reviews it; the owner decides S2-3 in a decision entry. Genuine-rule evidence projection needs separate authorization after that. INTERPRETATION phase exit needs its own decision. Before any prediction implementation, an owner-approved roadmap placement. The retirement of `SUPPORT_PATHS_V1` gates H and I needs separate approval. |
-| `WAITING_FOR` | USER: the S2-3 reading and the worksheet entries. CHATGPT: the CEO audit of the records-and-worksheet draft PR. |
-| `BLOCKER` | S2-3 is UNMET: no human has verified any sourced record, so no sourced rule is used beyond synthetic application, and none is projected into evidence. |
-| `CEO_APPROVAL_REQUIRED` | The records-and-worksheet draft PR; the filled worksheet; later, INTERPRETATION's LLM-boundary checkpoint and phase exit (Q8 s7). |
-| `CLAUDE_ACTION_REQUIRED` | None until directed. Record the verifier's entries verbatim if the owner sends them. Every relevant specification, milestone and review carries the Charter-compliance statement. |
-| `CHATGPT_ACTION_REQUIRED` | Audit the records-and-worksheet draft PR. |
-| `USER_ACTION_REQUIRED` | The S2-3 reading of verses 109 to 113 in both witnesses, recorded in the worksheet; the merge decision on the records-and-worksheet PR. Later: the S2-3 decision, the INTERPRETATION phase-exit decision, a roadmap placement for prediction issuance, and the bounded retirement of `SUPPORT_PATHS_V1` gates H and I. |
+| `CURRENT_MILESTONE` | INTERPRETATION WP-I1 to WP-I3 CLOSED. WP-I4 (`ADR-0136`): the twelve attested version-2 records of RUL 5 to 10 in untimed natal evidence on synthetic charts, in draft PR #73 for CEO audit. |
+| `CURRENT_AUTHORIZED_TASK` | `ADR-0136` WP-I4 within s9: the verified publication, the human-review attestation, admission of the twelve version-2 records into untimed natal evidence on synthetic charts, gate AB. Not authorized: merge, real data, prediction, confidence, measured-performance claims, production activation. |
+| `TASK_OWNER` | CHATGPT (CEO audit of PR #73), then USER (merge decision). |
+| `STATUS` | INTERPRETATION entered, synthetic-only. WP-I1 closed: certified house-lord placement (`PARASHARI_HOUSE_LORD_V1`, certified support), closed condition evaluation, synthetic rule application and deterministic explanation (gate Y). `ADR-0133` D1, D3, D4 and D5 accepted; D2 active for synthetic application (`ADR-0135`, WP-I3 closed, gate AA). `ADR-0136` (WP-I4, PR #73): the twelve attested version-2 records of RUL 5 to 10 in untimed natal evidence on synthetic charts, gate AB; S2-3 recorded met for them (s10). `ADR-0134` resolves D6: H4 2.1.0 adds explicitly untimed natal evidence (s13). Every other genuine rule is still refused (`ADR-0132` s4). `EVIDENCE_FOUNDATIONS_V1` passes gates A to AA on `main`; gate AB is on PR #73. Every certified calculation is unchanged. Limitations carried: L2, the qualifications X1, X2, X3 and I4, every certification non-claim, the three `TRANSIT_V1` overclaims, and prediction issuance without a roadmap placement. The product contract's canonical text is `specs/PROJECT_CHARTER.md` v1.4.0 (owner-ratified, `ADR-0117` and its addendum); the product-objective definition is CLOSED (`ADR-0118` s2). Neither is restated here. |
+| `LAST_COMPLETED_ACTION` | PR #72 merged at `55fb186` (post-merge CI `46283876710`). `ADR-0136` amended and ACCEPTED on the owner's decisions; WP-I4 implemented and certified at `3b2d8d6`; S2-3 recorded met (s10). |
+| `LAST_COMMIT` (main) | `55fb186531b58512f69f7846893f9f603552940b` (PR #72 merge; parents `36aaadc` and `5007e4f`). |
+| `LAST_COMMIT` (s2-3-closure-wp-i4-adr) | This branch, from PR #72's head `5007e4f` (on `main` `36aaadc4c2413df69712309ac77d08adc89d086b`); check its head live. |
+| `LAST_CI_RUN` | `46283876710` at `55fb186`: push to `main`, success on all four jobs. PR #73: `46289071591` at `3b2d8d6`, all four jobs passed. |
+| `LAST_CEO_DECISION` | PASS on PR #72 at `5007e4f`. |
+| `NEXT_AUTHORIZED_ACTION` | The CEO's audit of PR #73; its merge needs separate owner authorization. Deferred (P8): INTERPRETATION phase exit and LLM-boundary checkpoint, a roadmap placement for prediction issuance, the retirement of `SUPPORT_PATHS_V1` gates H and I, any real-data use. |
+| `WAITING_FOR` | CHATGPT: the CEO audit of PR #73. USER: its merge decision. |
+| `BLOCKER` | None for WP-I4. |
+| `CEO_APPROVAL_REQUIRED` | PR #73 (WP-I4); later, INTERPRETATION's LLM-boundary checkpoint and phase exit (Q8 s7). |
+| `CLAUDE_ACTION_REQUIRED` | None until directed after the CEO audit. Every relevant specification, milestone and review carries the Charter-compliance statement. |
+| `CHATGPT_ACTION_REQUIRED` | Audit PR #73. |
+| `USER_ACTION_REQUIRED` | After the CEO audit, the PR #73 merge decision. Later, the P8 decisions; and whether the WP-I3 explanation sentence of the version-1 citation-only records, which still says S2-3 is unmet, should change. |
 | `HANDOFF_REQUIRED` | None beyond this file and the latest entry in `reports/AI_HANDOFF_CURRENT.md`. |
 
 ## How to independently verify every field above
@@ -79,6 +79,8 @@ exactly as `reports/AI_HANDOFF_CURRENT.md` already requires of itself.
 
 | Version | Date | Change |
 |---|---|---|
+| 7.72.0 | 2026-11-29 | **`ADR-0136` ACCEPTED as amended; WP-I4 in PR #73; S2-3 recorded met for the twelve records (s10).** Current-status fields reconciled. |
+| 7.71.0 | 2026-11-29 | **`ADR-0136` PROPOSED; the S2-3 worksheet partly completed from the owner's recorded confirmation.** Current-status fields reconciled. |
 | 7.70.0 | 2026-11-29 | **WP-I3 closed (PR #71 merged at `36aaadc`); the S2-3 verification worksheet prepared.** Current-status fields reconciled. |
 | 7.69.0 | 2026-11-28 | **WP-I2 closed (PR #70 merged at `dd102b5`); `ADR-0135` ACCEPTED and WP-I3 in a draft PR.** Current-status fields reconciled. |
 | 7.68.0 | 2026-11-26 | **INTERPRETATION entered (`ADR-0133` ACCEPTED; PR #69 merged at `5715c34`); WP-I1 closed; `ADR-0134` ACCEPTED and WP-I2 in a draft PR.** Current-status fields reconciled (`ADR-0134` s1). |

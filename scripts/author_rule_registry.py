@@ -32,6 +32,9 @@ SOURCED_SOURCE_NAME = "sourced_source.json"
 SOURCED_SNAPSHOT_NAME = "sourced_snapshot.json"
 SOURCED_MANIFEST_NAME = "SOURCED_MANIFEST.json"
 SOURCED_SOURCE_SCHEMA = "ace-sourced-rule-source-v1"
+VERIFIED_SOURCE_NAME = "verified_source.json"
+VERIFIED_SNAPSHOT_NAME = "verified_snapshot.json"
+VERIFIED_SOURCE_SCHEMA = "ace-verified-rule-source-v1"
 VARIANT_FIELDS = ("variant", "citation", "statement", "condition", "activation_conditions", "effect", "polarity",
                   "domain", "known_variants", "certification", "declared_strength", "synthetic")
 
@@ -118,6 +121,54 @@ def build_all(directory: Path):
             manifest(sourced_snapshot, SOURCED_SNAPSHOT_NAME))
 
 
+def build_verified(directory: Path):
+    """The verified publication, its manifest and its attestations (ADR-0136 s9): generated, never hand-written, from
+    the committed sourced source and the committed verified source. Version 1 of every sourced record is republished
+    byte for byte; version 2 differs from it only in its claim states and declared strength. One human-review
+    attestation binds each version 2 to the version 1 that was reviewed, its source references and the owner's
+    confirmations. Nothing is allocated: every key must already be issued."""
+
+    sourced = json.loads((directory / SOURCED_SOURCE_NAME).read_bytes())
+    spec = json.loads((directory / VERIFIED_SOURCE_NAME).read_bytes())
+    if set(spec) != {"schema", "decision", "keys", "version_2", "attestation"} or             spec["schema"] != VERIFIED_SOURCE_SCHEMA or spec["decision"] != "ADR-0136":
+        raise SystemExit("FAIL: not a verified rule source of this schema")
+    if spec["keys"] != [rule["key"] for rule in sourced["rules"]]:
+        raise SystemExit("FAIL: the verified source names exactly the sourced publication's rules, in order")
+    if set(spec["version_2"]) != {"certification", "declared_strength"}:
+        raise SystemExit("FAIL: version 2 changes only the claim states and the declared strength (ADR-0136 s9.3 D1)")
+    attestation = spec["attestation"]
+    if set(attestation) != {"verifier", "method", "ai_assistance", "reviewed", "confirmations"} or             not attestation["confirmations"]:
+        raise SystemExit("FAIL: the attestation source carries exactly its schema's fields and at least one confirmation")
+    history = json.loads((directory / registry.HISTORY_NAME).read_bytes())
+    issued = {entry["key"] for entry in history["allocations"]}
+    rules = []
+    for rule in sourced["rules"]:
+        if rule["key"] not in issued or [version["version"] for version in rule["versions"]] != [1]:
+            raise SystemExit(f"FAIL: {rule['key']} must be issued and published at version 1 only")
+        first = rule["versions"][0]
+        second = {"version": 2, "variants": [{**variant, **spec["version_2"]} for variant in first["variants"]]}
+        rules.append({"key": rule["key"], "school": rule["school"], "versions": [first, second]})
+    snapshot = publish({"rules": rules}, history, sourced["sources"], [])
+    published = json.loads(snapshot)
+    witnesses = {source["id"]: source["witness_sha256"] for source in sourced["sources"]}
+    confirmations = [{"id": item["id"], "text": item["text"],
+                      "sha256": hashlib.sha256(item["text"].encode("utf-8")).hexdigest()}
+                     for item in attestation["confirmations"]]
+    first_hashes = {(record["rule"], record["variant"]): record["content_hash"]
+                    for record in published["rules"] if record["version"] == 1}
+    attestations = [{"rule": record["rule"], "version": 2, "variant": record["variant"],
+                     "verifier": attestation["verifier"], "method": attestation["method"],
+                     "ai_assistance": attestation["ai_assistance"], "reviewed": attestation["reviewed"],
+                     "reviewed_record": first_hashes[(record["rule"], record["variant"])],
+                     "source": record["citation"]["source"], "witness_sha256": witnesses[record["citation"]["source"]],
+                     "locator": record["citation"]["locator"], "decision": spec["decision"],
+                     "confirmations": [item["sha256"] for item in confirmations]}
+                    for record in published["rules"] if record["version"] == 2]
+    attested = pretty({"schema": registry.ATTESTATION_SCHEMA, "decision": spec["decision"],
+                       "confirmations": confirmations, "attestations": attestations})
+    return snapshot, manifest(snapshot, VERIFIED_SNAPSHOT_NAME), attested
+
+
 def build(directory: Path):
     """Legacy three-file interface retained for Gate M's historical checks."""
     return build_all(directory)[:3]
@@ -125,14 +176,17 @@ def build(directory: Path):
 
 def main(argv: list[str]) -> int:
     directory = Path(argv[argv.index("--dir") + 1]) if "--dir" in argv else registry.DATA_DIR
-    produced = build_all(directory)
+    produced = build_all(directory) + build_verified(directory)
     files = (registry.HISTORY_NAME, SNAPSHOT_NAME, registry.MANIFEST_NAME,
-             SOURCED_SNAPSHOT_NAME, SOURCED_MANIFEST_NAME)
+             SOURCED_SNAPSHOT_NAME, SOURCED_MANIFEST_NAME, VERIFIED_SNAPSHOT_NAME, registry.VERIFIED_MANIFEST_NAME,
+             registry.ATTESTATIONS_NAME)
     if "--write" in argv:
         for name, content in zip(files, produced):
             (directory / name).write_bytes(content)
         print(f"published: {SNAPSHOT_NAME} sha256 {hashlib.sha256(produced[1]).hexdigest()}")
         print(f"published: {SOURCED_SNAPSHOT_NAME} sha256 {hashlib.sha256(produced[3]).hexdigest()}")
+        print(f"published: {VERIFIED_SNAPSHOT_NAME} sha256 {hashlib.sha256(produced[5]).hexdigest()}")
+        print(f"published: {registry.ATTESTATIONS_NAME} sha256 {hashlib.sha256(produced[7]).hexdigest()}")
         return 0
     errors = [name for name, expected in zip(files, produced)
               if not (directory / name).exists() or (directory / name).read_bytes() != expected]
@@ -141,7 +195,8 @@ def main(argv: list[str]) -> int:
         for name in errors:
             print("   ", name)
         return 1
-    print("PASS: both snapshots, both manifests and one RUL history were generated by the authoring process")
+    print("PASS: the three snapshots, their manifests, the attestations and one RUL history were generated by the "
+          "authoring process")
     return 0
 
 

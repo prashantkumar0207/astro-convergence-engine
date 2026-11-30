@@ -111,7 +111,8 @@ def test_c3_reads_it_with_its_own_certifier():
                             "evidence.provenance_graph",  # added by ADR-0122 s4 (WP-E6)
                             "interpretation.rule_application",  # added by ADR-0133 (WP-I1), gate Y
                             "evidence.untimed_natal",  # added by ADR-0134 (WP-I2), gate Z
-                            "interpretation.sourced_application"]  # added by ADR-0135 (WP-I3), gate AA
+                            "interpretation.sourced_application",  # added by ADR-0135 (WP-I3), gate AA
+                            "evidence.verified_rule_evidence"]  # added by ADR-0136 (WP-I4), gate AB
 
 
 def test_c3_rejects_a_withdrawn_enumeration(corpus, graph):
