@@ -3,10 +3,10 @@ Document status header - keep current on every edit.
 -->
 | Field | Value |
 |---|---|
-| Status | **OPEN. The final KP-P-only human-review worksheet (`ADR-0139` s12); not yet filled in.** No genuine KP rule is published, verified or admitted until the owner completes it and explicitly authorizes activation. KP-D is deferred (s4.4). |
-| Version | 0.3.0 |
+| Status | **OPEN. KP-P-only human-review worksheet (`ADR-0139` s12); partial owner responses recorded in s7, attestation not completed.** No genuine KP rule is published, verified or admitted until the owner completes it and explicitly authorizes activation. KP-D is deferred (s4.4). |
+| Version | 0.3.1 |
 | Owner | Project Owner (`ADR-0051` D4) |
-| Last updated | 2026-11-30 |
+| Last updated | 2026-11-30 (partial owner responses; source comparison requested) |
 | Review cadence | On each verifier entry, and on any change to a witness, a locator or a proposed record |
 
 # KP human-review worksheet: KP-P, the 7th cusp's sub-lord and the promise group (stage S2)
@@ -125,10 +125,62 @@ which would need its own certification. Nothing here reconciles them.
 - One new genuine RUL identity for KP-P, allocated by the governed authoring process; a citation-only publication, then the attested
   version; its admission; and an explicit activation authorization, each before KP-P is applied or projected.
 
+## 7. Owner review responses (2026-11-30; partial, not an attestation)
+
+The following responses are recorded verbatim from the owner's numbered review in the CEO chat.
+They are owner feedback and governance directions, not a completed independent review, signature, or activation authorization.
+
+```text
+1 yes
+2 yes
+3 all 3 gives better confirmation and single will be confusing unless attached with other planets in dba where 2,7,11 all comes
+4 yes
+5 yes
+6 check for other references added and get the majority ones which are concluding to a single decision 
+7 yes
+8 yes
+9 not sure
+10 yes
+
+11 yes
+12 may be but to get the historical evidence its difficult rather use the examples mentioned in the references 
+13 check what is best for ace
+14 yes
+15 check whats best for ace
+```
+
+The numbered questions covered (1) source location, (2) L4 condition, (3) any-one versus all-three house combination,
+(4) favourable polarity, (5) source fidelity, (6) KP-P activation, (7) KP-D deferral,
+(8) no denial from absence, (9) ACE aspect convention, (10) unknown edition, (11) private reference use and non-reproduction policy,
+(12) separate empirical validation, (13) S2 execution, (14) recording the decisions on GitHub, and (15) merge policy.
+
+**CEO disposition (not additional owner attestations):**
+
+- The owner's yes answers to 1, 2, 4 and 5 are retained as provisional review responses. Point 3 qualifies the proposed
+  any-one-house interpretation for practical judgement; the exact meaning of the source is distinct from an ACE judgment
+  or timing policy. Do not change a source rule to all-three or introduce a timing requirement without supporting evidence.
+- Point 6 requests a targeted comparison of additional available KP references before deciding activation. Compare distinct
+  sources and methods, preserve disagreements and dependencies, and do not treat numerical majority as proof or independence.
+  Distinguish natal promise from dasha/bhukti/antara timing (if that is the intended DBA meaning), house aggregation,
+  individual planet/cusp signification, and any separately supported conditions.
+- Points 7 and 8 confirm deferral of KP-D and no denial from absence. Point 9 is unresolved; explain the exact certified
+  aspect convention and compare its source support without silently changing the certified kernel.
+- Points 10 and 11 approve recording unknown editions and private reference use with no source reproduction;
+  they do not establish publisher permission or blanket legal clearance.
+- Point 12 proposes published worked examples. Use them as traceable doctrine/application checks and exploratory historical
+  cases where inputs and outcomes are available. They do not by themselves establish unbiased performance or replace
+  independent holdouts and negative controls.
+- Points 13 and 15 delegate a recommendation to the CEO, not unconditional activation or merge authorization.
+  Point 14 authorizes this record. No rule allocation, publication, application, admission, or merge is authorized here.
+- The separately requested personal reading details, date, verifier-computed witness hashes, AI-assistance declaration and
+  signature were not supplied. Do not fill s4 or s5 as a completed independent attestation. The worksheet remains OPEN.
+  Return a compact source-comparison packet and recommended scoped rule before requesting the final attestation and activation.
+
 ## Change history
 
 | Version | Date | Change |
 |---|---|---|
+| 0.3.1 | 2026-11-30 | Recorded the owner's verbatim partial responses and CEO disposition; no attestation, rule activation or merge authorization inferred. |
 | 0.3.0 | 2026-11-30 | KP-P only (`ADR-0139` s12): the checks, verifier record and activation steps cover KP-P alone; KP-D deferred, with L1, L5 and L6 kept in their distinct scopes; the approved KP locator format applied and implemented. |
 | 0.2.0 | 2026-11-30 | Locators resolved against the rendered pages of the owner's reference copies (hashes recomputed and equal), in the CEO-recommended citation format. W-KP4's locators are corrected: L4 is printed p. 121 only; L5 concerns significators' sub-lords. New L6 is a natal denial passage on 4, 6 and 10. KP-D is reworded to L1's horary, single-party scope, with natal use an inference (N1). Edition and rights basis recorded as far as the copies show. |
 | 0.1.0 | 2026-11-30 | Prepared, unfilled, on `ADR-0139` KD3: witness hashes and locators added to the completed research. |
