@@ -312,6 +312,7 @@ NATAL_PROJECTION_PROVENANCE = RecordProvenance(source="the verified natal projec
 
 
 #: The provenance of every item the verified KP natal projection makes (engine/projection/kp_natal.py; ADR-0139 KD5).
+#: It shares the projection schema version, so require_projection_timing refuses it on any dated item too.
 KP_PROJECTION_PROVENANCE = RecordProvenance(source="the verified KP natal projection (ADR-0139)",
                                             method="KP-kernel recomputation of the entity chart",
                                             schema_version="ace-evidence-store-v4")
@@ -326,11 +327,6 @@ def require_projection_timing(item) -> None:
             for name in ("source", "method", "schema_version")):
         raise EvidenceModelError("a dated item cannot carry the verified natal projection's provenance: projected "
                                  "evidence is untimed (ADR-0134 U5)")
-    if type(item.timing) is not UntimedNatal and any(
-            item.provenance.__getattribute__(name) == KP_PROJECTION_PROVENANCE.__getattribute__(name)
-            for name in ("source", "method")):
-        raise EvidenceModelError("a dated item cannot carry the verified KP projection's provenance: projected KP "
-                                 "evidence is untimed (ADR-0139 KD5)")
 
 
 @dataclass(frozen=True, slots=True)

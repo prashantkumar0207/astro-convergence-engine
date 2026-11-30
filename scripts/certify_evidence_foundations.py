@@ -5672,6 +5672,11 @@ def gate_ad_kp_second_system():
                     item.data_class is not DataClass.SYNTHETIC or \
                     store.reproduce(evidence_id) != provenance_graph.recorded_fields(item):
                 fail(f"Gate AD: the KP item for {verdict}, RUL {number}, is not its chart's verified KP evidence")
+        holder = kp_natal.kp_store(Path(folder) / "evidence.sqlite")
+        if holder.kp_verifier is not kp_natal.verify_kp_item or holder.load(stored[("PROMISED", 11)]) != store.load(
+                stored[("PROMISED", 11)]):
+            fail("Gate AD: kp_store() does not hold the governed KP verifier and read the same verified item")
+        holder.close()
         preserved["every fired KP record projects to an untimed KP item that loads verified and reproduces"] = True
 
         # ---- legitimate: relationships (K10)
@@ -5736,6 +5741,15 @@ def gate_ad_kp_second_system():
         genuine_registry = rule_registry.RuleRegistry((genuine,), rule_registry.KP_FIXTURE_PINNED_SNAPSHOT_SHA256)
         refuses("a genuine rule under the KP fixture pin", lambda: kp_application.apply_kp_from(
             mixed_chart, genuine_registry, promise, 1), "is a genuine rule")
+        parashari_registry = rule_registry.RuleRegistry((pinned.lookup(RuleId.from_number(1), 1, "base"),),
+                                                        rule_registry.KP_FIXTURE_PINNED_SNAPSHOT_SHA256)
+        refuses("a Parashari rule under the KP fixture pin", lambda: kp_application.apply_kp_from(
+            mixed_chart, parashari_registry, RuleId.from_number(1), 1), "belongs to the parashari school")
+        tampered = dataclasses.replace(base)
+        object.__setattr__(tampered, "statement", "A statement changed after publication.")
+        tampered_registry = rule_registry.RuleRegistry((tampered,), rule_registry.KP_FIXTURE_PINNED_SNAPSHOT_SHA256)
+        refuses("a KP fixture changed after publication", lambda: kp_application.apply_kp_from(
+            mixed_chart, tampered_registry, promise, 1), "does not match its content hash")
         refuses("a KP chart not declared synthetic", lambda: kp_application.KpSyntheticChart(
             _ad_origin(examples["MIXED"]), "real"), "only a chart declared synthetic")
         record = kp_application.apply_kp_rule(mixed_chart, promise, 1).records[0]
@@ -5773,6 +5787,20 @@ def gate_ad_kp_second_system():
         substituted = kp_application.apply_kp_rule(substitute, promise, 1).records[0]
         refuses("a KP record made on a substituted chart", lambda: kp_natal.project_kp(
             store, substituted, substitute, owners["PROMISED"], at), "not the entity chart's recorded birth input")
+        promised_origin = kp_natal.kp_origin(kp_natal.entity_chart(store, owners["PROMISED"], at))
+        elsewhere_chart = kp_application.KpSyntheticChart(dataclasses.replace(promised_origin, latitude=28.6139),
+                                                          DataClass.SYNTHETIC)
+        promised_record = kp_application.apply_kp_rule(kp_natal.kernel_chart(kp_natal.entity_chart(
+            store, owners["PROMISED"], at)), promise, 1).records[0]
+        refuses("a KP record verified against the same time at another latitude", lambda: kp_application.verify(
+            promised_record, elsewhere_chart), "not produced from this chart")
+        kinds = evidence_store_kp.KP_SIGNIFICATION_KINDS
+        evidence_store_kp.KP_SIGNIFICATION_KINDS = ()
+        try:
+            refuses("an untimed KP item whose rule has a condition kind outside the KP significations",
+                    lambda: store.persist(projected), "only KP signification conditions")
+        finally:
+            evidence_store_kp.KP_SIGNIFICATION_KINDS = kinds
         quiet_chart = kp_natal.kernel_chart(kp_natal.entity_chart(store, owners["UNDETERMINED"], at))
         quiet = kp_application.apply_kp_rule(quiet_chart, promise, 1).records[0]
         refuses("a KP record that did not fire", lambda: kp_natal.project_kp(store, quiet, quiet_chart,
