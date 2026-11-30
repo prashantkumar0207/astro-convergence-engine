@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | INDEX ONLY - navigation aid, not evidence. See "What this file is" below. |
-| Version | 9.73.0 |
+| Version | 9.74.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-11-30 (WP-I4 closed at `e7eb8cb`; S2-3 MET for the twelve records; `ADR-0137` WP-I5 in a draft PR.) |
+| Last updated | 2026-11-30 (INTERPRETATION exited at `c469d39` (`ADR-0138`); `ADR-0139` KP packet PROPOSED.) |
 | Review cadence | Regenerate at the start of a session if stale; not load-bearing if it isn't. |
 
 # AI handoff: current state index
@@ -68,6 +68,18 @@ python scripts/check_adr_numbering.py             # highest issued ADR number
 - `CLAUDE.md` and `.claude/rules/*.md` - operating rules for an AI collaborator in this repository.
 
 ## Task handoff log (Claude -> ChatGPT, most recent first)
+
+### 2026-11-30 - INTERPRETATION exited; KP packet (`ADR-0139`) proposed
+
+- **WP-I5 (PR #74):** merged normally at `c469d395c824b225d61a5b98c00c153a407c124a` (parents `e7eb8cb`, `a128076`) after the CEO PASS
+  at `a128076`. Post-merge CI `46377123744`: all four jobs passed.
+- **`ADR-0138` ACCEPTED:** INTERPRETATION exited on the owner's ratification, with the CEO's LLM-boundary and phase-exit approvals.
+- **`ADR-0139` PROPOSED:** KP as the second system. It reuses `KP_CHAIN_V1` and `KP_SIGNIFICATOR_V1`; the gaps are a KP evaluator within
+  certified scope (the 7th cusp), a pinned KP witness and attested records, KP untimed natal evidence (an H4 amendment) and isolation
+  gates; criteria K1 to K12; owner decisions KD1 to KD7; and the CONVERGENCE entry requirements (the five independence-design decisions,
+  the design's approval, H8's ratification).
+- **Not done:** no KP code, source pinning, RUL allocation, attestation, H4 amendment or CONVERGENCE work.
+- **Next:** the owner's decisions on `ADR-0139` s5.
 
 ### 2026-11-30 - WP-I4 closed; WP-I5 (`ADR-0137`, the explanation-boundary correction) in a draft PR
 
