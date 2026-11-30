@@ -1418,11 +1418,13 @@
   },
   "AC_explanation_boundary_verified": {
    "classification": "negative_control",
-   "refusals_verified": 9,
-   "legitimate_reads_preserved": 5,
-   "controls_rejected": 4,
+   "refusals_verified": 11,
+   "legitimate_reads_preserved": 7,
+   "controls_rejected": 5,
    "refused": [
     "a claim_states segment carrying text",
+    "a genuine rule's claim states through render_segment()",
+    "a genuine rule's statement through render_segment()",
     "a genuine rule's statement without its claim states",
     "a segment kind with no output layer",
     "a supplied registry with substituted content for a synthetic rule",
@@ -1433,14 +1435,17 @@
     "the verified publication supplied for a synthetic item"
    ],
    "preserved": [
+    "a dated synthetic item with supplied confidence and performance, with a verified item, renders in its layers under a limitation true of both",
     "a synthetic rule renders exactly as before, with or without the pinned registry supplied",
     "each of the twelve verified variants renders its statement, citation with edition and witness, and claim states with the attestation, exactly from the verified publication",
     "every sentence carries one fixed layer, fact, interpretation or limitation, and the output ends with the non-prediction sentence",
     "one explanation over synthetic and verified items renders each from its own publication",
+    "render_segment() renders a synthetic rule's statement exactly as before",
     "the same candidate renders byte-identically twice"
    ],
    "controls": [
     "a caller's substituted content reaches the output when resolution trusts the caller",
+    "a genuine statement renders outside render() without require_admitted_path",
     "a genuine statement renders without its claims without require_claims_disclosed",
     "a kind with no layer renders without layer_of",
     "a substituted registry is accepted without require_unsubstituted"
@@ -3162,6 +3167,30 @@
     },
     {
      "callable": "engine.evidence.explanation_boundary.render_layers",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AC_explanation_boundary_verified"
+     ]
+    },
+    {
+     "callable": "engine.evidence.explanation_boundary._rule_sentence",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AC_explanation_boundary_verified"
+     ]
+    },
+    {
+     "callable": "engine.evidence.explanation_boundary._render_admitted",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AC_explanation_boundary_verified"
+     ]
+    },
+    {
+     "callable": "engine.evidence.explanation_boundary.require_admitted_path",
      "kind": "callable",
      "disposition": "GATED",
      "exercised_by": [

@@ -1599,7 +1599,19 @@
   "engine.evidence.explanation_boundary.render_segment": {
    "caller_count": 1,
    "callers": [
-    "engine.evidence.explanation_boundary.render"
+    "engine.evidence.explanation_boundary._render_admitted"
+   ],
+   "covered": true,
+   "exported_by": [
+    "engine/evidence/explanation_boundary.py:__all__"
+   ],
+   "file": "engine/evidence/explanation_boundary.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.evidence.explanation_boundary.require_admitted_path": {
+   "caller_count": 1,
+   "callers": [
+    "engine.evidence.explanation_boundary.render_segment"
    ],
    "covered": true,
    "exported_by": [
@@ -3664,7 +3676,7 @@
  },
  "schema": "ace-c4-reachability-v1",
  "summary": {
-  "IN_USE_COVERED": 282,
+  "IN_USE_COVERED": 283,
   "NOT_IN_USE": 146
  },
  "universe_exclusions": {
