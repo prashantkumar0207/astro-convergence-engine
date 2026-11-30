@@ -1551,10 +1551,23 @@
    "file": "engine/evidence/explanation_boundary.py",
    "status": "IN_USE_COVERED"
   },
-  "engine.evidence.explanation_boundary.parse": {
+  "engine.evidence.explanation_boundary.layer_of": {
    "caller_count": 1,
    "callers": [
-    "engine.evidence.explanation_boundary.render"
+    "engine.evidence.explanation_boundary.render_layers"
+   ],
+   "covered": true,
+   "exported_by": [
+    "engine/evidence/explanation_boundary.py:__all__"
+   ],
+   "file": "engine/evidence/explanation_boundary.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.evidence.explanation_boundary.parse": {
+   "caller_count": 2,
+   "callers": [
+    "engine.evidence.explanation_boundary.render",
+    "engine.evidence.explanation_boundary.render_layers"
    ],
    "covered": true,
    "exported_by": [
@@ -1564,6 +1577,18 @@
    "status": "IN_USE_COVERED"
   },
   "engine.evidence.explanation_boundary.render": {
+   "caller_count": 1,
+   "callers": [
+    "engine.evidence.explanation_boundary.render_layers"
+   ],
+   "covered": true,
+   "exported_by": [
+    "engine/evidence/explanation_boundary.py:__all__"
+   ],
+   "file": "engine/evidence/explanation_boundary.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.evidence.explanation_boundary.render_layers": {
    "covered": true,
    "exported_by": [
     "engine/evidence/explanation_boundary.py:__all__"
@@ -1575,6 +1600,30 @@
    "caller_count": 1,
    "callers": [
     "engine.evidence.explanation_boundary.render"
+   ],
+   "covered": true,
+   "exported_by": [
+    "engine/evidence/explanation_boundary.py:__all__"
+   ],
+   "file": "engine/evidence/explanation_boundary.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.evidence.explanation_boundary.require_claims_disclosed": {
+   "caller_count": 1,
+   "callers": [
+    "engine.evidence.explanation_boundary.admit"
+   ],
+   "covered": true,
+   "exported_by": [
+    "engine/evidence/explanation_boundary.py:__all__"
+   ],
+   "file": "engine/evidence/explanation_boundary.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.evidence.explanation_boundary.require_unsubstituted": {
+   "caller_count": 1,
+   "callers": [
+    "engine.evidence.explanation_boundary._published"
    ],
    "covered": true,
    "exported_by": [
@@ -2000,8 +2049,9 @@
    "status": "IN_USE_COVERED"
   },
   "engine.evidence.rule_registry.RuleRegistry.attestations": {
-   "caller_count": 1,
+   "caller_count": 2,
    "callers": [
+    "engine.evidence.explanation_boundary._claims",
     "engine.interpretation.explanation.render"
    ],
    "covered": true,
@@ -2017,7 +2067,7 @@
    "caller_count": 10,
    "callers": [
     "engine.evidence.evidence_store.EvidenceStore._require_untimed",
-    "engine.evidence.explanation_boundary._published",
+    "engine.evidence.explanation_boundary._authoritative",
     "engine.evidence.rule_registry.RuleRegistry.rule_version",
     "engine.evidence.rule_registry.require_verified_record",
     "engine.interpretation.application.apply_published"
@@ -2051,8 +2101,9 @@
    "status": "IN_USE_COVERED"
   },
   "engine.evidence.rule_registry.RuleRegistry.sources": {
-   "caller_count": 2,
+   "caller_count": 3,
    "callers": [
+    "engine.evidence.explanation_boundary._source_of",
     "engine.evidence.rule_registry.sourced",
     "engine.evidence.rule_registry.verified"
    ],
@@ -2165,13 +2216,13 @@
    "status": "IN_USE_COVERED"
   },
   "engine.evidence.rule_registry.for_evidence": {
-   "caller_count": 5,
+   "caller_count": 8,
    "callers": [
     "engine.evidence.evidence_store.EvidenceStore._admitted_rule",
     "engine.evidence.evidence_store.EvidenceStore._check",
     "engine.evidence.evidence_store.EvidenceStore._require_untimed",
     "engine.evidence.evidence_store.EvidenceStore.register_rule",
-    "engine.projection.natal.expected_item"
+    "engine.evidence.explanation_boundary._authoritative"
    ],
    "covered": true,
    "exported_by": [
@@ -3613,7 +3664,7 @@
  },
  "schema": "ace-c4-reachability-v1",
  "summary": {
-  "IN_USE_COVERED": 278,
+  "IN_USE_COVERED": 282,
   "NOT_IN_USE": 146
  },
  "universe_exclusions": {
