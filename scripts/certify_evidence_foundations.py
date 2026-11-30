@@ -5248,6 +5248,187 @@ def gate_ab_verified_rule_evidence():
             "refused": sorted(refused), "preserved": sorted(preserved), "controls": sorted(controls)}
 
 
+# --------------------------------------------------------------- Gate AC: the explanation boundary over verified evidence, WP-I5 (ADR-0137)
+
+def _ac_world(folder: str):
+    """A natal store with one synthetic-rule item (RUL-1 v1) and one item for each of the twelve verified version-2
+    records, each on a synthetic entity chart the kernel recomputes."""
+
+    store = natal.natal_store(Path(folder) / "evidence.sqlite")
+    pinned, published = rule_registry.pinned(), rule_registry.verified()
+    one = RuleId.from_number(1)
+    store.register_rule(pinned.rule_version(one, 1, "base"))
+    for item in published.rules():
+        if item.version == 2:
+            store.register_rule(published.rule_version(item.rule, 2, item.variant))
+    at = ChartReference(1, "natal")
+    owner = store.entities.persist(_z_person(_z_chart("natal", Z_FIRING)))
+    chart = natal.kernel_chart(natal.entity_chart(store, owner, at))
+    synthetic = natal.project(store, interpretation.apply_rule(chart, one, 1).records[0], chart, owner, at)
+    verified = {}
+    for number, house in AA_HOUSE.items():
+        owner = store.entities.persist(_z_person(_z_chart("natal", AB_BIRTHS[(1, house)])))
+        chart = natal.kernel_chart(natal.entity_chart(store, owner, at))
+        for record in interpretation.apply_verified(chart, RuleId.from_number(number), 2).records:
+            verified[(number, record.variant)] = natal.project(store, record, chart, owner, at)
+    return store, synthetic, verified
+
+
+def gate_ac_explanation_boundary_verified():
+    """WP-I5: the explanation boundary states every rule exactly as the publication bound to its checked evidence gives
+    it, for synthetic and verified rules alike, with citations and claim states, in separated layers, and refuses a
+    caller's substituted content. Each refusing check, weakened alone, admits what it refuses (ADR-0137 B1 to B8)."""
+
+    refused, controls, preserved = {}, {}, {}
+    boundary = explanation_boundary
+    Refusal = (explanation_boundary.BoundaryError, StoreError, rule_registry.RegistryError)
+
+    def refuses(label, action, reason):
+        try:
+            action()
+        except Refusal as exc:
+            if reason not in str(exc):
+                fail(f"Gate AC: {label} was refused for another reason: {exc}")
+            refused[label] = True
+            return
+        fail(f"Gate AC: not refused: {label}")
+
+    def weakened(label, owner, name, replacement, action):
+        original = getattr(owner, name)
+        setattr(owner, name, replacement)
+        try:
+            outcome = action()
+        except Refusal as exc:
+            fail(f"Gate AC control {label!r} still refused, so the weakened check is not the one that refuses: {exc}")
+        finally:
+            setattr(owner, name, original)
+        if not outcome:
+            fail(f"Gate AC control {label!r} did not admit the violation")
+        controls[label] = True
+
+    pinned, published = rule_registry.pinned(), rule_registry.verified()
+    sources = {source.id: source for source in published.sources()}
+    attested = {(entry.rule, entry.version, entry.variant): entry for entry in published.attestations()}
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as folder:
+        store, synthetic, verified = _ac_world(folder)
+
+        # ---- legitimate: the twelve verified variants, from their own publication (B1, B3)
+        for (number, variant), evidence_id in sorted(verified.items()):
+            record = published.lookup(RuleId.from_number(number), 2, variant)
+            source, entry = sources[record.citation.source], attested[(record.rule, 2, variant)]
+            identity = f"{record.rule} v2 ({variant})"
+            segments = [{"kind": kind, "evidence": evidence_id.value}
+                        for kind in ("rule_statement", "rule_citation", "claim_states", "polarity", "timing")]
+            candidate = _candidate((evidence_id,), segments)
+            expected = (
+                f"{identity}: {record.statement}",
+                f"{identity} is cited to {record.citation.source}, {record.citation.locator} ({source.work}, "
+                f"{source.edition}; witness SHA-256 {source.witness_sha256}).",
+                f"{identity} claims: transcription fidelity independently checked; source attribution independently "
+                f"checked; applicability not assessed; measured performance none. Independently checked by a human review "
+                f"attestation by {entry.verifier} ({entry.decision}), with no transcription.")
+            lines = boundary.render(candidate, store)
+            if lines[:3] != expected or boundary.render(candidate, store, published) != lines:
+                fail(f"Gate AC: RUL-{number} v2 {variant} does not render exactly from the verified publication")
+        preserved["each of the twelve verified variants renders its statement, citation with edition and witness, and "
+                  "claim states with the attestation, exactly from the verified publication"] = True
+
+        # ---- legitimate: synthetic rules, unchanged (B1, B8)
+        item = store.load(synthetic)
+        fixture = pinned.lookup(item.rule.rule, item.rule.version, item.rule.variant)
+        reference = f"{item.rule.rule} v{item.rule.version} ({item.rule.variant})"
+        plain = _candidate((synthetic,), [{"kind": "rule_statement", "evidence": synthetic.value},
+                                          {"kind": "rule_citation", "evidence": synthetic.value}])
+        if boundary.render(plain, store, pinned) != (
+                f"{reference}: {fixture.statement}",
+                f"{reference} is cited to {fixture.citation.source}, {fixture.citation.locator}.") or \
+                boundary.render(plain, store) != boundary.render(plain, store, pinned):
+            fail("Gate AC: a synthetic rule's statement or citation is not rendered exactly as before")
+        claims = boundary.render(_candidate((synthetic,), [{"kind": "claim_states", "evidence": synthetic.value}]), store)
+        if not claims[0].endswith("It is a synthetic fixture rule with no interpretive meaning."):
+            fail("Gate AC: a synthetic rule's claim states do not say it carries no interpretive meaning")
+        preserved["a synthetic rule renders exactly as before, with or without the pinned registry supplied"] = True
+
+        # ---- legitimate: mixed explanations (B6)
+        first = verified[(5, "sharma-1999")]
+        mixed = _candidate((synthetic, first), [
+            {"kind": "rule_statement", "evidence": synthetic.value}, {"kind": "rule_statement", "evidence": first.value},
+            {"kind": "claim_states", "evidence": first.value}])
+        lines = boundary.render(mixed, store)
+        if lines[0] != f"{reference}: {fixture.statement}" or \
+                lines[1] != f"RUL-000005 v2 (sharma-1999): {published.lookup(RuleId.from_number(5), 2, 'sharma-1999').statement}":
+            fail("Gate AC: a mixed explanation does not render each item from its own publication")
+        preserved["one explanation over synthetic and verified items renders each from its own publication"] = True
+
+        # ---- legitimate: separation and determinism (B5, B7)
+        every = _candidate((first,), [
+            {"kind": "rule_statement", "evidence": first.value}, {"kind": "rule_citation", "evidence": first.value},
+            {"kind": "claim_states", "evidence": first.value}, {"kind": "polarity", "evidence": first.value},
+            {"kind": "chart_fact", "evidence": first.value, "field": "planets"},
+            {"kind": "calculated_input", "evidence": first.value, "index": 0}, {"kind": "timing", "evidence": first.value},
+            {"kind": "uncertainty", "evidence": first.value, "field": "historical_performance"}, {"kind": "no_answer"}])
+        layered = boundary.render_layers(every, store)
+        if set(boundary.LAYER_OF) != set(boundary.SegmentKind) or [layer for layer, _line in layered] != [
+                "interpretation", "interpretation", "interpretation", "interpretation", "fact", "fact", "fact",
+                "limitation", "limitation", "limitation"] or layered[-1] != ("limitation", boundary.NON_PREDICTION_TEXT) \
+                or tuple(line for _layer, line in layered[:-1]) != boundary.render(every, store) or \
+                any(Z_DATE.search(line) for _layer, line in layered):
+            fail("Gate AC: the layered output does not give each sentence its one fixed layer, ending without prediction")
+        preserved["every sentence carries one fixed layer, fact, interpretation or limitation, and the output ends "
+                  "with the non-prediction sentence"] = True
+        if boundary.render_layers(every, store) != layered or boundary.render(mixed, store) != lines:
+            fail("Gate AC: the boundary does not render byte-identically twice")
+        preserved["the same candidate renders byte-identically twice"] = True
+
+        # ---- refusals
+        statement_only = _candidate((first,), [{"kind": "rule_statement", "evidence": first.value}])
+        refuses("a genuine rule's statement without its claim states", lambda: boundary.render(statement_only, store),
+                "shown only with a claim_states segment")
+        sharma = published.lookup(RuleId.from_number(5), 2, "sharma-1999")
+        substituted = _aa_forged(sharma, published.sources(), statement="A substituted statement.")
+        forged = rule_registry.RuleRegistry((substituted,), published.snapshot_sha256, published.sources())
+        disclosed = _candidate((first,), [{"kind": "rule_statement", "evidence": first.value},
+                                          {"kind": "claim_states", "evidence": first.value}])
+        refuses("a supplied registry with substituted content for a verified rule",
+                lambda: boundary.render(disclosed, store, forged), "publishes other content")
+        forged_fixture = _forged_rule(fixture, statement="A substituted fixture statement.")
+        fixture_registry = rule_registry.RuleRegistry((forged_fixture,), pinned.snapshot_sha256)
+        refuses("a supplied registry with substituted content for a synthetic rule",
+                lambda: boundary.render(plain, store, fixture_registry), "publishes other content")
+        refuses("the evidence-pinned registry supplied for a verified item",
+                lambda: boundary.render(disclosed, store, pinned), "is not registered")
+        refuses("the verified publication supplied for a synthetic item",
+                lambda: boundary.render(plain, store, published), "is not registered")
+        refuses("a claim_states segment carrying text", lambda: boundary.render(_candidate((first,), [
+            {"kind": "claim_states", "evidence": first.value, "text": "independently proven"}]), store), "carries exactly")
+        refuses("claim states of an item outside the scope", lambda: boundary.render(_candidate((synthetic,), [
+            {"kind": "claim_states", "evidence": first.value}]), store), "not in the explanation's scope")
+        complete = dict(boundary.LAYER_OF)
+        boundary.LAYER_OF = {kind: layer for kind, layer in complete.items() if kind is not boundary.SegmentKind.CHART_FACT}
+        try:
+            refuses("a segment kind with no output layer", lambda: boundary.render_layers(every, store),
+                    "has no output layer")
+
+            # ---- controls: each refusing check, weakened alone
+            weakened("a kind with no layer renders without layer_of", boundary, "layer_of",
+                     lambda kind: boundary.Layer.FACT, lambda: bool(boundary.render_layers(every, store)))
+        finally:
+            boundary.LAYER_OF = complete
+        weakened("a genuine statement renders without its claims without require_claims_disclosed", boundary,
+                 "require_claims_disclosed", lambda explanation, items: None,
+                 lambda: bool(boundary.render(statement_only, store)))
+        weakened("a substituted registry is accepted without require_unsubstituted", boundary, "require_unsubstituted",
+                 lambda mine, theirs: None, lambda: boundary.render(disclosed, store, forged) == boundary.render(
+                     disclosed, store))
+        weakened("a caller's substituted content reaches the output when resolution trusts the caller", boundary,
+                 "_authoritative", lambda entry: forged.lookup(entry.rule.rule, entry.rule.version, entry.rule.variant),
+                 lambda: "A substituted statement." in boundary.render(disclosed, store, forged)[0])
+        store.close()
+    return {"classification": "negative_control", "refusals_verified": len(refused),
+            "legitimate_reads_preserved": len(preserved), "controls_rejected": len(controls),
+            "refused": sorted(refused), "preserved": sorted(preserved), "controls": sorted(controls)}
+
+
 def main():
     tee = support.start_transcript()
     preconditions = support.preflight()
@@ -5280,10 +5461,11 @@ def main():
         "Z_untimed_natal_evidence": gate_z_untimed_natal_evidence(),
         "AA_sourced_rule_application": gate_aa_sourced_rule_application(),
         "AB_verified_rule_evidence": gate_ab_verified_rule_evidence(),
+        "AC_explanation_boundary_verified": gate_ac_explanation_boundary_verified(),
     }
     report = {
         "schema": "evidence_foundations_v1_certification",
-        "adr": "ADR-0115 s4; ADR-0116 s4; ADR-0119 s3, s5; ADR-0120 s4, s6; ADR-0121; ADR-0122 s4, s6; ADR-0124; ADR-0125; ADR-0127; ADR-0130; ADR-0132; ADR-0133; ADR-0134; ADR-0135; ADR-0136",
+        "adr": "ADR-0115 s4; ADR-0116 s4; ADR-0119 s3, s5; ADR-0120 s4, s6; ADR-0121; ADR-0122 s4, s6; ADR-0124; ADR-0125; ADR-0127; ADR-0130; ADR-0132; ADR-0133; ADR-0134; ADR-0135; ADR-0136; ADR-0137",
         "date": str(date.today()),
         "scope": ("Structural certification of the EVIDENCE foundations: the H0 entity model, append-only entity store "
                   "and ENT issuer (ADR-0114 WP-E1), and the H1 event model, append-only event store, separate "
@@ -5297,7 +5479,8 @@ def main():
                   "application of Parashari fixture rules and its deterministic explanation (ADR-0133; gate Y), and the "
                   "untimed natal evidence projected from it (ADR-0134 WP-I2; gate Z), and the synthetic application of the "
                   "twelve activated provisional source records (ADR-0135 WP-I3; gate AA), and the untimed natal evidence of their "
-                  "twelve attested version-2 records on synthetic charts (ADR-0136 WP-I4; gate AB)."),
+                  "twelve attested version-2 records on synthetic charts (ADR-0136 WP-I4; gate AB), and the explanation boundary's "
+                  "authoritative rendering of synthetic and verified evidence (ADR-0137 WP-I5; gate AC)."),
         "reference": {
             "structure": "the model contracts of ADR-0114 s3, ADR-0115 s5, ADR-0116 s5, ADR-0119 s5, ADR-0120 s6 "
                          "and ADR-0122 s6, exercised on synthetic records",
@@ -5329,6 +5512,9 @@ def main():
             "no genuine rule is projected into evidence except the twelve version-2 records of RUL 5 to 10 that ADR-0136 "
             "admits; the explanation boundary renders only trusted data and contains no LLM client, so no generated "
             "text is evaluated here",
+            "gate AC (ADR-0137 WP-I5) certifies that the explanation boundary states each rule as the publication bound "
+            "to its checked evidence gives it, with citations, claim states and fixed output layers; there is still no "
+            "LLM client, so no generated text is evaluated, and the boundary is verified structurally",
             "gate AB (ADR-0136 WP-I4) projects the twelve attested version-2 records into untimed natal evidence on "
             "synthetic charts only: their transcription fidelity and source attribution are independently checked by "
             "the owner's human-review attestation, with no transcription; applicability is not assessed, no "

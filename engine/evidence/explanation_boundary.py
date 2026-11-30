@@ -1,4 +1,4 @@
-"""The explanation boundary (ADR-0130; H5 s3; the Charter's "Complete product contract" s7; Q8 s7 entry criterion).
+"""The explanation boundary (ADR-0130; ADR-0137; H5 s3; the Charter's "Complete product contract" s7 and AT13; Q8 s7).
 
 An explanation is never accepted as text. It is a structured candidate that only names references: the evidence items
 in scope, and for each segment a closed kind and, where the kind needs one, a closed field or an input index. There is
@@ -12,9 +12,15 @@ chose and the boundary cannot verify, so a candidate that offers one is refused.
 - parse() reads a candidate strictly and fails closed: any key, kind, field or type the contract does not define is
   refused, as is any string where a reference is required.
 - admit() resolves every reference through trusted data only: each item through the evidence store's checked reads
-  (ADR-0124, ADR-0125, ADR-0127), each rule statement or citation through the pinned registry. Anything that does not
+  (ADR-0124, ADR-0125, ADR-0127; ADR-0136 E10), and each rule through the publication bound to that checked item,
+  rule_registry.for_evidence(), the same resolver the checked read uses: the evidence-pinned registry for a synthetic
+  rule, the verified publication for the twelve admitted version-2 records (ADR-0137 B1). A registry a caller supplies is
+  never a source: it must publish exactly the same record, or the explanation is refused as substituted content (B2).
+  A genuine rule's statement is refused unless the same candidate states its claims (B4). Anything that does not
   resolve is refused.
 - render() produces every sentence deterministically from that trusted data. Nothing in a candidate becomes text.
+- render_layers() gives each sentence its one fixed layer, fact, interpretation or limitation, and ends with a fixed
+  sentence stating that nothing is a prediction (B5). There is no prediction layer.
 
 There is no LLM client and no network access here. A later LLM may only submit a candidate; what a user reads is
 always what render() produces from the evidence and the registry.
@@ -47,6 +53,15 @@ class SegmentKind(Enum):
     POLARITY = "polarity"
     UNCERTAINTY = "uncertainty"
     NO_ANSWER = "no_answer"
+    CLAIM_STATES = "claim_states"
+
+
+class Layer(Enum):
+    """What a rendered sentence is (ADR-0137 B5; Q8 s7's exit criterion). Nothing is a prediction."""
+
+    FACT = "fact"
+    INTERPRETATION = "interpretation"
+    LIMITATION = "limitation"
 
 
 #: The one sentence a no-answer segment renders. It asserts nothing about the evidence, the rules or the question.
@@ -65,7 +80,20 @@ SEGMENT_KEYS = {
     SegmentKind.POLARITY: ("kind", "evidence"),
     SegmentKind.UNCERTAINTY: ("kind", "evidence", "field"),
     SegmentKind.NO_ANSWER: ("kind",),
+    SegmentKind.CLAIM_STATES: ("kind", "evidence"),
 }
+#: The one layer of each kind's sentence. Total over SegmentKind; layer_of() refuses a kind it does not name.
+LAYER_OF = {
+    SegmentKind.CHART_FACT: Layer.FACT, SegmentKind.CALCULATED_INPUT: Layer.FACT, SegmentKind.TIMING: Layer.FACT,
+    SegmentKind.RULE_STATEMENT: Layer.INTERPRETATION, SegmentKind.RULE_CITATION: Layer.INTERPRETATION,
+    SegmentKind.POLARITY: Layer.INTERPRETATION, SegmentKind.CLAIM_STATES: Layer.INTERPRETATION,
+    SegmentKind.UNCERTAINTY: Layer.LIMITATION, SegmentKind.NO_ANSWER: Layer.LIMITATION,
+}
+#: The sentence every layered explanation ends with.
+NON_PREDICTION_TEXT = ("Nothing here is a prediction: no event, timing window or confidence is stated, and no performance has "
+                       "been measured.")
+CLAIM_LABELS = (("transcription_fidelity", "transcription fidelity"), ("source_attribution", "source attribution"),
+                ("applicability_conditions", "applicability"))
 FIELDS = {SegmentKind.CHART_FACT: CHART_FIELDS, SegmentKind.UNCERTAINTY: UNCERTAINTY_FIELDS}
 CANDIDATE_KEYS = ("schema", "scope", "segments")
 
@@ -143,11 +171,46 @@ def parse(candidate) -> Explanation:
     return Explanation(scope=scope, segments=tuple(segments))
 
 
-def _published(item: EvidenceItem, registry: rule_registry.RuleRegistry) -> rule_registry.RegistryRule:
+def _authoritative(item: EvidenceItem) -> rule_registry.RegistryRule:
+    """The rule as the publication bound to this checked item publishes it (ADR-0137 B1)."""
+
+    publication = rule_registry.for_evidence(item.rule.rule, item.rule.version, item.rule.variant)
     try:
-        return registry.lookup(item.rule.rule, item.rule.version, item.rule.variant)
+        return publication.lookup(item.rule.rule, item.rule.version, item.rule.variant)
     except rule_registry.RegistryError as exc:
-        raise BoundaryError(f"{exc}: a rule is explained only as the pinned registry publishes it") from exc
+        raise BoundaryError(f"{exc}: a rule is explained only as the publication bound to its evidence publishes "
+                            f"it") from exc
+
+
+def require_unsubstituted(published: rule_registry.RegistryRule, supplied: rule_registry.RegistryRule) -> None:
+    if supplied != published:
+        raise BoundaryError(f"{published.rule} v{published.version} {published.variant!r}: the registry supplied publishes "
+                            f"other content for it; a rule is explained only as its evidence's publication gives it "
+                            f"(ADR-0137 B2)")
+
+
+def _published(item: EvidenceItem, registry: rule_registry.RuleRegistry | None) -> rule_registry.RegistryRule:
+    """The authoritative record. A registry the caller supplies is not a source: it must publish that same record."""
+
+    published = _authoritative(item)
+    if registry is not None:
+        try:
+            supplied = registry.lookup(item.rule.rule, item.rule.version, item.rule.variant)
+        except rule_registry.RegistryError as exc:
+            raise BoundaryError(f"{exc}: a rule is explained only as the pinned registry publishes it") from exc
+        require_unsubstituted(published, supplied)
+    return published
+
+
+def require_claims_disclosed(explanation: Explanation, items: dict) -> None:
+    """A genuine rule's statement is shown only with its claim states (ADR-0137 B4; H5 s4)."""
+
+    disclosed = {segment.evidence for segment in explanation.segments if segment.kind is SegmentKind.CLAIM_STATES}
+    for segment in explanation.segments:
+        if segment.kind is SegmentKind.RULE_STATEMENT and _authoritative(items[segment.evidence]).synthetic is not True \
+                and segment.evidence not in disclosed:
+            raise BoundaryError(f"{segment.evidence} names a genuine rule: its statement is shown only with a claim_states "
+                                f"segment for the same item (ADR-0137 B4)")
 
 
 def admit(explanation: Explanation, store: EvidenceStore, registry: rule_registry.RuleRegistry) -> dict:
@@ -168,10 +231,11 @@ def admit(explanation: Explanation, store: EvidenceStore, registry: rule_registr
         if segment.evidence not in items:
             raise BoundaryError(f"{segment.evidence} is not in the explanation's scope")
         item = items[segment.evidence]
-        if segment.kind in (SegmentKind.RULE_STATEMENT, SegmentKind.RULE_CITATION):
+        if segment.kind in (SegmentKind.RULE_STATEMENT, SegmentKind.RULE_CITATION, SegmentKind.CLAIM_STATES):
             _published(item, registry)
         if segment.kind is SegmentKind.CALCULATED_INPUT and segment.index >= len(item.lineage.inputs):
             raise BoundaryError(f"{segment.evidence} records no calculated input {segment.index}")
+    require_claims_disclosed(explanation, items)
     return items
 
 
@@ -179,8 +243,31 @@ def _join(values) -> str:
     return ", ".join(str(value) for value in values) if values else "none recorded"
 
 
-def render_segment(segment: Segment, item: EvidenceItem | None, registry: rule_registry.RuleRegistry) -> str:
-    """One sentence, built only from the evidence item and the pinned registry."""
+def _source_of(published: rule_registry.RegistryRule):
+    sources = rule_registry.for_evidence(published.rule, published.version, published.variant).sources()
+    found = [source for source in sources if source.id == published.citation.source]
+    return found[0] if found else None
+
+
+def _claims(published: rule_registry.RegistryRule) -> str:
+    level = published.certification
+    states = "; ".join(f"{label} {level.__getattribute__(name).value.replace('_', ' ')}" for name, label in CLAIM_LABELS)
+    identity = f"{published.rule} v{published.version} ({published.variant})"
+    if published.synthetic is True:
+        return f"{identity} claims: {states}; measured performance none. It is a synthetic fixture rule with no " \
+               f"interpretive meaning."
+    attested = [entry for entry in rule_registry.for_evidence(published.rule, published.version, published.variant)
+                .attestations() if (entry.rule, entry.version, entry.variant) == (published.rule, published.version,
+                                                                                   published.variant)]
+    sentence = f"{identity} claims: {states}; measured performance none."
+    if attested:
+        sentence += (f" Independently checked by a {attested[0].method.replace('_', ' ')} by {attested[0].verifier} "
+                     f"({attested[0].decision}), with no transcription.")
+    return sentence
+
+
+def render_segment(segment: Segment, item: EvidenceItem | None, registry: rule_registry.RuleRegistry | None) -> str:
+    """One sentence, built only from the evidence item and the publication bound to it."""
 
     if segment.kind is SegmentKind.NO_ANSWER:
         return ABSTENTION_TEXT
@@ -190,8 +277,12 @@ def render_segment(segment: Segment, item: EvidenceItem | None, registry: rule_r
         return f"{reference.rule} v{reference.version} ({reference.variant}): {published.statement}"
     if segment.kind is SegmentKind.RULE_CITATION:
         published = _published(item, registry)
+        source = None if published.synthetic is True else _source_of(published)
+        extra = "" if source is None else f" ({source.work}, {source.edition}; witness SHA-256 {source.witness_sha256})"
         return f"{reference.rule} v{reference.version} ({reference.variant}) is cited to {published.citation.source}, " \
-               f"{published.citation.locator}."
+               f"{published.citation.locator}{extra}."
+    if segment.kind is SegmentKind.CLAIM_STATES:
+        return _claims(_published(item, registry))
     if segment.kind is SegmentKind.CHART_FACT:
         value = item.chart_context.__getattribute__(segment.field)
         shown = value if isinstance(value, str) else _join(value)
@@ -214,7 +305,7 @@ def render_segment(segment: Segment, item: EvidenceItem | None, registry: rule_r
     return f"{segment.evidence}: {segment.field} " + ("is absent." if supplied is None else f"is {supplied.value}.")
 
 
-def render(candidate, store: EvidenceStore, registry: rule_registry.RuleRegistry) -> tuple:
+def render(candidate, store: EvidenceStore, registry: rule_registry.RuleRegistry | None = None) -> tuple:
     """Parse, admit and render a candidate. Every sentence returned comes from trusted data."""
 
     explanation = parse(candidate)
@@ -223,5 +314,22 @@ def render(candidate, store: EvidenceStore, registry: rule_registry.RuleRegistry
                  for segment in explanation.segments)
 
 
+def layer_of(kind: SegmentKind) -> Layer:
+    if kind not in LAYER_OF:
+        raise BoundaryError(f"the {kind.value} kind has no output layer; every sentence is fact, interpretation or "
+                            f"limitation (ADR-0137 B5)")
+    return LAYER_OF[kind]
+
+
+def render_layers(candidate, store: EvidenceStore, registry: rule_registry.RuleRegistry | None = None) -> tuple:
+    """render(), with each sentence's one layer, ending with the fixed non-prediction sentence (ADR-0137 B5)."""
+
+    explanation = parse(candidate)
+    lines = render(candidate, store, registry)
+    return tuple((layer_of(segment.kind).value, line) for segment, line in zip(explanation.segments, lines)) + \
+        ((Layer.LIMITATION.value, NON_PREDICTION_TEXT),)
+
+
 __all__ = ["ABSTENTION_TEXT", "EXPLANATION_SCHEMA", "BoundaryError", "Explanation", "Segment", "SegmentKind", "admit",
-           "parse", "render", "render_segment"]
+           "parse", "render", "render_segment", "Layer", "LAYER_OF", "NON_PREDICTION_TEXT", "layer_of", "render_layers",
+           "require_claims_disclosed", "require_unsubstituted"]
