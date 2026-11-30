@@ -826,14 +826,20 @@ def publishes(registry: RuleRegistry, rule: RuleId) -> bool:
     return any(item.rule == rule for item in registry.rules())
 
 
+def admitted(rule: RuleId, version: int, variant: str) -> bool:
+    """Whether this rule version is one of the twelve genuine identities ADR-0136 admits into evidence."""
+
+    return (rule.number, version, variant) in {(number, published, name)
+                                               for number, published, name, _hash in EVIDENCE_ADMITTED_RECORDS}
+
+
 def for_evidence(rule: RuleId, version: int, variant: str) -> RuleRegistry:
     """The publication evidence resolves this rule version from: the verified publication for exactly the twelve
     identities ADR-0136 admits, unless the synthetic registry publishes the rule; the synthetic registry for everything
     else, so every other lookup, and its refusal, is unchanged (ADR-0136 s9.3 D2)."""
 
     synthetic = pinned()
-    admitted = {(number, published, name) for number, published, name, _hash in EVIDENCE_ADMITTED_RECORDS}
-    if (rule.number, version, variant) in admitted and not publishes(synthetic, rule):
+    if admitted(rule, version, variant) and not publishes(synthetic, rule):
         return verified()
     return synthetic
 
@@ -847,4 +853,4 @@ __all__ = ["CONDITION_SCHEMA", "Citation", "ClaimState", "CertificationLevel", "
            "EVIDENCE_ADMITTED_RECORDS", "VERIFIED_MANIFEST_NAME", "VERIFIED_PINNED_SNAPSHOT_SHA256", "attestation_from_record",
            "for_evidence", "load_attestations", "publishes", "require_attested", "require_verified_history", "verified",
            "require_confirmation", "require_single_check", "require_unassisted", "require_verified_record",
-           "admitted_identity"]
+           "admitted_identity", "admitted"]

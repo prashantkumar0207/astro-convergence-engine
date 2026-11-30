@@ -4794,6 +4794,23 @@ def _ab_project_all(folder: str):
     return store, owners, outcome
 
 
+def _ab_plant(store, evidence_id: EvidenceId, item, rule: RuleVersion) -> EvidenceId:
+    """Write an item, and the graph its own records justify, past persist(), as a forger with database access would."""
+
+    candidate = natal.entity_chart(store, item.entity, ChartReference(1, "natal"))
+    store._db.execute("INSERT INTO evidence_items (evidence_id, entity_id, recomputes, payload) VALUES (?, ?, NULL, ?)",
+                      (evidence_id.value, item.entity.value, json.dumps(evidence_store_module.item_to_record(
+                          evidence_id, item), sort_keys=True, separators=(",", ":"))))
+    graph = provenance_graph.record_graph(evidence_id, item, candidate, None, rule, {})
+    for node in graph.nodes:
+        store._db.execute("INSERT OR IGNORE INTO graph_nodes (node_key, kind, payload) VALUES (?, ?, ?)",
+                          provenance_graph.node_to_row(node))
+    for edge in graph.edges:
+        store._db.execute("INSERT OR IGNORE INTO graph_edges (source_key, kind, target_key, position) VALUES (?, ?, ?, ?)",
+                          (edge.source.key, edge.kind.value, edge.target.key, edge.position))
+    return evidence_id
+
+
 def _ab_rows(store) -> tuple:
     return tuple(store._db.execute(query).fetchall() for query in (
         "SELECT evidence_id, payload FROM evidence_items ORDER BY evidence_id",
@@ -4821,7 +4838,8 @@ def gate_ab_verified_rule_evidence():
         fail(f"Gate AB: not refused: {label}")
 
     def weakened(label, owner, name, replacement, action):
-        original = getattr(owner, name)
+        # A class's own entry, so a staticmethod is restored as one.
+        original = owner.__dict__[name] if isinstance(owner, type) and name in owner.__dict__ else getattr(owner, name)
         setattr(owner, name, replacement)
         try:
             outcome = action()
@@ -5163,6 +5181,25 @@ def gate_ab_verified_rule_evidence():
                 "differs from the pinned registry's publication")
         forged_store.close()
 
+        # ---- refusals: genuine-rule evidence is untimed and kernel-verified, under the verified pin (E10; CEO H1, H2)
+        disguised = dataclasses.replace(projected, timing=window, provenance=PROVENANCE)
+        refuses("a dated item naming a version-2 rule, persisted under another provenance",
+                lambda: store.persist(disguised), "untimed natal evidence only")
+        registered = store.rule_version(projected.rule)
+        planted = _ab_plant(store, EvidenceId.from_number(store.issued_count(EVD_FAMILY) + 50), disguised, registered)
+        refuses("a planted dated row naming a version-2 rule, read", lambda: store.load(planted),
+                "untimed natal evidence only")
+        repinned = dataclasses.replace(registered, spec=dataclasses.replace(registered.spec, knowledge_snapshot_hash="0" * 64))
+        repinned_store = natal.natal_store(Path(again) / "repinned.sqlite")
+        repinned_store.entities.persist(_z_person(_z_chart("natal", AB_BIRTHS[(1, 1)])))
+        repinned_store._db.execute("INSERT INTO registered_rule_versions (rule_id, version, variant, payload) VALUES "
+                                   "(?, ?, ?, ?)", (rules[5].value, 2, "sharma-1999", json.dumps(
+                                       evidence_store_module.rule_to_record(repinned), sort_keys=True,
+                                       separators=(",", ":"))))
+        repinned_id = _ab_plant(repinned_store, EvidenceId.from_number(60), projected, repinned)
+        refuses("a version-2 row registered under another pin, read", lambda: repinned_store.load(repinned_id),
+                "read only under the verified publication's pin")
+
         # ---- controls: each refusing check, weakened alone
         weakened("a version-1 record is a rule version without the admitted list", rule_registry,
                  "EVIDENCE_ADMITTED_RECORDS", rule_registry.EVIDENCE_ADMITTED_RECORDS | {
@@ -5198,6 +5235,13 @@ def gate_ab_verified_rule_evidence():
         weakened("a changed version 2 is applied without require_content", interpretation, "require_content",
                  lambda item: None,
                  lambda: bool(interpretation.apply_verified_from(chart, tampered_registry, rules[5], 2).records))
+        weakened("a dated genuine-rule item persists without _require_genuine_untimed", EvidenceStore,
+                 "_require_genuine_untimed", staticmethod(lambda item: None),
+                 lambda: store.load(store.persist(disguised)).timing == window)
+        weakened("a version-2 row under another pin is read without _require_verified_pin", EvidenceStore,
+                 "_require_verified_pin", staticmethod(lambda item, rule: None),
+                 lambda: repinned_store.load(repinned_id) == projected)
+        repinned_store.close()
         store.close()
     return {"classification": "negative_control", "refusals_verified": len(refused),
             "legitimate_reads_preserved": len(preserved), "controls_rejected": len(controls),
