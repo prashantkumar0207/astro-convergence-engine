@@ -1,0 +1,96 @@
+{
+ "rules": [
+  {
+   "key": "synthetic.kp.seventh-cusp-sublord-promise",
+   "school": "kp",
+   "versions": [
+    {
+     "variants": [
+      {
+       "activation_conditions": [],
+       "certification": {
+        "applicability_conditions": "not_assessed",
+        "measured_performance": null,
+        "source_attribution": "not_assessed",
+        "transcription_fidelity": "not_assessed"
+       },
+       "citation": {
+        "locator": "fixture rule 11, version 1",
+        "source": "Synthetic fixture source (not a real text)"
+       },
+       "condition": {
+        "kind": "cusp_sublord_signifies",
+        "parameters": {
+         "cusp": 7,
+         "houses": [
+          2,
+          7,
+          11
+         ]
+        }
+       },
+       "declared_strength": "as declared by the synthetic source",
+       "domain": "jataka",
+       "effect": "synthetic fixture effect: marriage",
+       "known_variants": [
+        "base"
+       ],
+       "polarity": "positive",
+       "statement": "Synthetic fixture statement: the seventh cusp sub-lord signifies the second, seventh or eleventh.",
+       "synthetic": true,
+       "variant": "base"
+      }
+     ],
+     "version": 1
+    }
+   ]
+  },
+  {
+   "key": "synthetic.kp.seventh-cusp-sublord-denial",
+   "school": "kp",
+   "versions": [
+    {
+     "variants": [
+      {
+       "activation_conditions": [],
+       "certification": {
+        "applicability_conditions": "not_assessed",
+        "measured_performance": null,
+        "source_attribution": "not_assessed",
+        "transcription_fidelity": "not_assessed"
+       },
+       "citation": {
+        "locator": "fixture rule 12, version 1",
+        "source": "Synthetic fixture source (not a real text)"
+       },
+       "condition": {
+        "kind": "cusp_sublord_signifies",
+        "parameters": {
+         "cusp": 7,
+         "houses": [
+          1,
+          6,
+          10,
+          12
+         ]
+        }
+       },
+       "declared_strength": "as declared by the synthetic source",
+       "domain": "jataka",
+       "effect": "synthetic fixture effect: marriage",
+       "known_variants": [
+        "base"
+       ],
+       "polarity": "negative",
+       "statement": "Synthetic fixture statement: the seventh cusp sub-lord signifies the first, sixth, tenth or twelfth.",
+       "synthetic": true,
+       "variant": "base"
+      }
+     ],
+     "version": 1
+    }
+   ]
+  }
+ ],
+ "schema": "ace-kp-fixture-rule-source-v1"
+}

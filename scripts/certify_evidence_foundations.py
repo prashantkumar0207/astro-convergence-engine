@@ -1377,11 +1377,14 @@ def registry_integrity_failures(registry: rule_registry.RuleRegistry, issued: di
             (directory / author_rule_registry.SOURCE_NAME).read_bytes())["rules"]}
         genuine_keys = {record["key"] for record in json.loads(
             (directory / author_rule_registry.SOURCED_SOURCE_NAME).read_bytes())["rules"]}
+        kp_path = directory / author_rule_registry.KP_FIXTURE_SOURCE_NAME
+        # ADR-0139 s9.2: the KP fixture publication is a third family, allocated after the other two.
+        kp_keys = {record["key"] for record in json.loads(kp_path.read_bytes())["rules"]} if kp_path.exists() else set()
         issued_keys = {key for key, _school in issued.values()}
         fixture_numbers = {number for number, (key, _school) in issued.items() if key in fixture_keys}
         allocation_ok = (sorted(issued) == list(range(1, len(issued) + 1)) and
-                         fixture_keys.isdisjoint(genuine_keys) and
-                         issued_keys == fixture_keys | genuine_keys and
+                         fixture_keys.isdisjoint(genuine_keys) and kp_keys.isdisjoint(fixture_keys | genuine_keys) and
+                         issued_keys == fixture_keys | genuine_keys | kp_keys and
                          {rule.number for rule in rule_ids} == fixture_numbers)
     except (OSError, ValueError, KeyError, TypeError):
         allocation_ok = False
@@ -3381,6 +3384,26 @@ def sourced_authoring_failures(directory: Path, same_file=files_match) -> list[s
     return mismatches
 
 
+#: The number of RUL identities ADR-0132's allocation fixed; ADR-0139 s9.2 adds later ones for KP fixtures only.
+ADR0132_ALLOCATIONS = 10
+
+
+def adr0132_prefix(issued: dict) -> tuple:
+    """The first ten allocations, and every later one, apart (ADR-0139 s9.4 K11)."""
+
+    return ({number: binding for number, binding in issued.items() if number <= ADR0132_ALLOCATIONS},
+            {number: binding for number, binding in issued.items() if number > ADR0132_ALLOCATIONS})
+
+
+def later_allocation_failures(later: dict, kp_publication) -> list:
+    """Every allocation after ADR-0132's ten is bound to exactly one synthetic KP fixture rule of the KP fixture
+    publication, under its key and the KP school, and every such rule has one."""
+
+    published = {item.rule.number: (item.key, item.school) for item in kp_publication.rules()
+                 if item.synthetic is True and item.school is ProducingSystem.KP}
+    return sorted(number for number in set(later) | set(published) if later.get(number) != published.get(number))
+
+
 def gate_x_provisional_sourced_publication():
     """Source-specific Gate X: six RULs, two explicit witnesses per rule, none usable as evidence.
 
@@ -3390,7 +3413,11 @@ def gate_x_provisional_sourced_publication():
     """
     fixture = rule_registry.pinned()
     sourced = rule_registry.sourced()
-    issued = rule_registry.read_history(rule_registry.DATA_DIR / rule_registry.HISTORY_NAME)
+    # ADR-0139 s9.4 K11: the ten ADR-0132 allocations, unchanged as a prefix; every later number is a synthetic KP fixture.
+    issued, later = adr0132_prefix(rule_registry.read_history(rule_registry.DATA_DIR / rule_registry.HISTORY_NAME))
+    later_problems = later_allocation_failures(later, rule_registry.kp_fixtures())
+    if later_problems:
+        fail(f"Gate X allocation history extends beyond ADR-0132's ten with something else: {later_problems}")
     authored_mismatches = sourced_authoring_failures(rule_registry.DATA_DIR)
     if authored_mismatches:
         fail(f"Gate X sourced publication is not the governed authoring output: {authored_mismatches}")
@@ -5474,6 +5501,340 @@ def gate_ac_explanation_boundary_verified():
             "refused": sorted(refused), "preserved": sorted(preserved), "controls": sorted(controls)}
 
 
+# --------------------------------------------------------------- Gate AD: KP as the second analytical system, WP-K1 stage S1 (ADR-0139)
+
+import engine.evidence.evidence_store as evidence_store_kp  # noqa: E402
+from engine.kp import significators as kp_significators  # noqa: E402
+from engine.kp.chart import kp_chart as kp_kernel  # noqa: E402
+from engine.kp_interpretation import application as kp_application  # noqa: E402
+from engine.kp_interpretation import conditions as kp_conditions  # noqa: E402
+from engine.models.kp_chart import KpChart  # noqa: E402
+from engine.projection import kp_natal  # noqa: E402
+
+#: The KP interpretation and projection modules, and the Parashari ones, whose imports must never cross (ADR-0139 K7).
+AD_KP_MODULES = ("engine/kp_interpretation/__init__.py", "engine/kp_interpretation/conditions.py",
+                 "engine/kp_interpretation/application.py", "engine/projection/kp_natal.py")
+AD_PARASHARI_PREFIXES = ("engine.parashari", "engine.interpretation", "engine.projection.natal")
+AD_KP_PREFIXES = ("engine.kp_interpretation", "engine.projection.kp_natal")
+
+
+def ad_imports(relative: str, root: Path = ROOT) -> set:
+    tree = ast.parse((root / relative).read_text(encoding="utf-8"))
+    return {node.module for node in ast.walk(tree) if isinstance(node, ast.ImportFrom) and node.module} | \
+        {alias.name for node in ast.walk(tree) if isinstance(node, ast.Import) for alias in node.names}
+
+
+def ad_crossings(root: Path = ROOT) -> list:
+    """Every import that crosses between the KP path and the Parashari path, in either direction (ADR-0139 K7)."""
+
+    crossings = [(module, name) for module in AD_KP_MODULES for name in ad_imports(module, root)
+                 if name.startswith(AD_PARASHARI_PREFIXES)]
+    parashari = sorted(str(path.relative_to(root).as_posix()) for folder in ("engine/parashari", "engine/interpretation")
+                       for path in (root / folder).glob("*.py")) + ["engine/projection/natal.py"]
+    crossings += [(module, name) for module in parashari for name in ad_imports(module, root)
+                  if name.startswith(AD_KP_PREFIXES)]
+    return crossings
+
+
+def _ad_origin(when: str) -> kp_application.KpOrigin:
+    return kp_application.KpOrigin(local_datetime=when, timezone="UTC", latitude=13.0827, longitude=80.2707)
+
+
+def _ad_independent(chart: KpChart) -> tuple:
+    """K2's second recomputation: the 7th cusp's sub-lord's signification set, intersected with each group."""
+
+    cusps = [cusp.longitude for cusp in chart.cusps]
+    sub_lord = kp_significators.full_name(chart.cusps[6].chain.sub_lord)
+    signified = kp_significators.signification_set(sub_lord, chart, cusps)
+    return (bool(signified & kp_significators.PROMISE_HOUSES), bool(signified & kp_significators.DENY_HOUSES),
+            sub_lord, tuple(sorted(signified)))
+
+
+def gate_ad_kp_second_system():
+    """WP-K1 stage S1: the two synthetic KP fixtures, evaluated by KP_SIGNIFICATOR_V1 on KP-kernel charts recomputed from
+    their recorded origins, applied, projected into untimed KP evidence and explained, isolated from the Parashari path
+    in both directions. Each refusing check, weakened alone, admits what it refuses (ADR-0139 s9.4)."""
+
+    refused, controls, preserved = {}, {}, {}
+    Refusal = (kp_application.KpApplicationError, kp_conditions.KpConditionError, kp_natal.KpProjectionError,
+               StoreError, EvidenceModelError, rule_registry.RegistryError, interpretation_conditions.ConditionError,
+               ValueError)
+
+    def refuses(label, action, reason):
+        try:
+            action()
+        except Refusal as exc:
+            if reason not in str(exc):
+                fail(f"Gate AD: {label} was refused for another reason: {exc}")
+            refused[label] = True
+            return
+        fail(f"Gate AD: not refused: {label}")
+
+    def weakened(label, owner, name, replacement, action):
+        original = owner.__dict__[name] if isinstance(owner, type) and name in owner.__dict__ else getattr(owner, name)
+        setattr(owner, name, replacement)
+        try:
+            outcome = action()
+        except Refusal as exc:
+            fail(f"Gate AD control {label!r} still refused, so the weakened check is not the one that refuses: {exc}")
+        finally:
+            setattr(owner, name, original)
+        if not outcome:
+            fail(f"Gate AD control {label!r} did not admit the violation")
+        controls[label] = True
+
+    fixtures, pinned = rule_registry.kp_fixtures(), rule_registry.pinned()
+    promise, denial = RuleId.from_number(11), RuleId.from_number(12)
+    at = ChartReference(1, "natal")
+
+    # ---- legitimate: the fixtures and the allocation (KD7; K11)
+    if [(item.rule, item.polarity.value, dict(item.condition.parameters)["houses"]) for item in fixtures.rules()] != [
+            (promise, "positive", (2, 7, 11)), (denial, "negative", (1, 6, 10, 12))] or \
+            rule_registry.PINNED_SNAPSHOT_SHA256 != pinned.snapshot_sha256:
+        fail("Gate AD: the KP fixture publication is not the two governed 7th-cusp fixtures, or the pinned snapshot moved")
+    issued = rule_registry.read_history(rule_registry.DATA_DIR / rule_registry.HISTORY_NAME)
+    first, later = adr0132_prefix(issued)
+    if len(first) != ADR0132_ALLOCATIONS or sorted(later) != [11, 12] or later_allocation_failures(later, fixtures):
+        fail("Gate AD: the allocation history is not ADR-0132's ten followed by the two KP fixtures")
+    preserved["the two KP fixtures are RUL 11 and 12, allocated after ADR-0132's ten, in their own publication"] = True
+
+    # ---- legitimate: the battery (K1 to K4): 144 synthetic birth inputs, each chart computed by the KP kernel
+    census, examples = {}, {}
+    for key, when in sorted(AB_BIRTHS.items()):
+        chart = kp_application.KpSyntheticChart(_ad_origin(when), DataClass.SYNTHETIC)
+        facts = chart.chart()
+        kp_conditions.require_kp_chart(facts)
+        judgment = kp_significators.judge_marriage(facts)
+        holds_promise, holds_denial, sub_lord, signified = _ad_independent(facts)
+        expected = {(True, False): "PROMISED", (False, True): "DENIED", (True, True): "MIXED",
+                    (False, False): "UNDETERMINED"}[(holds_promise, holds_denial)]
+        if judgment.verdict != expected or judgment.sub_lord != sub_lord or tuple(judgment.signification_set) != signified:
+            fail(f"Gate AD: judge_marriage and the independent recomputation disagree on {when}")
+        fired = []
+        for rule, holds in ((promise, holds_promise), (denial, holds_denial)):
+            applied = kp_application.apply_kp_rule(chart, rule, 1)
+            record = applied.records[0]
+            evaluation = record.evaluations[0]
+            if record.fired is not holds or dict(evaluation.facts) != {
+                    "sub_lord": judgment.sub_lord, "signification_set": tuple(judgment.signification_set),
+                    "verdict": judgment.verdict, "retrograde": judgment.retrograde_qualifier} or \
+                    kp_application.verify(record, chart) != fixtures.lookup(rule, 1, "base"):
+                fail(f"Gate AD: {rule} on {when} is not the certified answer, with its facts and retrograde qualifier")
+            fired.append(record.fired)
+        census[judgment.verdict] = census[judgment.verdict] + 1 if judgment.verdict in census else 1
+        if judgment.verdict not in examples:
+            examples[judgment.verdict] = when
+    if sorted(census) != ["DENIED", "MIXED", "PROMISED", "UNDETERMINED"]:
+        fail(f"Gate AD: the battery does not exhibit every verdict ({census}); none is manufactured")
+    preserved["144 KP-kernel charts: every answer equals judge_marriage and the independent intersection, with the "
+              "retrograde qualifier, and every verdict is exhibited"] = True
+    preserved["promise fires alone on PROMISED, denial alone on DENIED, both on MIXED, neither on UNDETERMINED"] = True
+
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as folder, \
+            tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as again:
+
+        def projected_world(place):
+            store = EvidenceStore(Path(place) / "evidence.sqlite", natal_verifier=natal.verify_natal_item,
+                                  kp_verifier=kp_natal.verify_kp_item)
+            for item in fixtures.rules():
+                store.register_rule(fixtures.rule_version(item.rule, 1, item.variant))
+            store.register_rule(pinned.rule_version(RuleId.from_number(1), 1, "base"))
+            owners, stored = {}, {}
+            for verdict in ("PROMISED", "DENIED", "MIXED", "UNDETERMINED"):
+                owner = store.entities.persist(_z_person(_z_chart("natal", examples[verdict])))
+                owners[verdict] = owner
+                chart = kp_natal.kernel_chart(kp_natal.entity_chart(store, owner, at))
+                for rule in (promise, denial):
+                    record = kp_application.apply_kp_rule(chart, rule, 1).records[0]
+                    if record.fired:
+                        stored[(verdict, rule.number)] = kp_natal.project_kp(store, record, chart, owner, at)
+            # One entity with an item from each system: the Parashari fixture fires on Z_FIRING, and so does the KP promise.
+            both = store.entities.persist(_z_person(_z_chart("natal", Z_FIRING)))
+            kp_chart_both = kp_natal.kernel_chart(kp_natal.entity_chart(store, both, at))
+            parashari_both = natal.kernel_chart(natal.entity_chart(store, both, at))
+            cross = (kp_natal.project_kp(store, kp_application.apply_kp_rule(kp_chart_both, promise, 1).records[0],
+                                         kp_chart_both, both, at),
+                     natal.project(store, interpretation.apply_rule(parashari_both, RuleId.from_number(1), 1).records[0],
+                                   parashari_both, both, at))
+            return store, owners, stored, cross
+
+        store, owners, stored, cross = projected_world(folder)
+
+        # ---- legitimate: KP evidence (K6)
+        if sorted(stored) != [("DENIED", 12), ("MIXED", 11), ("MIXED", 12), ("PROMISED", 11)]:
+            fail(f"Gate AD: the projected items are not exactly the fired records: {sorted(stored)}")
+        for (verdict, number), evidence_id in sorted(stored.items()):
+            item = store.load(evidence_id)
+            candidate = kp_natal.entity_chart(store, owners[verdict], at)
+            if item != kp_natal.expected_kp_item(owners[verdict], at, candidate, item.rule) or \
+                    item.producing_system is not ProducingSystem.KP or \
+                    item.timing != UntimedNatal(basis=UntimedBasis.KP_CUSP_SIGNIFICATION) or \
+                    item.data_class is not DataClass.SYNTHETIC or \
+                    store.reproduce(evidence_id) != provenance_graph.recorded_fields(item):
+                fail(f"Gate AD: the KP item for {verdict}, RUL {number}, is not its chart's verified KP evidence")
+        preserved["every fired KP record projects to an untimed KP item that loads verified and reproduces"] = True
+
+        # ---- legitimate: relationships (K10)
+        mixed = store.classify(stored[("MIXED", 11)], stored[("MIXED", 12)])
+        if mixed.conflicting or mixed.dependency is DependencyClass.INDEPENDENT:
+            fail("Gate AD: MIXED's two indications are netted as a conflict or called independent")
+        parashari_chart = natal.kernel_chart(natal.entity_chart(store, owners["MIXED"], at))
+        preserved["MIXED keeps both indications, neither conflicting with nor independent of the other"] = True
+
+        # ---- legitimate: explanation (K8) and determinism (K9)
+        promised = stored[("PROMISED", 11)]
+        fixture = fixtures.lookup(promise, 1, "base")
+        lines = explanation_boundary.render(_candidate((promised,), [
+            {"kind": "rule_statement", "evidence": promised.value}, {"kind": "claim_states", "evidence": promised.value},
+            {"kind": "timing", "evidence": promised.value}]), store)
+        if lines != (f"{promise} v1 (base): {fixture.statement}",
+                     f"{promise} v1 (base) claims: transcription fidelity not assessed; source attribution not assessed; "
+                     f"applicability not assessed; measured performance none. It is a synthetic fixture rule with no "
+                     f"interpretive meaning.",
+                     f"{promised.value} {explanation_boundary.KP_UNTIMED_TEXT}"):
+            fail(f"Gate AD: a KP item does not render from its own publication: {lines}")
+        preserved["a KP item renders its statement, claim states and KP untimed sentence from its publication"] = True
+        second, _owners, second_stored, second_cross = projected_world(again)
+        if second_stored != stored or second_cross != cross or _ab_rows(second) != _ab_rows(store):
+            fail("Gate AD: a second, independent run does not give byte-identical KP rows and graphs")
+        second.close()
+        preserved["two independent runs give byte-identical KP rows and graphs"] = True
+
+        # ---- legitimate: isolation (K7)
+        if ad_crossings():
+            fail(f"Gate AD: an import crosses between the KP and the Parashari path: {ad_crossings()}")
+        preserved["no import crosses between the KP path and the Parashari path, in either direction"] = True
+
+        # ---- refusals: the KP evaluator, its scope and its input (K1, K2, K7)
+        kp_facts = kp_application.KpSyntheticChart(_ad_origin(examples["MIXED"]), DataClass.SYNTHETIC).chart()
+        promise_condition = fixtures.lookup(promise, 1, "base").condition
+        refuses("a Parashari chart given to the KP evaluator", lambda: kp_conditions.evaluate(
+            promise_condition, parashari_chart.chart()), "answered only from a KpChart")
+        refuses("a KP chart given to the Parashari evaluator", lambda: interpretation_conditions.evaluate(
+            pinned.lookup(RuleId.from_number(1), 1, "base").condition, kp_facts), "evaluated only from a certified")
+        other_profile = dataclasses.replace(kp_facts, provenance=dataclasses.replace(
+            kp_facts.provenance, profile_name=PARASHARI_LAHIRI.name))
+        refuses("a KP chart under another profile", lambda: kp_conditions.evaluate(promise_condition, other_profile),
+                "is computed under")
+        tenth = pinned.lookup(RuleId.from_number(2), 1, "base").condition
+        refuses("the tenth cusp's sub-lord", lambda: kp_conditions.evaluate(tenth, kp_facts),
+                "only for the 7th cusp and one of its two certified groups")
+        partial = rule_registry.Condition(kind="cusp_sublord_signifies", parameters=(("cusp", 7), ("houses", (2, 7))))
+        refuses("a part of the promise group", lambda: kp_conditions.evaluate(partial, kp_facts),
+                "only for the 7th cusp and one of its two certified groups")
+        refuses("a Parashari rule through the KP entry point", lambda: kp_application.apply_kp_rule(
+            kp_application.KpSyntheticChart(_ad_origin(examples["MIXED"]), DataClass.SYNTHETIC), RuleId.from_number(1),
+            1), "not published by the KP fixture publication")
+        mixed_chart = kp_application.KpSyntheticChart(_ad_origin(examples["MIXED"]), DataClass.SYNTHETIC)
+        elsewhere = rule_registry.RuleRegistry(fixtures.rules(), "0" * 64)
+        refuses("the KP fixtures under another pin", lambda: kp_application.apply_kp_from(mixed_chart, elsewhere, promise,
+                                                                                         1), "only from the KP fixture")
+        base = fixtures.lookup(promise, 1, "base")
+        content = {**rule_registry.content_record(base), "synthetic": False}
+        genuine = dataclasses.replace(base, synthetic=False,
+                                      content_hash=hashlib.sha256(rule_registry.canonical(content)).hexdigest())
+        genuine_registry = rule_registry.RuleRegistry((genuine,), rule_registry.KP_FIXTURE_PINNED_SNAPSHOT_SHA256)
+        refuses("a genuine rule under the KP fixture pin", lambda: kp_application.apply_kp_from(
+            mixed_chart, genuine_registry, promise, 1), "is a genuine rule")
+        refuses("a KP chart not declared synthetic", lambda: kp_application.KpSyntheticChart(
+            _ad_origin(examples["MIXED"]), "real"), "only a chart declared synthetic")
+        record = kp_application.apply_kp_rule(mixed_chart, promise, 1).records[0]
+        other_chart = kp_application.KpSyntheticChart(_ad_origin(examples["PROMISED"]), DataClass.SYNTHETIC)
+        refuses("a KP record verified against another chart", lambda: kp_application.verify(record, other_chart),
+                "not produced from this chart")
+        draft = dataclasses.replace(record, claims=(("transcription_fidelity", "independently_checked"),) +
+                                    record.claims[1:], record_sha256="")
+        rehashed = dataclasses.replace(draft, record_sha256=kp_application.record_hash(draft))
+        refuses("a KP record with rehashed claim states", lambda: kp_application.verify(rehashed, mixed_chart),
+                "does not match the published rule")
+
+        # ---- refusals: KP evidence (K6)
+        projected = store.load(stored[("PROMISED", 11)])
+        plain = EvidenceStore(Path(folder) / "evidence.sqlite")
+        refuses("an untimed KP item read by a store without the KP verifier", lambda: plain.load(stored[("PROMISED", 11)]),
+                "holding the KP verifier")
+        plain.close()
+        refuses("a store given a permissive KP verifier", lambda: EvidenceStore(
+            Path(folder) / "evidence.sqlite", kp_verifier=lambda item, candidate: None), "only the governed")
+        moved = dataclasses.replace(projected, chart_context=dataclasses.replace(projected.chart_context, houses=(7,)))
+        refuses("a forged KP fact persisted directly", lambda: store.persist(moved),
+                "not its chart's certified KP evidence")
+        refuses("a KP item relabelled to the rule that does not fire on its chart", lambda: store.persist(
+            dataclasses.replace(projected, rule=RuleReference(rule=denial, version=1, variant="base"),
+                                polarity=Polarity.NEGATIVE)), "not its chart's certified KP evidence")
+        refuses("a KP item on the Parashari basis", lambda: dataclasses.replace(
+            projected, timing=UntimedNatal(basis=UntimedBasis.NATAL_PLACEMENT)), "Jataka, Parashari item on the D1 chart")
+        refuses("a Parashari item on the KP basis", lambda: dataclasses.replace(
+            projected, producing_system=ProducingSystem.PARASHARI), "Jataka, KP item on the D1 chart")
+        window = TimingContext(kind=TimingKind.WINDOW, label="a synthetic window", start="2010-01-01", end="2011-01-01")
+        refuses("a KP item with dated timing", lambda: dataclasses.replace(projected, timing=window),
+                "cannot carry the verified")
+        substitute = kp_application.KpSyntheticChart(_ad_origin(examples["MIXED"]), DataClass.SYNTHETIC)
+        substituted = kp_application.apply_kp_rule(substitute, promise, 1).records[0]
+        refuses("a KP record made on a substituted chart", lambda: kp_natal.project_kp(
+            store, substituted, substitute, owners["PROMISED"], at), "not the entity chart's recorded birth input")
+        quiet_chart = kp_natal.kernel_chart(kp_natal.entity_chart(store, owners["UNDETERMINED"], at))
+        quiet = kp_application.apply_kp_rule(quiet_chart, promise, 1).records[0]
+        refuses("a KP record that did not fire", lambda: kp_natal.project_kp(store, quiet, quiet_chart,
+                                                                             owners["UNDETERMINED"], at), "did not fire")
+        refuses("a KP item and a Parashari item about one entity related as one", lambda: store.classify(*cross),
+                "they are not related")
+
+        # ---- refusals: the allocation and the fixture publication (K11)
+        def later_check(planted):
+            problems = later_allocation_failures(planted, fixtures)
+            if problems:
+                raise ValueError(f"later allocations not bound to KP fixtures: {problems}")
+            return True
+
+        refuses("a later allocation bound to another key", lambda: later_check(
+            {**later, 12: ("synthetic.kp.something-else", ProducingSystem.KP)}), "not bound to KP fixtures")
+        refuses("a thirteenth allocation with no KP fixture", lambda: later_check(
+            {**later, 13: ("sourced.parashari.extra", ProducingSystem.PARASHARI)}), "not bound to KP fixtures")
+        swapped = {**first, 1: first[2], 2: first[1]}
+
+        def prefix_check(planted):
+            problems = provisional_publication_failures(pinned, rule_registry.sourced(), planted)
+            if problems:
+                raise ValueError(f"the first ten allocations changed: {problems}")
+            return True
+
+        refuses("a reordered allocation among the first ten", lambda: prefix_check(swapped), "the first ten allocations")
+        uncertified = rule_registry.RuleRegistry((pinned.lookup(RuleId.from_number(2), 1, "base"),),
+                                                 rule_registry.KP_FIXTURE_PINNED_SNAPSHOT_SHA256)
+        refuses("a KP fixture publication with an uncertified condition", lambda: rule_registry.require_kp_fixtures(
+            uncertified), "not a synthetic KP fixture on a certified KP condition")
+
+        # ---- controls: each refusing check, weakened alone
+        weakened("a KP chart under another profile is answered without require_kp_chart", kp_conditions,
+                 "require_kp_chart", lambda chart: None,
+                 lambda: bool(kp_conditions.evaluate(promise_condition, other_profile)))
+        weakened("the tenth cusp is answered without require_certified_condition", kp_conditions,
+                 "require_certified_condition", lambda condition: dict(condition.parameters)["houses"],
+                 lambda: bool(kp_conditions.evaluate(tenth, kp_facts)))
+        weakened("the KP fixtures apply under another pin without require_fixture_publication", kp_application,
+                 "require_fixture_publication", lambda registry: None,
+                 lambda: bool(kp_application.apply_kp_from(mixed_chart, elsewhere, promise, 1).records))
+        weakened("a genuine rule applies under the KP pin without require_kp_synthetic", kp_application,
+                 "require_kp_synthetic", lambda item: None,
+                 lambda: bool(kp_application.apply_kp_from(mixed_chart, genuine_registry, promise, 1).records))
+        weakened("a permissive KP verifier is held without require_governed_kp_verifier", evidence_store_kp,
+                 "require_governed_kp_verifier", lambda verifier: None,
+                 lambda: EvidenceStore(Path(folder) / "evidence.sqlite", kp_verifier=lambda item, candidate: None)
+                 .kp_verifier is not None)
+        weakened("a substituted chart projects without require_entity_origin", kp_natal, "require_entity_origin",
+                 lambda chart, candidate: None,
+                 lambda: bool(kp_natal.project_kp(store, substituted, substitute, owners["PROMISED"], at)))
+        weakened("a later allocation bound to another key passes without later_allocation_failures",
+                 sys.modules[__name__], "later_allocation_failures", lambda planted, publication: [],
+                 lambda: later_check({**later, 12: ("synthetic.kp.something-else", ProducingSystem.KP)}))
+        store.close()
+    return {"classification": "negative_control", "refusals_verified": len(refused),
+            "legitimate_reads_preserved": len(preserved), "controls_rejected": len(controls),
+            "refused": sorted(refused), "preserved": sorted(preserved), "controls": sorted(controls),
+            "verdicts_exhibited": dict(sorted(census.items()))}
+
+
 def main():
     tee = support.start_transcript()
     preconditions = support.preflight()
@@ -5507,10 +5868,11 @@ def main():
         "AA_sourced_rule_application": gate_aa_sourced_rule_application(),
         "AB_verified_rule_evidence": gate_ab_verified_rule_evidence(),
         "AC_explanation_boundary_verified": gate_ac_explanation_boundary_verified(),
+        "AD_kp_second_system": gate_ad_kp_second_system(),
     }
     report = {
         "schema": "evidence_foundations_v1_certification",
-        "adr": "ADR-0115 s4; ADR-0116 s4; ADR-0119 s3, s5; ADR-0120 s4, s6; ADR-0121; ADR-0122 s4, s6; ADR-0124; ADR-0125; ADR-0127; ADR-0130; ADR-0132; ADR-0133; ADR-0134; ADR-0135; ADR-0136; ADR-0137",
+        "adr": "ADR-0115 s4; ADR-0116 s4; ADR-0119 s3, s5; ADR-0120 s4, s6; ADR-0121; ADR-0122 s4, s6; ADR-0124; ADR-0125; ADR-0127; ADR-0130; ADR-0132; ADR-0133; ADR-0134; ADR-0135; ADR-0136; ADR-0137; ADR-0139",
         "date": str(date.today()),
         "scope": ("Structural certification of the EVIDENCE foundations: the H0 entity model, append-only entity store "
                   "and ENT issuer (ADR-0114 WP-E1), and the H1 event model, append-only event store, separate "
@@ -5525,7 +5887,8 @@ def main():
                   "untimed natal evidence projected from it (ADR-0134 WP-I2; gate Z), and the synthetic application of the "
                   "twelve activated provisional source records (ADR-0135 WP-I3; gate AA), and the untimed natal evidence of their "
                   "twelve attested version-2 records on synthetic charts (ADR-0136 WP-I4; gate AB), and the explanation boundary's "
-                  "authoritative rendering of synthetic and verified evidence (ADR-0137 WP-I5; gate AC)."),
+                  "authoritative rendering of synthetic and verified evidence (ADR-0137 WP-I5; gate AC), and KP as a second, "
+                  "isolated analytical system on two synthetic KP fixtures (ADR-0139 WP-K1 stage S1; gate AD)."),
         "reference": {
             "structure": "the model contracts of ADR-0114 s3, ADR-0115 s5, ADR-0116 s5, ADR-0119 s5, ADR-0120 s6 "
                          "and ADR-0122 s6, exercised on synthetic records",
@@ -5557,6 +5920,9 @@ def main():
             "no genuine rule is projected into evidence except the twelve version-2 records of RUL 5 to 10 that ADR-0136 "
             "admits; the explanation boundary renders only trusted data and contains no LLM client, so no generated "
             "text is evaluated here",
+            "gate AD (ADR-0139 WP-K1 stage S1) applies and projects two synthetic KP fixture rules, on the 7th cusp's "
+            "sub-lord and its two certified groups only, to KP-kernel charts of synthetic birth inputs; no genuine KP rule "
+            "is applied or admitted, the fixtures carry no interpretive meaning, and nothing is predicted",
             "gate AC (ADR-0137 WP-I5) certifies that the explanation boundary states each rule as the publication bound "
             "to its checked evidence gives it, with citations, claim states and fixed output layers; there is still no "
             "LLM client, so no generated text is evaluated, and the boundary is verified structurally",

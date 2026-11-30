@@ -1,0 +1,260 @@
+"""Synthetic KP rule application (ADR-0139 stage S1; s9.2, s9.3).
+
+`apply_kp_rule()` applies every published variant of one KP fixture rule version, from the KP fixture publication, to one
+synthetic KP chart. Each variant gives one record, fired or not fired. When the 7th cusp's sub-lord signifies both
+groups (MIXED), the promise and the denial fixtures both fire and both are kept: nothing nets them or prefers either.
+
+A chart carries no caller text: it is its recorded origin (local time to the second, IANA timezone, latitude and
+longitude), and its facts are always recomputed from that origin by the KP kernel under KP_KRISHNAMURTI (`kp_chart`),
+never taken from the caller (ADR-0139 K1). verify() checks a record against the chart it came from before anything
+uses it: its hash, the published rule it names, the chart's origin and every evaluation recomputed now.
+
+Refused, each by one named check: a rule the KP fixture publication does not publish; a genuine rule (stage S1 applies
+none); a rule of another school; changed content; a chart not declared synthetic; a non-KP condition or chart.
+A record carries no event, timing, window, confidence or performance field, and is never persisted.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+from dataclasses import dataclass, fields
+
+import engine.evidence.rule_registry as rule_registry
+from engine.evidence.entity import DataClass
+from engine.evidence.evidence_identifiers import RuleId
+from engine.kp import significators
+from engine.kp.chart import kp_chart
+from engine.kp_interpretation.conditions import CERTIFIED_INPUT, KpConditionError, KpEvaluation, evaluate
+from engine.models.birth_data import BirthData
+
+RECORD_SCHEMA = "ace-kp-application-record-v1"
+APPLIED_SCHOOL = "kp"
+RECORD_FIELDS = ("schema", "rule", "version", "variant", "key", "school", "registry_snapshot_sha256",
+                 "rule_content_hash", "evaluations", "fired", "declared_polarity", "claims", "chart_origin_sha256",
+                 "certified_input", "input_content_sha256", "data_class", "record_sha256")
+_LOCAL = re.compile(r"(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):(\d{2})")
+
+
+class KpApplicationError(ValueError):
+    """A KP rule, chart or record this package refuses."""
+
+
+@dataclass(frozen=True, slots=True)
+class KpOrigin:
+    """What a synthetic KP chart is computed from: its recorded birth input, and nothing else."""
+
+    local_datetime: str
+    timezone: str
+    latitude: float
+    longitude: float
+
+    def __post_init__(self):
+        if not isinstance(self.local_datetime, str) or _LOCAL.fullmatch(self.local_datetime) is None:
+            raise KpApplicationError("a KP origin records local time as YYYY-MM-DDTHH:MM:SS")
+        if not isinstance(self.timezone, str) or not self.timezone:
+            raise KpApplicationError("a KP origin records its IANA timezone")
+        for name, bound in (("latitude", 90.0), ("longitude", 180.0)):
+            value = self.__getattribute__(name)
+            if type(value) is not float or abs(value) > bound:
+                raise KpApplicationError(f"a KP origin's {name} is a float within ±{bound}")
+
+    def birth_data(self) -> BirthData:
+        year, month, day, hour, minute, second = (int(part) for part in _LOCAL.fullmatch(self.local_datetime).groups())
+        return BirthData(year, month, day, hour, minute, float(second), self.latitude, self.longitude, self.timezone)
+
+    def digest(self) -> str:
+        record = {name: self.__getattribute__(name) for name in ("local_datetime", "timezone", "latitude", "longitude")}
+        return hashlib.sha256(json.dumps(record, sort_keys=True, separators=(",", ":")).encode("ascii")).hexdigest()
+
+
+@dataclass(frozen=True, slots=True)
+class KpSyntheticChart:
+    """A KP origin, declared synthetic by its caller. Its facts are always the KP kernel's recomputation of the origin."""
+
+    origin: KpOrigin
+    data_class: DataClass
+
+    def __post_init__(self):
+        if type(self.origin) is not KpOrigin:
+            raise KpApplicationError("a KP chart is its recorded KpOrigin")
+        if self.data_class is not DataClass.SYNTHETIC:
+            raise KpApplicationError("only a chart declared synthetic is used (ADR-0139 K12)")
+
+    def chart(self):
+        origin: KpOrigin = self.origin
+        return kp_chart(origin.birth_data())
+
+
+@dataclass(frozen=True, slots=True)
+class KpApplicationRecord:
+    """One variant of one KP rule version applied to one synthetic KP chart."""
+
+    schema: str
+    rule: str
+    version: int
+    variant: str
+    key: str
+    school: str
+    registry_snapshot_sha256: str
+    rule_content_hash: str
+    evaluations: tuple
+    fired: bool
+    declared_polarity: str
+    claims: tuple
+    chart_origin_sha256: str
+    certified_input: str
+    input_content_sha256: str
+    data_class: str
+    record_sha256: str
+
+
+@dataclass(frozen=True, slots=True)
+class KpApplication:
+    """Every variant of one KP rule version, applied to one chart."""
+
+    rule: str
+    version: int
+    records: tuple
+
+
+def _evaluation_record(item: KpEvaluation) -> dict:
+    return {"kind": item.kind, "parameters": [[name, list(value) if isinstance(value, tuple) else value]
+                                              for name, value in item.parameters],
+            "facts": [[name, list(value) if isinstance(value, tuple) else value] for name, value in item.facts],
+            "holds": item.holds}
+
+
+def canonical(record: KpApplicationRecord) -> bytes:
+    data = {name: record.__getattribute__(name) for name in RECORD_FIELDS if name != "record_sha256"}
+    data["evaluations"] = [_evaluation_record(item) for item in record.evaluations]
+    data["claims"] = [[name, value] for name, value in record.claims]
+    return (json.dumps(data, sort_keys=True, separators=(",", ":"), ensure_ascii=True) + "\n").encode("ascii")
+
+
+def record_hash(record: KpApplicationRecord) -> str:
+    return hashlib.sha256(canonical(record)).hexdigest()
+
+
+def claims_of(item: rule_registry.RegistryRule) -> tuple:
+    level = item.certification
+    return (("transcription_fidelity", level.transcription_fidelity.value),
+            ("source_attribution", level.source_attribution.value),
+            ("applicability_conditions", level.applicability_conditions.value), ("measured_performance", None))
+
+
+# --------------------------------------------------------------- admission
+
+def require_fixture_publication(registry: rule_registry.RuleRegistry) -> None:
+    if registry.snapshot_sha256 != rule_registry.KP_FIXTURE_PINNED_SNAPSHOT_SHA256:
+        raise KpApplicationError(f"KP rules are applied only from the KP fixture publication, pinned at "
+                                 f"{rule_registry.KP_FIXTURE_PINNED_SNAPSHOT_SHA256}, in stage S1 (ADR-0139 s9.1)")
+
+
+def require_kp_synthetic(item: rule_registry.RegistryRule) -> None:
+    if item.synthetic is not True:
+        raise KpApplicationError(f"{item.rule} is a genuine rule: stage S1 applies synthetic KP fixtures only "
+                                 f"(ADR-0139 s9.1)")
+    if item.school.value != APPLIED_SCHOOL:
+        raise KpApplicationError(f"{item.rule} belongs to the {item.school.value} school; this package applies KP rules "
+                                 f"only (ADR-0139 K7)")
+
+
+def require_content(item: rule_registry.RegistryRule) -> None:
+    if item.content_hash != rule_registry.content_hash(item):
+        raise KpApplicationError(f"{item.rule} version {item.version}: the content does not match its content hash")
+
+
+def admit(item: rule_registry.RegistryRule, registry: rule_registry.RuleRegistry) -> None:
+    if type(item) is not rule_registry.RegistryRule:
+        raise KpApplicationError("only a published registry rule is applied")
+    require_fixture_publication(registry)
+    require_kp_synthetic(item)
+    require_content(item)
+
+
+def _evaluate_all(item: rule_registry.RegistryRule, chart: KpSyntheticChart) -> tuple:
+    try:
+        facts = chart.chart()
+        return tuple(evaluate(condition, facts) for condition in (item.condition, *item.activation_conditions))
+    except (KpConditionError, ValueError) as exc:
+        raise KpApplicationError(f"{item.rule} version {item.version} variant {item.variant!r}: {exc}") from exc
+
+
+def _record(item: rule_registry.RegistryRule, registry: rule_registry.RuleRegistry,
+            chart: KpSyntheticChart) -> KpApplicationRecord:
+    evaluations = _evaluate_all(item, chart)
+    origin: KpOrigin = chart.origin
+    draft = KpApplicationRecord(
+        schema=RECORD_SCHEMA, rule=item.rule.value, version=item.version, variant=item.variant, key=item.key,
+        school=item.school.value, registry_snapshot_sha256=registry.snapshot_sha256, rule_content_hash=item.content_hash,
+        evaluations=evaluations, fired=all(evaluation.holds for evaluation in evaluations),
+        declared_polarity=item.polarity.value, claims=claims_of(item), chart_origin_sha256=origin.digest(),
+        certified_input=CERTIFIED_INPUT, input_content_sha256=significators.rule_content_sha256(),
+        data_class=DataClass.SYNTHETIC.value, record_sha256="")
+    return dataclasses_replace_hash(draft)
+
+
+def dataclasses_replace_hash(draft: KpApplicationRecord) -> KpApplicationRecord:
+    return KpApplicationRecord(**{name: draft.__getattribute__(name) for name in RECORD_FIELDS if name != "record_sha256"},
+                               record_sha256=record_hash(draft))
+
+
+def apply_kp_from(chart: KpSyntheticChart, registry: rule_registry.RuleRegistry, rule: RuleId,
+                  version: int) -> KpApplication:
+    """Apply every published variant of one KP rule version from the given registry. apply_kp_rule() passes only the
+    KP fixture publication."""
+
+    if type(chart) is not KpSyntheticChart:
+        raise KpApplicationError("KP rules are applied only to a KpSyntheticChart (ADR-0139 K7)")
+    if not isinstance(rule, RuleId):
+        raise KpApplicationError("a rule is named by its RUL identifier")
+    try:
+        items = tuple(registry.lookup(rule, version, variant) for variant in registry.variants(rule, version))
+    except rule_registry.RegistryError as exc:
+        raise KpApplicationError(f"{rule} version {version} is not published by the KP fixture publication: {exc}") from exc
+    for item in items:
+        admit(item, registry)
+    return KpApplication(rule=rule.value, version=version, records=tuple(_record(item, registry, chart) for item in items))
+
+
+def apply_kp_rule(chart: KpSyntheticChart, rule: RuleId, version: int) -> KpApplication:
+    """Apply every variant of one KP fixture rule version to one synthetic KP chart (ADR-0139 stage S1)."""
+
+    return apply_kp_from(chart, rule_registry.kp_fixtures(), rule, version)
+
+
+# --------------------------------------------------------------- verification
+
+def verify(record: KpApplicationRecord, chart: KpSyntheticChart) -> rule_registry.RegistryRule:
+    """Check a record against itself, the KP fixture publication and the chart it came from; return its rule."""
+
+    if type(record) is not KpApplicationRecord or tuple(field.name for field in fields(KpApplicationRecord)) != RECORD_FIELDS:
+        raise KpApplicationError("only a KpApplicationRecord, with exactly its schema's fields, is accepted")
+    if record.record_sha256 != record_hash(record):
+        raise KpApplicationError("the record does not match its content hash")
+    if (record.schema, record.data_class, record.certified_input, record.input_content_sha256) != (
+            RECORD_SCHEMA, DataClass.SYNTHETIC.value, CERTIFIED_INPUT, significators.rule_content_sha256()):
+        raise KpApplicationError("the record's schema, data class or certified input is not this package's")
+    registry = rule_registry.kp_fixtures()
+    try:
+        item = registry.lookup(RuleId(record.rule), record.version, record.variant)
+    except (rule_registry.RegistryError, ValueError) as exc:
+        raise KpApplicationError(f"the record names a rule the KP fixture publication does not publish: {exc}") from exc
+    admit(item, registry)
+    if (record.registry_snapshot_sha256, record.rule_content_hash, record.key, record.school, record.declared_polarity,
+            record.claims) != (registry.snapshot_sha256, item.content_hash, item.key, item.school.value,
+                               item.polarity.value, claims_of(item)):
+        raise KpApplicationError("the record does not match the published rule")
+    if type(chart) is not KpSyntheticChart or record.chart_origin_sha256 != chart.origin.digest():
+        raise KpApplicationError("the record was not produced from this chart")
+    if record.evaluations != _evaluate_all(item, chart) or \
+            record.fired is not all(evaluation.holds for evaluation in record.evaluations):
+        raise KpApplicationError("the record's evaluations are not the chart's certified facts and answers")
+    return item
+
+
+__all__ = ["APPLIED_SCHOOL", "KpApplication", "KpApplicationError", "KpApplicationRecord", "KpOrigin",
+           "KpSyntheticChart", "RECORD_FIELDS", "RECORD_SCHEMA", "admit", "apply_kp_from", "apply_kp_rule", "canonical",
+           "claims_of", "record_hash", "require_content", "require_fixture_publication", "require_kp_synthetic", "verify"]

@@ -72,6 +72,12 @@ ATTESTATION_METHOD = "human_review_attestation"
 ATTESTATION_DECISION = "ADR-0136"
 #: What the owner reviewed for each attested record (ADR-0136 s2; s8, P1).
 ATTESTED_ASPECTS = ("statement", "locator", "condition", "domain", "polarity", "machine_reading", "edition_differences")
+#: The synthetic KP fixture publication (ADR-0139 s9.2): two KP fixture rules on the 7th cusp's sub-lord, apart from the
+#: evidence-pinned snapshot, whose hash is kept (ADR-0132 s3).
+KP_FIXTURE_PINNED_SNAPSHOT_SHA256 = "5f3c6b50c7b589e76a291bae3f607647466ddf6cbe40eda5b5c3d8e37f3fde9f"
+KP_FIXTURE_MANIFEST_NAME = "KP_FIXTURE_MANIFEST.json"
+#: The KP condition KP_SIGNIFICATOR_V1 certifies: the 7th cusp, and exactly one of its two groups (ADR-0139 KD2).
+KP_CERTIFIED_CONDITIONS = frozenset({(7, (2, 7, 11)), (7, (1, 6, 10, 12))})
 #: ADR-0136 s9.3 D2: the only genuine records that may become rule versions in evidence, as (RUL number, version,
 #: variant, content hash) under the verified pin.
 EVIDENCE_ADMITTED_RECORDS = frozenset({
@@ -789,6 +795,20 @@ def require_verified_history(published: RuleRegistry, citation_only: RuleRegistr
 
 _PINNED: list = []
 _VERIFIED: list = []
+_KP_FIXTURES: list = []
+
+
+def require_kp_fixtures(published: RuleRegistry) -> None:
+    """The KP fixture publication holds synthetic KP rules only, each on a certified KP condition (ADR-0139 s9.2)."""
+
+    if published.sources() or not published.rules():
+        raise RegistryError("the KP fixture publication lists no source and at least one rule")
+    for item in published.rules():
+        parameters = dict(item.condition.parameters)
+        if item.synthetic is not True or item.school is not ProducingSystem.KP or \
+                item.condition.kind != "cusp_sublord_signifies" or item.activation_conditions or \
+                (parameters["cusp"], parameters["houses"]) not in KP_CERTIFIED_CONDITIONS:
+            raise RegistryError(f"{item.rule} is not a synthetic KP fixture on a certified KP condition (ADR-0139 s9.2)")
 
 
 def sourced() -> RuleRegistry:
@@ -822,6 +842,16 @@ def verified() -> RuleRegistry:
     return _VERIFIED[0]
 
 
+def kp_fixtures() -> RuleRegistry:
+    """The synthetic KP fixture publication (ADR-0139 s9.2). Never the evidence-pinned registry."""
+
+    if not _KP_FIXTURES:
+        published = load_registry(DATA_DIR, KP_FIXTURE_PINNED_SNAPSHOT_SHA256, KP_FIXTURE_MANIFEST_NAME)
+        require_kp_fixtures(published)
+        _KP_FIXTURES.append(published)
+    return _KP_FIXTURES[0]
+
+
 def publishes(registry: RuleRegistry, rule: RuleId) -> bool:
     return any(item.rule == rule for item in registry.rules())
 
@@ -841,6 +871,8 @@ def for_evidence(rule: RuleId, version: int, variant: str) -> RuleRegistry:
     synthetic = pinned()
     if admitted(rule, version, variant) and not publishes(synthetic, rule):
         return verified()
+    if not publishes(synthetic, rule) and publishes(kp_fixtures(), rule):
+        return kp_fixtures()
     return synthetic
 
 
@@ -853,4 +885,5 @@ __all__ = ["CONDITION_SCHEMA", "Citation", "ClaimState", "CertificationLevel", "
            "EVIDENCE_ADMITTED_RECORDS", "VERIFIED_MANIFEST_NAME", "VERIFIED_PINNED_SNAPSHOT_SHA256", "attestation_from_record",
            "for_evidence", "load_attestations", "publishes", "require_attested", "require_verified_history", "verified",
            "require_confirmation", "require_single_check", "require_unassisted", "require_verified_record",
-           "admitted_identity", "admitted"]
+           "admitted_identity", "admitted", "KP_CERTIFIED_CONDITIONS", "KP_FIXTURE_MANIFEST_NAME",
+           "KP_FIXTURE_PINNED_SNAPSHOT_SHA256", "kp_fixtures", "require_kp_fixtures"]

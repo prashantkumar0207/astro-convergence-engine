@@ -1,0 +1,73 @@
+"""Closed KP condition evaluation (ADR-0139 s9.3; KP_SIGNIFICATOR_V1, ADR-0078).
+
+One condition kind is answered: `cusp_sublord_signifies`, for the 7th cusp and exactly one of its two certified groups,
+the promise group (2, 7, 11) or the denial group (1, 6, 10, 12). It holds when the 7th cusp's sub-lord's KP
+signification set intersects the group, which is KP_SIGNIFICATOR_V1's own intersection semantics: PROMISED holds the
+promise group only, DENIED the denial group only, MIXED both, UNDETERMINED neither. Every other cusp, house set or kind
+is refused (ADR-0139 KD2).
+
+The input must be a KpChart whose provenance records KP_KRISHNAMURTI. A Parashari chart or fact is refused (K7). Each
+evaluation records the facts it read, exactly as judge_marriage gives them: the sub-lord, the signification set, the
+verdict and the retrograde qualifier.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+
+import engine.evidence.rule_registry as rule_registry
+from engine.astronomy.profile import KP_KRISHNAMURTI
+from engine.kp import significators
+from engine.models.kp_chart import KpChart
+
+CERTIFIED_INPUT = "KP_SIGNIFICATOR_V1"
+KIND = "cusp_sublord_signifies"
+
+
+class KpConditionError(ValueError):
+    """A condition or chart the KP evaluator refuses."""
+
+
+@dataclass(frozen=True, slots=True)
+class KpEvaluation:
+    """One condition's answer for one KP chart, with the certified facts it read."""
+
+    kind: str
+    parameters: tuple
+    facts: tuple
+    holds: bool
+
+
+def require_kp_chart(chart) -> None:
+    if type(chart) is not KpChart:
+        raise KpConditionError(f"a KP condition is answered only from a KpChart, never from {type(chart).__name__} "
+                               f"(ADR-0139 K7)")
+    if chart.provenance.profile_name != KP_KRISHNAMURTI.name:
+        raise KpConditionError(f"a KP chart is computed under {KP_KRISHNAMURTI.name}, not "
+                               f"{chart.provenance.profile_name!r} (ADR-0139 K1)")
+
+
+def require_certified_condition(condition: rule_registry.Condition) -> tuple:
+    if not isinstance(condition, rule_registry.Condition) or condition.kind != KIND:
+        raise KpConditionError(f"the KP evaluator answers {KIND} only (ADR-0139 KD2)")
+    parameters = dict(condition.parameters)
+    if (parameters["cusp"], parameters["houses"]) not in rule_registry.KP_CERTIFIED_CONDITIONS:
+        raise KpConditionError(f"{KIND} is answered only for the 7th cusp and one of its two certified groups; "
+                               f"refused: cusp {parameters['cusp']}, houses {parameters['houses']} (ADR-0139 KD2)")
+    return parameters["houses"]
+
+
+def evaluate(condition: rule_registry.Condition, chart: KpChart) -> KpEvaluation:
+    """The condition's answer for this KP chart, from KP_SIGNIFICATOR_V1."""
+
+    require_kp_chart(chart)
+    houses = require_certified_condition(condition)
+    judgment = significators.judge_marriage(chart)
+    facts = (("sub_lord", judgment.sub_lord), ("signification_set", tuple(judgment.signification_set)),
+             ("verdict", judgment.verdict), ("retrograde", judgment.retrograde_qualifier))
+    return KpEvaluation(kind=KIND, parameters=tuple(sorted(condition.parameters)), facts=facts,
+                        holds=bool(set(judgment.signification_set) & set(houses)))
+
+
+__all__ = ["CERTIFIED_INPUT", "KIND", "KpConditionError", "KpEvaluation", "evaluate", "require_certified_condition",
+           "require_kp_chart"]
