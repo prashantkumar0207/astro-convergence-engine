@@ -604,6 +604,18 @@ ARTIFACT_DECLARATIONS = {
                  _fn("engine.interpretation.application.is_sourced", "AA_sourced_rule_application"),
                  _fn("engine.interpretation.explanation.render", "AA_sourced_rule_application"),
                  _fn("engine.interpretation.explanation.render_application", "AA_sourced_rule_application")),
+            # ADR-0137 WP-I5: the explanation boundary over the publication bound to checked evidence.
+            _cap("evidence.explanation_boundary_authoritative",
+                 _fn("engine.evidence.explanation_boundary._authoritative", "AC_explanation_boundary_verified"),
+                 _fn("engine.evidence.explanation_boundary.require_unsubstituted", "AC_explanation_boundary_verified"),
+                 _fn("engine.evidence.explanation_boundary.require_claims_disclosed", "AC_explanation_boundary_verified"),
+                 _fn("engine.evidence.explanation_boundary._source_of", "AC_explanation_boundary_verified"),
+                 _fn("engine.evidence.explanation_boundary._claims", "AC_explanation_boundary_verified"),
+                 _fn("engine.evidence.explanation_boundary.layer_of", "AC_explanation_boundary_verified"),
+                 _fn("engine.evidence.explanation_boundary.render_layers", "AC_explanation_boundary_verified"),
+                 _fn("engine.evidence.explanation_boundary._rule_sentence", "AC_explanation_boundary_verified"),
+                 _fn("engine.evidence.explanation_boundary._render_admitted", "AC_explanation_boundary_verified"),
+                 _fn("engine.evidence.explanation_boundary.require_admitted_path", "AC_explanation_boundary_verified")),
             # ADR-0136 WP-I4: the twelve attested version-2 records of RUL 5 to 10 in untimed natal evidence, synthetic only.
             _cap("evidence.verified_rule_evidence",
                  _fn("engine.evidence.rule_registry.verified", "AB_verified_rule_evidence"),

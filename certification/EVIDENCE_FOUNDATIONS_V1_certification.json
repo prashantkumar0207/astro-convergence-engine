@@ -1,8 +1,8 @@
 {
  "schema": "evidence_foundations_v1_certification",
- "adr": "ADR-0115 s4; ADR-0116 s4; ADR-0119 s3, s5; ADR-0120 s4, s6; ADR-0121; ADR-0122 s4, s6; ADR-0124; ADR-0125; ADR-0127; ADR-0130; ADR-0132; ADR-0133; ADR-0134; ADR-0135; ADR-0136",
+ "adr": "ADR-0115 s4; ADR-0116 s4; ADR-0119 s3, s5; ADR-0120 s4, s6; ADR-0121; ADR-0122 s4, s6; ADR-0124; ADR-0125; ADR-0127; ADR-0130; ADR-0132; ADR-0133; ADR-0134; ADR-0135; ADR-0136; ADR-0137",
  "date": "2026-11-30",
- "scope": "Structural certification of the EVIDENCE foundations: the H0 entity model, append-only entity store and ENT issuer (ADR-0114 WP-E1), and the H1 event model, append-only event store, separate confirmation records, EVR issuer and seeded event-class vocabulary (ADR-0115 WP-E2), and the H2 historical ledger, protected holdouts, pre-registered protocols and purpose-declared access log (ADR-0116 WP-E3), and the H4 evidence model, append-only evidence store, EVD and RUL issuers, provenance-checked joins, decomposable aggregates and structural relationship records (ADR-0119 WP-E4), and the H5 interpretation rule registry, its hash-pinned fail-closed snapshot and the governed RUL authoring process (ADR-0120 WP-E5; ADR-0121), and the provenance graph recorded at evidence-creation time (ADR-0122 WP-E6); and, for INTERPRETATION work package WP-I1, the synthetic application of Parashari fixture rules and its deterministic explanation (ADR-0133; gate Y), and the untimed natal evidence projected from it (ADR-0134 WP-I2; gate Z), and the synthetic application of the twelve activated provisional source records (ADR-0135 WP-I3; gate AA), and the untimed natal evidence of their twelve attested version-2 records on synthetic charts (ADR-0136 WP-I4; gate AB).",
+ "scope": "Structural certification of the EVIDENCE foundations: the H0 entity model, append-only entity store and ENT issuer (ADR-0114 WP-E1), and the H1 event model, append-only event store, separate confirmation records, EVR issuer and seeded event-class vocabulary (ADR-0115 WP-E2), and the H2 historical ledger, protected holdouts, pre-registered protocols and purpose-declared access log (ADR-0116 WP-E3), and the H4 evidence model, append-only evidence store, EVD and RUL issuers, provenance-checked joins, decomposable aggregates and structural relationship records (ADR-0119 WP-E4), and the H5 interpretation rule registry, its hash-pinned fail-closed snapshot and the governed RUL authoring process (ADR-0120 WP-E5; ADR-0121), and the provenance graph recorded at evidence-creation time (ADR-0122 WP-E6); and, for INTERPRETATION work package WP-I1, the synthetic application of Parashari fixture rules and its deterministic explanation (ADR-0133; gate Y), and the untimed natal evidence projected from it (ADR-0134 WP-I2; gate Z), and the synthetic application of the twelve activated provisional source records (ADR-0135 WP-I3; gate AA), and the untimed natal evidence of their twelve attested version-2 records on synthetic charts (ADR-0136 WP-I4; gate AB), and the explanation boundary's authoritative rendering of synthetic and verified evidence (ADR-0137 WP-I5; gate AC).",
  "reference": {
   "structure": "the model contracts of ADR-0114 s3, ADR-0115 s5, ADR-0116 s5, ADR-0119 s5, ADR-0120 s6 and ADR-0122 s6, exercised on synthetic records",
   "event_classes": "knowledge/hlkg/domains/career/CAREER_EVENT_REGISTRY.md s3, read by this runner independently of the code"
@@ -1415,6 +1415,44 @@
    "exercises": [
     "evidence.verified_rule_evidence"
    ]
+  },
+  "AC_explanation_boundary_verified": {
+   "classification": "negative_control",
+   "refusals_verified": 11,
+   "legitimate_reads_preserved": 7,
+   "controls_rejected": 5,
+   "refused": [
+    "a claim_states segment carrying text",
+    "a genuine rule's claim states through render_segment()",
+    "a genuine rule's statement through render_segment()",
+    "a genuine rule's statement without its claim states",
+    "a segment kind with no output layer",
+    "a supplied registry with substituted content for a synthetic rule",
+    "a supplied registry with substituted content for a verified rule",
+    "claim states admitted with a substituted registry",
+    "claim states of an item outside the scope",
+    "the evidence-pinned registry supplied for a verified item",
+    "the verified publication supplied for a synthetic item"
+   ],
+   "preserved": [
+    "a dated synthetic item with supplied confidence and performance, with a verified item, renders in its layers under a limitation true of both",
+    "a synthetic rule renders exactly as before, with or without the pinned registry supplied",
+    "each of the twelve verified variants renders its statement, citation with edition and witness, and claim states with the attestation, exactly from the verified publication",
+    "every sentence carries one fixed layer, fact, interpretation or limitation, and the output ends with the non-prediction sentence",
+    "one explanation over synthetic and verified items renders each from its own publication",
+    "render_segment() renders a synthetic rule's statement exactly as before",
+    "the same candidate renders byte-identically twice"
+   ],
+   "controls": [
+    "a caller's substituted content reaches the output when resolution trusts the caller",
+    "a genuine statement renders outside render() without require_admitted_path",
+    "a genuine statement renders without its claims without require_claims_disclosed",
+    "a kind with no layer renders without layer_of",
+    "a substituted registry is accepted without require_unsubstituted"
+   ],
+   "exercises": [
+    "evidence.explanation_boundary_authoritative"
+   ]
   }
  },
  "explicit_non_claims": [
@@ -1431,6 +1469,7 @@
   "rule-version references are synthetic structural references: not proof of registration or validation in a future real-rule registry, and they authorize no interpretation",
   "the evidence-pinned registry still publishes synthetic fixture rules only, with no interpretive meaning; the separately pinned sourced registry publishes provisional citation-only variants, with attribution and transcription author-declared, applicability unassessed, no human verification, no measured performance",
   "no genuine rule is projected into evidence except the twelve version-2 records of RUL 5 to 10 that ADR-0136 admits; the explanation boundary renders only trusted data and contains no LLM client, so no generated text is evaluated here",
+  "gate AC (ADR-0137 WP-I5) certifies that the explanation boundary states each rule as the publication bound to its checked evidence gives it, with citations, claim states and fixed output layers; there is still no LLM client, so no generated text is evaluated, and the boundary is verified structurally",
   "gate AB (ADR-0136 WP-I4) projects the twelve attested version-2 records into untimed natal evidence on synthetic charts only: their transcription fidelity and source attribution are independently checked by the owner's human-review attestation, with no transcription; applicability is not assessed, no performance is measured, nothing is predicted, and no real person's chart is used",
   "gate Y (ADR-0133 WP-I1) evaluates synthetic Parashari fixture rules on synthetic charts and checks the application records and their rendering; no genuine rule is evaluated or applied, no record is persisted or projected into evidence, and the fixture rules carry no interpretive meaning",
   "RUL issuance is append-only against the base commit in CI; the gate cannot see allocations made in an unreviewed fork that was never merged",
@@ -3071,6 +3110,91 @@
      "disposition": "GATED",
      "exercised_by": [
       "AA_sourced_rule_application"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence.explanation_boundary_authoritative",
+   "members": [
+    {
+     "callable": "engine.evidence.explanation_boundary._authoritative",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AC_explanation_boundary_verified"
+     ]
+    },
+    {
+     "callable": "engine.evidence.explanation_boundary.require_unsubstituted",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AC_explanation_boundary_verified"
+     ]
+    },
+    {
+     "callable": "engine.evidence.explanation_boundary.require_claims_disclosed",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AC_explanation_boundary_verified"
+     ]
+    },
+    {
+     "callable": "engine.evidence.explanation_boundary._source_of",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AC_explanation_boundary_verified"
+     ]
+    },
+    {
+     "callable": "engine.evidence.explanation_boundary._claims",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AC_explanation_boundary_verified"
+     ]
+    },
+    {
+     "callable": "engine.evidence.explanation_boundary.layer_of",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AC_explanation_boundary_verified"
+     ]
+    },
+    {
+     "callable": "engine.evidence.explanation_boundary.render_layers",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AC_explanation_boundary_verified"
+     ]
+    },
+    {
+     "callable": "engine.evidence.explanation_boundary._rule_sentence",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AC_explanation_boundary_verified"
+     ]
+    },
+    {
+     "callable": "engine.evidence.explanation_boundary._render_admitted",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AC_explanation_boundary_verified"
+     ]
+    },
+    {
+     "callable": "engine.evidence.explanation_boundary.require_admitted_path",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AC_explanation_boundary_verified"
      ]
     }
    ]
