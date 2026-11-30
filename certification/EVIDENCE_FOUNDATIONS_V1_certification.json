@@ -1418,7 +1418,7 @@
   },
   "AC_explanation_boundary_verified": {
    "classification": "negative_control",
-   "refusals_verified": 8,
+   "refusals_verified": 9,
    "legitimate_reads_preserved": 5,
    "controls_rejected": 4,
    "refused": [
@@ -1427,6 +1427,7 @@
     "a segment kind with no output layer",
     "a supplied registry with substituted content for a synthetic rule",
     "a supplied registry with substituted content for a verified rule",
+    "claim states admitted with a substituted registry",
     "claim states of an item outside the scope",
     "the evidence-pinned registry supplied for a verified item",
     "the verified publication supplied for a synthetic item"

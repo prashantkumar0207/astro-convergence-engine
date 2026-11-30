@@ -29,6 +29,6 @@ Y_rule_application: 48
 Z_untimed_natal_evidence: 40
 AA_sourced_rule_application: 17
 AB_verified_rule_evidence: 44
-AC_explanation_boundary_verified: 8
+AC_explanation_boundary_verified: 9
 archived: certification/EVIDENCE_FOUNDATIONS_V1_certification.json
 RESULT  : PASS

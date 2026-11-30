@@ -43,7 +43,7 @@ docs/VALIDATION_STANDARD.md s1. Do not edit: regenerate.
 - **Z_untimed_natal_evidence**: classification=negative_control, refusals_verified=40, legitimate_reads_preserved=9, controls_rejected=12
 - **AA_sourced_rule_application**: classification=negative_control, refusals_verified=17, legitimate_reads_preserved=5, controls_rejected=7
 - **AB_verified_rule_evidence**: classification=negative_control, refusals_verified=44, legitimate_reads_preserved=8, controls_rejected=14
-- **AC_explanation_boundary_verified**: classification=negative_control, refusals_verified=8, legitimate_reads_preserved=5, controls_rejected=4
+- **AC_explanation_boundary_verified**: classification=negative_control, refusals_verified=9, legitimate_reads_preserved=5, controls_rejected=4
 
 ## Capabilities (ADR-0101 s2)
 
