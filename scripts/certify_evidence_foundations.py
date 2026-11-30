@@ -5280,7 +5280,6 @@ def gate_ac_explanation_boundary_verified():
     caller's substituted content. Each refusing check, weakened alone, admits what it refuses (ADR-0137 B1 to B8)."""
 
     refused, controls, preserved = {}, {}, {}
-    boundary = explanation_boundary
     Refusal = (explanation_boundary.BoundaryError, StoreError, rule_registry.RegistryError)
 
     def refuses(label, action, reason):
@@ -5327,8 +5326,8 @@ def gate_ac_explanation_boundary_verified():
                 f"{identity} claims: transcription fidelity independently checked; source attribution independently "
                 f"checked; applicability not assessed; measured performance none. Independently checked by a human review "
                 f"attestation by {entry.verifier} ({entry.decision}), with no transcription.")
-            lines = boundary.render(candidate, store)
-            if lines[:3] != expected or boundary.render(candidate, store, published) != lines:
+            lines = explanation_boundary.render(candidate, store)
+            if lines[:3] != expected or explanation_boundary.render(candidate, store, published) != lines:
                 fail(f"Gate AC: RUL-{number} v2 {variant} does not render exactly from the verified publication")
         preserved["each of the twelve verified variants renders its statement, citation with edition and witness, and "
                   "claim states with the attestation, exactly from the verified publication"] = True
@@ -5339,12 +5338,12 @@ def gate_ac_explanation_boundary_verified():
         reference = f"{item.rule.rule} v{item.rule.version} ({item.rule.variant})"
         plain = _candidate((synthetic,), [{"kind": "rule_statement", "evidence": synthetic.value},
                                           {"kind": "rule_citation", "evidence": synthetic.value}])
-        if boundary.render(plain, store, pinned) != (
+        if explanation_boundary.render(plain, store, pinned) != (
                 f"{reference}: {fixture.statement}",
                 f"{reference} is cited to {fixture.citation.source}, {fixture.citation.locator}.") or \
-                boundary.render(plain, store) != boundary.render(plain, store, pinned):
+                explanation_boundary.render(plain, store) != explanation_boundary.render(plain, store, pinned):
             fail("Gate AC: a synthetic rule's statement or citation is not rendered exactly as before")
-        claims = boundary.render(_candidate((synthetic,), [{"kind": "claim_states", "evidence": synthetic.value}]), store)
+        claims = explanation_boundary.render(_candidate((synthetic,), [{"kind": "claim_states", "evidence": synthetic.value}]), store)
         if not claims[0].endswith("It is a synthetic fixture rule with no interpretive meaning."):
             fail("Gate AC: a synthetic rule's claim states do not say it carries no interpretive meaning")
         preserved["a synthetic rule renders exactly as before, with or without the pinned registry supplied"] = True
@@ -5354,9 +5353,9 @@ def gate_ac_explanation_boundary_verified():
         mixed = _candidate((synthetic, first), [
             {"kind": "rule_statement", "evidence": synthetic.value}, {"kind": "rule_statement", "evidence": first.value},
             {"kind": "claim_states", "evidence": first.value}])
-        lines = boundary.render(mixed, store)
+        lines = explanation_boundary.render(mixed, store)
         if lines[0] != f"{reference}: {fixture.statement}" or \
-                lines[1] != f"RUL-000005 v2 (sharma-1999): {published.lookup(RuleId.from_number(5), 2, 'sharma-1999').statement}":
+                lines[1] != f"{RuleId.from_number(5)} v2 (sharma-1999): {published.lookup(RuleId.from_number(5), 2, 'sharma-1999').statement}":
             fail("Gate AC: a mixed explanation does not render each item from its own publication")
         preserved["one explanation over synthetic and verified items renders each from its own publication"] = True
 
@@ -5367,22 +5366,22 @@ def gate_ac_explanation_boundary_verified():
             {"kind": "chart_fact", "evidence": first.value, "field": "planets"},
             {"kind": "calculated_input", "evidence": first.value, "index": 0}, {"kind": "timing", "evidence": first.value},
             {"kind": "uncertainty", "evidence": first.value, "field": "historical_performance"}, {"kind": "no_answer"}])
-        layered = boundary.render_layers(every, store)
-        if set(boundary.LAYER_OF) != set(boundary.SegmentKind) or [layer for layer, _line in layered] != [
+        layered = explanation_boundary.render_layers(every, store)
+        if set(explanation_boundary.LAYER_OF) != set(explanation_boundary.SegmentKind) or [layer for layer, _line in layered] != [
                 "interpretation", "interpretation", "interpretation", "interpretation", "fact", "fact", "fact",
-                "limitation", "limitation", "limitation"] or layered[-1] != ("limitation", boundary.NON_PREDICTION_TEXT) \
-                or tuple(line for _layer, line in layered[:-1]) != boundary.render(every, store) or \
+                "limitation", "limitation", "limitation"] or layered[-1] != ("limitation", explanation_boundary.NON_PREDICTION_TEXT) \
+                or tuple(line for _layer, line in layered[:-1]) != explanation_boundary.render(every, store) or \
                 any(Z_DATE.search(line) for _layer, line in layered):
             fail("Gate AC: the layered output does not give each sentence its one fixed layer, ending without prediction")
         preserved["every sentence carries one fixed layer, fact, interpretation or limitation, and the output ends "
                   "with the non-prediction sentence"] = True
-        if boundary.render_layers(every, store) != layered or boundary.render(mixed, store) != lines:
+        if explanation_boundary.render_layers(every, store) != layered or explanation_boundary.render(mixed, store) != lines:
             fail("Gate AC: the boundary does not render byte-identically twice")
         preserved["the same candidate renders byte-identically twice"] = True
 
         # ---- refusals
         statement_only = _candidate((first,), [{"kind": "rule_statement", "evidence": first.value}])
-        refuses("a genuine rule's statement without its claim states", lambda: boundary.render(statement_only, store),
+        refuses("a genuine rule's statement without its claim states", lambda: explanation_boundary.render(statement_only, store),
                 "shown only with a claim_states segment")
         sharma = published.lookup(RuleId.from_number(5), 2, "sharma-1999")
         substituted = _aa_forged(sharma, published.sources(), statement="A substituted statement.")
@@ -5390,42 +5389,42 @@ def gate_ac_explanation_boundary_verified():
         disclosed = _candidate((first,), [{"kind": "rule_statement", "evidence": first.value},
                                           {"kind": "claim_states", "evidence": first.value}])
         refuses("a supplied registry with substituted content for a verified rule",
-                lambda: boundary.render(disclosed, store, forged), "publishes other content")
+                lambda: explanation_boundary.render(disclosed, store, forged), "publishes other content")
         claims_only = _candidate((first,), [{"kind": "claim_states", "evidence": first.value}])
-        refuses("claim states admitted with a substituted registry", lambda: boundary.admit(
-            boundary.parse(claims_only), store, forged), "publishes other content")
+        refuses("claim states admitted with a substituted registry", lambda: explanation_boundary.admit(
+            explanation_boundary.parse(claims_only), store, forged), "publishes other content")
         forged_fixture = _forged_rule(fixture, statement="A substituted fixture statement.")
         fixture_registry = rule_registry.RuleRegistry((forged_fixture,), pinned.snapshot_sha256)
         refuses("a supplied registry with substituted content for a synthetic rule",
-                lambda: boundary.render(plain, store, fixture_registry), "publishes other content")
+                lambda: explanation_boundary.render(plain, store, fixture_registry), "publishes other content")
         refuses("the evidence-pinned registry supplied for a verified item",
-                lambda: boundary.render(disclosed, store, pinned), "is not registered")
+                lambda: explanation_boundary.render(disclosed, store, pinned), "is not registered")
         refuses("the verified publication supplied for a synthetic item",
-                lambda: boundary.render(plain, store, published), "is not registered")
-        refuses("a claim_states segment carrying text", lambda: boundary.render(_candidate((first,), [
+                lambda: explanation_boundary.render(plain, store, published), "is not registered")
+        refuses("a claim_states segment carrying text", lambda: explanation_boundary.render(_candidate((first,), [
             {"kind": "claim_states", "evidence": first.value, "text": "independently proven"}]), store), "carries exactly")
-        refuses("claim states of an item outside the scope", lambda: boundary.render(_candidate((synthetic,), [
+        refuses("claim states of an item outside the scope", lambda: explanation_boundary.render(_candidate((synthetic,), [
             {"kind": "claim_states", "evidence": first.value}]), store), "not in the explanation's scope")
-        complete = dict(boundary.LAYER_OF)
-        boundary.LAYER_OF = {kind: layer for kind, layer in complete.items() if kind is not boundary.SegmentKind.CHART_FACT}
+        complete = dict(explanation_boundary.LAYER_OF)
+        explanation_boundary.LAYER_OF = {kind: layer for kind, layer in complete.items() if kind is not explanation_boundary.SegmentKind.CHART_FACT}
         try:
-            refuses("a segment kind with no output layer", lambda: boundary.render_layers(every, store),
+            refuses("a segment kind with no output layer", lambda: explanation_boundary.render_layers(every, store),
                     "has no output layer")
 
             # ---- controls: each refusing check, weakened alone
-            weakened("a kind with no layer renders without layer_of", boundary, "layer_of",
-                     lambda kind: boundary.Layer.FACT, lambda: bool(boundary.render_layers(every, store)))
+            weakened("a kind with no layer renders without layer_of", explanation_boundary, "layer_of",
+                     lambda kind: explanation_boundary.Layer.FACT, lambda: bool(explanation_boundary.render_layers(every, store)))
         finally:
-            boundary.LAYER_OF = complete
-        weakened("a genuine statement renders without its claims without require_claims_disclosed", boundary,
+            explanation_boundary.LAYER_OF = complete
+        weakened("a genuine statement renders without its claims without require_claims_disclosed", explanation_boundary,
                  "require_claims_disclosed", lambda explanation, items: None,
-                 lambda: bool(boundary.render(statement_only, store)))
-        weakened("a substituted registry is accepted without require_unsubstituted", boundary, "require_unsubstituted",
-                 lambda mine, theirs: None, lambda: boundary.render(disclosed, store, forged) == boundary.render(
+                 lambda: bool(explanation_boundary.render(statement_only, store)))
+        weakened("a substituted registry is accepted without require_unsubstituted", explanation_boundary, "require_unsubstituted",
+                 lambda mine, theirs: None, lambda: explanation_boundary.render(disclosed, store, forged) == explanation_boundary.render(
                      disclosed, store))
-        weakened("a caller's substituted content reaches the output when resolution trusts the caller", boundary,
+        weakened("a caller's substituted content reaches the output when resolution trusts the caller", explanation_boundary,
                  "_authoritative", lambda entry: forged.lookup(entry.rule.rule, entry.rule.version, entry.rule.variant),
-                 lambda: "A substituted statement." in boundary.render(disclosed, store, forged)[0])
+                 lambda: "A substituted statement." in explanation_boundary.render(disclosed, store, forged)[0])
         store.close()
     return {"classification": "negative_control", "refusals_verified": len(refused),
             "legitimate_reads_preserved": len(preserved), "controls_rejected": len(controls),
