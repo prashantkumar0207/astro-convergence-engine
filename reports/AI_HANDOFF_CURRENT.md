@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | INDEX ONLY - navigation aid, not evidence. See "What this file is" below. |
-| Version | 9.75.0 |
+| Version | 9.76.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-11-30 (WP-K1 stage S1 in PR #75; the KP worksheet prepared.) |
+| Last updated | 2026-11-30 (PR #75: the CEO's HOLD remediated; the KP packet resolved.) |
 | Review cadence | Regenerate at the start of a session if stale; not load-bearing if it isn't. |
 
 # AI handoff: current state index
@@ -68,6 +68,21 @@ python scripts/check_adr_numbering.py             # highest issued ADR number
 - `CLAUDE.md` and `.claude/rules/*.md` - operating rules for an AI collaborator in this repository.
 
 ## Task handoff log (Claude -> ChatGPT, most recent first)
+
+### 2026-11-30 - PR #75: CEO HOLD H1 and H2 remediated; the KP human-review packet (`ADR-0139` s11)
+
+- **H1** (reproduced at `7517fae`): `apply_kp_from()` requires exact membership of the authoritative KP fixture publication, by
+  identity and content hash, and its exact variant set; `require_kp_synthetic` removed as subsumed.
+- **H2** (reproduced at `7517fae`): evidence naming a KP fixture identity is untimed only, on every write and checked read, so the
+  governed KP verifier recomputes it; legacy dated fixtures unaffected.
+- **Evidence (`1cdcb9e38ebb1fb89b37c3aae79ca36ce370716c`):** gate AD 34/10/11; gates A to AC as before; mutation audit 28 of 28 caught; CI `46413061250`.
+- **KD3 packet** (`docs/KP_VERIFICATION_WORKSHEET.md` 0.2.0): locators checked on the rendered pages, in the CEO-recommended format.
+  - L5 corrected: it concerns significators' sub-lords.
+  - New L6: a natal denial on 4, 6 and 10.
+  - KP-D reworded to L1's horary, single-party scope.
+  - Neither copy states an edition.
+- **Not done:** no genuine KP rule, locator format or activation; no CONVERGENCE; no prediction, real data or confidence; P8 deferred.
+- **Next:** the CEO re-audit of PR #75; the owner's KP locator format, KP-D decision, attestation and activation.
 
 ### 2026-11-30 - WP-K1 stage S1 (`ADR-0139`): KP on synthetic fixtures; the KP worksheet
 
