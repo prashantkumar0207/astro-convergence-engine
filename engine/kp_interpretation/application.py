@@ -16,6 +16,12 @@ other than the authoritative publication's; changed content; a chart not declare
 The authoritative publication is `rule_registry.kp_fixtures()`, loaded from its pinned files and checked to hold
 synthetic KP fixtures only (`require_kp_fixtures`); a caller-supplied registry is trusted for nothing it does not match.
 A record carries no event, timing, window, confidence or performance field, and is never persisted.
+
+Stage S2 (ADR-0139 s14.2): `apply_kp_verified()` applies KP-P, the one genuine KP record ADR-0139 admits, from the KP verified
+publication only. Each record is admitted by admit_kp_verified(): the KP verified pin; membership of KP_ADMITTED_RECORDS by
+RUL, version, variant and content hash; its content bound to that hash; and the admitted variant set exactly. KP-P fires
+exactly when the unchanged KP_SIGNIFICATOR_V1 signification set meets {2, 7, 11}, that is on PROMISED and MIXED. Not firing claims nothing: no denial is read from it. verify() checks a record
+against the publication its pin names, the KP fixtures or the KP verified publication, and nothing else.
 """
 
 from __future__ import annotations
@@ -200,6 +206,54 @@ def admit(item: rule_registry.RegistryRule, registry: rule_registry.RuleRegistry
     require_content(item)
 
 
+def require_kp_verified_publication(registry: rule_registry.RuleRegistry) -> None:
+    if registry.snapshot_sha256 != rule_registry.KP_VERIFIED_PINNED_SNAPSHOT_SHA256:
+        raise KpApplicationError(f"genuine KP rules are applied only from the KP verified publication, pinned at "
+                                 f"{rule_registry.KP_VERIFIED_PINNED_SNAPSHOT_SHA256} (ADR-0139 s14.2)")
+
+
+def require_kp_admitted_record(item: rule_registry.RegistryRule) -> None:
+    """The record is the admitted KP-P record, listed by RUL, version, variant and content hash, whatever the supplied
+    registry says. The content hash covers every published field, so with require_content this binds the record to the
+    authoritative one exactly."""
+
+    identity: RuleId = item.rule
+    if (identity.number, item.version, item.variant, item.content_hash) not in rule_registry.KP_ADMITTED_RECORDS:
+        raise KpApplicationError(f"{item.rule} version {item.version} variant {item.variant!r} is not the genuine KP "
+                                 f"record ADR-0139 admits (RUL, version, variant and content hash)")
+
+
+def require_complete_kp_admission(rule: RuleId, version: int, supplied: tuple) -> tuple:
+    """The supplied registry carries exactly the variants ADR-0139 admits for this rule version, taken from
+    KP_ADMITTED_RECORDS, never from the registry supplied."""
+
+    expected = tuple(sorted(variant for number, published, variant, _hash in rule_registry.KP_ADMITTED_RECORDS
+                            if (number, published) == (rule.number, version)))
+    if not expected or tuple(supplied) != expected:
+        raise KpApplicationError(f"an application of {rule} version {version} carries exactly the admitted KP variants, "
+                                 f"{expected}; the registry supplied gives {tuple(supplied)}")
+    return expected
+
+
+def admit_kp_verified(item: rule_registry.RegistryRule, registry: rule_registry.RuleRegistry) -> None:
+    """Every check the admitted genuine KP record passes before it is applied (ADR-0139 s14.2)."""
+
+    if type(item) is not rule_registry.RegistryRule:
+        raise KpApplicationError("only a published registry rule is applied")
+    require_kp_verified_publication(registry)
+    require_kp_admitted_record(item)
+    require_content(item)
+
+
+def admit_published(item: rule_registry.RegistryRule, registry: rule_registry.RuleRegistry) -> None:
+    """Admission by the publication the registry's pin names: the KP verified publication or the KP fixtures."""
+
+    if registry.snapshot_sha256 == rule_registry.KP_VERIFIED_PINNED_SNAPSHOT_SHA256:
+        admit_kp_verified(item, registry)
+    else:
+        admit(item, registry)
+
+
 def _evaluate_all(item: rule_registry.RegistryRule, chart: KpSyntheticChart) -> tuple:
     try:
         facts = chart.chart()
@@ -247,6 +301,32 @@ def apply_kp_from(chart: KpSyntheticChart, registry: rule_registry.RuleRegistry,
     return KpApplication(rule=rule.value, version=version, records=tuple(_record(item, registry, chart) for item in items))
 
 
+def apply_kp_verified_from(chart: KpSyntheticChart, registry: rule_registry.RuleRegistry, rule: RuleId,
+                           version: int) -> KpApplication:
+    """Apply every admitted variant of the admitted genuine KP rule version, read from the given registry, each admitted
+    by admit_kp_verified(). apply_kp_verified() passes only the KP verified publication."""
+
+    if type(chart) is not KpSyntheticChart:
+        raise KpApplicationError("KP rules are applied only to a KpSyntheticChart (ADR-0139 K7)")
+    if not isinstance(rule, RuleId):
+        raise KpApplicationError("a rule is named by its RUL identifier")
+    try:
+        supplied = registry.variants(rule, version)
+    except rule_registry.RegistryError as exc:
+        raise KpApplicationError(f"{rule} version {version} is not published by the KP verified publication: {exc}") from exc
+    variants = require_complete_kp_admission(rule, version, supplied)
+    items = tuple(registry.lookup(rule, version, variant) for variant in variants)
+    for item in items:
+        admit_kp_verified(item, registry)
+    return KpApplication(rule=rule.value, version=version, records=tuple(_record(item, registry, chart) for item in items))
+
+
+def apply_kp_verified(chart: KpSyntheticChart, rule: RuleId, version: int) -> KpApplication:
+    """Apply KP-P, the admitted genuine KP rule version, to one synthetic KP chart (ADR-0139 s14.2)."""
+
+    return apply_kp_verified_from(chart, rule_registry.kp_verified(), rule, version)
+
+
 def apply_kp_rule(chart: KpSyntheticChart, rule: RuleId, version: int) -> KpApplication:
     """Apply every variant of one KP fixture rule version to one synthetic KP chart (ADR-0139 stage S1)."""
 
@@ -254,6 +334,14 @@ def apply_kp_rule(chart: KpSyntheticChart, rule: RuleId, version: int) -> KpAppl
 
 
 # --------------------------------------------------------------- verification
+
+def publication_of(record: KpApplicationRecord) -> rule_registry.RuleRegistry:
+    """The authoritative publication a record's pin names: the KP verified publication or the KP fixtures; no other."""
+
+    if record.registry_snapshot_sha256 == rule_registry.KP_VERIFIED_PINNED_SNAPSHOT_SHA256:
+        return rule_registry.kp_verified()
+    return rule_registry.kp_fixtures()
+
 
 def verify(record: KpApplicationRecord, chart: KpSyntheticChart) -> rule_registry.RegistryRule:
     """Check a record against itself, the KP fixture publication and the chart it came from; return its rule."""
@@ -265,12 +353,12 @@ def verify(record: KpApplicationRecord, chart: KpSyntheticChart) -> rule_registr
     if (record.schema, record.data_class, record.certified_input, record.input_content_sha256) != (
             RECORD_SCHEMA, DataClass.SYNTHETIC.value, CERTIFIED_INPUT, significators.rule_content_sha256()):
         raise KpApplicationError("the record's schema, data class or certified input is not this package's")
-    registry = rule_registry.kp_fixtures()
+    registry = publication_of(record)
     try:
         item = registry.lookup(RuleId(record.rule), record.version, record.variant)
     except (rule_registry.RegistryError, ValueError) as exc:
-        raise KpApplicationError(f"the record names a rule the KP fixture publication does not publish: {exc}") from exc
-    admit(item, registry)
+        raise KpApplicationError(f"the record names a rule its publication does not publish: {exc}") from exc
+    admit_published(item, registry)
     if (record.registry_snapshot_sha256, record.rule_content_hash, record.key, record.school, record.declared_polarity,
             record.claims) != (registry.snapshot_sha256, item.content_hash, item.key, item.school.value,
                                item.polarity.value, claims_of(item)):
@@ -285,5 +373,7 @@ def verify(record: KpApplicationRecord, chart: KpSyntheticChart) -> rule_registr
 
 __all__ = ["APPLIED_SCHOOL", "KpApplication", "KpApplicationError", "KpApplicationRecord", "KpOrigin",
            "KpSyntheticChart", "RECORD_FIELDS", "RECORD_SCHEMA", "admit", "apply_kp_from", "apply_kp_rule", "canonical",
-           "claims_of", "record_hash", "require_complete_fixture", "require_content", "require_fixture_publication",
+           "claims_of", "record_hash", "admit_kp_verified", "admit_published", "apply_kp_verified",
+           "apply_kp_verified_from", "publication_of", "require_complete_kp_admission", "require_kp_admitted_record",
+           "require_kp_verified_publication", "require_complete_fixture", "require_content", "require_fixture_publication",
            "require_published_fixture", "verify"]

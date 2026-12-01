@@ -1380,6 +1380,9 @@ def registry_integrity_failures(registry: rule_registry.RuleRegistry, issued: di
         kp_path = directory / author_rule_registry.KP_FIXTURE_SOURCE_NAME
         # ADR-0139 s9.2: the KP fixture publication is a third family, allocated after the other two.
         kp_keys = {record["key"] for record in json.loads(kp_path.read_bytes())["rules"]} if kp_path.exists() else set()
+        # ADR-0139 s14.2: the KP genuine (citation-only) publication is a fourth family, allocated after the KP fixtures.
+        kp_genuine_path = directory / author_rule_registry.KP_SOURCED_SOURCE_NAME
+        kp_keys |= {record["key"] for record in json.loads(kp_genuine_path.read_bytes())["rules"]}             if kp_genuine_path.exists() else set()
         issued_keys = {key for key, _school in issued.values()}
         fixture_numbers = {number for number, (key, _school) in issued.items() if key in fixture_keys}
         allocation_ok = (sorted(issued) == list(range(1, len(issued) + 1)) and
@@ -3398,12 +3401,16 @@ def adr0132_prefix(issued: dict) -> tuple:
             {number: binding for number, binding in issued.items() if number > ADR0132_ALLOCATIONS})
 
 
-def later_allocation_failures(later: dict, kp_publication) -> list:
+def later_allocation_failures(later: dict, kp_publication, kp_genuine=None) -> list:
     """Every allocation after ADR-0132's ten is bound to exactly one synthetic KP fixture rule of the KP fixture
-    publication, under its key and the KP school, and every such rule has one."""
+    publication, or (ADR-0139 s14.2) one genuine KP rule of the KP citation-only publication, under its key and the KP
+    school, and every such rule has one."""
 
     published = {item.rule.number: (item.key, item.school) for item in kp_publication.rules()
                  if item.synthetic is True and item.school is ProducingSystem.KP}
+    if kp_genuine is not None:
+        published.update({item.rule.number: (item.key, item.school) for item in kp_genuine.rules()
+                          if item.synthetic is False and item.school is ProducingSystem.KP})
     return sorted(number for number in set(later) | set(published) if later.get(number) != published.get(number))
 
 
@@ -3418,7 +3425,7 @@ def gate_x_provisional_sourced_publication():
     sourced = rule_registry.sourced()
     # ADR-0139 s9.4 K11: the ten ADR-0132 allocations, unchanged as a prefix; every later number is a synthetic KP fixture.
     issued, later = adr0132_prefix(rule_registry.read_history(rule_registry.DATA_DIR / rule_registry.HISTORY_NAME))
-    later_problems = later_allocation_failures(later, rule_registry.kp_fixtures())
+    later_problems = later_allocation_failures(later, rule_registry.kp_fixtures(), rule_registry.kp_sourced())
     if later_problems:
         fail(f"Gate X allocation history extends beyond ADR-0132's ten with something else: {later_problems}")
     authored_mismatches = sourced_authoring_failures(rule_registry.DATA_DIR)
@@ -5597,7 +5604,7 @@ def gate_ad_kp_second_system():
         fail("Gate AD: the KP fixture publication is not the two governed 7th-cusp fixtures, or the pinned snapshot moved")
     issued = rule_registry.read_history(rule_registry.DATA_DIR / rule_registry.HISTORY_NAME)
     first, later = adr0132_prefix(issued)
-    if len(first) != ADR0132_ALLOCATIONS or sorted(later) != [11, 12] or later_allocation_failures(later, fixtures):
+    if len(first) != ADR0132_ALLOCATIONS or sorted(item.rule.number for item in fixtures.rules()) != [11, 12] or             later_allocation_failures(later, fixtures, rule_registry.kp_sourced()):
         fail("Gate AD: the allocation history is not ADR-0132's ten followed by the two KP fixtures")
     preserved["the two KP fixtures are RUL 11 and 12, allocated after ADR-0132's ten, in their own publication"] = True
 
@@ -5818,7 +5825,7 @@ def gate_ad_kp_second_system():
         # the rule identity it names, on write and on a checked read of a row written past persist.
         dated_kp = dataclasses.replace(projected, timing=window, provenance=PROVENANCE)
         refuses("a dated KP-fixture item under substituted provenance, persisted", lambda: store.persist(dated_kp),
-                "is a KP fixture identity")
+                "is a KP identity")
         dated_row = evidence_store_kp.item_to_record(stored[("PROMISED", 11)], dated_kp)
         dated_row_id = EvidenceId.from_number(9_000_000_011)  # never issued here, so no later persist collides
         dated_row["id"] = dated_row_id.value
@@ -5826,7 +5833,7 @@ def gate_ad_kp_second_system():
                           (dated_row_id.value, owners["PROMISED"].value, None,
                            json.dumps(dated_row, sort_keys=True, separators=(",", ":"))))
         refuses("a dated KP-fixture row written past persist, read", lambda: store.load(dated_row_id),
-                "is a KP fixture identity")
+                "is a KP identity")
         legacy = dataclasses.replace(store.load(cross[1]), timing=window, provenance=PROVENANCE)
         legacy_id = store.persist(legacy)
         if store.load(legacy_id) != legacy:
@@ -5860,7 +5867,7 @@ def gate_ad_kp_second_system():
 
         # ---- refusals: the allocation and the fixture publication (K11)
         def later_check(planted):
-            problems = later_allocation_failures(planted, fixtures)
+            problems = later_allocation_failures(planted, fixtures, rule_registry.kp_sourced())
             if problems:
                 raise ValueError(f"later allocations not bound to KP fixtures: {problems}")
             return True
@@ -5885,7 +5892,7 @@ def gate_ad_kp_second_system():
 
         # ---- the KP locator format (ADR-0139 s12): checked by school; BPHS's format unchanged
         kp_source = rule_registry.AuthorizedSource(
-            id="SRC-KP-TEST", school=ProducingSystem.KP, work="Test KP work, written for these checks", edition="edition not stated",
+            id="W-KP4", school=ProducingSystem.KP, work="Test KP work, written for these checks", edition="edition not stated",
             language="test", witness_url="https://example.invalid/kp-witness", witness_sha256="0" * 64,
             rights_basis="test fixture; contains no source text")
 
@@ -5930,7 +5937,7 @@ def gate_ad_kp_second_system():
                  lambda: written.append(store.persist(dated_kp)) or store.load(written[0]) == dated_kp)
         # The row just written, with its graph recorded, is refused on every checked read once the check is restored.
         refuses("a dated KP-fixture item with its graph recorded, read", lambda: store.load(written[0]),
-                "is a KP fixture identity")
+                "is a KP identity")
         weakened("a dated KP-fixture item with its graph recorded loads without _require_kp_identity_untimed",
                  EvidenceStore, "_require_kp_identity_untimed", staticmethod(lambda item: None),
                  lambda: store.load(written[0]) == dated_kp)
@@ -5942,15 +5949,391 @@ def gate_ad_kp_second_system():
                  lambda chart, candidate: None,
                  lambda: bool(kp_natal.project_kp(store, substituted, substitute, owners["PROMISED"], at)))
         weakened("a KP source cited at a BPHS-shaped locator passes without require_locator", rule_registry,
-                 "require_locator", lambda school, locator: None, lambda: kp_cited("kp", TEST_LOCATOR))
+                 "require_locator", lambda *arguments: None, lambda: kp_cited("kp", TEST_LOCATOR))
         weakened("a later allocation bound to another key passes without later_allocation_failures",
-                 sys.modules[__name__], "later_allocation_failures", lambda planted, publication: [],
+                 sys.modules[__name__], "later_allocation_failures", lambda planted, *publications: [],
                  lambda: later_check({**later, 12: ("synthetic.kp.something-else", ProducingSystem.KP)}))
         store.close()
     return {"classification": "negative_control", "refusals_verified": len(refused),
             "legitimate_reads_preserved": len(preserved), "controls_rejected": len(controls),
             "refused": sorted(refused), "preserved": sorted(preserved), "controls": sorted(controls),
             "verdicts_exhibited": dict(sorted(census.items()))}
+
+
+#: The KP-P witness (Reader IV), fixed here independently of the registry files (docs/KP_VERIFICATION_WORKSHEET.md s2).
+W_KP4_SHA256 = "c1de0f1da0ab1a2bd8471e13afb5e47d8d006b34659aa5bd76b7c2bcc70235db"
+KP_P_KEY = "sourced.kp.seventh-cusp-sublord-promise"
+KP_P_VARIANT = "kp-reader-iv"
+WORKSHEET = ROOT / "docs" / "KP_VERIFICATION_WORKSHEET.md"
+
+
+def ae_owner_texts() -> tuple:
+    """The owner's s9 response and date clarification, read from the worksheet, not from the registry files."""
+
+    text = WORKSHEET.read_text(encoding="utf-8")
+    s9 = text[text.index("## 9. Signed owner response"):]
+    signed = s9.split("```text\n", 1)[1].split("\n```", 1)[0]
+    clarification = re.search(r"verbatim:\*\* `(.*?)`", s9).group(1)
+    return signed, clarification
+
+
+def gate_ae_kp_genuine_promise():
+    """WP-K1 stage S2 (ADR-0139 s14): KP-P, the one genuine KP record, allocated, published citation-only and then attested,
+    admitted from the KP verified publication only, applied on KP-kernel charts, projected into untimed KP evidence
+    re-derived on every write and checked read under its pin, and explained with its claim states and the N2 disclosure.
+    It fires on PROMISED and MIXED only; not firing claims nothing; the synthetic denial fixture stays synthetic. Each
+    refusing check, weakened alone, admits what it refuses (ADR-0139 s13.1 X1 to X8)."""
+
+    refused, controls, preserved = {}, {}, {}
+    Refusal = (kp_application.KpApplicationError, kp_conditions.KpConditionError, kp_natal.KpProjectionError,
+               StoreError, EvidenceModelError, rule_registry.RegistryError, explanation_boundary.BoundaryError, ValueError)
+
+    def refuses(label, action, reason):
+        try:
+            action()
+        except Refusal as exc:
+            if reason not in str(exc):
+                fail(f"Gate AE: {label} was refused for another reason: {exc}")
+            refused[label] = True
+            return
+        fail(f"Gate AE: not refused: {label}")
+
+    def weakened(label, owner, name, replacement, action):
+        original = owner.__dict__[name] if isinstance(owner, type) and name in owner.__dict__ else getattr(owner, name)
+        setattr(owner, name, replacement)
+        try:
+            outcome = action()
+        except Refusal as exc:
+            fail(f"Gate AE control {label!r} still refused, so the weakened check is not the one that refuses: {exc}")
+        finally:
+            setattr(owner, name, original)
+        if not outcome:
+            fail(f"Gate AE control {label!r} did not admit the violation")
+        controls[label] = True
+
+    def rehashed(item, **changes):
+        changed = dataclasses.replace(item)
+        for name, value in changes.items():
+            object.__setattr__(changed, name, value)
+        return dataclasses.replace(changed, content_hash=hashlib.sha256(rule_registry.canonical(
+            rule_registry.content_record(changed))).hexdigest())
+
+    kp_p, promise, denial = RuleId.from_number(13), RuleId.from_number(11), RuleId.from_number(12)
+    citation_only, published, fixtures = rule_registry.kp_sourced(), rule_registry.kp_verified(), rule_registry.kp_fixtures()
+    first, second = published.lookup(kp_p, 1, KP_P_VARIANT), published.lookup(kp_p, 2, KP_P_VARIANT)
+    at = ChartReference(1, "natal")
+
+    # ---- legitimate: allocation (X2) and the earlier publications unchanged (X6)
+    issued = rule_registry.read_history(rule_registry.DATA_DIR / rule_registry.HISTORY_NAME)
+    _ten, later = adr0132_prefix(issued)
+    if issued.get(13) != (KP_P_KEY, ProducingSystem.KP) or sorted(issued) != list(range(1, 14)) or \
+            sorted(later) != [11, 12, 13] or later_allocation_failures(later, fixtures, citation_only):
+        fail("Gate AE: KP-P is not RUL 13, allocated after RUL 1 to 12 by the governed process")
+    if (rule_registry.PINNED_SNAPSHOT_SHA256, rule_registry.SOURCED_PINNED_SNAPSHOT_SHA256,
+            rule_registry.VERIFIED_PINNED_SNAPSHOT_SHA256, rule_registry.KP_FIXTURE_PINNED_SNAPSHOT_SHA256) != (
+            "ea8d185ff0786e1c2d68b8010b45b9721367e8e55efca49a4c1a4b8402643d0d",
+            "e5a9bfbc87d402391c31d24fcfad7c8b2db96d201e7dad1a15e9ffea175c4f91",
+            "c13512a815788b605534889d861321a139fa19ec5f030684865e36a29a9c0f45",
+            "5f3c6b50c7b589e76a291bae3f607647466ddf6cbe40eda5b5c3d8e37f3fde9f"):
+        fail("Gate AE: an earlier publication's pin moved")
+    preserved["KP-P is RUL 13, after RUL 1 to 12; every earlier publication keeps its pin"] = True
+
+    # ---- legitimate: the two publications and the attestation (X1, X3)
+    source = citation_only.sources()
+    level_1, level_2 = first.certification, second.certification
+    signed, clarification = ae_owner_texts()
+    attestation = published.attestations()
+    if citation_only.rules() != (first,) or len(source) != 1 or source[0].id != "W-KP4" or \
+            source[0].witness_sha256 != W_KP4_SHA256 or not source[0].edition.startswith("edition not stated") or \
+            (first.citation.source, first.citation.locator) != ("W-KP4", KP_P_LOCATOR) or \
+            (level_1.transcription_fidelity, level_1.source_attribution, level_1.applicability_conditions,
+             level_1.measured_performance) != (rule_registry.ClaimState.DECLARED_BY_AUTHOR,
+                                               rule_registry.ClaimState.DECLARED_BY_AUTHOR,
+                                               rule_registry.ClaimState.NOT_ASSESSED, None):
+        fail("Gate AE: the citation-only publication is not KP-P version 1, cited at L4 of W-KP4, claims declared")
+    if (second.condition.kind, dict(second.condition.parameters), second.polarity.value, second.domain.value,
+            second.synthetic) != ("cusp_sublord_signifies", {"cusp": 7, "houses": (2, 7, 11)}, "positive", "jataka", False) or \
+            (level_2.transcription_fidelity, level_2.source_attribution, level_2.applicability_conditions,
+             level_2.measured_performance) != (rule_registry.ClaimState.INDEPENDENTLY_CHECKED,
+                                               rule_registry.ClaimState.INDEPENDENTLY_CHECKED,
+                                               rule_registry.ClaimState.NOT_ASSESSED, None) or \
+            {name: value for name, value in rule_registry.content_record(second).items()
+             if name not in ("version", "certification", "declared_strength")} != \
+            {name: value for name, value in rule_registry.content_record(first).items()
+             if name not in ("version", "certification", "declared_strength")}:
+        fail("Gate AE: KP-P version 2 is not version 1 with checked transcription and attribution, applicability unassessed")
+    if len(attestation) != 1 or (attestation[0].rule, attestation[0].version, attestation[0].variant, attestation[0].decision,
+                                 attestation[0].reviewed, attestation[0].ai_assistance, attestation[0].reviewed_record,
+                                 attestation[0].witness_sha256, attestation[0].locator) != (
+            kp_p, 2, KP_P_VARIANT, "ADR-0139", ("statement", "locator", "condition", "domain", "polarity"), "none",
+            first.content_hash, W_KP4_SHA256, KP_P_LOCATOR) or attestation[0].confirmations != tuple(
+                hashlib.sha256(text.encode("utf-8")).hexdigest() for text in (signed, clarification)):
+        fail("Gate AE: the attestation does not bind KP-P version 2 to version 1, W-KP4 at L4 and the owner's s9 texts")
+    if rule_registry.KP_ADMITTED_RECORDS != {(13, 2, KP_P_VARIANT, second.content_hash)}:
+        fail("Gate AE: the admitted list is not exactly KP-P version 2")
+    preserved["the citation-only and attested publications, and the attestation, are KP-P's, bound to the owner's s9 texts"] = True
+
+    # ---- legitimate: the battery (X5): KP-P fires exactly on PROMISED and MIXED
+    census, examples = {}, {}
+    for _key, when in sorted(AB_BIRTHS.items()):
+        chart = kp_application.KpSyntheticChart(_ad_origin(when), DataClass.SYNTHETIC)
+        facts = chart.chart()
+        judgment = kp_significators.judge_marriage(facts)
+        holds_promise, _holds_denial, _sub_lord, _signified = _ad_independent(facts)
+        record = kp_application.apply_kp_verified(chart, kp_p, 2).records[0]
+        fixture_record = kp_application.apply_kp_rule(chart, promise, 1).records[0]
+        if record.fired is not (judgment.verdict in ("PROMISED", "MIXED")) or record.fired is not holds_promise or \
+                record.evaluations != fixture_record.evaluations or \
+                record.claims != kp_application.claims_of(second) or kp_application.verify(record, chart) != second:
+            fail(f"Gate AE: KP-P on {when} does not fire exactly on PROMISED and MIXED, with the certified facts")
+        census[judgment.verdict] = census.get(judgment.verdict, 0) + 1
+        examples.setdefault(judgment.verdict, when)
+    fired = census.get("PROMISED", 0) + census.get("MIXED", 0)
+    if sorted(census) != ["DENIED", "MIXED", "PROMISED", "UNDETERMINED"]:
+        fail(f"Gate AE: the battery does not exhibit every verdict: {census}")
+    preserved["144 KP-kernel charts: KP-P fires exactly on PROMISED and MIXED, with RUL 11's certified evaluation"] = True
+
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as folder:
+        store = EvidenceStore(Path(folder) / "evidence.sqlite", natal_verifier=natal.verify_natal_item,
+                              kp_verifier=kp_natal.verify_kp_item)
+        store.register_rule(published.rule_version(kp_p, 2, KP_P_VARIANT))
+        for item in fixtures.rules():
+            store.register_rule(fixtures.rule_version(item.rule, 1, item.variant))
+        owners, stored = {}, {}
+        for verdict in ("PROMISED", "MIXED", "DENIED", "UNDETERMINED"):
+            owners[verdict] = store.entities.persist(_z_person(_z_chart("natal", examples[verdict])))
+            chart = kp_natal.kernel_chart(kp_natal.entity_chart(store, owners[verdict], at))
+            record = kp_application.apply_kp_verified(chart, kp_p, 2).records[0]
+            if record.fired:
+                stored[verdict] = kp_natal.project_kp(store, record, chart, owners[verdict], at)
+        mixed_chart = kp_natal.kernel_chart(kp_natal.entity_chart(store, owners["MIXED"], at))
+        denial_item = kp_natal.project_kp(store, kp_application.apply_kp_rule(mixed_chart, denial, 1).records[0],
+                                          mixed_chart, owners["MIXED"], at)
+
+        # ---- legitimate: KP-P evidence, re-derived under its pin on write and checked read (X5; the safeguard)
+        if sorted(stored) != ["MIXED", "PROMISED"]:
+            fail(f"Gate AE: KP-P evidence is not exactly the PROMISED and MIXED charts': {sorted(stored)}")
+        for verdict, evidence_id in sorted(stored.items()):
+            item = store.load(evidence_id)
+            version = store.rule_version(item.rule)
+            if item != kp_natal.expected_kp_item(owners[verdict], at, kp_natal.entity_chart(store, owners[verdict], at),
+                                                 item.rule) or item.rule.rule != kp_p or \
+                    item.timing != UntimedNatal(basis=UntimedBasis.KP_CUSP_SIGNIFICATION) or \
+                    item.polarity is not Polarity.POSITIVE or version.spec.synthetic_reference is not False or \
+                    version.spec.knowledge_snapshot_hash != rule_registry.KP_VERIFIED_PINNED_SNAPSHOT_SHA256 or \
+                    store.reproduce(evidence_id) != provenance_graph.recorded_fields(item):
+                fail(f"Gate AE: the KP-P item for {verdict} is not its chart's verified genuine KP evidence")
+        preserved["KP-P projects only on PROMISED and MIXED, as untimed KP evidence under the KP verified pin"] = True
+        relation = store.classify(stored["MIXED"], denial_item)
+        if relation.conflicting or relation.dependency is DependencyClass.INDEPENDENT:
+            fail("Gate AE: MIXED's KP-P item and the synthetic denial fixture's item are netted or called independent")
+        preserved["on MIXED, KP-P and the synthetic denial fixture are neither conflicting nor independent"] = True
+
+        # ---- legitimate: explanation (N2; synthetic negatives never genuine denial evidence)
+        lines = explanation_boundary.render(_candidate((stored["PROMISED"], denial_item), [
+            {"kind": "rule_statement", "evidence": stored["PROMISED"].value},
+            {"kind": "rule_citation", "evidence": stored["PROMISED"].value},
+            {"kind": "claim_states", "evidence": stored["PROMISED"].value},
+            {"kind": "timing", "evidence": stored["PROMISED"].value},
+            {"kind": "claim_states", "evidence": denial_item.value}]), store)
+        expected_lines = (
+            f"{kp_p} v2 ({KP_P_VARIANT}): {second.statement}",
+            f"{kp_p} v2 ({KP_P_VARIANT}) is cited to W-KP4, {KP_P_LOCATOR} ({source[0].work}, {source[0].edition}; "
+            f"witness SHA-256 {W_KP4_SHA256}).",
+            f"{kp_p} v2 ({KP_P_VARIANT}) claims: transcription fidelity independently checked; source attribution "
+            f"independently checked; applicability not assessed; measured performance none. Independently checked by a "
+            f"human review attestation by {attestation[0].verifier} (ADR-0139), with no transcription. "
+            f"{explanation_boundary.KP_INFERENCE_TEXT}",
+            f"{stored['PROMISED'].value} {explanation_boundary.KP_UNTIMED_TEXT}",
+            f"{denial} v1 (base) claims: transcription fidelity not assessed; source attribution not assessed; "
+            f"applicability not assessed; measured performance none. It is a synthetic fixture rule with no interpretive "
+            f"meaning.")
+        if lines != expected_lines or any("denied" in line.lower() for line in lines):
+            fail(f"Gate AE: KP-P does not render from its publication with its claims and N2, or the denial fixture is "
+                 f"not shown as synthetic: {lines}")
+        layered = explanation_boundary.render_layers(_candidate((stored["PROMISED"],), [
+            {"kind": "rule_statement", "evidence": stored["PROMISED"].value},
+            {"kind": "claim_states", "evidence": stored["PROMISED"].value}]), store)
+        if layered[-1] != (explanation_boundary.Layer.LIMITATION.value, explanation_boundary.NON_PREDICTION_TEXT):
+            fail("Gate AE: a KP-P explanation does not end with the non-prediction limitation")
+        preserved["KP-P renders with its citation, claim states, attestation and N2; the denial fixture stays synthetic"] = True
+
+        # ---- refusals: admission and application (X4, X5)
+        chart = kp_natal.kernel_chart(kp_natal.entity_chart(store, owners["MIXED"], at))
+        refuses("KP-P version 1 through the verified entry point", lambda: kp_application.apply_kp_verified(
+            chart, kp_p, 1), "carries exactly the admitted KP variants")
+        repinned_registry = rule_registry.RuleRegistry((second,), citation_only.snapshot_sha256)
+        refuses("KP-P version 2 under the citation-only pin", lambda: kp_application.apply_kp_verified_from(
+            chart, repinned_registry, kp_p, 2), "only from the KP verified publication")
+        flipped = rehashed(second, polarity=Polarity.NEGATIVE)
+        flipped_registry = rule_registry.RuleRegistry((flipped,), rule_registry.KP_VERIFIED_PINNED_SNAPSHOT_SHA256)
+        refuses("a substituted KP-P rehashed to match itself, under the KP verified pin", lambda:
+                kp_application.apply_kp_verified_from(chart, flipped_registry, kp_p, 2),
+                "is not the genuine KP record ADR-0139 admits")
+        tampered = dataclasses.replace(second)
+        object.__setattr__(tampered, "statement", "A statement changed after publication.")
+        tampered_registry = rule_registry.RuleRegistry((tampered,), rule_registry.KP_VERIFIED_PINNED_SNAPSHOT_SHA256)
+        refuses("KP-P changed after publication, its hash kept", lambda: kp_application.apply_kp_verified_from(
+            chart, tampered_registry, kp_p, 2), "does not match its content hash")
+        extra_registry = rule_registry.RuleRegistry(
+            (second, rehashed(second, variant="extra", known_variants=(KP_P_VARIANT, "extra"))),
+            rule_registry.KP_VERIFIED_PINNED_SNAPSHOT_SHA256)
+        refuses("a registry adding a variant to KP-P", lambda: kp_application.apply_kp_verified_from(
+            chart, extra_registry, kp_p, 2), "carries exactly the admitted KP variants")
+        refuses("KP-P through the KP fixture entry point", lambda: kp_application.apply_kp_rule(chart, kp_p, 2),
+                "not published by the KP fixture publication")
+        record = kp_application.apply_kp_verified(chart, kp_p, 2).records[0]
+        other = kp_application.KpSyntheticChart(_ad_origin(examples["PROMISED"]), DataClass.SYNTHETIC)
+        refuses("a KP-P record verified against another chart", lambda: kp_application.verify(record, other),
+                "not produced from this chart")
+        draft = dataclasses.replace(record, claims=(("transcription_fidelity", "declared_by_author"),) + record.claims[1:],
+                                    record_sha256="")
+        rehashed_record = dataclasses.replace(draft, record_sha256=kp_application.record_hash(draft))
+        refuses("a KP-P record with rehashed claim states", lambda: kp_application.verify(rehashed_record, chart),
+                "does not match the published rule")
+        quiet_chart = kp_natal.kernel_chart(kp_natal.entity_chart(store, owners["DENIED"], at))
+        quiet = kp_application.apply_kp_verified(quiet_chart, kp_p, 2).records[0]
+        refuses("an unfired KP-P record projected", lambda: kp_natal.project_kp(store, quiet, quiet_chart,
+                                                                               owners["DENIED"], at), "did not fire")
+
+        # ---- refusals: publications, locator and attestation (X1, X3)
+        refuses("KP-P version 1 as a rule version in evidence", lambda: published.rule_version(kp_p, 1, KP_P_VARIANT),
+                "published for citation")
+        def forged_kp_sourced():
+            """The citation-only publication authored with KP-P's group replaced by the denial group, loaded by
+            kp_sourced() from a separate directory under its own pin, as the authoring process would publish it."""
+
+            authored = json.loads(json.dumps(author_rule_registry.kp_sourced(rule_registry.DATA_DIR)))
+            variant = authored["rules"][0]["versions"][0]["variants"][0]
+            variant.update(condition={"kind": "cusp_sublord_signifies", "parameters": {"cusp": 7, "houses": [1, 6, 10, 12]}},
+                           polarity="negative")
+            history = json.loads((rule_registry.DATA_DIR / rule_registry.HISTORY_NAME).read_bytes())
+            snapshot = author_rule_registry.publish({"rules": authored["rules"]}, history, authored["sources"], [])
+            saved = (rule_registry.DATA_DIR, rule_registry.KP_SOURCED_PINNED_SNAPSHOT_SHA256)
+            with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as place:
+                directory = Path(place)
+                (directory / author_rule_registry.KP_SOURCED_SNAPSHOT_NAME).write_bytes(snapshot)
+                (directory / rule_registry.KP_SOURCED_MANIFEST_NAME).write_bytes(author_rule_registry.manifest(
+                    snapshot, author_rule_registry.KP_SOURCED_SNAPSHOT_NAME))
+                (directory / rule_registry.HISTORY_NAME).write_bytes(author_rule_registry.pretty(history))
+                rule_registry.DATA_DIR = directory
+                rule_registry.KP_SOURCED_PINNED_SNAPSHOT_SHA256 = hashlib.sha256(snapshot).hexdigest()
+                try:
+                    return rule_registry.kp_sourced()
+                finally:
+                    rule_registry.DATA_DIR, rule_registry.KP_SOURCED_PINNED_SNAPSHOT_SHA256 = saved
+
+        refuses("a KP citation-only publication authoring the denial group", forged_kp_sourced,
+                "KP-D and every other KP group stay deferred")
+        other_witness = KP_P_LOCATOR.replace("W-KP4;", "W-KP3;", 1)
+        refuses("a KP locator naming another witness than its source", lambda: rule_registry.require_locator(
+            "kp", other_witness, "W-KP4"), "names its record's own source")
+        unadmitted = rehashed(second, declared_strength="a declared strength changed after admission")
+        refuses("a KP verified publication whose version 2 is not the admitted record", lambda:
+                rule_registry.require_kp_verified_history(rule_registry.RuleRegistry(
+                    (first, unadmitted), rule_registry.KP_VERIFIED_PINNED_SNAPSHOT_SHA256), citation_only),
+                "not exactly those ADR-0139 admits")
+        refuses("a KP attestation under the Parashari decision", lambda: dataclasses.replace(
+            attestation[0], decision="ADR-0136"), "reviews exactly")
+        refuses("a KP attestation made with AI assistance", lambda: dataclasses.replace(
+            attestation[0], ai_assistance="assisted"), "without AI assistance")
+        kp_file = (rule_registry.DATA_DIR / rule_registry.KP_ATTESTATIONS_NAME).read_bytes()
+        altered = kp_file.replace(b"Signature: Prashant Kumar", b"Signature: P. Kumar", 1)
+
+        def altered_attestations():
+            with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as place:
+                path = Path(place) / rule_registry.KP_ATTESTATIONS_NAME
+                path.write_bytes(altered)
+                return rule_registry.load_attestations(path, hashlib.sha256(altered).hexdigest(),
+                                                       rule_registry.KP_ATTESTATION_DECISION)
+
+        refuses("a KP confirmation whose text no longer matches its SHA-256", altered_attestations,
+                "its SHA-256 is not that of its text")
+        mixed_decisions = json.loads(kp_file)
+        mixed_decisions["attestations"][0].update(decision="ADR-0136", reviewed=list(rule_registry.ATTESTED_ASPECTS))
+        mixed_raw = author_rule_registry.pretty(mixed_decisions)
+
+        def mixed_attestations():
+            with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as place:
+                path = Path(place) / rule_registry.KP_ATTESTATIONS_NAME
+                path.write_bytes(mixed_raw)
+                return rule_registry.load_attestations(path, hashlib.sha256(mixed_raw).hexdigest(),
+                                                       rule_registry.KP_ATTESTATION_DECISION)
+
+        refuses("a KP attestation file holding an attestation under another decision", mixed_attestations,
+                "every attestation in this file is made under")
+        refuses("KP-P changed after publication, as a rule version", lambda: tampered_registry.rule_version(
+            kp_p, 2, KP_P_VARIANT), "is not the KP verified publication's record")
+        refuses("the KP attestation file read under the Parashari decision", lambda: rule_registry.load_attestations(
+            rule_registry.DATA_DIR / rule_registry.KP_ATTESTATIONS_NAME, rule_registry.KP_ATTESTATIONS_SHA256),
+            "not an attestation file of this schema")
+
+        # ---- refusals: evidence (the safeguard: recomputed under its pin on every write and checked read)
+        projected = store.load(stored["PROMISED"])
+        window = TimingContext(kind=TimingKind.WINDOW, label="a synthetic window", start="2010-01-01", end="2011-01-01")
+        dated = dataclasses.replace(projected, timing=window, provenance=PROVENANCE)
+        refuses("a dated KP-P item under substituted provenance, persisted", lambda: store.persist(dated),
+                "is a KP identity")
+        moved = dataclasses.replace(projected, chart_context=dataclasses.replace(projected.chart_context, houses=(7,)))
+        refuses("a KP-P item with a forged fact, persisted", lambda: store.persist(moved),
+                "not its chart's certified KP evidence")
+        plain = EvidenceStore(Path(folder) / "evidence.sqlite")
+        refuses("a KP-P item read by a store without the KP verifier", lambda: plain.load(stored["PROMISED"]),
+                "holding the KP verifier")
+        plain.close()
+        registered = store.rule_version(projected.rule)
+        repinned = dataclasses.replace(registered, spec=dataclasses.replace(registered.spec,
+                                                                            knowledge_snapshot_hash="0" * 64))
+        repinned_store = kp_natal.kp_store(Path(folder) / "repinned.sqlite")
+        repinned_store.entities.persist(_z_person(_z_chart("natal", examples["PROMISED"])))
+        repinned_store._db.execute("INSERT INTO registered_rule_versions (rule_id, version, variant, payload) VALUES "
+                                   "(?, ?, ?, ?)", (kp_p.value, 2, KP_P_VARIANT, json.dumps(
+                                       evidence_store_kp.rule_to_record(repinned), sort_keys=True, separators=(",", ":"))))
+        repinned_id = _ab_plant(repinned_store, EvidenceId.from_number(70), projected, repinned)
+        refuses("a KP-P row registered under another pin, read", lambda: repinned_store.load(repinned_id),
+                "read only under the KP verified publication's pin")
+        dated_id = _ab_plant(store, EvidenceId.from_number(9_000_000_013), dated, registered)
+        refuses("a dated KP-P row written with its graph past persist, read", lambda: store.load(dated_id),
+                "is a KP identity")
+        refuses("a KP-P statement rendered outside render()", lambda: explanation_boundary.render_segment(
+            explanation_boundary.Segment(kind=explanation_boundary.SegmentKind.RULE_STATEMENT, evidence=stored["PROMISED"]),
+            projected, None), "rendered only through render()")
+        refuses("a KP-P statement without its claim states", lambda: explanation_boundary.render(_candidate(
+            (stored["PROMISED"],), [{"kind": "rule_statement", "evidence": stored["PROMISED"].value}]), store),
+            "only with a claim_states segment")
+
+        # ---- controls: each refusing check, weakened alone
+        weakened("a substituted KP-P applies without require_kp_admitted_record", kp_application,
+                 "require_kp_admitted_record", lambda item: None,
+                 lambda: kp_application.apply_kp_verified_from(chart, flipped_registry, kp_p, 2).records[0]
+                 .declared_polarity == "negative")
+        weakened("KP-P under the citation-only pin applies without require_kp_verified_publication", kp_application,
+                 "require_kp_verified_publication", lambda registry: None,
+                 lambda: bool(kp_application.apply_kp_verified_from(chart, repinned_registry, kp_p, 2).records))
+        weakened("an added variant applies without require_complete_kp_admission", kp_application,
+                 "require_complete_kp_admission", lambda rule, version, supplied: (KP_P_VARIANT,),
+                 lambda: bool(kp_application.apply_kp_verified_from(chart, extra_registry, kp_p, 2).records))
+        weakened("the denial group loads as a KP genuine publication without require_kp_genuine", rule_registry,
+                 "require_kp_genuine", lambda registry: None,
+                 lambda: forged_kp_sourced().rules()[0].polarity is Polarity.NEGATIVE)
+        weakened("KP-P changed after publication is a rule version without require_kp_verified_record", rule_registry,
+                 "require_kp_verified_record", lambda item: None,
+                 lambda: tampered_registry.rule_version(kp_p, 2, KP_P_VARIANT).spec.synthetic_reference is False)
+        weakened("another witness's locator passes without require_kp_witness", rule_registry, "require_kp_witness",
+                 lambda source, locator: None,
+                 lambda: rule_registry.require_locator("kp", other_witness, "W-KP4") is None)
+        weakened("a KP-P row under another pin is read without _require_kp_verified_pin", EvidenceStore,
+                 "_require_kp_verified_pin", staticmethod(lambda item, rule: None),
+                 lambda: repinned_store.load(repinned_id) == projected)
+        weakened("a dated KP-P row is read without _require_kp_identity_untimed", EvidenceStore,
+                 "_require_kp_identity_untimed", staticmethod(lambda item: None),
+                 lambda: store.load(dated_id) == dated)
+        repinned_store.close()
+        store.close()
+    return {"classification": "negative_control", "refusals_verified": len(refused),
+            "legitimate_reads_preserved": len(preserved), "controls_rejected": len(controls),
+            "refused": sorted(refused), "preserved": sorted(preserved), "controls": sorted(controls),
+            "verdicts_exhibited": dict(sorted(census.items())), "kp_p_fired": fired}
 
 
 def main():
@@ -5987,6 +6370,7 @@ def main():
         "AB_verified_rule_evidence": gate_ab_verified_rule_evidence(),
         "AC_explanation_boundary_verified": gate_ac_explanation_boundary_verified(),
         "AD_kp_second_system": gate_ad_kp_second_system(),
+        "AE_kp_genuine_promise": gate_ae_kp_genuine_promise(),
     }
     report = {
         "schema": "evidence_foundations_v1_certification",

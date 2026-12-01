@@ -11,7 +11,9 @@ must fire. A rule that does not fire is not evidence of its opposite, and no ite
 - project_kp() turns one verified, fired KP application record into evidence, only if the record's chart is the entity
   chart's recorded birth input: a substituted chart is refused.
 
-The timing is always UntimedNatal(KP_CUSP_SIGNIFICATION). Stage S1 projects only the synthetic KP fixture rules. This
+The timing is always UntimedNatal(KP_CUSP_SIGNIFICATION). It projects the synthetic KP fixture rules (stage S1) and KP-P,
+the admitted genuine KP record, from the KP verified publication its rule version resolves to (stage S2, ADR-0139 s14.2),
+each admitted by the checks of the publication its pin names. This
 module imports nothing from engine.parashari, engine.interpretation or engine.projection.natal (ADR-0139 K7). Nothing here
 predicts, scores or computes confidence, and every chart is synthetic.
 """
@@ -63,15 +65,15 @@ def fact_text(evaluation: KpEvaluation) -> str:
 
 def expected_kp_item(entity: EntityId, chart: ChartReference, candidate: ChartCandidate,
                      rule: RuleReference) -> EvidenceItem:
-    """The one untimed KP item the KP kernel and the published KP fixture rule give for this chart."""
+    """The one untimed KP item the KP kernel and the authoritative published KP rule give for this chart."""
 
     registry = rule_registry.for_evidence(rule.rule, rule.version, rule.variant)
     try:
         published = registry.lookup(rule.rule, rule.version, rule.variant)
         version = registry.rule_version(rule.rule, rule.version, rule.variant)
-        application.admit(published, registry)
+        application.admit_published(published, registry)
     except (rule_registry.RegistryError, application.KpApplicationError) as exc:
-        raise KpProjectionError(f"{rule.rule} v{rule.version} {rule.variant!r} is not a published KP fixture rule: "
+        raise KpProjectionError(f"{rule.rule} v{rule.version} {rule.variant!r} is not a published, admitted KP rule: "
                                 f"{exc}") from exc
     try:
         facts = kernel_chart(candidate).chart()

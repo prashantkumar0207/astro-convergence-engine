@@ -84,3 +84,28 @@ def test_only_kp_fixture_identities_are_restricted_to_untimed_kp_evidence():
     """CEO HOLD H2 on PR #75: decided by the rule identity, so the pinned fixtures keep their dated evidence."""
 
     assert [number for number in range(1, 13) if rule_registry.kp_fixture_identity(RuleId.from_number(number))] == [11, 12]
+
+
+def test_kp_p_is_rul_13_admitted_from_the_kp_verified_publication_only():
+    """ADR-0139 s14 (stage S2): KP-P version 2 is the one admitted genuine KP record; version 1 never enters evidence."""
+
+    verified = rule_registry.kp_verified()
+    kp_p = RuleId.from_number(13)
+    assert rule_registry.for_evidence(kp_p, 2, "kp-reader-iv") is verified
+    assert verified.rule_version(kp_p, 2, "kp-reader-iv").spec.synthetic_reference is False
+    with pytest.raises(rule_registry.RegistryError, match="published for citation"):
+        verified.rule_version(kp_p, 1, "kp-reader-iv")
+
+
+def test_kp_p_fires_on_promised_and_mixed_only():
+    chart = application.KpSyntheticChart(application.KpOrigin("2021-01-28T05:40:00", "UTC", 13.0827, 80.2707),
+                                         DataClass.SYNTHETIC)
+    record = application.apply_kp_verified(chart, RuleId.from_number(13), 2).records[0]
+    verdict = significators.judge_marriage(chart.chart()).verdict
+    assert record.fired is (verdict in ("PROMISED", "MIXED"))
+
+
+def test_gate_ae_passes_with_its_refusals_and_controls():
+    result = certifier.gate_ae_kp_genuine_promise()
+    assert (result["refusals_verified"], result["legitimate_reads_preserved"], result["controls_rejected"]) == (26, 6, 8)
+    assert sorted(result["verdicts_exhibited"]) == ["DENIED", "MIXED", "PROMISED", "UNDETERMINED"]

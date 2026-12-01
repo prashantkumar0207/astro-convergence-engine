@@ -73,6 +73,10 @@ ABSTENTION_TEXT = "No answer is given."
 UNTIMED_TEXT = "states no period: it is an untimed natal placement."
 #: The timing sentence of an untimed KP item (ADR-0139 KD5). It states no date or window.
 KP_UNTIMED_TEXT = "states no period: it is an untimed natal KP cusp signification."
+#: The disclosure every genuine KP rule's claim states carry (ADR-0139 s14.2; N2): what is ACE's, and what is never claimed.
+KP_INFERENCE_TEXT = ("Its signification uses ACE's aspect convention (N2), an ACE-defined inference disclosed and not "
+                     "independently checked; its applicability is not assessed, and where it does not fire it claims "
+                     "nothing, no denial included.")
 CHART_FIELDS = ("varga", "planets", "houses", "signs", "significators")
 UNCERTAINTY_FIELDS = CONFIDENCE_COMPONENTS + ("historical_performance",)
 #: Each kind's keys, exactly. Nothing else may appear in a segment.
@@ -272,6 +276,8 @@ def _claims(published: rule_registry.RegistryRule) -> str:
     if attested:
         sentence += (f" Independently checked by a {attested[0].method.replace('_', ' ')} by {attested[0].verifier} "
                      f"({attested[0].decision}), with no transcription.")
+    if published.school.value == "kp":
+        sentence += f" {KP_INFERENCE_TEXT}"
     return sentence
 
 
@@ -368,5 +374,5 @@ def render_layers(candidate, store: EvidenceStore, registry: rule_registry.RuleR
 
 
 __all__ = ["ABSTENTION_TEXT", "EXPLANATION_SCHEMA", "BoundaryError", "Explanation", "Segment", "SegmentKind", "admit",
-           "parse", "render", "render_segment", "Layer", "LAYER_OF", "NON_PREDICTION_TEXT", "layer_of", "render_layers",
+           "parse", "render", "render_segment", "KP_INFERENCE_TEXT", "Layer", "LAYER_OF", "NON_PREDICTION_TEXT", "layer_of", "render_layers",
            "require_claims_disclosed", "require_unsubstituted", "require_admitted_path", "RULE_KINDS"]

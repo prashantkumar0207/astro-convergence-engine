@@ -82,6 +82,23 @@ KP_FIXTURE_PINNED_SNAPSHOT_SHA256 = "5f3c6b50c7b589e76a291bae3f607647466ddf6cbe4
 KP_FIXTURE_MANIFEST_NAME = "KP_FIXTURE_MANIFEST.json"
 #: The KP condition KP_SIGNIFICATOR_V1 certifies: the 7th cusp, and exactly one of its two groups (ADR-0139 KD2).
 KP_CERTIFIED_CONDITIONS = frozenset({(7, (2, 7, 11)), (7, (1, 6, 10, 12))})
+#: The one condition a genuine KP rule may carry in stage S2: KP-P, the promise group (ADR-0139 s12, s14). KP-D is deferred.
+KP_GENUINE_CONDITIONS = frozenset({(7, (2, 7, 11))})
+#: The KP citation-only publication (ADR-0139 s14.2): KP-P version 1, claims declared by the author.
+KP_SOURCED_PINNED_SNAPSHOT_SHA256 = "8ff67554e580a2d28e1af31c64e629568fc67381a95c519e54b7f696e069ada9"
+KP_SOURCED_MANIFEST_NAME = "KP_SOURCED_MANIFEST.json"
+#: The KP verified publication: KP-P version 1 byte for byte, and version 2, attested (ADR-0139 s14.2).
+KP_VERIFIED_PINNED_SNAPSHOT_SHA256 = "b215d0e277d0b824cd47dee9b0a3f60eb221ad7a957e4cb9ae914d241650052f"
+KP_VERIFIED_MANIFEST_NAME = "KP_VERIFIED_MANIFEST.json"
+#: The KP human-review attestation file, separately pinned, under ADR-0139 (the owner's s9 response).
+KP_ATTESTATIONS_NAME = "kp_attestations.json"
+KP_ATTESTATIONS_SHA256 = "c31deffad78a42439e1712e13797c9e0d746784cec85f9c80b460fc8aa515d01"
+KP_ATTESTATION_DECISION = "ADR-0139"
+#: What the owner reviewed for KP-P (docs/KP_VERIFICATION_WORKSHEET.md s4.2): no machine reading or edition differences.
+KP_ATTESTED_ASPECTS = ("statement", "locator", "condition", "domain", "polarity")
+#: ADR-0139 s14.2: the only genuine KP record that may become a rule version in evidence, as (RUL number, version,
+#: variant, content hash) under the KP verified pin.
+KP_ADMITTED_RECORDS = frozenset({(13, 2, "kp-reader-iv", "2f425b74eabf5332dda72ff7438a7989a4afbe0a7dd21ac444b02ae4c8820be9")})
 #: ADR-0136 s9.3 D2: the only genuine records that may become rule versions in evidence, as (RUL number, version,
 #: variant, content hash) under the verified pin.
 EVIDENCE_ADMITTED_RECORDS = frozenset({
@@ -359,11 +376,12 @@ class Attestation:
             raise RegistryError("an attestation names a rule version")
         for name in ("variant", "verifier", "source", "locator"):
             _text(f"attestation {name}", self.__getattribute__(name))
-        if self.method != ATTESTATION_METHOD or self.decision != ATTESTATION_DECISION:
-            raise RegistryError(f"an attestation is a {ATTESTATION_METHOD} under {ATTESTATION_DECISION}")
+        if self.method != ATTESTATION_METHOD or self.decision not in ASPECTS_BY_DECISION:
+            raise RegistryError(f"an attestation is a {ATTESTATION_METHOD} under {ATTESTATION_DECISION} or "
+                                f"{KP_ATTESTATION_DECISION}")
         require_unassisted(self.ai_assistance)
-        if self.reviewed != ATTESTED_ASPECTS:
-            raise RegistryError(f"an attestation reviews exactly {list(ATTESTED_ASPECTS)}")
+        if self.reviewed != ASPECTS_BY_DECISION[self.decision]:
+            raise RegistryError(f"an attestation reviews exactly {list(ASPECTS_BY_DECISION[self.decision])}")
         for name in ("reviewed_record", "witness_sha256"):
             value = self.__getattribute__(name)
             if not isinstance(value, str) or _SHA256.fullmatch(value) is None:
@@ -371,6 +389,10 @@ class Attestation:
         if not isinstance(self.confirmations, tuple) or not self.confirmations or \
                 any(not isinstance(item, str) or _SHA256.fullmatch(item) is None for item in self.confirmations):
             raise RegistryError("an attestation names the owner's confirmations by SHA-256")
+
+
+#: Each attestation decision and exactly what its reviews cover.
+ASPECTS_BY_DECISION = {ATTESTATION_DECISION: ATTESTED_ASPECTS, KP_ATTESTATION_DECISION: KP_ATTESTED_ASPECTS}
 
 
 def require_unassisted(ai_assistance) -> None:
@@ -399,7 +421,7 @@ def attestation_from_record(data) -> Attestation:
                           "confirmations": tuple(data["confirmations"])})
 
 
-def load_attestations(path: Path, pinned_sha256: str) -> tuple:
+def load_attestations(path: Path, pinned_sha256: str, decision: str = ATTESTATION_DECISION) -> tuple:
     """The pinned attestations: the file's bytes match the pin; every confirmation's SHA-256 is that of its exact text;
     every attestation names all of them. Anything else fails closed."""
 
@@ -414,7 +436,7 @@ def load_attestations(path: Path, pinned_sha256: str) -> tuple:
     except ValueError as exc:
         raise RegistryError(f"the attestations are not valid JSON: {exc}") from exc
     data = _exact("the attestations", data, ("schema", "decision", "confirmations", "attestations"))
-    if data["schema"] != ATTESTATION_SCHEMA or data["decision"] != ATTESTATION_DECISION or \
+    if data["schema"] != ATTESTATION_SCHEMA or data["decision"] != decision or \
             not isinstance(data["confirmations"], list) or not isinstance(data["attestations"], list):
         raise RegistryError("not an attestation file of this schema")
     hashes = []
@@ -423,6 +445,8 @@ def load_attestations(path: Path, pinned_sha256: str) -> tuple:
         require_confirmation(entry)
         hashes.append(entry["sha256"])
     attestations = tuple(attestation_from_record(record) for record in data["attestations"])
+    if any(item.decision != decision for item in attestations):
+        raise RegistryError(f"every attestation in this file is made under {decision}")
     if any(item.confirmations != tuple(hashes) for item in attestations):
         raise RegistryError("every attestation names every one of the owner's recorded confirmations (ADR-0136 s9.1)")
     return attestations
@@ -470,10 +494,18 @@ def _require_authorized(data: dict, sources: tuple) -> None:
     if not listed or listed[0].school.value != data["school"]:
         raise RegistryError("the registry publishes synthetic rules only, unless a rule cites an authorized source of "
                             "its own school (ADR-0120 D1, AC11; ADR-0130)")
-    require_locator(data["school"], citation["locator"] if "locator" in citation else None)
+    require_locator(data["school"], citation["locator"] if "locator" in citation else None, source)
 
 
-def require_locator(school: str, locator) -> None:
+def require_kp_witness(source: str, locator: str) -> None:
+    """A KP locator's witness part names the record's own cited source (ADR-0139 s14.2)."""
+
+    if locator.split(";", 1)[0] != source:
+        raise RegistryError(f"a KP locator names its record's own source, {source!r}, as its witness: {locator!r} "
+                            f"(ADR-0139 s14.2)")
+
+
+def require_locator(school: str, locator, source: str | None = None) -> None:
     """A genuine rule's locator is in its school's format: a KP source's in the six approved parts (KP_LOCATOR_PATTERN;
     ADR-0139 s12), every other school's naming chapter, verse and page (LOCATOR_PATTERN; ADR-0130), unchanged."""
 
@@ -481,6 +513,8 @@ def require_locator(school: str, locator) -> None:
         if not isinstance(locator, str) or KP_LOCATOR_PATTERN.fullmatch(locator) is None:
             raise RegistryError(f"a genuine KP rule's locator names witness; edition; Reader; chapter, heading or question; "
                                 f"printed page; PDF page: {locator!r} (ADR-0139 s12)")
+        if source is not None:
+            require_kp_witness(source, locator)
         return
     if not isinstance(locator, str) or LOCATOR_PATTERN.fullmatch(locator) is None:
         raise RegistryError(f"a genuine rule's locator names chapter, verse and page in its edition: {locator!r} "
@@ -619,8 +653,17 @@ class RuleRegistry:
         publication itself, identified as genuine by its provenance (P4(a)). Everything else is refused."""
 
         identity: RuleId = item.rule
-        if self.snapshot_sha256 != VERIFIED_PINNED_SNAPSHOT_SHA256 or \
-                (identity.number, item.version, item.variant, item.content_hash) not in EVIDENCE_ADMITTED_RECORDS:
+        listed = (identity.number, item.version, item.variant, item.content_hash)
+        if self.snapshot_sha256 == KP_VERIFIED_PINNED_SNAPSHOT_SHA256 and listed in KP_ADMITTED_RECORDS:
+            require_kp_verified_record(item)
+            return RuleVersion(rule=item.rule, version=item.version, spec=RuleSpec(
+                school=item.school, content_hash=item.content_hash, knowledge_snapshot_hash=self.snapshot_sha256,
+                declared_strength=item.declared_strength, variant=item.variant,
+                provenance=RecordProvenance(source="the verified KP sourced publication",
+                                            method="published snapshot; human-review attestation (ADR-0139)",
+                                            schema_version=SOURCED_SNAPSHOT_SCHEMA),
+                data_class=DataClass.SYNTHETIC, synthetic_reference=False))
+        if self.snapshot_sha256 != VERIFIED_PINNED_SNAPSHOT_SHA256 or listed not in EVIDENCE_ADMITTED_RECORDS:
             raise RegistryError(f"{item.rule} version {item.version} variant {item.variant!r} is a genuine rule: "
                                 f"published for citation and never projected into evidence until INTERPRETATION is "
                                 f"entered (ADR-0130)")
@@ -781,6 +824,14 @@ def require_attested(item: RegistryRule, attestation: Attestation, genuine: dict
                             f"record's (ADR-0136 s9.1)")
 
 
+def require_kp_verified_record(item: RegistryRule) -> None:
+    """The record is the KP verified publication's own, field for field (ADR-0139 s14.2)."""
+
+    if item != kp_verified().lookup(item.rule, item.version, item.variant):
+        raise RegistryError(f"{item.rule} version {item.version} variant {item.variant!r} is not the KP verified "
+                            f"publication's record (ADR-0139 s14.2)")
+
+
 def admitted_identity(item: RegistryRule) -> tuple:
     """A record as EVIDENCE_ADMITTED_RECORDS lists it: (RUL number, version, variant, content hash)."""
 
@@ -811,6 +862,37 @@ def require_verified_history(published: RuleRegistry, citation_only: RuleRegistr
 _PINNED: list = []
 _VERIFIED: list = []
 _KP_FIXTURES: list = []
+_KP_VERIFIED: list = []
+
+
+def require_kp_genuine(published: RuleRegistry) -> None:
+    """A KP genuine publication lists its sources and holds genuine KP rules only, each on KP-P's condition: KP-D and any
+    other group stay deferred (ADR-0139 s12, s14.2)."""
+
+    if not published.sources() or not published.rules():
+        raise RegistryError("a KP genuine publication lists its sources and at least one rule")
+    for item in published.rules():
+        parameters = dict(item.condition.parameters)
+        if item.synthetic is not False or item.school is not ProducingSystem.KP or \
+                item.condition.kind != "cusp_sublord_signifies" or item.activation_conditions or \
+                (parameters["cusp"], parameters["houses"]) not in KP_GENUINE_CONDITIONS:
+            raise RegistryError(f"{item.rule} is not a genuine KP rule on KP-P's condition; KP-D and every other KP group "
+                                f"stay deferred (ADR-0139 s12)")
+
+
+def require_kp_verified_history(published: RuleRegistry, citation_only: RuleRegistry) -> None:
+    """The KP verified publication keeps the citation-only one's history: its version-1 records are those exactly, every
+    rule has versions 1 and 2 only, and its version-2 records are exactly the admitted ones (ADR-0139 s14.2)."""
+
+    if tuple(item for item in published.rules() if item.version == 1) != citation_only.rules():
+        raise RegistryError("the KP verified publication's version-1 records are not the citation-only publication's, "
+                            "exactly (ADR-0139 s14.2)")
+    for rule in {item.rule for item in published.rules()}:
+        if published.versions(rule) != (1, 2):
+            raise RegistryError(f"{rule} has versions {published.versions(rule)} in the KP verified publication; it has "
+                                f"versions 1 and 2 only (ADR-0139 s14.2)")
+    if {admitted_identity(item) for item in published.rules() if item.version == 2} != KP_ADMITTED_RECORDS:
+        raise RegistryError("the KP verified publication's version-2 records are not exactly those ADR-0139 admits")
 
 
 def require_kp_fixtures(published: RuleRegistry) -> None:
@@ -867,6 +949,27 @@ def kp_fixtures() -> RuleRegistry:
     return _KP_FIXTURES[0]
 
 
+def kp_sourced() -> RuleRegistry:
+    """The KP citation-only publication (ADR-0139 s14.2). Never the evidence registry."""
+
+    published = load_registry(DATA_DIR, KP_SOURCED_PINNED_SNAPSHOT_SHA256, KP_SOURCED_MANIFEST_NAME)
+    require_kp_genuine(published)
+    return published
+
+
+def kp_verified() -> RuleRegistry:
+    """The KP verified publication, with its attestations and history checked (ADR-0139 s14.2): only its admitted
+    version-2 record reaches evidence, through rule_version()."""
+
+    if not _KP_VERIFIED:
+        attestations = load_attestations(DATA_DIR / KP_ATTESTATIONS_NAME, KP_ATTESTATIONS_SHA256, KP_ATTESTATION_DECISION)
+        published = load_registry(DATA_DIR, KP_VERIFIED_PINNED_SNAPSHOT_SHA256, KP_VERIFIED_MANIFEST_NAME, attestations)
+        require_kp_genuine(published)
+        require_kp_verified_history(published, kp_sourced())
+        _KP_VERIFIED.append(published)
+    return _KP_VERIFIED[0]
+
+
 def publishes(registry: RuleRegistry, rule: RuleId) -> bool:
     return any(item.rule == rule for item in registry.rules())
 
@@ -876,6 +979,20 @@ def kp_fixture_identity(rule: RuleId) -> bool:
     evidence-pinned registry does not (ADR-0139 s9.2). Every version and variant of such an identity is KP evidence."""
 
     return not publishes(pinned(), rule) and publishes(kp_fixtures(), rule)
+
+
+def kp_genuine_identity(rule: RuleId) -> bool:
+    """Whether this RUL identity is a genuine KP rule: the KP citation-only publication publishes it and the
+    evidence-pinned registry does not. Every version and variant of it is KP evidence (ADR-0139 s14.2)."""
+
+    return not publishes(pinned(), rule) and publishes(kp_sourced(), rule)
+
+
+def kp_admitted(rule: RuleId, version: int, variant: str) -> bool:
+    """Whether this rule version is the genuine KP record ADR-0139 admits into evidence."""
+
+    return (rule.number, version, variant) in {(number, published, name)
+                                               for number, published, name, _hash in KP_ADMITTED_RECORDS}
 
 
 def admitted(rule: RuleId, version: int, variant: str) -> bool:
@@ -893,6 +1010,8 @@ def for_evidence(rule: RuleId, version: int, variant: str) -> RuleRegistry:
     synthetic = pinned()
     if admitted(rule, version, variant) and not publishes(synthetic, rule):
         return verified()
+    if kp_admitted(rule, version, variant) and not publishes(synthetic, rule):
+        return kp_verified()
     if kp_fixture_identity(rule):
         return kp_fixtures()
     return synthetic
@@ -908,4 +1027,9 @@ __all__ = ["CONDITION_SCHEMA", "Citation", "ClaimState", "CertificationLevel", "
            "for_evidence", "load_attestations", "publishes", "require_attested", "require_verified_history", "verified",
            "require_confirmation", "require_single_check", "require_unassisted", "require_verified_record",
            "admitted_identity", "admitted", "KP_CERTIFIED_CONDITIONS", "KP_FIXTURE_MANIFEST_NAME",
-           "KP_FIXTURE_PINNED_SNAPSHOT_SHA256", "KP_LOCATOR_PATTERN", "require_locator", "kp_fixture_identity", "kp_fixtures", "require_kp_fixtures"]
+           "KP_FIXTURE_PINNED_SNAPSHOT_SHA256", "KP_LOCATOR_PATTERN", "require_locator", "kp_fixture_identity", "kp_fixtures", "require_kp_fixtures",
+           "KP_GENUINE_CONDITIONS", "KP_SOURCED_PINNED_SNAPSHOT_SHA256", "KP_SOURCED_MANIFEST_NAME",
+           "KP_VERIFIED_PINNED_SNAPSHOT_SHA256", "KP_VERIFIED_MANIFEST_NAME", "KP_ATTESTATIONS_NAME",
+           "KP_ATTESTATIONS_SHA256", "KP_ATTESTATION_DECISION", "KP_ATTESTED_ASPECTS", "KP_ADMITTED_RECORDS",
+           "ASPECTS_BY_DECISION", "require_kp_witness", "require_kp_verified_record", "require_kp_genuine",
+           "require_kp_verified_history", "kp_sourced", "kp_verified", "kp_genuine_identity", "kp_admitted"]
