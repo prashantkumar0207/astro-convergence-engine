@@ -3,10 +3,10 @@ Document status header - keep current on every edit.
 -->
 | Field | Value |
 |---|---|
-| Status | **OPEN. Signed owner approval and source-review declarations recorded in s9; reading-date clarification pending.** S2 activation is authorized by the owner conditional on completed attestation; no genuine KP rule has yet been allocated, published, verified or admitted. KP-D remains deferred (s4.4). |
-| Version | 0.4.1 |
+| Status | **Owner KP-P human-review attestation completed (s4, s5, s9); S2 activation authorized.** Governing acceptance and implementation remain to be recorded in ADR-0139 before rule allocation and activation. No genuine KP rule has yet been allocated, published, verified or admitted. KP-D remains deferred (s4.4). |
+| Version | 0.4.2 |
 | Owner | Project Owner (`ADR-0051` D4) |
-| Last updated | 2026-12-01 (signed owner approval; reading-date clarification pending) |
+| Last updated | 2026-12-01 (owner-confirmed reading date; signed attestation completed) |
 | Review cadence | On each verifier entry, and on any change to a witness, a locator or a proposed record |
 
 # KP human-review worksheet: KP-P, the 7th cusp's sub-lord and the promise group (stage S2)
@@ -108,13 +108,13 @@ which would need its own certification. Nothing here reconciles them.
 |---|---|
 | Verifier's name | Prashant Kumar (owner's signed declaration, s9) |
 | Not Claude, and not any AI system | Human owner; personal review declared (s9) |
-| Date or dates of the reading | Owner's exact entry: `30/1102026`; malformed date, intended calendar date pending confirmation |
+| Date or dates of the reading | 2026-11-30 (30 November 2026, explicitly confirmed by owner in s9) |
 | SHA-256 of each copy read, computed by the verifier | Owner declares personally computed and matched both witness SHA-256 hashes: YES (s9); matched values are those in s2. No separately pasted digest output supplied. |
 | Edition and printing of each witness (from a title page, or "not stated in the copy", s2) | Not stated in either copy (s2; s7 point 10) |
 | Rights basis for ACE's use (s2) | Owner authorizes private reference use, hashes, locators and independently worded rules; no copyrighted source pages or translations in Git, no publisher permission or blanket legal clearance claimed (s7 point 11). |
 | What was read | Owner declares personal reading of L2 (Reader III PDF p.313), L3 (Reader IV PDF p.74), L4 (Reader IV PDF p.125), as specified in the approval prompt (s9). |
 | Any AI assistance during the reading | NO, as expressly declared for the actual source review (s9). AI prepared the worksheet and separately audited sources; this is not a claim that the owner received no AI-generated project context. |
-| Overall | Signed agreement and conditional activation authorization received; date correction required before final attestation acceptance. No predictive accuracy or applicability certification. |
+| Overall | Signed agreement and source-review declarations completed; date explicitly confirmed. Owner's conditional activation authorization is satisfied at the human-review boundary; governed implementation and certification remain pending. No predictive accuracy or applicability certification. |
 | Signature | Prashant Kumar (typed signature supplied by owner, s9) |
 
 ## 6. What activation then needs (stage S2; not done here)
@@ -352,18 +352,22 @@ synthetic negative indications must never be presented as genuine verified denia
 recomputed under its authoritative publication on both writes and checked reads. The prior KP-D deferral and no-denial-from-absence
 decisions remain in force.
 
-**CEO recording note:** the signed response resolves the methodological questions in s7 and s8 and authorizes the bounded S2 implementation
-conditional on completed human verification. The owner has expressly confirmed reading, no AI assistance during the actual source review,
-and personally computing and matching both hashes. These are the owner's declarations, not CEO-observed execution. The exact reading-date
-entry is malformed; 30 November 2026 appears intended, but is not silently substituted. Obtain the owner's confirmation of the date before
-treating the attestation as complete, allocating or publishing KP-P, or activating it. This record does not authorize merge. The earlier
-s7 responses remain historical evidence. Record the final acceptance and activation in ADR-0139 after the date is confirmed, preserving
-the owner's wording and the fixed criteria. No implementation or certification change is made by this worksheet update.
+**Owner's subsequent date clarification (2026-12-01), verbatim:** `**30 November 2026**  confirmed`
+
+**CEO recording note:** the signed response and explicit date clarification resolve the methodological questions in s7 and s8 and complete
+the owner's human-review attestation for bounded KP-P. The original malformed date is retained verbatim above, with the confirmed date
+recorded in s5. The owner has expressly confirmed personal reading, no AI assistance during the actual source review, and personally
+computing and matching both hashes. These are the owner's declarations, not CEO-observed execution. The conditional S2 authorization
+in decision 6 is now effective at the owner-review boundary. Record final acceptance and activation in ADR-0139 before rule allocation
+and implementation, preserving the owner's wording, approved X1–X8 and stated safeguards. This is not a certification PASS for the
+unimplemented S2 capability, nor merge authorization. The earlier s7 responses remain historical evidence. No implementation or
+certification change is made by this worksheet update.
 
 ## Change history
 
 | Version | Date | Change |
 |---|---|---|
+| 0.4.2 | 2026-12-01 | Recorded owner's explicit confirmation of 30 November 2026 as the reading date; completed the human-review attestation record without changing the original signed response. S2 implementation remains pending. |
 | 0.4.1 | 2026-12-01 | Recorded signed owner approval of all seven decisions, source-review declarations and conditional S2 authorization; reading-date clarification pending, no activation. |
 | 0.4.0 | 2026-12-01 | s8: the source comparison s7 asked for (ten passages across nine witnesses, dependencies and variants kept), the aspect convention's support and measured effect, the published-example inventory, gaps, and a recommended bounded KP-P. No attestation filled; nothing activated. |
 | 0.3.1 | 2026-11-30 | Recorded the owner's verbatim partial responses and CEO disposition; no attestation, rule activation or merge authorization inferred. |
