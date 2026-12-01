@@ -3,8 +3,8 @@ Document status header - keep current on every edit.
 -->
 | Field | Value |
 |---|---|
-| Status | OPEN - decision paper. Presents options and labelled recommendations for CONVERGENCE's architecture, semantics, exit criteria and certification plan (`ADR-0141`). **DECIDES NOTHING.** No CONVERGENCE code is authorized by it. Version 2.0.0 answers the CEO's architecture HOLD (H1 to H4) on 1.0.0 (s11). |
-| Version | 2.0.0 |
+| Status | OWNER APPROVAL RECORDED (s12). CEO PASS on v2.0.0 with four owner-approved clarifications; governing acceptance ADR and specification ratification pending before WP-C1 code. The proposal text is retained as history. Only WP-C1 implementation and certification are authorized after the governing record is made. |
+| Version | 2.0.1 |
 | Owner | Project Owner (`ADR-0051` D4) |
 | Last updated | 2026-12-01 |
 | Review cadence | On each owner or CEO decision taken on it |
@@ -309,9 +309,43 @@ exit) get their own fixed criteria, drawn from s8, before code.
 | H4 | Strong convergence promised but unreachable; claims aligned by key and polarity only | Strong convergence defined, proven not produced in V1 (6.4, CE10); alignment by proposition, domain, scope, timing and qualifiers (6.1, CE13); synthetic never genuine (6.2, CE14); birth-data uncertainty orthogonal (6.4, CE7); "could have disagreed" defined without assuming system difference (6.3) |
 | Also | Identity and WP-C1 criteria | The result identity includes the specification, algorithm and graph versions and the exact evidence, graph and publication inputs (s5); W1 to W8 (s9); the mandatory adversarial cases (s8) |
 
+## 12. Owner approval and CEO implementation boundary (2026-12-01)
+
+The CEO issued PASS on DP-043 v2.0.0 at `de9db9abff8194554602eba4503e717fb2c396ab`, subject to the four clarifications below.
+The owner replied verbatim: **"approved"** to the immediately preceding consolidated approval request. This approves the entire
+request, including recording the decisions in GitHub. It is not a longer quotation attributed to the owner.
+
+**Approved scope (the referenced request):**
+1. Decisions C1–C11.
+2. H8 ratification and the amended evidence independence design.
+3. Exit criteria CE1–CE15 and all mandatory adversarial cases.
+4. WP-C1 exit criteria W1–W8.
+5. The four CEO clarifications below.
+6. Implementation and certification of WP-C1.
+
+Preserve all certified calculation lineage and existing evidence history. WP-C2 and WP-C3 remain subject to their respective
+certification checkpoints. No merge, real-data application, prediction or confidence computation is authorized.
+
+**CEO clarifications approved with the above request (control where the proposal differs):**
+
+| Reference | Required clarification |
+|---|---|
+| s4.4 — Legacy evidence | Factor-incomplete rows cannot increase S or I, including when every row is incomplete. Report unavailable factor provenance explicitly. A verified recomputation must not inherit an irrecoverable unknown-factor penalty merely because it links to its historical predecessor. |
+| s3.7–3.8 — Counting | A hitting set describes invalidation of recorded support, not proof that the underlying life-event proposition is false. Choose deterministic tie-breaking for equally optimal sets. |
+| s6.1 — Claim alignment | Keep V1 comparison restricted to compatible untimed natal propositions. Future dated comparisons must consider actual temporal scope, not merely timing class. |
+| s6.3 — Could have disagreed | Absence of a certified opposing rule means disagreement capability has not been established; it does not prove disagreement is impossible. Where no comparable pair exists, report not applicable. |
+
+**Implementation boundary.** Before code, record this owner decision in the next governed ADR, ratify H8 and the independence design
+with the accepted amendments, and reconcile the existing canonical execution-state and handoff records. Fix the WP-C1 design and
+declared gate additions against W1–W8 without relaxing prior certification. Then execute WP-C1 only and return one consolidated
+evidence packet for independent CEO exit audit. No other work package, merge, real-data use, rule allocation or predictive
+capability is authorized by this approval. The proposal text of v2.0.0 is retained unchanged; this section records the decision,
+and the ratified ADR and specifications will be the normative implementation authority.
+
 ## Change history
 
 | Version | Date | Change |
 |---|---|---|
+| 2.0.1 | 2026-12-01 | Recorded the owner's exact approval response, the scope of the approved request, the four CEO clarifications and the WP-C1-only boundary (s12); no implementation. |
 | 2.0.0 | 2026-12-01 | Consolidated revision for the CEO's architecture HOLD (H1 to H4): dependency-set semantics, factor layers and graph version 2, the three figures and the exact pair classes, claim alignment, the amended vocabulary, result identity, CE1 to CE15, W1 to W8 and the adversarial cases. |
 | 1.0.0 | 2026-12-01 | Drafted after allocation (`9a7797d`), under `ADR-0141`. |
