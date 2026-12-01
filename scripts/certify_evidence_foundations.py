@@ -6338,6 +6338,385 @@ def gate_ae_kp_genuine_promise():
             "verdicts_exhibited": dict(sorted(census.items())), "kp_p_fired": fired}
 
 
+import engine.evidence.factor_graph as factor_graph  # noqa: E402
+import engine.evidence.factors as factors_model  # noqa: E402
+import engine.interpretation.conditions as parashari_conditions  # noqa: E402
+
+#: The independent read-set validator's own tables (ADR-0142 W2), written apart from the evaluators: the classical sign
+#: lords, and KP's chain abbreviations.
+AF_SIGN_LORDS = {1: "Mars", 2: "Venus", 3: "Mercury", 4: "Moon", 5: "Sun", 6: "Mercury", 7: "Venus", 8: "Mars",
+                 9: "Jupiter", 10: "Saturn", 11: "Saturn", 12: "Jupiter"}
+AF_KP_ABBREVIATIONS = {"Su": "Sun", "Mo": "Moon", "Ma": "Mars", "Me": "Mercury", "Ju": "Jupiter", "Ve": "Venus",
+                       "Sa": "Saturn", "Ra": "Rahu", "Ke": "Ketu"}
+AF_NINE = ("Sun", "Moon", "Mars", "Mercury", "Jupiter", "Venus", "Saturn", "Rahu", "Ketu")
+
+
+def af_parashari_reads(condition, chart) -> set:
+    """What a Parashari condition reads, by the validator's own reading of the rule (W2): the Lagna's sign, and the
+    graha the condition names, or the lord of the house it names, found from the validator's own sign-lord table."""
+
+    parameters = dict(condition.parameters)
+    if condition.kind == "house_lord_in_house":
+        sign = (chart.ascendant_sign + parameters["lord_of"] - 2) % 12 + 1
+        return {("ascendant_sign", "Lagna"), ("sidereal_position", AF_SIGN_LORDS[sign])}
+    if condition.kind == "planet_in_house":
+        return {("ascendant_sign", "Lagna"), ("sidereal_position", parameters["planet"])}
+    return {("sidereal_position", parameters["planet"])}
+
+
+def af_kp_reads(chart) -> set:
+    """What KP_SIGNIFICATOR_V1 reads, by the validator's own reading of ADR-0078 (W2): every house's occupants and owner
+    (all twelve cusps and the nine grahas' positions), the sub-lord's star lord and the node candidates (positions
+    again), and the 7th cusp's sub-lord's motion."""
+
+    sub_lord = AF_KP_ABBREVIATIONS[chart.cusps[6].chain.sub_lord]
+    return {("placidus_cusp", str(number)) for number in range(1, 13)} | \
+        {("sidereal_position", graha) for graha in AF_NINE} | {("motion", sub_lord)}
+
+
+def af_perturb_parashari(chart, graha):
+    """The chart with one graha moved by a sign, everywhere the chart records it."""
+
+    def shift(value):
+        return value % 12 + 1
+
+    placements = tuple(dataclasses.replace(item, sign=shift(item.sign), house=shift(item.house)) if item.graha == graha
+                       else item for item in chart.placements)
+    lordships = tuple(dataclasses.replace(item, lord_sign=shift(item.lord_sign), lord_house=shift(item.lord_house))
+                      if item.lord == graha else item for item in chart.lordships)
+    return dataclasses.replace(chart, placements=placements, lordships=lordships)
+
+
+def af_perturb_kp(chart, name, motion_only):
+    """The chart with one body changed: its motion reversed, or (an outer body) moved half a circle."""
+
+    def change(body):
+        if body.name != name:
+            return body
+        if motion_only:
+            return dataclasses.replace(body, speed_longitude=-body.speed_longitude, retrograde=not body.retrograde)
+        return dataclasses.replace(body, longitude=(body.longitude + 180.0) % 360.0, chain=chart.cusps[0].chain)
+
+    return dataclasses.replace(chart, bodies=tuple(change(body) for body in chart.bodies))
+
+
+def af_read_set_failures(when, parashari_rules, kp_rules, parashari_read=None, kp_read=None) -> list:
+    """Every disagreement, on one synthetic chart, between each evaluator's read-set and the independent validator, and
+    every factor outside a read-set whose perturbation changes an evaluation (W2). Empty when complete and exact."""
+
+    parashari_read = parashari_read or parashari_conditions.read_set
+    kp_read = kp_read or kp_conditions.read_set
+    failures = []
+    chart = natal.kernel_chart(_z_chart("natal", when)).chart()
+    for item in parashari_rules:
+        for condition in (item.condition, *item.activation_conditions):
+            produced = set(parashari_read(condition, chart))
+            if produced != af_parashari_reads(condition, chart):
+                failures.append(f"{when} {item.rule} v{item.version}: Parashari read-set {sorted(produced)}")
+            evaluation = parashari_conditions.evaluate(condition, chart)
+            for graha in AF_NINE:
+                if ("sidereal_position", graha) not in produced and \
+                        parashari_conditions.evaluate(condition, af_perturb_parashari(chart, graha)) != evaluation:
+                    failures.append(f"{when} {item.rule}: {graha} is outside the read-set but changes the evaluation")
+    kp_chart_value = kp_application.KpSyntheticChart(_ad_origin(when), DataClass.SYNTHETIC).chart()
+    for item in kp_rules:
+        produced = set(kp_read(item.condition, kp_chart_value))
+        if produced != af_kp_reads(kp_chart_value):
+            failures.append(f"{when} {item.rule} v{item.version}: KP read-set differs from the validator's")
+        evaluation = kp_conditions.evaluate(item.condition, kp_chart_value)
+        for body in kp_chart_value.bodies:
+            outer = body.name not in AF_NINE
+            if (outer or ("motion", body.name) not in produced) and kp_conditions.evaluate(
+                    item.condition, af_perturb_kp(kp_chart_value, body.name, motion_only=not outer)) != evaluation:
+                failures.append(f"{when} {item.rule}: {body.name} outside the read-set changes the evaluation")
+    return failures
+
+
+def gate_af_factor_dependencies():
+    """CONVERGENCE WP-C1 (ADR-0142): the governed factor vocabulary; each evaluator's full read-set, equal to an independent
+    validator's and complete under perturbation on 144 synthetic charts; the additive factor layer (graph version 2),
+    recorded at creation and recomputed on every checked read; profile separation over one underlying factor; legacy rows
+    fail-closed; a verified recomputation judged on its own factors. Version-1 graphs are untouched. Each refusing check,
+    weakened alone, admits what it refuses (W1 to W8)."""
+
+    refused, controls, preserved = {}, {}, {}
+    Refusal = (factors_model.FactorError, StoreError, kp_conditions.KpConditionError,
+               parashari_conditions.ConditionError, rule_registry.RegistryError, ValueError, KeyError)
+
+    def refuses(label, action, reason):
+        try:
+            action()
+        except Refusal as exc:
+            if reason not in str(exc):
+                fail(f"Gate AF: {label} was refused for another reason: {exc}")
+            refused[label] = True
+            return
+        fail(f"Gate AF: not refused: {label}")
+
+    def weakened(label, owner, name, replacement, action):
+        original = owner.__dict__[name] if isinstance(owner, type) and name in owner.__dict__ else getattr(owner, name)
+        setattr(owner, name, replacement)
+        try:
+            outcome = action()
+        except Refusal as exc:
+            fail(f"Gate AF control {label!r} still refused, so the weakened check is not the one that refuses: {exc}")
+        finally:
+            setattr(owner, name, original)
+        if not outcome:
+            fail(f"Gate AF control {label!r} did not admit the violation")
+        controls[label] = True
+
+    # ---- W1: the governed vocabulary
+    vocabulary = factors_model.vocabulary()
+    if vocabulary["underlying"] != sorted(["body.sun", "body.moon", "body.mars", "body.mercury", "body.jupiter", "body.venus",
+                                           "body.saturn", "body.lunar_node", "angle.ascendant", "angle.midheaven"]) or \
+            sorted(vocabulary["profile_kinds"]) != ["ascendant_sign", "motion", "placidus_cusp", "sidereal_position"] or \
+            factors_model.derives_from(factors_model.ProfileFactor("sidereal_position", "Ketu")) != ("body.lunar_node",):
+        fail("Gate AF: the factor vocabulary is not the governed table of ADR-0142 W1")
+    preserved["the pinned vocabulary: ten underlying factors and four profile-factor kinds"] = True
+    raw = factors_model.FACTOR_VOCABULARY_PATH.read_bytes()
+    altered = raw + b"\n"  # the same table, one byte longer: only the pin can refuse it
+
+    def altered_vocabulary():
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as place:
+            path = Path(place) / factors_model.FACTOR_VOCABULARY_NAME
+            path.write_bytes(altered)
+            return factors_model.load_vocabulary(path, factors_model.FACTOR_VOCABULARY_SHA256) is not None
+
+    refuses("an altered factor vocabulary", altered_vocabulary, "do not match the pinned hash")
+    inconsistent = raw.replace(b'  "body.lunar_node",\n', b'', 1)  # Rahu and Ketu still derive from it
+
+    def inconsistent_vocabulary():
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as place:
+            path = Path(place) / factors_model.FACTOR_VOCABULARY_NAME
+            path.write_bytes(inconsistent)
+            return factors_model.load_vocabulary(path, hashlib.sha256(inconsistent).hexdigest()) is not None
+
+    refuses("a vocabulary deriving from a factor it does not list, under its own pin", inconsistent_vocabulary,
+            "derives from factors the vocabulary does not list")
+    refuses("a factor the vocabulary does not list", lambda: factors_model.derives_from(
+        factors_model.ProfileFactor("sidereal_position", "Uranus")), "not in the governed factor vocabulary")
+    refuses("a factor set whose underlying factors are not its profile factors'", lambda: factors_model.FactorSet(
+        "kp_krishnamurti", (factors_model.ProfileFactor("sidereal_position", "Saturn"),), ("body.mars",)),
+        "exactly those its profile factors derive from")
+
+    # ---- W2: read-sets against the independent validator, and completeness under perturbation, on 144 charts
+    pinned, verified, kp_fixtures = rule_registry.pinned(), rule_registry.verified(), rule_registry.kp_fixtures()
+    probe = natal.kernel_chart(_z_chart("natal", Z_FIRING)).chart()
+
+    def evaluable(item):
+        try:
+            for condition in (item.condition, *item.activation_conditions):
+                parashari_conditions.evaluate(condition, probe)
+            return True
+        except parashari_conditions.ConditionError:
+            return False
+
+    parashari_rules = [item for item in pinned.rules() if item.school is ProducingSystem.PARASHARI and evaluable(item)] + \
+        [verified.lookup(RuleId.from_number(number), version, variant)
+         for number, version, variant, _hash in sorted(rule_registry.EVIDENCE_ADMITTED_RECORDS)]
+    kp_rules = list(kp_fixtures.rules()) + [rule_registry.kp_verified().lookup(RuleId.from_number(number), version, variant)
+                                            for number, version, variant, _hash in sorted(rule_registry.KP_ADMITTED_RECORDS)]
+    failures, checked = [], 0
+    for _key, when in sorted(AB_BIRTHS.items()):
+        failures += af_read_set_failures(when, parashari_rules, kp_rules)
+        checked += 1
+    if failures or checked != 144:
+        fail(f"Gate AF: read-sets disagree with the validator or are incomplete: {failures[:5]}")
+    preserved[f"144 charts x {len(parashari_rules)} Parashari and {len(kp_rules)} KP rules: every read-set equals the "
+              f"independent validator's, and no factor outside it changes an evaluation"] = True
+    kp_constant = {frozenset(set(kp_conditions.read_set(kp_rules[0].condition, kp_application.KpSyntheticChart(
+        _ad_origin(when), DataClass.SYNTHETIC).chart())) - {("motion", name) for name in AF_NINE})
+        for _key, when in sorted(AB_BIRTHS.items())}
+    if len(kp_constant) != 1:
+        fail("Gate AF: the KP read-set depends on which disjunct decides; the OR case is not read in full")
+    preserved["the OR case: KP-P's read-set covers every disjunct on every chart, whichever decides"] = True
+    def detected(parashari_read=None, kp_read=None):
+        problems = af_read_set_failures(Z_FIRING, parashari_rules if parashari_read else [], kp_rules if kp_read else [],
+                                        parashari_read=parashari_read, kp_read=kp_read)
+        if problems:
+            raise ValueError(f"read-set incomplete: {problems[0]}")
+        return True
+
+    refuses("a Parashari read-set that omits the lord it reads", lambda: detected(parashari_read=lambda condition, chart: tuple(
+        factor for factor in parashari_conditions.read_set(condition, chart) if factor[0] != "sidereal_position")),
+        "read-set incomplete")
+    refuses("a KP read-set that omits a cusp", lambda: detected(kp_read=lambda condition, chart: tuple(
+        factor for factor in kp_conditions.read_set(condition, chart) if factor != ("placidus_cusp", "11"))),
+        "read-set incomplete")
+    refuses("a KP read-set asked of a Parashari chart", lambda: kp_conditions.read_set(kp_rules[0].condition, probe),
+            "only from a KpChart")
+
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as folder:
+        at = ChartReference(1, "natal")
+
+        def world(place):
+            store = EvidenceStore(Path(place) / "evidence.sqlite", natal_verifier=natal.verify_natal_item,
+                                  kp_verifier=kp_natal.verify_kp_item)
+            store.register_rule(pinned.rule_version(RuleId.from_number(1), 1, "base"))
+            store.register_rule(rule_registry.kp_verified().rule_version(RuleId.from_number(13), 2, "kp-reader-iv"))
+            owner = store.entities.persist(_z_person(_z_chart("natal", Z_FIRING)))
+            parashari_chart = natal.kernel_chart(natal.entity_chart(store, owner, at))
+            parashari_id = natal.project(store, interpretation.apply_rule(parashari_chart, RuleId.from_number(1), 1)
+                                         .records[0], parashari_chart, owner, at)
+            kp_chart_value = kp_natal.kernel_chart(kp_natal.entity_chart(store, owner, at))
+            kp_id = kp_natal.project_kp(store, kp_application.apply_kp_verified(kp_chart_value, RuleId.from_number(13), 2)
+                                        .records[0], kp_chart_value, owner, at)
+            return store, owner, parashari_id, kp_id
+
+        store, owner, parashari_id, kp_id = world(folder)
+
+        # ---- W3, W4: the factor layer recorded at creation and verified on read; version 1 untouched
+        identity = {"entity": owner.value, "entity_revision": 1, "chart_label": "natal"}
+        statuses = {name: EvidenceStore.factor_status(store, evidence_id) for name, evidence_id in (
+            ("parashari", parashari_id), ("kp", kp_id))}
+        owner_chart = natal.entity_chart(store, owner, at)
+        if natal.expected_factor_set(store.load(parashari_id), owner_chart) != statuses["parashari"].factors or \
+                kp_natal.expected_factor_set(store.load(kp_id), owner_chart) != statuses["kp"].factors or \
+                factors_model.factor_set_from_record(factors_model.factor_set_record(statuses["kp"].factors)) != \
+                statuses["kp"].factors:
+            fail("Gate AF: a recorded factor set is not the governed function's recomputation, or does not round-trip")
+        if not all(status.complete and status.graph_version == 2 for status in statuses.values()) or \
+                statuses["kp"].factors.underlying != tuple(sorted(vocabulary["underlying"])) or \
+                statuses["parashari"].factors.profile != "parashari_lahiri":
+            fail(f"Gate AF: an item's factor layer is not recorded and verified: {statuses}")
+        v1_kinds = {kind for (kind,) in store._db.execute("SELECT DISTINCT kind FROM graph_nodes").fetchall()}
+        layer_kinds = {kind for (kind,) in store._db.execute("SELECT DISTINCT kind FROM factor_nodes").fetchall()}
+        if layer_kinds != {item.value for item in factor_graph.FactorNodeKind} or v1_kinds & layer_kinds:
+            fail("Gate AF: the factor layer is not separate from the version-1 graph")
+        preserved["each untimed item's factor layer is recorded at creation, separate from its version-1 graph, and "
+                  "recomputed on every checked read"] = True
+
+        # ---- W5: profile separation over one underlying factor
+        parashari_nodes, parashari_edges = EvidenceStore.factor_layer(store, parashari_id)
+        kp_nodes, kp_edges = store.factor_layer(kp_id)
+        lord = [factor.subject for factor in statuses["parashari"].factors.profile_factors
+                if factor.kind == "sidereal_position"][0]
+        lord_underlying = factors_model.derives_from(factors_model.ProfileFactor("sidereal_position", lord))[0]
+        shared_key = factor_graph.underlying_key(identity, lord_underlying)
+        profile_nodes = {name: {key for key, (kind, payload) in nodes.items() if kind == "profile_factor" and
+                                json.loads(payload)["kind"] == "sidereal_position" and json.loads(payload)["subject"] == lord}
+                         for name, nodes in (("parashari", parashari_nodes), ("kp", kp_nodes))}
+        charts = {name: {key for key, (kind, _payload) in nodes.items() if kind == "profile_chart"}
+                  for name, nodes in (("parashari", parashari_nodes), ("kp", kp_nodes))}
+        frame = provenance_graph.chart_node(owner, at, "D1").key
+        if shared_key not in parashari_nodes or shared_key not in kp_nodes or \
+                len(profile_nodes["parashari"]) != 1 or len(profile_nodes["kp"]) != 1 or \
+                profile_nodes["parashari"] == profile_nodes["kp"] or charts["parashari"] == charts["kp"] or \
+                not all((frame, "derives_from", key) in edges for key, edges in
+                        ((next(iter(charts["parashari"])), parashari_edges), (next(iter(charts["kp"])), kp_edges))):
+            fail("Gate AF: one body under two profiles is not two profile factors over one underlying factor")
+        preserved[f"{lord} under the Lahiri and KP ayanamshas: two profile factors and two profile charts, one underlying "
+                  f"factor and one shared chart frame"] = True
+
+        # ---- W6: legacy rows fail closed; a verified recomputation is judged on its own factors
+        projected = store.load(parashari_id)
+        registered = store.rule_version(projected.rule)
+        legacy_id = _ab_plant(store, EvidenceId.from_number(9_000_000_101), projected, registered)
+        legacy_status = store.factor_status(legacy_id)
+        window = TimingContext(kind=TimingKind.WINDOW, label="a synthetic window", start="2010-01-01", end="2011-01-01")
+        dated_id = store.persist(dataclasses.replace(projected, timing=window, provenance=PROVENANCE))
+        dated_status = store.factor_status(dated_id)
+        if store.load(legacy_id) != projected or legacy_status.complete or "before graph version 2" not in \
+                legacy_status.reason or dated_status.complete or "dated" not in dated_status.reason:
+            fail("Gate AF: a legacy or dated row does not read as before, reported factor-incomplete")
+        preserved["a legacy row reads as before and is reported factor-incomplete; so is a dated row, with its reason"] = True
+        candidate = natal.entity_chart(store, owner, at)
+        recomputed_id = store.persist(natal.expected_item(owner, at, candidate, projected.rule, legacy_id))
+        recomputed = store.factor_status(recomputed_id)
+        if not recomputed.complete or recomputed.factors != statuses["parashari"].factors or \
+                store.load(recomputed_id).recomputes != legacy_id:
+            fail("Gate AF: a verified recomputation of a legacy row is not judged on its own factors")
+        preserved["a verified recomputation of a legacy row is factor-complete, not penalized by its predecessor"] = True
+        (Path(folder) / "again").mkdir()
+        duplicate_store, _owner, duplicate_id, _kp = world(Path(folder) / "again")
+        if duplicate_store.factor_layer(duplicate_id) != store.factor_layer(parashari_id):
+            fail("Gate AF: an identical item in another store does not record an identical factor layer")
+        duplicate_store.close()
+        preserved["an identical item records an identical factor layer (deterministic)"] = True
+
+        # ---- refusals: forged factor rows, nodes and edges (W4)
+        forged_store = EvidenceStore(Path(folder) / "forged.sqlite", natal_verifier=natal.verify_natal_item,
+                                     kp_verifier=kp_natal.verify_kp_item)
+        forged_store.register_rule(pinned.rule_version(RuleId.from_number(1), 1, "base"))
+        forged_store.entities.persist(_z_person(_z_chart("natal", Z_FIRING)))
+        true_set = statuses["parashari"].factors
+        variants = {
+            "missing": factors_model.factor_set(true_set.profile, [(factor.kind, factor.subject)
+                                                                    for factor in true_set.profile_factors[1:]]),
+            "extra": factors_model.factor_set(true_set.profile, [(factor.kind, factor.subject) for factor in
+                                                                 true_set.profile_factors] + [("sidereal_position", "Moon"
+                                                                 if lord != "Moon" else "Sun")]),
+            "substituted": factors_model.factor_set(true_set.profile, [
+                (factor.kind, ("Moon" if lord != "Moon" else "Sun") if factor.subject == lord else factor.subject)
+                for factor in true_set.profile_factors]),
+        }
+        forged_ids = {}
+
+        def plant(evidence_id, item, factor_set_value, drop_node=False):
+            _ab_plant(forged_store, evidence_id, item, registered)
+            forged_store._db.execute("INSERT INTO evidence_factor_sets (evidence_id, payload) VALUES (?, ?)", (
+                evidence_id.value, json.dumps(factors_model.factor_set_record(factor_set_value), sort_keys=True,
+                                              separators=(",", ":"))))
+            nodes, edges = factor_graph.layer(identity, "D1", provenance_graph.input_node(owner, at, candidate).key,
+                                              provenance_graph.chart_node(owner, at, "D1").key,
+                                              provenance_graph.evidence_node(evidence_id, item).key, factor_set_value)
+            for index, (key, (kind, payload)) in enumerate(sorted(nodes.items())):
+                if not (drop_node and index == 0):
+                    forged_store._db.execute("INSERT OR IGNORE INTO factor_nodes (node_key, kind, payload) VALUES "
+                                             "(?, ?, ?)", (key, kind, payload))
+            for source, kind, target in edges:
+                forged_store._db.execute("INSERT OR IGNORE INTO factor_edges (source_key, kind, target_key) VALUES "
+                                         "(?, ?, ?)", (source, kind, target))
+            return evidence_id
+
+        # The missing-node case first: a later forged row would record the shared node again.
+        missing_node = plant(EvidenceId.from_number(9_000_000_211), projected, true_set, drop_node=True)
+        refuses("a factor layer missing a node, read", lambda: forged_store.load(missing_node), "missing or differs")
+        for number, (name, forged_set) in enumerate(sorted(variants.items())):
+            forged_ids[name] = plant(EvidenceId.from_number(9_000_000_201 + number), projected, forged_set)
+            refuses(f"a factor set with a {name} factor, read", lambda evidence_id=forged_ids[name]:
+                    forged_store.load(evidence_id), "missing, extra or substituted")
+        edged = plant(EvidenceId.from_number(9_000_000_221), projected, true_set)
+        stray = factor_graph.layer(identity, "D1", "0" * 64, "0" * 64, provenance_graph.evidence_node(edged, projected).key,
+                                   variants["extra"])[1]
+        for source, kind, target in stray:
+            if target == provenance_graph.evidence_node(edged, projected).key:
+                forged_store._db.execute("INSERT OR IGNORE INTO factor_edges (source_key, kind, target_key) VALUES "
+                                         "(?, ?, ?)", (source, kind, target))
+        refuses("an extra factor edge into an item, read", lambda: forged_store.load(edged), "factor edges into it")
+        dated_item = dataclasses.replace(projected, timing=window, provenance=PROVENANCE)
+        dated_forged = plant(EvidenceId.from_number(9_000_000_231), dated_item, true_set)
+        refuses("a factor set recorded for a dated item, read", lambda: forged_store.load(dated_forged),
+                "only for an item an evaluator reports")
+
+        # ---- controls: each refusing check, weakened alone
+        weakened("an altered vocabulary loads under its own hash as the pin", factors_model, "FACTOR_VOCABULARY_SHA256",
+                 hashlib.sha256(altered).hexdigest(), lambda: (lambda place: (
+                     (Path(place) / "v.json").write_bytes(altered),
+                     factors_model.load_vocabulary(Path(place) / "v.json", factors_model.FACTOR_VOCABULARY_SHA256))[1]
+                     is not None)(tempfile.mkdtemp()))
+        weakened("an unlisted factor is accepted without the vocabulary check", factors_model, "derives_from",
+                 lambda factor: ("body.saturn",), lambda: factors_model.factor_set(
+                     "kp_krishnamurti", [("sidereal_position", "Uranus")]).underlying == ("body.saturn",))
+        for name in ("missing", "extra", "substituted"):
+            weakened(f"a factor set with a {name} factor is read without _require_factors", EvidenceStore,
+                     "_require_factors", lambda self, evidence_id, item: None,
+                     lambda evidence_id=forged_ids[name]: forged_store.load(evidence_id) == projected)
+        weakened("an extra factor edge is read without _require_factors", EvidenceStore, "_require_factors",
+                 lambda self, evidence_id, item: None, lambda: forged_store.load(edged) == projected)
+        weakened("a factor layer missing a node is read without _require_factors", EvidenceStore, "_require_factors",
+                 lambda self, evidence_id, item: None, lambda: forged_store.load(missing_node) == projected)
+        weakened("a dated item's factor set is read without _require_factors", EvidenceStore, "_require_factors",
+                 lambda self, evidence_id, item: None, lambda: forged_store.load(dated_forged) == dated_item)
+        forged_store.close()
+        store.close()
+    return {"classification": "negative_control", "refusals_verified": len(refused),
+            "legitimate_reads_preserved": len(preserved), "controls_rejected": len(controls),
+            "refused": sorted(refused), "preserved": sorted(preserved), "controls": sorted(controls),
+            "read_set_charts": checked, "parashari_rules": len(parashari_rules), "kp_rules": len(kp_rules)}
+
+
 def main():
     tee = support.start_transcript()
     preconditions = support.preflight()
@@ -6373,6 +6752,7 @@ def main():
         "AC_explanation_boundary_verified": gate_ac_explanation_boundary_verified(),
         "AD_kp_second_system": gate_ad_kp_second_system(),
         "AE_kp_genuine_promise": gate_ae_kp_genuine_promise(),
+        "AF_factor_dependencies": gate_af_factor_dependencies(),
     }
     report = {
         "schema": "evidence_foundations_v1_certification",

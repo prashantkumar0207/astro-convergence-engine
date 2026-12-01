@@ -1293,6 +1293,20 @@
    "file": "engine/evidence/evidence_store.py",
    "status": "IN_USE_COVERED"
   },
+  "engine.evidence.evidence_store.EvidenceStore.factor_layer": {
+   "covered": true,
+   "file": "engine/evidence/evidence_store.py",
+   "status": "NOT_IN_USE"
+  },
+  "engine.evidence.evidence_store.EvidenceStore.factor_status": {
+   "caller_count": 1,
+   "callers": [
+    "engine.evidence.evidence_store.EvidenceStore.factor_layer"
+   ],
+   "covered": true,
+   "file": "engine/evidence/evidence_store.py",
+   "status": "IN_USE_COVERED"
+  },
   "engine.evidence.evidence_store.EvidenceStore.graph": {
    "caller_count": 3,
    "callers": [
@@ -1342,13 +1356,13 @@
    "status": "IN_USE_COVERED"
   },
   "engine.evidence.evidence_store.EvidenceStore.load": {
-   "caller_count": 7,
+   "caller_count": 9,
    "callers": [
     "engine.evidence.evidence_store.EvidenceStore._ancestry",
     "engine.evidence.evidence_store.EvidenceStore._check",
     "engine.evidence.evidence_store.EvidenceStore.classify",
-    "engine.evidence.evidence_store.EvidenceStore.join",
-    "engine.evidence.evidence_store.EvidenceStore.persist"
+    "engine.evidence.evidence_store.EvidenceStore.factor_layer",
+    "engine.evidence.evidence_store.EvidenceStore.factor_status"
    ],
    "covered": true,
    "file": "engine/evidence/evidence_store.py",
@@ -1667,6 +1681,136 @@
    "file": "engine/evidence/explanation_boundary.py",
    "status": "IN_USE_COVERED"
   },
+  "engine.evidence.factor_graph.FactorNode.key": {
+   "caller_count": 2,
+   "callers": [
+    "engine.evidence.factor_graph.layer",
+    "engine.evidence.factor_graph.underlying_key"
+   ],
+   "covered": true,
+   "file": "engine/evidence/factor_graph.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.evidence.factor_graph.canonical": {
+   "caller_count": 2,
+   "callers": [
+    "engine.evidence.factor_graph.FactorNode.key",
+    "engine.evidence.factor_graph._node"
+   ],
+   "covered": true,
+   "exported_by": [
+    "engine/evidence/factor_graph.py:__all__"
+   ],
+   "file": "engine/evidence/factor_graph.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.evidence.factor_graph.layer": {
+   "caller_count": 1,
+   "callers": [
+    "engine.evidence.evidence_store.EvidenceStore._expected_factors"
+   ],
+   "covered": true,
+   "exported_by": [
+    "engine/evidence/factor_graph.py:__all__"
+   ],
+   "file": "engine/evidence/factor_graph.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.evidence.factor_graph.underlying_key": {
+   "covered": true,
+   "exported_by": [
+    "engine/evidence/factor_graph.py:__all__"
+   ],
+   "file": "engine/evidence/factor_graph.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.evidence.factors.derives_from": {
+   "caller_count": 2,
+   "callers": [
+    "engine.evidence.factor_graph.layer",
+    "engine.evidence.factors.underlying_of"
+   ],
+   "covered": true,
+   "exported_by": [
+    "engine/evidence/factors.py:__all__"
+   ],
+   "file": "engine/evidence/factors.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.evidence.factors.factor_set": {
+   "caller_count": 2,
+   "callers": [
+    "engine.projection.kp_natal.expected_factor_set",
+    "engine.projection.natal.expected_factor_set"
+   ],
+   "covered": true,
+   "exported_by": [
+    "engine/evidence/factors.py:__all__"
+   ],
+   "file": "engine/evidence/factors.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.evidence.factors.factor_set_from_record": {
+   "caller_count": 1,
+   "callers": [
+    "engine.evidence.evidence_store.EvidenceStore.factor_status"
+   ],
+   "covered": true,
+   "exported_by": [
+    "engine/evidence/factors.py:__all__"
+   ],
+   "file": "engine/evidence/factors.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.evidence.factors.factor_set_record": {
+   "caller_count": 1,
+   "callers": [
+    "engine.evidence.evidence_store.EvidenceStore._expected_factors"
+   ],
+   "covered": true,
+   "exported_by": [
+    "engine/evidence/factors.py:__all__"
+   ],
+   "file": "engine/evidence/factors.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.evidence.factors.load_vocabulary": {
+   "caller_count": 1,
+   "callers": [
+    "engine.evidence.factors.vocabulary"
+   ],
+   "covered": true,
+   "exported_by": [
+    "engine/evidence/factors.py:__all__"
+   ],
+   "file": "engine/evidence/factors.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.evidence.factors.underlying_of": {
+   "caller_count": 2,
+   "callers": [
+    "engine.evidence.factors.FactorSet.__post_init__",
+    "engine.evidence.factors.factor_set"
+   ],
+   "covered": true,
+   "exported_by": [
+    "engine/evidence/factors.py:__all__"
+   ],
+   "file": "engine/evidence/factors.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.evidence.factors.vocabulary": {
+   "caller_count": 1,
+   "callers": [
+    "engine.evidence.factors.derives_from"
+   ],
+   "covered": true,
+   "exported_by": [
+    "engine/evidence/factors.py:__all__"
+   ],
+   "file": "engine/evidence/factors.py",
+   "status": "IN_USE_COVERED"
+  },
   "engine.evidence.identifiers.EntityId.from_number": {
    "caller_count": 1,
    "callers": [
@@ -1890,8 +2034,9 @@
    "status": "IN_USE_COVERED"
   },
   "engine.evidence.provenance_graph.chart_node": {
-   "caller_count": 1,
+   "caller_count": 2,
    "callers": [
+    "engine.evidence.evidence_store.EvidenceStore._expected_factors",
     "engine.evidence.provenance_graph.record_graph"
    ],
    "covered": true,
@@ -1914,8 +2059,10 @@
    "status": "IN_USE_COVERED"
   },
   "engine.evidence.provenance_graph.evidence_node": {
-   "caller_count": 2,
+   "caller_count": 4,
    "callers": [
+    "engine.evidence.evidence_store.EvidenceStore._expected_factors",
+    "engine.evidence.evidence_store.EvidenceStore._require_factors",
     "engine.evidence.evidence_store.EvidenceStore.graph",
     "engine.evidence.provenance_graph.record_graph"
    ],
@@ -1927,8 +2074,9 @@
    "status": "IN_USE_COVERED"
   },
   "engine.evidence.provenance_graph.input_node": {
-   "caller_count": 1,
+   "caller_count": 2,
    "callers": [
+    "engine.evidence.evidence_store.EvidenceStore._expected_factors",
     "engine.evidence.provenance_graph.record_graph"
    ],
    "covered": true,
@@ -2099,7 +2247,7 @@
    "status": "NOT_IN_USE"
   },
   "engine.evidence.rule_registry.RuleRegistry.lookup": {
-   "caller_count": 17,
+   "caller_count": 19,
    "callers": [
     "engine.evidence.evidence_store.EvidenceStore._require_kp_untimed",
     "engine.evidence.evidence_store.EvidenceStore._require_untimed",
@@ -2259,7 +2407,7 @@
    "status": "IN_USE_COVERED"
   },
   "engine.evidence.rule_registry.for_evidence": {
-   "caller_count": 10,
+   "caller_count": 12,
    "callers": [
     "engine.evidence.evidence_store.EvidenceStore._admitted_rule",
     "engine.evidence.evidence_store.EvidenceStore._check",
@@ -2768,9 +2916,10 @@
    "status": "IN_USE_COVERED"
   },
   "engine.interpretation.application.SyntheticChart.chart": {
-   "caller_count": 2,
+   "caller_count": 3,
    "callers": [
     "engine.interpretation.application._evaluate_all",
+    "engine.projection.natal.expected_factor_set",
     "engine.projection.natal.expected_item"
    ],
    "covered": true,
@@ -3090,10 +3239,20 @@
    "status": "IN_USE_COVERED"
   },
   "engine.interpretation.conditions.evaluate": {
-   "caller_count": 2,
+   "caller_count": 3,
    "callers": [
     "engine.interpretation.application._evaluate_all",
+    "engine.interpretation.conditions.read_set",
     "engine.projection.natal.expected_item"
+   ],
+   "covered": true,
+   "file": "engine/interpretation/conditions.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.interpretation.conditions.read_set": {
+   "caller_count": 1,
+   "callers": [
+    "engine.projection.natal.expected_factor_set"
    ],
    "covered": true,
    "file": "engine/interpretation/conditions.py",
@@ -3370,9 +3529,10 @@
    "status": "IN_USE_COVERED"
   },
   "engine.kp.significators.judge_marriage": {
-   "caller_count": 1,
+   "caller_count": 2,
    "callers": [
-    "engine.kp_interpretation.conditions.evaluate"
+    "engine.kp_interpretation.conditions.evaluate",
+    "engine.kp_interpretation.conditions.read_set"
    ],
    "covered": true,
    "file": "engine/kp/significators.py",
@@ -3436,9 +3596,10 @@
    "status": "IN_USE_COVERED"
   },
   "engine.kp_interpretation.application.KpSyntheticChart.chart": {
-   "caller_count": 2,
+   "caller_count": 3,
    "callers": [
     "engine.kp_interpretation.application._evaluate_all",
+    "engine.projection.kp_natal.expected_factor_set",
     "engine.projection.kp_natal.expected_kp_item"
    ],
    "covered": true,
@@ -3681,10 +3842,23 @@
    "status": "IN_USE_COVERED"
   },
   "engine.kp_interpretation.conditions.evaluate": {
-   "caller_count": 2,
+   "caller_count": 3,
    "callers": [
     "engine.kp_interpretation.application._evaluate_all",
+    "engine.kp_interpretation.conditions.read_set",
     "engine.projection.kp_natal.expected_kp_item"
+   ],
+   "covered": true,
+   "exported_by": [
+    "engine/kp_interpretation/conditions.py:__all__"
+   ],
+   "file": "engine/kp_interpretation/conditions.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.kp_interpretation.conditions.read_set": {
+   "caller_count": 1,
+   "callers": [
+    "engine.projection.kp_natal.expected_factor_set"
    ],
    "covered": true,
    "exported_by": [
@@ -3916,9 +4090,10 @@
    "status": "NOT_IN_USE"
   },
   "engine.parashari.house_lord.HouseLordChart.lordship": {
-   "caller_count": 1,
+   "caller_count": 2,
    "callers": [
-    "engine.interpretation.conditions.evaluate"
+    "engine.interpretation.conditions.evaluate",
+    "engine.interpretation.conditions.read_set"
    ],
    "covered": true,
    "file": "engine/parashari/house_lord.py",
@@ -4018,6 +4193,14 @@
    "file": "engine/projection/kp_natal.py",
    "status": "IN_USE_COVERED"
   },
+  "engine.projection.kp_natal.expected_factor_set": {
+   "covered": true,
+   "exported_by": [
+    "engine/projection/kp_natal.py:__all__"
+   ],
+   "file": "engine/projection/kp_natal.py",
+   "status": "IN_USE_COVERED"
+  },
   "engine.projection.kp_natal.expected_kp_item": {
    "caller_count": 2,
    "callers": [
@@ -4044,8 +4227,9 @@
    "status": "IN_USE_COVERED"
   },
   "engine.projection.kp_natal.kernel_chart": {
-   "caller_count": 1,
+   "caller_count": 2,
    "callers": [
+    "engine.projection.kp_natal.expected_factor_set",
     "engine.projection.kp_natal.expected_kp_item"
    ],
    "covered": true,
@@ -4127,6 +4311,11 @@
    "file": "engine/projection/natal.py",
    "status": "IN_USE_COVERED"
   },
+  "engine.projection.natal.expected_factor_set": {
+   "covered": true,
+   "file": "engine/projection/natal.py",
+   "status": "NOT_IN_USE"
+  },
   "engine.projection.natal.expected_item": {
    "caller_count": 2,
    "callers": [
@@ -4147,8 +4336,9 @@
    "status": "IN_USE_COVERED"
   },
   "engine.projection.natal.kernel_chart": {
-   "caller_count": 2,
+   "caller_count": 3,
    "callers": [
+    "engine.projection.natal.expected_factor_set",
     "engine.projection.natal.expected_item",
     "engine.projection.natal.require_entity_chart"
    ],
@@ -4286,8 +4476,8 @@
  },
  "schema": "ace-c4-reachability-v1",
  "summary": {
-  "IN_USE_COVERED": 335,
-  "NOT_IN_USE": 143
+  "IN_USE_COVERED": 350,
+  "NOT_IN_USE": 145
  },
  "universe_exclusions": {
   "engine.main.": "API route handlers: callers and exports, not capabilities",

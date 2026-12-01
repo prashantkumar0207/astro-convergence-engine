@@ -33,7 +33,8 @@ from engine.evidence.evidence_identifiers import EvidenceId, RuleId
 from engine.evidence.evidence_store import EvidenceStore
 from engine.evidence.identifiers import EntityId
 from engine.kp_interpretation import application
-from engine.kp_interpretation.conditions import KpEvaluation, evaluate
+from engine.evidence.factors import FactorSet, factor_set
+from engine.kp_interpretation.conditions import KpEvaluation, evaluate, read_set
 
 
 class KpProjectionError(ValueError):
@@ -64,7 +65,7 @@ def fact_text(evaluation: KpEvaluation) -> str:
 
 
 def expected_kp_item(entity: EntityId, chart: ChartReference, candidate: ChartCandidate,
-                     rule: RuleReference) -> EvidenceItem:
+                     rule: RuleReference, recomputes: EvidenceId | None = None) -> EvidenceItem:
     """The one untimed KP item the KP kernel and the authoritative published KP rule give for this chart."""
 
     registry = rule_registry.for_evidence(rule.rule, rule.version, rule.variant)
@@ -94,7 +95,19 @@ def expected_kp_item(entity: EntityId, chart: ChartReference, candidate: ChartCa
             sorted(first["signification_set"])), signs=(), significators=(first["sub_lord"],)),
         timing=UntimedNatal(basis=UntimedBasis.KP_CUSP_SIGNIFICATION), polarity=published.polarity,
         confidence=Confidence(**{name: None for name in CONFIDENCE_COMPONENTS}), historical_performance=None,
-        derived_from=(), recomputes=None, provenance=KP_PROJECTION_PROVENANCE, data_class=DataClass.SYNTHETIC)
+        derived_from=(), recomputes=recomputes, provenance=KP_PROJECTION_PROVENANCE, data_class=DataClass.SYNTHETIC)
+
+
+def expected_factor_set(item: EvidenceItem, candidate: ChartCandidate) -> FactorSet:
+    """The full read-set of the item's KP rule on its entity chart, recomputed by the KP kernel (ADR-0142 W2, W4): the
+    store records it on write and recomputes it on every checked read."""
+
+    published = rule_registry.for_evidence(item.rule.rule, item.rule.version, item.rule.variant).lookup(
+        item.rule.rule, item.rule.version, item.rule.variant)
+    facts = kernel_chart(candidate).chart()
+    read = {factor for condition in (published.condition, *published.activation_conditions)
+            for factor in read_set(condition, facts)}
+    return factor_set(facts.provenance.profile_name, read)
 
 
 def verify_kp_item(item: EvidenceItem, candidate: ChartCandidate) -> None:
@@ -103,7 +116,8 @@ def verify_kp_item(item: EvidenceItem, candidate: ChartCandidate) -> None:
     if type(item) is not EvidenceItem or type(item.timing) is not UntimedNatal or \
             item.timing.basis is not UntimedBasis.KP_CUSP_SIGNIFICATION:
         raise KpProjectionError("the KP verifier checks untimed KP items only")
-    expected = expected_kp_item(item.entity, item.chart, candidate, item.rule)
+    # A recomputation's link is validated by the store (same entity, rule and system); its content is re-derived here.
+    expected = expected_kp_item(item.entity, item.chart, candidate, item.rule, item.recomputes)
     differing = [field.name for field in fields(EvidenceItem)
                  if item.__getattribute__(field.name) != expected.__getattribute__(field.name)]
     if differing:
@@ -151,5 +165,5 @@ def project_kp(store: EvidenceStore, record: application.KpApplicationRecord, ch
     return store.persist(expected_kp_item(entity, at, candidate, reference))
 
 
-__all__ = ["KpProjectionError", "entity_chart", "expected_kp_item", "fact_text", "kernel_chart", "kp_origin", "kp_store",
+__all__ = ["KpProjectionError", "entity_chart", "expected_factor_set", "expected_kp_item", "fact_text", "kernel_chart", "kp_origin", "kp_store",
            "project_kp", "require_entity_origin", "verify_kp_item"]

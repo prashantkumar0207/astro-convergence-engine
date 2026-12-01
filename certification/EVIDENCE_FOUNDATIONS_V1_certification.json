@@ -1596,6 +1596,53 @@
    "exercises": [
     "interpretation.kp_genuine_promise"
    ]
+  },
+  "AF_factor_dependencies": {
+   "classification": "negative_control",
+   "refusals_verified": 13,
+   "legitimate_reads_preserved": 8,
+   "controls_rejected": 8,
+   "refused": [
+    "a KP read-set asked of a Parashari chart",
+    "a KP read-set that omits a cusp",
+    "a Parashari read-set that omits the lord it reads",
+    "a factor layer missing a node, read",
+    "a factor set recorded for a dated item, read",
+    "a factor set whose underlying factors are not its profile factors'",
+    "a factor set with a extra factor, read",
+    "a factor set with a missing factor, read",
+    "a factor set with a substituted factor, read",
+    "a factor the vocabulary does not list",
+    "a vocabulary deriving from a factor it does not list, under its own pin",
+    "an altered factor vocabulary",
+    "an extra factor edge into an item, read"
+   ],
+   "preserved": [
+    "144 charts x 16 Parashari and 3 KP rules: every read-set equals the independent validator's, and no factor outside it changes an evaluation",
+    "Saturn under the Lahiri and KP ayanamshas: two profile factors and two profile charts, one underlying factor and one shared chart frame",
+    "a legacy row reads as before and is reported factor-incomplete; so is a dated row, with its reason",
+    "a verified recomputation of a legacy row is factor-complete, not penalized by its predecessor",
+    "an identical item records an identical factor layer (deterministic)",
+    "each untimed item's factor layer is recorded at creation, separate from its version-1 graph, and recomputed on every checked read",
+    "the OR case: KP-P's read-set covers every disjunct on every chart, whichever decides",
+    "the pinned vocabulary: ten underlying factors and four profile-factor kinds"
+   ],
+   "controls": [
+    "a dated item's factor set is read without _require_factors",
+    "a factor layer missing a node is read without _require_factors",
+    "a factor set with a extra factor is read without _require_factors",
+    "a factor set with a missing factor is read without _require_factors",
+    "a factor set with a substituted factor is read without _require_factors",
+    "an altered vocabulary loads under its own hash as the pin",
+    "an extra factor edge is read without _require_factors",
+    "an unlisted factor is accepted without the vocabulary check"
+   ],
+   "read_set_charts": 144,
+   "parashari_rules": 16,
+   "kp_rules": 3,
+   "exercises": [
+    "convergence.factor_dependencies"
+   ]
   }
  },
  "explicit_non_claims": [
@@ -1653,7 +1700,7 @@
    "residual_limitation": "coordinated edits to every repository-held trust record cannot be cryptographically prevented by an in-repository trust anchor; only upstream provenance would anchor this, and it is out of M1 scope"
   },
   "anti_fitting": {
-   "modules_scanned": 233,
+   "modules_scanned": 235,
    "findings": [],
    "justified_exceptions": [
     "Frozen holdout declarations and oracle imports are permitted only outside engine/; all scanned sources remain subject to suspicious-identifier detection."
@@ -3680,6 +3727,163 @@
      "disposition": "GATED",
      "exercised_by": [
       "AE_kp_genuine_promise"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "convergence.factor_dependencies",
+   "members": [
+    {
+     "callable": "engine.evidence.factors.load_vocabulary",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AF_factor_dependencies"
+     ]
+    },
+    {
+     "callable": "engine.evidence.factors.vocabulary",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AF_factor_dependencies"
+     ]
+    },
+    {
+     "callable": "engine.evidence.factors.derives_from",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AF_factor_dependencies"
+     ]
+    },
+    {
+     "callable": "engine.evidence.factors.underlying_of",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AF_factor_dependencies"
+     ]
+    },
+    {
+     "callable": "engine.evidence.factors.factor_set",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AF_factor_dependencies"
+     ]
+    },
+    {
+     "callable": "engine.evidence.factors.factor_set_record",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AF_factor_dependencies"
+     ]
+    },
+    {
+     "callable": "engine.evidence.factors.factor_set_from_record",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AF_factor_dependencies"
+     ]
+    },
+    {
+     "callable": "engine.evidence.factor_graph.layer",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AF_factor_dependencies"
+     ]
+    },
+    {
+     "callable": "engine.evidence.factor_graph.underlying_key",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AF_factor_dependencies"
+     ]
+    },
+    {
+     "callable": "engine.interpretation.conditions.read_set",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AF_factor_dependencies"
+     ]
+    },
+    {
+     "callable": "engine.kp_interpretation.conditions.read_set",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AF_factor_dependencies"
+     ]
+    },
+    {
+     "callable": "engine.projection.natal.expected_factor_set",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AF_factor_dependencies"
+     ]
+    },
+    {
+     "callable": "engine.projection.kp_natal.expected_factor_set",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AF_factor_dependencies"
+     ]
+    },
+    {
+     "callable": "engine.evidence.evidence_store.EvidenceStore._factor_function",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AF_factor_dependencies"
+     ]
+    },
+    {
+     "callable": "engine.evidence.evidence_store.EvidenceStore._expected_factors",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AF_factor_dependencies"
+     ]
+    },
+    {
+     "callable": "engine.evidence.evidence_store.EvidenceStore._write_factors",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AF_factor_dependencies"
+     ]
+    },
+    {
+     "callable": "engine.evidence.evidence_store.EvidenceStore._require_factors",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AF_factor_dependencies"
+     ]
+    },
+    {
+     "callable": "engine.evidence.evidence_store.EvidenceStore.factor_status",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AF_factor_dependencies"
+     ]
+    },
+    {
+     "callable": "engine.evidence.evidence_store.EvidenceStore.factor_layer",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AF_factor_dependencies"
      ]
     }
    ]

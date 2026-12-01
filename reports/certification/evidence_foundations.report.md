@@ -11,7 +11,7 @@ docs/VALIDATION_STANDARD.md s1. Do not edit: regenerate.
 ## Preconditions
 
 - Data assets verified against CHECKSUMS.sha256: 3
-- Anti-fitting scan: 233 production modules, 0 findings
+- Anti-fitting scan: 235 production modules, 0 findings
 
 ## Gates
 
@@ -46,6 +46,7 @@ docs/VALIDATION_STANDARD.md s1. Do not edit: regenerate.
 - **AC_explanation_boundary_verified**: classification=negative_control, refusals_verified=11, legitimate_reads_preserved=7, controls_rejected=5
 - **AD_kp_second_system**: classification=negative_control, refusals_verified=37, legitimate_reads_preserved=11, controls_rejected=12
 - **AE_kp_genuine_promise**: classification=negative_control, refusals_verified=26, legitimate_reads_preserved=6, controls_rejected=8, kp_p_fired=113
+- **AF_factor_dependencies**: classification=negative_control, refusals_verified=13, legitimate_reads_preserved=8, controls_rejected=8, read_set_charts=144, parashari_rules=16, kp_rules=3
 
 ## Capabilities (ADR-0101 s2)
 
@@ -62,6 +63,7 @@ docs/VALIDATION_STANDARD.md s1. Do not edit: regenerate.
 - **interpretation.sourced_application**: 9 members; GATED
 - **interpretation.kp_second_system**: 35 members; GATED
 - **interpretation.kp_genuine_promise**: 17 members; GATED
+- **convergence.factor_dependencies**: 19 members; GATED
 - **evidence.explanation_boundary_authoritative**: 10 members; GATED
 - **evidence.verified_rule_evidence**: 26 members; GATED
 
