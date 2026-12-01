@@ -3,10 +3,10 @@ Document status header - keep current on every edit.
 -->
 | Field | Value |
 |---|---|
-| Status | **Owner KP-P human-review attestation completed (s4, s5, s9); S2 activation authorized.** Governing acceptance and implementation remain to be recorded in ADR-0139 before rule allocation and activation. No genuine KP rule has yet been allocated, published, verified or admitted. KP-D remains deferred (s4.4). |
-| Version | 0.4.2 |
+| Status | **CLOSED for KP-P: the owner's attestation (s4, s5, s9) is complete and bound into the KP attestation file; KP-P (RUL 13) is published, attested and admitted under `ADR-0139` s14 and s15.** KP-D remains deferred (s4.4). |
+| Version | 0.4.3 |
 | Owner | Project Owner (`ADR-0051` D4) |
-| Last updated | 2026-12-01 (owner-confirmed reading date; signed attestation completed) |
+| Last updated | 2026-12-01 (stage S2 implemented, `ADR-0139` s15) |
 | Review cadence | On each verifier entry, and on any change to a witness, a locator or a proposed record |
 
 # KP human-review worksheet: KP-P, the 7th cusp's sub-lord and the promise group (stage S2)
@@ -367,6 +367,7 @@ certification change is made by this worksheet update.
 
 | Version | Date | Change |
 |---|---|---|
+| 0.4.3 | 2026-12-01 | Status only: the attestation is bound into `kp_attestations.json` and KP-P is implemented (`ADR-0139` s15). No response or attestation text changed. |
 | 0.4.2 | 2026-12-01 | Recorded owner's explicit confirmation of 30 November 2026 as the reading date; completed the human-review attestation record without changing the original signed response. S2 implementation remains pending. |
 | 0.4.1 | 2026-12-01 | Recorded signed owner approval of all seven decisions, source-review declarations and conditional S2 authorization; reading-date clarification pending, no activation. |
 | 0.4.0 | 2026-12-01 | s8: the source comparison s7 asked for (ten passages across nine witnesses, dependencies and variants kept), the aspect convention's support and measured effect, the published-example inventory, gaps, and a recommended bounded KP-P. No attestation filled; nothing activated. |

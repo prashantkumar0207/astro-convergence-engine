@@ -1382,7 +1382,8 @@ def registry_integrity_failures(registry: rule_registry.RuleRegistry, issued: di
         kp_keys = {record["key"] for record in json.loads(kp_path.read_bytes())["rules"]} if kp_path.exists() else set()
         # ADR-0139 s14.2: the KP genuine (citation-only) publication is a fourth family, allocated after the KP fixtures.
         kp_genuine_path = directory / author_rule_registry.KP_SOURCED_SOURCE_NAME
-        kp_keys |= {record["key"] for record in json.loads(kp_genuine_path.read_bytes())["rules"]}             if kp_genuine_path.exists() else set()
+        kp_keys |= {record["key"] for record in json.loads(kp_genuine_path.read_bytes())["rules"]} \
+            if kp_genuine_path.exists() else set()
         issued_keys = {key for key, _school in issued.values()}
         fixture_numbers = {number for number, (key, _school) in issued.items() if key in fixture_keys}
         allocation_ok = (sorted(issued) == list(range(1, len(issued) + 1)) and
@@ -5604,7 +5605,8 @@ def gate_ad_kp_second_system():
         fail("Gate AD: the KP fixture publication is not the two governed 7th-cusp fixtures, or the pinned snapshot moved")
     issued = rule_registry.read_history(rule_registry.DATA_DIR / rule_registry.HISTORY_NAME)
     first, later = adr0132_prefix(issued)
-    if len(first) != ADR0132_ALLOCATIONS or sorted(item.rule.number for item in fixtures.rules()) != [11, 12] or             later_allocation_failures(later, fixtures, rule_registry.kp_sourced()):
+    if len(first) != ADR0132_ALLOCATIONS or sorted(item.rule.number for item in fixtures.rules()) != [11, 12] or \
+            later_allocation_failures(later, fixtures, rule_registry.kp_sourced()):
         fail("Gate AD: the allocation history is not ADR-0132's ten followed by the two KP fixtures")
     preserved["the two KP fixtures are RUL 11 and 12, allocated after ADR-0132's ten, in their own publication"] = True
 

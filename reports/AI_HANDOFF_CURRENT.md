@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | INDEX ONLY - navigation aid, not evidence. See "What this file is" below. |
-| Version | 9.78.0 |
+| Version | 9.79.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-01 (The KP-P research package for CEO audit.) |
+| Last updated | 2026-12-01 (WP-K1 stage S2 implemented: KP-P, gate AE.) |
 | Review cadence | Regenerate at the start of a session if stale; not load-bearing if it isn't. |
 
 # AI handoff: current state index
@@ -68,6 +68,19 @@ python scripts/check_adr_numbering.py             # highest issued ADR number
 - `CLAUDE.md` and `.claude/rules/*.md` - operating rules for an AI collaborator in this repository.
 
 ## Task handoff log (Claude -> ChatGPT, most recent first)
+
+### 2026-12-01 - WP-K1 stage S2: KP-P (`ADR-0139` s14, s15)
+
+- **Decision first:** s14 records the owner's acceptance of X1 to X8 and the activation, verbatim (`8665b1b`), before any code.
+- **KP-P:**
+  - RUL 13, allocated by the governed process.
+  - Published citation-only, then attested: the owner's s9 texts are bound by hash in `kp_attestations.json`.
+  - Admitted from the KP verified pin only; fires on PROMISED and MIXED only.
+  - Untimed evidence, re-derived under its pin on every write and checked read.
+  - Explained with its claim states, the attestation and the N2 disclosure.
+- **Evidence (`f0940d7ed6483e967d8ab25107a056ad061378fd`):** gate AE 26/6/8; gates A to AD as before but for the declared gate M count; mutation audit 46 of 46 caught;
+  CI `46603550605`.
+- **Not done:** no merge; KP-D, DBA timing, real data, prediction and CONVERGENCE deferred.
 
 ### 2026-12-01 - The KP-P research package (`docs/KP_VERIFICATION_WORKSHEET.md` s8; `ADR-0139` s13, PROPOSED)
 

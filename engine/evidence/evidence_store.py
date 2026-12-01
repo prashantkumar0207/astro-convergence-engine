@@ -627,7 +627,8 @@ class EvidenceStore:
         evidence naming a KP rule is a KP item (_require_fit). Other identities, the legacy fixtures', are unaffected."""
 
         identity: RuleId = item.rule.rule
-        if (rule_registry.kp_fixture_identity(identity) or rule_registry.kp_genuine_identity(identity)) and                 not _untimed(item):
+        if (rule_registry.kp_fixture_identity(identity) or rule_registry.kp_genuine_identity(identity)) and \
+                not _untimed(item):
             raise StoreError(f"{identity} is a KP identity: evidence naming it is untimed KP evidence only, on "
                              f"the KP basis, recomputed by the governed KP verifier (ADR-0139 KD5; CEO HOLD H2 on PR #75)")
 
@@ -647,7 +648,8 @@ class EvidenceStore:
         """The admitted genuine KP record is read only under the KP verified publication's exact pin: a row naming it under
         any other snapshot is refused, never read as legitimate history (ADR-0139 s14.2; as ADR-0136 E10 for Parashari)."""
 
-        if rule_registry.kp_admitted(item.rule.rule, item.rule.version, item.rule.variant) and                 rule.spec.knowledge_snapshot_hash != rule_registry.KP_VERIFIED_PINNED_SNAPSHOT_SHA256:
+        if rule_registry.kp_admitted(item.rule.rule, item.rule.version, item.rule.variant) and \
+                rule.spec.knowledge_snapshot_hash != rule_registry.KP_VERIFIED_PINNED_SNAPSHOT_SHA256:
             raise StoreError(f"{item.rule.rule} v{item.rule.version} {item.rule.variant!r} is the genuine KP record: it is "
                              f"read only under the KP verified publication's pin, "
                              f"{rule_registry.KP_VERIFIED_PINNED_SNAPSHOT_SHA256} (ADR-0139 s14.2)")
