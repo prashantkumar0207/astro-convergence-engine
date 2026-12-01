@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | INDEX ONLY - navigation aid, not evidence. See "What this file is" below. |
-| Version | 9.79.0 |
+| Version | 9.80.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-01 (WP-K1 stage S2 implemented: KP-P, gate AE.) |
+| Last updated | 2026-12-01 (WP-K1 closed; CONVERGENCE architecture planning, DP-043.) |
 | Review cadence | Regenerate at the start of a session if stale; not load-bearing if it isn't. |
 
 # AI handoff: current state index
@@ -68,6 +68,17 @@ python scripts/check_adr_numbering.py             # highest issued ADR number
 - `CLAUDE.md` and `.claude/rules/*.md` - operating rules for an AI collaborator in this repository.
 
 ## Task handoff log (Claude -> ChatGPT, most recent first)
+
+### 2026-12-01 - WP-K1 closed; CONVERGENCE architecture decisions and certification plan (`ADR-0141`, `DP-043`)
+
+- **Merge:** PR #75 merged at `057cb62`, with parents `c469d39` and the approved `db73985`; post-merge CI `46611741239 (4/4)`.
+- **`ADR-0141`:** the owner's closure and authorization, verbatim. CONVERGENCE implementation is not authorized.
+- **`DP-043`:**
+  - options and recommendations for C1 to C10;
+  - four new gaps from the WP-K1 evidence: evaluated-fact astronomical nodes, profile-less chart nodes, the store's cross-system
+    refusal, and no shared claim;
+  - H8 ratification, the architecture, exit criteria CE1 to CE12, and work packages WP-C1 to WP-C3.
+- **Next:** the CEO's review of `DP-043`; the owner's decisions.
 
 ### 2026-12-01 - WP-K1 stage S2: KP-P (`ADR-0139` s14, s15)
 
