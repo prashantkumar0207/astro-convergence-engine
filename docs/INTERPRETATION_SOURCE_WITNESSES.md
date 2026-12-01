@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | **PROPOSED. A record of candidate source witnesses only (`ADR-0130` s3).** Nothing here authorizes publication of any rule. |
-| Version | 0.4.0 |
+| Version | 0.5.0 |
 | Owner | Project Owner (`ADR-0051` D4) |
-| Last updated | 2026-11-30 (s6, s7: reference access and source-first research, `ADR-0140`; KP witnesses, `ADR-0139`) |
+| Last updated | 2026-12-02 (s6: the permanent source-discovery directive, `ADR-0143`) |
 | Review cadence | On any change to a witness, a locator or a rights decision |
 
 # INTERPRETATION source witnesses
@@ -142,6 +142,12 @@ negative/mutation controls, pass CI, and undergo independent CEO review before a
   also kept outside Git, rehashing only new or changed files. A witness cited here must match its catalogue hash when it is read.
 - **KP witnesses.** Readers III and IV (W-KP3, W-KP4) are recorded, with their hashes and locators, in `docs/KP_VERIFICATION_WORKSHEET.md`.
   KP locators use the six-part format of `ADR-0139` s12; BPHS locators keep `ADR-0130`'s.
+
+- **Source discovery and acquisition (permanent owner directive, `ADR-0143`).**
+  - Discovery of publicly available sources is permitted.
+  - Every acquisition of material is owner-controlled.
+  - No external correspondence, organizational verification requests, purchases, subscriptions or registrations are made.
+  - Internal validation requirements are unchanged.
 
 ## 7. Source-first research (`ADR-0140`)
 

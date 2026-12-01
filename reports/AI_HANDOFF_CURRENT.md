@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | INDEX ONLY - navigation aid, not evidence. See "What this file is" below. |
-| Version | 9.84.0 |
+| Version | 9.85.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-01 (WP-C1 HOLD H1 remediated.) |
+| Last updated | 2026-12-02 (ADR-0143: WP-C2 authorized; design fixed before coding.) |
 | Review cadence | Regenerate at the start of a session if stale; not load-bearing if it isn't. |
 
 # AI handoff: current state index
@@ -68,6 +68,20 @@ python scripts/check_adr_numbering.py             # highest issued ADR number
 - `CLAUDE.md` and `.claude/rules/*.md` - operating rules for an AI collaborator in this repository.
 
 ## Task handoff log (Claude -> ChatGPT, most recent first)
+
+### 2026-12-02 - `ADR-0143`: WP-C1 closed; WP-C2 authorized; the permanent source-discovery directive
+
+- **WP-C1 closure** ratified at `220a51a`, persisted here.
+- **The directive:**
+  - public source discovery is permitted;
+  - all acquisition is owner-controlled;
+  - no external correspondence, verification requests, purchases, subscriptions or registrations.
+  Recorded in `docs/INTERPRETATION_SOURCE_WITNESSES.md` s6.
+- **WP-C2 design and exit criteria V1 to V13,** fixed before code:
+  - the exact packing S, the hitting set and the H4-positive I;
+  - pair classes; incomplete units excluded from S and I;
+  - correlation refused; per-polarity computation;
+  - store-backed units; gate AG.
 
 ### 2026-12-01 - WP-C1 HOLD H1 remediated (`ADR-0142` s4)
 
