@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | INDEX ONLY - navigation aid, not evidence. See "What this file is" below. |
-| Version | 9.77.0 |
+| Version | 9.78.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-11-30 (Stage S1 passed; stage S2 prepared, KP-P only; ADR-0140.) |
+| Last updated | 2026-12-01 (The KP-P research package for CEO audit.) |
 | Review cadence | Regenerate at the start of a session if stale; not load-bearing if it isn't. |
 
 # AI handoff: current state index
@@ -68,6 +68,20 @@ python scripts/check_adr_numbering.py             # highest issued ADR number
 - `CLAUDE.md` and `.claude/rules/*.md` - operating rules for an AI collaborator in this repository.
 
 ## Task handoff log (Claude -> ChatGPT, most recent first)
+
+### 2026-12-01 - The KP-P research package (`docs/KP_VERIFICATION_WORKSHEET.md` s8; `ADR-0139` s13, PROPOSED)
+
+- **Operator:** every natal promise statement on the 7th CSL uses **any one** of 2, 7, 11. It is primary at Reader IV printed p. 121;
+  the KSK school restates it, which is not independent. "All three" is only the DBA timing combination.
+- **Sources:** ten passages across nine witnesses, hashed, located and checked on the rendered page. Dependencies are recorded. Variants
+  (5 and 8; any level; other routes; the Nadi method) are kept and not adopted.
+- **Aspect convention** (`ADR-0078`, node substitution only):
+  - KP-P's outcome changes on 2 of 144 charts without it.
+  - Reader IV gives node substitution without the aspect step.
+  - Kept unchanged, as N2.
+- **Published examples:** about 47 candidate cases, doctrine checks only.
+- **Proposed S2 exit criteria** X1 to X8 (`ADR-0139` s13.1). The DBA timing capability is a separate future certification.
+- **Not done:** no allocation, activation, kernel change, merge or CONVERGENCE.
 
 ### 2026-11-30 - CEO PASS on stage S1; stage S2 prepared (KP-P only); the reference library (`ADR-0139` s12, `ADR-0140`)
 

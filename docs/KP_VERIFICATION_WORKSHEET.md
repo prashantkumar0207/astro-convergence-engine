@@ -3,10 +3,10 @@ Document status header - keep current on every edit.
 -->
 | Field | Value |
 |---|---|
-| Status | **OPEN. KP-P-only human-review worksheet (`ADR-0139` s12); partial owner responses recorded in s7, attestation not completed.** No genuine KP rule is published, verified or admitted until the owner completes it and explicitly authorizes activation. KP-D is deferred (s4.4). |
-| Version | 0.3.1 |
+| Status | **OPEN. KP-P-only human-review worksheet (`ADR-0139` s12); partial owner responses recorded in s7, attestation not completed; s8 is the source comparison and the recommended bounded KP-P, for CEO audit.** No genuine KP rule is published, verified or admitted until the owner completes it and explicitly authorizes activation. KP-D is deferred (s4.4). |
+| Version | 0.4.0 |
 | Owner | Project Owner (`ADR-0051` D4) |
-| Last updated | 2026-11-30 (partial owner responses; source comparison requested) |
+| Last updated | 2026-12-01 (s8: source comparison; recommended bounded KP-P) |
 | Review cadence | On each verifier entry, and on any change to a witness, a locator or a proposed record |
 
 # KP human-review worksheet: KP-P, the 7th cusp's sub-lord and the promise group (stage S2)
@@ -176,10 +176,152 @@ The numbered questions covered (1) source location, (2) L4 condition, (3) any-on
   signature were not supplied. Do not fill s4 or s5 as a completed independent attestation. The worksheet remains OPEN.
   Return a compact source-comparison packet and recommended scoped rule before requesting the final attestation and activation.
 
+## 8. Source comparison for KP-P (2026-12-01; for CEO audit; decides nothing)
+
+This answers s7's points 3, 6, 9, 12, 13 and 15. It was read from the owner's reference library (`ADR-0140`):
+- Every witness below was hashed from the library catalogue.
+- Each key passage was confirmed on its rendered page.
+- The matrix is in ACE's own words. Agreement is weighed by source and dependency, never by count.
+
+### 8.1 Witnesses added (s2 has W-KP3, W-KP4)
+
+| ID | Work (author) | SHA-256 | Kind |
+|---|---|---|---|
+| W-KP6 | *KP Reader VI: Horary Astrology* (K. S. Krishnamurti) | `b1350165cd3254af4e8c04601380e06d395d5420708c006cbd3d26be2b0cf5a8` | primary |
+| W-AFB | *Astrology for Beginners*, Vols 1 to 6 (K. Subramaniam, the author's son) | `059dd17e7fd3025f29709420437d571508b883c44b8fa574b8c93bcbafcb29ed` | secondary, KSK school |
+| W-EZ1 | *KP-Ezine* compilation, Feb 2007 to Dec 2010 (several authors) | `af752c5e9873ab35c3bcffd81d1049097a4bc66ab85a31597348cce4953744f5` | secondary |
+| W-EZ2 | *KP-Ezine* compilation, Jan 2011 to Dec 2014 | `72d6e9dcbacc00696a7c4dde90fe380efe47f09103f4ab888d4042e843f6f728` | secondary |
+| W-EZ3 | *KP-Ezine* compilation, Jan 2015 to Oct 2020 | `8da638e847a0418e1b20711c192c30d32f18b27d7a0941fd3f8a4bf44a0cc7be` | secondary |
+| W-NAV | *KP Navaratnamala* 1 to 3 (K. P. Kuppu Ganapathi; E-zine articles) | `74966d89156ff00501bd01a509195962cf7a4bc80fd716608d6cddffc2e364cf` | secondary, depends on the E-zine |
+| W-ASK | *Astro Secrets and KP*, Part 2 (M. P. Shanmugam) | `594372470d19614151555b5cf2eeb41736d62e76d3b1db7aa1eea7883995735b` | secondary |
+| W-UT1 | *Astrology: Marriage and Relationships* (Umang Taneja) | `7def3e851573b05879f1402779849546e7ca917bf2802734b7147d5ed8c31ae0` | a separate method (Nadi-based) |
+| W-UT2 | *Nadi Astrology: Accurate Predictive Methodology* (Umang Taneja, 2013) | `dcf17fb7b08e4b786fd232d3a552d3caa87294e5e5ad8abd0751fee2d2911ec2` | the same method; W-UT1 repeats its marriage chapter |
+
+- **Editions.** None is stated beyond what the files show.
+- **Unread.** Readers IV and V have unreadable text layers: IV was read by eye (s3), and V was not read (8.6).
+
+### 8.2 Source matrix: natal promise, corroboration and timing
+
+| # | Witness, locator | Context | Condition and logical operator | Extensions, exceptions | Depends on |
+|---|---|---|---|---|---|
+| M1 | W-KP4, Reader IV, ch. 38, printed p. 121 (L4) | natal | 7th cusp sub-lord signifies 7 **or** 2 **or** 11: promised | none on the page | primary |
+| M2 | W-KP6, Reader VI, second-marriage rule, printed p. 165 | horary | second marriage: 7th CSL in a dual sign (or its star lord is) **and** signifies 2 **or** 11 | a different question | primary |
+| M3 | W-AFB, printed p. 323 (PDF p. 327) | rule stated generally, illustrated on a horary query | 7th CSL signifies **any of** 2, 7, 11: promised | adds alternative routes (sub-sub-lord; Jupiter's aspect to the 7th CSL; Moon and Venus placements) and a fifth significator level (planets conjoined with or aspected by the significators) | KSK; family |
+| M4 | W-EZ1, Vol 3 Issue 4 (May 2009), p. 4, Tin Win (PDF p. 1227) | natal doctrine | promise needs **any** of 2, 7, 11. Denial only when the 7th CSL signifies negatives with **none** of 2, 7, 11. Any marriage house means not denied, whatever negatives are present. Timing is in the DBA, agreeing with transit | cites Reader IV and Reader V; 5 and 8 noted as other views | KSK |
+| M5 | W-EZ2, Aug 2012, p. 33, Tin Win Q&A (PDF p. 896) | natal doctrine | the 7th CSL needs **any** of 2, 7, 11. The DBA lords need 2, 7, 11 **with** the negatives weighed | | M4's author |
+| M6 | W-EZ1, June 2007, S. S. Hiremath, translated (PDF p. 280) | natal case | any one or more of 2, 7, 11, **and 5, 8** | widens the group | independent author; a variant |
+| M7 | W-EZ3, Apr 2020, p. 25, T. D. Kamalanabha Sarma (PDF p. 3339) | natal cases | any of 2, 7, 11 at **any** of the planet, star or sub level | a different signification method | a variant |
+| M8 | W-NAV, printed p. 80 (PDF p. 162) | summary table | no marriage when connected with 6, 10, 1 (12, 4) and **not** with any of 2, 7, 11 | Jupiter transit usually in 2, 7 or 11 | E-zine |
+| M9 | W-ASK, printed p. 226 (PDF p. 229) | natal timing | the dasa lord should be lord of 7, 2 or 11; Jupiter transit in any one of 2, 7, 11 | timing, not promise | KSK school |
+| M10 | W-UT1 printed p. 10 to 12 (PDF pp. 13 to 15); W-UT2 printed pp. 141 to 143 | natal **timing** | marriage occurs in the DBA of planets signifying the **combination** 2, 7, 11 (planet, star and sub levels), timed by transits over cuspal degrees | Venus may give marriage without it; 8 and 12 as facilitators | Nadi method, not KSK's CSL rule |
+
+### 8.3 Findings
+
+1. **Any one or all three (point 3).**
+   - Every passage that states a natal *promise* test on the 7th cusp's sub-lord uses **any one** of 2, 7, 11: M1 (primary), M3, M4, M5. No passage found requires all three for promise.
+   - "All three" appears only as a **timing combination** for the period lords (M5, M10). Elsewhere it is a corroboration preference, never a promise condition.
+   - The owner's point 3 matches the timing literature. It is not a promise rule.
+2. **Three separate things.**
+   - **Promise:** the 7th CSL signifies any of 2, 7, 11 (M1).
+   - **Corroboration:** how many of the three are signified. This is descriptive; no source scores it.
+   - **Timing:** the DBA lords, and transits, signify the combination (M4, M5, M9, M10).
+   KP-P is the first only.
+3. **MIXED.** M4 and M8 hold that a marriage house signified means not denied, whatever negatives are present. KP-P fires on MIXED, which is consistent with this, and nothing nets the two.
+4. **Contradictions and variants, preserved:**
+   - M6 adds houses 5 and 8.
+   - M7 counts any level.
+   - M3 adds other routes and a fifth significator level.
+   - M10 is a different method.
+   None is adopted.
+5. **Dependencies.**
+   - M4 and M5 share one author.
+   - M3 is the author's son's restatement.
+   - M8 compiles the E-zine.
+   - W-UT1 repeats W-UT2.
+   The only primary natal statement is M1. Its agreement with M3 to M5 is the KSK school restating itself, not independent corroboration.
+
+### 8.4 The aspect convention (point 9; `ADR-0078` s3, s6; `DP-029` s13.1)
+
+- **Where it acts.** Only when the 7th cusp's sub-lord is Rahu or Ketu. The node then takes the significations of:
+  1. a planet in its sign;
+  2. failing that, a planet aspecting its sign;
+  3. failing that, its sign's lord.
+  The aspect is whole-sign: every planet aspects the 7th sign from its own; Mars also the 4th and 8th, Jupiter the 5th and 9th, Saturn
+  the 3rd and 10th. Other planets' significations never use aspect or conjunction.
+- **Source support.**
+  - Reader III's node order (conjunction, then aspect, then sign lord) is primary (`KP_SIGNIFICATOR_SPEC.md` s19.3).
+  - The aspect *table* is inferred from Krishnamurti's usage (`DP-029` s13.1); no passage states it whole.
+  - Reader IV printed p. 121 (L4's page) gives the node order **without** an aspect step: conjoined planet, then sign lord. This is a
+    primary-source difference, preserved here.
+- **ACE-defined parts:**
+  - the whole-sign table;
+  - same-sign conjunction with no orb;
+  - the first-listed planet taken when several qualify;
+  - the node replaced wholly by one substitute;
+  - the other node excluded;
+  - no fifth significator level (planets conjoined with or aspected by the significators), which M3 and Reader IV printed p. 118 list.
+- **Practical effect** (gate AD's 144 synthetic charts, read-only scratch analysis, nothing changed):
+
+  | Case | Charts |
+  |---|---|
+  | The sub-lord is a planet, so the convention is never consulted | 116 |
+  | The sub-lord is a node, decided by a planet in its sign | 15 |
+  | The sub-lord is a node, decided by the aspect step | 13 |
+  | … of those 13, a different four-way verdict without the aspect step | 6 |
+  | … of those 13, a different KP-P outcome without the aspect step | 2 |
+  | Node charts where more than one planet qualified, so the first-listed tie-break decides | 10 of 28 |
+
+  Examples, with Rahu as the 7th cusp's sub-lord:
+  - **1998-01-19T10:20.** Mars and Jupiter both aspect Rahu's sign, and Mars, listed first, is taken. The verdict is MIXED, so KP-P fires.
+    Going straight to the sign lord (Sun) would give UNDETERMINED, so KP-P would not fire.
+  - **2000-06-25T22:20.** Saturn's aspect decides: MIXED. With the sign lord (Moon), the verdict would be PROMISED. KP-P fires either
+    way.
+- **Recommendation for N2.** Keep the certified convention unchanged for S2. It is certified and disclosed, and changing it would
+  reopen `KP_SIGNIFICATOR_V1`. The owner reviews it as an ACE inference, with the Reader IV difference and the tie-break stated.
+
+### 8.5 Published worked examples (point 12)
+
+- **Candidates.** About 47 pages carry a marriage case with full birth data (date, time, place) and a stated outcome:
+  - Taneja (W-UT1): 16;
+  - the E-zine compilations: 27;
+  - W-NAV: 2;
+  - W-ASK: 2.
+  Reader IV's charts are shown without full birth data where checked (ch. 35).
+- **What they are.** Published, author-selected illustrations: suitable as **doctrine and application checks**, comparing ACE's
+  computation with the author's stated sub-lord and significations. They are not an unbiased sample and not independent validation.
+  Each also needs its birth data confirmed and its method identified (Taneja's cases are Nadi-method).
+- **What they are not.** Independent historical validation needs cases chosen without regard to the outcome, recorded in the H2 ledger
+  before analysis. Protected holdouts are untouched ledger events (`ADR-0116`). Neither is created by these examples.
+
+### 8.6 Gaps
+
+- Reader V (W-KP5, the cited source for "promise by the CSL, timing by the DBA and transits", M4) has an unreadable text layer, and its
+  page numbering differs from the citation; the passage is not located.
+- No KP source in the library states the whole aspect table.
+- Folders 04 to 11 of the library are empty.
+
+### 8.7 Recommendation (for the CEO's and the owner's decision)
+
+- **KP-P, bounded.**
+  - Natal only. KP-P fires when the 7th cusp's sub-lord's certified signification set (`ADR-0078`, unchanged) contains **any** of 2,
+    7, 11.
+  - Cited to M1 (L4), with L2 and L3 as rationale.
+  - It states that marriage is described as promised. It never states timing, strength or denial.
+  - Which of 2, 7, 11 are signified, and the retrograde qualifier, are shown as recorded facts, never scored.
+  - MIXED fires KP-P with its negatives shown; UNDETERMINED or DENIED fires nothing and claims nothing.
+- **Excluded from KP-P.** 5 and 8; the other routes; the fifth significator level; any-level signification; Nadi signification; all
+  timing.
+- **Future capability, separately certified (DBA).** Marriage timing:
+  - Vimshottari dasa, bhukti and antara lords (their maha, antar and pratyantar timelines are already certified, `certify_vimshottari.py`) signifying the 2, 7, 11 combination, with
+    negatives weighed;
+  - transits and ruling planets.
+  It needs its own decision, source matrix and certification; it is not part of S2.
+
 ## Change history
 
 | Version | Date | Change |
 |---|---|---|
+| 0.4.0 | 2026-12-01 | s8: the source comparison s7 asked for (ten passages across nine witnesses, dependencies and variants kept), the aspect convention's support and measured effect, the published-example inventory, gaps, and a recommended bounded KP-P. No attestation filled; nothing activated. |
 | 0.3.1 | 2026-11-30 | Recorded the owner's verbatim partial responses and CEO disposition; no attestation, rule activation or merge authorization inferred. |
 | 0.3.0 | 2026-11-30 | KP-P only (`ADR-0139` s12): the checks, verifier record and activation steps cover KP-P alone; KP-D deferred, with L1, L5 and L6 kept in their distinct scopes; the approved KP locator format applied and implemented. |
 | 0.2.0 | 2026-11-30 | Locators resolved against the rendered pages of the owner's reference copies (hashes recomputed and equal), in the CEO-recommended citation format. W-KP4's locators are corrected: L4 is printed p. 121 only; L5 concerns significators' sub-lords. New L6 is a natal denial passage on 4, 6 and 10. KP-D is reworded to L1's horary, single-party scope, with natal use an inference (N1). Edition and rights basis recorded as far as the copies show. |
