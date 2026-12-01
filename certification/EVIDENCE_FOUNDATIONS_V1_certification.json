@@ -1599,9 +1599,9 @@
   },
   "AF_factor_dependencies": {
    "classification": "negative_control",
-   "refusals_verified": 13,
-   "legitimate_reads_preserved": 8,
-   "controls_rejected": 8,
+   "refusals_verified": 16,
+   "legitimate_reads_preserved": 9,
+   "controls_rejected": 11,
    "refused": [
     "a KP read-set asked of a Parashari chart",
     "a KP read-set that omits a cusp",
@@ -1615,6 +1615,9 @@
     "a factor the vocabulary does not list",
     "a vocabulary deriving from a factor it does not list, under its own pin",
     "an altered factor vocabulary",
+    "an extra dependency into a profile chart of a factor-complete item, read",
+    "an extra dependency into a profile factor of a factor-complete item, read",
+    "an extra dependency into a underlying factor of a factor-complete item, read",
     "an extra factor edge into an item, read"
    ],
    "preserved": [
@@ -1625,7 +1628,8 @@
     "an identical item records an identical factor layer (deterministic)",
     "each untimed item's factor layer is recorded at creation, separate from its version-1 graph, and recomputed on every checked read",
     "the OR case: KP-P's read-set covers every disjunct on every chart, whichever decides",
-    "the pinned vocabulary: ten underlying factors and four profile-factor kinds"
+    "the pinned vocabulary: ten underlying factors and four profile-factor kinds",
+    "two items sharing every factor node (KP-P and the KP promise fixture on one chart) both read factor-complete: shared-node edges are accepted"
    ],
    "controls": [
     "a dated item's factor set is read without _require_factors",
@@ -1634,6 +1638,9 @@
     "a factor set with a missing factor is read without _require_factors",
     "a factor set with a substituted factor is read without _require_factors",
     "an altered vocabulary loads under its own hash as the pin",
+    "an extra dependency into a profile chart is read without _require_factor_incoming",
+    "an extra dependency into a profile factor is read without _require_factor_incoming",
+    "an extra dependency into a underlying factor is read without _require_factor_incoming",
     "an extra factor edge is read without _require_factors",
     "an unlisted factor is accepted without the vocabulary check"
    ],

@@ -37,4 +37,4 @@ def test_the_kp_read_set_covers_every_disjunct():
 def test_gate_af_passes_with_its_refusals_and_controls():
     result = certifier.gate_af_factor_dependencies()
     assert result["read_set_charts"] == 144
-    assert (result["refusals_verified"], result["legitimate_reads_preserved"], result["controls_rejected"]) == (13, 8, 8)
+    assert (result["refusals_verified"], result["legitimate_reads_preserved"], result["controls_rejected"]) == (16, 9, 11)

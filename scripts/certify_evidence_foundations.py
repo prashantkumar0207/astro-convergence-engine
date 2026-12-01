@@ -6555,6 +6555,7 @@ def gate_af_factor_dependencies():
                                   kp_verifier=kp_natal.verify_kp_item)
             store.register_rule(pinned.rule_version(RuleId.from_number(1), 1, "base"))
             store.register_rule(rule_registry.kp_verified().rule_version(RuleId.from_number(13), 2, "kp-reader-iv"))
+            store.register_rule(kp_fixtures.rule_version(RuleId.from_number(11), 1, "base"))
             owner = store.entities.persist(_z_person(_z_chart("natal", Z_FIRING)))
             parashari_chart = natal.kernel_chart(natal.entity_chart(store, owner, at))
             parashari_id = natal.project(store, interpretation.apply_rule(parashari_chart, RuleId.from_number(1), 1)
@@ -6562,9 +6563,11 @@ def gate_af_factor_dependencies():
             kp_chart_value = kp_natal.kernel_chart(kp_natal.entity_chart(store, owner, at))
             kp_id = kp_natal.project_kp(store, kp_application.apply_kp_verified(kp_chart_value, RuleId.from_number(13), 2)
                                         .records[0], kp_chart_value, owner, at)
-            return store, owner, parashari_id, kp_id
+            fixture_id = kp_natal.project_kp(store, kp_application.apply_kp_rule(kp_chart_value, RuleId.from_number(11), 1)
+                                             .records[0], kp_chart_value, owner, at)
+            return store, owner, parashari_id, kp_id, fixture_id
 
-        store, owner, parashari_id, kp_id = world(folder)
+        store, owner, parashari_id, kp_id, fixture_id = world(folder)
 
         # ---- W3, W4: the factor layer recorded at creation and verified on read; version 1 untouched
         identity = {"entity": owner.value, "entity_revision": 1, "chart_label": "natal"}
@@ -6586,6 +6589,13 @@ def gate_af_factor_dependencies():
             fail("Gate AF: the factor layer is not separate from the version-1 graph")
         preserved["each untimed item's factor layer is recorded at creation, separate from its version-1 graph, and "
                   "recomputed on every checked read"] = True
+        kp_layer, fixture_layer = EvidenceStore.factor_layer(store, kp_id), EvidenceStore.factor_layer(store, fixture_id)
+        if set(kp_layer[0]) != set(fixture_layer[0]) or not store.factor_status(fixture_id).complete or \
+                {edge for edge in kp_layer[1] if edge[1] == "derives_from"} != \
+                {edge for edge in fixture_layer[1] if edge[1] == "derives_from"}:
+            fail("Gate AF: two items sharing every factor node do not both read as factor-complete")
+        preserved["two items sharing every factor node (KP-P and the KP promise fixture on one chart) both read "
+                  "factor-complete: shared-node edges are accepted"] = True
 
         # ---- W5: profile separation over one underlying factor
         parashari_nodes, parashari_edges = EvidenceStore.factor_layer(store, parashari_id)
@@ -6629,7 +6639,7 @@ def gate_af_factor_dependencies():
             fail("Gate AF: a verified recomputation of a legacy row is not judged on its own factors")
         preserved["a verified recomputation of a legacy row is factor-complete, not penalized by its predecessor"] = True
         (Path(folder) / "again").mkdir()
-        duplicate_store, _owner, duplicate_id, _kp = world(Path(folder) / "again")
+        duplicate_store, _owner, duplicate_id, _kp, _fixture = world(Path(folder) / "again")
         if duplicate_store.factor_layer(duplicate_id) != store.factor_layer(parashari_id):
             fail("Gate AF: an identical item in another store does not record an identical factor layer")
         duplicate_store.close()
@@ -6690,7 +6700,28 @@ def gate_af_factor_dependencies():
         refuses("a factor set recorded for a dated item, read", lambda: forged_store.load(dated_forged),
                 "only for an item an evaluator reports")
 
+        # ---- refusals: an extra dependency into an internal node of a factor-complete item (CEO HOLD H1 on WP-C1)
+        internal = {}
+        for number, (label, node_kind) in enumerate((("profile factor", "profile_factor"), ("profile chart", "profile_chart"),
+                                                     ("underlying factor", "underlying_factor"))):
+            (Path(folder) / f"internal{number}").mkdir()
+            internal_store, internal_owner, internal_id, _kp_id, _fixture_id = world(Path(folder) / f"internal{number}")
+            nodes, _edges = EvidenceStore.factor_layer(internal_store, internal_id)
+            node = sorted(key for key, (kind, _payload) in nodes.items() if kind == node_kind)[0]
+            foreign = factor_graph.underlying_key(identity, "body.mercury" if lord != "Mercury" else "body.venus")
+            internal_store._db.execute("INSERT INTO factor_edges (source_key, kind, target_key) VALUES (?, ?, ?)",
+                                       (foreign, "derives_from", node))
+            internal[label] = (internal_store, internal_id)
+            refuses(f"an extra dependency into a {label} of a factor-complete item, read",
+                    lambda pair=internal[label]: pair[0].load(pair[1]), "a missing or an extra dependency")
+
         # ---- controls: each refusing check, weakened alone
+        for label, (internal_store, internal_id) in sorted(internal.items()):
+            weakened(f"an extra dependency into a {label} is read without _require_factor_incoming", EvidenceStore,
+                     "_require_factor_incoming", lambda self, evidence_id, nodes, edges: None,
+                     lambda pair=(internal_store, internal_id): pair[0].factor_status(pair[1]).complete)
+        for internal_store, _internal_id in internal.values():
+            internal_store.close()
         weakened("an altered vocabulary loads under its own hash as the pin", factors_model, "FACTOR_VOCABULARY_SHA256",
                  hashlib.sha256(altered).hexdigest(), lambda: (lambda place: (
                      (Path(place) / "v.json").write_bytes(altered),

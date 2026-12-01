@@ -622,10 +622,21 @@ class EvidenceStore:
             "SELECT source_key, kind, target_key FROM factor_edges WHERE target_key = ?", (target,)).fetchall()}
         if recorded != {edge for edge in edges if edge[2] == target}:
             raise StoreError(f"{evidence_id}: the factor edges into it are not its recomputed read-set (ADR-0142 W4)")
-        for source, kind, end in edges:
-            if end != target and self._db.execute("SELECT 1 FROM factor_edges WHERE source_key = ? AND kind = ? AND "
-                                                  "target_key = ?", (source, kind, end)).fetchone() is None:
-                raise StoreError(f"{evidence_id}: an edge of its factor layer is missing (ADR-0142 W4)")
+        self._require_factor_incoming(evidence_id, nodes, edges)
+
+    def _require_factor_incoming(self, evidence_id: EvidenceId, nodes: dict, edges: tuple) -> None:
+        """Every node of the item's factor layer has exactly its expected incoming edges: none missing, none extra (CEO
+        HOLD H1 on WP-C1; DP-043 s4.3). A node's legitimate incoming edges are fixed by its own identity: an underlying
+        factor's from its chart's input node, a profile chart's from its chart frame, a profile factor's from the
+        underlying factors it derives from and its profile chart. So items sharing a node expect the same edges into it,
+        and an item's dependencies, the ancestors of its evidence node, are exactly its read-set."""
+
+        for key in nodes:
+            recorded = {tuple(edge) for edge in self._db.execute(
+                "SELECT source_key, kind, target_key FROM factor_edges WHERE target_key = ?", (key,)).fetchall()}
+            if recorded != {edge for edge in edges if edge[2] == key}:
+                raise StoreError(f"{evidence_id}: a node of its factor layer has a missing or an extra dependency: its "
+                                 f"incoming edges are not those its identity fixes (ADR-0142 W4)")
 
     def factor_status(self, evidence_id: EvidenceId) -> FactorStatus:
         """Whether the item's factor dependencies are recorded and verified, through a checked read (ADR-0142 W6). A
