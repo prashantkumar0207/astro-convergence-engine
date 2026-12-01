@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | **ACCEPTED (`ADR-0062`) - canonical, machine-checkable current-state record.** Regenerate/refresh on every meaningful implementation task, same discipline as `reports/AI_HANDOFF_CURRENT.md`. |
-| Version | 7.80.0 |
+| Version | 7.81.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-01 (**`ADR-0141`: WP-K1 closed, PR #75 merged at `057cb62`; CONVERGENCE architecture decisions and certification planning authorized (`DP-043`).** Implementation not authorized.) |
+| Last updated | 2026-12-01 (**`DP-043` 2.0.0: the CEO's architecture HOLD (H1 to H4) answered.** No CONVERGENCE code.) |
 | Review cadence | Refresh at the start of a session if stale; not load-bearing if it isn't. |
 
 # ACE execution state
@@ -47,13 +47,13 @@ independently is in these fields plus the pointers they name.
 | `CURRENT_AUTHORIZED_TASK` | `ADR-0141`: CONVERGENCE architecture decisions and certification planning (`DP-043`). Not authorized: any CONVERGENCE code before the owner approves its architecture and fixed exit criteria; KP-D, DBA timing, real data, prediction, measured performance or confidence. |
 | `TASK_OWNER` | CHATGPT (CEO review of `DP-043`), USER (the `DP-043` decisions, H8 ratification, the architecture and exit criteria). |
 | `STATUS` | INTERPRETATION entered, synthetic-only. WP-I1 closed: certified house-lord placement (`PARASHARI_HOUSE_LORD_V1`, certified support), closed condition evaluation, synthetic rule application and deterministic explanation (gate Y). `ADR-0133` D1, D3, D4 and D5 accepted; D2 active for synthetic application (`ADR-0135`, WP-I3 closed, gate AA). `ADR-0136` (WP-I4 closed, PR #73, `e7eb8cb`): the twelve attested version-2 records of RUL 5 to 10 in untimed natal evidence on synthetic charts, gate AB; S2-3 MET for them only (s10). `ADR-0137` (WP-I5 closed, PR #74, `c469d39`): the explanation boundary over the publication bound to checked evidence, gate AC. **INTERPRETATION EXITED (`ADR-0138`).** `ADR-0134` resolves D6: H4 2.1.0 adds explicitly untimed natal evidence (s13). Every other genuine rule is still refused (`ADR-0132` s4). `EVIDENCE_FOUNDATIONS_V1` passes gates A to AC on `main`. Every certified calculation is unchanged. Limitations carried: L2, the qualifications X1, X2, X3 and I4, every certification non-claim, the three `TRANSIT_V1` overclaims, and prediction issuance without a roadmap placement. The product contract's canonical text is `specs/PROJECT_CHARTER.md` v1.4.0 (owner-ratified, `ADR-0117` and its addendum); the product-objective definition is CLOSED (`ADR-0118` s2). Neither is restated here. |
-| `LAST_COMPLETED_ACTION` | PR #75 merged (`057cb62`, two parents, pinned to `db73985`); WP-K1 closure recorded (`ADR-0141`); `DP-043` drafted. |
+| `LAST_COMPLETED_ACTION` | `DP-043` revised to 2.0.0 for the CEO's HOLD: dependency-set semantics (set packing, hitting set), factor layers and graph version 2, the figures N, S and I, claim alignment, amended vocabulary, result identity, CE1 to CE15, WP-C1 criteria W1 to W8. |
 | `LAST_COMMIT` (main) | `c469d395c824b225d61a5b98c00c153a407c124a` (PR #74 merge; parents `e7eb8cb` and `a128076`). |
 | `LAST_COMMIT` (kp-wp-k1) | This branch, from `main` `c469d395c824b225d61a5b98c00c153a407c124a`; check its head live. |
 | `LAST_CI_RUN` | `46377123744` at `c469d39`: push to `main`, success on all four jobs. |
 | `LAST_CEO_DECISION` | PASS on PR #74 at `a128076`, for combined WP-I5 and INTERPRETATION exit approval. |
 | `NEXT_AUTHORIZED_ACTION` | The CEO's review of `DP-043`; then the owner's decisions C1 to C10, H8 ratification and the independence design's approval, and the fixed exit criteria CE1 to CE12. Then, if authorized, WP-C1 (factor nodes). |
-| `WAITING_FOR` | CHATGPT: review of `DP-043`. USER: the CONVERGENCE architecture decisions and exit criteria. |
+| `WAITING_FOR` | CHATGPT: re-review of `DP-043` 2.0.0. USER: the CONVERGENCE decisions and exit criteria. |
 | `BLOCKER` | CONVERGENCE entry needs H8 ratified, the independence design approved, and the cut level and unknown-relationship policy decided (Q8 matrix s8). |
 | `CEO_APPROVAL_REQUIRED` | `DP-043`; CONVERGENCE entry, its independence-computation checkpoint and exit. |
 | `CLAUDE_ACTION_REQUIRED` | None until the owner decides `ADR-0139` s5. Every relevant specification, milestone and review carries the Charter-compliance statement. |
@@ -79,6 +79,7 @@ exactly as `reports/AI_HANDOFF_CURRENT.md` already requires of itself.
 
 | Version | Date | Change |
 |---|---|---|
+| 7.81.0 | 2026-12-01 | **`DP-043` 2.0.0 for the CEO's HOLD.** |
 | 7.80.0 | 2026-12-01 | **`ADR-0141`: WP-K1 closed (PR #75 merged); CONVERGENCE architecture planning (`DP-043`).** Current-status fields reconciled. |
 | 7.79.0 | 2026-12-01 | **`ADR-0139` s14 and s15: KP-P activated and implemented (WP-K1 stage S2, gate AE).** Current-status fields reconciled. |
 | 7.78.0 | 2026-12-01 | **The KP-P source comparison and the proposed S2 exit criteria (`ADR-0139` s13, PROPOSED).** Stale fields reconciled. |

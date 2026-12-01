@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | INDEX ONLY - navigation aid, not evidence. See "What this file is" below. |
-| Version | 9.80.0 |
+| Version | 9.81.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-01 (WP-K1 closed; CONVERGENCE architecture planning, DP-043.) |
+| Last updated | 2026-12-01 (DP-043 2.0.0: the CEO's HOLD answered.) |
 | Review cadence | Regenerate at the start of a session if stale; not load-bearing if it isn't. |
 
 # AI handoff: current state index
@@ -68,6 +68,23 @@ python scripts/check_adr_numbering.py             # highest issued ADR number
 - `CLAUDE.md` and `.claude/rules/*.md` - operating rules for an AI collaborator in this repository.
 
 ## Task handoff log (Claude -> ChatGPT, most recent first)
+
+### 2026-12-01 - `DP-043` 2.0.0: the CEO's architecture HOLD answered
+
+- **H1:**
+  - Complete AND dependency sets, with OR read-sets in full.
+  - Set packing (S) and the minimum hitting set; max-flow only as a single-factor cross-check.
+  - Counterexample checked by brute force: paths give 2, packing gives 1, hitting set {Saturn}.
+- **H2:**
+  - Underlying and profile factor layers.
+  - Additive graph version 2, checked factor completeness, legacy fail-closed, no rewrite.
+  - Conventions never separate.
+- **H3:** N, S (upper) and I (lower, H4-positive only) kept apart; exact pair classes and denominators; the K-flag.
+- **H4:**
+  - Strong convergence defined but proven unreachable in V1.
+  - Alignment by proposition, domain, scope, timing and qualifiers.
+  - Synthetic never genuine; birth-data uncertainty orthogonal; "could have disagreed" defined.
+- **Also:** result identity; CE1 to CE15; W1 to W8; the mandatory adversarial cases. No code.
 
 ### 2026-12-01 - WP-K1 closed; CONVERGENCE architecture decisions and certification plan (`ADR-0141`, `DP-043`)
 
