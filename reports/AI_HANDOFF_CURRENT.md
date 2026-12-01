@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | INDEX ONLY - navigation aid, not evidence. See "What this file is" below. |
-| Version | 9.83.0 |
+| Version | 9.84.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-01 (WP-C1 implemented: gate AF.) |
+| Last updated | 2026-12-01 (WP-C1 HOLD H1 remediated.) |
 | Review cadence | Regenerate at the start of a session if stale; not load-bearing if it isn't. |
 
 # AI handoff: current state index
@@ -68,6 +68,19 @@ python scripts/check_adr_numbering.py             # highest issued ADR number
 - `CLAUDE.md` and `.claude/rules/*.md` - operating rules for an AI collaborator in this repository.
 
 ## Task handoff log (Claude -> ChatGPT, most recent first)
+
+### 2026-12-01 - WP-C1 HOLD H1 remediated (`ADR-0142` s4)
+
+- **Reproduced at `db849b8`:** an extra dependency (another planet's underlying factor) into a factor-complete item's profile
+  factor was accepted, and the item still read complete.
+- **Correction:** `_require_factor_incoming` requires exactly the incoming edges each layer node's identity fixes. Shared nodes
+  are accepted, because sharers expect the same edges.
+- **Gate AF 16/9/11:**
+  - refusals for extra dependencies into a profile factor, a profile chart and an underlying factor;
+  - three single-check controls;
+  - a shared-node legitimate case.
+- **Evidence (`4646b5b00224a96cecda508a942fa071a3a92090`):** mutation audit 21 of 21 caught; CI `46647637961`.
+- **Not done:** WP-C2, WP-C3, merge, real data.
 
 ### 2026-12-01 - CONVERGENCE WP-C1 implemented (`ADR-0142` s3)
 
