@@ -49,6 +49,21 @@
    "key": "sourced.parashari.tenth-lord-fifth-favourable",
    "number": 10,
    "school": "parashari"
+  },
+  {
+   "key": "synthetic.kp.seventh-cusp-sublord-promise",
+   "number": 11,
+   "school": "kp"
+  },
+  {
+   "key": "synthetic.kp.seventh-cusp-sublord-denial",
+   "number": 12,
+   "school": "kp"
+  },
+  {
+   "key": "sourced.kp.seventh-cusp-sublord-promise",
+   "number": 13,
+   "school": "kp"
   }
  ],
  "schema": "ace-rul-allocation-history-v1"

@@ -1,0 +1,38 @@
+{
+ "attestation": {
+  "ai_assistance": "none",
+  "confirmations": [
+   {
+    "id": "s9-signed-response",
+    "text": "I approve all seven decisions.\n\nPersonally read the three reference pages: YES \n\nDate of reading: 30/1102026\n\nAI assistance during the actual source review: NO\n\nPersonally computed and matched both witness SHA-256 hashes: YES\n\nI authorize recording my actual responses in GitHub.\n\nSignature: Prashant Kumar"
+   },
+   {
+    "id": "s9-date-clarification",
+    "text": "**30 November 2026**  confirmed"
+   }
+  ],
+  "method": "human_review_attestation",
+  "reviewed": [
+   "statement",
+   "locator",
+   "condition",
+   "domain",
+   "polarity"
+  ],
+  "verifier": "Project Owner"
+ },
+ "decision": "ADR-0139",
+ "keys": [
+  "sourced.kp.seventh-cusp-sublord-promise"
+ ],
+ "schema": "ace-kp-verified-rule-source-v1",
+ "version_2": {
+  "certification": {
+   "applicability_conditions": "not_assessed",
+   "measured_performance": null,
+   "source_attribution": "independently_checked",
+   "transcription_fidelity": "independently_checked"
+  },
+  "declared_strength": "independently checked by human-review attestation (ADR-0139), with no transcription; applicability (including the ACE-defined aspect convention, N2) and measured predictive performance not assessed"
+ }
+}

@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | **PROPOSED. A record of candidate source witnesses only (`ADR-0130` s3).** Nothing here authorizes publication of any rule. |
-| Version | 0.3.0 |
+| Version | 0.4.0 |
 | Owner | Project Owner (`ADR-0051` D4) |
-| Last updated | 2026-11-21 |
+| Last updated | 2026-11-30 (s6, s7: reference access and source-first research, `ADR-0140`; KP witnesses, `ADR-0139`) |
 | Review cadence | On any change to a witness, a locator or a rights decision |
 
 # INTERPRETATION source witnesses
@@ -131,3 +131,39 @@ or prediction. INTERPRETATION remains unentered.
 
 The Stage 2 package must maintain or strengthen Gate M and G1-G3, add Gate X refusals,
 negative/mutation controls, pass CI, and undergo independent CEO review before any merge.
+
+## 6. Reference access (`ADR-0140`)
+
+- **The library.** The owner keeps a private reference library of primary and secondary astrology works, by school. It is read-only
+  for ACE work: no file in it is modified, deleted, copied into a repository or committed.
+- **What stays out of Git.** Machine paths, private Drive links and IDs, the PDFs, page images and source text. The repository records
+  a witness by its SHA-256, its edition as the copy shows it ("not stated in the copy" when it shows none), and an exact locator.
+- **Access and catalogue.** Access is configured per machine, outside the repository, read-only. A SHA-256 catalogue of every PDF is
+  also kept outside Git, rehashing only new or changed files. A witness cited here must match its catalogue hash when it is read.
+- **KP witnesses.** Readers III and IV (W-KP3, W-KP4) are recorded, with their hashes and locators, in `docs/KP_VERIFICATION_WORKSHEET.md`.
+  KP locators use the six-part format of `ADR-0139` s12; BPHS locators keep `ADR-0130`'s.
+
+## 7. Source-first research (`ADR-0140`)
+
+For every astrological calculation, interpretation, rule or methodology ACE adopts, in every school (Parashari, KP, Jaimini, Nadi,
+Lal Kitab, Numerology, Muhurta, Prashna, Varshaphal and BTR):
+
+1. **Primary sources first.** Consult the applicable primary works before AI knowledge or secondary sources.
+2. **Compare where needed.** Compare editions, commentaries and competing methods.
+3. **Record each source fully:**
+   - its identity, edition and witness hash;
+   - the exact locator;
+   - its conditions, exceptions and context.
+4. **Keep four kinds of claim apart:**
+   - an explicit source statement;
+   - an author's interpretation;
+   - an ACE-defined inference;
+   - an empirical finding.
+5. **Preserve contradictions.** Contradictory teachings are kept, not reconciled arbitrarily.
+6. **Keep the boundaries.** Schools stay separate, and so do domain architectures.
+7. **Repetition is not corroboration.** Several books repeating one teaching are not independent evidence.
+8. **Authority is not accuracy.** Textual authority is never evidence of predictive accuracy.
+9. **Name the gaps.** Where the library is insufficient, record the specific missing source and the research gap.
+
+Additional books never reopen a certified milestone by themselves. A material discrepancy they reveal is recorded here or in an
+`OPEN_QUESTIONS.md` entry, for governed resolution.

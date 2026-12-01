@@ -1,0 +1,84 @@
+{
+ "rules": [
+  {
+   "activation_conditions": [],
+   "certification": {
+    "applicability_conditions": "not_assessed",
+    "measured_performance": null,
+    "source_attribution": "not_assessed",
+    "transcription_fidelity": "not_assessed"
+   },
+   "citation": {
+    "locator": "fixture rule 11, version 1",
+    "source": "Synthetic fixture source (not a real text)"
+   },
+   "condition": {
+    "kind": "cusp_sublord_signifies",
+    "parameters": {
+     "cusp": 7,
+     "houses": [
+      2,
+      7,
+      11
+     ]
+    }
+   },
+   "content_hash": "4ace5c48a3730e6db3dff307dd26fcd877142ed2ebc366d10cec1d87b5336f80",
+   "declared_strength": "as declared by the synthetic source",
+   "domain": "jataka",
+   "effect": "synthetic fixture effect: marriage",
+   "key": "synthetic.kp.seventh-cusp-sublord-promise",
+   "known_variants": [
+    "base"
+   ],
+   "polarity": "positive",
+   "rule": 11,
+   "school": "kp",
+   "statement": "Synthetic fixture statement: the seventh cusp sub-lord signifies the second, seventh or eleventh.",
+   "synthetic": true,
+   "variant": "base",
+   "version": 1
+  },
+  {
+   "activation_conditions": [],
+   "certification": {
+    "applicability_conditions": "not_assessed",
+    "measured_performance": null,
+    "source_attribution": "not_assessed",
+    "transcription_fidelity": "not_assessed"
+   },
+   "citation": {
+    "locator": "fixture rule 12, version 1",
+    "source": "Synthetic fixture source (not a real text)"
+   },
+   "condition": {
+    "kind": "cusp_sublord_signifies",
+    "parameters": {
+     "cusp": 7,
+     "houses": [
+      1,
+      6,
+      10,
+      12
+     ]
+    }
+   },
+   "content_hash": "c72c3b56ffa4cea17476d100642c1fbc3cc6dd1237e7d0ca70a4c6223b33a8df",
+   "declared_strength": "as declared by the synthetic source",
+   "domain": "jataka",
+   "effect": "synthetic fixture effect: marriage",
+   "key": "synthetic.kp.seventh-cusp-sublord-denial",
+   "known_variants": [
+    "base"
+   ],
+   "polarity": "negative",
+   "rule": 12,
+   "school": "kp",
+   "statement": "Synthetic fixture statement: the seventh cusp sub-lord signifies the first, sixth, tenth or twelfth.",
+   "synthetic": true,
+   "variant": "base",
+   "version": 1
+  }
+ ],
+ "schema": "ace-rule-snapshot-v1"
+}

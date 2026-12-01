@@ -78,6 +78,10 @@ NATAL_PLACEMENT_KINDS = ("house_lord_in_house", "planet_in_house", "planet_in_si
 #: The one natal verifier a store may hold: the governed `verify_natal_item` of engine/projection/natal.py (ADR-0134 U6).
 #: It is found by identity in the already-loaded module, never imported here: this module may not import the kernel (AC14).
 GOVERNED_NATAL_VERIFIER = ("engine.projection.natal", "verify_natal_item")
+#: The KP natal verifier (ADR-0139 KD5), bound by identity as the natal one is.
+GOVERNED_KP_VERIFIER = ("engine.projection.kp_natal", "verify_kp_item")
+#: The condition kinds a KP untimed item's rule may have (ADR-0139 KD2).
+KP_SIGNIFICATION_KINDS = ("cusp_sublord_signifies",)
 
 
 def require_governed_verifier(verifier) -> None:
@@ -90,6 +94,17 @@ def require_governed_verifier(verifier) -> None:
     if governed is None or verifier is not governed:
         raise StoreError(f"a store's natal verifier is only the governed {module_name}.{function_name}; any other "
                          f"callback is refused (ADR-0134 U6)")
+
+def require_governed_kp_verifier(verifier) -> None:
+    """Refuse any KP verifier but the governed one, by identity (ADR-0139 KD5)."""
+
+    module_name, function_name = GOVERNED_KP_VERIFIER
+    module = sys.modules[module_name] if module_name in sys.modules else None
+    governed = module.__dict__[function_name] if module is not None and function_name in module.__dict__ else None
+    if governed is None or verifier is not governed:
+        raise StoreError(f"a store's KP verifier is only the governed {module_name}.{function_name}; any other callback "
+                         f"is refused (ADR-0139 KD5)")
+
 
 _APPEND_ONLY = ("registered_rule_versions", "evidence_items", "evidence_relationships", "graph_nodes",
                 "graph_edges")
@@ -356,14 +371,19 @@ def _conflicting(first: EvidenceItem, second: EvidenceItem) -> bool:
 class EvidenceStore:
     """An append-only evidence store over the entity database at `path`, with its own EVD issuer. It issues no RUL."""
 
-    def __init__(self, path: Path | str, natal_verifier=None):
+    def __init__(self, path: Path | str, natal_verifier=None, kp_verifier=None):
         """`natal_verifier(item, candidate)` re-derives an untimed item from its chart through the certified kernel and
-        raises if it differs (engine/projection/natal.py). Without it, every untimed item is refused (ADR-0134 U6)."""
+        raises if it differs (engine/projection/natal.py). Without it, every untimed item is refused (ADR-0134 U6).
+        `kp_verifier` does the same for an untimed KP item through the KP kernel (engine/projection/kp_natal.py);
+        without it, every untimed KP item is refused (ADR-0139 KD5)."""
 
         if natal_verifier is not None:
             require_governed_verifier(natal_verifier)
+        if kp_verifier is not None:
+            require_governed_kp_verifier(kp_verifier)
         self.path = Path(path)
         self._natal_verifier = natal_verifier
+        self._kp_verifier = kp_verifier
         self.entities = EntityStore(self.path)
         self._db = sqlite3.connect(str(self.path), isolation_level=None, timeout=10.0)
         self._db.executescript(_SCHEMA)
@@ -372,6 +392,12 @@ class EvidenceStore:
     def close(self) -> None:
         self._db.close()
         self.entities.close()
+
+    @property
+    def kp_verifier(self):
+        """The verifier this store checks untimed KP items with, or None: then it refuses every untimed KP item."""
+
+        return self._kp_verifier
 
     @property
     def natal_verifier(self):
@@ -593,6 +619,20 @@ class EvidenceStore:
                              f"naming it is untimed natal evidence only, re-derived by the natal verifier (ADR-0136 E10)")
 
     @staticmethod
+    def _require_kp_identity_untimed(item: EvidenceItem) -> None:
+        """Evidence naming a KP fixture identity is untimed KP evidence only, whatever timing or provenance it
+        declares, so the governed KP verifier recomputes it through the KP kernel on every write and every checked
+        read. Decided by the rule identity it names, never by the item's own declarations (CEO HOLD H2 on PR #75).
+        The basis needs no check here: a KP item's untimed basis can only be KP_CUSP_SIGNIFICATION (EvidenceItem), and
+        evidence naming a KP rule is a KP item (_require_fit). Other identities, the legacy fixtures', are unaffected."""
+
+        identity: RuleId = item.rule.rule
+        if (rule_registry.kp_fixture_identity(identity) or rule_registry.kp_genuine_identity(identity)) and \
+                not _untimed(item):
+            raise StoreError(f"{identity} is a KP identity: evidence naming it is untimed KP evidence only, on "
+                             f"the KP basis, recomputed by the governed KP verifier (ADR-0139 KD5; CEO HOLD H2 on PR #75)")
+
+    @staticmethod
     def _require_verified_pin(item: EvidenceItem, rule: RuleVersion) -> None:
         """An admitted genuine rule version is read only under the verified publication's exact pin: ADR-0127's
         allowance for rows of an earlier snapshot covers synthetic snapshots only (ADR-0136 E10; CEO finding H2)."""
@@ -603,6 +643,17 @@ class EvidenceStore:
                              f"is read only under the verified publication's pin, "
                              f"{rule_registry.VERIFIED_PINNED_SNAPSHOT_SHA256} (ADR-0136 E10)")
 
+    @staticmethod
+    def _require_kp_verified_pin(item: EvidenceItem, rule: RuleVersion) -> None:
+        """The admitted genuine KP record is read only under the KP verified publication's exact pin: a row naming it under
+        any other snapshot is refused, never read as legitimate history (ADR-0139 s14.2; as ADR-0136 E10 for Parashari)."""
+
+        if rule_registry.kp_admitted(item.rule.rule, item.rule.version, item.rule.variant) and \
+                rule.spec.knowledge_snapshot_hash != rule_registry.KP_VERIFIED_PINNED_SNAPSHOT_SHA256:
+            raise StoreError(f"{item.rule.rule} v{item.rule.version} {item.rule.variant!r} is the genuine KP record: it is "
+                             f"read only under the KP verified publication's pin, "
+                             f"{rule_registry.KP_VERIFIED_PINNED_SNAPSHOT_SHA256} (ADR-0139 s14.2)")
+
     def _admitted_rule(self, item: EvidenceItem) -> RuleVersion:
         """The registered rule version a stored item names, refused unless it fits the item (H4 s4; ADR-0124). A row
         claiming the snapshot in force must be exactly what that snapshot publishes. A row recorded under an earlier
@@ -611,6 +662,7 @@ class EvidenceStore:
 
         rule = self.rule_version(item.rule)
         self._require_verified_pin(item, rule)
+        self._require_kp_verified_pin(item, rule)
         registry = rule_registry.for_evidence(item.rule.rule, item.rule.version, item.rule.variant)
         if rule.spec.knowledge_snapshot_hash == registry.snapshot_sha256:
             self._require_published(item, rule, registry)
@@ -622,8 +674,12 @@ class EvidenceStore:
 
     def _require_untimed(self, item: EvidenceItem, candidate: ChartCandidate) -> None:
         """An untimed item is admitted only by a store holding the natal verifier, only for a rule whose every condition
-        is a natal placement, and only if the verifier re-derives it exactly (ADR-0134 U2, U6)."""
+        is a natal placement, and only if the verifier re-derives it exactly (ADR-0134 U2, U6). An untimed KP item goes
+        to the KP verifier instead (ADR-0139 KD5)."""
 
+        if item.timing.basis is UntimedBasis.KP_CUSP_SIGNIFICATION:
+            self._require_kp_untimed(item, candidate)
+            return
         if self._natal_verifier is None:
             raise StoreError("an untimed natal item is written and read only by a store holding the natal verifier "
                              "(ADR-0134 U6)")
@@ -638,6 +694,25 @@ class EvidenceStore:
             self._natal_verifier(item, candidate)
         except (ValueError, KeyError, TypeError) as exc:
             raise StoreError(f"the untimed item is not its chart's certified natal evidence: {exc}") from exc
+
+    def _require_kp_untimed(self, item: EvidenceItem, candidate: ChartCandidate) -> None:
+        """An untimed KP item is admitted only by a store holding the governed KP verifier, only for a rule whose every
+        condition is a KP signification, and only if the verifier re-derives it exactly (ADR-0139 KD5)."""
+
+        if self._kp_verifier is None:
+            raise StoreError("an untimed KP item is written and read only by a store holding the KP verifier "
+                             "(ADR-0139 KD5)")
+        require_governed_kp_verifier(self._kp_verifier)
+        published = rule_registry.for_evidence(item.rule.rule, item.rule.version, item.rule.variant).lookup(
+            item.rule.rule, item.rule.version, item.rule.variant)
+        kinds = [condition.kind for condition in (published.condition, *published.activation_conditions)]
+        if any(kind not in KP_SIGNIFICATION_KINDS for kind in kinds):
+            raise StoreError(f"an untimed KP item's rule has only KP signification conditions; {item.rule.rule} needs "
+                             f"{kinds} (ADR-0139 KD5)")
+        try:
+            self._kp_verifier(item, candidate)
+        except (ValueError, KeyError, TypeError) as exc:
+            raise StoreError(f"the untimed KP item is not its chart's certified KP evidence: {exc}") from exc
 
     def _candidate(self, item: EvidenceItem) -> ChartCandidate:
         history = self.entities.history(item.entity)
@@ -654,6 +729,7 @@ class EvidenceStore:
         rule version, the chart it names at its entity revision, and that revision's parent link."""
 
         self._require_genuine_untimed(item)
+        self._require_kp_identity_untimed(item)
         rule = self.rule_version(item.rule)
         registry = rule_registry.for_evidence(item.rule.rule, item.rule.version, item.rule.variant)
         if rule.spec.knowledge_snapshot_hash != registry.snapshot_sha256:
@@ -825,6 +901,7 @@ class EvidenceStore:
         stored_id, item = item_from_record(json.loads(row[2]))
         self._require_row_identity(evidence_id, stored_id, item, row[0], row[1])
         self._require_genuine_untimed(item)
+        self._require_kp_identity_untimed(item)
         if _untimed(item):
             self._require_untimed(item, self._candidate(item))
         return item
@@ -1038,5 +1115,6 @@ class EvidenceStore:
 
 
 __all__ = ["SCHEMA_VERSION", "UNTIMED_SCHEMA_VERSION", "NATAL_PLACEMENT_KINDS", "GOVERNED_NATAL_VERIFIER",
+           "GOVERNED_KP_VERIFIER", "KP_SIGNIFICATION_KINDS", "require_governed_kp_verifier",
            "require_governed_verifier", "EvidenceStore", "EvidenceModelError", "item_to_record", "item_from_record",
            "rule_to_record", "rule_from_record", "relationship_to_record", "relationship_from_record"]

@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | INDEX ONLY - navigation aid, not evidence. See "What this file is" below. |
-| Version | 9.73.0 |
+| Version | 9.79.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-11-30 (WP-I4 closed at `e7eb8cb`; S2-3 MET for the twelve records; `ADR-0137` WP-I5 in a draft PR.) |
+| Last updated | 2026-12-01 (WP-K1 stage S2 implemented: KP-P, gate AE.) |
 | Review cadence | Regenerate at the start of a session if stale; not load-bearing if it isn't. |
 
 # AI handoff: current state index
@@ -68,6 +68,84 @@ python scripts/check_adr_numbering.py             # highest issued ADR number
 - `CLAUDE.md` and `.claude/rules/*.md` - operating rules for an AI collaborator in this repository.
 
 ## Task handoff log (Claude -> ChatGPT, most recent first)
+
+### 2026-12-01 - WP-K1 stage S2: KP-P (`ADR-0139` s14, s15)
+
+- **Decision first:** s14 records the owner's acceptance of X1 to X8 and the activation, verbatim (`8665b1b`), before any code.
+- **KP-P:**
+  - RUL 13, allocated by the governed process.
+  - Published citation-only, then attested: the owner's s9 texts are bound by hash in `kp_attestations.json`.
+  - Admitted from the KP verified pin only; fires on PROMISED and MIXED only.
+  - Untimed evidence, re-derived under its pin on every write and checked read.
+  - Explained with its claim states, the attestation and the N2 disclosure.
+- **Evidence (`f0940d7ed6483e967d8ab25107a056ad061378fd`):** gate AE 26/6/8; gates A to AD as before but for the declared gate M count; mutation audit 46 of 46 caught;
+  CI `46603550605`.
+- **Not done:** no merge; KP-D, DBA timing, real data, prediction and CONVERGENCE deferred.
+
+### 2026-12-01 - The KP-P research package (`docs/KP_VERIFICATION_WORKSHEET.md` s8; `ADR-0139` s13, PROPOSED)
+
+- **Operator:** every natal promise statement on the 7th CSL uses **any one** of 2, 7, 11. It is primary at Reader IV printed p. 121;
+  the KSK school restates it, which is not independent. "All three" is only the DBA timing combination.
+- **Sources:** ten passages across nine witnesses, hashed, located and checked on the rendered page. Dependencies are recorded. Variants
+  (5 and 8; any level; other routes; the Nadi method) are kept and not adopted.
+- **Aspect convention** (`ADR-0078`, node substitution only):
+  - KP-P's outcome changes on 2 of 144 charts without it.
+  - Reader IV gives node substitution without the aspect step.
+  - Kept unchanged, as N2.
+- **Published examples:** about 47 candidate cases, doctrine checks only.
+- **Proposed S2 exit criteria** X1 to X8 (`ADR-0139` s13.1). The DBA timing capability is a separate future certification.
+- **Not done:** no allocation, activation, kernel change, merge or CONVERGENCE.
+
+### 2026-11-30 - CEO PASS on stage S1; stage S2 prepared (KP-P only); the reference library (`ADR-0139` s12, `ADR-0140`)
+
+- **`ADR-0139` s12:** the owner's S2 scope, verbatim. KP-P is the only genuine rule for S2. KP-D is deferred, with L1, L5 and L6 kept
+  distinct. The absence of the promise claims no denial. RUL 11 and 12 are unchanged.
+- **KP locator format:** approved, and implemented as `rule_registry.KP_LOCATOR_PATTERN`, checked by school (`require_locator`). BPHS's
+  `LOCATOR_PATTERN` and its message are unchanged. Gate AD is now 37/11/12.
+- **Worksheet:** `docs/KP_VERIFICATION_WORKSHEET.md` 0.3.0, KP-P only, unfilled.
+- **`ADR-0140`:** the owner's library and source-first text, verbatim. The policy is in `docs/INTERPRETATION_SOURCE_WITNESSES.md` s6
+  and s7. The library is catalogued read-only outside Git: 37 PDFs, with incremental SHA-256.
+- **Not done:** no genuine KP rule allocated, published or admitted; no merge; no CONVERGENCE; P8 deferred.
+- **Next:** the owner's KP-P attestation and stage S2 activation; the PR #75 merge decision.
+
+### 2026-11-30 - PR #75: CEO HOLD H1 and H2 remediated; the KP human-review packet (`ADR-0139` s11)
+
+- **H1** (reproduced at `7517fae`): `apply_kp_from()` requires exact membership of the authoritative KP fixture publication, by
+  identity and content hash, and its exact variant set; `require_kp_synthetic` removed as subsumed.
+- **H2** (reproduced at `7517fae`): evidence naming a KP fixture identity is untimed only, on every write and checked read, so the
+  governed KP verifier recomputes it; legacy dated fixtures unaffected.
+- **Evidence (`1cdcb9e38ebb1fb89b37c3aae79ca36ce370716c`):** gate AD 34/10/11; gates A to AC as before; mutation audit 28 of 28 caught; CI `46413061250`.
+- **KD3 packet** (`docs/KP_VERIFICATION_WORKSHEET.md` 0.2.0): locators checked on the rendered pages, in the CEO-recommended format.
+  - L5 corrected: it concerns significators' sub-lords.
+  - New L6: a natal denial on 4, 6 and 10.
+  - KP-D reworded to L1's horary, single-party scope.
+  - Neither copy states an edition.
+- **Not done:** no genuine KP rule, locator format or activation; no CONVERGENCE; no prediction, real data or confidence; P8 deferred.
+- **Next:** the CEO re-audit of PR #75; the owner's KP locator format, KP-D decision, attestation and activation.
+
+### 2026-11-30 - WP-K1 stage S1 (`ADR-0139`): KP on synthetic fixtures; the KP worksheet
+
+- **`ADR-0139` ACCEPTED as amended** (s8 the owner's KD1 to KD7 verbatim; s9 the stage amendments, before code; s10 the record).
+- **Stage S1 (`e5094fb902a927087e744df175f3769bbebfaa20`):** RUL 11 and 12, two synthetic KP fixtures in their own pinned publication (the evidence-pinned snapshot kept);
+  an isolated KP evaluator (the 7th cusp and its two certified groups, intersection semantics, retrograde qualifier), KP application,
+  the additive H4 amendment (`KP_CUSP_SIGNIFICATION`) with a governed KP verifier and KP projection; gate AD (29/8/7, 144 KP-kernel
+  charts, every verdict exhibited). Gates A to AC as `main` but for gate M's declared count. CI `46386846522`.
+- **KD3:** `docs/KP_VERIFICATION_WORKSHEET.md`: Readers III and IV hashed and located; the proposed records in ACE's own words; the two
+  ACE-defined inferences kept apart.
+- **Not done:** no genuine KP rule; no CONVERGENCE; no prediction, real data or confidence; P8 deferred.
+- **Next:** the CEO audit of PR #75; the owner's KP review, a KP locator format and stage S2 activation.
+
+### 2026-11-30 - INTERPRETATION exited; KP packet (`ADR-0139`) proposed
+
+- **WP-I5 (PR #74):** merged normally at `c469d395c824b225d61a5b98c00c153a407c124a` (parents `e7eb8cb`, `a128076`) after the CEO PASS
+  at `a128076`. Post-merge CI `46377123744`: all four jobs passed.
+- **`ADR-0138` ACCEPTED:** INTERPRETATION exited on the owner's ratification, with the CEO's LLM-boundary and phase-exit approvals.
+- **`ADR-0139` PROPOSED:** KP as the second system. It reuses `KP_CHAIN_V1` and `KP_SIGNIFICATOR_V1`; the gaps are a KP evaluator within
+  certified scope (the 7th cusp), a pinned KP witness and attested records, KP untimed natal evidence (an H4 amendment) and isolation
+  gates; criteria K1 to K12; owner decisions KD1 to KD7; and the CONVERGENCE entry requirements (the five independence-design decisions,
+  the design's approval, H8's ratification).
+- **Not done:** no KP code, source pinning, RUL allocation, attestation, H4 amendment or CONVERGENCE work.
+- **Next:** the owner's decisions on `ADR-0139` s5.
 
 ### 2026-11-30 - WP-I4 closed; WP-I5 (`ADR-0137`, the explanation-boundary correction) in a draft PR
 

@@ -1248,7 +1248,7 @@
    "status": "IN_USE_COVERED"
   },
   "engine.evidence.evidence_identifiers.RuleId.number": {
-   "caller_count": 10,
+   "caller_count": 13,
    "callers": [
     "engine.evidence.evidence_store.EvidenceStore._require_issued",
     "engine.evidence.rule_registry.RuleRegistry._admitted_genuine",
@@ -1332,6 +1332,15 @@
    "file": "engine/evidence/evidence_store.py",
    "status": "IN_USE_COVERED"
   },
+  "engine.evidence.evidence_store.EvidenceStore.kp_verifier": {
+   "caller_count": 1,
+   "callers": [
+    "engine.projection.kp_natal.project_kp"
+   ],
+   "covered": true,
+   "file": "engine/evidence/evidence_store.py",
+   "status": "IN_USE_COVERED"
+  },
   "engine.evidence.evidence_store.EvidenceStore.load": {
    "caller_count": 7,
    "callers": [
@@ -1355,8 +1364,9 @@
    "status": "IN_USE_COVERED"
   },
   "engine.evidence.evidence_store.EvidenceStore.persist": {
-   "caller_count": 1,
+   "caller_count": 2,
    "callers": [
+    "engine.projection.kp_natal.project_kp",
     "engine.projection.natal.project"
    ],
    "covered": true,
@@ -1463,6 +1473,19 @@
    "caller_count": 1,
    "callers": [
     "engine.evidence.evidence_store.EvidenceStore.relate"
+   ],
+   "covered": true,
+   "exported_by": [
+    "engine/evidence/evidence_store.py:__all__"
+   ],
+   "file": "engine/evidence/evidence_store.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.evidence.evidence_store.require_governed_kp_verifier": {
+   "caller_count": 2,
+   "callers": [
+    "engine.evidence.evidence_store.EvidenceStore.__init__",
+    "engine.evidence.evidence_store.EvidenceStore._require_kp_untimed"
    ],
    "covered": true,
    "exported_by": [
@@ -2076,24 +2099,25 @@
    "status": "NOT_IN_USE"
   },
   "engine.evidence.rule_registry.RuleRegistry.lookup": {
-   "caller_count": 10,
+   "caller_count": 17,
    "callers": [
+    "engine.evidence.evidence_store.EvidenceStore._require_kp_untimed",
     "engine.evidence.evidence_store.EvidenceStore._require_untimed",
     "engine.evidence.explanation_boundary._authoritative",
     "engine.evidence.rule_registry.RuleRegistry.rule_version",
-    "engine.evidence.rule_registry.require_verified_record",
-    "engine.interpretation.application.apply_published"
+    "engine.evidence.rule_registry.require_kp_verified_record"
    ],
    "covered": true,
    "file": "engine/evidence/rule_registry.py",
    "status": "IN_USE_COVERED"
   },
   "engine.evidence.rule_registry.RuleRegistry.rule_version": {
-   "caller_count": 4,
+   "caller_count": 5,
    "callers": [
     "engine.evidence.evidence_store.EvidenceStore._require_published",
     "engine.evidence.evidence_store.EvidenceStore._require_unchanged_publication",
     "engine.evidence.evidence_store.EvidenceStore.register_rule",
+    "engine.projection.kp_natal.expected_kp_item",
     "engine.projection.natal.expected_item"
    ],
    "covered": true,
@@ -2101,21 +2125,24 @@
    "status": "IN_USE_COVERED"
   },
   "engine.evidence.rule_registry.RuleRegistry.rules": {
-   "caller_count": 4,
+   "caller_count": 7,
    "callers": [
     "engine.evidence.rule_registry.publishes",
-    "engine.evidence.rule_registry.require_verified_history",
-    "engine.evidence.rule_registry.sourced",
-    "engine.evidence.rule_registry.verified"
+    "engine.evidence.rule_registry.require_kp_fixtures",
+    "engine.evidence.rule_registry.require_kp_genuine",
+    "engine.evidence.rule_registry.require_kp_verified_history",
+    "engine.evidence.rule_registry.require_verified_history"
    ],
    "covered": true,
    "file": "engine/evidence/rule_registry.py",
    "status": "IN_USE_COVERED"
   },
   "engine.evidence.rule_registry.RuleRegistry.sources": {
-   "caller_count": 3,
+   "caller_count": 5,
    "callers": [
     "engine.evidence.explanation_boundary._source_of",
+    "engine.evidence.rule_registry.require_kp_fixtures",
+    "engine.evidence.rule_registry.require_kp_genuine",
     "engine.evidence.rule_registry.sourced",
     "engine.evidence.rule_registry.verified"
    ],
@@ -2124,12 +2151,13 @@
    "status": "IN_USE_COVERED"
   },
   "engine.evidence.rule_registry.RuleRegistry.variants": {
-   "caller_count": 4,
+   "caller_count": 7,
    "callers": [
     "engine.interpretation.application.apply_published",
     "engine.interpretation.application.apply_sourced_from",
     "engine.interpretation.application.apply_verified_from",
-    "engine.interpretation.application.check_coverage"
+    "engine.interpretation.application.check_coverage",
+    "engine.kp_interpretation.application.apply_kp_from"
    ],
    "covered": true,
    "file": "engine/evidence/rule_registry.py",
@@ -2141,8 +2169,9 @@
    "status": "NOT_IN_USE"
   },
   "engine.evidence.rule_registry.RuleRegistry.versions": {
-   "caller_count": 1,
+   "caller_count": 2,
    "callers": [
+    "engine.evidence.rule_registry.require_kp_verified_history",
     "engine.evidence.rule_registry.require_verified_history"
    ],
    "covered": true,
@@ -2164,8 +2193,9 @@
    "status": "IN_USE_COVERED"
   },
   "engine.evidence.rule_registry.admitted_identity": {
-   "caller_count": 1,
+   "caller_count": 2,
    "callers": [
+    "engine.evidence.rule_registry.require_kp_verified_history",
     "engine.evidence.rule_registry.require_verified_history"
    ],
    "covered": true,
@@ -2202,10 +2232,11 @@
    "status": "IN_USE_COVERED"
   },
   "engine.evidence.rule_registry.content_hash": {
-   "caller_count": 2,
+   "caller_count": 3,
    "callers": [
     "engine.evidence.rule_registry.RegistryRule.__post_init__",
-    "engine.interpretation.application.require_content"
+    "engine.interpretation.application.require_content",
+    "engine.kp_interpretation.application.require_content"
    ],
    "covered": true,
    "exported_by": [
@@ -2228,13 +2259,95 @@
    "status": "IN_USE_COVERED"
   },
   "engine.evidence.rule_registry.for_evidence": {
-   "caller_count": 8,
+   "caller_count": 10,
    "callers": [
     "engine.evidence.evidence_store.EvidenceStore._admitted_rule",
     "engine.evidence.evidence_store.EvidenceStore._check",
+    "engine.evidence.evidence_store.EvidenceStore._require_kp_untimed",
     "engine.evidence.evidence_store.EvidenceStore._require_untimed",
-    "engine.evidence.evidence_store.EvidenceStore.register_rule",
-    "engine.evidence.explanation_boundary._authoritative"
+    "engine.evidence.evidence_store.EvidenceStore.register_rule"
+   ],
+   "covered": true,
+   "exported_by": [
+    "engine/evidence/rule_registry.py:__all__"
+   ],
+   "file": "engine/evidence/rule_registry.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.evidence.rule_registry.kp_admitted": {
+   "caller_count": 2,
+   "callers": [
+    "engine.evidence.evidence_store.EvidenceStore._require_kp_verified_pin",
+    "engine.evidence.rule_registry.for_evidence"
+   ],
+   "covered": true,
+   "exported_by": [
+    "engine/evidence/rule_registry.py:__all__"
+   ],
+   "file": "engine/evidence/rule_registry.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.evidence.rule_registry.kp_fixture_identity": {
+   "caller_count": 2,
+   "callers": [
+    "engine.evidence.evidence_store.EvidenceStore._require_kp_identity_untimed",
+    "engine.evidence.rule_registry.for_evidence"
+   ],
+   "covered": true,
+   "exported_by": [
+    "engine/evidence/rule_registry.py:__all__"
+   ],
+   "file": "engine/evidence/rule_registry.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.evidence.rule_registry.kp_fixtures": {
+   "caller_count": 6,
+   "callers": [
+    "engine.evidence.rule_registry.for_evidence",
+    "engine.evidence.rule_registry.kp_fixture_identity",
+    "engine.kp_interpretation.application.apply_kp_rule",
+    "engine.kp_interpretation.application.publication_of",
+    "engine.kp_interpretation.application.require_complete_fixture"
+   ],
+   "covered": true,
+   "exported_by": [
+    "engine/evidence/rule_registry.py:__all__"
+   ],
+   "file": "engine/evidence/rule_registry.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.evidence.rule_registry.kp_genuine_identity": {
+   "caller_count": 1,
+   "callers": [
+    "engine.evidence.evidence_store.EvidenceStore._require_kp_identity_untimed"
+   ],
+   "covered": true,
+   "exported_by": [
+    "engine/evidence/rule_registry.py:__all__"
+   ],
+   "file": "engine/evidence/rule_registry.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.evidence.rule_registry.kp_sourced": {
+   "caller_count": 2,
+   "callers": [
+    "engine.evidence.rule_registry.kp_genuine_identity",
+    "engine.evidence.rule_registry.kp_verified"
+   ],
+   "covered": true,
+   "exported_by": [
+    "engine/evidence/rule_registry.py:__all__"
+   ],
+   "file": "engine/evidence/rule_registry.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.evidence.rule_registry.kp_verified": {
+   "caller_count": 4,
+   "callers": [
+    "engine.evidence.rule_registry.for_evidence",
+    "engine.evidence.rule_registry.require_kp_verified_record",
+    "engine.kp_interpretation.application.apply_kp_verified",
+    "engine.kp_interpretation.application.publication_of"
    ],
    "covered": true,
    "exported_by": [
@@ -2244,8 +2357,9 @@
    "status": "IN_USE_COVERED"
   },
   "engine.evidence.rule_registry.load_attestations": {
-   "caller_count": 2,
+   "caller_count": 3,
    "callers": [
+    "engine.evidence.rule_registry.kp_verified",
     "engine.evidence.rule_registry.verified",
     "scripts.check_rule_registry.check_load"
    ],
@@ -2257,13 +2371,13 @@
    "status": "IN_USE_COVERED"
   },
   "engine.evidence.rule_registry.load_registry": {
-   "caller_count": 5,
+   "caller_count": 8,
    "callers": [
+    "engine.evidence.rule_registry.kp_fixtures",
+    "engine.evidence.rule_registry.kp_sourced",
+    "engine.evidence.rule_registry.kp_verified",
     "engine.evidence.rule_registry.pinned",
-    "engine.evidence.rule_registry.sourced",
-    "engine.evidence.rule_registry.verified",
-    "scripts.check_rule_registry.check_load",
-    "scripts.rule_registry_negative_controls.main"
+    "engine.evidence.rule_registry.sourced"
    ],
    "covered": true,
    "exported_by": [
@@ -2273,12 +2387,13 @@
    "status": "IN_USE_COVERED"
   },
   "engine.evidence.rule_registry.pinned": {
-   "caller_count": 4,
+   "caller_count": 6,
    "callers": [
     "engine.evidence.rule_registry.for_evidence",
+    "engine.evidence.rule_registry.kp_fixture_identity",
+    "engine.evidence.rule_registry.kp_genuine_identity",
     "engine.interpretation.application.apply_rule",
-    "engine.interpretation.application.publication_of",
-    "scripts.check_evidence_identifiers.check_store"
+    "engine.interpretation.application.publication_of"
    ],
    "covered": true,
    "exported_by": [
@@ -2288,9 +2403,11 @@
    "status": "IN_USE_COVERED"
   },
   "engine.evidence.rule_registry.publishes": {
-   "caller_count": 1,
+   "caller_count": 3,
    "callers": [
-    "engine.evidence.rule_registry.for_evidence"
+    "engine.evidence.rule_registry.for_evidence",
+    "engine.evidence.rule_registry.kp_fixture_identity",
+    "engine.evidence.rule_registry.kp_genuine_identity"
    ],
    "covered": true,
    "exported_by": [
@@ -2328,6 +2445,82 @@
    "caller_count": 1,
    "callers": [
     "engine.evidence.rule_registry.load_attestations"
+   ],
+   "covered": true,
+   "exported_by": [
+    "engine/evidence/rule_registry.py:__all__"
+   ],
+   "file": "engine/evidence/rule_registry.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.evidence.rule_registry.require_kp_fixtures": {
+   "caller_count": 2,
+   "callers": [
+    "engine.evidence.rule_registry.kp_fixtures",
+    "scripts.check_rule_registry.check_load"
+   ],
+   "covered": true,
+   "exported_by": [
+    "engine/evidence/rule_registry.py:__all__"
+   ],
+   "file": "engine/evidence/rule_registry.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.evidence.rule_registry.require_kp_genuine": {
+   "caller_count": 3,
+   "callers": [
+    "engine.evidence.rule_registry.kp_sourced",
+    "engine.evidence.rule_registry.kp_verified",
+    "scripts.check_rule_registry.check_load"
+   ],
+   "covered": true,
+   "exported_by": [
+    "engine/evidence/rule_registry.py:__all__"
+   ],
+   "file": "engine/evidence/rule_registry.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.evidence.rule_registry.require_kp_verified_history": {
+   "caller_count": 2,
+   "callers": [
+    "engine.evidence.rule_registry.kp_verified",
+    "scripts.check_rule_registry.check_load"
+   ],
+   "covered": true,
+   "exported_by": [
+    "engine/evidence/rule_registry.py:__all__"
+   ],
+   "file": "engine/evidence/rule_registry.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.evidence.rule_registry.require_kp_verified_record": {
+   "caller_count": 1,
+   "callers": [
+    "engine.evidence.rule_registry.RuleRegistry._admitted_genuine"
+   ],
+   "covered": true,
+   "exported_by": [
+    "engine/evidence/rule_registry.py:__all__"
+   ],
+   "file": "engine/evidence/rule_registry.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.evidence.rule_registry.require_kp_witness": {
+   "caller_count": 1,
+   "callers": [
+    "engine.evidence.rule_registry.require_locator"
+   ],
+   "covered": true,
+   "exported_by": [
+    "engine/evidence/rule_registry.py:__all__"
+   ],
+   "file": "engine/evidence/rule_registry.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.evidence.rule_registry.require_locator": {
+   "caller_count": 1,
+   "callers": [
+    "engine.evidence.rule_registry._require_authorized"
    ],
    "covered": true,
    "exported_by": [
@@ -3087,9 +3280,13 @@
    "status": "IN_USE_COVERED"
   },
   "engine.kp.chart.kp_chart": {
+   "caller_count": 1,
+   "callers": [
+    "engine.kp_interpretation.application.KpSyntheticChart.chart"
+   ],
    "covered": true,
    "file": "engine/kp/chart.py",
-   "status": "NOT_IN_USE"
+   "status": "IN_USE_COVERED"
   },
   "engine.kp.chart.kp_chart_from_snapshot": {
    "caller_count": 1,
@@ -3173,9 +3370,13 @@
    "status": "IN_USE_COVERED"
   },
   "engine.kp.significators.judge_marriage": {
+   "caller_count": 1,
+   "callers": [
+    "engine.kp_interpretation.conditions.evaluate"
+   ],
    "covered": true,
    "file": "engine/kp/significators.py",
-   "status": "NOT_IN_USE"
+   "status": "IN_USE_COVERED"
   },
   "engine.kp.significators.node_substitute": {
    "caller_count": 1,
@@ -3187,9 +3388,14 @@
    "status": "IN_USE_COVERED"
   },
   "engine.kp.significators.rule_content_sha256": {
+   "caller_count": 2,
+   "callers": [
+    "engine.kp_interpretation.application._record",
+    "engine.kp_interpretation.application.verify"
+   ],
    "covered": true,
    "file": "engine/kp/significators.py",
-   "status": "NOT_IN_USE"
+   "status": "IN_USE_COVERED"
   },
   "engine.kp.significators.sign_of": {
    "caller_count": 1,
@@ -3208,6 +3414,307 @@
    ],
    "covered": true,
    "file": "engine/kp/significators.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.kp_interpretation.application.KpOrigin.birth_data": {
+   "caller_count": 1,
+   "callers": [
+    "engine.kp_interpretation.application.KpSyntheticChart.chart"
+   ],
+   "covered": true,
+   "file": "engine/kp_interpretation/application.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.kp_interpretation.application.KpOrigin.digest": {
+   "caller_count": 2,
+   "callers": [
+    "engine.kp_interpretation.application._record",
+    "engine.projection.kp_natal.require_entity_origin"
+   ],
+   "covered": true,
+   "file": "engine/kp_interpretation/application.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.kp_interpretation.application.KpSyntheticChart.chart": {
+   "caller_count": 2,
+   "callers": [
+    "engine.kp_interpretation.application._evaluate_all",
+    "engine.projection.kp_natal.expected_kp_item"
+   ],
+   "covered": true,
+   "file": "engine/kp_interpretation/application.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.kp_interpretation.application.admit": {
+   "caller_count": 2,
+   "callers": [
+    "engine.kp_interpretation.application.admit_published",
+    "engine.kp_interpretation.application.apply_kp_from"
+   ],
+   "covered": true,
+   "exported_by": [
+    "engine/kp_interpretation/application.py:__all__"
+   ],
+   "file": "engine/kp_interpretation/application.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.kp_interpretation.application.admit_kp_verified": {
+   "caller_count": 2,
+   "callers": [
+    "engine.kp_interpretation.application.admit_published",
+    "engine.kp_interpretation.application.apply_kp_verified_from"
+   ],
+   "covered": true,
+   "exported_by": [
+    "engine/kp_interpretation/application.py:__all__"
+   ],
+   "file": "engine/kp_interpretation/application.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.kp_interpretation.application.admit_published": {
+   "caller_count": 2,
+   "callers": [
+    "engine.kp_interpretation.application.verify",
+    "engine.projection.kp_natal.expected_kp_item"
+   ],
+   "covered": true,
+   "exported_by": [
+    "engine/kp_interpretation/application.py:__all__"
+   ],
+   "file": "engine/kp_interpretation/application.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.kp_interpretation.application.apply_kp_from": {
+   "caller_count": 1,
+   "callers": [
+    "engine.kp_interpretation.application.apply_kp_rule"
+   ],
+   "covered": true,
+   "exported_by": [
+    "engine/kp_interpretation/application.py:__all__"
+   ],
+   "file": "engine/kp_interpretation/application.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.kp_interpretation.application.apply_kp_rule": {
+   "covered": true,
+   "exported_by": [
+    "engine/kp_interpretation/application.py:__all__"
+   ],
+   "file": "engine/kp_interpretation/application.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.kp_interpretation.application.apply_kp_verified": {
+   "covered": true,
+   "exported_by": [
+    "engine/kp_interpretation/application.py:__all__"
+   ],
+   "file": "engine/kp_interpretation/application.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.kp_interpretation.application.apply_kp_verified_from": {
+   "caller_count": 1,
+   "callers": [
+    "engine.kp_interpretation.application.apply_kp_verified"
+   ],
+   "covered": true,
+   "exported_by": [
+    "engine/kp_interpretation/application.py:__all__"
+   ],
+   "file": "engine/kp_interpretation/application.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.kp_interpretation.application.canonical": {
+   "caller_count": 1,
+   "callers": [
+    "engine.kp_interpretation.application.record_hash"
+   ],
+   "covered": true,
+   "exported_by": [
+    "engine/kp_interpretation/application.py:__all__"
+   ],
+   "file": "engine/kp_interpretation/application.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.kp_interpretation.application.claims_of": {
+   "caller_count": 2,
+   "callers": [
+    "engine.kp_interpretation.application._record",
+    "engine.kp_interpretation.application.verify"
+   ],
+   "covered": true,
+   "exported_by": [
+    "engine/kp_interpretation/application.py:__all__"
+   ],
+   "file": "engine/kp_interpretation/application.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.kp_interpretation.application.dataclasses_replace_hash": {
+   "caller_count": 1,
+   "callers": [
+    "engine.kp_interpretation.application._record"
+   ],
+   "covered": true,
+   "file": "engine/kp_interpretation/application.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.kp_interpretation.application.publication_of": {
+   "caller_count": 1,
+   "callers": [
+    "engine.kp_interpretation.application.verify"
+   ],
+   "covered": true,
+   "exported_by": [
+    "engine/kp_interpretation/application.py:__all__"
+   ],
+   "file": "engine/kp_interpretation/application.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.kp_interpretation.application.record_hash": {
+   "caller_count": 2,
+   "callers": [
+    "engine.kp_interpretation.application.dataclasses_replace_hash",
+    "engine.kp_interpretation.application.verify"
+   ],
+   "covered": true,
+   "exported_by": [
+    "engine/kp_interpretation/application.py:__all__"
+   ],
+   "file": "engine/kp_interpretation/application.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.kp_interpretation.application.require_complete_fixture": {
+   "caller_count": 1,
+   "callers": [
+    "engine.kp_interpretation.application.apply_kp_from"
+   ],
+   "covered": true,
+   "exported_by": [
+    "engine/kp_interpretation/application.py:__all__"
+   ],
+   "file": "engine/kp_interpretation/application.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.kp_interpretation.application.require_complete_kp_admission": {
+   "caller_count": 1,
+   "callers": [
+    "engine.kp_interpretation.application.apply_kp_verified_from"
+   ],
+   "covered": true,
+   "exported_by": [
+    "engine/kp_interpretation/application.py:__all__"
+   ],
+   "file": "engine/kp_interpretation/application.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.kp_interpretation.application.require_content": {
+   "caller_count": 2,
+   "callers": [
+    "engine.kp_interpretation.application.admit",
+    "engine.kp_interpretation.application.admit_kp_verified"
+   ],
+   "covered": true,
+   "exported_by": [
+    "engine/kp_interpretation/application.py:__all__"
+   ],
+   "file": "engine/kp_interpretation/application.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.kp_interpretation.application.require_fixture_publication": {
+   "caller_count": 1,
+   "callers": [
+    "engine.kp_interpretation.application.admit"
+   ],
+   "covered": true,
+   "exported_by": [
+    "engine/kp_interpretation/application.py:__all__"
+   ],
+   "file": "engine/kp_interpretation/application.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.kp_interpretation.application.require_kp_admitted_record": {
+   "caller_count": 1,
+   "callers": [
+    "engine.kp_interpretation.application.admit_kp_verified"
+   ],
+   "covered": true,
+   "exported_by": [
+    "engine/kp_interpretation/application.py:__all__"
+   ],
+   "file": "engine/kp_interpretation/application.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.kp_interpretation.application.require_kp_verified_publication": {
+   "caller_count": 1,
+   "callers": [
+    "engine.kp_interpretation.application.admit_kp_verified"
+   ],
+   "covered": true,
+   "exported_by": [
+    "engine/kp_interpretation/application.py:__all__"
+   ],
+   "file": "engine/kp_interpretation/application.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.kp_interpretation.application.require_published_fixture": {
+   "caller_count": 1,
+   "callers": [
+    "engine.kp_interpretation.application.admit"
+   ],
+   "covered": true,
+   "exported_by": [
+    "engine/kp_interpretation/application.py:__all__"
+   ],
+   "file": "engine/kp_interpretation/application.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.kp_interpretation.application.verify": {
+   "caller_count": 1,
+   "callers": [
+    "engine.projection.kp_natal.project_kp"
+   ],
+   "covered": true,
+   "exported_by": [
+    "engine/kp_interpretation/application.py:__all__"
+   ],
+   "file": "engine/kp_interpretation/application.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.kp_interpretation.conditions.evaluate": {
+   "caller_count": 2,
+   "callers": [
+    "engine.kp_interpretation.application._evaluate_all",
+    "engine.projection.kp_natal.expected_kp_item"
+   ],
+   "covered": true,
+   "exported_by": [
+    "engine/kp_interpretation/conditions.py:__all__"
+   ],
+   "file": "engine/kp_interpretation/conditions.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.kp_interpretation.conditions.require_certified_condition": {
+   "caller_count": 1,
+   "callers": [
+    "engine.kp_interpretation.conditions.evaluate"
+   ],
+   "covered": true,
+   "exported_by": [
+    "engine/kp_interpretation/conditions.py:__all__"
+   ],
+   "file": "engine/kp_interpretation/conditions.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.kp_interpretation.conditions.require_kp_chart": {
+   "caller_count": 1,
+   "callers": [
+    "engine.kp_interpretation.conditions.evaluate"
+   ],
+   "covered": true,
+   "exported_by": [
+    "engine/kp_interpretation/conditions.py:__all__"
+   ],
+   "file": "engine/kp_interpretation/conditions.py",
    "status": "IN_USE_COVERED"
   },
   "engine.models.chart_house.ChartHouse.sign_object": {
@@ -3499,6 +4006,109 @@
    "file": "engine/parashari/mahapurusha_yoga.py",
    "status": "NOT_IN_USE"
   },
+  "engine.projection.kp_natal.entity_chart": {
+   "caller_count": 1,
+   "callers": [
+    "engine.projection.kp_natal.project_kp"
+   ],
+   "covered": true,
+   "exported_by": [
+    "engine/projection/kp_natal.py:__all__"
+   ],
+   "file": "engine/projection/kp_natal.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.projection.kp_natal.expected_kp_item": {
+   "caller_count": 2,
+   "callers": [
+    "engine.projection.kp_natal.project_kp",
+    "engine.projection.kp_natal.verify_kp_item"
+   ],
+   "covered": true,
+   "exported_by": [
+    "engine/projection/kp_natal.py:__all__"
+   ],
+   "file": "engine/projection/kp_natal.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.projection.kp_natal.fact_text": {
+   "caller_count": 1,
+   "callers": [
+    "engine.projection.kp_natal.expected_kp_item"
+   ],
+   "covered": true,
+   "exported_by": [
+    "engine/projection/kp_natal.py:__all__"
+   ],
+   "file": "engine/projection/kp_natal.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.projection.kp_natal.kernel_chart": {
+   "caller_count": 1,
+   "callers": [
+    "engine.projection.kp_natal.expected_kp_item"
+   ],
+   "covered": true,
+   "exported_by": [
+    "engine/projection/kp_natal.py:__all__"
+   ],
+   "file": "engine/projection/kp_natal.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.projection.kp_natal.kp_origin": {
+   "caller_count": 2,
+   "callers": [
+    "engine.projection.kp_natal.kernel_chart",
+    "engine.projection.kp_natal.require_entity_origin"
+   ],
+   "covered": true,
+   "exported_by": [
+    "engine/projection/kp_natal.py:__all__"
+   ],
+   "file": "engine/projection/kp_natal.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.projection.kp_natal.kp_store": {
+   "covered": true,
+   "exported_by": [
+    "engine/projection/kp_natal.py:__all__"
+   ],
+   "file": "engine/projection/kp_natal.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.projection.kp_natal.project_kp": {
+   "covered": true,
+   "exported_by": [
+    "engine/projection/kp_natal.py:__all__"
+   ],
+   "file": "engine/projection/kp_natal.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.projection.kp_natal.require_entity_origin": {
+   "caller_count": 1,
+   "callers": [
+    "engine.projection.kp_natal.project_kp"
+   ],
+   "covered": true,
+   "exported_by": [
+    "engine/projection/kp_natal.py:__all__"
+   ],
+   "file": "engine/projection/kp_natal.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.projection.kp_natal.verify_kp_item": {
+   "caller_count": 2,
+   "callers": [
+    "engine.projection.kp_natal.kp_store",
+    "engine.projection.kp_natal.project_kp"
+   ],
+   "covered": true,
+   "exported_by": [
+    "engine/projection/kp_natal.py:__all__"
+   ],
+   "file": "engine/projection/kp_natal.py",
+   "status": "IN_USE_COVERED"
+  },
   "engine.projection.natal.birth_data": {
    "caller_count": 1,
    "callers": [
@@ -3676,8 +4286,8 @@
  },
  "schema": "ace-c4-reachability-v1",
  "summary": {
-  "IN_USE_COVERED": 283,
-  "NOT_IN_USE": 146
+  "IN_USE_COVERED": 335,
+  "NOT_IN_USE": 143
  },
  "universe_exclusions": {
   "engine.main.": "API route handlers: callers and exports, not capabilities",

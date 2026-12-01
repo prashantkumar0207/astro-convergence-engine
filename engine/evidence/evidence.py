@@ -80,6 +80,8 @@ class UntimedBasis(Enum):
     has no period. Untimed never means unknown, missing, arbitrary or lifelong timing."""
 
     NATAL_PLACEMENT = "natal_placement"
+    #: ADR-0139 KD5 (additive): a KP rule states the 7th cusp's sub-lord's natal signification, which has no period.
+    KP_CUSP_SIGNIFICATION = "kp_cusp_signification"
 
 
 class DependencyClass(Enum):
@@ -295,9 +297,9 @@ class UntimedNatal:
     basis: UntimedBasis
 
     def __post_init__(self):
-        if self.basis is not UntimedBasis.NATAL_PLACEMENT:
-            raise EvidenceModelError("an untimed item's basis is NATAL_PLACEMENT, its only value; untimed is never "
-                                     "unknown or missing timing (ADR-0134)")
+        if self.basis is not UntimedBasis.NATAL_PLACEMENT and self.basis is not UntimedBasis.KP_CUSP_SIGNIFICATION:
+            raise EvidenceModelError("an untimed item's basis is NATAL_PLACEMENT, or for a KP item KP_CUSP_SIGNIFICATION; "
+                                     "untimed is never unknown or missing timing (ADR-0134; ADR-0139 KD5)")
 
 
 #: The varga, domain and system an untimed item must have (ADR-0134 U2).
@@ -307,6 +309,13 @@ UNTIMED_VARGA = "D1"
 NATAL_PROJECTION_PROVENANCE = RecordProvenance(source="the verified natal projection (ADR-0134)",
                                                method="certified-kernel recomputation of the entity chart",
                                                schema_version="ace-evidence-store-v4")
+
+
+#: The provenance of every item the verified KP natal projection makes (engine/projection/kp_natal.py; ADR-0139 KD5).
+#: It shares the projection schema version, so require_projection_timing refuses it on any dated item too.
+KP_PROJECTION_PROVENANCE = RecordProvenance(source="the verified KP natal projection (ADR-0139)",
+                                            method="KP-kernel recomputation of the entity chart",
+                                            schema_version="ace-evidence-store-v4")
 
 
 def require_projection_timing(item) -> None:
@@ -413,10 +422,14 @@ class EvidenceItem:
             value = self.__getattribute__(name)
             if not isinstance(value, kind) and not (name == "timing" and type(value) is UntimedNatal):
                 raise EvidenceModelError(f"an evidence item requires its {name} ({kind.__name__})")
-        if type(self.timing) is UntimedNatal and (
+        if type(self.timing) is UntimedNatal and self.timing.basis is UntimedBasis.NATAL_PLACEMENT and (
                 self.domain is not Domain.JATAKA or self.producing_system is not ProducingSystem.PARASHARI or
                 self.chart_context.varga != UNTIMED_VARGA):
             raise EvidenceModelError("an untimed natal item is a Jataka, Parashari item on the D1 chart (ADR-0134 U2)")
+        if type(self.timing) is UntimedNatal and self.timing.basis is UntimedBasis.KP_CUSP_SIGNIFICATION and (
+                self.domain is not Domain.JATAKA or self.producing_system is not ProducingSystem.KP or
+                self.chart_context.varga != UNTIMED_VARGA):
+            raise EvidenceModelError("an untimed KP item is a Jataka, KP item on the D1 chart (ADR-0139 KD5)")
         require_projection_timing(self)
         _member("polarity", self.polarity, Polarity)
         if self.historical_performance is not None and not isinstance(self.historical_performance, Performance):

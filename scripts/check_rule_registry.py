@@ -60,6 +60,25 @@ def check_load(directory: Path, pin: str) -> list[str]:
                 directory, registry.SOURCED_PINNED_SNAPSHOT_SHA256, registry.SOURCED_MANIFEST_NAME))
         except registry.RegistryError as exc:
             return [f"G1 verified publication: {exc}"]
+    if (directory / registry.KP_FIXTURE_MANIFEST_NAME).exists():
+        try:
+            registry.require_kp_fixtures(registry.load_registry(directory, registry.KP_FIXTURE_PINNED_SNAPSHOT_SHA256,
+                                                                registry.KP_FIXTURE_MANIFEST_NAME))
+        except registry.RegistryError as exc:
+            return [f"G1 KP fixture publication: {exc}"]
+    if (directory / registry.KP_SOURCED_MANIFEST_NAME).exists():
+        try:
+            citation_only = registry.load_registry(directory, registry.KP_SOURCED_PINNED_SNAPSHOT_SHA256,
+                                                   registry.KP_SOURCED_MANIFEST_NAME)
+            registry.require_kp_genuine(citation_only)
+            attestations = registry.load_attestations(directory / registry.KP_ATTESTATIONS_NAME,
+                                                      registry.KP_ATTESTATIONS_SHA256, registry.KP_ATTESTATION_DECISION)
+            published = registry.load_registry(directory, registry.KP_VERIFIED_PINNED_SNAPSHOT_SHA256,
+                                               registry.KP_VERIFIED_MANIFEST_NAME, attestations)
+            registry.require_kp_genuine(published)
+            registry.require_kp_verified_history(published, citation_only)
+        except registry.RegistryError as exc:
+            return [f"G1 KP genuine publications: {exc}"]
     return []
 
 
@@ -85,11 +104,33 @@ def check_authored(directory: Path) -> list[str]:
             path = directory / name
             if not path.exists() or path.read_bytes() != expected:
                 errors.append(f"G2 {name} is not exactly what the authoring process produces; it was edited by hand")
+    if (directory / author.KP_FIXTURE_SOURCE_NAME).exists():
+        try:
+            kp = author.build_kp_fixtures(directory)
+        except SystemExit as exc:
+            return errors + [f"G2 the authoring process refuses the committed KP fixture source: {exc}"]
+        for name, expected in zip((author.KP_FIXTURE_SNAPSHOT_NAME, registry.KP_FIXTURE_MANIFEST_NAME), kp):
+            path = directory / name
+            if not path.exists() or path.read_bytes() != expected:
+                errors.append(f"G2 {name} is not exactly what the authoring process produces; it was edited by hand")
+    if (directory / author.KP_SOURCED_SOURCE_NAME).exists():
+        try:
+            kp_genuine = author.build_kp_sourced(directory) + author.build_kp_verified(directory)
+        except SystemExit as exc:
+            return errors + [f"G2 the authoring process refuses the committed KP genuine sources: {exc}"]
+        for name, expected in zip((author.KP_SOURCED_SNAPSHOT_NAME, registry.KP_SOURCED_MANIFEST_NAME,
+                                   author.KP_VERIFIED_SNAPSHOT_NAME, registry.KP_VERIFIED_MANIFEST_NAME,
+                                   registry.KP_ATTESTATIONS_NAME), kp_genuine):
+            path = directory / name
+            if not path.exists() or path.read_bytes() != expected:
+                errors.append(f"G2 {name} is not exactly what the authoring process produces; it was edited by hand")
     return errors
 
 
 def check_against(previous_history: dict, previous_snapshot: dict, directory: Path,
-                  previous_sourced: dict | None = None, previous_verified: dict | None = None) -> list[str]:
+                  previous_sourced: dict | None = None, previous_verified: dict | None = None,
+                  previous_kp_fixtures: dict | None = None, previous_kp_sourced: dict | None = None,
+                  previous_kp_verified: dict | None = None) -> list[str]:
     errors = []
     current = json.loads((directory / registry.HISTORY_NAME).read_bytes())["allocations"]
     before = previous_history["allocations"]
@@ -118,6 +159,31 @@ def check_against(previous_history: dict, previous_snapshot: dict, directory: Pa
                 errors.append(f"G3 sourced RUL {item['rule']} v{item['version']} was withdrawn")
             elif published_sourced[identity] != item["content_hash"]:
                 errors.append(f"G3 sourced RUL {item['rule']} v{item['version']} was rewritten")
+    for previous_kp in (() if previous_kp_fixtures is None else (previous_kp_fixtures,)):
+        path = directory / author.KP_FIXTURE_SNAPSHOT_NAME
+        current_kp = json.loads(path.read_bytes()) if path.exists() else {"rules": []}
+        published_kp = {(item["rule"], item["version"], item["variant"]): item["content_hash"]
+                        for item in current_kp["rules"]}
+        for item in previous_kp["rules"]:
+            identity = (item["rule"], item["version"], item["variant"])
+            if identity not in published_kp:
+                errors.append(f"G3 KP fixture RUL {item['rule']} v{item['version']} was withdrawn")
+            elif published_kp[identity] != item["content_hash"]:
+                errors.append(f"G3 KP fixture RUL {item['rule']} v{item['version']} was rewritten")
+    for label, name, previous_kp in (("KP sourced", author.KP_SOURCED_SNAPSHOT_NAME, previous_kp_sourced),
+                                     ("KP verified", author.KP_VERIFIED_SNAPSHOT_NAME, previous_kp_verified)):
+        if previous_kp is None:
+            continue
+        path = directory / name
+        current_kp = json.loads(path.read_bytes()) if path.exists() else {"rules": []}
+        published_kp = {(item["rule"], item["version"], item["variant"]): item["content_hash"]
+                        for item in current_kp["rules"]}
+        for item in previous_kp["rules"]:
+            identity = (item["rule"], item["version"], item["variant"])
+            if identity not in published_kp:
+                errors.append(f"G3 {label} RUL {item['rule']} v{item['version']} was withdrawn")
+            elif published_kp[identity] != item["content_hash"]:
+                errors.append(f"G3 {label} RUL {item['rule']} v{item['version']} was rewritten")
     if previous_verified is not None:
         path = directory / author.VERIFIED_SNAPSHOT_NAME
         current_verified = json.loads(path.read_bytes()) if path.exists() else {"rules": []}
@@ -161,7 +227,8 @@ def main(argv: list[str]) -> int:
                 errors.append(f"G3 the base {base} has a partial registry; refusing to compare")
             else:
                 errors += check_against(history, snapshot, directory, _at(base, author.SOURCED_SNAPSHOT_NAME),
-                                        _at(base, author.VERIFIED_SNAPSHOT_NAME))
+                                        _at(base, author.VERIFIED_SNAPSHOT_NAME), _at(base, author.KP_FIXTURE_SNAPSHOT_NAME),
+                                        _at(base, author.KP_SOURCED_SNAPSHOT_NAME), _at(base, author.KP_VERIFIED_SNAPSHOT_NAME))
                 note = f"; append-only against {base}"
     else:
         errors.append("G3 no base given: pass --base REF, or --previous-history and --previous-snapshot")

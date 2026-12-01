@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | ACTIVE REGISTER. **ACCEPTED (47): ADR-0001, ADR-0002, ADR-0005 through ADR-0012, ADR-0015, ADR-0016, ADR-0017, ADR-0033 through ADR-0037, ADR-0039 through ADR-0042, ADR-0044, ADR-0045, ADR-0046, ADR-0048 through ADR-0069**, owner-ratified across 2026-08-13, 2026-08-14, 2026-08-17, 2026-08-18, 2026-08-19, 2026-08-20, 2026-08-21 and 2026-08-22. **`ADR-0069` ratifies `DP-016` Option 1: H-05 closed via a new hermetic-tier test file (`engine/tests/test_vimshottari_hermetic_baseline.py`) freezing the already-oracle-validated Vimshottari anchor construction for five seed cases, plus a genuine negative control independently verified by actually mutating and reverting the production line in-session. No certified value changes; `certify_vimshottari.py`/`VIMSHOTTARI_V1_certification.json` untouched; M-03 scan surface confirmed unaffected. H-06/H-08/M-02/dasha boundary-proximity indicator not touched.** **`ADR-0068` records the owner's ratification of the FOUNDATION-exit readiness audit: "CEO RATIFICATION — FOUNDATION EXIT. I ratify ADR-0068 and declare FOUNDATION EXITED." All six `Q8_CLOSURE_MATRIX.md` s4 implementation-scope items have a settled, ratified disposition (rise/set, panchanga, `TRIKALAM_V1` certified and checkpointed; H-01/H-02 resolved; boundary-proximity indicators and civil-date rendering explicitly decoupled from the checkpoint by their own ratified decisions, `ADR-0067` and the `ADR-0063` addendum). **FOUNDATION IS FORMALLY EXITED AS OF 2026-08-22.** This does NOT authorize JATAKA - `Q8_CLOSURE_MATRIX.md` s5's own entry criteria (the Dasha roadmap's six steps, `docs/DASHA_CERTIFICATION_ROADMAP.md`, `Status: PROPOSED`) remain separately unmet. No certified calculation changed; no FOUNDATION item reopened; `phase-g-governance` not merged to `main`.** **`ADR-0067` ratifies `DP-015`: H-01/`ADR-0066`'s Q8 carve-out reading confirmed textually valid but novel, no precedent claimed; the carve-out's general reach beyond H-01/H-02 confirmed genuinely ambiguous, not silently generalized to any other FOUNDATION item; boundary-proximity indicators decoupled from the current FOUNDATION-exit checkpoint via `DP-015` §F "Option 3 (AMENDED)", ratified exactly as written - explicitly tracked as future work, not certified, does not gate exit, no future consumer may treat it as certified, any future consumer must certify first or explicitly refuse/gate, no certified values changed, no methodology specified here, a future decision paper determines it.** **`ADR-0066` ratifies `DP-014` Option 2: `find_crossings()` now raises `UnsupportedNodePolicyError` for Rahu/Ketu under any `node_policy` other than the certified mean node, converting H-01's silent transit-event incompleteness into an explicit refusal. No certified `TRANSIT_V1` value changes (confirmed by isolated-venv regeneration - only the already-understood ULP noise and volatile fields differed, and that regenerated artifact was discarded, not committed); Options 1/3 not chosen; Tier-0's Locked scope not touched.** **`ADR-0065` ratifies `DP-013`'s H-02 fix Option 1: `TransitEvent.declared_division`, an additive field classified from the exact `target_longitude`, with a new Gate E (genuine negative control) in `certify_transits.py`. No certified `TRANSIT_V1` value changes; Options 2/3 not chosen; Tier-0's Locked scope not touched.** **`ADR-0063` ratifies `DP-012` Option C: civil-date rendering for dasha boundaries is explicitly deferred, not authorized for implementation - `DP-012` itself unedited, per the established "paper is not the decision" discipline. A 2026-08-22 addendum to `ADR-0063` (**ratified**, `Status: ACCEPTED`, per the owner's "CEO RATIFICATION — ADR-0063 ADDENDUM" instruction) records a narrow qualification - `ADR-0063`'s original claim of independently satisfying `Q8_CLOSURE_MATRIX.md` s4 must not be relied upon without it, following `DP-015`'s finding that the carve-out's general reach is genuinely ambiguous - and explicitly decouples civil-date rendering from the current FOUNDATION-exit checkpoint, matching `ADR-0067`'s equivalent treatment of boundary-proximity indicators.** `ADR-0064` ratifies `DP-013` Option C (independent reference + PyJHora) and records the executed reproduction: H-02 independently confirmed for the Sun (2 of 12 sankranti, exact match to the original audit), PyJHora recorded as an evidenced limitation (cannot resolve the defect's own precision scale, by either method tested) rather than manufactured agreement. `TRANSIT_V1` unmodified by the reproduction itself; **pushed and CI-confirmed green** (run `32375941348`, all four jobs, both new steps genuinely executed under the hash-pinned oracle environment). A fix option was chosen 2026-08-21 - see `ADR-0065`.** **`ADR-0062` adds the permanent ACE execution-state mechanism (`docs/ACE_EXECUTION_STATE.md`) plus an explicit prohibition on the user relaying reports between Claude and ChatGPT - operationalizes `ADR-0056`'s already-ratified s11 point 3, does not reopen it.** **`ADR-0060` ratifies `DP-011` Option C seeded by Option B: Rahu Kalam/Yamaganda/Gulika become named, profile-selectable variants; the PyJHora 4.8.7 `trikalam()` convention is independently inspected, transcribed and frozen as the seed variant `PYJHORA_TRIKALAM_V1`. Authorizes only that one variant's implementation/certification work - does not itself certify it, does not authorize a second variant, and does not authorize Muhurta-specific consumption. `ADR-0061` records that implementation as built, locally verified, then **pushed and CI-confirmed green** (run `32358109807`, all four jobs, oracle job genuinely executing `TRIKALAM_V1`'s Gate F) - a 2026-08-20 evidence addendum records the CI confirmation and a recovered, expected M-03 drift finding (177->180, same class as `ADR-0053`/`ADR-0054`); a second 2026-08-20 addendum records a genuine ULP battery added to Gate C (exact sunrise weekday-rollover instant, with negative control), remediating a CEO-audit finding that the prior Gate C was a pinning/tolerance check, not a true ULP battery - **pushed and CI-confirmed green** (run `32361308330`, all four jobs, oracle-job log directly confirming `ulp_boundary_checked: True, ulp_negative_control_verified: True`). A third 2026-08-20 addendum records the **owner's acceptance of `TRIKALAM_V1`'s FOUNDATION per-capability checkpoint** - `TRIKALAM_V1` is now FOUNDATION checkpoint-accepted / production-certified. FOUNDATION's own phase-exit criteria remain open: civil-date rendering is now explicitly deferred by decision (`ADR-0063`, `DP-012` Option C), not implemented; H-01 and H-02 still lack any ratified decision paper.** **`ADR-0056` formalizes the four-role AI collaboration model (USER/CLAUDE/CHATGPT/CODEX); Codex is explicitly excluded from the ACE workflow. `ADR-0057` (CEO-audit HOLD remediation) adds ACE interaction mode and mandatory session-start audit to `specs/CLAUDE_WORKFLOW.md`. `ADR-0058` adds an execution-continuity rule (do not stop prematurely; five terminal stop conditions) to the same document; its `specs/CLAUDE_WORKFLOW.md` edit is committed (`20a9589e3d567bbf86e36b13bf2d61ca734e728e`). `ADR-0059` records the CEO-approved `PANCHANGA_V1` Gate F (genuine PyJHora external-oracle comparison for tithi/yoga/karana, nakshatra explicitly excluded): implemented, committed (`4177d6108236e64d07f6b23499307001f0d7c421`), pushed, and **CI-confirmed green** (run `32242462766`, all four jobs, oracle job genuinely executing Gate F: 66 comparisons, 0 mismatches, negative control verified) under the hash-pinned oracle environment. A 2026-08-19 evidence addendum to `ADR-0059` records the owner's acceptance of Panchanga's FOUNDATION per-capability checkpoint (`Q8_CLOSURE_MATRIX.md` s4); this does not close FOUNDATION's own phase-exit criteria, which still require Rahu Kalam/Yamaganda/Gulika, H-01, and H-02.** Tier-0 is **FORMALLY LOCKED** (ADR-0034), the only s12 Locked artifact. The registry vargas and the sign conventions are **owner-ratified but NOT s12 Locked** (ADR-0035 D3, ADR-0036 D3). **Q8 is now CLOSED** (ADR-0048); **Phase G exited and FOUNDATION entry criteria were independently confirmed satisfied** (this session's evidence reports). **FOUNDATION's first work package, rise/set, is CERTIFIED (`ADR-0054`, `RISE_SET_V1`)**: five owner-ratified conventions (upper-limb disc, standard -50' refraction, elevation accounted for, structured NO_RISE/NO_SET, conventions in `CalculationProfile`/`BirthData`), zero calculation impact on any existing certified capability, two genuine defects found and fixed during its own construction (recorded in the entry). **Panchanga classification-only work (tithi/vara/nakshatra/yoga/karana at a given instant) is now authorised (`ADR-0055`)**: engine-wide 1e-10 promote-up boundary convention, vara consumes the certified rise/set layer, element transition-timing deferred. **Rahu Kalam/Yamaganda/Gulika: `DP-011` (`ADR-0055` item 2's authorized paper) is now ratified (`ADR-0060`, Option C seeded by Option B) and its seed variant `PYJHORA_TRIKALAM_V1` is implemented and CI-confirmed (`ADR-0061`); a second variant remains explicitly NOT authorised.** No later phase (Muhurta, Varshaphal, Prashna, Mundane, BTR, Interpretation, Convergence, UI, ML) is thereby authorised - `docs/Q8_CLOSURE_MATRIX.md` s4 requires its own per-capability checkpoint for each. **Still PROPOSED: ADR-0003, ADR-0004, ADR-0013, ADR-0014, ADR-0018 through ADR-0032, ADR-0038, and ADR-0047.** **`ADR-0079` (`KP_SIGNIFICATOR_V1` certification-integrity repair) is now `ACCEPTED`, ratified 2026-08-28 per the owner's "CEO AUTHORIZATION — ADR-0079 RATIFICATION" instruction, recorded in the "Ratification of ADR-0079" sub-entry - `DP-030`'s own separate primary-source question remains fully open and unaddressed by this ratification.** `ADR-0047`'s originally-reported G5 sample accounting (22/22 complete, 16 independent, 4 ADB_MATCH, 2 unresolved, 14 events) was briefly, and **erroneously**, corrected to "12/22 attempted" by a 2026-08-18 addendum that has since been found (owner-directed forensic reconciliation) to rest on a conflation of the 22-person sample with an unrelated 5-person bridging pilot; a second, later 2026-08-18 addendum **restores 22/22 as the authoritative state** (16 independent, 4 ADB_MATCH: Fichera/Aimar/Serantoni/Bobet, 2 unresolved: Veen/Perquier, 14 independent events) and marks the "12/22" addendum SUPERSEDED/RETRACTED, preserved unedited. `ADR-0047` remains PROPOSED, not ratified, throughout. Ratification is per-entry; an owner existing is not the register being ratified. Includes the ADR-0018 remote-CI evidence addendum (2026-08-11), the ADR-0047 "12/22" addendum (2026-08-18, now retracted), and the ADR-0047 restoration addendum (2026-08-18). |
-| Version | 4.25.0 |
+| Version | 4.33.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-11-30 (ADR-0136 WP-I4 closed (PR #73, `main` `e7eb8cb`); ADR-0137 ACCEPTED for implementation: WP-I5 explanation-boundary correction, criteria B1 to B10 fixed before coding, INTERPRETATION exit assessment) |
+| Last updated | 2026-12-01 (ADR-0139 s15: WP-K1 stage S2 implemented: KP-P, RUL 13, published, attested, admitted, applied, projected and explained; gate AE) |
 | Review cadence | TBD |
 
 # Decision Log (ADR register)
@@ -14090,6 +14090,496 @@ and the ephemeris-dependent certifiers run on Linux and in CI only.
 - **Consequences:** an explanation of any admitted evidence states the rule exactly as the publication bound to that evidence gives it,
   with its citation and claim states, in separated layers, and a caller can no longer substitute a rule's content.
 - **Evidence:** the WP-I5 draft PR, gate AC and its CI.
+
+---
+
+## ADR-0138 - INTERPRETATION phase exit (Q8 s7; ADR-0137 s6), with the CEO's LLM-boundary and phase-exit approvals; WP-I5 closed
+
+- **Date:** 2026-11-30
+- **Status:** **ACCEPTED, on the owner's ratification quoted in s1, effective after the merge verification in s2.** INTERPRETATION is
+  exited. It decides nothing about KP, CONVERGENCE or P8.
+- **Context:** WP-I5 (`ADR-0137`) corrected the explanation boundary before exit, as the CEO's LLM-boundary checkpoint decided
+  (`ADR-0137` s1). `ADR-0137` s6 assessed every Q8 s7 criterion and left only the CEO's exit approval open.
+
+### 1. The owner's decision (exact text)
+
+```text
+ACE — WP-I5 Closure, INTERPRETATION Exit and KP Preparation
+
+CEO PASS granted for PR #74 at `a128076cb425b1abe6e5f26c61105aa0ffca97e8`. F1 and F2 resolved. B1–B10 accepted. Gates A–AB preserved; Gate AC PASS; CI independently verified 4/4.
+
+I authorize the normal merge pinned to this head, subject to unchanged base and green CI. Verify merged SHA, tree and post-merge CI.
+
+I ratify the INTERPRETATION phase exit under Q8 s7 and ADR-0137 s6, effective after successful merge verification. Record the CEO LLM-boundary approval and phase-exit approval.
+
+Next, prepare one consolidated implementation authorization packet for KP as the second independently certified analytical system.
+
+Reuse existing certified KP capabilities. Identify actual missing interpretation, source-provenance, evidence-generation and isolation requirements. Establish fixed measurable acceptance criteria and consolidate indispensable owner decisions.
+
+Include the five outstanding independence-design decisions and H8 ratification requirements for subsequent CONVERGENCE entry.
+
+Reconcile canonical records within the next work package. No separate administrative PR, repeated research or reopening WP-I1–WP-I5.
+
+No CONVERGENCE implementation before its entry criteria are met and authorized. No prediction, real data, measured-performance or confidence claims.
+
+Continue until an indispensable owner decision or independent CEO checkpoint is reached.
+```
+
+### 2. Merge verification and the approvals recorded
+
+- PR #74 merged normally at `main` `c469d395c824b225d61a5b98c00c153a407c124a` (parents `e7eb8cb`, `a128076`), its tree identical to the
+  approved head's, after its base (`e7eb8cb`) and CI (`46374762765`) were confirmed. Post-merge CI `46377123744`: all four jobs passed.
+  WP-I5 is closed.
+- **CEO approval at the LLM-boundary checkpoint (Q8 s7):** the checkpoint decision quoted in `ADR-0137` s1, discharged by the CEO PASS on
+  PR #74 at `a128076cb425b1abe6e5f26c61105aa0ffca97e8` ("F1 and F2 resolved. B1–B10 accepted").
+- **CEO approval at phase exit (Q8 s7):** the same PASS, given "for combined WP-I5 and INTERPRETATION exit approval", and the owner's
+  ratification in s1.
+- **INTERPRETATION is exited**, effective at `c469d39`, with every Q8 s7 criterion as `ADR-0137` s6 records it. What could not be
+  verified is stated there and stays so.
+
+---
+
+## ADR-0139 - KP as the second independently certified analytical system: work package WP-K1, its gaps, acceptance criteria and owner decisions; and the CONVERGENCE entry requirements (PROPOSED)
+
+- **Date:** 2026-11-30
+- **Status:** **ACCEPTED, as amended by s9, on the owner's ratification and decisions quoted in s8** (2026-11-30). s1 to s7 are the
+  proposal as first prepared; s9 governs where they differ. Stage S1 (synthetic) of WP-K1 is authorized. Stage S2 (genuine KP records)
+  needs the owner's completed attestation and an explicit activation authorization. WP-K1 merges only on a CEO PASS and the owner's
+  separate approval. CONVERGENCE is not entered.
+- **Context:** CONVERGENCE (Q8 s8) needs, among its prerequisites, at least two independently certified analytical systems. Parashari
+  is one, through INTERPRETATION (`ADR-0133` to `ADR-0138`). The Charter names KP with Four-Step refinement among the analytical systems,
+  and KP already has two certified calculations.
+
+### 1. What exists and is reused
+
+| Capability | Certified by | What it gives |
+|---|---|---|
+| `KP_CHAIN_V1` | `ADR-0006` | the KP chart under `KP_KRISHNAMURTI` (`engine.kp.chart.kp_chart`): Placidus cusps and the sign, star, sub and sub-sub lords of every cusp and body |
+| `KP_SIGNIFICATOR_V1` | `ADR-0078` | `engine.kp.significators.signification_set` and one frozen judgment, `judge_marriage`: whether the 7th cusp's sub-lord signifies the promise group (2, 7, 11), the denial group (1, 6, 10, 12), both (MIXED) or neither (UNDETERMINED), from Krishnamurti's Reader III |
+| The rule schema | `ADR-0120` | the condition kind `cusp_sublord_signifies` (cusp, houses), and `ProducingSystem.KP` |
+| Verification and admission | `ADR-0136` | the verified publication, the human-review attestation, admission into untimed evidence, and the E10 store checks |
+| The explanation boundary | `ADR-0137` | rendering from the publication bound to checked evidence, with claims and layers |
+
+The synthetic KP fixture rule RUL-2 conditions on the 10th cusp's sub-lord, outside `KP_SIGNIFICATOR_V1`'s certified scope.
+
+### 2. What is actually missing
+
+| # | Area | Gap |
+|---|---|---|
+| G1 | Interpretation | `engine.interpretation.conditions.evaluate` refuses `cusp_sublord_signifies`, and no KP evaluator exists. Certified support covers only the 7th cusp's sub-lord and its two groups; any other cusp needs its own certification (a `KP_SIGNIFICATOR_V2`). |
+| G2 | Source provenance | No KP authorized source is published: no KP witness is pinned by SHA-256, and `KP_SIGNIFICATOR_V1`'s source is recorded as a scanned, single-pass OCR reprint. Two parts of its rule are disclosed ACE-defined inferences, not primary text: the horary-to-natal application and the aspect convention (`ADR-0078`). No KP genuine rule record, citation-only or verified, exists. |
+| G3 | Evidence generation | An untimed natal item must be Jataka, Parashari, D1 (`ADR-0134` U2; `engine/evidence/evidence.py`), and the natal verifier re-derives through the Parashari kernel only. KP evidence needs an additive H4 amendment and a KP natal verifier, re-deriving through `kp_chart` and `KP_SIGNIFICATOR_V1`. |
+| G4 | Isolation | The Charter's isolation protocol and AT11 require KP to derive from the same validated raw data, never from a Parashari result. Nothing yet proves, for an interpretation path, that no Parashari module, fact or item can reach KP evaluation, or the reverse. |
+| G5 | Independence | `ADR-0134` D6-c withholds independence between any two untimed items of one entity, whatever their system, because they share a birth origin. That is correct today and unchanged here; it is the question CONVERGENCE's cut level decides (s6). |
+
+### 3. Proposed scope of WP-K1 (bounded; synthetic charts only)
+
+- **K-A, KP evaluation (G1, G4).** A separate KP condition evaluator, isolated from the Parashari packages, answering
+  `cusp_sublord_signifies` only within certified scope (s5 KD2) and only from a `KpChart` built under `KP_KRISHNAMURTI`; a separate KP
+  application entry point, with records and explanations like WP-I1's; synthetic KP fixture rules within certified scope (KD7).
+- **K-B, KP source records (G2).** Two KP rule identities from Reader III's 7th-cusp rule, positive (the promise group) and negative
+  (the denial group), in ACE's own words with pinned citations: first citation-only, then verified by the owner's human-review attestation
+  under `ADR-0136` s9.1, with their claim states (KD3, KD4). MIXED fires both and keeps both (as verse 109, `ADR-0136` P5(a));
+  UNDETERMINED fires neither.
+- **K-C, KP evidence (G3).** Untimed natal KP evidence projected only from fired records on KP-kernel recomputations of synthetic entity
+  charts, re-derived on every write and read by a governed KP verifier, admitted only for the listed records (KD5).
+- **K-D, isolation (G4).** Gates proving the import graph and the data path are separate in both directions.
+
+### 4. Acceptance criteria (fixed before any coding, on ratification)
+
+| # | Criterion | Measured by |
+|---|---|---|
+| K1 | Reuse: KP facts come only from `kp_chart` and `KP_SIGNIFICATOR_V1`; the `KP_CHAIN_V1` and `KP_SIGNIFICATOR_V1` artifacts unchanged outside volatile fields | New gate; artifact drift |
+| K2 | Certified scope: `cusp_sublord_signifies` is answered only within the certified scope; every other cusp or house set is refused; every answer equals `judge_marriage` on every test chart | New gate |
+| K3 | Coverage: a synthetic battery, each chart recomputed by the KP kernel, covering every verdict (PROMISED, DENIED, MIXED, UNDETERMINED), each against a closed-form recomputation | New gate |
+| K4 | Records and outcomes: every record names RUL, version, variant and content hash; both rule identities are recorded on every chart; MIXED keeps both, UNDETERMINED fires neither | New gate |
+| K5 | Source provenance: every genuine KP record cites a pinned witness (SHA-256), its edition and a locator, in ACE's own words; the two ACE-defined inferences are stated as limits; the attestation binds each record as `ADR-0136` s9.1 does | New gate; G1 to G3 |
+| K6 | Evidence: KP untimed items only from fired records on KP-kernel recomputations of synthetic entity charts; re-derived on write and every read; forged facts, charts, rules and dated timing refused; genuine KP items untimed and under their pin only | New gate |
+| K7 | Isolation: no import path between the KP interpretation and projection modules and `engine.parashari`, `engine.interpretation`'s Parashari path or `engine.projection.natal`, either way; the KP evaluator refuses any input but a `KpChart`; every Parashari output byte-identical | New gate; gates Y to AC unchanged |
+| K8 | Explanation: KP items render through the boundary from their bound publication, with citations and claim states (`ADR-0137` B1 to B5 hold for KP) | Gate AC unchanged; new gate |
+| K9 | Determinism: application, projection, stored rows and explanations byte-identical across two runs | New gate |
+| K10 | Relationships: a KP and a Parashari item about one entity are classified by the existing D6-c rule, never independent and never netted; nothing computes convergence | New gate |
+| K11 | Every existing gate preserved: gates A to AC byte-identical; new gates with refusals and single-check controls; a mutation audit with no survivor; C2, C3, C4, drift, G1 to G3, pytest with no skip; CI 4/4 | Clean Linux run; CI |
+| K12 | Scope: synthetic charts only; no prediction, confidence, measured performance or real data; no CONVERGENCE code | Diff review |
+
+### 5. Owner decisions (one packet)
+
+| # | Decision | Options | Recommendation |
+|---|---|---|---|
+| KD1 | KP as the second system, and the order of work | (a) K-A, K-C and K-D on synthetic fixture rules first, then K-B once sources are pinned and attested; (b) all at once | **(a)** |
+| KD2 | KP's certified scope for evaluation | (a) the 7th cusp and its two groups only, as `KP_SIGNIFICATOR_V1` certifies; (b) other cusps, after a separate `KP_SIGNIFICATOR_V2` certification | **(a)** for WP-K1 |
+| KD3 | The KP source witness | The owner supplies and pins the copy of Krishnamurti's Reader III (and any other Reader used), with its edition and rights basis, for citation in ACE's own words; the single OCR pass stays disclosed | Required for K-B |
+| KD4 | KP verification and claim states | (a) the owner's human-review attestation, as `ADR-0136` s9.1, with transcription fidelity and attribution independently checked and applicability not assessed, the two ACE-defined inferences stated as limits; (b) citation-only, unverified | **(a)**, for K-B |
+| KD5 | KP untimed natal evidence | An additive H4 amendment, as `ADR-0134` was, admitting Jataka KP untimed natal items with their KP chart context, verified by a governed KP verifier | Required for K-C |
+| KD6 | MIXED and UNDETERMINED | MIXED fires both identities and keeps both, neither conflicting with nor independent of the other; UNDETERMINED fires neither | As stated |
+| KD7 | A synthetic KP fixture rule within certified scope | Allocate one through the governed authoring process (a new RUL), since RUL-2 is outside it | Required for K-A |
+
+### 6. CONVERGENCE entry requirements (Q8 s8; not part of WP-K1)
+
+- **Prerequisites:** INTERPRETATION exit (met, `ADR-0138`); at least two independently certified analytical systems (Parashari now; KP
+  after WP-K1 and its verification); the five decisions below taken; the provenance graph populated and complete (recorded at creation
+  since `ADR-0122`; populated with both systems' evidence after WP-K1).
+- **The five outstanding decisions** (`EVIDENCE_INDEPENDENCE_DESIGN.md` s11, PROPOSED):
+  1. the default cut level, and whether it is configurable;
+  2. how unknown relationships are treated (s7);
+  3. the correlation threshold at which a measured edge merges paths, and the minimum sample below which a measurement is disregarded.
+     With no real data or measured performance permitted, the only option available now is a structural-only first version, with
+     empirical merging absent;
+  4. whether the graph is persisted per analysis or rebuilt on demand (the provenance graph is already persisted at creation);
+  5. whether users see the bound pair, or only the lower bound with the upper on request.
+  Also for that decision: whether two systems' untimed items sharing one birth origin (G5) share a path at the chosen cut.
+- **Entry criteria:** H8 ratified; the independence design approved; the cut level and the unknown-relationship policy decided.
+- **H8's ratification requirements:** `docs/H8_CONVERGENCE_SPEC.md` is PROPOSED, C0 research. Ratification needs the owner's decision
+  entry; consistency with the independence design as approved; its reporting vocabulary (including conflict and insufficient evidence)
+  and its exit criterion (a bound pair, its cut, its minimum cut set, whether agreeing sources could have disagreed, a result with BTR
+  absent) kept; and the CEO's approval at entry, at the independence-computation checkpoint and at exit.
+
+### 7. What this entry does not do
+
+- It writes no KP code, pins no source, allocates no RUL, records no attestation and amends no H4 rule.
+- It enters no CONVERGENCE work, and makes no prediction, confidence, measured-performance or real-data claim.
+- It reopens no INTERPRETATION work package and edits no earlier entry.
+
+- **Decision:** none until the owner decides s5 and ratifies this entry.
+- **Consequences:** on ratification, WP-K1 adds KP as a second, isolated, certified interpretation path on synthetic charts.
+- **Evidence:** `ADR-0006`, `ADR-0078`, `ADR-0134`, `ADR-0136`, `ADR-0137`; the certified KP artifacts.
+
+### 8. The owner's decisions (exact text)
+
+```text
+ACE — ADR-0139 Ratification and WP-K1 Authorization
+
+I approve KP as the second analytical system and ratify ADR-0139 with the following decisions:
+
+KD1: Option A. Implement K-A, K-C and K-D on synthetic fixtures first. Genuine KP activation follows source verification.
+
+KD2: Option A. Seventh cusp and the two certified house groups only.
+
+KD3: Reuse existing Reader III and Reader IV research, including DP-030 s11 and ADR-0080. Prepare exact witness hashes, editions and passage locators for my verification. Do not repeat completed research.
+
+KD4: Option A, conditional on actual human-review attestation. Distinguish independently reviewed source statements from ACE-defined natal applicability and aspect-convention inferences.
+
+KD5: Approve the additive H4 amendment and governed KP verifier.
+
+KD6: Preserve PROMISED, DENIED, MIXED and UNDETERMINED exactly as certified. MIXED retains both opposing indications without netting, preference or independence claims. Neither group signified means neither rule fires.
+
+KD7: Allocate two synthetic KP fixture identities through governed authoring, one per polarity, to certify both paths before genuine-rule admission.
+
+Record these decisions and any necessary stage-specific amendments to K1–K12 before coding.
+
+Preserve the certified intersection semantics, retrograde qualifier, calculation lineage and all existing gates. Independently verify KP profile and chart origin, and enforce bidirectional analytical isolation. Do not manufacture a chart or expected result merely to satisfy coverage.
+
+Authorize synthetic WP-K1 implementation, certification, commits and push to the existing PR #75. Continue through all work not dependent on my source verification.
+
+Prepare one compact human-review worksheet when required. Genuine-rule admission requires the completed attestation and explicit activation authorization.
+
+Do not merge PR #75 without CEO PASS and separate owner approval.
+
+No CONVERGENCE implementation, real data, prediction, confidence or measured-performance claims. P8 remains deferred.
+```
+
+### 9. Stage-specific amendments (fixed before coding)
+
+This section amends s3 to s5 as s8 decides. Where it differs from them, it governs; s1 to s7 stay as written.
+
+**9.1 Stages.** **Stage S1 (now, synthetic):** K-A, K-C and K-D, on the two synthetic KP fixture rules of 9.2. **Stage S2 (later):**
+K-B, the genuine KP records, only after the owner's completed human-review attestation and an explicit activation authorization. S1 admits
+no genuine KP rule anywhere.
+
+**9.2 The fixtures (KD7).** Two synthetic KP fixture rule identities, allocated by the governed authoring process (`ADR-0121`) as the next
+two RUL numbers: one conditioned on the 7th cusp's sub-lord signifying the promise group (2, 7, 11), `positive`; one on the denial group
+(1, 6, 10, 12), `negative`. They are published in a separately pinned KP fixture publication, generated by the authoring process. The
+evidence-pinned snapshot keeps its hash (`ADR-0132` s3), and the sourced and verified publications are unchanged.
+
+**9.3 Evaluation semantics (KD2, KD6; the owner's s8 preservation instruction).** `cusp_sublord_signifies` is answered only for the 7th cusp
+and exactly one of the two certified groups. A condition holds when the 7th cusp's sub-lord's KP signification set intersects that group,
+which is `KP_SIGNIFICATOR_V1`'s own intersection semantics: PROMISED fires the promise rule only, DENIED the denial rule only, MIXED both,
+UNDETERMINED neither. MIXED keeps both indications, with no netting, preference or independence claim. Every evaluation records, exactly as
+`judge_marriage` gives them, the sub-lord, the signification set, the verdict and the retrograde qualifier.
+
+**9.4 Amended criteria.** K1 to K12 stand, with these amendments:
+
+| # | Amendment |
+|---|---|
+| K1 | Adds: the KP chart is always recomputed from its recorded origin (local time, timezone, latitude, longitude) by `kp_chart` under `KP_KRISHNAMURTI`; a chart under another profile, or whose origin does not recompute to it, is refused |
+| K2 | Adds: the expected answer comes from `judge_marriage` and, independently, from the intersection of `signification_set` with the group; the two must agree on every chart |
+| K3 | Replaces: a synthetic battery of birth inputs, each chart computed by the KP kernel, never constructed; every verdict the battery exhibits is checked against K2's two recomputations. A verdict that no searched input exhibits is reported as not exhibited, never manufactured, and the search and its range are recorded |
+| K4 | Adds 9.3's outcomes exactly, the retrograde qualifier carried in every record |
+| K5 | Stage S2 only. The attestation distinguishes the independently reviewed source statements from the two ACE-defined inferences, the natal application and the aspect convention, which are never marked independently checked (KD4) |
+| K6 | Adds (KD5): the additive H4 amendment admits a Jataka KP untimed natal item on the D1 chart, re-derived on every write and read by a governed KP verifier bound by identity, as the Parashari verifier is (`ADR-0134` U6); the Parashari untimed path is unchanged |
+| K7 | Adds: isolation in both directions, by import graph and by input type: the KP path refuses a Parashari chart or fact, and the Parashari path refuses a KP chart or fact |
+| K11 | Replaces: gates A to AC preserved, byte-identical except two stated, necessary changes from KD7's allocation: gate M's recorded `rul_numbers_issued` (10 to 12), and gate X's allocation check, from exactly ten issued numbers to the ten `ADR-0132` allocations unchanged as a prefix, with every later number bound only to a synthetic KP fixture of the KP fixture publication. Each keeps a negative control proving it still refuses a changed or reordered allocation among the first ten, and any later allocation that is not such a fixture. G1 to G3 extend to the KP fixture publication. New gate AD, with refusals and single-check controls; a mutation audit with no survivor; C2, C3, C4, drift, pytest with no skip; CI 4/4 |
+
+**9.5 Not decided here.** Stage S2's activation; CONVERGENCE (s6); P8.
+
+### 10. Stage S1 implementation record
+
+Stage S1 is implemented to s9, at `e5094fb902a927087e744df175f3769bbebfaa20`, in PR #75; CI `46386846522`. Evidence: gate AD (29 refusals, 8 legitimate cases, 7 single-check
+controls; 144 KP-kernel charts of synthetic birth inputs exhibiting every verdict: 100 MIXED, 28 DENIED, 13 PROMISED, 3 UNDETERMINED,
+none constructed); gates A to AC byte-identical to `main` but for gate M's `rul_numbers_issued` (10 to 12), as s9.4 K11 states; G1 to G3
+extended; all 25 certifiers; artifact drift; C2, C3 and C4; pytest with no skip; a mutation audit with no survivor.
+
+Found in implementation, and how each was handled:
+
+- **K10.** A KP item and a Parashari item about one entity are not classified under D6-c: the store refuses to relate them at all,
+  because their calculation provenance differs (H4 s3; "they are not related"). That is stronger than K10 asked and is certified as a
+  refusal; no H4 rule was changed. It bears on CONVERGENCE (s6): relating two systems' items is itself a decision CONVERGENCE must make.
+- **Gate M.** Besides its count, gate M's family check now counts the KP fixture publication as a third family, disjoint from the other
+  two, so that the history must equal all three families exactly; its planted controls are unchanged and still refuse.
+- **Equivalent check removed.** A separate dated-item check on the KP projection provenance was unreachable: the KP provenance shares
+  the projection schema version, so `require_projection_timing` already refuses it on any dated item. The mutation audit showed it.
+- **For stage S2.** The registry's genuine-rule locator format ("chapter N, verse N, page N") is BPHS-shaped; KP sources need an
+  owner-approved locator format and its gate check before any genuine KP record (`docs/KP_VERIFICATION_WORKSHEET.md` s6).
+
+KD3 is prepared: `docs/KP_VERIFICATION_WORKSHEET.md` gives the two Readers' exact SHA-256, their passage locators and the proposed
+records in ACE's own words, separating the source statements from the two ACE-defined inferences (KD4). No genuine KP rule is published,
+verified or admitted.
+
+### 11. Stage S1 remediation (CEO HOLD on PR #75) and stage S2 source preparation
+
+The CEO audited PR #75 at `7517faecc6c888a2057b1657f250384163a83e6f` (CI 4/4, gate AD and the s9.4 gate M change verified) and held
+it on two findings. Both were reproduced on that head before any change, and both are remediated at `1cdcb9e38ebb1fb89b37c3aae79ca36ce370716c`, CI `46413061250`.
+
+- **H1.** At `7517fae`, a caller-supplied registry labelled with the KP fixture pin, holding RUL 11 with its polarity changed and its
+  content hash recomputed to match, was applied: the record declared negative under the pinned label. `apply_kp_from()` now requires each
+  record to be, by identity and content hash, the authoritative KP fixture publication's record (`require_published_fixture`), and the
+  supplied variants to be exactly the publication's (`require_complete_fixture`); `require_content` still binds content to its hash.
+  `require_kp_synthetic` is removed: the authoritative publication holds synthetic KP fixtures only (`require_kp_fixtures`), so
+  membership refuses a genuine or a Parashari rule, and the mutation audit showed the old check could no longer fail alone.
+- **H2.** At `7517fae`, an item naming RUL 11 made dated, under a substituted provenance and with a forged fact, was persisted and read
+  without the KP verifier. The store now refuses any item naming a KP fixture identity (`rule_registry.kp_fixture_identity`, the
+  resolution `for_evidence` already used) unless it is untimed, on every write and every checked read
+  (`_require_kp_identity_untimed`), so the governed KP verifier recomputes it. The basis needs no separate check: the H4 model gives a KP
+  item only the KP basis. Every other identity, the legacy fixtures' dated evidence included, is unaffected.
+- **Evidence.** Gate AD: 34 refusals, 10 legitimate cases, 11 single-check controls (from 29, 8 and 7). New: the substituted rehashed
+  rule; an added variant; a dated KP-fixture item on write, on a read of a row written past `persist`, and on a read of a row written
+  with its graph while the check was weakened; an exact copy of the publication applying as the publication; legacy dated evidence
+  persisting and loading. Gates A to AC are as before. Mutation audit: 28 of 28 caught, none surviving.
+- **Stage S2 source preparation (KD3, KD4).** `docs/KP_VERIFICATION_WORKSHEET.md` 0.2.0 is the human-review packet. Each locator was
+  checked against the rendered page of the owner's reference copies (both SHA-256 recomputed and equal), in the CEO-recommended format.
+  Findings:
+  - Reader IV's earlier locators were wrong in part: the promise statement is printed p. 121 only.
+  - The p. 118 denial concerns significators' sub-lords, not the 7th cusp's.
+  - A natal denial passage (Reader IV, printed pp. 105-106) names a different group, 4, 6 and 10.
+  - The 1, 6, 10, 12 denial (Reader III, printed p. 431) is horary and concerns one party. KP-D is reworded to that scope; any natal use
+    of it is the ACE inference N1.
+  - Neither copy states an edition.
+- **Reference library.** Read-only access to the owner's KP library is configured outside the repository; no path or link to it is
+  recorded here.
+
+Still the owner's, before any genuine KP rule: the KP locator format (the worksheet's s6); for KP-D, whether N1 is accepted given the
+natal 4, 6, 10 passage, or stage S2 admits KP-P alone; the completed attestation, with each copy's edition and the rights basis; and
+explicit activation.
+
+### 12. Stage S1 closure, the stage S2 scope and the KP locator format (owner decision, 2026-11-30)
+
+The CEO passed stage S1 at `4e018e2f71dc7ebe1dbf4fca60736754b30491df` (H1 and H2 resolved, gate AD accepted, earlier gates preserved,
+CI 4/4 independently verified). The owner's decision on the stage S2 scope, verbatim:
+
+> - Approve the six-part KP citation format. Preserve existing BPHS citation formats.
+> - Prepare KP-P as the only genuine rule for S2 admission, subject to completed human attestation and explicit activation authorization.
+> - Defer KP-D natal activation. Preserve L1 as horary-specific, L5 as significator-specific and L6 as a separate candidate natal denial rule requiring future certification.
+> - Preserve RUL 11/12 and the existing certified synthetic four-way judgment.
+> - Absence of positive evidence must not imply denial.
+> - Amend ADR-0139 and applicable exit criteria only where necessary. Preserve existing certified calculation lineage.
+
+**12.1 Amendments to s9 (fixed before stage S2 work).**
+
+- **9.1, stage S2.** K-B admits one genuine KP record only: KP-P (`cusp_sublord_signifies`, cusp 7, houses 2, 7, 11, `positive`). It is
+  admitted only after the owner's completed attestation on `docs/KP_VERIFICATION_WORKSHEET.md` (0.3.0, KP-P only) and an explicit
+  activation authorization.
+- **KP-D is deferred.** No genuine denial record is allocated, published or admitted, and nothing reconciles L1, L5 and L6:
+  - L1 stays horary-specific;
+  - L5 stays significator-specific;
+  - L6 is a separate candidate natal denial rule, on 4, 6 and 10, needing its own future certification.
+- **No denial from absence.** A chart on which KP-P does not fire gives no claim. Its unfired record is never projected
+  (`project_kp`), and nothing reads the absence of the promise as a denial.
+- **K5.** It applies to KP-P only, whose one ACE-defined inference is N2, the aspect convention. N1 (natal application of a denial) no
+  longer arises in stage S2.
+- **Unchanged.** RUL 11 and 12, their publication and gate AD's synthetic four-way judgment stay exactly as certified, as does every
+  certified calculation and its lineage.
+- **The KP locator format.** This is the six parts approved above: witness; edition; Reader; chapter, heading or question; printed page;
+  PDF page. The edition may read "edition not stated".
+  - It is implemented as `rule_registry.KP_LOCATOR_PATTERN`, checked by school by `require_locator` for every genuine rule.
+  - KP sources use it. Every other school keeps `LOCATOR_PATTERN` (`ADR-0130`), byte for byte, with its refusal message unchanged.
+  - Gate AD adds the approved locator accepted, three refusals (a KP source at a BPHS locator, a KP locator without its PDF page, and a
+    Parashari source at a KP locator), and a single-check control.
+
+**12.2 Not decided here.** Stage S2's activation; KP-D or any L6 rule; CONVERGENCE (s6); P8.
+
+### 13. KP-P source comparison and the proposed stage S2 exit criteria (PROPOSED; for CEO audit and owner decision)
+
+The owner's partial review responses are recorded in `docs/KP_VERIFICATION_WORKSHEET.md` s7 (CEO commit `89e795a`). The comparison they
+asked for is that worksheet's s8, read from the reference library (`ADR-0140`).
+
+- **The operator.** Every source stating a natal promise test on the 7th cusp's sub-lord uses **any one** of 2, 7, 11: Reader IV
+  printed p. 121, primary; the KSK school restates it. "All three" appears only as a timing combination for the period lords (DBA).
+- **Variants, preserved and not adopted:** 5 and 8; signification at any level; other promise routes; the Nadi method. No vote was
+  taken, and the dependencies are recorded.
+- **The aspect convention.** `ADR-0078`'s convention acts only through node substitution:
+  - It changes KP-P's outcome on 2 of gate AD's 144 synthetic charts.
+  - Reader IV printed p. 121 gives node substitution without the aspect step, a primary-source difference that is preserved.
+  - It is recommended unchanged, as a disclosed inference (N2).
+- **Published examples** (about 47 candidate cases) are doctrine and application checks only, never validation or holdouts.
+
+**13.1 Proposed stage S2 exit criteria (not in force until the owner accepts them):**
+
+| # | Criterion |
+|---|---|
+| X1 | The owner completes s4 and s5 for KP-P: the verifier, dates, self-computed hashes, an AI-assistance declaration and a signature, with N2 reviewed as an inference |
+| X2 | One new RUL for KP-P, by the governed authoring process; RUL 1 to 12 and their publications unchanged; any gate M or X change declared beforehand |
+| X3 | A citation-only publication, then the attested version, cited at L4 in `KP_LOCATOR_PATTERN`. Transcription fidelity and source attribution are independently checked only as attested; applicability is not assessed (N2); no measured performance |
+| X4 | An explicit owner activation recorded as a decision entry before KP-P is applied or projected |
+| X5 | KP-P fires exactly when the unchanged `KP_SIGNIFICATOR_V1` signification set meets {2, 7, 11} (PROMISED or MIXED), on every battery chart. It records the sub-lord, the set, the verdict and the retrograde qualifier. Unfired, nothing is projected. It carries no denial, timing or strength text |
+| X6 | Gates A to AD as before but for declared additions; isolation in both directions; RUL 11 and 12's four-way judgment as certified |
+| X7 | A new gate with refusals and single-check controls; a mutation audit with no survivor; all certifiers, drift, C2 to C4, pytest with no skip; CI 4/4 |
+| X8 | No prediction, timing, confidence or measured performance; published examples are not validation |
+
+**Outside S2:**
+- DBA marriage timing, a future capability needing its own decision, sources and certification;
+- KP-D, and any rule on L6;
+- doctrine checks on the published examples, a possible later work package.
+
+### 14. Acceptance of s13.1 and activation of KP-P (owner decision); the stage S2 design, fixed before coding
+
+**14.1 The owner's decision.** The owner's signed response, recorded by the CEO in `docs/KP_VERIFICATION_WORKSHEET.md` s9 (0.4.2,
+`2dff371`), verbatim:
+
+> I approve all seven decisions.
+>
+> Personally read the three reference pages: YES
+>
+> Date of reading: 30/1102026
+>
+> AI assistance during the actual source review: NO
+>
+> Personally computed and matched both witness SHA-256 hashes: YES
+>
+> I authorize recording my actual responses in GitHub.
+>
+> Signature: Prashant Kumar
+
+The owner's date clarification: "30 November 2026 confirmed". The seven decisions approved (worksheet s9):
+1. any one of houses 2, 7 or 11 for natal marriage promise;
+2. the existing aspect convention retained as a disclosed ACE inference;
+3. DBA marriage timing developed separately;
+4. published examples used for doctrine and calculation testing;
+5. S2 criteria X1 to X8 accepted;
+6. KP-P activation authorized after completed human verification;
+7. PR #75 kept open until S2 completion and final CEO approval.
+
+The owner's implementation authorization, verbatim: "Owner attestation is complete. All seven decisions are approved, including X1–X8
+and conditional activation, whose human-review condition is now satisfied." and "Execute WP-K1 S2 to completion".
+
+**s13.1 (X1 to X8) is therefore ACCEPTED, and KP-P's activation is authorized (X4)**, with the CEO's safeguards:
+- synthetic negative indications are never presented as genuine denial evidence;
+- genuine KP-P evidence is recomputed under its authoritative publication on every write and every checked read.
+
+KP-D, DBA timing, predictive accuracy, real-data application and CONVERGENCE stay deferred. This is not a merge authorization.
+
+**14.2 Design (fixed before coding).**
+
+- **Allocation (X2).**
+  - The KP-P key `sourced.kp.seventh-cusp-sublord-promise` (school `kp`) is the next RUL, 13. It is authored in its own source file and
+    allocated by `author_rule_registry.py` after RUL 1 to 12, which are unchanged.
+- **Publications (X3).**
+  - A citation-only KP publication: KP-P version 1, variant `kp-reader-iv`, claims declared by the author, cited to source `W-KP4`
+    (Reader IV, SHA-256 `c1de0f1d...35db`, edition not stated) at L4 in `KP_LOCATOR_PATTERN`.
+  - A KP verified publication: version 1 byte for byte, and a version 2 that differs only in its claim states and declared strength.
+    Transcription fidelity and source attribution are independently checked; applicability is not assessed; there is no measured
+    performance.
+  - A separately pinned KP attestation file, under `ADR-0139`, binds version 2 to the version 1 reviewed. It names exactly the aspects
+    the owner reviewed (statement, locator, condition, domain, polarity) and the owner's confirmations (14.1), with no AI assistance.
+  - Each of the three files has its own pin. No existing pin changes.
+- **Locator binding.** A KP locator's witness part must name the record's own source (a new check, beside `require_locator`).
+- **Admission (X4, X5).**
+  - Only KP-P version 2 under the KP verified pin is admitted: listed by RUL, version, variant and content hash, and equal field for
+    field to the authoritative publication's record.
+  - The variant set is exactly the admitted one.
+  - KP-P fires exactly when the unchanged `KP_SIGNIFICATOR_V1` signification set meets {2, 7, 11}.
+- **Evidence (the CEO's safeguard).**
+  - Every KP-P evidence item is untimed, by identity. It is re-derived by the governed KP verifier, under the KP verified publication
+    and its pin, on every write and every checked read.
+  - Version 1 never enters evidence.
+- **Explanation.**
+  - KP-P renders only through checked admission, with its claim states, its attestation and the N2 disclosure.
+  - The synthetic RUL 12 keeps its synthetic-fixture sentence. A MIXED chart's KP-P and RUL 12 items are not classified as conflicting.
+- **Declared gate changes (X6):**
+  - gate M's `rul_numbers_issued` (12 to 13), and its family check gaining the KP genuine family;
+  - gate X's later-allocation check: every allocation after `ADR-0132`'s ten is a KP fixture of the KP fixture publication, or the KP
+    record of the KP citation-only publication;
+  - gate AD's allocation check: the same, with its recorded output unchanged;
+  - G1 to G3 extended to the three new files;
+  - the new gate AE.
+  Gates A to AD are otherwise as before.
+
+### 15. Stage S2 implementation record (s14.2)
+
+Stage S2 is implemented to s14.2 at `f0940d7ed6483e967d8ab25107a056ad061378fd`, in PR #75, CI `46603550605`.
+
+| # | Result |
+|---|---|
+| X1 | The owner's attestation, worksheet s4, s5 and s9, is bound into `kp_attestations.json` (pinned `c31deffa…5d01`): the two s9 texts verbatim, hashed; decision ADR-0139; reviewed statement, locator, condition, domain and polarity; no AI assistance. Gate AE reads the owner's texts from the worksheet and requires the file's confirmations to be their SHA-256 |
+| X2 | KP-P is RUL 13, key `sourced.kp.seventh-cusp-sublord-promise`, school `kp`, allocated by `author_rule_registry.py` after RUL 1 to 12, which are unchanged. Gate M's count rose from 12 to 13, and its family check gained the KP genuine family. Gates X and AD accept the later allocation only as the KP citation-only publication's record |
+| X3 | Citation-only publication `kp_sourced_snapshot.json` (pin `8ff67554…ada9`): version 1, claims declared by the author, cited to W-KP4 (`c1de0f1d…35db`, edition not stated) at L4 in `KP_LOCATOR_PATTERN`, with its witness bound (`require_kp_witness`). Verified publication `kp_verified_snapshot.json` (pin `b215d0e2…052f`): version 1 byte for byte, and version 2 (`2f425b74…20be9`) differing only in its claim states (transcription and attribution independently checked; applicability not assessed; no measured performance) and declared strength. `require_kp_genuine` keeps both to KP-P's group: the denial group is refused |
+| X4 | KP-P is applied only from the KP verified pin. `admit_kp_verified` checks the pin, membership of `KP_ADMITTED_RECORDS` by RUL, version, variant and content hash, `require_content`, and the admitted variant set exactly |
+| X5 | Across gate AE's 144 KP-kernel charts, KP-P fires exactly on PROMISED and MIXED (113 charts), with RUL 11's certified evaluation and retrograde qualifier. Not fired, it projects nothing. Evidence is untimed by identity, and the governed KP verifier re-derives it under the KP verified pin on every write and checked read (`_require_kp_identity_untimed`, `_require_kp_verified_pin`) |
+| X6 | Pinned, sourced, verified and KP fixture pins are unchanged. RUL 11 and 12's four-way judgment is as certified. Gates A to AD are byte-identical but for the declared gate M count; isolation holds in both directions (gate AD) |
+| X7 | Gate AE: 26 refusals, 6 legitimate cases, 8 single-check controls. Mutation audit: 46 of 46 caught, none surviving. All certifiers, artifact drift, C2 to C4 and pytest with no skip pass; CI 4/4 |
+| X8 | No prediction, timing, confidence or measured performance. The explanation carries the N2 disclosure and states that not firing claims nothing; the synthetic denial fixture renders as synthetic, never as genuine denial evidence |
+
+KP-D, DBA timing, predictive accuracy, real-data application and CONVERGENCE stay deferred. PR #75 awaits the CEO's final audit and the
+owner's merge decision.
+
+---
+
+## ADR-0140 - The ACE reference library and source-first research requirements (owner decision)
+
+- **Date:** 2026-11-30
+- **Status:** **ACCEPTED** (owner decision, quoted verbatim below, 2026-11-30).
+- **Context:** The owner keeps a private reference library of astrology works (37 PDFs across 11 subject folders on 2026-11-30, and
+  growing). `ADR-0139` s11 first configured read-only access to its KP folder for the KP human review.
+- **Decision (owner text, verbatim):**
+
+> ## 2. Permanent reference library
+>
+> Extend the existing read-only reference configuration from KP alone to the entire library root.
+>
+> - Verify recursive filesystem access and inventory all available PDFs.
+> - Maintain an incremental SHA-256 reference catalogue outside Git, avoiding unnecessary rehashing of unchanged files.
+> - Configure persistent discovery for future Claude Code sessions.
+> - Record the generic reference-access policy in existing governed project documentation.
+> - Keep absolute machine paths, private Drive links and copyrighted PDFs outside public Git.
+>
+> ## 3. Permanent source-first research requirements
+>
+> For every future astrological calculation, interpretation, rule or methodology:
+>
+> - Consult applicable primary reference books before relying on AI knowledge or secondary sources.
+> - Compare relevant editions, commentaries and competing methodologies where necessary.
+> - Record source identity, edition, witness hash, exact page locator, conditions, exceptions and applicable context.
+> - Distinguish explicit source statements, author interpretations, ACE-defined inferences and empirical findings.
+> - Preserve contradictory teachings rather than arbitrarily reconciling them.
+> - Maintain separation between astrology schools and domain architectures.
+> - Never treat multiple books repeating the same teaching as independent evidence.
+> - Never treat textual authority as proof of predictive accuracy.
+> - Where available books are insufficient, identify the specific missing source and research gap.
+>
+> Apply these requirements across Parashari, KP, Jaimini, Nadi, Lal Kitab, Numerology, Muhurta, Prashna, Varshaphal and BTR.
+>
+> Do not reopen previously certified milestones merely because additional books become available. Record material discrepancies for governed resolution.
+
+(The owner's message also gave the library's Windows and WSL locations. They are machine paths, kept outside Git under the decision's
+own last clause; the owner's message holds them.)
+
+- **Consequences:**
+  - **Where the policy lives.** `docs/INTERPRETATION_SOURCE_WITNESSES.md` s6 (reference access) and s7 (source-first research).
+  - **Outside Git.** Access, the catalogue and session discovery are configured per machine; no path, link or PDF is recorded here.
+  - **Applies forward.** The requirements bind future work in every school. No certified milestone is reopened by them alone; a
+    material discrepancy is recorded for governed resolution.
+- **Evidence:** the library was walked recursively through the read-only mount: 37 PDFs (Parashari 14, KP 22, Jaimini 1), with folders
+  04 to 11 empty on 2026-11-30. All 37 were catalogued by SHA-256, and a second run rehashed none. The 21 KP hashes of `ADR-0139` s11 are
+  unchanged; one KP book was added since.
 
 ---
 

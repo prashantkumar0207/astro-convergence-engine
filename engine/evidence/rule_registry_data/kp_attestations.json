@@ -1,0 +1,42 @@
+{
+ "attestations": [
+  {
+   "ai_assistance": "none",
+   "confirmations": [
+    "e6a9f8dcf16d4df78dbdee8da19530f5b262e47e490c92578c8b2d9a0d16c5a0",
+    "dad7209ef098093cbc965d9912f8cd095667a7baa1478b4bc944df9ee9e813b7"
+   ],
+   "decision": "ADR-0139",
+   "locator": "W-KP4; edition not stated; Reader IV; ch. 38 \"When will I marry\", heading \"Is Marriage Promised?\"; printed p. 121; PDF p. 125",
+   "method": "human_review_attestation",
+   "reviewed": [
+    "statement",
+    "locator",
+    "condition",
+    "domain",
+    "polarity"
+   ],
+   "reviewed_record": "0aa872a7ad25e88d4eaf584c6a2e15fbc674dbd40e1b0774b250a7a6cb68236e",
+   "rule": 13,
+   "source": "W-KP4",
+   "variant": "kp-reader-iv",
+   "verifier": "Project Owner",
+   "version": 2,
+   "witness_sha256": "c1de0f1da0ab1a2bd8471e13afb5e47d8d006b34659aa5bd76b7c2bcc70235db"
+  }
+ ],
+ "confirmations": [
+  {
+   "id": "s9-signed-response",
+   "sha256": "e6a9f8dcf16d4df78dbdee8da19530f5b262e47e490c92578c8b2d9a0d16c5a0",
+   "text": "I approve all seven decisions.\n\nPersonally read the three reference pages: YES \n\nDate of reading: 30/1102026\n\nAI assistance during the actual source review: NO\n\nPersonally computed and matched both witness SHA-256 hashes: YES\n\nI authorize recording my actual responses in GitHub.\n\nSignature: Prashant Kumar"
+  },
+  {
+   "id": "s9-date-clarification",
+   "sha256": "dad7209ef098093cbc965d9912f8cd095667a7baa1478b4bc944df9ee9e813b7",
+   "text": "**30 November 2026**  confirmed"
+  }
+ ],
+ "decision": "ADR-0139",
+ "schema": "ace-human-review-attestation-v1"
+}
