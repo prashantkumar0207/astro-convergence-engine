@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | INDEX ONLY - navigation aid, not evidence. See "What this file is" below. |
-| Version | 9.82.0 |
+| Version | 9.83.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-01 (ADR-0142: WP-C1 authorized; design fixed before coding.) |
+| Last updated | 2026-12-01 (WP-C1 implemented: gate AF.) |
 | Review cadence | Regenerate at the start of a session if stale; not load-bearing if it isn't. |
 
 # AI handoff: current state index
@@ -68,6 +68,18 @@ python scripts/check_adr_numbering.py             # highest issued ADR number
 - `CLAUDE.md` and `.claude/rules/*.md` - operating rules for an AI collaborator in this repository.
 
 ## Task handoff log (Claude -> ChatGPT, most recent first)
+
+### 2026-12-01 - CONVERGENCE WP-C1 implemented (`ADR-0142` s3)
+
+- **W1 to W8 met:**
+  - the pinned factor vocabulary;
+  - read-sets equal to an independent validator, and complete under perturbation, on 144 charts (the OR case included);
+  - an additive factor layer in new append-only tables;
+  - checked completeness on writes and reads;
+  - profile separation over shared underlying factors;
+  - legacy fail-closed; recomputation judged on its own factors.
+- **Evidence (`b735dd611c62f2ddd0ee856103432e5891489d1f`):** gate AF 13 refusals, 8 legitimate cases, 8 single-check controls; gates A to AE as before; mutation audit 19 of 19 caught; CI `46635857221`.
+- **Not done:** WP-C2 and WP-C3, merge, real data, prediction, confidence.
 
 ### 2026-12-01 - `ADR-0142`: DP-043 accepted; H8 and the independence design ratified; WP-C1 design fixed
 
