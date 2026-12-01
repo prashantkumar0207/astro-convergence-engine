@@ -3,10 +3,10 @@ Document status header - keep current on every edit.
 -->
 | Field | Value |
 |---|---|
-| Status | PROPOSED, C0 RESEARCH. Design proposal only. The convergence algorithm MUST NOT be implemented on the strength of this document. Pending owner approval. |
-| Version | 1.0.0 |
-| Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-08-11 |
+| Status | **APPROVED (`ADR-0142`, 2026-12-01), as amended by `DP-043` 2.0.0 and its s12 clarifications (s14).** CONVERGENCE implementation proceeds only by authorized work packages. |
+| Version | 1.1.0 |
+| Owner | Project Owner (`ADR-0051` D4) |
+| Last updated | 2026-12-01 |
 | Review cadence | TBD |
 
 # Evidence Independence: representing and computing independent evidence paths
@@ -233,8 +233,20 @@ and reported rather than silently treated as independent. A test asserting confl
 against agreement. And a test asserting the minimum cut set returned is genuinely minimal, since an
 explanation naming too many shared facts is as misleading as one naming too few.
 
-## 13. Change history
+## 14. Approval and amendments (`ADR-0142`, additive)
+
+This section controls where earlier sections differ.
+
+| Section | Amendment |
+|---|---|
+| s4, s5 | A support unit's complete AND dependency set replaces the path (`DP-043` s3.3). The count is the maximum set packing at the cut (S, the **upper** bound). The minimal invalidating set is a minimum hitting set, with deterministic tie-breaking; it describes invalidation of recorded support, not the falsity of a proposition. I, the H4-positive count, is the **lower** bound. "Lower bound: the path count" is withdrawn |
+| s2 | The factor cut (the default) and the chart cut are offered. Conventions are never failure points at the factor cut. Underlying and profile factor layers prevent ayanamshas from manufacturing separation (`DP-043` s3.4, s4) |
+| s6, s7 | Structural-only V1; correlation input refused. UNKNOWN pairs may be structurally separated but never count in I. The "tiered" counting is withdrawn (`DP-043` C2, s3.6) |
+| s10 | Factor dependencies are recorded by an additive graph version 2. Factor-incomplete legacy rows never raise S or I, and their unavailable factor provenance is reported. A verified recomputation is judged on its own factors |
+
+## 15. Change history
 
 | Version | Date | Change |
 |---|---|---|
+| 1.1.0 | 2026-12-01 | Additive section 14: approved by `ADR-0142`, as amended by `DP-043` 2.0.0 and its s12 clarifications. The change history moves to section 15; section 13 is a deliberate gap. |
 | 1.0.0 | 2026-08-11 | Drafted on CEO direction as a design proposal. No implementation authorised. |

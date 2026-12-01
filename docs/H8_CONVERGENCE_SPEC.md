@@ -3,10 +3,10 @@ Document status header - keep current on every edit.
 -->
 | Field | Value |
 |---|---|
-| Status | PROPOSED, C0 RESEARCH. Specification only. No implementation is authorised by this document. Pending owner ratification (docs/OPEN_QUESTIONS.md Q1). |
-| Version | 1.0.0 |
-| Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-08-11 |
+| Status | **RATIFIED (`ADR-0142`, 2026-12-01), as amended by `DP-043` 2.0.0 and its s12 clarifications (s16).** Specification; CONVERGENCE implementation proceeds only by authorized work packages. |
+| Version | 1.4.0 |
+| Owner | Project Owner (`ADR-0051` D4) |
+| Last updated | 2026-12-01 |
 | Review cadence | TBD |
 
 # H8. Convergence
@@ -161,16 +161,34 @@ The dependency structure between evidence sources is a graph. The count of agree
 effective independent count is computed is an open design question; that it must not be the raw
 count is decided.
 
-## 15. Change history
+## 16. Ratification and amendments (`ADR-0142`, additive)
+
+This section controls where earlier sections differ.
+- **Ratified** with the decisions of `DP-043` 2.0.0, C1 to C11, and its s12 clarifications.
+- **"Independent evidence paths"** (s14) is computed over complete dependency sets, not paths (`DP-043` s3). Three figures are
+  reported:
+  - N, the raw count;
+  - S, structural separation, the upper bound;
+  - I, conservative independence counting H4-positive INDEPENDENT pairs only, the lower bound.
+- **The vocabulary** (s4) is amended by `DP-043` s6.4:
+  - strong convergence needs I ≥ 2;
+  - birth-data uncertainty is an orthogonal qualifier.
+- **Claims** are compared only when compatible (`DP-043` s6.1). V1 compares untimed natal propositions only.
+- **Synthetic support or opposition** is never genuine.
+- **s7's open questions** are answered by `DP-043` s4: no weighting in V1; unmeasured systems contribute, flagged; disagreement is
+  reported as conflict; per-system detail is shown.
+
+## 17. Change history
 
 | Version | Date | Change |
 |---|---|---|
 | 1.0.0 | 2026-08-11 | Created in the G1 work package as Phase H preparation. |
 | 1.1.0 | 2026-08-11 | Additive section 10: the cross-domain axis, shared-origin independence, mundane multiple comparisons, and domain isolation. Sections 1 to 9 unmodified. |
 | 1.2.0 | 2026-08-11 | Additive section 12: dependency-aware convergence per ADR-0020 D4, and the prohibition on defaulting unmeasured relationships to independent. Sections 1 to 11 unmodified. |
+| 1.4.0 | 2026-12-01 | Additive section 16: ratified by `ADR-0142`, as amended by `DP-043` 2.0.0 and its s12 clarifications. The change history moves to section 17; section 15 is a deliberate gap. Sections 1 to 14 unmodified. |
 | 1.3.0 | 2026-08-11 | Additive section 14: the independence principle as a named normative rule per ADR-0021 D5, and the independent-evidence-paths question. Sections 1 to 13 unmodified. |
 
 Numbering note: section numbers in this document are STABLE and the gaps at 9, 11 and 13 are
-deliberate. Each marks a change-history heading that a later additive section replaced. Renumbering
+deliberate (and 15, since 1.4.0). Each marks a change-history heading that a later additive section replaced. Renumbering
 would falsify the change-history rows above, which cite section numbers, and would break the
 cross-references in ADR-0020 and ADR-0021. Do not tidy them.

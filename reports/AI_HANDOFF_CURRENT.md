@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | INDEX ONLY - navigation aid, not evidence. See "What this file is" below. |
-| Version | 9.81.0 |
+| Version | 9.82.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-01 (DP-043 2.0.0: the CEO's HOLD answered.) |
+| Last updated | 2026-12-01 (ADR-0142: WP-C1 authorized; design fixed before coding.) |
 | Review cadence | Regenerate at the start of a session if stale; not load-bearing if it isn't. |
 
 # AI handoff: current state index
@@ -68,6 +68,14 @@ python scripts/check_adr_numbering.py             # highest issued ADR number
 - `CLAUDE.md` and `.claude/rules/*.md` - operating rules for an AI collaborator in this repository.
 
 ## Task handoff log (Claude -> ChatGPT, most recent first)
+
+### 2026-12-01 - `ADR-0142`: DP-043 accepted; H8 and the independence design ratified; WP-C1 design fixed
+
+- **`DP-043` s12** (owner: "approved") recorded as `ADR-0142`, with the CEO's four clarifications.
+- **Ratified:** H8 (its s16) and the independence design (its s14), as amended. The CONVERGENCE entry criteria are met for WP-C1.
+- **WP-C1 design, fixed before code:** pinned factor vocabulary; evaluator read-sets with an independent validator and a perturbation
+  check; an additive factor layer in new append-only tables; checked completeness on writes and reads; legacy fail-closed;
+  recomputations judged on their own factors; gate AF. No existing gate output changes.
 
 ### 2026-12-01 - `DP-043` 2.0.0: the CEO's architecture HOLD answered
 
