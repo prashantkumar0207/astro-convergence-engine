@@ -109,8 +109,9 @@
 
 # Nonblocking discoveries (`ADR-0144` point 7)
 
-- [ ] **CONVERGENCE: separation across entity revisions** (`ADR-0143` s6, 2026-12-02).
-  - S counts units on different revisions of one entity separately, because the ratified underlying-factor and input-node
-    identities carry the revision. S stays an upper bound and I is correct.
-  - So `DP-043` s3.4's chart-cut statement (S = 1 for one entity) holds within one revision only.
-  - To decide in a later work package: should revisions of one entity share underlying factors?
+- [ ] **CONVERGENCE: factor-cut separation across entity revisions** (`ADR-0143` s6, narrowed by s7).
+  - At the factor cut, S counts units on different revisions of one entity separately, because the ratified underlying-factor
+    identity carries the revision. S stays an upper bound and I is correct.
+  - The chart cut is resolved (s7: the entity's shared origin, S = 1).
+  - The factor cut may remain revision-specific (the CEO's direction). Whether revisions should share underlying factors is
+    for a later work package.

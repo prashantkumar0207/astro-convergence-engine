@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | INDEX ONLY - navigation aid, not evidence. See "What this file is" below. |
-| Version | 9.87.0 |
+| Version | 9.88.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-02 (WP-C2 HOLD remediated; ADR-0144.) |
+| Last updated | 2026-12-02 (WP-C2 HOLD H2 remediated; ADR-0145.) |
 | Review cadence | Regenerate at the start of a session if stale; not load-bearing if it isn't. |
 
 # AI handoff: current state index
@@ -68,6 +68,20 @@ python scripts/check_adr_numbering.py             # highest issued ADR number
 - `CLAUDE.md` and `.claude/rules/*.md` - operating rules for an AI collaborator in this repository.
 
 ## Task handoff log (Claude -> ChatGPT, most recent first)
+
+### 2026-12-02 - WP-C2 HOLD H2 remediated (`ADR-0143` s7); the bounded Codex role (`ADR-0145`)
+
+- **Reproduced at `1d33752`:** the KP item on revision 1 and the revised Parashari item on revision 2 gave S = 2 at the chart
+  cut.
+- **Correction:** `shared_origin_dependency` adds the entity's shared origin at the chart cut only. Factor cut, graph identities
+  and WP-C1 are unchanged.
+- **After the fix:** chart cut S 1, I 1, SHARED, invalidating set {shared origin}.
+- **Gate AG 9/12/6:** the known-answer case, a control, and mutant N17.
+- **Evidence (`171bd9473d11974e97e068e47c0c985df901db41`):** mutation audit 17 of 17 caught; CI `46853936145`.
+- **`ADR-0145`:** the owner's Codex and GitHub directive, verbatim, referenced from the constitution s11.4 (DRAFT kept),
+  `CLAUDE_WORKFLOW.md` and `CLAUDE.md`.
+- **Stale state pointers corrected.**
+- **Not done:** WP-C3, merge, real data.
 
 ### 2026-12-02 - WP-C2 HOLD remediated (`ADR-0143` s6); the strategic-continuity directive (`ADR-0144`)
 

@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | **ACCEPTED (`ADR-0062`) - canonical, machine-checkable current-state record.** Regenerate/refresh on every meaningful implementation task, same discipline as `reports/AI_HANDOFF_CURRENT.md`. |
-| Version | 7.87.0 |
+| Version | 7.88.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-02 (**`ADR-0143` s6: the CEO's WP-C2 HOLD remediated; `ADR-0144`: the strategic-continuity directive.** At the independence-computation checkpoint.) |
+| Last updated | 2026-12-02 (**`ADR-0143` s7: the CEO's WP-C2 HOLD H2 remediated; `ADR-0145` recorded; stale pointers corrected.**) |
 | Review cadence | Refresh at the start of a session if stale; not load-bearing if it isn't. |
 
 # ACE execution state
@@ -42,22 +42,22 @@ independently is in these fields plus the pointers they name.
 
 | Field | Value |
 |---|---|
-| `CURRENT_PHASE` | **INTERPRETATION entered** (`ADR-0133`, owner-ratified 2026-11-26, from `main` `e043e75`), synthetic-only. EVIDENCE exited (`ADR-0129`). Phase exit (Q8 s7) is not decided. |
+| `CURRENT_PHASE` | **CONVERGENCE entered for its authorized work packages** (`ADR-0142`: H8 ratified, the independence design approved, the cut and the unknown-relationship policy decided). INTERPRETATION exited (`ADR-0138`). Synthetic-only and structural-only. |
 | `CURRENT_MILESTONE` | CONVERGENCE: WP-C1 closed; WP-C2 (the independence computation) remediated, at the CEO's independence-computation checkpoint; WP-C3 not authorized. |
 | `CURRENT_AUTHORIZED_TASK` | `ADR-0143` WP-C2 and its HOLD remediation, within PR #76. Not authorized: WP-C3, merge, real data, prediction, confidence. |
 | `TASK_OWNER` | CHATGPT (the independence-computation checkpoint), USER (WP-C3's authorization; the PR #76 merge). |
-| `STATUS` | INTERPRETATION entered, synthetic-only. WP-I1 closed: certified house-lord placement (`PARASHARI_HOUSE_LORD_V1`, certified support), closed condition evaluation, synthetic rule application and deterministic explanation (gate Y). `ADR-0133` D1, D3, D4 and D5 accepted; D2 active for synthetic application (`ADR-0135`, WP-I3 closed, gate AA). `ADR-0136` (WP-I4 closed, PR #73, `e7eb8cb`): the twelve attested version-2 records of RUL 5 to 10 in untimed natal evidence on synthetic charts, gate AB; S2-3 MET for them only (s10). `ADR-0137` (WP-I5 closed, PR #74, `c469d39`): the explanation boundary over the publication bound to checked evidence, gate AC. **INTERPRETATION EXITED (`ADR-0138`).** `ADR-0134` resolves D6: H4 2.1.0 adds explicitly untimed natal evidence (s13). Every other genuine rule is still refused (`ADR-0132` s4). `EVIDENCE_FOUNDATIONS_V1` passes gates A to AC on `main`. Every certified calculation is unchanged. Limitations carried: L2, the qualifications X1, X2, X3 and I4, every certification non-claim, the three `TRANSIT_V1` overclaims, and prediction issuance without a roadmap placement. The product contract's canonical text is `specs/PROJECT_CHARTER.md` v1.4.0 (owner-ratified, `ADR-0117` and its addendum); the product-objective definition is CLOSED (`ADR-0118` s2). Neither is restated here. |
-| `LAST_COMPLETED_ACTION` | WP-C2 HOLD: the revision-specific origin reproduced at `064ce11` and corrected (an entity-level origin); gate AG 9/11/5; mutation audit 16 of 16 caught; CI 46843752394. `ADR-0144` recorded. |
-| `LAST_COMMIT` (main) | `c469d395c824b225d61a5b98c00c153a407c124a` (PR #74 merge; parents `e7eb8cb` and `a128076`). |
-| `LAST_COMMIT` (kp-wp-k1) | This branch, from `main` `c469d395c824b225d61a5b98c00c153a407c124a`; check its head live. |
-| `LAST_CI_RUN` | `46377123744` at `c469d39`: push to `main`, success on all four jobs. |
-| `LAST_CEO_DECISION` | PASS on PR #74 at `a128076`, for combined WP-I5 and INTERPRETATION exit approval. |
+| `STATUS` | Two certified analytical systems (Parashari; KP, `ADR-0139`, merged at `057cb62`). CONVERGENCE WP-C1 closed at `220a51a`; WP-C2 (the independence computation) at the CEO's checkpoint; WP-C3 not authorized. |
+| `LAST_COMPLETED_ACTION` | WP-C2 HOLD H2: the chart-cut origin reproduced at `1d33752` and corrected (the entity's shared origin at the chart cut only); gate AG 9/12/6; mutation audit 17 of 17 caught; CI 46853936145. `ADR-0145` recorded. |
+| `LAST_COMMIT` (main) | `057cb6275dcc2312cb90ca96c262bb77e988668c` (PR #75 merge; parents `c469d39` and `db73985`). |
+| `LAST_COMMIT` (convergence-architecture) | PR #76's branch, from `main` `057cb62`; check its head live (this update's record names it). |
+| `LAST_CI_RUN` | `46853936145` at `171bd94` (PR #76, the WP-C2 HOLD H2 fix): success on all four jobs. |
+| `LAST_CEO_DECISION` | WP-C2 re-audit at `1d33752` (PR #76 comment `7340950944`): H1 CLOSED; HOLD H2 (narrow, the chart-cut origin), remediated here. Earlier: PASS on WP-K1 stages S1 and S2 at `db73985`. |
 | `NEXT_AUTHORIZED_ACTION` | The CEO's independence-computation checkpoint. Then, if authorized, WP-C3. |
 | `WAITING_FOR` | CHATGPT: the independence-computation checkpoint. USER: WP-C3's authorization. |
 | `BLOCKER` | None; WP-C3 needs the checkpoint and authorization. |
 | `CEO_APPROVAL_REQUIRED` | The independence-computation checkpoint (WP-C2); the CONVERGENCE exit (WP-C3). |
-| `CLAUDE_ACTION_REQUIRED` | None until the owner decides `ADR-0139` s5. Every relevant specification, milestone and review carries the Charter-compliance statement. |
-| `CHATGPT_ACTION_REQUIRED` | The independence-computation checkpoint (`ADR-0143` s5, s6; gate AG). |
+| `CLAUDE_ACTION_REQUIRED` | None until the CEO's checkpoint decision on WP-C2. |
+| `CHATGPT_ACTION_REQUIRED` | The independence-computation checkpoint (`ADR-0143` s5 to s7; gate AG). |
 | `USER_ACTION_REQUIRED` | WP-C3's authorization after the checkpoint; the PR #76 merge decision. |
 | `HANDOFF_REQUIRED` | None beyond this file and the latest entry in `reports/AI_HANDOFF_CURRENT.md`. |
 
@@ -79,6 +79,7 @@ exactly as `reports/AI_HANDOFF_CURRENT.md` already requires of itself.
 
 | Version | Date | Change |
 |---|---|---|
+| 7.88.0 | 2026-12-02 | **WP-C2 HOLD H2 remediated (`ADR-0143` s7); `ADR-0145` recorded.** Stale phase, status, main, branch, CI and CEO pointers corrected. |
 | 7.87.0 | 2026-12-02 | **WP-C2 HOLD remediated (`ADR-0143` s6); `ADR-0144` recorded.** Stale current-status fields reconciled. |
 | 7.86.0 | 2026-12-02 | **`ADR-0143` s5: WP-C2 implemented (gate AG).** Current-status fields reconciled. |
 | 7.85.0 | 2026-12-02 | **`ADR-0143`: WP-C1 closed; WP-C2 authorized; the source directive.** Current-status fields reconciled. |

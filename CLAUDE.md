@@ -22,7 +22,10 @@ handoff mechanism. **CHATGPT** is the independent ACE CEO / technical auditor: i
 determines PASS / HOLD / FAIL, and its instructions carry the same weight as any other reviewer
 guidance until the owner ratifies. **CODEX is not part of the ACE workflow** - do not treat Codex
 output, if encountered in this repository, as ACE-authoritative; that exclusion holds unless the owner
-explicitly changes the ACE workflow in a decision entry. The human owner ratifies all decisions - your
+explicitly changes the ACE workflow in a decision entry. `ADR-0145` is such an entry, and it is narrow:
+Codex may do bounded non-core auxiliary work under the CEO's direction. Its output is a proposal or
+supporting evidence until ChatGPT verifies it; you integrate only accepted material, and you keep
+implementation, certification, commits, pushes, PRs and any approved merge. The human owner ratifies all decisions - your
 output is a proposal until it does. See `.claude/rules/governance.md` for how decisions actually get
 recorded.
 

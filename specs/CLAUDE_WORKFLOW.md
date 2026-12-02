@@ -1,7 +1,7 @@
 | Field | Value |
 |---|---|
 | Status | **ACCEPTED - ratified as the ACE agent-workflow specification, `ADR-0016`/`ADR-0051` (owner-ratified 2026-08-17).** Subordinate to the `ADR-0042` authority hierarchy (`PROJECT CONSTITUTION` -> `ENGINEERING CONSTITUTION` -> `DECISION LOG / ADR` -> ... -> `SPECIFICATIONS`); MUST NOT be read as an independent source of authority capable of overriding the Constitution or an accepted ADR. Original substantive content (the six-step per-tier workflow) is unedited by ratification; `ADR-0057` added the interaction-mode/session-start-audit sections; `ADR-0058` added "Execution continuity" below it; `ADR-0062` added "Execution-state recovery" below that - all narrow, additive remediations, see their own notes. |
-| Version | 1.5.0 |
+| Version | 1.6.0 |
 | Owner | TBD (docs/OPEN_QUESTIONS.md Q1) |
 | Last updated | 2026-08-20 |
 | Review cadence | TBD |
@@ -129,9 +129,19 @@ The owner's permanent ten-point directive governs strategy, scope and sequence f
 - **Keep finished work finished.** Completed milestones reopen only for a material defect.
 - **Stay on the contract.** Continuity is under `ADR-0058`, optimized for the ratified product contract.
 
+## Bounded Codex support and GitHub responsibilities (`ADR-0145`)
+
+The owner's directive in `ADR-0145` governs this, and this section only points to it.
+- **Codex:** a bounded auxiliary worker for eligible non-core work under the CEO's direction. It is never a decision or
+  certification authority and makes no ACE repository edits or commits.
+- **ChatGPT:** assigns and verifies Codex output, retrieves live Git and CI evidence, and posts its findings on the PR.
+- **Claude:** integrates only accepted material, and keeps implementation, official certification, branch commits and pushes,
+  PRs, and any expressly approved merge.
+
 ## Change history
 | Version | Date | Change |
 |---|---|---|
+| 1.6.0 | 2026-12-02 | `ADR-0145`: added "Bounded Codex support and GitHub responsibilities", by reference. |
 | 1.5.0 | 2026-12-02 | `ADR-0144`: added "Strategic continuity and decision discipline", by reference to the owner's directive. |
 | 1.4.0 | 2026-08-20 | `ADR-0062` (permanent execution-state mechanism): added "Execution-state recovery" - `docs/ACE_EXECUTION_STATE.md` as the canonical current-state snapshot, `reports/AI_HANDOFF_CURRENT.md`'s role unchanged, ADRs/DPs remain normative, git/CI remain evidential, and an explicit permanent prohibition on the user relaying reports between Claude and ChatGPT (sharpens `docs/PROJECT_CONSTITUTION.md` s11 point 3, already ratified `ADR-0056` - not reopened). No approval checkpoint weakened; role model unchanged; Codex not authorized. |
 | 1.3.0 | 2026-08-19 | `ADR-0058` (narrow governance remediation): added "Execution continuity (do not stop prematurely)" - the five terminal stop conditions (user input, Claude input with a complete next instruction, genuine blocker, CEO approval checkpoint, task complete) and the "convert 'you should do X' into the next executable instruction" rule. Explicitly does not override s11 rule (a) (owner ratifies all decisions) or any existing approval checkpoint. Prior sections unedited. |
