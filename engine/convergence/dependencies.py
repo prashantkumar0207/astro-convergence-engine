@@ -8,8 +8,9 @@ Nothing is read from a caller's description of the evidence.
 - **Completeness.** A unit is complete if any member's factor set is verified. A verified recomputation is judged on its own
   record, never penalized for an incomplete predecessor (ADR-0142 s1).
 - **Dependency sets.** At the factor cut: each member's underlying-factor keys and its rule version's key. At the chart cut,
-  additionally: the origin (input) key, the chart frame key and the profile-chart keys. Conventions (profiles) are never
-  failure points at the factor cut.
+  additionally: the origin (input) key, the chart frame key, the profile-chart keys, and the entity's shared origin, so that
+  every natal unit of one entity, at any revision, shares an origin there (DP-043 s3.4). Conventions (profiles) are never
+  failure points at the factor cut, and the factor cut never holds the shared origin.
 - **Derivation links.** They merge units. No factor-complete item carries a derivation link in V1 (the verified untimed
   items never do), so a derived item is always factor-incomplete here and its ancestors' dependencies are never needed
   (ADR-0143 s5).
@@ -34,6 +35,14 @@ def unit_origin(item) -> str:
     return f"entity:{item.entity.value}"
 
 
+def shared_origin_dependency(item) -> str:
+    """The chart cut's entity-level shared dependency: every natal chart of one entity, at any revision, derives from the
+    one native's origin, so at the chart cut all of them share it (DP-043 s3.4; CEO HOLD H2 on WP-C2). It is read from the
+    checked item's entity. No graph node or identity is created or changed, and the factor cut does not hold it."""
+
+    return f"origin:entity:{item.entity.value}"
+
+
 def item_dependencies(store: EvidenceStore, evidence_id: EvidenceId, cut: Cut) -> frozenset | None:
     """One item's dependency set at the cut, or None when its factor provenance, or an ancestor's, is unavailable."""
 
@@ -49,6 +58,7 @@ def item_dependencies(store: EvidenceStore, evidence_id: EvidenceId, cut: Cut) -
     if cut is Cut.CHART:
         keys |= {source for source, _kind, target in edges if target in kinds and kinds[target] in ("underlying_factor", "profile_chart")}
         keys |= {key for key, kind in kinds.items() if kind == "profile_chart"}
+        keys.add(shared_origin_dependency(item))
     return frozenset(keys)
 
 
@@ -105,4 +115,4 @@ def support_units(store: EvidenceStore, evidence_ids, cut: Cut) -> tuple:
     return tuple(sorted(units, key=lambda unit: unit.unit))
 
 
-__all__ = ["item_dependencies", "support_units", "unit_origin"]
+__all__ = ["item_dependencies", "shared_origin_dependency", "support_units", "unit_origin"]

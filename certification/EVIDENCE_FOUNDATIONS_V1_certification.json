@@ -1654,8 +1654,8 @@
   "AG_independence_computation": {
    "classification": "negative_control",
    "refusals_verified": 9,
-   "legitimate_reads_preserved": 11,
-   "controls_rejected": 5,
+   "legitimate_reads_preserved": 12,
+   "controls_rejected": 6,
    "refused": [
     "a correlation input",
     "a dependency universe above forty",
@@ -1677,13 +1677,15 @@
     "hand-built families (shared required factor S 1 {saturn}; fan; disjoint; diamond; chain, hitting set {a, c}) equal the validator and their known answers",
     "profile-separated shared root: a Parashari and a KP item on one chart give S 1 at both cuts, I 1, and a hitting set of shared underlying factors",
     "single-factor cases: an independent max-flow equals the packing",
-    "the factor cut holds the underlying factors and the rule; the chart cut adds exactly the origin, the chart frame and the profile charts",
+    "the chart cut across revisions: a KP item on revision 1 and a revised Parashari item on revision 2 give S 1, I 1, a SHARED pair and the entity's shared origin as the single invalidating dependency",
+    "the factor cut holds the underlying factors and the rule; the chart cut adds exactly the origin, the chart frame, the profile charts and the entity's shared origin",
     "two revisions of one entity are never independent: a KP item on revision 1 and a revised Parashari item on revision 2 give I 1, with S counting the revision-specific factor nodes as the upper bound"
    ],
    "controls": [
     "a correlation input is accepted without require_structural",
     "a mixed-polarity side is computed without require_one_polarity",
     "a unit listed twice is computed without require_side",
+    "one entity's revisions are separated at the chart cut without the shared origin",
     "seventeen units are computed without require_bounds",
     "two revisions of one entity are independent with a revision-specific origin"
    ],

@@ -6997,11 +6997,12 @@ def gate_ag_independence_computation():
         if graph_nodes[provenance_graph.NodeKind.RULE] not in factor_cut or \
                 {graph_nodes[provenance_graph.NodeKind.INPUT], graph_nodes[provenance_graph.NodeKind.DERIVED_CHART]} & \
                 factor_cut or chart_cut != factor_cut | {graph_nodes[provenance_graph.NodeKind.INPUT],
-                                                         graph_nodes[provenance_graph.NodeKind.DERIVED_CHART]} | profile_charts:
+                                                         graph_nodes[provenance_graph.NodeKind.DERIVED_CHART]} | \
+                profile_charts | {convergence_dependencies.shared_origin_dependency(store.load(parashari_id))}:
             fail("Gate AG: the factor cut does not hold the rule and underlying factors only, or the chart cut does not "
-                 "add exactly the origin, chart frame and profile charts")
+                 "add exactly the origin, chart frame, profile charts and the entity's shared origin")
         preserved["the factor cut holds the underlying factors and the rule; the chart cut adds exactly the origin, the "
-                  "chart frame and the profile charts"] = True
+                  "chart frame, the profile charts and the entity's shared origin"] = True
         projected = store.load(parashari_id)
         registered = store.rule_version(projected.rule)
         legacy_id = _ab_plant(store, EvidenceId.from_number(9_000_000_301), projected, registered)
@@ -7026,6 +7027,20 @@ def gate_ag_independence_computation():
             fail(f"Gate AG: two revisions of one entity are classed independent: {across_figures}")
         preserved["two revisions of one entity are never independent: a KP item on revision 1 and a revised Parashari "
                   "item on revision 2 give I 1, with S counting the revision-specific factor nodes as the upper bound"] = True
+        # CEO HOLD H2 on WP-C2: at the chart cut, every natal unit of one entity shares an origin, across revisions.
+        shared_origin = f"origin:entity:{owner.value}"
+        chart_across = independence.compute(convergence_dependencies.support_units(
+            store, (kp_id, legacy_id, revised_id), independence.Cut.CHART), independence.Cut.CHART)
+        if (chart_across.units, chart_across.separation, chart_across.independence, chart_across.invalidating_set,
+                dict(chart_across.pair_classes)["shared"]) != (2, 1, 1, (shared_origin,), 1):
+            fail(f"Gate AG: one entity's units on two revisions do not share an origin at the chart cut: {chart_across}")
+        preserved["the chart cut across revisions: a KP item on revision 1 and a revised Parashari item on revision 2 give "
+                  "S 1, I 1, a SHARED pair and the entity's shared origin as the single invalidating dependency"] = True
+        weakened("one entity's revisions are separated at the chart cut without the shared origin", convergence_dependencies,
+                 "shared_origin_dependency", lambda item: f"origin:{item.entity.value}:{item.chart.entity_revision}",
+                 lambda: independence.compute(convergence_dependencies.support_units(
+                     store, (kp_id, legacy_id, revised_id), independence.Cut.CHART), independence.Cut.CHART)
+                 .separation == 2)
         weakened("two revisions of one entity are independent with a revision-specific origin", convergence_dependencies,
                  "unit_origin", lambda item: f"{item.entity.value}:{item.chart.entity_revision}",
                  lambda: independence.compute(convergence_dependencies.support_units(

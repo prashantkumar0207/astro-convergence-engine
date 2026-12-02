@@ -976,6 +976,18 @@
    "file": "engine/convergence/dependencies.py",
    "status": "IN_USE_COVERED"
   },
+  "engine.convergence.dependencies.shared_origin_dependency": {
+   "caller_count": 1,
+   "callers": [
+    "engine.convergence.dependencies.item_dependencies"
+   ],
+   "covered": true,
+   "exported_by": [
+    "engine/convergence/dependencies.py:__all__"
+   ],
+   "file": "engine/convergence/dependencies.py",
+   "status": "IN_USE_COVERED"
+  },
   "engine.convergence.dependencies.support_units": {
    "covered": true,
    "exported_by": [
@@ -4632,7 +4644,7 @@
  },
  "schema": "ace-c4-reachability-v1",
  "summary": {
-  "IN_USE_COVERED": 364,
+  "IN_USE_COVERED": 365,
   "NOT_IN_USE": 144
  },
  "universe_exclusions": {
