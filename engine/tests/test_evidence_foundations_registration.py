@@ -115,6 +115,7 @@ def test_c3_reads_it_with_its_own_certifier():
                             "interpretation.kp_second_system",  # added by ADR-0139 (WP-K1), gate AD
                             "interpretation.kp_genuine_promise",  # added by ADR-0139 s14 (WP-K1 S2), gate AE
                             "convergence.factor_dependencies",  # added by ADR-0142 (WP-C1), gate AF
+                            "convergence.independence_computation",  # added by ADR-0143 (WP-C2), gate AG
                             "evidence.explanation_boundary_authoritative",  # added by ADR-0137 (WP-I5), gate AC
                             "evidence.verified_rule_evidence"]  # added by ADR-0136 (WP-I4), gate AB
 

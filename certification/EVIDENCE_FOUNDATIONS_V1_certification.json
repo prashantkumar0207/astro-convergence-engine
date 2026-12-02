@@ -1,7 +1,7 @@
 {
  "schema": "evidence_foundations_v1_certification",
  "adr": "ADR-0115 s4; ADR-0116 s4; ADR-0119 s3, s5; ADR-0120 s4, s6; ADR-0121; ADR-0122 s4, s6; ADR-0124; ADR-0125; ADR-0127; ADR-0130; ADR-0132; ADR-0133; ADR-0134; ADR-0135; ADR-0136; ADR-0137; ADR-0139",
- "date": "2026-12-01",
+ "date": "2026-12-02",
  "scope": "Structural certification of the EVIDENCE foundations: the H0 entity model, append-only entity store and ENT issuer (ADR-0114 WP-E1), and the H1 event model, append-only event store, separate confirmation records, EVR issuer and seeded event-class vocabulary (ADR-0115 WP-E2), and the H2 historical ledger, protected holdouts, pre-registered protocols and purpose-declared access log (ADR-0116 WP-E3), and the H4 evidence model, append-only evidence store, EVD and RUL issuers, provenance-checked joins, decomposable aggregates and structural relationship records (ADR-0119 WP-E4), and the H5 interpretation rule registry, its hash-pinned fail-closed snapshot and the governed RUL authoring process (ADR-0120 WP-E5; ADR-0121), and the provenance graph recorded at evidence-creation time (ADR-0122 WP-E6); and, for INTERPRETATION work package WP-I1, the synthetic application of Parashari fixture rules and its deterministic explanation (ADR-0133; gate Y), and the untimed natal evidence projected from it (ADR-0134 WP-I2; gate Z), and the synthetic application of the twelve activated provisional source records (ADR-0135 WP-I3; gate AA), and the untimed natal evidence of their twelve attested version-2 records on synthetic charts (ADR-0136 WP-I4; gate AB), and the explanation boundary's authoritative rendering of synthetic and verified evidence (ADR-0137 WP-I5; gate AC), and KP as a second, isolated analytical system on two synthetic KP fixtures (ADR-0139 WP-K1 stage S1; gate AD).",
  "reference": {
   "structure": "the model contracts of ADR-0114 s3, ADR-0115 s5, ADR-0116 s5, ADR-0119 s5, ADR-0120 s6 and ADR-0122 s6, exercised on synthetic records",
@@ -1650,6 +1650,45 @@
    "exercises": [
     "convergence.factor_dependencies"
    ]
+  },
+  "AG_independence_computation": {
+   "classification": "negative_control",
+   "refusals_verified": 9,
+   "legitimate_reads_preserved": 10,
+   "controls_rejected": 4,
+   "refused": [
+    "a correlation input",
+    "a dependency universe above forty",
+    "a hitting-set search above its exact bound",
+    "a null measured correlation",
+    "a path count in place of the packing",
+    "a side read from something other than an evidence store",
+    "a unit listed twice",
+    "more than sixteen units",
+    "one side mixing polarities"
+   ],
+   "preserved": [
+    "240 deterministic random families: S, I, the hitting set, pair classes and K equal the validator; incomplete units never change S or I",
+    "I counts only H4-positive pairs: one shared origin keeps I at 1 and raises the flag, with S at 2",
+    "a verified recomputation and its legacy row are one complete unit, also across an entity revision; a duplicate is one unit; a legacy row alone is unavailable (S 0)",
+    "an all-incomplete side gives S = I = 0, with N and the unavailable units reported",
+    "determinism: identical inputs give identical units and figures",
+    "engine/convergence imports only engine.evidence and the standard library",
+    "hand-built families (shared required factor S 1 {saturn}; fan; disjoint; diamond; chain, hitting set {a, c}) equal the validator and their known answers",
+    "profile-separated shared root: a Parashari and a KP item on one chart give S 1 at both cuts, I 1, and a hitting set of shared underlying factors",
+    "single-factor cases: an independent max-flow equals the packing",
+    "the factor cut holds the underlying factors and the rule; the chart cut adds exactly the origin, the chart frame and the profile charts"
+   ],
+   "controls": [
+    "a correlation input is accepted without require_structural",
+    "a mixed-polarity side is computed without require_one_polarity",
+    "a unit listed twice is computed without require_side",
+    "seventeen units are computed without require_bounds"
+   ],
+   "random_battery": 240,
+   "exercises": [
+    "convergence.independence_computation"
+   ]
   }
  },
  "explicit_non_claims": [
@@ -1707,7 +1746,7 @@
    "residual_limitation": "coordinated edits to every repository-held trust record cannot be cryptographically prevented by an in-repository trust anchor; only upstream provenance would anchor this, and it is out of M1 scope"
   },
   "anti_fitting": {
-   "modules_scanned": 235,
+   "modules_scanned": 238,
    "findings": [],
    "justified_exceptions": [
     "Frozen holdout declarations and oracle imports are permitted only outside engine/; all scanned sources remain subject to suspicious-identifier detection."
@@ -3891,6 +3930,107 @@
      "disposition": "GATED",
      "exercised_by": [
       "AF_factor_dependencies"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "convergence.independence_computation",
+   "members": [
+    {
+     "callable": "engine.convergence.independence.independent",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AG_independence_computation"
+     ]
+    },
+    {
+     "callable": "engine.convergence.independence.pair_class",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AG_independence_computation"
+     ]
+    },
+    {
+     "callable": "engine.convergence.independence.maximum_packing",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AG_independence_computation"
+     ]
+    },
+    {
+     "callable": "engine.convergence.independence.maximum_independent",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AG_independence_computation"
+     ]
+    },
+    {
+     "callable": "engine.convergence.independence.minimum_hitting_set",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AG_independence_computation"
+     ]
+    },
+    {
+     "callable": "engine.convergence.independence.require_structural",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AG_independence_computation"
+     ]
+    },
+    {
+     "callable": "engine.convergence.independence.require_side",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AG_independence_computation"
+     ]
+    },
+    {
+     "callable": "engine.convergence.independence.require_one_polarity",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AG_independence_computation"
+     ]
+    },
+    {
+     "callable": "engine.convergence.independence.require_bounds",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AG_independence_computation"
+     ]
+    },
+    {
+     "callable": "engine.convergence.independence.compute",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AG_independence_computation"
+     ]
+    },
+    {
+     "callable": "engine.convergence.dependencies.item_dependencies",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AG_independence_computation"
+     ]
+    },
+    {
+     "callable": "engine.convergence.dependencies.support_units",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AG_independence_computation"
      ]
     }
    ]

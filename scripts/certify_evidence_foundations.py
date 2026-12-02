@@ -6748,6 +6748,310 @@ def gate_af_factor_dependencies():
             "read_set_charts": checked, "parashari_rules": len(parashari_rules), "kp_rules": len(kp_rules)}
 
 
+import random  # noqa: E402
+
+import engine.convergence.dependencies as convergence_dependencies  # noqa: E402
+import engine.convergence.independence as independence  # noqa: E402
+
+
+def ag_brute(units) -> dict:
+    """The independent validator (ADR-0143 V2 to V5), written apart from engine/convergence: every subset by bitmask."""
+
+    complete = sorted([unit for unit in units if unit.dependencies is not None], key=lambda unit: unit.unit)
+    count = len(complete)
+
+    def best(admissible):
+        top = ()
+        for mask in range(1 << count):
+            chosen = [complete[index] for index in range(count) if mask >> index & 1]
+            if all(admissible(first, second) for index, first in enumerate(chosen) for second in chosen[index + 1:]):
+                names = tuple(unit.unit for unit in chosen)
+                if len(names) > len(top) or (len(names) == len(top) and names < top):
+                    top = names
+        return top
+
+    def own_independent(first, second):
+        return first.system != second.system and first.origin != second.origin and \
+            not (first.dependencies & second.dependencies)
+
+    packing = best(lambda first, second: not (first.dependencies & second.dependencies))
+    universe = sorted(set().union(*(unit.dependencies for unit in complete))) if complete else []
+    hitting = None
+    for mask in range(1, 1 << len(universe)) if complete else ():
+        picked = tuple(universe[index] for index in range(len(universe)) if mask >> index & 1)
+        if all(set(picked) & unit.dependencies for unit in complete) and \
+                (hitting is None or (len(picked), picked) < (len(hitting), hitting)):
+            hitting = picked
+    classes = {"shared": 0, "independent": 0, "unknown": 0}
+    ordered = sorted(units, key=lambda unit: unit.unit)
+    for index, first in enumerate(ordered):
+        for second in ordered[index + 1:]:
+            if first.dependencies is None or second.dependencies is None:
+                classes["unknown"] += 1
+            elif first.dependencies & second.dependencies:
+                classes["shared"] += 1
+            elif own_independent(first, second):
+                classes["independent"] += 1
+            else:
+                classes["unknown"] += 1
+    by_name = {unit.unit: unit for unit in units}
+    unknown = sum(1 for index, first in enumerate(packing) for second in packing[index + 1:]
+                  if not own_independent(by_name[first], by_name[second]))
+    return {"separation": len(packing), "packing": packing, "independence": len(best(own_independent)),
+            "invalidating_set": hitting or (), "pair_classes": tuple(classes.items()), "unknown_in_packing": unknown}
+
+
+def ag_matching(units) -> int:
+    """An independent unit-capacity max-flow (augmenting paths) from factors to single-factor units."""
+
+    edges = {unit.unit: sorted(unit.dependencies) for unit in units if unit.dependencies is not None}
+    owner = {}
+
+    def augment(name, seen):
+        for factor in edges[name]:
+            if factor in seen:
+                continue
+            seen.add(factor)
+            if factor not in owner or augment(owner[factor], seen):
+                owner[factor] = name
+                return True
+        return False
+
+    return sum(1 for name in sorted(edges) if augment(name, set()))
+
+
+def ag_unit(name, dependencies, system="kp", origin="origin-1", polarity="positive"):
+    return independence.SupportUnit(unit=name, members=(name,), system=system, origin=origin, polarity=polarity,
+                                    dependencies=None if dependencies is None else frozenset(dependencies))
+
+
+def ag_agrees(units) -> list:
+    """Every disagreement between the computation and the validator on one side, and every broken bound (V2 to V5)."""
+
+    figures = independence.compute(units, independence.Cut.FACTOR)
+    expected = ag_brute(units)
+    problems = [f"{name}: {getattr(figures, name)!r} != {value!r}" for name, value in expected.items()
+                if getattr(figures, name) != value]
+    if figures.separation > len(figures.invalidating_set):
+        problems.append("S exceeds the minimum hitting set's size")
+    if figures.independence > max(figures.separation, 0) or figures.pair_total != len(units) * (len(units) - 1) // 2 or \
+            sum(count for _name, count in figures.pair_classes) != figures.pair_total or \
+            figures.independence_unestablished is not (figures.unknown_in_packing > 0):
+        problems.append("a bound, the pair partition or the flag is broken")
+    return problems
+
+
+def gate_ag_independence_computation():
+    """CONVERGENCE WP-C2 (ADR-0143): the exact independence computation (N; S, the maximum set packing; I, the H4-positive
+    count; the lexicographically smallest minimum hitting set; exact pair classes) equal to an independent brute-force
+    validator on hand-built and random batteries; incomplete units never raising S or I; correlation refused; each polarity
+    alone; support units from checked store reads, recomputations, derivations and duplicates merged; the profile-separated
+    shared root. Each refusing check, weakened alone, admits what it refuses (V1 to V13)."""
+
+    refused, controls, preserved = {}, {}, {}
+    Refusal = (independence.IndependenceError, StoreError, ValueError)
+
+    def refuses(label, action, reason):
+        try:
+            action()
+        except Refusal as exc:
+            if reason not in str(exc):
+                fail(f"Gate AG: {label} was refused for another reason: {exc}")
+            refused[label] = True
+            return
+        fail(f"Gate AG: not refused: {label}")
+
+    def weakened(label, owner, name, replacement, action):
+        original = getattr(owner, name)
+        setattr(owner, name, replacement)
+        try:
+            outcome = action()
+        except Refusal as exc:
+            fail(f"Gate AG control {label!r} still refused, so the weakened check is not the one that refuses: {exc}")
+        finally:
+            setattr(owner, name, original)
+        if not outcome:
+            fail(f"Gate AG control {label!r} did not admit the violation")
+        controls[label] = True
+
+    # ---- V1: isolation
+    allowed = ("engine.evidence", "engine.convergence")
+    for path in sorted((ROOT / "engine" / "convergence").glob("*.py")):
+        imports = ad_imports(path.relative_to(ROOT).as_posix())
+        if any(name.startswith("engine.") and not name.startswith(allowed) for name in imports):
+            fail(f"Gate AG: {path.name} imports outside engine.evidence: {sorted(imports)}")
+    preserved["engine/convergence imports only engine.evidence and the standard library"] = True
+
+    # ---- V2 to V5: hand-built families with known answers, against the validator
+    families = {
+        "shared required factor (Jupiter and Saturn; Venus and Saturn)": (
+            [ag_unit("A", {"jupiter", "saturn"}), ag_unit("B", {"venus", "saturn"})], 1, ("saturn",)),
+        "a fan from one factor": ([ag_unit("A", {"m", "x"}), ag_unit("B", {"m", "y"}), ag_unit("C", {"m", "z"})], 1, ("m",)),
+        "two disjoint chains": ([ag_unit("A", {"a", "b"}), ag_unit("B", {"c", "d"})], 2, ("a", "c")),
+        "a diamond": ([ag_unit("A", {"a", "b"}), ag_unit("B", {"b", "c"}), ag_unit("C", {"c", "d"}),
+                       ag_unit("D", {"d", "a"})], 2, ("a", "c")),
+        "a chain of three": ([ag_unit("A", {"a", "b"}), ag_unit("B", {"b", "c"}), ag_unit("C", {"c", "d"})], 2, ("a", "c")),
+    }
+    for label, (units, separation, hitting) in families.items():
+        figures = independence.compute(units, independence.Cut.FACTOR)
+        if ag_agrees(units) or (figures.separation, figures.invalidating_set) != (separation, hitting):
+            fail(f"Gate AG: {label}: S {figures.separation}, hitting set {figures.invalidating_set}")
+    preserved["hand-built families (shared required factor S 1 {saturn}; fan; disjoint; diamond; chain, hitting set {a, c}) equal the "
+              "validator and their known answers"] = True
+    generator = random.Random(20261202)
+    battery = 0
+    for _case in range(240):
+        universe = [f"f{index}" for index in range(generator.randint(2, 9))]
+        units = [ag_unit(f"U{index:02d}", None if generator.random() < 0.15 else set(generator.sample(
+            universe, generator.randint(1, min(4, len(universe))))), generator.choice(("kp", "parashari")),
+            generator.choice(("origin-1", "origin-2"))) for index in range(generator.randint(1, 8))]
+        problems = ag_agrees(units)
+        if problems:
+            fail(f"Gate AG: random case {_case} disagrees with the validator: {problems[:3]}")
+        complete = [unit for unit in units if unit.dependencies is not None]
+        if complete:
+            alone = independence.compute(complete, independence.Cut.FACTOR)
+            figures = independence.compute(units, independence.Cut.FACTOR)
+            if (alone.separation, alone.independence) != (figures.separation, figures.independence):
+                fail(f"Gate AG: random case {_case}: an incomplete unit changed S or I")
+        battery += 1
+    preserved[f"{battery} deterministic random families: S, I, the hitting set, pair classes and K equal the validator; "
+              f"incomplete units never change S or I"] = True
+    singles = [ag_unit(f"U{index}", {f"f{index % 4}"}) for index in range(7)]
+    if not independence.compute(singles, independence.Cut.FACTOR).separation == ag_matching(singles) == 4:
+        fail("Gate AG: on single-factor cases, max-flow does not equal the packing")
+    preserved["single-factor cases: an independent max-flow equals the packing"] = True
+    unavailable = independence.compute([ag_unit("A", None), ag_unit("B", None)], independence.Cut.FACTOR)
+    if (unavailable.separation, unavailable.independence, unavailable.items, unavailable.unavailable) != (0, 0, 2, ("A", "B")):
+        fail("Gate AG: an all-incomplete side does not give S = I = 0 with its units reported unavailable")
+    preserved["an all-incomplete side gives S = I = 0, with N and the unavailable units reported"] = True
+    pair = independence.compute([ag_unit("A", {"a"}, "kp", "origin-1"), ag_unit("B", {"b"}, "parashari", "origin-2")],
+                                independence.Cut.FACTOR)
+    same_origin = independence.compute([ag_unit("A", {"a"}, "kp"), ag_unit("B", {"b"}, "parashari")],
+                                       independence.Cut.FACTOR)
+    if (pair.independence, pair.independence_unestablished) != (2, False) or \
+            (same_origin.separation, same_origin.independence, same_origin.independence_unestablished) != (2, 1, True):
+        fail("Gate AG: I is not H4-positive only, or the flag is not raised on UNKNOWN pairs")
+    preserved["I counts only H4-positive pairs: one shared origin keeps I at 1 and raises the flag, with S at 2"] = True
+
+    # ---- refusals: the computation's inputs
+    refuses("a correlation input", lambda: independence.compute(families["two disjoint chains"][0],
+                                                                independence.Cut.FACTOR, correlations=(("A", "B", 0.9),)),
+            "correlation input is refused")
+    refuses("a null measured correlation", lambda: independence.compute(
+        families["two disjoint chains"][0], independence.Cut.FACTOR, correlations=(("A", "B", 0.0),)),
+        "correlation input is refused")
+    mixed = [ag_unit("A", {"a"}), ag_unit("B", {"b"}, polarity="negative")]
+    refuses("one side mixing polarities", lambda: independence.compute(mixed, independence.Cut.FACTOR), "one polarity")
+    many = [ag_unit(f"U{index:02d}", {f"f{index}"}) for index in range(17)]
+    refuses("more than sixteen units", lambda: independence.compute(many, independence.Cut.FACTOR),
+            "more than 16 units")
+    wide = [ag_unit(f"U{index:02d}", {f"f{index}a", f"f{index}b", f"f{index}c"}) for index in range(14)]
+    refuses("a dependency universe above forty", lambda: independence.compute(wide, independence.Cut.FACTOR),
+            "universe above 40")
+    deep = [ag_unit(f"U{index:02d}", {f"f{index}a", f"f{index}b"}) for index in range(16)]
+    refuses("a hitting-set search above its exact bound", lambda: independence.compute(deep, independence.Cut.FACTOR),
+            "exact search bound")
+    refuses("a unit listed twice", lambda: independence.compute([ag_unit("A", {"a"}), ag_unit("A", {"b"})],
+                                                                independence.Cut.FACTOR), "appears once")
+    def path_count_detected():
+        and_case = families["shared required factor (Jupiter and Saturn; Venus and Saturn)"][0]
+        if ag_matching(and_case) != ag_brute(and_case)["separation"]:
+            raise ValueError("validator disagrees: a path count gives 2 where the packing is 1")
+        return True
+
+    refuses("a path count in place of the packing", path_count_detected, "validator disagrees")
+
+    # ---- store-backed units (V9, V10)
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as folder:
+        at = ChartReference(1, "natal")
+        store = EvidenceStore(Path(folder) / "evidence.sqlite", natal_verifier=natal.verify_natal_item,
+                              kp_verifier=kp_natal.verify_kp_item)
+        store.register_rule(rule_registry.pinned().rule_version(RuleId.from_number(1), 1, "base"))
+        store.register_rule(rule_registry.kp_verified().rule_version(RuleId.from_number(13), 2, "kp-reader-iv"))
+        owner = store.entities.persist(_z_person(_z_chart("natal", Z_FIRING)))
+        parashari_chart = natal.kernel_chart(natal.entity_chart(store, owner, at))
+        parashari_id = natal.project(store, interpretation.apply_rule(parashari_chart, RuleId.from_number(1), 1).records[0],
+                                     parashari_chart, owner, at)
+        kp_chart_value = kp_natal.kernel_chart(kp_natal.entity_chart(store, owner, at))
+        kp_id = kp_natal.project_kp(store, kp_application.apply_kp_verified(kp_chart_value, RuleId.from_number(13), 2)
+                                    .records[0], kp_chart_value, owner, at)
+        figures = {}
+        for cut in independence.Cut:
+            units = convergence_dependencies.support_units(store, (parashari_id, kp_id), cut)
+            figures[cut] = independence.compute(units, cut)
+        shared = set(convergence_dependencies.item_dependencies(store, parashari_id, independence.Cut.FACTOR)) & \
+            set(convergence_dependencies.item_dependencies(store, kp_id, independence.Cut.FACTOR))
+        if any((result.units, result.separation, result.independence) != (2, 1, 1) for result in figures.values()) or \
+                not set(figures[independence.Cut.FACTOR].invalidating_set) <= shared or not shared:
+            fail(f"Gate AG: a Parashari and a KP item reading one planet on one chart are not one line: {figures}")
+        preserved["profile-separated shared root: a Parashari and a KP item on one chart give S 1 at both cuts, I 1, and "
+                  "a hitting set of shared underlying factors"] = True
+        graph_nodes = {node.kind: node.key for node in store.item_graph(parashari_id).nodes
+                       if node.kind in (provenance_graph.NodeKind.INPUT, provenance_graph.NodeKind.DERIVED_CHART,
+                                        provenance_graph.NodeKind.RULE)}
+        factor_cut = convergence_dependencies.item_dependencies(store, parashari_id, independence.Cut.FACTOR)
+        chart_cut = convergence_dependencies.item_dependencies(store, parashari_id, independence.Cut.CHART)
+        profile_charts = {key for key, (kind, _payload) in EvidenceStore.factor_layer(store, parashari_id)[0].items()
+                          if kind == "profile_chart"}
+        if graph_nodes[provenance_graph.NodeKind.RULE] not in factor_cut or \
+                {graph_nodes[provenance_graph.NodeKind.INPUT], graph_nodes[provenance_graph.NodeKind.DERIVED_CHART]} & \
+                factor_cut or chart_cut != factor_cut | {graph_nodes[provenance_graph.NodeKind.INPUT],
+                                                         graph_nodes[provenance_graph.NodeKind.DERIVED_CHART]} | profile_charts:
+            fail("Gate AG: the factor cut does not hold the rule and underlying factors only, or the chart cut does not "
+                 "add exactly the origin, chart frame and profile charts")
+        preserved["the factor cut holds the underlying factors and the rule; the chart cut adds exactly the origin, the "
+                  "chart frame and the profile charts"] = True
+        projected = store.load(parashari_id)
+        registered = store.rule_version(projected.rule)
+        legacy_id = _ab_plant(store, EvidenceId.from_number(9_000_000_301), projected, registered)
+        candidate = natal.entity_chart(store, owner, at)
+        recomputed_id = store.persist(natal.expected_item(owner, at, candidate, projected.rule, legacy_id))
+        duplicate_id = store.persist(natal.expected_item(owner, at, candidate, projected.rule))
+        merged = convergence_dependencies.support_units(store, (legacy_id, recomputed_id), independence.Cut.FACTOR)
+        # A recomputation onto a revised entity record is not a duplicate (its chart reference differs): only the
+        # recomputation link can make it one unit with its legacy predecessor.
+        store.entities.append_revision(owner, _z_person(_z_chart("natal", Z_FIRING)), "a recorded correction (synthetic)")
+        revised_at = ChartReference(2, "natal")
+        revised_id = store.persist(natal.expected_item(owner, revised_at, natal.entity_chart(store, owner, revised_at),
+                                                       projected.rule, legacy_id))
+        linked = convergence_dependencies.support_units(store, (legacy_id, revised_id), independence.Cut.FACTOR)
+        if len(linked) != 1 or linked[0].dependencies is None or len(linked[0].members) != 2:
+            fail("Gate AG: a recomputation onto a revised record is not one complete unit with its legacy predecessor")
+        legacy_alone = convergence_dependencies.support_units(store, (legacy_id,), independence.Cut.FACTOR)
+        duplicates = convergence_dependencies.support_units(store, (parashari_id, duplicate_id), independence.Cut.FACTOR)
+        if len(merged) != 1 or merged[0].dependencies is None or len(merged[0].members) != 2 or \
+                legacy_alone[0].dependencies is not None or len(duplicates) != 1 or \
+                independence.compute(legacy_alone, independence.Cut.FACTOR).separation != 0:
+            fail("Gate AG: a recomputation or a duplicate is not one unit, or a legacy row is not unavailable")
+        preserved["a verified recomputation and its legacy row are one complete unit, also across an entity revision; a "
+                  "duplicate is one unit; a legacy row alone is unavailable (S 0)"] = True
+        again = convergence_dependencies.support_units(store, (parashari_id, kp_id), independence.Cut.FACTOR)
+        if again != convergence_dependencies.support_units(store, (parashari_id, kp_id), independence.Cut.FACTOR) or \
+                independence.compute(again, independence.Cut.FACTOR) != figures[independence.Cut.FACTOR]:
+            fail("Gate AG: identical inputs do not give identical units and figures")
+        preserved["determinism: identical inputs give identical units and figures"] = True
+        refuses("a side read from something other than an evidence store", lambda: convergence_dependencies.support_units(
+            object(), (parashari_id,), independence.Cut.FACTOR), "only from an evidence store")
+        store.close()
+
+    # ---- controls: each refusing check, weakened alone
+    weakened("a correlation input is accepted without require_structural", independence, "require_structural",
+             lambda correlations: None, lambda: independence.compute(families["two disjoint chains"][0],
+                                                                     independence.Cut.FACTOR,
+                                                                     correlations=(("A", "B", 0.0),)).separation == 2)
+    weakened("a mixed-polarity side is computed without require_one_polarity", independence, "require_one_polarity",
+             lambda units: None, lambda: independence.compute(mixed, independence.Cut.FACTOR).units == 2)
+    weakened("seventeen units are computed without require_bounds", independence, "require_bounds",
+             lambda units, universe: None, lambda: independence.compute(many, independence.Cut.FACTOR).separation == 17)
+    weakened("a unit listed twice is computed without require_side", independence, "require_side", lambda units: None,
+             lambda: independence.compute([ag_unit("A", {"a"}), ag_unit("A", {"b"})], independence.Cut.FACTOR) is not None)
+    return {"classification": "negative_control", "refusals_verified": len(refused),
+            "legitimate_reads_preserved": len(preserved), "controls_rejected": len(controls),
+            "refused": sorted(refused), "preserved": sorted(preserved), "controls": sorted(controls),
+            "random_battery": battery}
+
+
 def main():
     tee = support.start_transcript()
     preconditions = support.preflight()
@@ -6784,6 +7088,7 @@ def main():
         "AD_kp_second_system": gate_ad_kp_second_system(),
         "AE_kp_genuine_promise": gate_ae_kp_genuine_promise(),
         "AF_factor_dependencies": gate_af_factor_dependencies(),
+        "AG_independence_computation": gate_ag_independence_computation(),
     }
     report = {
         "schema": "evidence_foundations_v1_certification",
