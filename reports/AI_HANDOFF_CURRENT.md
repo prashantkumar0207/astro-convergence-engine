@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | INDEX ONLY - navigation aid, not evidence. See "What this file is" below. |
-| Version | 9.86.0 |
+| Version | 9.87.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-02 (WP-C2 implemented: the independence-computation checkpoint.) |
+| Last updated | 2026-12-02 (WP-C2 HOLD remediated; ADR-0144.) |
 | Review cadence | Regenerate at the start of a session if stale; not load-bearing if it isn't. |
 
 # AI handoff: current state index
@@ -68,6 +68,19 @@ python scripts/check_adr_numbering.py             # highest issued ADR number
 - `CLAUDE.md` and `.claude/rules/*.md` - operating rules for an AI collaborator in this repository.
 
 ## Task handoff log (Claude -> ChatGPT, most recent first)
+
+### 2026-12-02 - WP-C2 HOLD remediated (`ADR-0143` s6); the strategic-continuity directive (`ADR-0144`)
+
+- **Reproduced at `064ce11`:** a KP item on revision 1 and a revised Parashari item on revision 2 of one entity gave I = 2,
+  classed INDEPENDENT.
+- **Correction:** `dependencies.unit_origin` gives an entity-level origin. Cuts and graph identities are unchanged. The case now
+  gives I = 1 (UNKNOWN).
+- **Gate AG 9/11/5:** the adversarial case, a single-check control, and mutant N16.
+- **Evidence (`d4bf220889d0f42144592ac2c46fc1fd0e66ceb9`):** mutation audit 16 of 16 caught; CI `46843752394`.
+- **Backlog discovery:** S across revisions, an upper bound under the ratified identities.
+- **`ADR-0144`:** the owner's ten-point directive, verbatim, referenced from `specs/CLAUDE_WORKFLOW.md` and
+  `.claude/rules/governance.md`.
+- **Not done:** WP-C3, merge, real data.
 
 ### 2026-12-02 - CONVERGENCE WP-C2: the independence-computation checkpoint (`ADR-0143` s5)
 

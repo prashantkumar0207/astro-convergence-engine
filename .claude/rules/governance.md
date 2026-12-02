@@ -24,3 +24,5 @@ Full detail: `docs/PROJECT_CONSTITUTION.md`, `docs/DECISION_LOG.md`, `docs/OPEN_
   is wrong or stale, record that in a new entry - the append-only history is the evidence trail.
 - **Never invent an ADR number, a ratification, or an owner decision.** If something looks decided but
   you cannot find the decision entry recording it, treat it as undecided and say so.
+- **Strategic continuity and decision discipline (`ADR-0144`, permanent).** Git is authoritative for strategy, scope and sequence.
+  The owner's ten-point directive is recorded in `ADR-0144` and summarized in `specs/CLAUDE_WORKFLOW.md`; follow it there.
