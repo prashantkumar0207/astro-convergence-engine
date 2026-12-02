@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | INDEX ONLY - navigation aid, not evidence. See "What this file is" below. |
-| Version | 9.85.0 |
+| Version | 9.86.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-02 (ADR-0143: WP-C2 authorized; design fixed before coding.) |
+| Last updated | 2026-12-02 (WP-C2 implemented: the independence-computation checkpoint.) |
 | Review cadence | Regenerate at the start of a session if stale; not load-bearing if it isn't. |
 
 # AI handoff: current state index
@@ -68,6 +68,19 @@ python scripts/check_adr_numbering.py             # highest issued ADR number
 - `CLAUDE.md` and `.claude/rules/*.md` - operating rules for an AI collaborator in this repository.
 
 ## Task handoff log (Claude -> ChatGPT, most recent first)
+
+### 2026-12-02 - CONVERGENCE WP-C2: the independence-computation checkpoint (`ADR-0143` s5)
+
+- **`engine/convergence/`:**
+  - exact S (set packing), I (H4-positive), the lexicographically smallest minimum hitting set and exact pair classes;
+  - incomplete units excluded; correlation refused; per polarity;
+  - units from checked store reads only.
+- **Evidence (`5e6581b19c24a6379b05183dc8dd9fdc0b6e1717`):**
+  - equal to an independent validator on 5 hand-built and 240 random families;
+  - the store adversarial cases;
+  - gate AG 9 refusals, 10 legitimate cases, 4 single-check controls; gates A to AF unchanged; mutation audit 15 of 15 caught; CI `46827432140`.
+- **Found:** an unreachable derivation-inheritance branch was removed (no complete derived items in V1).
+- **Not done:** WP-C3, merge, real data.
 
 ### 2026-12-02 - `ADR-0143`: WP-C1 closed; WP-C2 authorized; the permanent source-discovery directive
 

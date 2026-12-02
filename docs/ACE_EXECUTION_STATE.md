@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | **ACCEPTED (`ADR-0062`) - canonical, machine-checkable current-state record.** Regenerate/refresh on every meaningful implementation task, same discipline as `reports/AI_HANDOFF_CURRENT.md`. |
-| Version | 7.85.0 |
+| Version | 7.86.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-02 (**`ADR-0143`: WP-C1 closure ratified; WP-C2 authorized, its design and exit criteria fixed before coding; the permanent source-discovery directive.**) |
+| Last updated | 2026-12-02 (**`ADR-0143` s5: WP-C2 implemented (gate AG); the independence-computation checkpoint.**) |
 | Review cadence | Refresh at the start of a session if stale; not load-bearing if it isn't. |
 
 # ACE execution state
@@ -43,22 +43,22 @@ independently is in these fields plus the pointers they name.
 | Field | Value |
 |---|---|
 | `CURRENT_PHASE` | **INTERPRETATION entered** (`ADR-0133`, owner-ratified 2026-11-26, from `main` `e043e75`), synthetic-only. EVIDENCE exited (`ADR-0129`). Phase exit (Q8 s7) is not decided. |
-| `CURRENT_MILESTONE` | CONVERGENCE: WP-C1 closed (`220a51a`); WP-C2 (the independence computation) in progress, for the CEO's independence-computation checkpoint; WP-C3 not authorized. |
+| `CURRENT_MILESTONE` | CONVERGENCE: WP-C1 closed; WP-C2 (the independence computation) implemented, at the CEO's independence-computation checkpoint; WP-C3 not authorized. |
 | `CURRENT_AUTHORIZED_TASK` | `ADR-0143` WP-C2: `engine/convergence/` (independence computation and store-backed support units), gate AG, to V1 to V13, within PR #76. Not authorized: WP-C3, merge, real data, prediction, confidence. |
-| `TASK_OWNER` | CLAUDE (WP-C2), then CHATGPT (the independence-computation checkpoint). |
+| `TASK_OWNER` | CHATGPT (the independence-computation checkpoint), USER (WP-C3's authorization; the PR #76 merge). |
 | `STATUS` | INTERPRETATION entered, synthetic-only. WP-I1 closed: certified house-lord placement (`PARASHARI_HOUSE_LORD_V1`, certified support), closed condition evaluation, synthetic rule application and deterministic explanation (gate Y). `ADR-0133` D1, D3, D4 and D5 accepted; D2 active for synthetic application (`ADR-0135`, WP-I3 closed, gate AA). `ADR-0136` (WP-I4 closed, PR #73, `e7eb8cb`): the twelve attested version-2 records of RUL 5 to 10 in untimed natal evidence on synthetic charts, gate AB; S2-3 MET for them only (s10). `ADR-0137` (WP-I5 closed, PR #74, `c469d39`): the explanation boundary over the publication bound to checked evidence, gate AC. **INTERPRETATION EXITED (`ADR-0138`).** `ADR-0134` resolves D6: H4 2.1.0 adds explicitly untimed natal evidence (s13). Every other genuine rule is still refused (`ADR-0132` s4). `EVIDENCE_FOUNDATIONS_V1` passes gates A to AC on `main`. Every certified calculation is unchanged. Limitations carried: L2, the qualifications X1, X2, X3 and I4, every certification non-claim, the three `TRANSIT_V1` overclaims, and prediction issuance without a roadmap placement. The product contract's canonical text is `specs/PROJECT_CHARTER.md` v1.4.0 (owner-ratified, `ADR-0117` and its addendum); the product-objective definition is CLOSED (`ADR-0118` s2). Neither is restated here. |
-| `LAST_COMPLETED_ACTION` | `ADR-0143` recorded: WP-C1 closure ratified at `220a51a`; WP-C2 design and V1 to V13 fixed; the source-discovery directive recorded. |
+| `LAST_COMPLETED_ACTION` | WP-C2: exact S, I, hitting set and pair classes equal to an independent validator; store-backed units; gate AG (9 refusals, 10 legitimate cases, 4 single-check controls); mutation audit 15 of 15 caught; CI 46827432140. |
 | `LAST_COMMIT` (main) | `c469d395c824b225d61a5b98c00c153a407c124a` (PR #74 merge; parents `e7eb8cb` and `a128076`). |
 | `LAST_COMMIT` (kp-wp-k1) | This branch, from `main` `c469d395c824b225d61a5b98c00c153a407c124a`; check its head live. |
 | `LAST_CI_RUN` | `46377123744` at `c469d39`: push to `main`, success on all four jobs. |
 | `LAST_CEO_DECISION` | PASS on PR #74 at `a128076`, for combined WP-I5 and INTERPRETATION exit approval. |
-| `NEXT_AUTHORIZED_ACTION` | Implement and certify WP-C2; then the CEO's independence-computation checkpoint. |
-| `WAITING_FOR` | Nothing for WP-C2; then CHATGPT: the independence-computation checkpoint. |
-| `BLOCKER` | None for WP-C2. |
+| `NEXT_AUTHORIZED_ACTION` | The CEO's independence-computation checkpoint. Then, if authorized, WP-C3 (claims, result, vocabulary, explanation; the CONVERGENCE exit). |
+| `WAITING_FOR` | CHATGPT: the independence-computation checkpoint. USER: WP-C3's authorization. |
+| `BLOCKER` | None; WP-C3 needs the checkpoint and authorization. |
 | `CEO_APPROVAL_REQUIRED` | The independence-computation checkpoint (WP-C2); the CONVERGENCE exit (WP-C3). |
 | `CLAUDE_ACTION_REQUIRED` | None until the owner decides `ADR-0139` s5. Every relevant specification, milestone and review carries the Charter-compliance statement. |
-| `CHATGPT_ACTION_REQUIRED` | The independence-computation checkpoint, when delivered. |
-| `USER_ACTION_REQUIRED` | None until the checkpoint; later, WP-C3's authorization and the PR #76 merge decision. |
+| `CHATGPT_ACTION_REQUIRED` | The independence-computation checkpoint (`ADR-0143` s5; gate AG). |
+| `USER_ACTION_REQUIRED` | WP-C3's authorization after the checkpoint; the PR #76 merge decision. |
 | `HANDOFF_REQUIRED` | None beyond this file and the latest entry in `reports/AI_HANDOFF_CURRENT.md`. |
 
 ## How to independently verify every field above
@@ -79,6 +79,7 @@ exactly as `reports/AI_HANDOFF_CURRENT.md` already requires of itself.
 
 | Version | Date | Change |
 |---|---|---|
+| 7.86.0 | 2026-12-02 | **`ADR-0143` s5: WP-C2 implemented (gate AG).** Current-status fields reconciled. |
 | 7.85.0 | 2026-12-02 | **`ADR-0143`: WP-C1 closed; WP-C2 authorized; the source directive.** Current-status fields reconciled. |
 | 7.84.0 | 2026-12-01 | **WP-C1 HOLD H1 remediated (`ADR-0142` s4).** Current-status fields reconciled. |
 | 7.83.0 | 2026-12-01 | **`ADR-0142` s3: WP-C1 implemented (gate AF).** Current-status fields reconciled. |
