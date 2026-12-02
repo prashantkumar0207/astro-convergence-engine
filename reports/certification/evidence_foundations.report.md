@@ -47,7 +47,7 @@ docs/VALIDATION_STANDARD.md s1. Do not edit: regenerate.
 - **AD_kp_second_system**: classification=negative_control, refusals_verified=37, legitimate_reads_preserved=11, controls_rejected=12
 - **AE_kp_genuine_promise**: classification=negative_control, refusals_verified=26, legitimate_reads_preserved=6, controls_rejected=8, kp_p_fired=113
 - **AF_factor_dependencies**: classification=negative_control, refusals_verified=16, legitimate_reads_preserved=9, controls_rejected=11, read_set_charts=144, parashari_rules=16, kp_rules=3
-- **AG_independence_computation**: classification=negative_control, refusals_verified=9, legitimate_reads_preserved=10, controls_rejected=4, random_battery=240
+- **AG_independence_computation**: classification=negative_control, refusals_verified=9, legitimate_reads_preserved=11, controls_rejected=5, random_battery=240
 
 ## Capabilities (ADR-0101 s2)
 

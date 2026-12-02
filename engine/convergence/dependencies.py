@@ -25,17 +25,13 @@ from engine.evidence.evidence_identifiers import EvidenceId
 from engine.evidence.evidence_store import EvidenceStore
 
 
-def _origin(store: EvidenceStore, evidence_id: EvidenceId) -> str:
-    """The input-node key of the item's own chart, from its checked graph."""
+def unit_origin(item) -> str:
+    """The origin H4 s10's INDEPENDENT is judged against: the entity (the native) whose charts the item reads. Every
+    revision and every chart of one entity shares it, so two units about one entity are never independent, whatever their
+    revision (CEO HOLD on WP-C2; ADR-0143 V4). This decides only the independence classification: the cuts, the
+    dependency sets and every graph identity are unchanged."""
 
-    item = store.load(evidence_id)
-    found = [node.key for node in store.item_graph(evidence_id).nodes
-             if node.kind is provenance_graph.NodeKind.INPUT and node.fields()["entity"] == item.entity.value and
-             node.fields()["entity_revision"] == item.chart.entity_revision and
-             node.fields()["chart_label"] == item.chart.chart_label]
-    if len(found) != 1:
-        raise IndependenceError(f"{evidence_id}: its chart's origin is not recorded once in its graph")
-    return found[0]
+    return f"entity:{item.entity.value}"
 
 
 def item_dependencies(store: EvidenceStore, evidence_id: EvidenceId, cut: Cut) -> frozenset | None:
@@ -104,9 +100,9 @@ def support_units(store: EvidenceStore, evidence_ids, cut: Cut) -> tuple:
         found = [item_dependencies(store, value, cut) for value in members]
         complete = [dependencies for dependencies in found if dependencies is not None]
         units.append(SupportUnit(unit=members[0].value, members=tuple(value.value for value in members),
-                                 system=systems.pop(), origin=_origin(store, members[0]), polarity=polarities.pop(),
+                                 system=systems.pop(), origin=unit_origin(items[members[0]]), polarity=polarities.pop(),
                                  dependencies=frozenset().union(*complete) if complete else None))
     return tuple(sorted(units, key=lambda unit: unit.unit))
 
 
-__all__ = ["item_dependencies", "support_units"]
+__all__ = ["item_dependencies", "support_units", "unit_origin"]

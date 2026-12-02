@@ -7018,6 +7018,19 @@ def gate_ag_independence_computation():
         linked = convergence_dependencies.support_units(store, (legacy_id, revised_id), independence.Cut.FACTOR)
         if len(linked) != 1 or linked[0].dependencies is None or len(linked[0].members) != 2:
             fail("Gate AG: a recomputation onto a revised record is not one complete unit with its legacy predecessor")
+        # CEO HOLD on WP-C2: a KP item on revision 1 and the revised Parashari item on revision 2 are one entity's evidence.
+        across = convergence_dependencies.support_units(store, (kp_id, legacy_id, revised_id), independence.Cut.FACTOR)
+        across_figures = independence.compute(across, independence.Cut.FACTOR)
+        if across_figures.independence != 1 or len({unit.origin for unit in across}) != 1 or \
+                dict(across_figures.pair_classes)["independent"] != 0:
+            fail(f"Gate AG: two revisions of one entity are classed independent: {across_figures}")
+        preserved["two revisions of one entity are never independent: a KP item on revision 1 and a revised Parashari "
+                  "item on revision 2 give I 1, with S counting the revision-specific factor nodes as the upper bound"] = True
+        weakened("two revisions of one entity are independent with a revision-specific origin", convergence_dependencies,
+                 "unit_origin", lambda item: f"{item.entity.value}:{item.chart.entity_revision}",
+                 lambda: independence.compute(convergence_dependencies.support_units(
+                     store, (kp_id, legacy_id, revised_id), independence.Cut.FACTOR), independence.Cut.FACTOR)
+                 .independence == 2)
         legacy_alone = convergence_dependencies.support_units(store, (legacy_id,), independence.Cut.FACTOR)
         duplicates = convergence_dependencies.support_units(store, (parashari_id, duplicate_id), independence.Cut.FACTOR)
         if len(merged) != 1 or merged[0].dependencies is None or len(merged[0].members) != 2 or \

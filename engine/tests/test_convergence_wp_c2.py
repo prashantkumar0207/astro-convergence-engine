@@ -36,4 +36,4 @@ def test_correlation_input_is_refused():
 def test_gate_ag_passes_with_its_refusals_and_controls():
     result = certifier.gate_ag_independence_computation()
     assert result["random_battery"] == 240
-    assert (result["refusals_verified"], result["legitimate_reads_preserved"], result["controls_rejected"]) == (9, 10, 4)
+    assert (result["refusals_verified"], result["legitimate_reads_preserved"], result["controls_rejected"]) == (9, 11, 5)
