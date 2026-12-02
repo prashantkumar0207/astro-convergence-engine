@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | INDEX ONLY - navigation aid, not evidence. See "What this file is" below. |
-| Version | 9.88.0 |
+| Version | 9.89.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-02 (WP-C2 HOLD H2 remediated; ADR-0145.) |
+| Last updated | 2026-12-02 (ADR-0146: WP-C3 authorized; design frozen before coding.) |
 | Review cadence | Regenerate at the start of a session if stale; not load-bearing if it isn't. |
 
 # AI handoff: current state index
@@ -68,6 +68,15 @@ python scripts/check_adr_numbering.py             # highest issued ADR number
 - `CLAUDE.md` and `.claude/rules/*.md` - operating rules for an AI collaborator in this repository.
 
 ## Task handoff log (Claude -> ChatGPT, most recent first)
+
+### 2026-12-02 - `ADR-0146`: WP-C2 closed; WP-C3 authorized, design and Y1 to Y14 frozen before coding
+
+- **Claims:** a separately pinned claim publication bound by rule identity and content hash, chosen so as not to move the
+  pinned snapshots. Genuine claims only when owner-approved per rule; none in V1, so genuine analyses say why no answer.
+- **Result:** checked reads; scope refusal; mode exclusion; compatibility; per-polarity WP-C2 figures; "could have disagreed";
+  labels, with strong convergence refused in V1; the certainty qualifier; BTR absent; the s5 identity.
+- **Explanation:** from the result only.
+- **Gate:** AH.
 
 ### 2026-12-02 - WP-C2 HOLD H2 remediated (`ADR-0143` s7); the bounded Codex role (`ADR-0145`)
 

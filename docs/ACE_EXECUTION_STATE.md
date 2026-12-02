@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | **ACCEPTED (`ADR-0062`) - canonical, machine-checkable current-state record.** Regenerate/refresh on every meaningful implementation task, same discipline as `reports/AI_HANDOFF_CURRENT.md`. |
-| Version | 7.88.0 |
+| Version | 7.89.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-02 (**`ADR-0143` s7: the CEO's WP-C2 HOLD H2 remediated; `ADR-0145` recorded; stale pointers corrected.**) |
+| Last updated | 2026-12-02 (**`ADR-0146`: WP-C2 closure ratified; WP-C3 authorized, design and exit criteria frozen before coding.**) |
 | Review cadence | Refresh at the start of a session if stale; not load-bearing if it isn't. |
 
 # ACE execution state
@@ -43,22 +43,22 @@ independently is in these fields plus the pointers they name.
 | Field | Value |
 |---|---|
 | `CURRENT_PHASE` | **CONVERGENCE entered for its authorized work packages** (`ADR-0142`: H8 ratified, the independence design approved, the cut and the unknown-relationship policy decided). INTERPRETATION exited (`ADR-0138`). Synthetic-only and structural-only. |
-| `CURRENT_MILESTONE` | CONVERGENCE: WP-C1 closed; WP-C2 (the independence computation) remediated, at the CEO's independence-computation checkpoint; WP-C3 not authorized. |
-| `CURRENT_AUTHORIZED_TASK` | `ADR-0143` WP-C2 and its HOLD remediation, within PR #76. Not authorized: WP-C3, merge, real data, prediction, confidence. |
-| `TASK_OWNER` | CHATGPT (the independence-computation checkpoint), USER (WP-C3's authorization; the PR #76 merge). |
+| `CURRENT_MILESTONE` | CONVERGENCE: WP-C1 and WP-C2 closed; WP-C3 (claims, result, vocabulary, explanation) in progress, toward the CONVERGENCE exit checkpoint. |
+| `CURRENT_AUTHORIZED_TASK` | `ADR-0146` WP-C3, to Y1 to Y14, within PR #76. Not authorized: merge, real data, prediction, confidence; the final phase exit is separate. |
+| `TASK_OWNER` | CLAUDE (WP-C3), then CHATGPT (the CONVERGENCE exit checkpoint). |
 | `STATUS` | Two certified analytical systems (Parashari; KP, `ADR-0139`, merged at `057cb62`). CONVERGENCE WP-C1 closed at `220a51a`; WP-C2 (the independence computation) at the CEO's checkpoint; WP-C3 not authorized. |
-| `LAST_COMPLETED_ACTION` | WP-C2 HOLD H2: the chart-cut origin reproduced at `1d33752` and corrected (the entity's shared origin at the chart cut only); gate AG 9/12/6; mutation audit 17 of 17 caught; CI 46853936145. `ADR-0145` recorded. |
+| `LAST_COMPLETED_ACTION` | `ADR-0146` recorded: WP-C2 closed at `ad06398`; WP-C3 design and Y1 to Y14 frozen. |
 | `LAST_COMMIT` (main) | `057cb6275dcc2312cb90ca96c262bb77e988668c` (PR #75 merge; parents `c469d39` and `db73985`). |
 | `LAST_COMMIT` (convergence-architecture) | PR #76's branch, from `main` `057cb62`; check its head live (this update's record names it). |
 | `LAST_CI_RUN` | `46853936145` at `171bd94` (PR #76, the WP-C2 HOLD H2 fix): success on all four jobs. |
-| `LAST_CEO_DECISION` | WP-C2 re-audit at `1d33752` (PR #76 comment `7340950944`): H1 CLOSED; HOLD H2 (narrow, the chart-cut origin), remediated here. Earlier: PASS on WP-K1 stages S1 and S2 at `db73985`. |
-| `NEXT_AUTHORIZED_ACTION` | The CEO's independence-computation checkpoint. Then, if authorized, WP-C3. |
-| `WAITING_FOR` | CHATGPT: the independence-computation checkpoint. USER: WP-C3's authorization. |
-| `BLOCKER` | None; WP-C3 needs the checkpoint and authorization. |
-| `CEO_APPROVAL_REQUIRED` | The independence-computation checkpoint (WP-C2); the CONVERGENCE exit (WP-C3). |
-| `CLAUDE_ACTION_REQUIRED` | None until the CEO's checkpoint decision on WP-C2. |
-| `CHATGPT_ACTION_REQUIRED` | The independence-computation checkpoint (`ADR-0143` s5 to s7; gate AG). |
-| `USER_ACTION_REQUIRED` | WP-C3's authorization after the checkpoint; the PR #76 merge decision. |
+| `LAST_CEO_DECISION` | PASS on the WP-C2 independence-computation checkpoint at `ad06398` (PR #76 comment `7342530788`). |
+| `NEXT_AUTHORIZED_ACTION` | Implement and certify WP-C3; then the CEO's CONVERGENCE exit checkpoint. |
+| `WAITING_FOR` | Nothing for WP-C3; then CHATGPT: the CONVERGENCE exit checkpoint. |
+| `BLOCKER` | None for WP-C3. |
+| `CEO_APPROVAL_REQUIRED` | The CONVERGENCE exit (WP-C3). |
+| `CLAUDE_ACTION_REQUIRED` | WP-C3 to Y1 to Y14. |
+| `CHATGPT_ACTION_REQUIRED` | The CONVERGENCE exit checkpoint, when delivered. |
+| `USER_ACTION_REQUIRED` | None until the exit checkpoint; later, the phase exit and the PR #76 merge decision. |
 | `HANDOFF_REQUIRED` | None beyond this file and the latest entry in `reports/AI_HANDOFF_CURRENT.md`. |
 
 ## How to independently verify every field above
@@ -79,6 +79,7 @@ exactly as `reports/AI_HANDOFF_CURRENT.md` already requires of itself.
 
 | Version | Date | Change |
 |---|---|---|
+| 7.89.0 | 2026-12-02 | **`ADR-0146`: WP-C2 closed; WP-C3 authorized and frozen.** Current-status fields reconciled. |
 | 7.88.0 | 2026-12-02 | **WP-C2 HOLD H2 remediated (`ADR-0143` s7); `ADR-0145` recorded.** Stale phase, status, main, branch, CI and CEO pointers corrected. |
 | 7.87.0 | 2026-12-02 | **WP-C2 HOLD remediated (`ADR-0143` s6); `ADR-0144` recorded.** Stale current-status fields reconciled. |
 | 7.86.0 | 2026-12-02 | **`ADR-0143` s5: WP-C2 implemented (gate AG).** Current-status fields reconciled. |

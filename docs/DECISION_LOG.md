@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | ACTIVE REGISTER. **ACCEPTED (47): ADR-0001, ADR-0002, ADR-0005 through ADR-0012, ADR-0015, ADR-0016, ADR-0017, ADR-0033 through ADR-0037, ADR-0039 through ADR-0042, ADR-0044, ADR-0045, ADR-0046, ADR-0048 through ADR-0069**, owner-ratified across 2026-08-13, 2026-08-14, 2026-08-17, 2026-08-18, 2026-08-19, 2026-08-20, 2026-08-21 and 2026-08-22. **`ADR-0069` ratifies `DP-016` Option 1: H-05 closed via a new hermetic-tier test file (`engine/tests/test_vimshottari_hermetic_baseline.py`) freezing the already-oracle-validated Vimshottari anchor construction for five seed cases, plus a genuine negative control independently verified by actually mutating and reverting the production line in-session. No certified value changes; `certify_vimshottari.py`/`VIMSHOTTARI_V1_certification.json` untouched; M-03 scan surface confirmed unaffected. H-06/H-08/M-02/dasha boundary-proximity indicator not touched.** **`ADR-0068` records the owner's ratification of the FOUNDATION-exit readiness audit: "CEO RATIFICATION — FOUNDATION EXIT. I ratify ADR-0068 and declare FOUNDATION EXITED." All six `Q8_CLOSURE_MATRIX.md` s4 implementation-scope items have a settled, ratified disposition (rise/set, panchanga, `TRIKALAM_V1` certified and checkpointed; H-01/H-02 resolved; boundary-proximity indicators and civil-date rendering explicitly decoupled from the checkpoint by their own ratified decisions, `ADR-0067` and the `ADR-0063` addendum). **FOUNDATION IS FORMALLY EXITED AS OF 2026-08-22.** This does NOT authorize JATAKA - `Q8_CLOSURE_MATRIX.md` s5's own entry criteria (the Dasha roadmap's six steps, `docs/DASHA_CERTIFICATION_ROADMAP.md`, `Status: PROPOSED`) remain separately unmet. No certified calculation changed; no FOUNDATION item reopened; `phase-g-governance` not merged to `main`.** **`ADR-0067` ratifies `DP-015`: H-01/`ADR-0066`'s Q8 carve-out reading confirmed textually valid but novel, no precedent claimed; the carve-out's general reach beyond H-01/H-02 confirmed genuinely ambiguous, not silently generalized to any other FOUNDATION item; boundary-proximity indicators decoupled from the current FOUNDATION-exit checkpoint via `DP-015` §F "Option 3 (AMENDED)", ratified exactly as written - explicitly tracked as future work, not certified, does not gate exit, no future consumer may treat it as certified, any future consumer must certify first or explicitly refuse/gate, no certified values changed, no methodology specified here, a future decision paper determines it.** **`ADR-0066` ratifies `DP-014` Option 2: `find_crossings()` now raises `UnsupportedNodePolicyError` for Rahu/Ketu under any `node_policy` other than the certified mean node, converting H-01's silent transit-event incompleteness into an explicit refusal. No certified `TRANSIT_V1` value changes (confirmed by isolated-venv regeneration - only the already-understood ULP noise and volatile fields differed, and that regenerated artifact was discarded, not committed); Options 1/3 not chosen; Tier-0's Locked scope not touched.** **`ADR-0065` ratifies `DP-013`'s H-02 fix Option 1: `TransitEvent.declared_division`, an additive field classified from the exact `target_longitude`, with a new Gate E (genuine negative control) in `certify_transits.py`. No certified `TRANSIT_V1` value changes; Options 2/3 not chosen; Tier-0's Locked scope not touched.** **`ADR-0063` ratifies `DP-012` Option C: civil-date rendering for dasha boundaries is explicitly deferred, not authorized for implementation - `DP-012` itself unedited, per the established "paper is not the decision" discipline. A 2026-08-22 addendum to `ADR-0063` (**ratified**, `Status: ACCEPTED`, per the owner's "CEO RATIFICATION — ADR-0063 ADDENDUM" instruction) records a narrow qualification - `ADR-0063`'s original claim of independently satisfying `Q8_CLOSURE_MATRIX.md` s4 must not be relied upon without it, following `DP-015`'s finding that the carve-out's general reach is genuinely ambiguous - and explicitly decouples civil-date rendering from the current FOUNDATION-exit checkpoint, matching `ADR-0067`'s equivalent treatment of boundary-proximity indicators.** `ADR-0064` ratifies `DP-013` Option C (independent reference + PyJHora) and records the executed reproduction: H-02 independently confirmed for the Sun (2 of 12 sankranti, exact match to the original audit), PyJHora recorded as an evidenced limitation (cannot resolve the defect's own precision scale, by either method tested) rather than manufactured agreement. `TRANSIT_V1` unmodified by the reproduction itself; **pushed and CI-confirmed green** (run `32375941348`, all four jobs, both new steps genuinely executed under the hash-pinned oracle environment). A fix option was chosen 2026-08-21 - see `ADR-0065`.** **`ADR-0062` adds the permanent ACE execution-state mechanism (`docs/ACE_EXECUTION_STATE.md`) plus an explicit prohibition on the user relaying reports between Claude and ChatGPT - operationalizes `ADR-0056`'s already-ratified s11 point 3, does not reopen it.** **`ADR-0060` ratifies `DP-011` Option C seeded by Option B: Rahu Kalam/Yamaganda/Gulika become named, profile-selectable variants; the PyJHora 4.8.7 `trikalam()` convention is independently inspected, transcribed and frozen as the seed variant `PYJHORA_TRIKALAM_V1`. Authorizes only that one variant's implementation/certification work - does not itself certify it, does not authorize a second variant, and does not authorize Muhurta-specific consumption. `ADR-0061` records that implementation as built, locally verified, then **pushed and CI-confirmed green** (run `32358109807`, all four jobs, oracle job genuinely executing `TRIKALAM_V1`'s Gate F) - a 2026-08-20 evidence addendum records the CI confirmation and a recovered, expected M-03 drift finding (177->180, same class as `ADR-0053`/`ADR-0054`); a second 2026-08-20 addendum records a genuine ULP battery added to Gate C (exact sunrise weekday-rollover instant, with negative control), remediating a CEO-audit finding that the prior Gate C was a pinning/tolerance check, not a true ULP battery - **pushed and CI-confirmed green** (run `32361308330`, all four jobs, oracle-job log directly confirming `ulp_boundary_checked: True, ulp_negative_control_verified: True`). A third 2026-08-20 addendum records the **owner's acceptance of `TRIKALAM_V1`'s FOUNDATION per-capability checkpoint** - `TRIKALAM_V1` is now FOUNDATION checkpoint-accepted / production-certified. FOUNDATION's own phase-exit criteria remain open: civil-date rendering is now explicitly deferred by decision (`ADR-0063`, `DP-012` Option C), not implemented; H-01 and H-02 still lack any ratified decision paper.** **`ADR-0056` formalizes the four-role AI collaboration model (USER/CLAUDE/CHATGPT/CODEX); Codex is explicitly excluded from the ACE workflow. `ADR-0057` (CEO-audit HOLD remediation) adds ACE interaction mode and mandatory session-start audit to `specs/CLAUDE_WORKFLOW.md`. `ADR-0058` adds an execution-continuity rule (do not stop prematurely; five terminal stop conditions) to the same document; its `specs/CLAUDE_WORKFLOW.md` edit is committed (`20a9589e3d567bbf86e36b13bf2d61ca734e728e`). `ADR-0059` records the CEO-approved `PANCHANGA_V1` Gate F (genuine PyJHora external-oracle comparison for tithi/yoga/karana, nakshatra explicitly excluded): implemented, committed (`4177d6108236e64d07f6b23499307001f0d7c421`), pushed, and **CI-confirmed green** (run `32242462766`, all four jobs, oracle job genuinely executing Gate F: 66 comparisons, 0 mismatches, negative control verified) under the hash-pinned oracle environment. A 2026-08-19 evidence addendum to `ADR-0059` records the owner's acceptance of Panchanga's FOUNDATION per-capability checkpoint (`Q8_CLOSURE_MATRIX.md` s4); this does not close FOUNDATION's own phase-exit criteria, which still require Rahu Kalam/Yamaganda/Gulika, H-01, and H-02.** Tier-0 is **FORMALLY LOCKED** (ADR-0034), the only s12 Locked artifact. The registry vargas and the sign conventions are **owner-ratified but NOT s12 Locked** (ADR-0035 D3, ADR-0036 D3). **Q8 is now CLOSED** (ADR-0048); **Phase G exited and FOUNDATION entry criteria were independently confirmed satisfied** (this session's evidence reports). **FOUNDATION's first work package, rise/set, is CERTIFIED (`ADR-0054`, `RISE_SET_V1`)**: five owner-ratified conventions (upper-limb disc, standard -50' refraction, elevation accounted for, structured NO_RISE/NO_SET, conventions in `CalculationProfile`/`BirthData`), zero calculation impact on any existing certified capability, two genuine defects found and fixed during its own construction (recorded in the entry). **Panchanga classification-only work (tithi/vara/nakshatra/yoga/karana at a given instant) is now authorised (`ADR-0055`)**: engine-wide 1e-10 promote-up boundary convention, vara consumes the certified rise/set layer, element transition-timing deferred. **Rahu Kalam/Yamaganda/Gulika: `DP-011` (`ADR-0055` item 2's authorized paper) is now ratified (`ADR-0060`, Option C seeded by Option B) and its seed variant `PYJHORA_TRIKALAM_V1` is implemented and CI-confirmed (`ADR-0061`); a second variant remains explicitly NOT authorised.** No later phase (Muhurta, Varshaphal, Prashna, Mundane, BTR, Interpretation, Convergence, UI, ML) is thereby authorised - `docs/Q8_CLOSURE_MATRIX.md` s4 requires its own per-capability checkpoint for each. **Still PROPOSED: ADR-0003, ADR-0004, ADR-0013, ADR-0014, ADR-0018 through ADR-0032, ADR-0038, and ADR-0047.** **`ADR-0079` (`KP_SIGNIFICATOR_V1` certification-integrity repair) is now `ACCEPTED`, ratified 2026-08-28 per the owner's "CEO AUTHORIZATION — ADR-0079 RATIFICATION" instruction, recorded in the "Ratification of ADR-0079" sub-entry - `DP-030`'s own separate primary-source question remains fully open and unaddressed by this ratification.** `ADR-0047`'s originally-reported G5 sample accounting (22/22 complete, 16 independent, 4 ADB_MATCH, 2 unresolved, 14 events) was briefly, and **erroneously**, corrected to "12/22 attempted" by a 2026-08-18 addendum that has since been found (owner-directed forensic reconciliation) to rest on a conflation of the 22-person sample with an unrelated 5-person bridging pilot; a second, later 2026-08-18 addendum **restores 22/22 as the authoritative state** (16 independent, 4 ADB_MATCH: Fichera/Aimar/Serantoni/Bobet, 2 unresolved: Veen/Perquier, 14 independent events) and marks the "12/22" addendum SUPERSEDED/RETRACTED, preserved unedited. `ADR-0047` remains PROPOSED, not ratified, throughout. Ratification is per-entry; an owner existing is not the register being ratified. Includes the ADR-0018 remote-CI evidence addendum (2026-08-11), the ADR-0047 "12/22" addendum (2026-08-18, now retracted), and the ADR-0047 restoration addendum (2026-08-18). |
-| Version | 4.41.0 |
+| Version | 4.42.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-02 (ADR-0143 s7: the CEO's WP-C2 HOLD H2 remediated, the chart-cut shared origin; ADR-0145: the bounded Codex role and the GitHub responsibility rule) |
+| Last updated | 2026-12-02 (ADR-0146: WP-C2 closure ratified; WP-C3 authorized, design and exit criteria frozen before coding) |
 | Review cadence | TBD |
 
 # Decision Log (ADR register)
@@ -14984,6 +14984,99 @@ The CEO closed H1 (s6) and held WP-C2 narrowly at `1d33752` (PR #76 comment `734
   - `CLAUDE.md`.
   `ADR-0056` is not edited; this entry amends its Codex exclusion narrowly.
 - **Consequences:** No roadmap change. No work package, WP-C3 or merge authorization. No gate changes.
+
+---
+
+## ADR-0146 - CONVERGENCE: WP-C2 closure ratified; WP-C3 (claims, result, vocabulary, explanation) authorized, its design and exit criteria frozen (owner decision)
+
+- **Date:** 2026-12-02
+- **Status:** **ACCEPTED** (owner ratification, PR #76 comment `7342656948`, 2026-12-02).
+  - **Authorized:** WP-C3 implementation and certification only.
+  - **Not authorized:** merge, real data, prediction and confidence computation. The final CONVERGENCE phase exit is a separate
+    decision.
+- **Context:** The CEO passed the WP-C2 independence-computation checkpoint at `ad06398` (comment `7342530788`).
+- **Decision (owner text, verbatim):**
+
+> I ratify WP-C2 closure at ad06398e94df78eee53bc4b70cfb4013b513200e and authorize WP-C3 implementation and certification only. Preserve all existing gates, governance and roadmap. No merge, real data, prediction or confidence computation.
+
+### 1. WP-C2 closure
+
+WP-C2 is closed at `ad06398`:
+- V1 to V13 are met (`ADR-0143` s5 to s7);
+- gate AG: 9 refusals, 12 legitimate cases, 6 controls;
+- the WP-C2 mutation audit caught 17 of 17.
+
+### 2. WP-C3 design (frozen before coding; `DP-043` s5 to s9, s12; `ADR-0142`; `ADR-0143`; Charter AT11, AT13, AT16)
+
+**`engine/convergence/claims.py`: claims.**
+
+- **Form.** Each rule version's claim lives in a separately pinned claim publication, `engine/convergence/claim_publication.json`,
+  keyed by RUL number, version, variant and content hash. It is never inferred from text.
+  - This is the form `DP-043` C9 takes here. Adding a claim to a published rule as a new rule version would move the pinned
+    snapshots (`ADR-0132` s3) that the earlier gates preserve. The C9 properties are kept: governed, bound to one rule version,
+    and owner-approved per genuine rule.
+- **What a claim holds:**
+  - a proposition, from a closed vocabulary;
+  - a domain (`jataka`);
+  - a scope (`natal-d1`);
+  - a timing class (`untimed-natal`);
+  - qualifiers.
+- **Genuine claims.** A genuine rule carries a claim only when the owner has approved that rule's claim, by decision entry.
+  - None is approved in WP-C3, so the publication holds synthetic fixture claims only: `synthetic.proposition-a` on RUL 1 v1
+    (Parashari, positive), RUL 3 v1 `reading-b` (Parashari, negative), RUL 11 (KP, positive) and RUL 12 (KP, negative); and
+    `synthetic.proposition-b` on RUL 3 v1 `reading-a`.
+  - A genuine analysis therefore states that no reliable answer can be established, and why (AT13).
+- **Refused:** an altered publication; an unlisted proposition; a claim whose content hash is not the published rule's; a genuine
+  claim not owner-approved.
+
+**`engine/convergence/result.py`: the result.** `converge()` takes a store, the evidence identifiers, a reading scope (entity
+and chart label), a proposition, a cut and a mode (genuine or synthetic). It:
+
+| Step | What it does |
+|---|---|
+| Reads | the items through checked reads only |
+| Refuses | items outside the reading scope |
+| Excludes and lists | items of the other mode (a genuine analysis reads no synthetic item); unclaimed items; incompatible items, where V1 compares only equal proposition, domain, scope, untimed-natal timing class and qualifiers |
+| Splits | the compatible items by polarity |
+| Computes | each side's figures with WP-C2 (`support_units`, `compute`), never netted |
+| Records | the WP-C2 figures and, per supporting pair, "could have disagreed" (`DP-043` s6.3, as clarified) |
+| Labels | `DP-043` s6.4, as amended |
+| Reports | the birth-data certainty from the recorded origin, an orthogonal qualifier; BTR as absent |
+| Identity | SHA-256 over every element of `DP-043` s5 |
+
+"Could have disagreed" holds only if each system has an admitted rule of the opposite polarity on the proposition, and the
+units are separated at the cut. Otherwise the answer is "not established", with its reason, or "not applicable" when there is
+no comparable pair.
+
+Labels:
+- **insufficient evidence:** fewer than two systems contribute units on one polarity, or no compatible claim exists;
+- **conflict:** both polarities have units;
+- **moderate convergence:** one polarity, two or more systems, I < 2;
+- **strong convergence** (I ≥ 2) is refused in V1.
+
+**`engine/convergence/explanation.py`: the explanation.**
+- FACT and LIMITATION sentences, built from the result's fields only.
+- It ends with the explanation boundary's non-prediction text.
+- It contains no confidence, prediction or performance.
+
+### 3. WP-C3 exit criteria (frozen before coding)
+
+| # | Criterion |
+|---|---|
+| Y1 | Claims: the pinned publication; the closed vocabulary; binding by identity and content hash; genuine claims only when owner-approved, none in V1. Altered, unlisted, unbound and unapproved claims are refused, each with a control |
+| Y2 | Compatibility (CE13): compared only when proposition, domain, scope, timing class and qualifiers are equal; every other item is listed as not compared, with its reason; V1 compares untimed natal propositions only |
+| Y3 | Synthetic exclusion (CE14): a genuine analysis reads no synthetic item and lists them as excluded; a synthetic result is marked synthetic and never genuine |
+| Y4 | Separate polarities (CE6): each side has its own figures; nothing is netted; conflict reports both |
+| Y5 | Figures (CE1, CE2 to CE5 through WP-C2): N, the bound pair (I, S), the cut, the minimal invalidating set (stated as invalidation of recorded support, not the falsity of the proposition), the pair classes and the flag, at both cuts |
+| Y6 | Disagreement capability (CE1; `DP-043` s6.3 as clarified): "could have disagreed", "not established" with its reason, or "not applicable", per pair |
+| Y7 | Vocabulary (CE10): insufficient evidence, conflict and moderate convergence are each produced by a gate case; strong convergence is refused in V1, with a refusal case and a control |
+| Y8 | Uncertainty (CE7): the birth-data certainty is an orthogonal qualifier read from the recorded origin; BTR is absent; the WP-C2 flags are carried |
+| Y9 | Decomposability (CE9): every result decomposes into units, items, systems, rules and invalidating dependencies; it carries no confidence, prediction or performance field |
+| Y10 | Identity (CE11): deterministic, over the specification and algorithm versions, the graph versions, the cut, the proposition, the scope, the evidence identifiers with their record hashes, the graph keys used, and the rule-publication, claim-publication and factor-vocabulary pins. Identical inputs give the identical identity; a changed cut or input gives a different one |
+| Y11 | Scope and answer (AT13): the result names its reading scope; items outside it are refused; when no reliable answer exists, the result says so and why |
+| Y12 | Explanation: FACT and LIMITATION sentences from the result only, ending in the non-prediction text |
+| Y13 | Isolation (CE8; AT11): `engine/convergence` imports only `engine.evidence` and the standard library |
+| Y14 | A new gate, **AH_convergence_result**, with refusals and single-check controls; a WP-C3 mutation audit with no survivor; all certifiers, drift, C2 to C4, pytest with no skip; CI 4/4. Gates A to AG are byte-identical (AT16) |
 
 ---
 
