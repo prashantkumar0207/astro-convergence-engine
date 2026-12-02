@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | INDEX ONLY - navigation aid, not evidence. See "What this file is" below. |
-| Version | 9.89.0 |
+| Version | 9.90.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-02 (ADR-0146: WP-C3 authorized; design frozen before coding.) |
+| Last updated | 2026-12-02 (WP-C3 implemented: the CONVERGENCE exit checkpoint.) |
 | Review cadence | Regenerate at the start of a session if stale; not load-bearing if it isn't. |
 
 # AI handoff: current state index
@@ -68,6 +68,20 @@ python scripts/check_adr_numbering.py             # highest issued ADR number
 - `CLAUDE.md` and `.claude/rules/*.md` - operating rules for an AI collaborator in this repository.
 
 ## Task handoff log (Claude -> ChatGPT, most recent first)
+
+### 2026-12-02 - CONVERGENCE WP-C3 and the CONVERGENCE exit packet (`ADR-0146` s4)
+
+- **`engine/convergence/`:**
+  - `claims.py`: a pinned claim publication of five synthetic claims; genuine claims only when owner-approved, none in V1;
+  - `result.py`: `converge()`, with scope refusal, mode exclusion, compatibility, per-polarity WP-C2 figures, disagreement
+    capability, the V1 vocabulary (strong refused), the certainty qualifier, BTR absent and the s5 identity;
+  - `explanation.py`: FACT and LIMITATION sentences from the result only.
+- **Evidence (`63d1106`):**
+  - gate AH: 13 refusals, 17 legitimate cases, 7 controls; gates A to AG unchanged;
+  - mutation audit: 28 of 28 caught;
+  - all certifiers, drift and C2 to C4; pytest 2,489 passed, 0 skipped; CI `46882732763`.
+- **Exit packet:** Y1 to Y14, CE1 to CE15 and the mandatory adversarial cases, mapped in `ADR-0146` s4.
+- **Not done:** merge, real data, prediction, confidence, genuine claims; the phase exit is the owner's.
 
 ### 2026-12-02 - `ADR-0146`: WP-C2 closed; WP-C3 authorized, design and Y1 to Y14 frozen before coding
 
