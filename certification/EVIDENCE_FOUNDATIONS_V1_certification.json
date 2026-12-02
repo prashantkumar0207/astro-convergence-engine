@@ -1693,6 +1693,58 @@
    "exercises": [
     "convergence.independence_computation"
    ]
+  },
+  "AH_convergence_result": {
+   "classification": "negative_control",
+   "refusals_verified": 13,
+   "legitimate_reads_preserved": 17,
+   "controls_rejected": 7,
+   "refused": [
+    "a claim bound to another content hash, under its own pin",
+    "a claim on an unpublished rule version, under its own pin",
+    "a correlation input to a result",
+    "a genuine rule's claim not approved by the owner, under its own pin",
+    "a proposition outside the closed vocabulary",
+    "a result read from something other than an evidence store",
+    "a result with no evidence",
+    "an altered claim publication",
+    "an unlisted proposition, under its own pin",
+    "items of another chart than the reading scope",
+    "items of another entity than the reading scope",
+    "strong convergence (I = 2) in V1",
+    "two claims on one rule version, under its own pin"
+   ],
+   "preserved": [
+    "Y10: identical inputs (in any order) give the identical result and identity; a changed cut, proposition, input set or mode gives a different identity, and so does a changed claim-publication pin alone",
+    "Y12: each explanation is FACT and LIMITATION sentences from the result, states the invalidating set as invalidation of recorded support, and ends in the non-prediction text",
+    "Y2, Y3: an item claiming another proposition is listed as not compared, and a genuine item is excluded from a synthetic analysis, each with its reason",
+    "Y2: a claim with qualifiers other than the proposition's is not compared",
+    "Y2: a dated item on a claimed rule is not compared (V1 compares untimed natal propositions only) and changes no figure",
+    "Y3, Y11: a genuine analysis reads no synthetic item, lists every one as excluded, lists the genuine item as unclaimed, and says that no reliable answer can be established, and why",
+    "Y5: each side carries N, the bound pair (I 1 <= S 1), the cut, the minimal invalidating set, the pair classes and the flag",
+    "Y5: the chart cut gives each side's figures at that cut: S 1, every unit holding the entity's shared origin, and a single-dependency minimal invalidating set",
+    "Y6: 'could have disagreed' only when each system has an opposite rule and the units are separated; otherwise 'not established' with its reason, or 'not applicable' with no pair",
+    "Y7: insufficient evidence when fewer than two systems contribute",
+    "Y7: moderate convergence when one polarity has two systems and I < 2",
+    "Y8: the recorded birth-data certainty qualifies the result without changing its label or figures; BTR is absent",
+    "Y9: every result decomposes into units, items, systems, rules and invalidating dependencies, and has no confidence, prediction or performance field",
+    "conflict: on the mixed chart, the positive (RUL 1, RUL 11) and negative (RUL 3 reading-b, RUL 12) sides are each their own items' WP-C2 figures, reported side by side and never netted",
+    "engine/convergence (claims, result, explanation) imports only engine.evidence and the standard library",
+    "the pinned claim publication holds the five synthetic claims frozen by ADR-0146 s2, each read only for its published rule's content hash; no genuine claim is approved",
+    "the same evidence read for proposition-b compares only the item claiming it"
+   ],
+   "controls": [
+    "a genuine analysis reads synthetic items without mode_exclusion",
+    "an unapproved genuine claim loads without require_approved",
+    "an unbound claim loads without require_bound",
+    "an unlisted proposition loads without require_vocabulary",
+    "items of another entity are read without require_scope",
+    "strong convergence is labelled without require_not_strong",
+    "the altered publication loads under its own pin, so the pin is what refuses it"
+   ],
+   "exercises": [
+    "convergence.result"
+   ]
   }
  },
  "explicit_non_claims": [
@@ -1750,7 +1802,7 @@
    "residual_limitation": "coordinated edits to every repository-held trust record cannot be cryptographically prevented by an in-repository trust anchor; only upstream provenance would anchor this, and it is out of M1 scope"
   },
   "anti_fitting": {
-   "modules_scanned": 238,
+   "modules_scanned": 241,
    "findings": [],
    "justified_exceptions": [
     "Frozen holdout declarations and oracle imports are permitted only outside engine/; all scanned sources remain subject to suspicious-identifier detection."
@@ -4035,6 +4087,123 @@
      "disposition": "GATED",
      "exercised_by": [
       "AG_independence_computation"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "convergence.result",
+   "members": [
+    {
+     "callable": "engine.convergence.claims.require_vocabulary",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AH_convergence_result"
+     ]
+    },
+    {
+     "callable": "engine.convergence.claims.require_bound",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AH_convergence_result"
+     ]
+    },
+    {
+     "callable": "engine.convergence.claims.require_approved",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AH_convergence_result"
+     ]
+    },
+    {
+     "callable": "engine.convergence.claims.load_claims",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AH_convergence_result"
+     ]
+    },
+    {
+     "callable": "engine.convergence.claims.claims",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AH_convergence_result"
+     ]
+    },
+    {
+     "callable": "engine.convergence.claims.claim_of",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AH_convergence_result"
+     ]
+    },
+    {
+     "callable": "engine.convergence.result.require_scope",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AH_convergence_result"
+     ]
+    },
+    {
+     "callable": "engine.convergence.result.require_not_strong",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AH_convergence_result"
+     ]
+    },
+    {
+     "callable": "engine.convergence.result.mode_exclusion",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AH_convergence_result"
+     ]
+    },
+    {
+     "callable": "engine.convergence.result.label_of",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AH_convergence_result"
+     ]
+    },
+    {
+     "callable": "engine.convergence.result.disagreement_answers",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AH_convergence_result"
+     ]
+    },
+    {
+     "callable": "engine.convergence.result.result_record",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AH_convergence_result"
+     ]
+    },
+    {
+     "callable": "engine.convergence.result.converge",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AH_convergence_result"
+     ]
+    },
+    {
+     "callable": "engine.convergence.explanation.render",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AH_convergence_result"
      ]
     }
    ]

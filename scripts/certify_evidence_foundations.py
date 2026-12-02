@@ -7080,6 +7080,445 @@ def gate_ag_independence_computation():
             "random_battery": battery}
 
 
+import engine.convergence.claims as convergence_claims  # noqa: E402
+import engine.convergence.explanation as convergence_explanation  # noqa: E402
+import engine.convergence.result as convergence_result  # noqa: E402
+
+#: The fixture rules gate AH projects, by (RUL number, version, variant): RUL 1 and RUL 3 (Parashari) and RUL 11 and RUL 12
+#: (KP) are synthetic and carry claims; RUL 13 version 2 is genuine (ADR-0139 s14) and carries none.
+AH_RULES = ((1, 1, "base"), (3, 1, "reading-a"), (3, 1, "reading-b"), (11, 1, "base"), (12, 1, "base"),
+            (13, 2, "kp-reader-iv"))
+#: A chart on which RUL 1 fires and the KP fixture reading is PROMISED (RUL 11 fires, RUL 12 does not); synthetic.
+AH_PROMISED = "1990-02-09T18:20:00"
+#: Words a result's own sentences never use: the explanation's two fixed limitation texts state their absence.
+AH_FORBIDDEN = re.compile(r"confiden|predict|probab|likel|score|accura|perform|percent|%", re.IGNORECASE)
+AH_PROPOSITION = "synthetic.proposition-a"
+
+
+def ah_store(path: Path) -> EvidenceStore:
+    store = EvidenceStore(path, natal_verifier=natal.verify_natal_item, kp_verifier=kp_natal.verify_kp_item)
+    for number, version, variant in AH_RULES:
+        rule = RuleId.from_number(number)
+        store.register_rule(rule_registry.for_evidence(rule, version, variant).rule_version(rule, version, variant))
+    return store
+
+
+def ah_project(store, owner, at=None) -> dict:
+    """Every fired record of the AH rules on the owner's chart, projected: {(number, version, variant): EvidenceId}."""
+
+    at = ChartReference(1, "natal") if at is None else at
+    chart = natal.kernel_chart(natal.entity_chart(store, owner, at))
+    found = {}
+    for number in (1, 3):
+        for record in interpretation.apply_rule(chart, RuleId.from_number(number), 1).records:
+            if record.fired:
+                found[(number, 1, record.variant)] = natal.project(store, record, chart, owner, at)
+    kp_value = kp_natal.kernel_chart(kp_natal.entity_chart(store, owner, at))
+    for number, version, apply in ((11, 1, kp_application.apply_kp_rule), (12, 1, kp_application.apply_kp_rule),
+                                   (13, 2, kp_application.apply_kp_verified)):
+        for record in apply(kp_value, RuleId.from_number(number), version).records:
+            if record.fired:
+                found[(number, version, record.variant)] = kp_natal.project_kp(store, record, kp_value, owner, at)
+    return found
+
+
+def ah_shape(figures) -> tuple:
+    """A side's figures without its entity-specific names: two entities' identical charts have the same shape."""
+
+    return (figures.cut, figures.items, figures.units, figures.separation, figures.independence,
+            len(figures.invalidating_set), figures.pair_classes, figures.unknown_in_packing,
+            figures.independence_unestablished)
+
+
+def ah_publication(folder: Path, name: str, change) -> tuple:
+    """A forged claim publication: the pinned one, changed by `change`, written with its own hash."""
+
+    data = json.loads(convergence_claims.CLAIM_PUBLICATION_PATH.read_bytes())
+    change(data)
+    raw = json.dumps(data, indent=1, sort_keys=True).encode("utf-8")
+    path = folder / name
+    path.write_bytes(raw)
+    return path, hashlib.sha256(raw).hexdigest()
+
+
+def gate_ah_convergence_result():
+    """CONVERGENCE WP-C3 (ADR-0146): claims from a pinned publication, bound by rule identity and content hash, genuine ones
+    only when owner-approved (none in V1); the result over checked reads, refusing items outside its reading scope,
+    excluding the other mode and listing every item not compared; each polarity computed alone; disagreement capability per
+    pair; the V1 vocabulary with strong convergence refused; the certainty qualifier; BTR absent; a deterministic identity;
+    the explanation from the result only. Each refusing check, weakened alone, admits what it refuses (Y1 to Y14)."""
+
+    refused, controls, preserved = {}, {}, {}
+    Refusal = (convergence_result.ConvergenceError, convergence_claims.ClaimError, independence.IndependenceError,
+               StoreError, ValueError)
+    Cut, Mode, Label = independence.Cut, convergence_result.Mode, convergence_result.Label
+
+    def refuses(label, action, reason):
+        try:
+            action()
+        except Refusal as exc:
+            if reason not in str(exc):
+                fail(f"Gate AH: {label} was refused for another reason: {exc}")
+            refused[label] = True
+            return
+        fail(f"Gate AH: not refused: {label}")
+
+    def weakened(label, owner, name, replacement, action):
+        original = getattr(owner, name)
+        setattr(owner, name, replacement)
+        try:
+            outcome = action()
+        except Refusal as exc:
+            fail(f"Gate AH control {label!r} still refused, so the weakened check is not the one that refuses: {exc}")
+        finally:
+            setattr(owner, name, original)
+        if not outcome:
+            fail(f"Gate AH control {label!r} did not admit the violation")
+        controls[label] = True
+
+    # ---- Y13: isolation
+    allowed = ("engine.evidence", "engine.convergence")
+    for path in sorted((ROOT / "engine" / "convergence").glob("*.py")):
+        imports = ad_imports(path.relative_to(ROOT).as_posix())
+        if any(name.startswith("engine.") and not name.startswith(allowed) for name in imports):
+            fail(f"Gate AH: {path.name} imports outside engine.evidence: {sorted(imports)}")
+    preserved["engine/convergence (claims, result, explanation) imports only engine.evidence and the standard library"] = True
+
+    # ---- Y1: the pinned claim publication
+    published = convergence_claims.load_claims()
+    raw = convergence_claims.CLAIM_PUBLICATION_PATH.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != convergence_claims.CLAIM_PUBLICATION_SHA256 or len(published) != 5 or \
+            convergence_claims.OWNER_APPROVED_GENUINE != frozenset() or any(
+                rule_registry.for_evidence(entry.rule, entry.version, entry.variant).lookup(
+                    entry.rule, entry.version, entry.variant).synthetic is not True for entry in published.values()):
+        fail("Gate AH: the claim publication is not the pinned five synthetic claims, with no genuine claim approved")
+    if {(key[0].number, key[1], key[2]): entry.claim.proposition for key, entry in published.items()} != {
+            (1, 1, "base"): AH_PROPOSITION, (3, 1, "reading-b"): AH_PROPOSITION, (11, 1, "base"): AH_PROPOSITION,
+            (12, 1, "base"): AH_PROPOSITION, (3, 1, "reading-a"): "synthetic.proposition-b"}:
+        fail("Gate AH: the published claims are not the five frozen by ADR-0146 s2")
+    bound_entry = published[(RuleId.from_number(1), 1, "base")]
+    if convergence_claims.claim_of(RuleId.from_number(1), 1, "base", bound_entry.content_hash) != bound_entry.claim or \
+            convergence_claims.claim_of(RuleId.from_number(1), 1, "base", "0" * 64) is not None or \
+            convergence_claims.claim_of(RuleId.from_number(2), 1, "base", bound_entry.content_hash) is not None:
+        fail("Gate AH: a claim is read for another content hash or an unclaimed rule")
+    preserved["the pinned claim publication holds the five synthetic claims frozen by ADR-0146 s2, each read only for its "
+              "published rule's content hash; no genuine claim is approved"] = True
+
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as folder_name:
+        folder = Path(folder_name)
+        altered = folder / "altered.json"
+        altered.write_bytes(raw + b"\n")
+        refuses("an altered claim publication", lambda: convergence_claims.load_claims(altered),
+                "do not match the pinned hash")
+        if len(convergence_claims.load_claims(altered, hashlib.sha256(raw + b"\n").hexdigest())) != 5:
+            fail("Gate AH: the altered publication is not refused by its pin alone")
+        controls["the altered publication loads under its own pin, so the pin is what refuses it"] = True
+
+        def unlisted(data):
+            data["claims"][0]["proposition"] = "synthetic.proposition-z"
+
+        def unbound(data):
+            data["claims"][0]["content_hash"] = "0" * 64
+
+        def unpublished(data):
+            data["claims"][0]["version"] = 9
+
+        def duplicate(data):
+            data["claims"].append(dict(data["claims"][0]))
+
+        genuine_rule = rule_registry.for_evidence(RuleId.from_number(13), 2, "kp-reader-iv").lookup(
+            RuleId.from_number(13), 2, "kp-reader-iv")
+
+        def genuine(data):
+            data["claims"].append({**data["claims"][3], "rule": 13, "version": 2, "variant": "kp-reader-iv",
+                                   "content_hash": genuine_rule.content_hash})
+
+        forged = {name: ah_publication(folder, f"{name}.json", change) for name, change in (
+            ("unlisted", unlisted), ("unbound", unbound), ("unpublished", unpublished), ("duplicate", duplicate),
+            ("genuine", genuine))}
+        refuses("an unlisted proposition, under its own pin", lambda: convergence_claims.load_claims(*forged["unlisted"]),
+                "closed V1 vocabulary")
+        refuses("a claim bound to another content hash, under its own pin",
+                lambda: convergence_claims.load_claims(*forged["unbound"]), "another content hash")
+        refuses("a claim on an unpublished rule version, under its own pin",
+                lambda: convergence_claims.load_claims(*forged["unpublished"]), "names a published rule version")
+        refuses("two claims on one rule version, under its own pin",
+                lambda: convergence_claims.load_claims(*forged["duplicate"]), "carries one claim")
+        refuses("a genuine rule's claim not approved by the owner, under its own pin",
+                lambda: convergence_claims.load_claims(*forged["genuine"]), "needs the owner's approval")
+        weakened("an unlisted proposition loads without require_vocabulary", convergence_claims, "require_vocabulary",
+                 lambda claim: None, lambda: len(convergence_claims.load_claims(*forged["unlisted"])) == 5)
+        weakened("an unbound claim loads without require_bound", convergence_claims, "require_bound",
+                 lambda entry: rule_registry.for_evidence(entry.rule, entry.version, entry.variant).lookup(
+                     entry.rule, entry.version, entry.variant),
+                 lambda: len(convergence_claims.load_claims(*forged["unbound"])) == 5)
+        weakened("an unapproved genuine claim loads without require_approved", convergence_claims, "require_approved",
+                 lambda entry, rule: None, lambda: len(convergence_claims.load_claims(*forged["genuine"])) == 6)
+
+        # ---- the store-backed analyses
+        store = ah_store(folder / "evidence.sqlite")
+        at = ChartReference(1, "natal")
+        owner = store.entities.persist(_z_person(_z_chart("natal", Z_FIRING)))
+        ids = ah_project(store, owner)
+        if sorted(ids) != sorted(AH_RULES):
+            fail(f"Gate AH: on the mixed fixture chart, not every AH rule fired: {sorted(ids)}")
+        all_ids = tuple(ids.values())
+        positive_ids = {ids[(1, 1, "base")], ids[(11, 1, "base")]}
+        negative_ids = {ids[(3, 1, "reading-b")], ids[(12, 1, "base")]}
+        conflict = convergence_result.converge(store, all_ids, owner, "natal", AH_PROPOSITION, Cut.FACTOR, Mode.SYNTHETIC)
+
+        # Y4, Y5: conflict, each side computed alone and never netted
+        sides = {"positive": (conflict.support, positive_ids), "negative": (conflict.opposition, negative_ids)}
+        for polarity, (side, expected) in sides.items():
+            alone = independence.compute(convergence_dependencies.support_units(store, tuple(sorted(
+                expected, key=lambda value: value.value)), Cut.FACTOR), Cut.FACTOR)
+            if side is None or side.polarity != polarity or side.figures != alone or \
+                    {EvidenceId(member) for unit in side.units for member in unit.members} != expected or \
+                    {unit.system for unit in side.units} != {"kp", "parashari"}:
+                fail(f"Gate AH: the {polarity} side is not its own items' WP-C2 figures: {side}")
+        if conflict.label != Label.CONFLICT.value or conflict.mode != "synthetic" or \
+                not conflict.answer.startswith("Both polarities are supported"):
+            fail(f"Gate AH: a mixed chart is not a conflict reported on both sides: {conflict.label}")
+        preserved["conflict: on the mixed chart, the positive (RUL 1, RUL 11) and negative (RUL 3 reading-b, RUL 12) sides "
+                  "are each their own items' WP-C2 figures, reported side by side and never netted"] = True
+        figures = conflict.support.figures
+        if (figures.items, figures.units, figures.separation, figures.independence, figures.cut) != (2, 2, 1, 1, Cut.FACTOR) or \
+                not figures.invalidating_set or dict(figures.pair_classes)["shared"] != 1 or \
+                figures.independence_unestablished:
+            fail(f"Gate AH: the support side's figures are not N 2, S 1, I 1, a shared pair: {figures}")
+        preserved["Y5: each side carries N, the bound pair (I 1 <= S 1), the cut, the minimal invalidating set, the pair "
+                  "classes and the flag"] = True
+
+        # Y2, Y3: exclusions, each listed with its reason
+        excluded = dict(conflict.excluded)
+        if excluded != {ids[(3, 1, "reading-a")].value: "not compared: its claim is 'synthetic.proposition-b', not "
+                                                         "'synthetic.proposition-a'",
+                        ids[(13, 2, "kp-reader-iv")].value: "a genuine item is excluded from a synthetic analysis"}:
+            fail(f"Gate AH: the synthetic analysis does not list the incompatible and genuine items: {excluded}")
+        preserved["Y2, Y3: an item claiming another proposition is listed as not compared, and a genuine item is excluded "
+                  "from a synthetic analysis, each with its reason"] = True
+        projected = store.load(ids[(1, 1, "base")])
+        window = TimingContext(kind=TimingKind.WINDOW, label="a synthetic window", start="2010-01-01", end="2011-01-01")
+        dated_id = store.persist(dataclasses.replace(projected, timing=window, provenance=PROVENANCE))
+        with_dated = convergence_result.converge(store, all_ids + (dated_id,), owner, "natal", AH_PROPOSITION, Cut.FACTOR,
+                                                 Mode.SYNTHETIC)
+        if dict(with_dated.excluded).get(dated_id.value) != "not compared: V1 compares compatible untimed natal " \
+                "propositions only" or with_dated.support.figures != conflict.support.figures:
+            fail("Gate AH: a dated item on a claimed rule is compared, or changes the figures")
+        preserved["Y2: a dated item on a claimed rule is not compared (V1 compares untimed natal propositions only) and "
+                  "changes no figure"] = True
+        original_claims = convergence_claims.claims
+
+        def qualified():
+            found = dict(original_claims())
+            key = (RuleId.from_number(11), 1, "base")
+            found[key] = dataclasses.replace(found[key], claim=dataclasses.replace(
+                found[key].claim, qualifiers=("a synthetic qualifier",)))
+            return found
+
+        convergence_claims.claims = qualified
+        try:
+            narrowed = convergence_result.converge(store, all_ids, owner, "natal", AH_PROPOSITION, Cut.FACTOR,
+                                                   Mode.SYNTHETIC)
+        finally:
+            convergence_claims.claims = original_claims
+        if dict(narrowed.excluded).get(ids[(11, 1, "base")].value) != "not compared: V1 compares compatible untimed natal " \
+                "propositions only" or {unit.system for unit in narrowed.support.units} != {"parashari"}:
+            fail("Gate AH: a claim with other qualifiers is compared")
+        preserved["Y2: a claim with qualifiers other than the proposition's is not compared"] = True
+        genuine_result = convergence_result.converge(store, all_ids, owner, "natal", AH_PROPOSITION, Cut.FACTOR,
+                                                     Mode.GENUINE)
+        synthetic_reasons = {value for value, reason in genuine_result.excluded
+                             if reason == "a synthetic item is excluded from a genuine analysis"}
+        if genuine_result.mode != "genuine" or genuine_result.label != Label.INSUFFICIENT.value or \
+                (genuine_result.support, genuine_result.opposition) != (None, None) or \
+                synthetic_reasons != {value.value for key, value in ids.items() if key[0] != 13} or \
+                dict(genuine_result.excluded).get(ids[(13, 2, "kp-reader-iv")].value) != \
+                "not compared: its rule version carries no owner-approved claim" or \
+                not genuine_result.answer.startswith("No reliable answer can be established: no compatible claimed evidence"):
+            fail(f"Gate AH: a genuine analysis reads a synthetic item, or does not say why no answer: {genuine_result}")
+        preserved["Y3, Y11: a genuine analysis reads no synthetic item, lists every one as excluded, lists the genuine item "
+                  "as unclaimed, and says that no reliable answer can be established, and why"] = True
+
+        # Y7: the vocabulary
+        parashari_only = convergence_result.converge(store, (ids[(1, 1, "base")],), owner, "natal", AH_PROPOSITION,
+                                                     Cut.FACTOR, Mode.SYNTHETIC)
+        if parashari_only.label != Label.INSUFFICIENT.value or parashari_only.answer != \
+                "No reliable answer can be established: fewer than two systems contribute.":
+            fail("Gate AH: one system's support is not insufficient evidence")
+        preserved["Y7: insufficient evidence when fewer than two systems contribute"] = True
+        promised_owner = store.entities.persist(_z_person(_z_chart("natal", AH_PROMISED)))
+        promised = ah_project(store, promised_owner)
+        moderate = convergence_result.converge(store, tuple(promised.values()), promised_owner, "natal", AH_PROPOSITION,
+                                               Cut.FACTOR, Mode.SYNTHETIC)
+        if moderate.label != Label.MODERATE.value or moderate.opposition is not None or \
+                {unit.system for unit in moderate.support.units} != {"kp", "parashari"} or \
+                moderate.support.figures.independence != 1:
+            fail(f"Gate AH: a promised chart with Parashari support is not moderate convergence: {moderate.label}")
+        preserved["Y7: moderate convergence when one polarity has two systems and I < 2"] = True
+        strong_units = [ag_unit("A", {"a"}, "kp", "origin-1"), ag_unit("B", {"b"}, "parashari", "origin-2")]
+        strong = convergence_result.Side("positive", independence.compute(strong_units, Cut.FACTOR), tuple(
+            convergence_result.SideUnit(unit.unit, unit.members, unit.system, ("RUL-hand",), True) for unit in strong_units))
+        refuses("strong convergence (I = 2) in V1", lambda: convergence_result.label_of(strong, None),
+                "strong convergence (I >= 2) is not issued in V1")
+        weakened("strong convergence is labelled without require_not_strong", convergence_result, "require_not_strong",
+                 lambda figures: None, lambda: convergence_result.label_of(strong, None) is Label.MODERATE)
+
+        # Y5: both cuts; Y10: identity
+        chart_cut = convergence_result.converge(store, all_ids, owner, "natal", AH_PROPOSITION, Cut.CHART, Mode.SYNTHETIC)
+        shared_origin = convergence_dependencies.shared_origin_dependency(projected)
+        chart_units = convergence_dependencies.support_units(store, tuple(sorted(positive_ids, key=lambda value: value.value)),
+                                                             Cut.CHART)
+        if chart_cut.label != Label.CONFLICT.value or chart_cut.support.figures.cut is not Cut.CHART or \
+                chart_cut.cut != "chart" or len(chart_cut.support.figures.invalidating_set) != 1 or \
+                chart_cut.support.figures.separation != 1 or \
+                any(shared_origin not in unit.dependencies for unit in chart_units):
+            fail(f"Gate AH: the chart cut is not computed, or its units do not share the entity's origin: {chart_cut}")
+        preserved["Y5: the chart cut gives each side's figures at that cut: S 1, every unit holding the entity's shared "
+                  "origin, and a single-dependency minimal invalidating set"] = True
+        again = convergence_result.converge(store, tuple(reversed(all_ids)), owner, "natal", AH_PROPOSITION, Cut.FACTOR,
+                                            Mode.SYNTHETIC)
+        other_proposition = convergence_result.converge(store, all_ids, owner, "natal", "synthetic.proposition-b",
+                                                        Cut.FACTOR, Mode.SYNTHETIC)
+        fewer = convergence_result.converge(store, all_ids[:-1], owner, "natal", AH_PROPOSITION, Cut.FACTOR, Mode.SYNTHETIC)
+        identities = {conflict.identity, chart_cut.identity, other_proposition.identity, fewer.identity,
+                      with_dated.identity, genuine_result.identity}
+        pinned_claims = convergence_claims.CLAIM_PUBLICATION_SHA256
+        convergence_claims.CLAIM_PUBLICATION_SHA256 = "0" * 64
+        try:
+            repinned = convergence_result.converge(store, all_ids, owner, "natal", AH_PROPOSITION, Cut.FACTOR,
+                                                   Mode.SYNTHETIC)
+        finally:
+            convergence_claims.CLAIM_PUBLICATION_SHA256 = pinned_claims
+        same_record = {**convergence_result.result_record(repinned), "identity": conflict.identity}
+        if again != conflict or len(identities) != 6 or not re.fullmatch(r"[0-9a-f]{64}", conflict.identity) or \
+                same_record != convergence_result.result_record(conflict) or repinned.identity == conflict.identity:
+            fail("Gate AH: identical inputs do not give the identical result, or a changed cut, proposition, input, mode or "
+                 "publication pin does not change the identity")
+        preserved["Y10: identical inputs (in any order) give the identical result and identity; a changed cut, proposition, "
+                  "input set or mode gives a different identity, and so does a changed claim-publication pin alone"] = True
+        if other_proposition.label != Label.INSUFFICIENT.value or [unit.members for unit in other_proposition.support.units] \
+                != [(ids[(3, 1, "reading-a")].value,)]:
+            fail("Gate AH: proposition-b does not read only its own claim")
+        preserved["the same evidence read for proposition-b compares only the item claiming it"] = True
+
+        # Y8: uncertainty
+        uncertain_owner = store.entities.persist(_z_person(dataclasses.replace(
+            _z_chart("natal", Z_FIRING), origin_certainty=OriginCertainty.UNCERTAIN)))
+        uncertain_ids = ah_project(store, uncertain_owner)
+        uncertain = convergence_result.converge(store, tuple(uncertain_ids.values()), uncertain_owner, "natal",
+                                                AH_PROPOSITION, Cut.FACTOR, Mode.SYNTHETIC)
+        if conflict.birth_data_certainty != ((1, "reported"),) or uncertain.birth_data_certainty != ((1, "uncertain"),) or \
+                (uncertain.label, ah_shape(uncertain.support.figures), ah_shape(uncertain.opposition.figures)) != \
+                (conflict.label, ah_shape(conflict.support.figures), ah_shape(conflict.opposition.figures)) or \
+                {conflict.btr, uncertain.btr} != {"absent"}:
+            fail("Gate AH: the birth-data certainty is not an orthogonal qualifier, or BTR is not absent")
+        preserved["Y8: the recorded birth-data certainty qualifies the result without changing its label or figures; BTR "
+                  "is absent"] = True
+
+        # Y9: decomposability
+        record = convergence_result.result_record(conflict)
+        names = set(record) | {key for side in ("support", "opposition") for key in record[side]} | \
+            {key for side in ("support", "opposition") for key in record[side]["figures"]}
+        if any(AH_FORBIDDEN.search(name) for name in names):
+            fail(f"Gate AH: a result carries a confidence, prediction or performance field: {sorted(names)}")
+        for side in (conflict.support, conflict.opposition):
+            for unit in side.units:
+                members = [store.load(EvidenceId(member)) for member in unit.members]
+                if unit.rules != tuple(sorted({f"{item.rule.rule} v{item.rule.version} {item.rule.variant}"
+                                               for item in members})) or \
+                        {item.producing_system.value for item in members} != {unit.system}:
+                    fail(f"Gate AH: unit {unit.unit} does not decompose into its items, system and rules")
+            reachable = set().union(*(convergence_dependencies.item_dependencies(store, EvidenceId(member), Cut.FACTOR)
+                                      for unit in side.units for member in unit.members))
+            if not set(side.figures.invalidating_set) <= reachable:
+                fail("Gate AH: an invalidating dependency is not one of the side's recorded dependencies")
+        preserved["Y9: every result decomposes into units, items, systems, rules and invalidating dependencies, and has no "
+                  "confidence, prediction or performance field"] = True
+
+        # Y6: disagreement capability
+        pairs = [(pair.polarity, pair.answer, pair.reason) for pair in conflict.disagreement]
+        if pairs != [("positive", convergence_result.NOT_ESTABLISHED, "not separated at the cut"),
+                     ("negative", convergence_result.NOT_ESTABLISHED, "not separated at the cut")]:
+            fail(f"Gate AH: the conflict's disagreement capability is not 'not established' for each unseparated pair: {pairs}")
+        disjoint = [ag_unit("A", {"a"}, "kp"), ag_unit("B", {"b"}, "parashari")]
+        answers = {
+            "separated, both systems with an opposite rule": convergence_result.disagreement_answers(
+                "positive", disjoint, AH_PROPOSITION, Mode.SYNTHETIC),
+            "sharing a dependency": convergence_result.disagreement_answers(
+                "positive", [ag_unit("A", {"a"}, "kp"), ag_unit("B", {"a"}, "parashari")], AH_PROPOSITION, Mode.SYNTHETIC),
+            "provenance unavailable": convergence_result.disagreement_answers(
+                "positive", [ag_unit("A", None, "kp"), ag_unit("B", {"b"}, "parashari")], AH_PROPOSITION, Mode.SYNTHETIC),
+            "no opposite rule in this mode": convergence_result.disagreement_answers(
+                "positive", disjoint, AH_PROPOSITION, Mode.GENUINE),
+            "no opposite rule on proposition-b": convergence_result.disagreement_answers(
+                "positive", [ag_unit("A", {"a"}, "parashari"), ag_unit("B", {"b"}, "parashari")],
+                "synthetic.proposition-b", Mode.SYNTHETIC),
+            "one unit": convergence_result.disagreement_answers("positive", disjoint[:1], AH_PROPOSITION, Mode.SYNTHETIC),
+        }
+        expected_answers = {
+            "separated, both systems with an opposite rule": (convergence_result.CAN_DISAGREE, "each system has an opposite rule"),
+            "sharing a dependency": (convergence_result.NOT_ESTABLISHED, "not separated at the cut"),
+            "provenance unavailable": (convergence_result.NOT_ESTABLISHED, "factor provenance unavailable"),
+            "no opposite rule in this mode": (convergence_result.NOT_ESTABLISHED, "no rule of the opposite polarity"),
+            "no opposite rule on proposition-b": (convergence_result.NOT_ESTABLISHED, "no rule of the opposite polarity"),
+            "one unit": (convergence_result.NOT_APPLICABLE, "no comparable pair"),
+        }
+        for case, (answer, reason) in expected_answers.items():
+            if len(answers[case]) != 1 or answers[case][0].answer != answer or reason not in answers[case][0].reason:
+                fail(f"Gate AH: disagreement capability, {case}: {answers[case]}")
+        preserved["Y6: 'could have disagreed' only when each system has an opposite rule and the units are separated; "
+                  "otherwise 'not established' with its reason, or 'not applicable' with no pair"] = True
+
+        # Y12: the explanation
+        for result in (conflict, moderate, genuine_result, chart_cut):
+            lines = convergence_explanation.render(result)
+            own = [text for _layer, text in lines if text not in (convergence_explanation.STRUCTURAL_TEXT,
+                                                                  explanation_boundary.NON_PREDICTION_TEXT)]
+            if lines[-1] != (explanation_boundary.Layer.LIMITATION.value, explanation_boundary.NON_PREDICTION_TEXT) or \
+                    {layer for layer, _text in lines} - {"fact", "limitation"} or \
+                    any(AH_FORBIDDEN.search(text) for text in own) or result.identity not in lines[0][1] or \
+                    not any(result.answer in text for _layer, text in lines):
+                fail(f"Gate AH: the explanation of {result.label} is not FACT and LIMITATION sentences from the result, "
+                     f"ending in the non-prediction text")
+        if not any("It does not show the proposition false" in text for _layer, text in
+                   convergence_explanation.render(conflict)):
+            fail("Gate AH: the explanation states the invalidating set as the falsity of the proposition")
+        preserved["Y12: each explanation is FACT and LIMITATION sentences from the result, states the invalidating set as "
+                  "invalidation of recorded support, and ends in the non-prediction text"] = True
+
+        # ---- refusals: the result's inputs
+        other_owner = store.entities.persist(_z_person(_z_chart("natal", Z_SUBSTITUTE)))
+        refuses("items of another entity than the reading scope", lambda: convergence_result.converge(
+            store, all_ids, other_owner, "natal", AH_PROPOSITION, Cut.FACTOR, Mode.SYNTHETIC), "outside the reading scope")
+        refuses("items of another chart than the reading scope", lambda: convergence_result.converge(
+            store, all_ids, owner, "d9", AH_PROPOSITION, Cut.FACTOR, Mode.SYNTHETIC), "outside the reading scope")
+        refuses("a proposition outside the closed vocabulary", lambda: convergence_result.converge(
+            store, all_ids, owner, "natal", "synthetic.proposition-z", Cut.FACTOR, Mode.SYNTHETIC),
+            "not in the closed proposition vocabulary")
+        refuses("a correlation input to a result", lambda: convergence_result.converge(
+            store, all_ids, owner, "natal", AH_PROPOSITION, Cut.FACTOR, Mode.SYNTHETIC,
+            correlations=((ids[(1, 1, "base")].value, ids[(11, 1, "base")].value, 0.0),)), "correlation input is refused")
+        refuses("a result with no evidence", lambda: convergence_result.converge(
+            store, (), owner, "natal", AH_PROPOSITION, Cut.FACTOR, Mode.SYNTHETIC), "one or more evidence items")
+        refuses("a result read from something other than an evidence store", lambda: convergence_result.converge(
+            object(), all_ids, owner, "natal", AH_PROPOSITION, Cut.FACTOR, Mode.SYNTHETIC), "reads a store")
+
+        # ---- controls: each refusing or excluding check, weakened alone
+        weakened("items of another entity are read without require_scope", convergence_result, "require_scope",
+                 lambda items, entity, chart_label: None, lambda: convergence_result.converge(
+                     store, all_ids, other_owner, "natal", AH_PROPOSITION, Cut.FACTOR, Mode.SYNTHETIC).label ==
+                 Label.CONFLICT.value)
+        weakened("a genuine analysis reads synthetic items without mode_exclusion", convergence_result, "mode_exclusion",
+                 lambda version, mode: None, lambda: convergence_result.converge(
+                     store, all_ids, owner, "natal", AH_PROPOSITION, Cut.FACTOR, Mode.GENUINE).label ==
+                 Label.CONFLICT.value)
+        store.close()
+    return {"classification": "negative_control", "refusals_verified": len(refused),
+            "legitimate_reads_preserved": len(preserved), "controls_rejected": len(controls),
+            "refused": sorted(refused), "preserved": sorted(preserved), "controls": sorted(controls)}
+
+
 def main():
     tee = support.start_transcript()
     preconditions = support.preflight()
@@ -7117,6 +7556,7 @@ def main():
         "AE_kp_genuine_promise": gate_ae_kp_genuine_promise(),
         "AF_factor_dependencies": gate_af_factor_dependencies(),
         "AG_independence_computation": gate_ag_independence_computation(),
+        "AH_convergence_result": gate_ah_convergence_result(),
     }
     report = {
         "schema": "evidence_foundations_v1_certification",
