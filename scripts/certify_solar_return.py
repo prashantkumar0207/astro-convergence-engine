@@ -231,10 +231,10 @@ class TextAlias(str):
     """Equal to its text, and not text by type."""
 
 
-def place_binding(birth, base_years, refused, identities):
+def place_binding(birth, base_years, identities):
     """A changed place is refused while the identity is kept, whether or not it gives the identical snapshot (s10.2)."""
 
-    known, colliding, changed_places = 0, 0, 0
+    known, colliding, changed_places, premises = 0, 0, 0, 0
     for place in KNOWN_PLACES + tuple(random_places()):
         parent = parent_at(birth, place)
         item = solar_return(parent, base_years, 0.0, "reported")
@@ -264,10 +264,10 @@ def place_binding(birth, base_years, refused, identities):
                          ((0.0, 0.0), (-0.0, 0.0)), ((0.0, 0.0), (0.0, -0.0))):
         if not production._same(parent_at(birth, place).snapshot, parent_at(birth, other).snapshot):
             fail(f"gate A: the known collision of {place} and {other} is no collision; the premise changed")
-        refused.append(f"known collision {place} {other}")
+        premises += 1
     if colliding <= known or colliding < 100:
         fail(f"gate A: only {colliding} colliding one-step changes; the identity check is not exercised")
-    return changed_places
+    return changed_places, premises
 
 
 def gate_a_convention_and_parent():
@@ -346,7 +346,7 @@ def gate_a_convention_and_parent():
                   "solar_return": ("parent", "completed_years", "half_width_seconds", "origin_certainty")}:
         fail(f"gate A: the public functions are not the ratified ones: {public}")
     expect_refused("issuing from a snapshot", "finite float", lambda: natal_parent(parent.snapshot, *PLACE), refused)
-    changed_places = place_binding(birth, 30, refused, identities)
+    changed_places, known_collisions = place_binding(birth, 30, identities)
     if call(parent) != base or run(birth, 30, 600.0) != base:
         fail("gate A: the unchanged parent is not accepted with the same result")
     for other in (run(birth, 31, 600.0), run(birth, 30, 0.0), run(birth, 30, 600.0, "documented")):
@@ -358,7 +358,7 @@ def gate_a_convention_and_parent():
         fail("gate A: the origin certainties are not H0's")
     return {"parent_changes_refused": len(refused), "typed_aliases_refused": len(aliases),
             "resealed_changes_refused": len(coherent), "one_step_places_refused": changed_places,
-            "identity_decides_at_least": 100, "known_place_collisions": 4, "distinct_issuance_accepted": True,
+            "identity_decides_at_least": 100, "known_place_collisions": known_collisions, "distinct_issuance_accepted": True,
             "distinct_identities": len(identities), "kp_parent_refused": True,
             "profile": base.provenance.profile_name}
 

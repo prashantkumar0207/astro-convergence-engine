@@ -1,7 +1,7 @@
 ============================================================
 SOLAR_RETURN_V1 CERTIFICATION
 ============================================================
-parent            : 218 changes refused; 1214 one-step places refused
+parent            : 214 changes refused; 1214 one-step places refused
 events            : 48 returns; swetest worst 0.0 arcsec
 IAE 2027          : ingresses 3.56 s of 61.0; birth-to-return 14.02 s of 31.0
 Meeus VSOP87      : 16.9 s of 63.0
