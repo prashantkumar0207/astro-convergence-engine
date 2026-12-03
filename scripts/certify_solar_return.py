@@ -583,6 +583,18 @@ def gate_j_non_invasiveness():
     if result.returncode != 0 or "ALL INDEPENDENT TRANSIT CASES PASSED" not in result.stdout:
         fail("gate J: the TRANSIT_V1 validator does not pass")
     source = (ROOT / "engine" / "transits" / "solar_return.py").read_text(encoding="utf-8")
+    import engine.transits.events as legacy
+
+    real_returns = legacy.returns
+
+    def unreachable(*_a, **_k):
+        raise AssertionError("the legacy returns() was called")
+
+    legacy.returns = unreachable
+    try:
+        run(swe.julday(1990, 5, 17, 6.25), 30, 600.0)
+    finally:
+        legacy.returns = real_returns
     if "engine.transits.events" in source or "solar_return_references" in source:
         fail("gate J: the module reaches the legacy returns() or the reference data")
     return {"files_identical_to_main": len(FROZEN_BLOBS), "transit_validator": "PASS", "legacy_returns_not_called": True}

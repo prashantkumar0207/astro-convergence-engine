@@ -113,6 +113,59 @@ def test_returns_outside_the_domain_are_refused_not_clipped():
         solar_return(astronomy_snapshot(birth, *PLACE), *PLACE, 10, 43200.0, "reported")
 
 
+def test_the_frozen_constants_of_the_design():
+    assert (module.PROFILE, module.DOMAIN_START_JD, module.DOMAIN_END_JD) == (PARASHARI_LAHIRI, 2415020.5, 2488434.5)
+    assert (module.DOMAIN_START_JD, module.DOMAIN_END_JD) == (swe.julday(1900, 1, 1, 0.0), swe.julday(2101, 1, 1, 0.0))
+    assert (module.MIN_COMPLETED_YEARS, module.MAX_COMPLETED_YEARS, module.MAX_HALF_WIDTH_SECONDS) == (1, 120, 43200.0)
+    assert (module.SIDEREAL_YEAR_DAYS, module.WINDOW_HALF_DAYS, module.BRACKET_LIMIT_DEG) == (365.256363004, 5.0, 10.0)
+    assert module.ORIGIN_CERTAINTIES == tuple(item.value for item in OriginCertainty)
+
+
+@pytest.mark.parametrize("julian_day, admitted", [
+    (2415020.5, True), (2488434.5, True),
+    (math.nextafter(2415020.5, 0.0), False), (math.nextafter(2488434.5, math.inf), False)])
+def test_the_domain_is_closed(julian_day, admitted):
+    if admitted:
+        assert module._in_domain("an instant", julian_day) == julian_day
+    else:
+        with pytest.raises(SolarReturnError, match="outside the certified domain"):
+            module._in_domain("an instant", julian_day)
+
+
+@pytest.mark.parametrize("ends", [
+    (0.0, 1.0, 1.0, 1.0), (-1.0, 0.0, 1.0, 1.0), (1.0, -1.0, 1.0, 1.0), (-10.0, 1.0, 1.0, 1.0), (-1.0, 10.0, 1.0, 1.0),
+    (-1.0, 1.0, 0.0, 1.0), (-1.0, 1.0, 1.0, -1.0), (math.nan, 1.0, 1.0, 1.0), (-1.0, 1.0, math.nan, 1.0)])
+def test_the_bracket_is_strict(ends):
+    module._require_bracket(-9.9, 9.9, 1e-9, 1e-9)
+    with pytest.raises(SolarReturnError, match="not strictly bracketed"):
+        module._require_bracket(*ends)
+
+
+def test_a_sun_that_is_not_direct_at_a_window_end_is_refused(monkeypatch):
+    real = module.sidereal_planet_position
+    monkeypatch.setattr(module, "sidereal_planet_position", lambda *args, **kwargs: dataclasses.replace(
+        real(*args, **kwargs), speed_longitude=-1.0))
+    with pytest.raises(SolarReturnError, match="not strictly bracketed"):
+        module._solve(BIRTH, PARENT.sidereal_planets["Sun"].longitude, 5)
+
+
+@pytest.mark.parametrize("changes", [
+    {"body": "Moon"}, {"kind": "longitude"}, {"direction": -1}, {"direction": 0}, {"target_longitude": 1.0}])
+def test_an_event_that_is_not_the_direct_return_is_refused(changes):
+    target = PARENT.sidereal_planets["Sun"].longitude
+    centre = BIRTH + 5 * module.SIDEREAL_YEAR_DAYS
+    window = (centre - module.WINDOW_HALF_DAYS, centre + module.WINDOW_HALF_DAYS)
+    (event,) = find_crossings("Sun", target, *window, PARASHARI_LAHIRI, kind="return")
+    assert module._require_event((event,), target, *window) is event
+    with pytest.raises(SolarReturnError, match="not a direct return"):
+        module._require_event((dataclasses.replace(event, **changes),), target, *window)
+
+
+def test_the_wrap_is_half_open_at_minus_180():
+    assert [module._wrap(value) for value in (0.0, 180.0, -180.0, 190.0, -190.0, 359.0)] == [
+        0.0, 180.0, 180.0, -170.0, 170.0, -1.0]
+
+
 def test_the_references_are_twice_transcribed_and_reproduce_the_books_example():
     assert references.EARTH_L == independent.SECOND_SERIES
     assert abs(references.earth_longitude(2448908.5) + 43.63484796) <= 1e-8
