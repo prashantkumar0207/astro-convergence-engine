@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | **ACCEPTED (`ADR-0062`) - canonical, machine-checkable current-state record.** Regenerate/refresh on every meaningful implementation task, same discipline as `reports/AI_HANDOFF_CURRENT.md`. |
-| Version | 7.92.0 |
+| Version | 7.93.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-03 (**`ADR-0146` s6: the CE4/V6 HOLD remediated; the CONVERGENCE exit checkpoint.**) |
+| Last updated | 2026-12-03 (**`ADR-0147`: WP-C3 closed; CONVERGENCE V1 exited; the PR #76 merge authorized.**) |
 | Review cadence | Refresh at the start of a session if stale; not load-bearing if it isn't. |
 
 # ACE execution state
@@ -42,23 +42,23 @@ independently is in these fields plus the pointers they name.
 
 | Field | Value |
 |---|---|
-| `CURRENT_PHASE` | **CONVERGENCE entered for its authorized work packages** (`ADR-0142`: H8 ratified, the independence design approved, the cut and the unknown-relationship policy decided). INTERPRETATION exited (`ADR-0138`). Synthetic-only and structural-only. |
-| `CURRENT_MILESTONE` | CONVERGENCE: WP-C1, WP-C2 and WP-C3 implemented and certified; exit HOLD H1 to H3 closed by the CEO; CE4/V6 remediated (`ADR-0146` s6); at the CEO's CONVERGENCE exit checkpoint. The phase exit is the owner's. |
-| `CURRENT_AUTHORIZED_TASK` | None beyond the delivered exit packet. Not authorized: merge, real data, prediction, confidence, genuine claims. |
-| `TASK_OWNER` | CHATGPT (the CONVERGENCE exit checkpoint), then USER (the phase exit; the PR #76 merge). |
-| `STATUS` | Two certified analytical systems (Parashari; KP, `ADR-0139`, merged at `057cb62`). CONVERGENCE WP-C1 closed at `220a51a`; WP-C2 closed at `ad06398`; WP-C3 implemented, at the exit checkpoint (not closed). PR #76 is unmerged. |
-| `LAST_COMPLETED_ACTION` | The CE4/V6 HOLD remediated (`ADR-0146` s6) at `2b5e683`: gate AH (38, 25, 11); mutation audits 52 of 52 and 17 of 17; pytest 2,504 passed; CI 47087755094. |
-| `LAST_COMMIT` (main) | `057cb6275dcc2312cb90ca96c262bb77e988668c` (PR #75 merge; parents `c469d39` and `db73985`). |
+| `CURRENT_PHASE` | **CONVERGENCE V1 exited** (`ADR-0147`, at `ccffd70`), synthetic-only and structural-only. No later phase is entered. INTERPRETATION exited (`ADR-0138`). |
+| `CURRENT_MILESTONE` | CONVERGENCE V1 closure: WP-C1, WP-C2 and WP-C3 closed; the PR #76 merge authorized (`ADR-0147` s2). |
+| `CURRENT_AUTHORIZED_TASK` | The PR #76 merge, its post-merge verification and the pointer reconciliation (`ADR-0147` s2). Not authorized: next-phase implementation, real data, new genuine claims, prediction, confidence. |
+| `TASK_OWNER` | CLAUDE (the merge and its verification), then USER (the next authorization). |
+| `STATUS` | Two certified analytical systems (Parashari; KP, `ADR-0139`). CONVERGENCE V1 exited at `ccffd70`: WP-C1 closed at `220a51a`, WP-C2 at `ad06398`, WP-C3 at `ccffd70`. Whether PR #76 is merged: read live from Git, until the `ADR-0147` addendum. |
+| `LAST_COMPLETED_ACTION` | The owner's ratification of WP-C3 closure and the CONVERGENCE V1 exit recorded (`ADR-0147`). |
+| `LAST_COMMIT` (main) | `057cb6275dcc2312cb90ca96c262bb77e988668c` (PR #75 merge) before the PR #76 merge; the merge SHA follows in the `ADR-0147` addendum. |
 | `LAST_COMMIT` (convergence-architecture) | PR #76's branch, from `main` `057cb62`; check its head live (this update's record names it). |
-| `LAST_CI_RUN` | `47087755094` at `2b5e683` (PR #76, the CE4/V6 remediation): success on all four jobs. The record commit's own run is on PR #76. |
-| `LAST_CEO_DECISION` | At `cdd6a63`: H1 to H3 closed; HOLD on CE4/V6 only (PR #76 comment `7374169953`). |
-| `NEXT_AUTHORIZED_ACTION` | The CEO's re-audit of CE4/V6 at the CONVERGENCE exit checkpoint. Then the owner's phase-exit and merge decisions. |
-| `WAITING_FOR` | CHATGPT: the CE4/V6 re-audit. USER: the phase exit and the PR #76 merge. |
-| `BLOCKER` | None; the phase exit and the merge need the checkpoint and the owner. |
-| `CEO_APPROVAL_REQUIRED` | The CONVERGENCE exit (`ADR-0146` s4 to s6). |
-| `CLAUDE_ACTION_REQUIRED` | None until the re-audit's outcome. |
-| `CHATGPT_ACTION_REQUIRED` | The CE4/V6 re-audit (`ADR-0146` s6; gate AH). |
-| `USER_ACTION_REQUIRED` | The phase exit and the PR #76 merge decision, after the re-audit. |
+| `LAST_CI_RUN` | `47091708003` at `ccffd70` (PR #76, the ratified head): success on all four jobs. The ratification commit's run and the post-merge run follow in the `ADR-0147` addendum. |
+| `LAST_CEO_DECISION` | PASS on WP-C3 and the CONVERGENCE V1 exit at `ccffd70` (PR #76 comment `7376964938`). |
+| `NEXT_AUTHORIZED_ACTION` | The PR #76 merge and its verification (`ADR-0147` s2). Nothing after it is authorized. |
+| `WAITING_FOR` | CLAUDE: the merge verification. Then USER: the next authorization. |
+| `BLOCKER` | None. |
+| `CEO_APPROVAL_REQUIRED` | None for the authorized merge. |
+| `CLAUDE_ACTION_REQUIRED` | The PR #76 merge, post-merge verification and pointer reconciliation. |
+| `CHATGPT_ACTION_REQUIRED` | Independent check of the merge and its CI. |
+| `USER_ACTION_REQUIRED` | The next authorization, after closure. |
 | `HANDOFF_REQUIRED` | None beyond this file and the latest entry in `reports/AI_HANDOFF_CURRENT.md`. |
 
 ## How to independently verify every field above
@@ -79,6 +79,7 @@ exactly as `reports/AI_HANDOFF_CURRENT.md` already requires of itself.
 
 | Version | Date | Change |
 |---|---|---|
+| 7.93.0 | 2026-12-03 | **`ADR-0147`: WP-C3 closed; CONVERGENCE V1 exited; the PR #76 merge authorized.** |
 | 7.92.0 | 2026-12-03 | **`ADR-0146` s6: the CE4/V6 HOLD remediated.** `STATUS`, `LAST_CI_RUN` and the other current-status fields reconciled. |
 | 7.91.0 | 2026-12-03 | **`ADR-0146` s5: the CONVERGENCE exit HOLD remediated.** Current-status fields reconciled. |
 | 7.90.0 | 2026-12-02 | **`ADR-0146` s4: WP-C3 implemented (gate AH); the CONVERGENCE exit checkpoint.** Current-status fields reconciled. |
