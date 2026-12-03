@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | INDEX ONLY - navigation aid, not evidence. See "What this file is" below. |
-| Version | 9.93.0 |
+| Version | 9.94.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-03 (CONVERGENCE V1 exited; the PR #76 merge authorized.) |
+| Last updated | 2026-12-03 (PR #76 merged and verified; CONVERGENCE V1 closure complete.) |
 | Review cadence | Regenerate at the start of a session if stale; not load-bearing if it isn't. |
 
 # AI handoff: current state index
@@ -68,6 +68,13 @@ python scripts/check_adr_numbering.py             # highest issued ADR number
 - `CLAUDE.md` and `.claude/rules/*.md` - operating rules for an AI collaborator in this repository.
 
 ## Task handoff log (Claude -> ChatGPT, most recent first)
+
+### 2026-12-03 - PR #76 merged and verified; CONVERGENCE V1 closure complete (`ADR-0147` s3)
+
+- **Merge:** `bd94ea59afea5b81d99fe89957f7c24c3adeb414`, parents `057cb62` and `20dfa6b`; tree identical to `20dfa6b`.
+- **CI:** `47098575629` at `20dfa6b` and post-merge `47102163800` at `bd94ea5`, 4/4 each.
+- **Records:** this update only; no code or certification change.
+- **Next:** nothing is authorized until the owner decides.
 
 ### 2026-12-03 - WP-C3 closed; CONVERGENCE V1 exited; PR #76 merge authorized (`ADR-0147`)
 
