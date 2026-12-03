@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | INDEX ONLY - navigation aid, not evidence. See "What this file is" below. |
-| Version | 9.91.0 |
+| Version | 9.92.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-03 (The CONVERGENCE exit HOLD remediated: the exit checkpoint again.) |
+| Last updated | 2026-12-03 (The CE4/V6 HOLD remediated: the CONVERGENCE exit checkpoint.) |
 | Review cadence | Regenerate at the start of a session if stale; not load-bearing if it isn't. |
 
 # AI handoff: current state index
@@ -68,6 +68,17 @@ python scripts/check_adr_numbering.py             # highest issued ADR number
 - `CLAUDE.md` and `.claude/rules/*.md` - operating rules for an AI collaborator in this repository.
 
 ## Task handoff log (Claude -> ChatGPT, most recent first)
+
+### 2026-12-03 - CE4/V6 HOLD (comment `7374169953`) remediated (`ADR-0146` s6)
+
+- **Correction:** `independence.require_structural` accepts only the empty tuple. Nothing else in certified calculation code changed.
+- **Gate AH (38, 25, 11):** 7 direct-compute refusals, the default success, and the direct guard control in place of the populated
+  outer-guard control; the all-excluded outer control retained.
+- **Evidence (`2b5e683`):** A to AG unchanged; mutation audits 52 of 52 (WP-C3) and 17 of 17 (WP-C2); pytest 2,504 passed, 0 skipped;
+  CI `47087755094`, 4/4.
+- **Reconciled:** the state's `STATUS` and `LAST_CI_RUN`; the backlog's `compute` item closed. The label question and the factor-cut
+  revision semantics stay nonblocking.
+- **Not done:** merge, phase exit, new rules, real data, prediction, confidence.
 
 ### 2026-12-03 - CONVERGENCE exit HOLD (comment `7371037402`) remediated (`ADR-0146` s5)
 

@@ -115,10 +115,9 @@
   - The chart cut is resolved (s7: the entity's shared origin, S = 1).
   - The factor cut may remain revision-specific (the CEO's direction). Whether revisions should share underlying factors is
     for a later work package.
-- [ ] **CONVERGENCE: a bare falsy correlation input at `compute`** (`ADR-0146` s5).
-  - `independence.require_structural` tests truth, so `0.0`, `None` or an empty container passes `compute` and is ignored. It
-    can raise no figure, and `converge` refuses it at its entry.
-  - Tightening WP-C2's own check is for a later work package.
+- [x] **CONVERGENCE: a bare falsy correlation input at `compute`** (`ADR-0146` s5; resolved by s6).
+  - `independence.require_structural` tested truth, so `0.0`, `None` or an empty container passed `compute` and was ignored.
+  - It now accepts only the empty tuple (the CEO's directive, comment `7374169953`; gate AH).
 - [ ] **CONVERGENCE: the label and factor-incomplete units** (`ADR-0146` s5).
   - The frozen label rule counts the systems that contribute units. A legacy factor-incomplete unit never raises S or I (CE15),
     but it does count as its system's unit, so moderate convergence can rest on one. The result reports the unit as unavailable.
