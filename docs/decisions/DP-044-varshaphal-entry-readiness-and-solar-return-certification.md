@@ -3,8 +3,8 @@ Document status header - keep current on every edit.
 -->
 | Field | Value |
 |---|---|
-| Status | PROPOSED. Presents options and labelled recommendations; decides nothing and authorizes nothing. |
-| Version | 1.0.0 |
+| Status | OWNER APPROVAL RECORDED in `ADR-0148` (O1 to O6, with the CEO conditions). The proposal text is retained as history; where it differs from `ADR-0148` s3 to s7 (window, tolerances, gates), that entry governs. |
+| Version | 1.0.1 |
 | Owner | Project Owner (`ADR-0051` D4) |
 | Last updated | 2026-12-03 |
 | Review cadence | On each owner or CEO decision taken on it |
