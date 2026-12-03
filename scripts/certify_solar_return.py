@@ -6,6 +6,8 @@ references' own statements before any engine output was compared. Synthetic only
 """
 
 import dataclasses
+import hashlib
+import inspect
 import json
 import math
 import shutil
@@ -32,7 +34,7 @@ from engine.astronomy.sidereal_planets import sidereal_planet_position  # noqa: 
 from engine.evidence.entity import OriginCertainty  # noqa: E402
 from engine.transits import solar_return as production  # noqa: E402
 from engine.transits.crossing import RESIDUAL_BOUND_ARCSEC, find_crossings  # noqa: E402
-from engine.transits.solar_return import SolarReturnError, parent_identity, solar_return  # noqa: E402
+from engine.transits.solar_return import NatalParent, SolarReturnError, natal_parent, solar_return  # noqa: E402
 
 # ADR-0148 s5, frozen.
 E1A_BOUND_SECONDS = 61.0
@@ -75,12 +77,47 @@ def fail(message):
     sys.exit(3)
 
 
-def parent_at(julian_day, profile=PARASHARI_LAHIRI):
-    return astronomy_snapshot(julian_day, *PLACE, profile)
+def parent_at(julian_day, place=PLACE):
+    return natal_parent(julian_day, *place)
 
 
 def run(birth, years, half=0.0, certainty="reported"):
-    return solar_return(parent_at(birth), *PLACE, years, half, certainty)
+    return solar_return(parent_at(birth), years, half, certainty)
+
+
+def resealed(parent):
+    """The same content with an identity computed for it: coherent, whatever the content is."""
+
+    return dataclasses.replace(parent, identity=production._identity(
+        parent.snapshot, parent.natal_latitude, parent.natal_longitude))
+
+
+def with_snapshot(parent, **changes):
+    return dataclasses.replace(parent, snapshot=dataclasses.replace(parent.snapshot, **changes))
+
+
+#: Known-answer places (CEO H1): the latitude one step up gives the identical snapshot at the first two, and either
+#: coordinate does at the third.
+KNOWN_PLACES = ((10.0, 77.2), (20.0, 77.2), (0.0, 0.0))
+RANDOM_PLACES = 300
+
+
+def random_places():
+    for index in range(RANDOM_PLACES):
+        digest = hashlib.sha256(f"{references.HOLDOUT_SEED}:place:{index}".encode()).digest()
+        yield (-60.0 + 120.0 * int.from_bytes(digest[:8], "big") / 2 ** 64,
+               -180.0 + 360.0 * int.from_bytes(digest[8:16], "big") / 2 ** 64)
+
+
+def one_step_changes(latitude, longitude):
+    for value in (math.nextafter(latitude, math.inf), math.nextafter(latitude, -math.inf)):
+        yield (value, longitude)
+    for value in (math.nextafter(longitude, math.inf), math.nextafter(longitude, -math.inf)):
+        yield (latitude, value)
+    if latitude == 0.0:
+        yield (-latitude, longitude)
+    if longitude == 0.0:
+        yield (latitude, -longitude)
 
 
 def holdout():
@@ -194,54 +231,134 @@ class TextAlias(str):
     """Equal to its text, and not text by type."""
 
 
+def place_binding(birth, base_years, refused, identities):
+    """A changed place is refused while the identity is kept, whether or not it gives the identical snapshot (s10.2)."""
+
+    known, colliding, changed_places = 0, 0, 0
+    for place in KNOWN_PLACES + tuple(random_places()):
+        parent = parent_at(birth, place)
+        item = solar_return(parent, base_years, 0.0, "reported")
+        if place in KNOWN_PLACES and item.parent_identity != parent.identity:
+            fail("gate A: the result does not carry its parent's identity")
+        for other in one_step_changes(*place):
+            changed = dataclasses.replace(parent, natal_latitude=other[0], natal_longitude=other[1])
+            collides = production._same(parent.snapshot, astronomy_snapshot(birth, *other, PARASHARI_LAHIRI))
+            expect_refused(f"{place} at {other}", "parent's identity" if collides else "not that of its own instant",
+                           lambda: solar_return(changed, base_years, 0.0, "reported"), [])
+            changed_places += 1
+            colliding += collides
+            known += collides and place in KNOWN_PLACES
+            if not collides:
+                continue
+            # A coherent issuance for the neighbouring place is a distinct parent: accepted, with another identity.
+            issued = parent_at(birth, other)
+            if issued.identity == parent.identity or issued != resealed(changed):
+                fail("gate A: a distinct issuance shares an identity, or a coherent replacement differs from it")
+            found = solar_return(issued, base_years, 0.0, "reported")
+            if dataclasses.replace(found, parent_identity=item.parent_identity) != item or found == item:
+                fail("gate A: a distinct issuance changes more than the identity, or not the identity")
+            if place in KNOWN_PLACES:
+                identities.add(issued.identity)
+    for place, other in (((10.0, 77.2), (math.nextafter(10.0, math.inf), 77.2)),
+                         ((20.0, 77.2), (math.nextafter(20.0, math.inf), 77.2)),
+                         ((0.0, 0.0), (-0.0, 0.0)), ((0.0, 0.0), (0.0, -0.0))):
+        if not production._same(parent_at(birth, place).snapshot, parent_at(birth, other).snapshot):
+            fail(f"gate A: the known collision of {place} and {other} is no collision; the premise changed")
+        refused.append(f"known collision {place} {other}")
+    if colliding <= known or colliding < 100:
+        fail(f"gate A: only {colliding} colliding one-step changes; the identity check is not exercised")
+    return changed_places
+
+
 def gate_a_convention_and_parent():
     birth = swe.julday(1990, 5, 17, 6.25)
     parent = parent_at(birth)
     base = run(birth, 30, 600.0)
-    if base.provenance != profile_provenance(PARASHARI_LAHIRI) or base.provenance != parent.provenance:
+    if base.provenance != profile_provenance(PARASHARI_LAHIRI) or base.provenance != parent.snapshot.provenance:
         fail("gate A: the result's provenance is not the parent's")
-    identity = parent_identity(parent, *PLACE)
-    if base.parent_identity != identity:
+    if not production._same(parent.snapshot, astronomy_snapshot(birth, *PLACE, PARASHARI_LAHIRI)):
+        fail("gate A: the issuer did not compute the snapshot of the instant and place")
+    identity = parent.identity
+    if base.parent_identity != identity or resealed(parent) != parent:
         fail("gate A: the result does not carry the parent's identity")
-    refused, identities = [], {identity}
+
+    def call(value):
+        return solar_return(value, 30, 600.0, "reported")
+
+    refused, coherent, identities = [], [], {identity}
     for where, changed in leaf_variants(parent):
-        expect = "provenance" if where.startswith("parent.provenance") else "not the snapshot of its own instant"
-        expect_refused(where, expect, lambda: solar_return(changed, *PLACE, 30, 600.0, "reported"), refused)
-        identities.add(parent_identity(changed, *PLACE))
-    for where, place in (("latitude", (PLACE[0] + 1e-6, PLACE[1])), ("longitude", (PLACE[0], PLACE[1] + 1e-6))):
-        expect_refused(where, "not the snapshot", lambda: solar_return(parent, *place, 30, 600.0, "reported"), refused)
-        identities.add(parent_identity(parent, *place))
-    if len(identities) != len(refused) + 1:
+        expect = ("provenance" if where.startswith("parent.snapshot.provenance") else
+                  "parent's identity" if where == "parent.identity" else "not that of its own instant")
+        expect_refused(where, expect, lambda: call(changed), refused)
+        if where == "parent.identity":
+            continue
+        identities.add(resealed(changed).identity)
+        if not where.startswith("parent.natal_"):  # a changed place resealed is a distinct parent: place_binding()
+            expect_refused(where, expect, lambda: call(resealed(changed)), coherent)
+    if len(identities) != len(refused):
         fail("gate A: two different parents share an identity")
     aliases = []
     for where, changed in typed_aliases(parent):
+        expect_refused(where, "", lambda: call(changed), aliases)
+        if type(changed) is not NatalParent or where == "parent.identity as a text subclass":
+            continue
         try:
-            solar_return(changed, *PLACE, 30, 600.0, "reported")
-        except SolarReturnError:
-            aliases.append(where)
-        else:
-            fail(f"gate A: not refused: {where}")
-        try:
-            alias_identity = parent_identity(changed, *PLACE)
+            sealed = resealed(changed)
         except SolarReturnError:
             continue
-        if alias_identity in identities:
+        expect_refused(where, "", lambda: call(sealed), coherent)
+        if sealed.identity in identities:
             fail(f"gate A: {where} shares an identity")
-        identities.add(alias_identity)
-    if "parent.provenance.ayanamsa_mode as a boolean" not in aliases:
+        identities.add(sealed.identity)
+    if "parent.snapshot.provenance.ayanamsa_mode as a boolean" not in aliases:
         fail("gate A: the boolean ayanamsa mode was not among the aliases")
-    whole = astronomy_snapshot(int(birth), *PLACE, PARASHARI_LAHIRI)
-    expect_refused("an integer birth", "finite float", lambda: solar_return(whole, *PLACE, 30, 600.0, "reported"), aliases)
-    if solar_return(parent, *PLACE, 30, 600.0, "reported") != base or run(birth, 30, 600.0) != base:
+    whole = parent_at(birth, (28, 77))
+    if whole != parent_at(birth, (28.0, 77.0)) or type(whole.natal_latitude) is not float:
+        fail("gate A: an integer place is not normalized at issuance")
+    for label, changes in (("an integer latitude in a parent", {"natal_latitude": 28}),
+                           ("an integer longitude in a parent", {"natal_longitude": 77})):
+        expect_refused(label, "finite float", lambda: call(dataclasses.replace(whole, **changes)), aliases)
+        expect_refused(label, "finite float", lambda: call(resealed(dataclasses.replace(whole, **changes))), coherent)
+    day = dataclasses.replace(parent, snapshot=astronomy_snapshot(int(birth), *PLACE, PARASHARI_LAHIRI))
+    expect_refused("an integer birth", "finite float", lambda: call(resealed(day)), aliases)
+
+    class Derived(NatalParent):
+        """A NatalParent by inheritance, not by type."""
+
+    for label, message, value in (
+            ("a bare snapshot", "must be a NatalParent", parent.snapshot),
+            ("a subclass of NatalParent", "must be a NatalParent",
+             Derived(parent.snapshot, parent.natal_latitude, parent.natal_longitude, parent.identity)),
+            ("a tuple of the fields", "must be a NatalParent", (parent.snapshot, *PLACE, parent.identity)),
+            ("a parent of a parent", "must be an AstronomySnapshot", dataclasses.replace(parent, snapshot=parent)),
+            ("no identity", "parent's identity", dataclasses.replace(parent, identity=None)),
+            ("an empty identity", "parent's identity", dataclasses.replace(parent, identity="")),
+            ("an upper-case identity", "parent's identity", dataclasses.replace(parent, identity=identity.upper())),
+            ("another instant's identity", "parent's identity",
+             dataclasses.replace(parent, identity=parent_at(birth + 1.0).identity)),
+            ("another place's identity", "parent's identity",
+             dataclasses.replace(parent, identity=parent_at(birth, (28.0, 77.0)).identity))):
+        expect_refused(label, message, lambda: call(value), refused)
+    # No public path binds a place to a snapshot that already exists.
+    public = {name: tuple(inspect.signature(value).parameters) for name, value in vars(production).items()
+              if inspect.isfunction(value) and value.__module__ == production.__name__ and not name.startswith("_")}
+    if public != {"natal_parent": ("julian_day", "natal_latitude", "natal_longitude"),
+                  "solar_return": ("parent", "completed_years", "half_width_seconds", "origin_certainty")}:
+        fail(f"gate A: the public functions are not the ratified ones: {public}")
+    expect_refused("issuing from a snapshot", "finite float", lambda: natal_parent(parent.snapshot, *PLACE), refused)
+    changed_places = place_binding(birth, 30, refused, identities)
+    if call(parent) != base or run(birth, 30, 600.0) != base:
         fail("gate A: the unchanged parent is not accepted with the same result")
     for other in (run(birth, 31, 600.0), run(birth, 30, 0.0), run(birth, 30, 600.0, "documented")):
         if other.parent_identity != identity:
             fail("gate A: the parent's identity depends on something that is not the parent")
-    kp = parent_at(birth, KP_KRISHNAMURTI)
-    expect_refused("a KP parent", "provenance", lambda: solar_return(kp, *PLACE, 30, 0.0, "reported"), [])
+    kp = dataclasses.replace(parent, snapshot=astronomy_snapshot(birth, *PLACE, KP_KRISHNAMURTI))
+    expect_refused("a KP parent", "provenance", lambda: call(resealed(kp)), [])
     if sorted(production.ORIGIN_CERTAINTIES) != sorted(member.value for member in OriginCertainty):
         fail("gate A: the origin certainties are not H0's")
     return {"parent_changes_refused": len(refused), "typed_aliases_refused": len(aliases),
+            "resealed_changes_refused": len(coherent), "one_step_places_refused": changed_places,
+            "identity_decides_at_least": 100, "known_place_collisions": 4, "distinct_issuance_accepted": True,
             "distinct_identities": len(identities), "kp_parent_refused": True,
             "profile": base.provenance.profile_name}
 
@@ -538,24 +655,36 @@ def gate_i_refusals_and_controls():
     birth = swe.julday(1975, 9, 3, 11.0)
     parent = parent_at(birth)
 
-    def call(parent=parent, latitude=PLACE[0], longitude=PLACE[1], years=20, half=60.0, certainty="reported"):
-        return solar_return(parent, latitude, longitude, years, half, certainty)
+    def call(parent=parent, years=20, half=60.0, certainty="reported"):
+        return solar_return(parent, years, half, certainty)
 
     first = call()
     for label, message, arguments in (
-            ("a dictionary parent", "AstronomySnapshot", {"parent": {"julian_day": birth}}),
-            ("no parent", "AstronomySnapshot", {"parent": None}),
-            ("a bare longitude", "AstronomySnapshot", {"parent": 133.0}),
-            ("a parent without provenance", "provenance", {"parent": dataclasses.replace(parent, provenance=None)}),
-            ("a NaN birth", "Julian Day", {"parent": dataclasses.replace(parent, julian_day=math.nan)}),
-            ("an infinite birth", "Julian Day", {"parent": dataclasses.replace(parent, julian_day=math.inf)}),
-            ("a boolean birth", "Julian Day", {"parent": dataclasses.replace(parent, julian_day=True)}),
-            ("another instant's parent", "not the snapshot", {"parent": dataclasses.replace(parent, julian_day=birth + 1.0)}),
-            ("a NaN latitude", "natal_latitude", {"latitude": math.nan}),
-            ("a boolean longitude", "natal_longitude", {"longitude": True}),
-            ("a text latitude", "natal_latitude", {"latitude": "28.6"}),
-            ("a latitude out of range", "natal place", {"latitude": 90.5}),
-            ("a longitude out of range", "natal place", {"longitude": -180.5}),
+            ("issuing for a NaN birth", "Julian Day", (math.nan, *PLACE)),
+            ("issuing for an infinite birth", "Julian Day", (math.inf, *PLACE)),
+            ("issuing for a boolean birth", "Julian Day", (True, *PLACE)),
+            ("issuing for an integer birth", "Julian Day", (int(birth), *PLACE)),
+            ("issuing before the domain", "the birth", (math.nextafter(production.DOMAIN_START_JD, 0.0), *PLACE)),
+            ("issuing for a NaN latitude", "natal_latitude", (birth, math.nan, PLACE[1])),
+            ("issuing for a boolean longitude", "natal_longitude", (birth, PLACE[0], True)),
+            ("issuing for a text latitude", "natal_latitude", (birth, "28.6", PLACE[1])),
+            ("issuing for a latitude out of range", "natal place", (birth, 90.5, PLACE[1])),
+            ("issuing for a longitude out of range", "natal place", (birth, PLACE[0], -180.5))):
+        expect_refused(label, message, lambda: natal_parent(*arguments), refused)
+    for label, message, arguments in (
+            ("a dictionary parent", "NatalParent", {"parent": {"julian_day": birth}}),
+            ("no parent", "NatalParent", {"parent": None}),
+            ("a bare longitude", "NatalParent", {"parent": 133.0}),
+            ("a parent without provenance", "provenance", {"parent": with_snapshot(parent, provenance=None)}),
+            ("a NaN birth", "Julian Day", {"parent": with_snapshot(parent, julian_day=math.nan)}),
+            ("an infinite birth", "Julian Day", {"parent": with_snapshot(parent, julian_day=math.inf)}),
+            ("a boolean birth", "Julian Day", {"parent": with_snapshot(parent, julian_day=True)}),
+            ("another instant's parent", "own instant", {"parent": with_snapshot(parent, julian_day=birth + 1.0)}),
+            ("a NaN latitude", "natal_latitude", {"parent": dataclasses.replace(parent, natal_latitude=math.nan)}),
+            ("a boolean longitude", "natal_longitude", {"parent": dataclasses.replace(parent, natal_longitude=True)}),
+            ("a text latitude", "natal_latitude", {"parent": dataclasses.replace(parent, natal_latitude="28.6")}),
+            ("a latitude out of range", "natal place", {"parent": dataclasses.replace(parent, natal_latitude=90.5)}),
+            ("a longitude out of range", "natal place", {"parent": dataclasses.replace(parent, natal_longitude=-180.5)}),
             ("a fractional year", "completed_years", {"years": 20.0}),
             ("a boolean year", "completed_years", {"years": True}),
             ("a negative year", "completed_years", {"years": -1}),
@@ -568,7 +697,7 @@ def gate_i_refusals_and_controls():
             ("no certainty", "origin_certainty", {"certainty": None})):
         expect_refused(label, message, lambda: call(**arguments), refused)
 
-    event = production._solve(birth, parent.sidereal_planets["Sun"].longitude, 20)
+    event = production._solve(birth, parent.snapshot.sidereal_planets["Sun"].longitude, 20)
     forged = (
         ("no event", "0 events", ()),
         ("two events", "2 events", (event, event)),
@@ -633,14 +762,20 @@ def gate_i_refusals_and_controls():
         with swap("_natal_interval", lambda jd, _half: (jd + 0.1, jd + 0.2)):
             return call()
 
-    expect_refused("another place's parent", "not the snapshot", lambda: call(latitude=PLACE[0] + 1.0), refused)
+    elsewhere = dataclasses.replace(parent, natal_latitude=PLACE[0] + 1.0)
+    ten = parent_at(birth, (10.0, 77.2))
+    neighbour = dataclasses.replace(ten, natal_latitude=math.nextafter(10.0, math.inf))
+    expect_refused("another place's parent", "own instant", lambda: call(elsewhere), refused)
+    expect_refused("a neighbouring place with the identity kept", "parent's identity", lambda: call(neighbour), refused)
     expect_refused("an unbracketed event", "not strictly bracketed", off_target, refused)
     admits("the bracket", "_require_bracket", lambda *_a: None, off_target)
     admits("the window", "_require_event", lambda events, *_a: events[0], outside_window)
-    admits("the parent check", "_verified_parent", lambda snapshot, *_a: snapshot,
-           lambda: call(latitude=PLACE[0] + 1.0))
-    admits("the typed comparison", "_same", lambda left, right: left == right, lambda: call(parent=dataclasses.replace(
-        parent, provenance=dataclasses.replace(parent.provenance, ayanamsa_mode=True))))
+    admits("the parent check", "_verified_parent", lambda value: value.snapshot, lambda: call(elsewhere))
+    admits("the identity check", "_require_identity", lambda *_a: None, lambda: call(neighbour))
+    admits("the place check", "_require_place", lambda *_a: None, lambda: call(resealed(dataclasses.replace(
+        parent_at(birth, (28.0, 77.0)), natal_latitude=28))))
+    admits("the typed comparison", "_same", lambda left, right: left == right, lambda: call(with_snapshot(
+        parent, provenance=dataclasses.replace(parent.snapshot.provenance, ayanamsa_mode=True))))
     admits("the finite check", "_finite", lambda _name, value: value, lambda: call(half=True))
     admits("the interval", "_require_enclosure", lambda *_a: None, shifted_interval)
     if production.find_crossings is not find_crossings or call() != first:
@@ -682,7 +817,8 @@ def main():
         "schema": "solar_return_v1_certification",
         "adr": "ADR-0148",
         "date": str(date.today()),
-        "scope": ("SOLAR_RETURN_V1 (engine/transits/solar_return.py): for a verified PARASHARI_LAHIRI natal snapshot, the "
+        "scope": ("SOLAR_RETURN_V1 (engine/transits/solar_return.py): for a verified natal parent (a PARASHARI_LAHIRI "
+                  "snapshot, the place it was computed from and their identity; ADR-0148 s10.2, s11), the "
                   "instant 1 to 120 completed sidereal years later at which the Sun's apparent geocentric sidereal "
                   "longitude equals its natal value, 1900 to 2100, with the return interval of the stated birth-time "
                   "half-width."),
@@ -701,8 +837,9 @@ def main():
         },
         "explicit_non_claims": [
             "certified support, not a production analytical input: no ratified entry serves it (ADR-0148 s8)",
-            "a natal snapshot does not carry its place: a place one binary64 step away can give the identical snapshot and is "
-            "then not refused; place binding (SR1) is not met until its amendment is ratified (ADR-0148 s10, CEO H1)",
+            "the parent's identity is integrity against an identity already held: it authenticates neither the issuer nor "
+            "where the birth happened, and a coherent replacement record is a distinct parent (ADR-0148 s11)",
+            "place binding (SR1, s10.2) is pending the CEO's PASS and the owner's ratification of the capability",
             "not the legacy returns(): its TRANSIT_V1 overclaim stays open, and DP-040 is not decided",
             "no Varsha Lagna, Muntha, Varshesh, Tajika aspect, Saham or Mudda dasha; VARSHAPHAL is not entered",
             "no KP, tropical, mean-ayanamsa or constant-year return; those are recorded variants",
@@ -721,7 +858,8 @@ def main():
     print("=" * 60)
     print("SOLAR_RETURN_V1 CERTIFICATION")
     print("=" * 60)
-    print(f"parent            : {gates['A_convention_and_parent']['parent_changes_refused']} changes refused")
+    print(f"parent            : {gates['A_convention_and_parent']['parent_changes_refused']} changes refused; "
+          f"{gates['A_convention_and_parent']['one_step_places_refused']} one-step places refused")
     print(f"events            : {gates['B_event']['returns']} returns; "
           f"swetest worst {gates['B_event']['swetest_worst_arcsec']} arcsec")
     print(f"IAE 2027          : ingresses {gates['C_iae_2027']['E1A_worst_seconds']} s of {E1A_BOUND_SECONDS}; "

@@ -14,16 +14,28 @@ from engine.astronomy.sidereal_planets import sidereal_planet_position
 from engine.evidence.entity import OriginCertainty
 from engine.transits import solar_return as module
 from engine.transits.crossing import find_crossings
-from engine.transits.solar_return import SolarReturnError, parent_identity, solar_return
+from engine.transits.solar_return import NatalParent, SolarReturnError, natal_parent, solar_return
 
 BIRTH = swe.julday(1982, 11, 3, 4.5)
 PLACE = (19.1, 72.9)
-PARENT = astronomy_snapshot(BIRTH, *PLACE)
+PARENT = natal_parent(BIRTH, *PLACE)
+SNAPSHOT = PARENT.snapshot
+
+
+def parent(snapshot=None, **changes):
+    """PARENT with a changed snapshot or field; its identity is kept unless changed."""
+
+    if snapshot is not None:
+        changes["snapshot"] = dataclasses.replace(SNAPSHOT, **snapshot)
+    return dataclasses.replace(PARENT, **changes)
+
+
+def sealed(value):
+    return dataclasses.replace(value, identity=module._identity(value.snapshot, value.natal_latitude, value.natal_longitude))
 
 
 def call(**changes):
-    arguments = {"parent": PARENT, "natal_latitude": PLACE[0], "natal_longitude": PLACE[1], "completed_years": 33,
-                 "half_width_seconds": 120.0, "origin_certainty": "reported", **changes}
+    arguments = {"parent": PARENT, "completed_years": 33, "half_width_seconds": 120.0, "origin_certainty": "reported", **changes}
     return solar_return(**arguments)
 
 
@@ -32,14 +44,14 @@ def test_the_return_is_the_independent_one_and_carries_its_inputs():
     assert abs(item.julian_day - independent.independent_return(BIRTH, 33)) <= independent.BOUND_DAYS
     assert item.residual_arcsec <= 1e-4
     assert (item.completed_years, item.varsha_number, item.half_width_seconds, item.origin_certainty) == (33, 34, 120.0, "reported")
-    assert item.natal_julian_day == BIRTH and item.natal_sun_longitude == PARENT.sidereal_planets["Sun"].longitude
+    assert item.natal_julian_day == BIRTH and item.natal_sun_longitude == SNAPSHOT.sidereal_planets["Sun"].longitude
     assert item.provenance == profile_provenance(PARASHARI_LAHIRI)
-    assert item.parent_identity == parent_identity(PARENT, *PLACE)
+    assert item.parent_identity == PARENT.identity == sealed(PARENT).identity
 
 
 @pytest.mark.parametrize("birth, years", references.holdout_cases()[:6])
 def test_the_return_is_within_the_frozen_meeus_bound(birth, years):
-    item = solar_return(astronomy_snapshot(birth, *PLACE), *PLACE, years, 0.0, "documented")
+    item = solar_return(natal_parent(birth, *PLACE), years, 0.0, "documented")
     expected = references.e2_return(birth + swe.deltat(birth), years) - swe.deltat(item.julian_day)
     assert abs(item.julian_day - expected) * 86400.0 <= 63.0
 
@@ -62,28 +74,30 @@ def test_sensitivity_is_a_ratio_of_speeds_and_not_one():
 
 
 @pytest.mark.parametrize("changes, message", [
-    ({"parent": None}, "AstronomySnapshot"),
-    ({"parent": 216.9}, "AstronomySnapshot"),
-    ({"parent": astronomy_snapshot(BIRTH, *PLACE, KP_KRISHNAMURTI)}, "provenance"),
-    ({"parent": dataclasses.replace(PARENT, provenance=None)}, "provenance"),
-    ({"parent": dataclasses.replace(PARENT, julian_day=math.nan)}, "finite"),
-    ({"parent": dataclasses.replace(PARENT, julian_day=math.nextafter(BIRTH, 0.0))}, "not the snapshot"),
-    ({"parent": dataclasses.replace(PARENT, julian_day=2415020.0)}, "domain"),
-    ({"parent": dataclasses.replace(PARENT, provenance=dataclasses.replace(
-        PARENT.provenance, ayanamsa_mode=True))}, "provenance"),
-    ({"parent": dataclasses.replace(PARENT, ayanamsa=dataclasses.replace(PARENT.ayanamsa, mode=True))}, "not the snapshot"),
-    ({"parent": dataclasses.replace(PARENT, ayanamsa=dataclasses.replace(
-        PARENT.ayanamsa, value=PARENT.ayanamsa.value.hex()))}, "not the snapshot"),
-    ({"parent": dataclasses.replace(PARENT, houses=dataclasses.asdict(PARENT.houses))}, "not the snapshot"),
-    ({"parent": dataclasses.replace(PARENT, houses=dataclasses.replace(
-        PARENT.houses, houses=list(PARENT.houses.houses)))}, "not the snapshot"),
-    ({"parent": dataclasses.replace(PARENT, sidereal_planets=tuple(PARENT.sidereal_planets.items()))}, "not the snapshot"),
-    ({"parent": dataclasses.replace(PARENT, sidereal_planets={**PARENT.sidereal_planets, 1: None})}, "no part of"),
-    ({"parent": dataclasses.replace(PARENT, houses={1.0, 2.0})}, "no part of"),
-    ({"parent": astronomy_snapshot(2448028, *PLACE)}, "finite float"),
-    ({"natal_latitude": PLACE[0] + 1e-6}, "not the snapshot"),
-    ({"natal_latitude": math.inf}, "finite"), ({"natal_latitude": 91.0}, "out of range"),
-    ({"natal_longitude": True}, "finite"), ({"natal_longitude": 181.0}, "out of range"),
+    ({"parent": None}, "NatalParent"), ({"parent": 216.9}, "NatalParent"), ({"parent": SNAPSHOT}, "NatalParent"),
+    ({"parent": (SNAPSHOT, *PLACE, PARENT.identity)}, "NatalParent"),
+    ({"parent": parent(snapshot={}, identity=None)}, "identity"), ({"parent": parent(identity="")}, "identity"),
+    ({"parent": parent(identity=PARENT.identity.upper())}, "identity"),
+    ({"parent": parent(identity=natal_parent(BIRTH + 1.0, *PLACE).identity)}, "identity"),
+    ({"parent": dataclasses.replace(PARENT, snapshot=PARENT)}, "AstronomySnapshot"),
+    ({"parent": dataclasses.replace(PARENT, snapshot=astronomy_snapshot(BIRTH, *PLACE, KP_KRISHNAMURTI))}, "provenance"),
+    ({"parent": parent({"provenance": None})}, "provenance"),
+    ({"parent": parent({"julian_day": math.nan})}, "finite"),
+    ({"parent": parent({"julian_day": math.nextafter(BIRTH, 0.0)})}, "own instant"),
+    ({"parent": parent({"julian_day": 2415020.0})}, "domain"),
+    ({"parent": parent({"provenance": dataclasses.replace(SNAPSHOT.provenance, ayanamsa_mode=True)})}, "provenance"),
+    ({"parent": parent({"ayanamsa": dataclasses.replace(SNAPSHOT.ayanamsa, mode=True)})}, "own instant"),
+    ({"parent": parent({"ayanamsa": dataclasses.replace(SNAPSHOT.ayanamsa, value=SNAPSHOT.ayanamsa.value.hex())})}, "own instant"),
+    ({"parent": parent({"houses": dataclasses.asdict(SNAPSHOT.houses)})}, "own instant"),
+    ({"parent": parent({"houses": dataclasses.replace(SNAPSHOT.houses, houses=list(SNAPSHOT.houses.houses))})}, "own instant"),
+    ({"parent": parent({"sidereal_planets": tuple(SNAPSHOT.sidereal_planets.items())})}, "own instant"),
+    ({"parent": parent({"sidereal_planets": {**SNAPSHOT.sidereal_planets, 1: None}})}, "no part of"),
+    ({"parent": parent({"houses": {1.0, 2.0}})}, "no part of"),
+    ({"parent": dataclasses.replace(PARENT, snapshot=astronomy_snapshot(2448028, *PLACE))}, "finite float"),
+    ({"parent": parent(natal_latitude=PLACE[0] + 1e-6)}, "own instant"),
+    ({"parent": parent(natal_latitude=math.inf)}, "finite"), ({"parent": parent(natal_latitude=91.0)}, "out of range"),
+    ({"parent": parent(natal_longitude=True)}, "finite"), ({"parent": parent(natal_longitude=181.0)}, "out of range"),
+    ({"parent": parent(natal_latitude=19)}, "finite float"), ({"parent": parent(natal_longitude="72.9")}, "finite float"),
     ({"completed_years": 0}, "integer"), ({"completed_years": 121}, "integer"), ({"completed_years": 33.0}, "integer"),
     ({"completed_years": True}, "integer"),
     ({"half_width_seconds": None}, "finite"), ({"half_width_seconds": math.nan}, "finite"),
@@ -99,18 +113,82 @@ def test_refusals(changes, message):
 def test_typed_content_separates_every_equal_value():
     values = [1, True, 1.0, "1", "0x1.0000000000000p+0", 0, False, 0.0, -0.0, None, "None", (1,), [1], {"a": 1}, {"a": True}]
     assert [module._same(left, right) for left in values for right in values].count(True) == len(values)
-    assert module._same(PARENT, astronomy_snapshot(BIRTH, *PLACE))
-    boolean = dataclasses.replace(PARENT, provenance=dataclasses.replace(PARENT.provenance, ayanamsa_mode=True))
+    assert module._same(SNAPSHOT, astronomy_snapshot(BIRTH, *PLACE))
+    boolean = parent({"provenance": dataclasses.replace(SNAPSHOT.provenance, ayanamsa_mode=True)})
     assert boolean == PARENT and not module._same(boolean, PARENT)
-    assert parent_identity(boolean, *PLACE) != parent_identity(PARENT, *PLACE)
+    assert sealed(boolean).identity != PARENT.identity
 
 
-def test_every_changed_planet_of_the_parent_is_refused():
-    for name, position in PARENT.sidereal_planets.items():
-        changed = {**PARENT.sidereal_planets,
-                   name: dataclasses.replace(position, longitude=math.nextafter(position.longitude, 400.0))}
-        with pytest.raises(SolarReturnError, match="not the snapshot"):
-            call(parent=dataclasses.replace(PARENT, sidereal_planets=changed))
+def test_every_changed_planet_of_the_parent_is_refused_resealed_or_not():
+    for name, position in SNAPSHOT.sidereal_planets.items():
+        changed = parent({"sidereal_planets": {**SNAPSHOT.sidereal_planets, name: dataclasses.replace(
+            position, longitude=math.nextafter(position.longitude, 400.0))}})
+        for value in (changed, sealed(changed)):
+            with pytest.raises(SolarReturnError, match="own instant"):
+                call(parent=value)
+
+
+COLLISIONS = [((10.0, 77.2), (math.nextafter(10.0, math.inf), 77.2)), ((20.0, 77.2), (math.nextafter(20.0, math.inf), 77.2)),
+              ((0.0, 0.0), (math.nextafter(0.0, 1.0), 0.0)), ((0.0, 0.0), (0.0, math.nextafter(0.0, 1.0))),
+              ((0.0, 0.0), (-0.0, 0.0)), ((0.0, 0.0), (0.0, -0.0))]
+
+
+@pytest.mark.parametrize("place, other", COLLISIONS)
+def test_a_colliding_place_with_the_identity_kept_is_refused(place, other):
+    birth = swe.julday(1990, 5, 17, 6.25)
+    original, issued = natal_parent(birth, *place), natal_parent(birth, *other)
+    assert module._same(original.snapshot, issued.snapshot)  # the snapshot alone cannot tell them apart
+    changed = dataclasses.replace(original, natal_latitude=other[0], natal_longitude=other[1])
+    with pytest.raises(SolarReturnError, match="parent's identity"):
+        solar_return(changed, 30, 0.0, "reported")
+
+
+@pytest.mark.parametrize("place, other", COLLISIONS)
+def test_a_coherent_issuance_for_the_neighbour_is_a_distinct_parent(place, other):
+    birth = swe.julday(1990, 5, 17, 6.25)
+    original, issued = natal_parent(birth, *place), natal_parent(birth, *other)
+    assert issued.identity != original.identity
+    first, second = (solar_return(value, 30, 600.0, "reported") for value in (original, issued))
+    assert first.parent_identity == original.identity and second.parent_identity == issued.identity
+    assert dataclasses.replace(second, parent_identity=first.parent_identity) == first
+    # Not authentication: a replacement record with its own identity is that distinct parent.
+    assert sealed(dataclasses.replace(original, natal_latitude=other[0], natal_longitude=other[1])) == issued
+
+
+def test_the_identity_separates_the_axes_and_the_signs_of_zero():
+    issued = [natal_parent(BIRTH, *map(float, place.split())) for place in ("0.0 0.0", "-0.0 0.0", "0.0 -0.0", "-0.0 -0.0")]
+    assert all(module._same(item.snapshot, issued[0].snapshot) for item in issued)
+    assert len({item.identity for item in issued}) == 4
+
+
+def test_issuance_normalizes_the_place_and_checks_its_inputs():
+    whole = natal_parent(BIRTH, 19, 73)
+    assert whole == natal_parent(BIRTH, 19.0, 73.0) and type(whole.natal_latitude) is type(whole.natal_longitude) is float
+    assert solar_return(whole, 1, 0, "reported").parent_identity == whole.identity
+    for arguments, message in (((BIRTH, True, 1.0), "finite"), ((BIRTH, "19", 1.0), "finite"), ((BIRTH, 19.0, math.nan), "finite"),
+                               ((BIRTH, 90.1, 1.0), "range"), ((BIRTH, 1.0, -180.1), "range"), ((2448028, 1.0, 1.0), "finite float"),
+                               ((True, 1.0, 1.0), "finite float"), ((math.inf, 1.0, 1.0), "finite"), ((2415020.0, 1.0, 1.0), "domain"),
+                               ((SNAPSHOT, *PLACE), "finite float")):
+        with pytest.raises(SolarReturnError, match=message):
+            natal_parent(*arguments)
+
+
+def test_a_subclass_of_the_parent_is_refused_and_the_parent_is_frozen():
+    class Derived(NatalParent):
+        pass
+
+    with pytest.raises(SolarReturnError, match="must be a NatalParent"):
+        call(parent=Derived(SNAPSHOT, *PLACE, PARENT.identity))
+    with pytest.raises(dataclasses.FrozenInstanceError):
+        PARENT.natal_latitude = 0.0
+
+
+def test_a_snapshot_changed_in_place_after_issue_is_refused():
+    issued = natal_parent(BIRTH, *PLACE)
+    assert call(parent=issued) == call()
+    issued.snapshot.sidereal_planets["Sun"] = issued.snapshot.sidereal_planets["Moon"]
+    with pytest.raises(SolarReturnError, match="own instant"):
+        call(parent=issued)
 
 
 @pytest.mark.parametrize("sign", [-1, 1])
@@ -128,10 +206,10 @@ def test_an_exact_hit_on_a_window_end_is_refused_not_lost(sign):
 def test_returns_outside_the_domain_are_refused_not_clipped():
     birth = module.DOMAIN_END_JD - 10 * module.SIDEREAL_YEAR_DAYS + 0.5
     with pytest.raises(SolarReturnError, match="the return .* outside"):
-        solar_return(astronomy_snapshot(birth, *PLACE), *PLACE, 10, 0.0, "reported")
+        solar_return(natal_parent(birth, *PLACE), 10, 0.0, "reported")
     birth = module.DOMAIN_START_JD + 0.1
     with pytest.raises(SolarReturnError, match="natal endpoint"):
-        solar_return(astronomy_snapshot(birth, *PLACE), *PLACE, 10, 43200.0, "reported")
+        solar_return(natal_parent(birth, *PLACE), 10, 43200.0, "reported")
 
 
 def test_the_frozen_constants_of_the_design():
@@ -167,13 +245,13 @@ def test_a_sun_that_is_not_direct_at_a_window_end_is_refused(monkeypatch):
     monkeypatch.setattr(module, "sidereal_planet_position", lambda *args, **kwargs: dataclasses.replace(
         real(*args, **kwargs), speed_longitude=-1.0))
     with pytest.raises(SolarReturnError, match="not strictly bracketed"):
-        module._solve(BIRTH, PARENT.sidereal_planets["Sun"].longitude, 5)
+        module._solve(BIRTH, SNAPSHOT.sidereal_planets["Sun"].longitude, 5)
 
 
 @pytest.mark.parametrize("changes", [
     {"body": "Moon"}, {"kind": "longitude"}, {"direction": -1}, {"direction": 0}, {"direction": True}, {"target_longitude": 1.0}])
 def test_an_event_that_is_not_the_direct_return_is_refused(changes):
-    target = PARENT.sidereal_planets["Sun"].longitude
+    target = SNAPSHOT.sidereal_planets["Sun"].longitude
     centre = BIRTH + 5 * module.SIDEREAL_YEAR_DAYS
     window = (centre - module.WINDOW_HALF_DAYS, centre + module.WINDOW_HALF_DAYS)
     (event,) = find_crossings("Sun", target, *window, PARASHARI_LAHIRI, kind="return")

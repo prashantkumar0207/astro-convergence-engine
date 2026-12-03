@@ -5,9 +5,12 @@ The instant, ``completed_years`` sidereal years after a birth, at which the Sun'
 longitude equals its natal value, under PARASHARI_LAHIRI. Certified crossing kernel only; no interpretation,
 no civil date, no annual chart (explicit non-claims).
 
-Every rule refuses; nothing is retried, widened, clipped or substituted. The parent natal snapshot is
-recomputed in full and must be identical. The birth-time half-width is mandatory, the return is solved again at
-both natal endpoints, and the interval is widened outward, never narrowed.
+Every rule refuses; nothing is retried, widened, clipped or substituted. The parent is a ``NatalParent``, issued by
+``natal_parent()``: the natal snapshot, the place it was computed from and their identity (ADR-0148 s10.2, s11). Its
+snapshot is recomputed in full and must be identical, and its identity must match. The identity is integrity against
+the identity already held; it authenticates neither the issuer nor where the birth happened. The birth-time
+half-width is mandatory, the return is solved again at both natal endpoints, and the interval is widened outward,
+never narrowed.
 
 Why the endpoints enclose: the sidereal Sun is strictly increasing over the domain, so the return instant is a
 strictly increasing function of the birth instant. Why the window holds the return, and only it: ADR-0148 s3.
@@ -61,6 +64,27 @@ class SolarReturnError(ValueError):
 
 
 @dataclass(frozen=True, slots=True)
+class NatalParent:
+    """
+    A natal snapshot bound to the place it was computed from. Issued by ``natal_parent()`` only.
+
+    Attributes
+    ----------
+    snapshot
+        The PARASHARI_LAHIRI natal snapshot.
+    natal_latitude, natal_longitude
+        The place the snapshot was computed from, degrees.
+    identity
+        SHA-256 of the typed content of the three.
+    """
+
+    snapshot: AstronomySnapshot
+    natal_latitude: float
+    natal_longitude: float
+    identity: str
+
+
+@dataclass(frozen=True, slots=True)
 class SolarReturn:
     """
     One solar return.
@@ -68,7 +92,7 @@ class SolarReturn:
     Attributes
     ----------
     parent_identity
-        SHA-256 of the complete parent snapshot and natal place.
+        The identity of the natal parent: SHA-256 of its snapshot and place.
     provenance
         The parent's provenance; the return has the same one.
     natal_julian_day, natal_sun_longitude
@@ -149,27 +173,66 @@ def _same(left, right) -> bool:
     return json.dumps(_typed(left), sort_keys=True) == json.dumps(_typed(right), sort_keys=True)
 
 
-def parent_identity(parent: AstronomySnapshot, natal_latitude: float, natal_longitude: float) -> str:
-    """SHA-256 of the complete parent content and natal place."""
+def _identity(snapshot: AstronomySnapshot, natal_latitude: float, natal_longitude: float) -> str:
+    """SHA-256 of the typed content of the snapshot and its place."""
 
-    content = {"parent": _typed(parent), "natal_latitude": float(natal_latitude).hex(),
-               "natal_longitude": float(natal_longitude).hex()}
+    content = {"snapshot": _typed(snapshot), "natal_latitude": _typed(natal_latitude),
+               "natal_longitude": _typed(natal_longitude)}
     return hashlib.sha256(json.dumps(content, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
 
 
-def _verified_parent(parent, natal_latitude: float, natal_longitude: float) -> AstronomySnapshot:
-    if type(parent) is not AstronomySnapshot:
-        raise SolarReturnError("the parent must be a natal AstronomySnapshot")
-    if not _same(parent.provenance, profile_provenance(PROFILE)):
-        raise SolarReturnError("the parent's provenance is not exactly PARASHARI_LAHIRI's")
-    if type(parent.julian_day) is not float:
+def _require_instant(julian_day) -> None:
+    if type(julian_day) is not float:
         raise SolarReturnError("the parent's Julian Day must be a finite float")
-    _in_domain("the birth", _finite("the parent's Julian Day", parent.julian_day))
+    _in_domain("the birth", _finite("the parent's Julian Day", julian_day))
+
+
+def _require_place(natal_latitude, natal_longitude) -> None:
+    for name, value in (("natal_latitude", natal_latitude), ("natal_longitude", natal_longitude)):
+        if type(value) is not float:
+            raise SolarReturnError(f"{name} must be a finite float")
+        _finite(name, value)
     if not -90.0 <= natal_latitude <= 90.0 or not -180.0 <= natal_longitude <= 180.0:
         raise SolarReturnError("the natal place is out of range")
-    recomputed = astronomy_snapshot(parent.julian_day, natal_latitude, natal_longitude, PROFILE)
-    if not _same(parent, recomputed):
-        raise SolarReturnError("the parent is not the snapshot of its own instant and place")
+
+
+def natal_parent(julian_day: float, natal_latitude: float, natal_longitude: float) -> NatalParent:
+    """
+    Compute the natal snapshot of an instant and place, and issue the parent that binds the two.
+
+    The snapshot is always computed here: no function binds a place to a snapshot that already exists. Integer
+    coordinates become floats here, and nowhere else.
+    """
+
+    natal_latitude = _finite("natal_latitude", natal_latitude)
+    natal_longitude = _finite("natal_longitude", natal_longitude)
+    _require_instant(julian_day)
+    _require_place(natal_latitude, natal_longitude)
+    snapshot = astronomy_snapshot(julian_day, natal_latitude, natal_longitude, PROFILE)
+    return NatalParent(snapshot, natal_latitude, natal_longitude, _identity(snapshot, natal_latitude, natal_longitude))
+
+
+def _require_identity(parent: NatalParent, snapshot: AstronomySnapshot) -> None:
+    if not _same(parent.identity, _identity(snapshot, parent.natal_latitude, parent.natal_longitude)):
+        raise SolarReturnError("the parent's identity is not that of its snapshot and place")
+
+
+def _verified_parent(parent: NatalParent) -> AstronomySnapshot:
+    """The parent's snapshot, recomputed from its own instant and place and found identical."""
+
+    if type(parent) is not NatalParent:
+        raise SolarReturnError("the parent must be a NatalParent")
+    if type(parent.snapshot) is not AstronomySnapshot:
+        raise SolarReturnError("the parent's snapshot must be an AstronomySnapshot")
+    _require_place(parent.natal_latitude, parent.natal_longitude)
+    if not _same(parent.snapshot.provenance, profile_provenance(PROFILE)):
+        raise SolarReturnError("the parent's provenance is not exactly PARASHARI_LAHIRI's")
+    _require_instant(parent.snapshot.julian_day)
+    recomputed = astronomy_snapshot(
+        parent.snapshot.julian_day, parent.natal_latitude, parent.natal_longitude, PROFILE)
+    if not _same(parent.snapshot, recomputed):
+        raise SolarReturnError("the parent's snapshot is not that of its own instant and place")
+    _require_identity(parent, recomputed)
     return recomputed
 
 
@@ -218,9 +281,7 @@ def _require_enclosure(return_interval: tuple[float, float], julian_day: float) 
 
 
 def solar_return(
-    parent: AstronomySnapshot,
-    natal_latitude: float,
-    natal_longitude: float,
+    parent: NatalParent,
     completed_years: int,
     half_width_seconds: float,
     origin_certainty: str,
@@ -228,12 +289,10 @@ def solar_return(
     """
     The sidereal solar return of ``parent`` after ``completed_years``.
 
-    ``natal_latitude`` and ``natal_longitude`` verify the parent and enter nothing else: the event is geocentric.
+    The parent's place verifies the parent and enters nothing else: the event is geocentric.
     Raises SolarReturnError for every request V1 does not certify.
     """
 
-    natal_latitude = _finite("natal_latitude", natal_latitude)
-    natal_longitude = _finite("natal_longitude", natal_longitude)
     half_width_seconds = _finite("half_width_seconds", half_width_seconds)
     if type(completed_years) is not int or not MIN_COMPLETED_YEARS <= completed_years <= MAX_COMPLETED_YEARS:
         raise SolarReturnError("completed_years must be an integer from 1 to 120")
@@ -242,9 +301,9 @@ def solar_return(
     if type(origin_certainty) is not str or origin_certainty not in ORIGIN_CERTAINTIES:
         raise SolarReturnError("origin_certainty is not an H0 value")
 
-    parent = _verified_parent(parent, natal_latitude, natal_longitude)
-    birth_jd = parent.julian_day
-    natal_sun = parent.sidereal_planets["Sun"].longitude
+    snapshot = _verified_parent(parent)
+    birth_jd = snapshot.julian_day
+    natal_sun = snapshot.sidereal_planets["Sun"].longitude
     event = _solve(birth_jd, natal_sun, completed_years)
 
     natal_interval = _natal_interval(birth_jd, half_width_seconds)
@@ -258,8 +317,8 @@ def solar_return(
         _in_domain("a return endpoint", endpoint)
 
     return SolarReturn(
-        parent_identity=parent_identity(parent, natal_latitude, natal_longitude),
-        provenance=parent.provenance,
+        parent_identity=parent.identity,
+        provenance=snapshot.provenance,
         natal_julian_day=birth_jd,
         natal_sun_longitude=natal_sun,
         completed_years=completed_years,

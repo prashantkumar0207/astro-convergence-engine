@@ -5,7 +5,7 @@ docs/VALIDATION_STANDARD.md s1. Do not edit: regenerate.
 
 - Decision entry: ADR-0148
 - Date: 2026-12-03
-- Scope: SOLAR_RETURN_V1 (engine/transits/solar_return.py): for a verified PARASHARI_LAHIRI natal snapshot, the instant 1 to 120 completed sidereal years later at which the Sun's apparent geocentric sidereal longitude equals its natal value, 1900 to 2100, with the return interval of the stated birth-time half-width.
+- Scope: SOLAR_RETURN_V1 (engine/transits/solar_return.py): for a verified natal parent (a PARASHARI_LAHIRI snapshot, the place it was computed from and their identity; ADR-0148 s10.2, s11), the instant 1 to 120 completed sidereal years later at which the Sun's apparent geocentric sidereal longitude equals its natal value, 1900 to 2100, with the return interval of the stated birth-time half-width.
 - Result: **PASS**
 
 ## Preconditions
@@ -15,7 +15,7 @@ docs/VALIDATION_STANDARD.md s1. Do not edit: regenerate.
 
 ## Gates
 
-- **A_convention_and_parent**: parent_changes_refused=203, typed_aliases_refused=465, distinct_identities=471, kp_parent_refused=True, profile=parashari_lahiri
+- **A_convention_and_parent**: parent_changes_refused=218, typed_aliases_refused=473, resealed_changes_refused=472, one_step_places_refused=1214, identity_decides_at_least=100, known_place_collisions=4, distinct_issuance_accepted=True, distinct_identities=485, kp_parent_refused=True, profile=parashari_lahiri
 - **B_event**: returns=48, residual_bound_arcsec=0.0001, residuals_within_bound=True, swetest_positions=96, swetest_bound_arcsec=0.5, swetest_worst_arcsec=0.0
 - **C_iae_2027**: E1A_bound_seconds=61.0, E1A_blind=13, E1A_worst_seconds=3.56, E1B_bound_seconds=31.0, E1B_birth_to_return=6, E1B_worst_seconds=14.02, witness_sha256=8a95f5e08c6fb88b5a33b4c74b66a3f01b877b2c24e8ef5142bbca2ec3bad9f9
 - **D_meeus_vsop87**: bound_seconds=63.0, returns=48, worst_seconds=16.9, terms_twice_transcribed=129, delta_t_years=125, delta_t_worst_seconds=1.36, delta_t_worst_year=1907, witness_sha256=eca5506c1384dbcee5409dfe04a33cecc6df55f688af41862baf51b9305bd436
@@ -23,7 +23,7 @@ docs/VALIDATION_STANDARD.md s1. Do not edit: regenerate.
 - **F_boundaries**: see machine-readable results
 - **G_containment_and_uniqueness**: containment_days_proved=4.135, window_half_days=5.0, minimum_speed_proved_deg_per_day=0.9502, engine_speed_days=74144, revolutions_counted=48
 - **H_uncertainty**: birth_instants_enclosed=1008, sensitivity_is_the_ratio_of_speeds_to=0.001, outward_allowance_days=1e-06
-- **I_refusals_and_controls**: refusals=43
+- **I_refusals_and_controls**: refusals=54
 - **J_non_invasiveness**: files_identical_to_main=17, transit_validator=PASS, legacy_returns_not_called=True
 
 ## Capabilities (ADR-0101 s2)
@@ -37,7 +37,8 @@ docs/VALIDATION_STANDARD.md s1. Do not edit: regenerate.
 ## Explicit non-claims
 
 - certified support, not a production analytical input: no ratified entry serves it (ADR-0148 s8)
-- a natal snapshot does not carry its place: a place one binary64 step away can give the identical snapshot and is then not refused; place binding (SR1) is not met until its amendment is ratified (ADR-0148 s10, CEO H1)
+- the parent's identity is integrity against an identity already held: it authenticates neither the issuer nor where the birth happened, and a coherent replacement record is a distinct parent (ADR-0148 s11)
+- place binding (SR1, s10.2) is pending the CEO's PASS and the owner's ratification of the capability
 - not the legacy returns(): its TRANSIT_V1 overclaim stays open, and DP-040 is not decided
 - no Varsha Lagna, Muntha, Varshesh, Tajika aspect, Saham or Mudda dasha; VARSHAPHAL is not entered
 - no KP, tropical, mean-ayanamsa or constant-year return; those are recorded variants

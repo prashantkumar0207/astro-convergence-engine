@@ -1,7 +1,7 @@
 ============================================================
 SOLAR_RETURN_V1 CERTIFICATION
 ============================================================
-parent            : 203 changes refused
+parent            : 218 changes refused; 1214 one-step places refused
 events            : 48 returns; swetest worst 0.0 arcsec
 IAE 2027          : ingresses 3.56 s of 61.0; birth-to-return 14.02 s of 31.0
 Meeus VSOP87      : 16.9 s of 63.0
@@ -9,7 +9,7 @@ independent finder: PASS
 boundaries        : 13 accepted, 10 refused
 containment       : 4.135 d of 5.0
 uncertainty       : 1008 birth instants enclosed
-refusals          : 43; 6 controls rejected; 6 weakened guards shown
+refusals          : 54; 6 controls rejected; 8 weakened guards shown
 non-invasiveness  : 17 files identical
 archived          : certification/SOLAR_RETURN_V1_certification.json
 RESULT            : PASS

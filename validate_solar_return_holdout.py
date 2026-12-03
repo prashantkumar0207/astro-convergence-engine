@@ -127,15 +127,13 @@ def main():
                           "results": results}))
         return 0
 
-    from engine.astronomy.astronomy_snapshot import astronomy_snapshot  # SUBJECT
-    from engine.transits.solar_return import solar_return  # SUBJECT
+    from engine.transits.solar_return import natal_parent, solar_return  # SUBJECT
 
     failures, worst = [], 0.0
     if not identical:
         failures.append("the two Meeus transcriptions differ")
     for item in results:
-        found = solar_return(astronomy_snapshot(item["birth"], 0.0, 0.0), 0.0, 0.0, item["years"],
-                             item["half_width_seconds"], "reported")
+        found = solar_return(natal_parent(item["birth"], 0.0, 0.0), item["years"], item["half_width_seconds"], "reported")
         gap = abs(found.julian_day - item["return"])
         worst = max(worst, gap)
         if gap > BOUND_DAYS:

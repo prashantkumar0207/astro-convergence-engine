@@ -338,7 +338,7 @@ ARTIFACT_DECLARATIONS = {
             _fn(f"{_SOLAR_RETURN}.solar_return", "A_convention_and_parent", "B_event", "C_iae_2027", "D_meeus_vsop87",
                 "E_independent_finder", "F_boundaries", "G_containment_and_uniqueness", "H_uncertainty",
                 "I_refusals_and_controls", "J_non_invasiveness"),
-            _fn(f"{_SOLAR_RETURN}.parent_identity", "A_convention_and_parent"),
+            _fn(f"{_SOLAR_RETURN}.natal_parent", "A_convention_and_parent", "I_refusals_and_controls"),
             _data(f"{_SOLAR_RETURN}.ORIGIN_CERTAINTIES", "A_convention_and_parent", "H_uncertainty"),
             _data(f"{_SOLAR_RETURN}.SIDEREAL_YEAR_DAYS", "C_iae_2027", "F_boundaries", "G_containment_and_uniqueness"),
             _data(f"{_SOLAR_RETURN}.WINDOW_HALF_DAYS", "F_boundaries", "G_containment_and_uniqueness"),

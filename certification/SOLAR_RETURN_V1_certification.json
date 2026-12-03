@@ -2,13 +2,18 @@
  "schema": "solar_return_v1_certification",
  "adr": "ADR-0148",
  "date": "2026-12-03",
- "scope": "SOLAR_RETURN_V1 (engine/transits/solar_return.py): for a verified PARASHARI_LAHIRI natal snapshot, the instant 1 to 120 completed sidereal years later at which the Sun's apparent geocentric sidereal longitude equals its natal value, 1900 to 2100, with the return interval of the stated birth-time half-width.",
+ "scope": "SOLAR_RETURN_V1 (engine/transits/solar_return.py): for a verified natal parent (a PARASHARI_LAHIRI snapshot, the place it was computed from and their identity; ADR-0148 s10.2, s11), the instant 1 to 120 completed sidereal years later at which the Sun's apparent geocentric sidereal longitude equals its natal value, 1900 to 2100, with the return interval of the stated birth-time half-width.",
  "holdout_seed": "95cb54bed86f7fc84e37bf55d369314a9d197d3e",
  "gates": {
   "A_convention_and_parent": {
-   "parent_changes_refused": 203,
-   "typed_aliases_refused": 465,
-   "distinct_identities": 471,
+   "parent_changes_refused": 218,
+   "typed_aliases_refused": 473,
+   "resealed_changes_refused": 472,
+   "one_step_places_refused": 1214,
+   "identity_decides_at_least": 100,
+   "known_place_collisions": 4,
+   "distinct_issuance_accepted": true,
+   "distinct_identities": 485,
    "kp_parent_refused": true,
    "profile": "parashari_lahiri",
    "exercises": [
@@ -127,8 +132,18 @@
    ]
   },
   "I_refusals_and_controls": {
-   "refusals": 43,
+   "refusals": 54,
    "refused": [
+    "issuing for a NaN birth",
+    "issuing for an infinite birth",
+    "issuing for a boolean birth",
+    "issuing for an integer birth",
+    "issuing before the domain",
+    "issuing for a NaN latitude",
+    "issuing for a boolean longitude",
+    "issuing for a text latitude",
+    "issuing for a latitude out of range",
+    "issuing for a longitude out of range",
     "a dictionary parent",
     "no parent",
     "a bare longitude",
@@ -171,6 +186,7 @@
     "a target -8.0 degrees away",
     "a target 180.0 degrees away",
     "another place's parent",
+    "a neighbouring place with the identity kept",
     "an unbracketed event"
    ],
    "negative_controls": {
@@ -203,6 +219,8 @@
     "the bracket",
     "the window",
     "the parent check",
+    "the identity check",
+    "the place check",
     "the typed comparison",
     "the finite check",
     "the interval"
@@ -222,7 +240,8 @@
  },
  "explicit_non_claims": [
   "certified support, not a production analytical input: no ratified entry serves it (ADR-0148 s8)",
-  "a natal snapshot does not carry its place: a place one binary64 step away can give the identical snapshot and is then not refused; place binding (SR1) is not met until its amendment is ratified (ADR-0148 s10, CEO H1)",
+  "the parent's identity is integrity against an identity already held: it authenticates neither the issuer nor where the birth happened, and a coherent replacement record is a distinct parent (ADR-0148 s11)",
+  "place binding (SR1, s10.2) is pending the CEO's PASS and the owner's ratification of the capability",
   "not the legacy returns(): its TRANSIT_V1 overclaim stays open, and DP-040 is not decided",
   "no Varsha Lagna, Muntha, Varshesh, Tajika aspect, Saham or Mudda dasha; VARSHAPHAL is not entered",
   "no KP, tropical, mean-ayanamsa or constant-year return; those are recorded variants",
@@ -286,11 +305,12 @@
      ]
     },
     {
-     "callable": "engine.transits.solar_return.parent_identity",
+     "callable": "engine.transits.solar_return.natal_parent",
      "kind": "callable",
      "disposition": "GATED",
      "exercised_by": [
-      "A_convention_and_parent"
+      "A_convention_and_parent",
+      "I_refusals_and_controls"
      ]
     },
     {
