@@ -3,6 +3,9 @@
  "dynamic_dispatch_in_engine_modules": {
   "engine.knowledge.registry": [
    "getattr"
+  ],
+  "engine.transits.solar_return": [
+   "getattr"
   ]
  },
  "exit_clause_2": {
@@ -785,10 +788,11 @@
    "status": "NOT_IN_USE"
   },
   "engine.astronomy.astronomy_snapshot.astronomy_snapshot": {
-   "caller_count": 3,
+   "caller_count": 4,
    "callers": [
     "engine.calculations.calculations.calculate",
     "engine.calculations.calculations.calculate_from_datetime",
+    "engine.transits.solar_return._verified_parent",
     "engine.transits.view.transit_view"
    ],
    "covered": true,
@@ -796,10 +800,12 @@
    "status": "IN_USE_COVERED"
   },
   "engine.astronomy.astronomy_snapshot.profile_provenance": {
-   "caller_count": 2,
+   "caller_count": 4,
    "callers": [
     "engine.astronomy.astronomy_snapshot.astronomy_snapshot",
-    "engine.transits.crossing.find_crossings"
+    "engine.transits.crossing.find_crossings",
+    "engine.transits.solar_return._require_event",
+    "engine.transits.solar_return._verified_parent"
    ],
    "covered": true,
    "file": "engine/astronomy/astronomy_snapshot.py",
@@ -933,13 +939,13 @@
    "status": "IN_USE_COVERED"
   },
   "engine.astronomy.sidereal_planets.sidereal_planet_position": {
-   "caller_count": 5,
+   "caller_count": 6,
    "callers": [
     "engine.astrology.panchanga._sun_moon_sidereal_longitudes",
     "engine.astronomy.sidereal_planets.sidereal_planet_collection",
     "engine.transits.crossing._state",
-    "scripts.investigate_h02_pyjhora_precision.investigate_longitude_bias",
-    "scripts.reproduce_h02_ingress_seam.check_event"
+    "engine.transits.solar_return._sun",
+    "scripts.investigate_h02_pyjhora_precision.investigate_longitude_bias"
    ],
    "covered": true,
    "file": "engine/astronomy/sidereal_planets.py",
@@ -4821,11 +4827,12 @@
    "status": "IN_USE_COVERED"
   },
   "engine.transits.crossing.find_crossings": {
-   "caller_count": 3,
+   "caller_count": 4,
    "callers": [
     "engine.transits.events._multi_target",
     "engine.transits.events.natal_conjunctions",
-    "engine.transits.events.returns"
+    "engine.transits.events.returns",
+    "engine.transits.solar_return._solve"
    ],
    "covered": true,
    "file": "engine/transits/crossing.py",
@@ -4859,6 +4866,20 @@
    "file": "engine/transits/events.py",
    "status": "IN_USE_COVERED"
   },
+  "engine.transits.solar_return.parent_identity": {
+   "caller_count": 1,
+   "callers": [
+    "engine.transits.solar_return.solar_return"
+   ],
+   "covered": true,
+   "file": "engine/transits/solar_return.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.transits.solar_return.solar_return": {
+   "covered": true,
+   "file": "engine/transits/solar_return.py",
+   "status": "NOT_IN_USE"
+  },
   "engine.transits.speeds.grid_step_days": {
    "caller_count": 1,
    "callers": [
@@ -4876,8 +4897,8 @@
  },
  "schema": "ace-c4-reachability-v1",
  "summary": {
-  "IN_USE_COVERED": 383,
-  "NOT_IN_USE": 143,
+  "IN_USE_COVERED": 384,
+  "NOT_IN_USE": 144,
   "UNKNOWN": 1
  },
  "universe_exclusions": {
