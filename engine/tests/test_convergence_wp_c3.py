@@ -59,6 +59,14 @@ def test_correlation_input_is_refused_at_the_entry(value):
         result.converge(None, (), None, "natal", "synthetic.proposition-a", independence.Cut.FACTOR, result.Mode.GENUINE, value)
 
 
+@pytest.mark.parametrize("value", [0.0, None, [], {}, set(), "", False, (("A", "B", 0.0),)])
+def test_the_computation_itself_refuses_every_correlation_input(value):
+    units = [unit("A", {"a"}), unit("B", {"b"}, "parashari")]
+    with pytest.raises(independence.IndependenceError, match="correlation input is refused"):
+        independence.compute(units, independence.Cut.FACTOR, value)
+    assert independence.compute(units, independence.Cut.FACTOR, ()) == independence.compute(units, independence.Cut.FACTOR)
+
+
 def test_a_pair_reports_everything_it_shares_and_an_unavailable_pair_is_not_empty():
     sharing = result.pair_sharing((unit("A", {"p", "q", "x"}), unit("B", {"p", "q", "y"}, "parashari"), unit("C", None)))
     assert [(pair.relation, pair.shared) for pair in sharing] == [("shared", ("p", "q")), ("unknown", None), ("unknown", None)]
@@ -66,4 +74,4 @@ def test_a_pair_reports_everything_it_shares_and_an_unavailable_pair_is_not_empt
 
 def test_gate_ah_passes_with_its_refusals_and_controls():
     outcome = certifier.gate_ah_convergence_result()
-    assert (outcome["refusals_verified"], outcome["legitimate_reads_preserved"], outcome["controls_rejected"]) == (31, 24, 11)
+    assert (outcome["refusals_verified"], outcome["legitimate_reads_preserved"], outcome["controls_rejected"]) == (38, 25, 11)

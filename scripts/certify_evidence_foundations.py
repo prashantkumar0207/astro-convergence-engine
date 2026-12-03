@@ -7778,10 +7778,24 @@ def gate_ah_convergence_result():
                  convergence_result, "require_no_correlation", lambda correlations: None,
                  lambda: convergence_result.converge(store, all_ids, owner, "natal", AH_PROPOSITION, Cut.FACTOR, Mode.GENUINE,
                                                      correlations=((*pair_names, 0.0),)).label == Label.INSUFFICIENT.value)
-        weakened("a populated result accepts a bare null measurement without require_no_correlation", convergence_result,
-                 "require_no_correlation", lambda correlations: None, lambda: convergence_result.converge(
-                     store, all_ids, owner, "natal", AH_PROPOSITION, Cut.FACTOR, Mode.SYNTHETIC, correlations=0.0).label ==
-                 Label.CONFLICT.value)
+        # CE4, V6: the computation itself refuses every correlation input; only the empty tuple is no input
+        for kind, value in (("bare zero", 0.0), ("None", None), ("empty list", []), ("empty mapping", {}), ("empty set", set()),
+                            ("empty string", ""), ("False", False)):
+            refuses(f"a correlation input ({kind}) to the computation itself", lambda: independence.compute(
+                disjoint, Cut.FACTOR, correlations=value), "correlation input is refused")
+        if independence.compute(disjoint, Cut.FACTOR) != independence.compute(disjoint, Cut.FACTOR, ()) or \
+                independence.compute(disjoint, Cut.FACTOR).separation != 2:
+            fail("Gate AH: the computation with no correlation input, by default or as the empty tuple, is not the same")
+        preserved["CE4, V6: the computation runs with no correlation input, by default or as the empty tuple, with equal "
+                  "figures"] = True
+
+        def truthiness(correlations):
+            if correlations:
+                raise independence.IndependenceError("correlation input is refused")
+
+        weakened("the computation accepts a bare null measurement when require_structural tests truth", independence,
+                 "require_structural", truthiness, lambda: independence.compute(
+                     disjoint, Cut.FACTOR, correlations=0.0).separation == 2)
         refuses("a result with no evidence", lambda: convergence_result.converge(
             store, (), owner, "natal", AH_PROPOSITION, Cut.FACTOR, Mode.SYNTHETIC), "one or more evidence items")
         refuses("a result read from something other than an evidence store", lambda: convergence_result.converge(

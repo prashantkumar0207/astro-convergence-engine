@@ -145,7 +145,9 @@ def minimum_hitting_set(units: list, lower_bound: int = 0) -> tuple:
 
 
 def require_structural(correlations) -> None:
-    if correlations:
+    """Any correlation input, a null measurement included, is refused (CE4; V6). Only the empty tuple is no input."""
+
+    if type(correlations) is not tuple or correlations:
         raise IndependenceError("correlation input is refused: V1 is structural-only, and measurement may only ever lower "
                                 "a count (DP-043 C3; the independence principle)")
 

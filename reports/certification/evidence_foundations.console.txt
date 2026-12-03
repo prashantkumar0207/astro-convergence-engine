@@ -34,6 +34,6 @@ AD_kp_second_system: 37
 AE_kp_genuine_promise: 26
 AF_factor_dependencies: 16
 AG_independence_computation: 9
-AH_convergence_result: 31
+AH_convergence_result: 38
 archived: certification/EVIDENCE_FOUNDATIONS_V1_certification.json
 RESULT  : PASS
