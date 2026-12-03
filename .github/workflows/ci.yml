@@ -17,7 +17,7 @@
 #              isolated: the runner has full egress, which it must in order to
 #              pip install. The guard patches five socket entry points inside
 #              ONE python process (scripts/ci_no_network.py) and is applied to
-#              six invocations, not to all fifteen. The job was previously
+#              six invocations, not to all sixteen. The job was previously
 #              named "hermetic (no oracle, no network)", which claimed more
 #              than it delivers. Child processes are not sandboxed.
 #   oracle   : the sixteen PyJHora certification runners, installed hash-pinned
@@ -77,7 +77,7 @@ jobs:
       - name: Default gate (engine/tests)
         run: python -m pytest -q
 
-      - name: Independent holdout validators (all fifteen)
+      - name: Independent holdout validators (all sixteen)
         run: |
           set -e
           for v in validate_d9_holdout.py \
@@ -90,6 +90,7 @@ jobs:
                    validate_kp_holdout.py \
                    validate_vimshottari_holdout.py \
                    validate_transits_holdout.py \
+                   validate_solar_return_holdout.py \
                    validate_parashari_drishti_holdout.py \
                    validate_rise_set_holdout.py \
                    validate_panchanga_holdout.py \
@@ -125,6 +126,8 @@ jobs:
           python scripts/certify_parashari_yoga.py
           # ADR-0115 s4: structural EVIDENCE certification. It imports no oracle and needs no network.
           python scripts/certify_evidence_foundations.py
+          # ADR-0148: swetest and published references only; no PyJHora and no network.
+          python scripts/certify_solar_return.py
 
       - name: Re-run a representative subset under the in-process network guard
         run: |
@@ -140,6 +143,7 @@ jobs:
           python scripts/ci_no_network.py scripts/certify_kp_significator.py
           python scripts/ci_no_network.py scripts/certify_parashari_yoga.py
           python scripts/ci_no_network.py scripts/certify_evidence_foundations.py
+          python scripts/ci_no_network.py scripts/certify_solar_return.py
 
       - name: Assert the network guard actually blocks (negative control)
         run: |

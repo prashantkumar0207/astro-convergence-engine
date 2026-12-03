@@ -60,6 +60,8 @@ python validate_parashari_drishti_holdout.py       # independent graha drishti h
 python scripts/certify_parashari_drishti.py        # regenerate PARASHARI_DRISHTI_V1 certification (needs PyJHora)
 python scripts/certify_sign_convention.py          # regenerate SIGN_CONVENTION_V1 certification
 python scripts/certify_support_paths.py            # regenerate SUPPORT_PATHS_V1 certification (needs PyJHora)
+python validate_solar_return_holdout.py            # independent sidereal solar return holdout
+python scripts/certify_solar_return.py             # regenerate SOLAR_RETURN_V1 certification
 python scripts/certify_evidence_foundations.py     # regenerate EVIDENCE_FOUNDATIONS_V1 structural certification
 ```
 

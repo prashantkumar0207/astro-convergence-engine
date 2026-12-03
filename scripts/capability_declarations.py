@@ -129,6 +129,7 @@ _YOGA = "engine.parashari.mahapurusha_yoga"
 _HOUSE_LORD = "engine.parashari.house_lord"
 _PANCHANGA = "engine.astrology.panchanga"
 _RISE_SET = "engine.astronomy.rise_set"
+_SOLAR_RETURN = "engine.transits.solar_return"
 _EVENTS = "engine.transits.events"
 _NAVAMSA = "engine.astrology.navamsa_chart"
 _DASHAMSA = "engine.astrology.dashamsa_chart"
@@ -329,6 +330,21 @@ ARTIFACT_DECLARATIONS = {
             _cap("transits.natal_view",
                  _overclaim("engine.transits.view.transit_view", "OVERCLAIM-TRANSIT-NATAL-VIEW")),
         ],
+    },
+    # ADR-0148 s8: certified support, not a production input. It is not the legacy returns(), whose overclaim stays open.
+    "SOLAR_RETURN_V1_certification.json": {
+        "capabilities": [_cap(
+            "solar_return.sidereal",
+            _fn(f"{_SOLAR_RETURN}.solar_return", "A_convention_and_parent", "B_event", "C_iae_2027", "D_meeus_vsop87",
+                "E_independent_finder", "F_boundaries", "G_containment_and_uniqueness", "H_uncertainty",
+                "I_refusals_and_controls"),
+            _fn(f"{_SOLAR_RETURN}.parent_identity", "A_convention_and_parent"),
+            _data(f"{_SOLAR_RETURN}.ORIGIN_CERTAINTIES", "A_convention_and_parent", "H_uncertainty"),
+            _data(f"{_SOLAR_RETURN}.SIDEREAL_YEAR_DAYS", "C_iae_2027", "F_boundaries", "G_containment_and_uniqueness"),
+            _data(f"{_SOLAR_RETURN}.WINDOW_HALF_DAYS", "F_boundaries", "G_containment_and_uniqueness"),
+            _data(f"{_SOLAR_RETURN}.DOMAIN_START_JD", "F_boundaries"),
+            _data(f"{_SOLAR_RETURN}.DOMAIN_END_JD", "F_boundaries"),
+        )],
     },
     "TRIKALAM_V1_certification.json": {
         "capabilities": [_cap(
