@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | **ACCEPTED (`ADR-0062`) - canonical, machine-checkable current-state record.** Regenerate/refresh on every meaningful implementation task, same discipline as `reports/AI_HANDOFF_CURRENT.md`. |
-| Version | 7.94.0 |
+| Version | 7.95.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-03 (**`ADR-0147` s3: PR #76 merged and verified; CONVERGENCE V1 closure complete.**) |
+| Last updated | 2026-12-03 (**`DP-044`: VARSHAPHAL entry readiness, decision-ready; nothing implemented.**) |
 | Review cadence | Refresh at the start of a session if stale; not load-bearing if it isn't. |
 
 # ACE execution state
@@ -44,21 +44,21 @@ independently is in these fields plus the pointers they name.
 |---|---|
 | `CURRENT_PHASE` | **CONVERGENCE V1 exited** (`ADR-0147`, at `ccffd70`; merged at `bd94ea5`), synthetic-only and structural-only. No later phase is entered. INTERPRETATION exited (`ADR-0138`). |
 | `CURRENT_MILESTONE` | CONVERGENCE V1 closure complete: WP-C1, WP-C2 and WP-C3 closed; PR #76 merged and verified (`ADR-0147` s3). |
-| `CURRENT_AUTHORIZED_TASK` | None. Not authorized: next-phase implementation, real data, new genuine claims, prediction, confidence, any roadmap change. |
-| `TASK_OWNER` | USER (the next authorization). |
+| `CURRENT_AUTHORIZED_TASK` | Decision readiness for VARSHAPHAL only (PR #77 comment `7381182414`): `DP-044`, PROPOSED. Not authorized: implementation, certification, phase entry, real data, new genuine claims, prediction, confidence, any roadmap change. |
+| `TASK_OWNER` | CEO (audit of `DP-044`), then USER (its O1 to O6). |
 | `STATUS` | Two certified analytical systems (Parashari; KP, `ADR-0139`). CONVERGENCE V1 exited at `ccffd70` and merged at `bd94ea5`: WP-C1 closed at `220a51a`, WP-C2 at `ad06398`, WP-C3 at `ccffd70`. |
-| `LAST_COMPLETED_ACTION` | PR #76 merged at `bd94ea5` and verified: two parents, tree identical to `20dfa6b`, post-merge CI 47102163800 4/4 (`ADR-0147` s3). |
-| `LAST_COMMIT` (main) | `bd94ea59afea5b81d99fe89957f7c24c3adeb414` (PR #76 merge; parents `057cb62` and `20dfa6b`). |
-| `LAST_COMMIT` (convergence-architecture) | `20dfa6be375da827e4f16a1317c85649a07f0e98`, merged; the branch is kept. |
-| `LAST_CI_RUN` | `47102163800` at `bd94ea5` (push to `main`, post-merge): success on all four jobs. |
-| `LAST_CEO_DECISION` | PASS on WP-C3 and the CONVERGENCE V1 exit at `ccffd70` (PR #76 comment `7376964938`). |
-| `NEXT_AUTHORIZED_ACTION` | None until the owner authorizes one. |
-| `WAITING_FOR` | USER: the next authorization. |
+| `LAST_COMPLETED_ACTION` | `DP-044` drafted at `main` `87da426` (documents only). |
+| `LAST_COMMIT` (main) | `87da4265ab46fc37dc024cff86dee93dc217a9a6` (PR #77 merge; parents `bd94ea5` and `0a7a23a`). |
+| `LAST_COMMIT` (convergence-architecture) | `20dfa6be375da827e4f16a1317c85649a07f0e98`, merged; the branch is kept. `DP-044` is on `varshaphal-entry-readiness`; live Git gives its tip. |
+| `LAST_CI_RUN` | `47110552430` at `87da426` (push to `main`, post-merge): success on all four jobs. |
+| `LAST_CEO_DECISION` | PASS on the CONVERGENCE V1 closure and PR #77 merge (comment `7380927381`). |
+| `NEXT_AUTHORIZED_ACTION` | None until the owner decides on `DP-044`. |
+| `WAITING_FOR` | CEO audit of `DP-044`, then USER. |
 | `BLOCKER` | None. |
 | `CEO_APPROVAL_REQUIRED` | None. |
 | `CLAUDE_ACTION_REQUIRED` | None. |
-| `CHATGPT_ACTION_REQUIRED` | Independent check of the merge and its CI (`ADR-0147` s3). |
-| `USER_ACTION_REQUIRED` | The next authorization. |
+| `CHATGPT_ACTION_REQUIRED` | Independent audit of `DP-044`. |
+| `USER_ACTION_REQUIRED` | `DP-044` O1 to O6, after the audit. |
 | `HANDOFF_REQUIRED` | None beyond this file and the latest entry in `reports/AI_HANDOFF_CURRENT.md`. |
 
 ## How to independently verify every field above
@@ -79,6 +79,7 @@ exactly as `reports/AI_HANDOFF_CURRENT.md` already requires of itself.
 
 | Version | Date | Change |
 |---|---|---|
+| 7.95.0 | 2026-12-03 | **`DP-044`: VARSHAPHAL entry readiness.** Current-status fields reconciled. |
 | 7.94.0 | 2026-12-03 | **`ADR-0147` s3: PR #76 merged and verified; CONVERGENCE V1 closure complete.** |
 | 7.93.0 | 2026-12-03 | **`ADR-0147`: WP-C3 closed; CONVERGENCE V1 exited; the PR #76 merge authorized.** |
 | 7.92.0 | 2026-12-03 | **`ADR-0146` s6: the CE4/V6 HOLD remediated.** `STATUS`, `LAST_CI_RUN` and the other current-status fields reconciled. |

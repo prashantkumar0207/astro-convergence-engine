@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | INDEX ONLY - navigation aid, not evidence. See "What this file is" below. |
-| Version | 9.94.0 |
+| Version | 9.95.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-03 (PR #76 merged and verified; CONVERGENCE V1 closure complete.) |
+| Last updated | 2026-12-03 (`DP-044`: VARSHAPHAL entry readiness, decision-ready.) |
 | Review cadence | Regenerate at the start of a session if stale; not load-bearing if it isn't. |
 
 # AI handoff: current state index
@@ -68,6 +68,13 @@ python scripts/check_adr_numbering.py             # highest issued ADR number
 - `CLAUDE.md` and `.claude/rules/*.md` - operating rules for an AI collaborator in this repository.
 
 ## Task handoff log (Claude -> ChatGPT, most recent first)
+
+### 2026-12-03 - VARSHAPHAL entry readiness (`DP-044`, PROPOSED; documents only)
+
+- **Directive:** PR #77 comment `7381182414`, at `main` `87da4265ab46fc37dc024cff86dee93dc217a9a6` (PR #77 merged; CI 47110552430 4/4).
+- **Packet:** `docs/decisions/DP-044-varshaphal-entry-readiness-and-solar-return-certification.md`. Nothing implemented, certified or
+  entered; no code or artifact change.
+- **Next:** CEO audit, then the owner's decisions O1 to O6.
 
 ### 2026-12-03 - PR #76 merged and verified; CONVERGENCE V1 closure complete (`ADR-0147` s3)
 
