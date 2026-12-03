@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | PROPOSED - index of decision papers. Papers present options; they decide nothing. |
-| Version | 4.25.0 |
+| Version | 4.26.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-01 (DP-043 allocated before drafting: CONVERGENCE architecture) |
+| Last updated | 2026-12-03 (DP-044 allocated: VARSHAPHAL entry readiness) |
 | Review cadence | TBD |
 
 # Decision Papers
@@ -75,11 +75,13 @@ register uses for ADR-0015 through ADR-0017.
 | DP-041 | **Capability enumeration, identifier grammar and the remediation backlog: design research for `ADR-0101` s6.** Researches the eight unresolved specification questions against existing repository precedent rather than inventing a design. Records `_slug` as mechanically-generated artifact identity on 22 artifacts, `technical_debt` in `G6_REMOTE_CI_VALIDATION.json` as an existing eight-field machine-readable backlog with an `evidence_classes` vocabulary, `ENGINE_CAPABILITY_INVENTORY.json`'s 91-entry hierarchical capability vocabulary that `ADR-0092` forbids using as live authority, the `CAPABILITY-BLOCK` plus `check_capability_state.py` F1-F14 gate, and `declaration_registry`/`function_registry`/`explicit_non_claims`. Distinguishes three universes that must not be conflated: the **measured corpus (26 files)**, `check_capability_state.py`'s **live-source universe (22**, set by that script's own `FROZEN_EVIDENCE` constant at one call site), and the **`ADR-0101` obligation universe, which no ratified text establishes** - `ADR-0101` s4 says its requirements apply universally to the certification corpus and records that corpus at 26, while `ADR-0092` exempts one file from one enforcement surface that is not `ADR-0101`'s. That question is carried as **unresolved Q-E** and is **not** decided here. Presents candidate designs with advantages, migration, negative-control and CI implications and **selects none**; separates **six** items genuinely requiring CEO adjudication - including `Q-E` and `Q-F`, both restored to unresolved by the CEO audit of PR #28 - from ten that follow from existing authority, two of which carry withdrawals marked in place. Decides nothing; authorizes no `C2`-`C5` work; declares no phase exit. | OPEN |
 | DP-042 | **`Q-E`: which certification artifacts does `ADR-0101` s2/s3 bind?** Forensic evidence brief for CEO adjudication of `DP-041`'s `Q-E` only, from a fresh source-level reading at `c47faa9c`. Separates the measured corpus (26), `check_capability_state.py`'s live enforcement universe (22, its single use being exclusion from that gate's live *sources*), and the `ADR-0101` normative obligation universe, which **no instrument states**. Establishes that all 22 non-frozen artifacts have a CI-run certifier while all 4 frozen artifacts have none, and that the frozen four are also exactly the four with no `scope` and the four named in `ADR-0094` s4. **Preserves an intra-`ADR-0101` contradiction rather than reconciling it:** L9145 and L9162/L9259 point at 26 while L9189 and L9216, equally ratified, frame the work over 22. Corrects additively, without editing `DP-041`, that paper's claim that three frozen files are backed by no `ADR`. Records four candidate readings and the exact CEO decision required, and finds `Q-E` **cannot** be resolved without owner-level interpretation or amendment. **Selects none of 26 / 22 / mixed.** | OPEN |
 | DP-043 | **CONVERGENCE architecture decisions and certification plan.** Options and a labelled recommendation for the `docs/EVIDENCE_INDEPENDENCE_DESIGN.md` s11 decisions, the gaps the WP-K1 evidence exposes (factor granularity, profile-less chart nodes, cross-system relation, claim alignment), H8's open questions and ratification, the CONVERGENCE architecture, fixed exit criteria and certification gates (`ADR-0141`). Decides nothing. | CONVERGENCE entry (Q8 matrix s8) | OPEN, allocated before drafting |
+| DP-044 | **VARSHAPHAL entry readiness and solar-return certification.** Current capability and nonclaims of the solar return, a minimal `SOLAR_RETURN_V1` certification proposal with external references, the Q8 matrix s9 requirement map with pending classical-source and variant decisions, and the owner decisions needed for the first package (CEO directive, PR #77 comment `7381182414`). Decides nothing. | `SOLAR_RETURN_V1` authorization, then VARSHAPHAL entry (Q8 matrix s9) | OPEN, registered before its first commit |
 
 ## Change history
 
 | Version | Date | Change |
 |---|---|---|
+| 4.26.0 | 2026-12-03 | Allocated `DP-044` (VARSHAPHAL entry readiness and solar-return certification), per ADR-0040: registered and committed before the paper. |
 | 4.25.0 | 2026-12-01 | Allocated `DP-043` (CONVERGENCE architecture decisions and certification plan) before drafting, per ADR-0040. |
 | 4.24.0 | 2026-11-06 | `DP-005` addressed by `ADR-0112` (C, A, C). |
 | 4.23.0 | 2026-11-06 | `DP-005` drafted on its existing registration. `DP-008` addressed, and `DP-025` A2 selected (A1 open), by `ADR-0111`. |
