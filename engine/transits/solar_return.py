@@ -19,7 +19,7 @@ from __future__ import annotations
 import hashlib
 import json
 import math
-from dataclasses import dataclass, fields, is_dataclass
+from dataclasses import asdict, dataclass
 
 import swisseph as swe
 
@@ -126,8 +126,6 @@ def _sun(julian_day: float):
 
 
 def _canonical(value):
-    if is_dataclass(value):
-        return {field.name: _canonical(getattr(value, field.name)) for field in fields(value)}
     if isinstance(value, dict):
         return {str(key): _canonical(item) for key, item in value.items()}
     if isinstance(value, (tuple, list)):
@@ -140,7 +138,7 @@ def _canonical(value):
 def parent_identity(parent: AstronomySnapshot, natal_latitude: float, natal_longitude: float) -> str:
     """SHA-256 of the complete parent content and natal place."""
 
-    content = {"parent": _canonical(parent), "natal_latitude": float(natal_latitude).hex(),
+    content = {"parent": _canonical(asdict(parent)), "natal_latitude": float(natal_latitude).hex(),
                "natal_longitude": float(natal_longitude).hex()}
     return hashlib.sha256(json.dumps(content, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
 
@@ -154,7 +152,7 @@ def _verified_parent(parent, natal_latitude: float, natal_longitude: float) -> A
     if not -90.0 <= natal_latitude <= 90.0 or not -180.0 <= natal_longitude <= 180.0:
         raise SolarReturnError("the natal place is out of range")
     recomputed = astronomy_snapshot(parent.julian_day, natal_latitude, natal_longitude, PROFILE)
-    if _canonical(parent) != _canonical(recomputed):
+    if _canonical(asdict(parent)) != _canonical(asdict(recomputed)):
         raise SolarReturnError("the parent is not the snapshot of its own instant and place")
     return recomputed
 

@@ -3,9 +3,6 @@
  "dynamic_dispatch_in_engine_modules": {
   "engine.knowledge.registry": [
    "getattr"
-  ],
-  "engine.transits.solar_return": [
-   "getattr"
   ]
  },
  "exit_clause_2": {
