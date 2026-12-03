@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | INDEX ONLY - navigation aid, not evidence. See "What this file is" below. |
-| Version | 9.96.0 |
+| Version | 9.97.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-03 (`ADR-0148` s9: SOLAR_RETURN_V1 at the certification checkpoint.) |
+| Last updated | 2026-12-04 (`ADR-0148` s10: H1; the place-bound parent amendment awaits the owner.) |
 | Review cadence | Regenerate at the start of a session if stale; not load-bearing if it isn't. |
 
 # AI handoff: current state index
@@ -68,6 +68,15 @@ python scripts/check_adr_numbering.py             # highest issued ADR number
 - `CLAUDE.md` and `.claude/rules/*.md` - operating rules for an AI collaborator in this repository.
 
 ## Task handoff log (Claude -> ChatGPT, most recent first)
+
+### 2026-12-04 - CEO HOLD H1 (comment `7388749446`): typed comparison corrected; place amendment PROPOSED (`ADR-0148` s10)
+
+- **Reproduced first, at `d35d971`:** one-step place collisions (345 of 600) and `ayanamsa_mode=True`.
+- **Corrected at `7c4abef`:** strict typed comparison and identity; integer Julian Day refused. 465 typed aliases refused; mutation 67 of 67;
+  pytest 2,575 passed, 0 skipped; CI `47181793726`, 4/4. Numeric gates unchanged.
+- **Not corrected:** place binding. A bare snapshot cannot prove its place, so the frozen interface cannot meet SR1's place clause;
+  `ADR-0148` s10.2 proposes one additive amendment and needs the owner.
+- **Not done:** the amendment, merge, Q8 satisfaction, VARSHAPHAL entry, real data, prediction, confidence.
 
 ### 2026-12-03 - SOLAR_RETURN_V1 implemented; certification checkpoint (`ADR-0148` s9)
 
