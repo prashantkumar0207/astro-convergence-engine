@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | INDEX ONLY - navigation aid, not evidence. See "What this file is" below. |
-| Version | 9.90.0 |
+| Version | 9.91.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-02 (WP-C3 implemented: the CONVERGENCE exit checkpoint.) |
+| Last updated | 2026-12-03 (The CONVERGENCE exit HOLD remediated: the exit checkpoint again.) |
 | Review cadence | Regenerate at the start of a session if stale; not load-bearing if it isn't. |
 
 # AI handoff: current state index
@@ -68,6 +68,22 @@ python scripts/check_adr_numbering.py             # highest issued ADR number
 - `CLAUDE.md` and `.claude/rules/*.md` - operating rules for an AI collaborator in this repository.
 
 ## Task handoff log (Claude -> ChatGPT, most recent first)
+
+### 2026-12-03 - CONVERGENCE exit HOLD (comment `7371037402`) remediated (`ADR-0146` s5)
+
+- **H1 (CE4, Y6):** correlation input is refused at the entry to `converge`, whatever is excluded; only the empty tuple is no
+  input. Each side, an absent one included, answers disagreement capability.
+- **H2 (Y1):** nothing is cached; every lookup re-reads and re-validates the pinned publication; the accessor's mapping is the
+  caller's own.
+- **H3 (CE9, Q8 s8):** named per-unit dependencies, everything each pair shares, and the named invalidating set, in the result
+  and the explanation, from checked reads; unavailable is never empty; both cuts.
+- **Also in the frozen criteria:** bare falsy correlation inputs (CE4); the decision entry in the identity, and the identity
+  recomputed independently (CE11).
+- **Evidence (`a25b062`):** gate AH 31, 24, 11; A to AG unchanged; mutation audit 50 of 50 (one first-run survivor closed); pytest
+  2,496 passed, 0 skipped; CI `47071915326`.
+- **For the CEO, nonblocking (backlog):** `require_structural` at `compute` tests truth; moderate convergence counts a system
+  whose only unit is factor-incomplete.
+- **Not done:** merge, phase exit, new rules, real data, prediction, confidence.
 
 ### 2026-12-02 - CONVERGENCE WP-C3 and the CONVERGENCE exit packet (`ADR-0146` s4)
 
