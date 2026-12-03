@@ -7,7 +7,8 @@
  "gates": {
   "A_convention_and_parent": {
    "parent_changes_refused": 203,
-   "distinct_identities": 204,
+   "typed_aliases_refused": 465,
+   "distinct_identities": 471,
    "kp_parent_refused": true,
    "profile": "parashari_lahiri",
    "exercises": [
@@ -126,7 +127,7 @@
    ]
   },
   "I_refusals_and_controls": {
-   "refusals": 41,
+   "refusals": 43,
    "refused": [
     "a dictionary parent",
     "no parent",
@@ -161,6 +162,8 @@
     "a residual over the bound",
     "a NaN residual",
     "an event outside the window",
+    "a boolean direction",
+    "an event's boolean ayanamsa mode",
     "an interval that does not enclose the return",
     "a Sun that does not move",
     "a Sun moving backwards",
@@ -200,6 +203,7 @@
     "the bracket",
     "the window",
     "the parent check",
+    "the typed comparison",
     "the finite check",
     "the interval"
    ],
@@ -218,6 +222,7 @@
  },
  "explicit_non_claims": [
   "certified support, not a production analytical input: no ratified entry serves it (ADR-0148 s8)",
+  "a natal snapshot does not carry its place: a place one binary64 step away can give the identical snapshot and is then not refused; place binding (SR1) is not met until its amendment is ratified (ADR-0148 s10, CEO H1)",
   "not the legacy returns(): its TRANSIT_V1 overclaim stays open, and DP-040 is not decided",
   "no Varsha Lagna, Muntha, Varshesh, Tajika aspect, Saham or Mudda dasha; VARSHAPHAL is not entered",
   "no KP, tropical, mean-ayanamsa or constant-year return; those are recorded variants",

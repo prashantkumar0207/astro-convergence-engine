@@ -153,6 +153,47 @@ def leaf_variants(value, path="parent"):
         fail(f"no variant for a {type(value).__name__} leaf at {path}")
 
 
+def typed_aliases(value, path="parent"):
+    """(path, copy with one value replaced by one of another type that plain equality or JSON could take for it)."""
+
+    if dataclasses.is_dataclass(value):
+        yield f"{path} as a dictionary", {field.name: value.__getattribute__(field.name) for field in dataclasses.fields(value)}
+        for field in dataclasses.fields(value):
+            for where, changed in typed_aliases(value.__getattribute__(field.name), f"{path}.{field.name}"):
+                yield where, dataclasses.replace(value, **{field.name: changed})
+    elif isinstance(value, dict):
+        yield f"{path} as pairs", tuple(value.items())
+        for key, item in value.items():
+            for where, changed in typed_aliases(item, f"{path}[{key}]"):
+                yield where, {**value, key: changed}
+    elif isinstance(value, tuple):
+        yield f"{path} as a list", list(value)
+        for index, item in enumerate(value):
+            for where, changed in typed_aliases(item, f"{path}[{index}]"):
+                yield where, value[:index] + (changed,) + value[index + 1:]
+    elif type(value) is float:
+        yield f"{path} as hexadecimal text", value.hex()
+        yield f"{path} as a float subclass", FloatAlias(value)
+        if value.is_integer():
+            yield f"{path} as an integer", int(value)
+            yield f"{path} with the sign of zero changed" if value == 0.0 else f"{path} as text", \
+                -value if value == 0.0 else str(value)
+    elif type(value) is int:
+        yield f"{path} as a float", float(value)
+        if value in (0, 1):
+            yield f"{path} as a boolean", bool(value)
+    elif isinstance(value, str):
+        yield f"{path} as a text subclass", TextAlias(value)
+
+
+class FloatAlias(float):
+    """Equal to its float, and not a float by type."""
+
+
+class TextAlias(str):
+    """Equal to its text, and not text by type."""
+
+
 def gate_a_convention_and_parent():
     birth = swe.julday(1990, 5, 17, 6.25)
     parent = parent_at(birth)
@@ -172,6 +213,27 @@ def gate_a_convention_and_parent():
         identities.add(parent_identity(parent, *place))
     if len(identities) != len(refused) + 1:
         fail("gate A: two different parents share an identity")
+    aliases = []
+    for where, changed in typed_aliases(parent):
+        try:
+            solar_return(changed, *PLACE, 30, 600.0, "reported")
+        except SolarReturnError:
+            aliases.append(where)
+        else:
+            fail(f"gate A: not refused: {where}")
+        try:
+            alias_identity = parent_identity(changed, *PLACE)
+        except SolarReturnError:
+            continue
+        if alias_identity in identities:
+            fail(f"gate A: {where} shares an identity")
+        identities.add(alias_identity)
+    if "parent.provenance.ayanamsa_mode as a boolean" not in aliases:
+        fail("gate A: the boolean ayanamsa mode was not among the aliases")
+    whole = astronomy_snapshot(int(birth), *PLACE, PARASHARI_LAHIRI)
+    expect_refused("an integer birth", "finite float", lambda: solar_return(whole, *PLACE, 30, 600.0, "reported"), aliases)
+    if solar_return(parent, *PLACE, 30, 600.0, "reported") != base or run(birth, 30, 600.0) != base:
+        fail("gate A: the unchanged parent is not accepted with the same result")
     for other in (run(birth, 31, 600.0), run(birth, 30, 0.0), run(birth, 30, 600.0, "documented")):
         if other.parent_identity != identity:
             fail("gate A: the parent's identity depends on something that is not the parent")
@@ -179,7 +241,8 @@ def gate_a_convention_and_parent():
     expect_refused("a KP parent", "provenance", lambda: solar_return(kp, *PLACE, 30, 0.0, "reported"), [])
     if sorted(production.ORIGIN_CERTAINTIES) != sorted(member.value for member in OriginCertainty):
         fail("gate A: the origin certainties are not H0's")
-    return {"parent_changes_refused": len(refused), "distinct_identities": len(identities), "kp_parent_refused": True,
+    return {"parent_changes_refused": len(refused), "typed_aliases_refused": len(aliases),
+            "distinct_identities": len(identities), "kp_parent_refused": True,
             "profile": base.provenance.profile_name}
 
 
@@ -522,6 +585,15 @@ def gate_i_refusals_and_controls():
     for label, message, events in forged:
         with swap("find_crossings", lambda *_a, _events=events, **_k: _events):
             expect_refused(label, message, call, refused)
+    for label, message, changes in (
+            ("a boolean direction", "direct return", {"direction": True}),
+            ("an event's boolean ayanamsa mode", "event's provenance",
+             {"provenance": dataclasses.replace(event.provenance, ayanamsa_mode=True)})):
+        with swap("find_crossings", lambda *_a, _changes=changes, **_k: (dataclasses.replace(event, **_changes),)):
+            expect_refused(label, message, lambda: production._solve(birth, event.target_longitude, 20), refused)
+    with swap("find_crossings", lambda *_a, **_k: (event,)):
+        if production._solve(birth, event.target_longitude, 20) is not event:
+            fail("gate I: the unforged event is not accepted")
     with swap("_natal_interval", lambda jd, _half: (jd + 0.1, jd + 0.2)):
         expect_refused("an interval that does not enclose the return", "does not enclose", call, refused)
     real_sun = production._sun
@@ -567,6 +639,8 @@ def gate_i_refusals_and_controls():
     admits("the window", "_require_event", lambda events, *_a: events[0], outside_window)
     admits("the parent check", "_verified_parent", lambda snapshot, *_a: snapshot,
            lambda: call(latitude=PLACE[0] + 1.0))
+    admits("the typed comparison", "_same", lambda left, right: left == right, lambda: call(parent=dataclasses.replace(
+        parent, provenance=dataclasses.replace(parent.provenance, ayanamsa_mode=True))))
     admits("the finite check", "_finite", lambda _name, value: value, lambda: call(half=True))
     admits("the interval", "_require_enclosure", lambda *_a: None, shifted_interval)
     if production.find_crossings is not find_crossings or call() != first:
@@ -627,6 +701,8 @@ def main():
         },
         "explicit_non_claims": [
             "certified support, not a production analytical input: no ratified entry serves it (ADR-0148 s8)",
+            "a natal snapshot does not carry its place: a place one binary64 step away can give the identical snapshot and is "
+            "then not refused; place binding (SR1) is not met until its amendment is ratified (ADR-0148 s10, CEO H1)",
             "not the legacy returns(): its TRANSIT_V1 overclaim stays open, and DP-040 is not decided",
             "no Varsha Lagna, Muntha, Varshesh, Tajika aspect, Saham or Mudda dasha; VARSHAPHAL is not entered",
             "no KP, tropical, mean-ayanamsa or constant-year return; those are recorded variants",

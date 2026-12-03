@@ -19,7 +19,7 @@ from __future__ import annotations
 import hashlib
 import json
 import math
-from dataclasses import asdict, dataclass
+from dataclasses import dataclass, fields, is_dataclass
 
 import swisseph as swe
 
@@ -125,20 +125,34 @@ def _sun(julian_day: float):
     return position.longitude, position.speed_longitude
 
 
-def _canonical(value):
-    if isinstance(value, dict):
-        return {str(key): _canonical(item) for key, item in value.items()}
-    if isinstance(value, (tuple, list)):
-        return [_canonical(item) for item in value]
-    if type(value) is float:
-        return value.hex()
-    return value
+def _typed(value):
+    """Canonical content in which every value carries its exact type: 1, True, 1.0 and "1" all differ."""
+
+    kind = type(value)
+    if kind is float:
+        return ["float", value.hex()]
+    if kind in (str, int, bool, type(None)):
+        return [kind.__name__, value]
+    if kind in (tuple, list):
+        return [kind.__name__, [_typed(item) for item in value]]
+    if kind is dict and all(type(key) is str for key in value):
+        return ["dict", {key: _typed(item) for key, item in value.items()}]
+    if is_dataclass(value) and not isinstance(value, type):
+        return [f"{kind.__module__}.{kind.__qualname__}",
+                {field.name: _typed(value.__getattribute__(field.name)) for field in fields(value)}]
+    raise SolarReturnError(f"a {kind.__name__} is no part of a natal snapshot")
+
+
+def _same(left, right) -> bool:
+    """Equal in content and in the exact type of every value."""
+
+    return json.dumps(_typed(left), sort_keys=True) == json.dumps(_typed(right), sort_keys=True)
 
 
 def parent_identity(parent: AstronomySnapshot, natal_latitude: float, natal_longitude: float) -> str:
     """SHA-256 of the complete parent content and natal place."""
 
-    content = {"parent": _canonical(asdict(parent)), "natal_latitude": float(natal_latitude).hex(),
+    content = {"parent": _typed(parent), "natal_latitude": float(natal_latitude).hex(),
                "natal_longitude": float(natal_longitude).hex()}
     return hashlib.sha256(json.dumps(content, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
 
@@ -146,13 +160,15 @@ def parent_identity(parent: AstronomySnapshot, natal_latitude: float, natal_long
 def _verified_parent(parent, natal_latitude: float, natal_longitude: float) -> AstronomySnapshot:
     if type(parent) is not AstronomySnapshot:
         raise SolarReturnError("the parent must be a natal AstronomySnapshot")
-    if parent.provenance != profile_provenance(PROFILE):
+    if not _same(parent.provenance, profile_provenance(PROFILE)):
         raise SolarReturnError("the parent's provenance is not exactly PARASHARI_LAHIRI's")
+    if type(parent.julian_day) is not float:
+        raise SolarReturnError("the parent's Julian Day must be a finite float")
     _in_domain("the birth", _finite("the parent's Julian Day", parent.julian_day))
     if not -90.0 <= natal_latitude <= 90.0 or not -180.0 <= natal_longitude <= 180.0:
         raise SolarReturnError("the natal place is out of range")
     recomputed = astronomy_snapshot(parent.julian_day, natal_latitude, natal_longitude, PROFILE)
-    if _canonical(asdict(parent)) != _canonical(asdict(recomputed)):
+    if not _same(parent, recomputed):
         raise SolarReturnError("the parent is not the snapshot of its own instant and place")
     return recomputed
 
@@ -166,9 +182,9 @@ def _require_event(events: tuple, target: float, start: float, end: float):
     if len(events) != 1:
         raise SolarReturnError(f"the window holds {len(events)} events, not one")
     event = events[0]
-    if (event.body, event.kind, event.direction, event.target_longitude) != ("Sun", "return", 1, target):
+    if not _same((event.body, event.kind, event.direction, event.target_longitude), ("Sun", "return", 1, target)):
         raise SolarReturnError("the event is not a direct return of the natal Sun")
-    if event.provenance != profile_provenance(PROFILE):
+    if not _same(event.provenance, profile_provenance(PROFILE)):
         raise SolarReturnError("the event's provenance is not the parent's")
     if not event.residual_arcsec <= RESIDUAL_BOUND_ARCSEC:
         raise SolarReturnError("the event's residual exceeds the certified bound")

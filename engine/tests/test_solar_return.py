@@ -69,6 +69,18 @@ def test_sensitivity_is_a_ratio_of_speeds_and_not_one():
     ({"parent": dataclasses.replace(PARENT, julian_day=math.nan)}, "finite"),
     ({"parent": dataclasses.replace(PARENT, julian_day=math.nextafter(BIRTH, 0.0))}, "not the snapshot"),
     ({"parent": dataclasses.replace(PARENT, julian_day=2415020.0)}, "domain"),
+    ({"parent": dataclasses.replace(PARENT, provenance=dataclasses.replace(
+        PARENT.provenance, ayanamsa_mode=True))}, "provenance"),
+    ({"parent": dataclasses.replace(PARENT, ayanamsa=dataclasses.replace(PARENT.ayanamsa, mode=True))}, "not the snapshot"),
+    ({"parent": dataclasses.replace(PARENT, ayanamsa=dataclasses.replace(
+        PARENT.ayanamsa, value=PARENT.ayanamsa.value.hex()))}, "not the snapshot"),
+    ({"parent": dataclasses.replace(PARENT, houses=dataclasses.asdict(PARENT.houses))}, "not the snapshot"),
+    ({"parent": dataclasses.replace(PARENT, houses=dataclasses.replace(
+        PARENT.houses, houses=list(PARENT.houses.houses)))}, "not the snapshot"),
+    ({"parent": dataclasses.replace(PARENT, sidereal_planets=tuple(PARENT.sidereal_planets.items()))}, "not the snapshot"),
+    ({"parent": dataclasses.replace(PARENT, sidereal_planets={**PARENT.sidereal_planets, 1: None})}, "no part of"),
+    ({"parent": dataclasses.replace(PARENT, houses={1.0, 2.0})}, "no part of"),
+    ({"parent": astronomy_snapshot(2448028, *PLACE)}, "finite float"),
     ({"natal_latitude": PLACE[0] + 1e-6}, "not the snapshot"),
     ({"natal_latitude": math.inf}, "finite"), ({"natal_latitude": 91.0}, "out of range"),
     ({"natal_longitude": True}, "finite"), ({"natal_longitude": 181.0}, "out of range"),
@@ -82,6 +94,15 @@ def test_sensitivity_is_a_ratio_of_speeds_and_not_one():
 def test_refusals(changes, message):
     with pytest.raises(SolarReturnError, match=message):
         call(**changes)
+
+
+def test_typed_content_separates_every_equal_value():
+    values = [1, True, 1.0, "1", "0x1.0000000000000p+0", 0, False, 0.0, -0.0, None, "None", (1,), [1], {"a": 1}, {"a": True}]
+    assert [module._same(left, right) for left in values for right in values].count(True) == len(values)
+    assert module._same(PARENT, astronomy_snapshot(BIRTH, *PLACE))
+    boolean = dataclasses.replace(PARENT, provenance=dataclasses.replace(PARENT.provenance, ayanamsa_mode=True))
+    assert boolean == PARENT and not module._same(boolean, PARENT)
+    assert parent_identity(boolean, *PLACE) != parent_identity(PARENT, *PLACE)
 
 
 def test_every_changed_planet_of_the_parent_is_refused():
@@ -150,7 +171,7 @@ def test_a_sun_that_is_not_direct_at_a_window_end_is_refused(monkeypatch):
 
 
 @pytest.mark.parametrize("changes", [
-    {"body": "Moon"}, {"kind": "longitude"}, {"direction": -1}, {"direction": 0}, {"target_longitude": 1.0}])
+    {"body": "Moon"}, {"kind": "longitude"}, {"direction": -1}, {"direction": 0}, {"direction": True}, {"target_longitude": 1.0}])
 def test_an_event_that_is_not_the_direct_return_is_refused(changes):
     target = PARENT.sidereal_planets["Sun"].longitude
     centre = BIRTH + 5 * module.SIDEREAL_YEAR_DAYS
