@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | INDEX ONLY - navigation aid, not evidence. See "What this file is" below. |
-| Version | 9.79.0 |
+| Version | 9.93.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-01 (WP-K1 stage S2 implemented: KP-P, gate AE.) |
+| Last updated | 2026-12-03 (CONVERGENCE V1 exited; the PR #76 merge authorized.) |
 | Review cadence | Regenerate at the start of a session if stale; not load-bearing if it isn't. |
 
 # AI handoff: current state index
@@ -68,6 +68,178 @@ python scripts/check_adr_numbering.py             # highest issued ADR number
 - `CLAUDE.md` and `.claude/rules/*.md` - operating rules for an AI collaborator in this repository.
 
 ## Task handoff log (Claude -> ChatGPT, most recent first)
+
+### 2026-12-03 - WP-C3 closed; CONVERGENCE V1 exited; PR #76 merge authorized (`ADR-0147`)
+
+- **Owner:** comment `7377022931`, on the CEO PASS at `ccffd70` (comment `7376964938`).
+- **This commit:** records only, since `ccffd70`. CI there: `47091708003`, 4/4.
+- **Next:** the authorized merge, its verification, and the pointers in an `ADR-0147` addendum.
+- **Not authorized:** next-phase implementation, real data, new genuine claims, prediction, confidence, any roadmap change.
+
+### 2026-12-03 - CE4/V6 HOLD (comment `7374169953`) remediated (`ADR-0146` s6)
+
+- **Correction:** `independence.require_structural` accepts only the empty tuple. Nothing else in certified calculation code changed.
+- **Gate AH (38, 25, 11):** 7 direct-compute refusals, the default success, and the direct guard control in place of the populated
+  outer-guard control; the all-excluded outer control retained.
+- **Evidence (`2b5e683`):** A to AG unchanged; mutation audits 52 of 52 (WP-C3) and 17 of 17 (WP-C2); pytest 2,504 passed, 0 skipped;
+  CI `47087755094`, 4/4.
+- **Reconciled:** the state's `STATUS` and `LAST_CI_RUN`; the backlog's `compute` item closed. The label question and the factor-cut
+  revision semantics stay nonblocking.
+- **Not done:** merge, phase exit, new rules, real data, prediction, confidence.
+
+### 2026-12-03 - CONVERGENCE exit HOLD (comment `7371037402`) remediated (`ADR-0146` s5)
+
+- **H1 (CE4, Y6):** correlation input is refused at the entry to `converge`, whatever is excluded; only the empty tuple is no
+  input. Each side, an absent one included, answers disagreement capability.
+- **H2 (Y1):** nothing is cached; every lookup re-reads and re-validates the pinned publication; the accessor's mapping is the
+  caller's own.
+- **H3 (CE9, Q8 s8):** named per-unit dependencies, everything each pair shares, and the named invalidating set, in the result
+  and the explanation, from checked reads; unavailable is never empty; both cuts.
+- **Also in the frozen criteria:** bare falsy correlation inputs (CE4); the decision entry in the identity, and the identity
+  recomputed independently (CE11).
+- **Evidence (`a25b062`):** gate AH 31, 24, 11; A to AG unchanged; mutation audit 50 of 50 (one first-run survivor closed); pytest
+  2,496 passed, 0 skipped; CI `47071915326`.
+- **For the CEO, nonblocking (backlog):** `require_structural` at `compute` tests truth; moderate convergence counts a system
+  whose only unit is factor-incomplete.
+- **Not done:** merge, phase exit, new rules, real data, prediction, confidence.
+
+### 2026-12-02 - CONVERGENCE WP-C3 and the CONVERGENCE exit packet (`ADR-0146` s4)
+
+- **`engine/convergence/`:**
+  - `claims.py`: a pinned claim publication of five synthetic claims; genuine claims only when owner-approved, none in V1;
+  - `result.py`: `converge()`, with scope refusal, mode exclusion, compatibility, per-polarity WP-C2 figures, disagreement
+    capability, the V1 vocabulary (strong refused), the certainty qualifier, BTR absent and the s5 identity;
+  - `explanation.py`: FACT and LIMITATION sentences from the result only.
+- **Evidence (`63d1106`):**
+  - gate AH: 13 refusals, 17 legitimate cases, 7 controls; gates A to AG unchanged;
+  - mutation audit: 28 of 28 caught;
+  - all certifiers, drift and C2 to C4; pytest 2,489 passed, 0 skipped; CI `46882732763`.
+- **Exit packet:** Y1 to Y14, CE1 to CE15 and the mandatory adversarial cases, mapped in `ADR-0146` s4.
+- **Not done:** merge, real data, prediction, confidence, genuine claims; the phase exit is the owner's.
+
+### 2026-12-02 - `ADR-0146`: WP-C2 closed; WP-C3 authorized, design and Y1 to Y14 frozen before coding
+
+- **Claims:** a separately pinned claim publication bound by rule identity and content hash, chosen so as not to move the
+  pinned snapshots. Genuine claims only when owner-approved per rule; none in V1, so genuine analyses say why no answer.
+- **Result:** checked reads; scope refusal; mode exclusion; compatibility; per-polarity WP-C2 figures; "could have disagreed";
+  labels, with strong convergence refused in V1; the certainty qualifier; BTR absent; the s5 identity.
+- **Explanation:** from the result only.
+- **Gate:** AH.
+
+### 2026-12-02 - WP-C2 HOLD H2 remediated (`ADR-0143` s7); the bounded Codex role (`ADR-0145`)
+
+- **Reproduced at `1d33752`:** the KP item on revision 1 and the revised Parashari item on revision 2 gave S = 2 at the chart
+  cut.
+- **Correction:** `shared_origin_dependency` adds the entity's shared origin at the chart cut only. Factor cut, graph identities
+  and WP-C1 are unchanged.
+- **After the fix:** chart cut S 1, I 1, SHARED, invalidating set {shared origin}.
+- **Gate AG 9/12/6:** the known-answer case, a control, and mutant N17.
+- **Evidence (`171bd9473d11974e97e068e47c0c985df901db41`):** mutation audit 17 of 17 caught; CI `46853936145`.
+- **`ADR-0145`:** the owner's Codex and GitHub directive, verbatim, referenced from the constitution s11.4 (DRAFT kept),
+  `CLAUDE_WORKFLOW.md` and `CLAUDE.md`.
+- **Stale state pointers corrected.**
+- **Not done:** WP-C3, merge, real data.
+
+### 2026-12-02 - WP-C2 HOLD remediated (`ADR-0143` s6); the strategic-continuity directive (`ADR-0144`)
+
+- **Reproduced at `064ce11`:** a KP item on revision 1 and a revised Parashari item on revision 2 of one entity gave I = 2,
+  classed INDEPENDENT.
+- **Correction:** `dependencies.unit_origin` gives an entity-level origin. Cuts and graph identities are unchanged. The case now
+  gives I = 1 (UNKNOWN).
+- **Gate AG 9/11/5:** the adversarial case, a single-check control, and mutant N16.
+- **Evidence (`d4bf220889d0f42144592ac2c46fc1fd0e66ceb9`):** mutation audit 16 of 16 caught; CI `46843752394`.
+- **Backlog discovery:** S across revisions, an upper bound under the ratified identities.
+- **`ADR-0144`:** the owner's ten-point directive, verbatim, referenced from `specs/CLAUDE_WORKFLOW.md` and
+  `.claude/rules/governance.md`.
+- **Not done:** WP-C3, merge, real data.
+
+### 2026-12-02 - CONVERGENCE WP-C2: the independence-computation checkpoint (`ADR-0143` s5)
+
+- **`engine/convergence/`:**
+  - exact S (set packing), I (H4-positive), the lexicographically smallest minimum hitting set and exact pair classes;
+  - incomplete units excluded; correlation refused; per polarity;
+  - units from checked store reads only.
+- **Evidence (`5e6581b19c24a6379b05183dc8dd9fdc0b6e1717`):**
+  - equal to an independent validator on 5 hand-built and 240 random families;
+  - the store adversarial cases;
+  - gate AG 9 refusals, 10 legitimate cases, 4 single-check controls; gates A to AF unchanged; mutation audit 15 of 15 caught; CI `46827432140`.
+- **Found:** an unreachable derivation-inheritance branch was removed (no complete derived items in V1).
+- **Not done:** WP-C3, merge, real data.
+
+### 2026-12-02 - `ADR-0143`: WP-C1 closed; WP-C2 authorized; the permanent source-discovery directive
+
+- **WP-C1 closure** ratified at `220a51a`, persisted here.
+- **The directive:**
+  - public source discovery is permitted;
+  - all acquisition is owner-controlled;
+  - no external correspondence, verification requests, purchases, subscriptions or registrations.
+  Recorded in `docs/INTERPRETATION_SOURCE_WITNESSES.md` s6.
+- **WP-C2 design and exit criteria V1 to V13,** fixed before code:
+  - the exact packing S, the hitting set and the H4-positive I;
+  - pair classes; incomplete units excluded from S and I;
+  - correlation refused; per-polarity computation;
+  - store-backed units; gate AG.
+
+### 2026-12-01 - WP-C1 HOLD H1 remediated (`ADR-0142` s4)
+
+- **Reproduced at `db849b8`:** an extra dependency (another planet's underlying factor) into a factor-complete item's profile
+  factor was accepted, and the item still read complete.
+- **Correction:** `_require_factor_incoming` requires exactly the incoming edges each layer node's identity fixes. Shared nodes
+  are accepted, because sharers expect the same edges.
+- **Gate AF 16/9/11:**
+  - refusals for extra dependencies into a profile factor, a profile chart and an underlying factor;
+  - three single-check controls;
+  - a shared-node legitimate case.
+- **Evidence (`4646b5b00224a96cecda508a942fa071a3a92090`):** mutation audit 21 of 21 caught; CI `46647637961`.
+- **Not done:** WP-C2, WP-C3, merge, real data.
+
+### 2026-12-01 - CONVERGENCE WP-C1 implemented (`ADR-0142` s3)
+
+- **W1 to W8 met:**
+  - the pinned factor vocabulary;
+  - read-sets equal to an independent validator, and complete under perturbation, on 144 charts (the OR case included);
+  - an additive factor layer in new append-only tables;
+  - checked completeness on writes and reads;
+  - profile separation over shared underlying factors;
+  - legacy fail-closed; recomputation judged on its own factors.
+- **Evidence (`b735dd611c62f2ddd0ee856103432e5891489d1f`):** gate AF 13 refusals, 8 legitimate cases, 8 single-check controls; gates A to AE as before; mutation audit 19 of 19 caught; CI `46635857221`.
+- **Not done:** WP-C2 and WP-C3, merge, real data, prediction, confidence.
+
+### 2026-12-01 - `ADR-0142`: DP-043 accepted; H8 and the independence design ratified; WP-C1 design fixed
+
+- **`DP-043` s12** (owner: "approved") recorded as `ADR-0142`, with the CEO's four clarifications.
+- **Ratified:** H8 (its s16) and the independence design (its s14), as amended. The CONVERGENCE entry criteria are met for WP-C1.
+- **WP-C1 design, fixed before code:** pinned factor vocabulary; evaluator read-sets with an independent validator and a perturbation
+  check; an additive factor layer in new append-only tables; checked completeness on writes and reads; legacy fail-closed;
+  recomputations judged on their own factors; gate AF. No existing gate output changes.
+
+### 2026-12-01 - `DP-043` 2.0.0: the CEO's architecture HOLD answered
+
+- **H1:**
+  - Complete AND dependency sets, with OR read-sets in full.
+  - Set packing (S) and the minimum hitting set; max-flow only as a single-factor cross-check.
+  - Counterexample checked by brute force: paths give 2, packing gives 1, hitting set {Saturn}.
+- **H2:**
+  - Underlying and profile factor layers.
+  - Additive graph version 2, checked factor completeness, legacy fail-closed, no rewrite.
+  - Conventions never separate.
+- **H3:** N, S (upper) and I (lower, H4-positive only) kept apart; exact pair classes and denominators; the K-flag.
+- **H4:**
+  - Strong convergence defined but proven unreachable in V1.
+  - Alignment by proposition, domain, scope, timing and qualifiers.
+  - Synthetic never genuine; birth-data uncertainty orthogonal; "could have disagreed" defined.
+- **Also:** result identity; CE1 to CE15; W1 to W8; the mandatory adversarial cases. No code.
+
+### 2026-12-01 - WP-K1 closed; CONVERGENCE architecture decisions and certification plan (`ADR-0141`, `DP-043`)
+
+- **Merge:** PR #75 merged at `057cb62`, with parents `c469d39` and the approved `db73985`; post-merge CI `46611741239 (4/4)`.
+- **`ADR-0141`:** the owner's closure and authorization, verbatim. CONVERGENCE implementation is not authorized.
+- **`DP-043`:**
+  - options and recommendations for C1 to C10;
+  - four new gaps from the WP-K1 evidence: evaluated-fact astronomical nodes, profile-less chart nodes, the store's cross-system
+    refusal, and no shared claim;
+  - H8 ratification, the architecture, exit criteria CE1 to CE12, and work packages WP-C1 to WP-C3.
+- **Next:** the CEO's review of `DP-043`; the owner's decisions.
 
 ### 2026-12-01 - WP-K1 stage S2: KP-P (`ADR-0139` s14, s15)
 

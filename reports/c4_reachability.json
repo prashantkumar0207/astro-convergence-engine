@@ -12,7 +12,9 @@
   "material_unknown": [],
   "no_confirmed_violations": true,
   "satisfied": true,
-  "unknown_not_established_either_way": []
+  "unknown_not_established_either_way": [
+   "engine.evidence.store.EntityStore.load"
+  ]
  },
  "rows": {
   "engine.astrology.chart.birth_chart": {
@@ -964,6 +966,387 @@
    "file": "engine/calculations/calculations.py",
    "status": "NOT_IN_USE"
   },
+  "engine.convergence.claims.claim_of": {
+   "caller_count": 1,
+   "callers": [
+    "engine.convergence.result._classify"
+   ],
+   "covered": true,
+   "exported_by": [
+    "engine/convergence/claims.py:__all__"
+   ],
+   "file": "engine/convergence/claims.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.convergence.claims.claims": {
+   "caller_count": 2,
+   "callers": [
+    "engine.convergence.claims.claim_of",
+    "engine.convergence.result._opposing_systems"
+   ],
+   "covered": true,
+   "exported_by": [
+    "engine/convergence/claims.py:__all__"
+   ],
+   "file": "engine/convergence/claims.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.convergence.claims.load_claims": {
+   "caller_count": 1,
+   "callers": [
+    "engine.convergence.claims.claims"
+   ],
+   "covered": true,
+   "exported_by": [
+    "engine/convergence/claims.py:__all__"
+   ],
+   "file": "engine/convergence/claims.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.convergence.claims.require_approved": {
+   "caller_count": 1,
+   "callers": [
+    "engine.convergence.claims.load_claims"
+   ],
+   "covered": true,
+   "exported_by": [
+    "engine/convergence/claims.py:__all__"
+   ],
+   "file": "engine/convergence/claims.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.convergence.claims.require_bound": {
+   "caller_count": 1,
+   "callers": [
+    "engine.convergence.claims.load_claims"
+   ],
+   "covered": true,
+   "exported_by": [
+    "engine/convergence/claims.py:__all__"
+   ],
+   "file": "engine/convergence/claims.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.convergence.claims.require_vocabulary": {
+   "caller_count": 1,
+   "callers": [
+    "engine.convergence.claims.load_claims"
+   ],
+   "covered": true,
+   "exported_by": [
+    "engine/convergence/claims.py:__all__"
+   ],
+   "file": "engine/convergence/claims.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.convergence.dependencies.dependency_catalogue": {
+   "caller_count": 1,
+   "callers": [
+    "engine.convergence.result._side"
+   ],
+   "covered": true,
+   "exported_by": [
+    "engine/convergence/dependencies.py:__all__"
+   ],
+   "file": "engine/convergence/dependencies.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.convergence.dependencies.item_dependencies": {
+   "caller_count": 2,
+   "callers": [
+    "engine.convergence.dependencies.dependency_catalogue",
+    "engine.convergence.dependencies.support_units"
+   ],
+   "covered": true,
+   "exported_by": [
+    "engine/convergence/dependencies.py:__all__"
+   ],
+   "file": "engine/convergence/dependencies.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.convergence.dependencies.shared_origin_dependency": {
+   "caller_count": 2,
+   "callers": [
+    "engine.convergence.dependencies.dependency_catalogue",
+    "engine.convergence.dependencies.item_dependencies"
+   ],
+   "covered": true,
+   "exported_by": [
+    "engine/convergence/dependencies.py:__all__"
+   ],
+   "file": "engine/convergence/dependencies.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.convergence.dependencies.support_units": {
+   "caller_count": 1,
+   "callers": [
+    "engine.convergence.result._side"
+   ],
+   "covered": true,
+   "exported_by": [
+    "engine/convergence/dependencies.py:__all__"
+   ],
+   "file": "engine/convergence/dependencies.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.convergence.dependencies.unit_origin": {
+   "caller_count": 1,
+   "callers": [
+    "engine.convergence.dependencies.support_units"
+   ],
+   "covered": true,
+   "exported_by": [
+    "engine/convergence/dependencies.py:__all__"
+   ],
+   "file": "engine/convergence/dependencies.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.convergence.explanation.render": {
+   "covered": true,
+   "exported_by": [
+    "engine/convergence/explanation.py:__all__"
+   ],
+   "file": "engine/convergence/explanation.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.convergence.independence.compute": {
+   "caller_count": 1,
+   "callers": [
+    "engine.convergence.result._side"
+   ],
+   "covered": true,
+   "exported_by": [
+    "engine/convergence/independence.py:__all__"
+   ],
+   "file": "engine/convergence/independence.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.convergence.independence.independent": {
+   "caller_count": 2,
+   "callers": [
+    "engine.convergence.independence.maximum_independent",
+    "engine.convergence.independence.pair_class"
+   ],
+   "covered": true,
+   "exported_by": [
+    "engine/convergence/independence.py:__all__"
+   ],
+   "file": "engine/convergence/independence.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.convergence.independence.maximum_independent": {
+   "caller_count": 1,
+   "callers": [
+    "engine.convergence.independence.compute"
+   ],
+   "covered": true,
+   "exported_by": [
+    "engine/convergence/independence.py:__all__"
+   ],
+   "file": "engine/convergence/independence.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.convergence.independence.maximum_packing": {
+   "caller_count": 1,
+   "callers": [
+    "engine.convergence.independence.compute"
+   ],
+   "covered": true,
+   "exported_by": [
+    "engine/convergence/independence.py:__all__"
+   ],
+   "file": "engine/convergence/independence.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.convergence.independence.minimum_hitting_set": {
+   "caller_count": 1,
+   "callers": [
+    "engine.convergence.independence.compute"
+   ],
+   "covered": true,
+   "exported_by": [
+    "engine/convergence/independence.py:__all__"
+   ],
+   "file": "engine/convergence/independence.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.convergence.independence.pair_class": {
+   "caller_count": 2,
+   "callers": [
+    "engine.convergence.independence.compute",
+    "engine.convergence.result.pair_sharing"
+   ],
+   "covered": true,
+   "exported_by": [
+    "engine/convergence/independence.py:__all__"
+   ],
+   "file": "engine/convergence/independence.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.convergence.independence.require_bounds": {
+   "caller_count": 1,
+   "callers": [
+    "engine.convergence.independence.compute"
+   ],
+   "covered": true,
+   "exported_by": [
+    "engine/convergence/independence.py:__all__"
+   ],
+   "file": "engine/convergence/independence.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.convergence.independence.require_one_polarity": {
+   "caller_count": 1,
+   "callers": [
+    "engine.convergence.independence.compute"
+   ],
+   "covered": true,
+   "exported_by": [
+    "engine/convergence/independence.py:__all__"
+   ],
+   "file": "engine/convergence/independence.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.convergence.independence.require_side": {
+   "caller_count": 1,
+   "callers": [
+    "engine.convergence.independence.compute"
+   ],
+   "covered": true,
+   "exported_by": [
+    "engine/convergence/independence.py:__all__"
+   ],
+   "file": "engine/convergence/independence.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.convergence.independence.require_structural": {
+   "caller_count": 1,
+   "callers": [
+    "engine.convergence.independence.compute"
+   ],
+   "covered": true,
+   "exported_by": [
+    "engine/convergence/independence.py:__all__"
+   ],
+   "file": "engine/convergence/independence.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.convergence.result.converge": {
+   "covered": true,
+   "exported_by": [
+    "engine/convergence/result.py:__all__"
+   ],
+   "file": "engine/convergence/result.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.convergence.result.disagreement_answers": {
+   "caller_count": 1,
+   "callers": [
+    "engine.convergence.result.converge"
+   ],
+   "covered": true,
+   "exported_by": [
+    "engine/convergence/result.py:__all__"
+   ],
+   "file": "engine/convergence/result.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.convergence.result.label_of": {
+   "caller_count": 1,
+   "callers": [
+    "engine.convergence.result.converge"
+   ],
+   "covered": true,
+   "exported_by": [
+    "engine/convergence/result.py:__all__"
+   ],
+   "file": "engine/convergence/result.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.convergence.result.mode_exclusion": {
+   "caller_count": 1,
+   "callers": [
+    "engine.convergence.result._classify"
+   ],
+   "covered": true,
+   "exported_by": [
+    "engine/convergence/result.py:__all__"
+   ],
+   "file": "engine/convergence/result.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.convergence.result.pair_sharing": {
+   "caller_count": 1,
+   "callers": [
+    "engine.convergence.result._side"
+   ],
+   "covered": true,
+   "exported_by": [
+    "engine/convergence/result.py:__all__"
+   ],
+   "file": "engine/convergence/result.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.convergence.result.require_decomposed": {
+   "caller_count": 1,
+   "callers": [
+    "engine.convergence.result._side"
+   ],
+   "covered": true,
+   "exported_by": [
+    "engine/convergence/result.py:__all__"
+   ],
+   "file": "engine/convergence/result.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.convergence.result.require_no_correlation": {
+   "caller_count": 1,
+   "callers": [
+    "engine.convergence.result.converge"
+   ],
+   "covered": true,
+   "exported_by": [
+    "engine/convergence/result.py:__all__"
+   ],
+   "file": "engine/convergence/result.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.convergence.result.require_not_strong": {
+   "caller_count": 1,
+   "callers": [
+    "engine.convergence.result.label_of"
+   ],
+   "covered": true,
+   "exported_by": [
+    "engine/convergence/result.py:__all__"
+   ],
+   "file": "engine/convergence/result.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.convergence.result.require_scope": {
+   "caller_count": 1,
+   "callers": [
+    "engine.convergence.result.converge"
+   ],
+   "covered": true,
+   "exported_by": [
+    "engine/convergence/result.py:__all__"
+   ],
+   "file": "engine/convergence/result.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.convergence.result.result_record": {
+   "caller_count": 1,
+   "callers": [
+    "engine.convergence.result.converge"
+   ],
+   "covered": true,
+   "exported_by": [
+    "engine/convergence/result.py:__all__"
+   ],
+   "file": "engine/convergence/result.py",
+   "status": "IN_USE_COVERED"
+  },
   "engine.core.julian_day.julian_day": {
    "caller_count": 2,
    "callers": [
@@ -1237,8 +1620,9 @@
    "status": "NOT_IN_USE"
   },
   "engine.evidence.evidence_identifiers.RuleId.from_number": {
-   "caller_count": 3,
+   "caller_count": 4,
    "callers": [
+    "engine.convergence.claims.load_claims",
     "engine.evidence.rule_registry.attestation_from_record",
     "engine.evidence.rule_registry.rule_from_record",
     "engine.evidence.rule_registry.verification_from_record"
@@ -1248,13 +1632,13 @@
    "status": "IN_USE_COVERED"
   },
   "engine.evidence.evidence_identifiers.RuleId.number": {
-   "caller_count": 13,
+   "caller_count": 14,
    "callers": [
+    "engine.convergence.claims.require_approved",
     "engine.evidence.evidence_store.EvidenceStore._require_issued",
     "engine.evidence.rule_registry.RuleRegistry._admitted_genuine",
     "engine.evidence.rule_registry.admitted",
-    "engine.evidence.rule_registry.admitted_identity",
-    "engine.evidence.rule_registry.content_record"
+    "engine.evidence.rule_registry.admitted_identity"
    ],
    "covered": true,
    "file": "engine/evidence/evidence_identifiers.py",
@@ -1293,6 +1677,26 @@
    "file": "engine/evidence/evidence_store.py",
    "status": "IN_USE_COVERED"
   },
+  "engine.evidence.evidence_store.EvidenceStore.factor_layer": {
+   "caller_count": 2,
+   "callers": [
+    "engine.convergence.dependencies.dependency_catalogue",
+    "engine.convergence.dependencies.item_dependencies"
+   ],
+   "covered": true,
+   "file": "engine/evidence/evidence_store.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.evidence.evidence_store.EvidenceStore.factor_status": {
+   "caller_count": 2,
+   "callers": [
+    "engine.convergence.dependencies.item_dependencies",
+    "engine.evidence.evidence_store.EvidenceStore.factor_layer"
+   ],
+   "covered": true,
+   "file": "engine/evidence/evidence_store.py",
+   "status": "IN_USE_COVERED"
+  },
   "engine.evidence.evidence_store.EvidenceStore.graph": {
    "caller_count": 3,
    "callers": [
@@ -1315,8 +1719,9 @@
    "status": "NOT_IN_USE"
   },
   "engine.evidence.evidence_store.EvidenceStore.item_graph": {
-   "caller_count": 1,
+   "caller_count": 2,
    "callers": [
+    "engine.convergence.dependencies.dependency_catalogue",
     "engine.evidence.evidence_store.EvidenceStore.reproduce"
    ],
    "covered": true,
@@ -1342,13 +1747,13 @@
    "status": "IN_USE_COVERED"
   },
   "engine.evidence.evidence_store.EvidenceStore.load": {
-   "caller_count": 7,
+   "caller_count": 12,
    "callers": [
+    "engine.convergence.dependencies.dependency_catalogue",
+    "engine.convergence.dependencies.item_dependencies",
+    "engine.convergence.dependencies.support_units",
     "engine.evidence.evidence_store.EvidenceStore._ancestry",
-    "engine.evidence.evidence_store.EvidenceStore._check",
-    "engine.evidence.evidence_store.EvidenceStore.classify",
-    "engine.evidence.evidence_store.EvidenceStore.join",
-    "engine.evidence.evidence_store.EvidenceStore.persist"
+    "engine.evidence.evidence_store.EvidenceStore._check"
    ],
    "covered": true,
    "file": "engine/evidence/evidence_store.py",
@@ -1417,8 +1822,10 @@
    "status": "NOT_IN_USE"
   },
   "engine.evidence.evidence_store.EvidenceStore.rule_version": {
-   "caller_count": 2,
+   "caller_count": 4,
    "callers": [
+    "engine.convergence.dependencies.dependency_catalogue",
+    "engine.convergence.dependencies.item_dependencies",
     "engine.evidence.evidence_store.EvidenceStore._admitted_rule",
     "engine.evidence.evidence_store.EvidenceStore._check"
    ],
@@ -1445,8 +1852,9 @@
    "status": "IN_USE_COVERED"
   },
   "engine.evidence.evidence_store.item_to_record": {
-   "caller_count": 1,
+   "caller_count": 2,
    "callers": [
+    "engine.convergence.result._inputs",
     "engine.evidence.evidence_store.EvidenceStore.persist"
    ],
    "covered": true,
@@ -1665,6 +2073,136 @@
     "engine/evidence/explanation_boundary.py:__all__"
    ],
    "file": "engine/evidence/explanation_boundary.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.evidence.factor_graph.FactorNode.key": {
+   "caller_count": 2,
+   "callers": [
+    "engine.evidence.factor_graph.layer",
+    "engine.evidence.factor_graph.underlying_key"
+   ],
+   "covered": true,
+   "file": "engine/evidence/factor_graph.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.evidence.factor_graph.canonical": {
+   "caller_count": 2,
+   "callers": [
+    "engine.evidence.factor_graph.FactorNode.key",
+    "engine.evidence.factor_graph._node"
+   ],
+   "covered": true,
+   "exported_by": [
+    "engine/evidence/factor_graph.py:__all__"
+   ],
+   "file": "engine/evidence/factor_graph.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.evidence.factor_graph.layer": {
+   "caller_count": 1,
+   "callers": [
+    "engine.evidence.evidence_store.EvidenceStore._expected_factors"
+   ],
+   "covered": true,
+   "exported_by": [
+    "engine/evidence/factor_graph.py:__all__"
+   ],
+   "file": "engine/evidence/factor_graph.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.evidence.factor_graph.underlying_key": {
+   "covered": true,
+   "exported_by": [
+    "engine/evidence/factor_graph.py:__all__"
+   ],
+   "file": "engine/evidence/factor_graph.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.evidence.factors.derives_from": {
+   "caller_count": 2,
+   "callers": [
+    "engine.evidence.factor_graph.layer",
+    "engine.evidence.factors.underlying_of"
+   ],
+   "covered": true,
+   "exported_by": [
+    "engine/evidence/factors.py:__all__"
+   ],
+   "file": "engine/evidence/factors.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.evidence.factors.factor_set": {
+   "caller_count": 2,
+   "callers": [
+    "engine.projection.kp_natal.expected_factor_set",
+    "engine.projection.natal.expected_factor_set"
+   ],
+   "covered": true,
+   "exported_by": [
+    "engine/evidence/factors.py:__all__"
+   ],
+   "file": "engine/evidence/factors.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.evidence.factors.factor_set_from_record": {
+   "caller_count": 1,
+   "callers": [
+    "engine.evidence.evidence_store.EvidenceStore.factor_status"
+   ],
+   "covered": true,
+   "exported_by": [
+    "engine/evidence/factors.py:__all__"
+   ],
+   "file": "engine/evidence/factors.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.evidence.factors.factor_set_record": {
+   "caller_count": 1,
+   "callers": [
+    "engine.evidence.evidence_store.EvidenceStore._expected_factors"
+   ],
+   "covered": true,
+   "exported_by": [
+    "engine/evidence/factors.py:__all__"
+   ],
+   "file": "engine/evidence/factors.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.evidence.factors.load_vocabulary": {
+   "caller_count": 1,
+   "callers": [
+    "engine.evidence.factors.vocabulary"
+   ],
+   "covered": true,
+   "exported_by": [
+    "engine/evidence/factors.py:__all__"
+   ],
+   "file": "engine/evidence/factors.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.evidence.factors.underlying_of": {
+   "caller_count": 2,
+   "callers": [
+    "engine.evidence.factors.FactorSet.__post_init__",
+    "engine.evidence.factors.factor_set"
+   ],
+   "covered": true,
+   "exported_by": [
+    "engine/evidence/factors.py:__all__"
+   ],
+   "file": "engine/evidence/factors.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.evidence.factors.vocabulary": {
+   "caller_count": 1,
+   "callers": [
+    "engine.evidence.factors.derives_from"
+   ],
+   "covered": true,
+   "exported_by": [
+    "engine/evidence/factors.py:__all__"
+   ],
+   "file": "engine/evidence/factors.py",
    "status": "IN_USE_COVERED"
   },
   "engine.evidence.identifiers.EntityId.from_number": {
@@ -1890,8 +2428,9 @@
    "status": "IN_USE_COVERED"
   },
   "engine.evidence.provenance_graph.chart_node": {
-   "caller_count": 1,
+   "caller_count": 2,
    "callers": [
+    "engine.evidence.evidence_store.EvidenceStore._expected_factors",
     "engine.evidence.provenance_graph.record_graph"
    ],
    "covered": true,
@@ -1914,8 +2453,10 @@
    "status": "IN_USE_COVERED"
   },
   "engine.evidence.provenance_graph.evidence_node": {
-   "caller_count": 2,
+   "caller_count": 4,
    "callers": [
+    "engine.evidence.evidence_store.EvidenceStore._expected_factors",
+    "engine.evidence.evidence_store.EvidenceStore._require_factors",
     "engine.evidence.evidence_store.EvidenceStore.graph",
     "engine.evidence.provenance_graph.record_graph"
    ],
@@ -1927,8 +2468,9 @@
    "status": "IN_USE_COVERED"
   },
   "engine.evidence.provenance_graph.input_node": {
-   "caller_count": 1,
+   "caller_count": 2,
    "callers": [
+    "engine.evidence.evidence_store.EvidenceStore._expected_factors",
     "engine.evidence.provenance_graph.record_graph"
    ],
    "covered": true,
@@ -2024,8 +2566,10 @@
    "status": "IN_USE_COVERED"
   },
   "engine.evidence.provenance_graph.rule_node": {
-   "caller_count": 1,
+   "caller_count": 3,
    "callers": [
+    "engine.convergence.dependencies.dependency_catalogue",
+    "engine.convergence.dependencies.item_dependencies",
     "engine.evidence.provenance_graph.record_graph"
    ],
    "covered": true,
@@ -2099,13 +2643,13 @@
    "status": "NOT_IN_USE"
   },
   "engine.evidence.rule_registry.RuleRegistry.lookup": {
-   "caller_count": 17,
+   "caller_count": 21,
    "callers": [
+    "engine.convergence.claims.require_bound",
+    "engine.convergence.result._opposing_systems",
     "engine.evidence.evidence_store.EvidenceStore._require_kp_untimed",
     "engine.evidence.evidence_store.EvidenceStore._require_untimed",
-    "engine.evidence.explanation_boundary._authoritative",
-    "engine.evidence.rule_registry.RuleRegistry.rule_version",
-    "engine.evidence.rule_registry.require_kp_verified_record"
+    "engine.evidence.explanation_boundary._authoritative"
    ],
    "covered": true,
    "file": "engine/evidence/rule_registry.py",
@@ -2259,13 +2803,13 @@
    "status": "IN_USE_COVERED"
   },
   "engine.evidence.rule_registry.for_evidence": {
-   "caller_count": 10,
+   "caller_count": 14,
    "callers": [
+    "engine.convergence.claims.require_bound",
+    "engine.convergence.result._opposing_systems",
     "engine.evidence.evidence_store.EvidenceStore._admitted_rule",
     "engine.evidence.evidence_store.EvidenceStore._check",
-    "engine.evidence.evidence_store.EvidenceStore._require_kp_untimed",
-    "engine.evidence.evidence_store.EvidenceStore._require_untimed",
-    "engine.evidence.evidence_store.EvidenceStore.register_rule"
+    "engine.evidence.evidence_store.EvidenceStore._require_kp_untimed"
    ],
    "covered": true,
    "exported_by": [
@@ -2708,9 +3252,13 @@
    "status": "NOT_IN_USE"
   },
   "engine.evidence.store.EntityStore.load": {
+   "ambiguous_owner_count": 1,
+   "ambiguous_owner_sample": [
+    "engine.convergence.result.converge"
+   ],
    "covered": true,
    "file": "engine/evidence/store.py",
-   "status": "NOT_IN_USE"
+   "status": "UNKNOWN"
   },
   "engine.evidence.store.EntityStore.persist": {
    "covered": true,
@@ -2768,9 +3316,10 @@
    "status": "IN_USE_COVERED"
   },
   "engine.interpretation.application.SyntheticChart.chart": {
-   "caller_count": 2,
+   "caller_count": 3,
    "callers": [
     "engine.interpretation.application._evaluate_all",
+    "engine.projection.natal.expected_factor_set",
     "engine.projection.natal.expected_item"
    ],
    "covered": true,
@@ -3090,10 +3639,20 @@
    "status": "IN_USE_COVERED"
   },
   "engine.interpretation.conditions.evaluate": {
-   "caller_count": 2,
+   "caller_count": 3,
    "callers": [
     "engine.interpretation.application._evaluate_all",
+    "engine.interpretation.conditions.read_set",
     "engine.projection.natal.expected_item"
+   ],
+   "covered": true,
+   "file": "engine/interpretation/conditions.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.interpretation.conditions.read_set": {
+   "caller_count": 1,
+   "callers": [
+    "engine.projection.natal.expected_factor_set"
    ],
    "covered": true,
    "file": "engine/interpretation/conditions.py",
@@ -3370,9 +3929,10 @@
    "status": "IN_USE_COVERED"
   },
   "engine.kp.significators.judge_marriage": {
-   "caller_count": 1,
+   "caller_count": 2,
    "callers": [
-    "engine.kp_interpretation.conditions.evaluate"
+    "engine.kp_interpretation.conditions.evaluate",
+    "engine.kp_interpretation.conditions.read_set"
    ],
    "covered": true,
    "file": "engine/kp/significators.py",
@@ -3436,9 +3996,10 @@
    "status": "IN_USE_COVERED"
   },
   "engine.kp_interpretation.application.KpSyntheticChart.chart": {
-   "caller_count": 2,
+   "caller_count": 3,
    "callers": [
     "engine.kp_interpretation.application._evaluate_all",
+    "engine.projection.kp_natal.expected_factor_set",
     "engine.projection.kp_natal.expected_kp_item"
    ],
    "covered": true,
@@ -3681,10 +4242,23 @@
    "status": "IN_USE_COVERED"
   },
   "engine.kp_interpretation.conditions.evaluate": {
-   "caller_count": 2,
+   "caller_count": 3,
    "callers": [
     "engine.kp_interpretation.application._evaluate_all",
+    "engine.kp_interpretation.conditions.read_set",
     "engine.projection.kp_natal.expected_kp_item"
+   ],
+   "covered": true,
+   "exported_by": [
+    "engine/kp_interpretation/conditions.py:__all__"
+   ],
+   "file": "engine/kp_interpretation/conditions.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.kp_interpretation.conditions.read_set": {
+   "caller_count": 1,
+   "callers": [
+    "engine.projection.kp_natal.expected_factor_set"
    ],
    "covered": true,
    "exported_by": [
@@ -3916,9 +4490,10 @@
    "status": "NOT_IN_USE"
   },
   "engine.parashari.house_lord.HouseLordChart.lordship": {
-   "caller_count": 1,
+   "caller_count": 2,
    "callers": [
-    "engine.interpretation.conditions.evaluate"
+    "engine.interpretation.conditions.evaluate",
+    "engine.interpretation.conditions.read_set"
    ],
    "covered": true,
    "file": "engine/parashari/house_lord.py",
@@ -4018,6 +4593,14 @@
    "file": "engine/projection/kp_natal.py",
    "status": "IN_USE_COVERED"
   },
+  "engine.projection.kp_natal.expected_factor_set": {
+   "covered": true,
+   "exported_by": [
+    "engine/projection/kp_natal.py:__all__"
+   ],
+   "file": "engine/projection/kp_natal.py",
+   "status": "IN_USE_COVERED"
+  },
   "engine.projection.kp_natal.expected_kp_item": {
    "caller_count": 2,
    "callers": [
@@ -4044,8 +4627,9 @@
    "status": "IN_USE_COVERED"
   },
   "engine.projection.kp_natal.kernel_chart": {
-   "caller_count": 1,
+   "caller_count": 2,
    "callers": [
+    "engine.projection.kp_natal.expected_factor_set",
     "engine.projection.kp_natal.expected_kp_item"
    ],
    "covered": true,
@@ -4127,6 +4711,11 @@
    "file": "engine/projection/natal.py",
    "status": "IN_USE_COVERED"
   },
+  "engine.projection.natal.expected_factor_set": {
+   "covered": true,
+   "file": "engine/projection/natal.py",
+   "status": "NOT_IN_USE"
+  },
   "engine.projection.natal.expected_item": {
    "caller_count": 2,
    "callers": [
@@ -4147,8 +4736,9 @@
    "status": "IN_USE_COVERED"
   },
   "engine.projection.natal.kernel_chart": {
-   "caller_count": 2,
+   "caller_count": 3,
    "callers": [
+    "engine.projection.natal.expected_factor_set",
     "engine.projection.natal.expected_item",
     "engine.projection.natal.require_entity_chart"
    ],
@@ -4286,8 +4876,9 @@
  },
  "schema": "ace-c4-reachability-v1",
  "summary": {
-  "IN_USE_COVERED": 335,
-  "NOT_IN_USE": 143
+  "IN_USE_COVERED": 383,
+  "NOT_IN_USE": 143,
+  "UNKNOWN": 1
  },
  "universe_exclusions": {
   "engine.main.": "API route handlers: callers and exports, not capabilities",

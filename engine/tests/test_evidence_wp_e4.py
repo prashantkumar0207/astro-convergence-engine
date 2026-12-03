@@ -618,7 +618,8 @@ def test_ac14_ac15_evidence_imports_no_calculation_writer_and_no_llm(name):
         "engine.evidence.entity", "engine.evidence.evidence", "engine.evidence.evidence_identifiers",
         "engine.evidence.identifiers", "engine.evidence.store", "engine.models.provenance",
         "engine.evidence.rule_registry",  # the store reads rules only from the pinned registry (ADR-0121)
-        "engine.evidence.provenance_graph"}  # the store records each item's provenance graph (ADR-0122)
+        "engine.evidence.provenance_graph",  # the store records each item's provenance graph (ADR-0122)
+        "engine.evidence.factors", "engine.evidence.factor_graph"}  # and its factor layer, graph version 2 (ADR-0142)
 
 
 def test_ac15_evidence_names_only_a_registered_rule_version(world):

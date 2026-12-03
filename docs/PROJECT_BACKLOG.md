@@ -104,3 +104,21 @@
 - [ ] Monitoring
 - [ ] Releases
 - [ ] Documentation Freeze
+
+---
+
+# Nonblocking discoveries (`ADR-0144` point 7)
+
+- [ ] **CONVERGENCE: factor-cut separation across entity revisions** (`ADR-0143` s6, narrowed by s7).
+  - At the factor cut, S counts units on different revisions of one entity separately, because the ratified underlying-factor
+    identity carries the revision. S stays an upper bound and I is correct.
+  - The chart cut is resolved (s7: the entity's shared origin, S = 1).
+  - The factor cut may remain revision-specific (the CEO's direction). Whether revisions should share underlying factors is
+    for a later work package.
+- [x] **CONVERGENCE: a bare falsy correlation input at `compute`** (`ADR-0146` s5; resolved by s6).
+  - `independence.require_structural` tested truth, so `0.0`, `None` or an empty container passed `compute` and was ignored.
+  - It now accepts only the empty tuple (the CEO's directive, comment `7374169953`; gate AH).
+- [ ] **CONVERGENCE: the label and factor-incomplete units** (`ADR-0146` s5).
+  - The frozen label rule counts the systems that contribute units. A legacy factor-incomplete unit never raises S or I (CE15),
+    but it does count as its system's unit, so moderate convergence can rest on one. The result reports the unit as unavailable.
+  - Whether it should count towards the label is a decision for the CEO and the owner. Nothing was changed.

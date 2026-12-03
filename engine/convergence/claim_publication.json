@@ -1,0 +1,61 @@
+{
+ "claims": [
+  {
+   "content_hash": "50cd5b72bd2c1fd3329ed79e1594fc4ee4245cd6f2b1bb1bcd5d1e08f1cd9b85",
+   "domain": "jataka",
+   "proposition": "synthetic.proposition-a",
+   "qualifiers": [],
+   "rule": 1,
+   "scope": "natal-d1",
+   "timing_class": "untimed-natal",
+   "variant": "base",
+   "version": 1
+  },
+  {
+   "content_hash": "16ccd3e45ea76585bff94ff64fd9ce25b4cfe81efc01df932e6e3b8fdf740be3",
+   "domain": "jataka",
+   "proposition": "synthetic.proposition-a",
+   "qualifiers": [],
+   "rule": 3,
+   "scope": "natal-d1",
+   "timing_class": "untimed-natal",
+   "variant": "reading-b",
+   "version": 1
+  },
+  {
+   "content_hash": "216042f8619a8561849cbcb606ad5c4fe678abb10f7ac4ade5a04c092735e786",
+   "domain": "jataka",
+   "proposition": "synthetic.proposition-b",
+   "qualifiers": [],
+   "rule": 3,
+   "scope": "natal-d1",
+   "timing_class": "untimed-natal",
+   "variant": "reading-a",
+   "version": 1
+  },
+  {
+   "content_hash": "4ace5c48a3730e6db3dff307dd26fcd877142ed2ebc366d10cec1d87b5336f80",
+   "domain": "jataka",
+   "proposition": "synthetic.proposition-a",
+   "qualifiers": [],
+   "rule": 11,
+   "scope": "natal-d1",
+   "timing_class": "untimed-natal",
+   "variant": "base",
+   "version": 1
+  },
+  {
+   "content_hash": "c72c3b56ffa4cea17476d100642c1fbc3cc6dd1237e7d0ca70a4c6223b33a8df",
+   "domain": "jataka",
+   "proposition": "synthetic.proposition-a",
+   "qualifiers": [],
+   "rule": 12,
+   "scope": "natal-d1",
+   "timing_class": "untimed-natal",
+   "variant": "base",
+   "version": 1
+  }
+ ],
+ "decision": "ADR-0146",
+ "schema": "ace-claim-publication-v1"
+}

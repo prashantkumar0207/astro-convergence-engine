@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | ACTIVE REGISTER. **ACCEPTED (47): ADR-0001, ADR-0002, ADR-0005 through ADR-0012, ADR-0015, ADR-0016, ADR-0017, ADR-0033 through ADR-0037, ADR-0039 through ADR-0042, ADR-0044, ADR-0045, ADR-0046, ADR-0048 through ADR-0069**, owner-ratified across 2026-08-13, 2026-08-14, 2026-08-17, 2026-08-18, 2026-08-19, 2026-08-20, 2026-08-21 and 2026-08-22. **`ADR-0069` ratifies `DP-016` Option 1: H-05 closed via a new hermetic-tier test file (`engine/tests/test_vimshottari_hermetic_baseline.py`) freezing the already-oracle-validated Vimshottari anchor construction for five seed cases, plus a genuine negative control independently verified by actually mutating and reverting the production line in-session. No certified value changes; `certify_vimshottari.py`/`VIMSHOTTARI_V1_certification.json` untouched; M-03 scan surface confirmed unaffected. H-06/H-08/M-02/dasha boundary-proximity indicator not touched.** **`ADR-0068` records the owner's ratification of the FOUNDATION-exit readiness audit: "CEO RATIFICATION — FOUNDATION EXIT. I ratify ADR-0068 and declare FOUNDATION EXITED." All six `Q8_CLOSURE_MATRIX.md` s4 implementation-scope items have a settled, ratified disposition (rise/set, panchanga, `TRIKALAM_V1` certified and checkpointed; H-01/H-02 resolved; boundary-proximity indicators and civil-date rendering explicitly decoupled from the checkpoint by their own ratified decisions, `ADR-0067` and the `ADR-0063` addendum). **FOUNDATION IS FORMALLY EXITED AS OF 2026-08-22.** This does NOT authorize JATAKA - `Q8_CLOSURE_MATRIX.md` s5's own entry criteria (the Dasha roadmap's six steps, `docs/DASHA_CERTIFICATION_ROADMAP.md`, `Status: PROPOSED`) remain separately unmet. No certified calculation changed; no FOUNDATION item reopened; `phase-g-governance` not merged to `main`.** **`ADR-0067` ratifies `DP-015`: H-01/`ADR-0066`'s Q8 carve-out reading confirmed textually valid but novel, no precedent claimed; the carve-out's general reach beyond H-01/H-02 confirmed genuinely ambiguous, not silently generalized to any other FOUNDATION item; boundary-proximity indicators decoupled from the current FOUNDATION-exit checkpoint via `DP-015` §F "Option 3 (AMENDED)", ratified exactly as written - explicitly tracked as future work, not certified, does not gate exit, no future consumer may treat it as certified, any future consumer must certify first or explicitly refuse/gate, no certified values changed, no methodology specified here, a future decision paper determines it.** **`ADR-0066` ratifies `DP-014` Option 2: `find_crossings()` now raises `UnsupportedNodePolicyError` for Rahu/Ketu under any `node_policy` other than the certified mean node, converting H-01's silent transit-event incompleteness into an explicit refusal. No certified `TRANSIT_V1` value changes (confirmed by isolated-venv regeneration - only the already-understood ULP noise and volatile fields differed, and that regenerated artifact was discarded, not committed); Options 1/3 not chosen; Tier-0's Locked scope not touched.** **`ADR-0065` ratifies `DP-013`'s H-02 fix Option 1: `TransitEvent.declared_division`, an additive field classified from the exact `target_longitude`, with a new Gate E (genuine negative control) in `certify_transits.py`. No certified `TRANSIT_V1` value changes; Options 2/3 not chosen; Tier-0's Locked scope not touched.** **`ADR-0063` ratifies `DP-012` Option C: civil-date rendering for dasha boundaries is explicitly deferred, not authorized for implementation - `DP-012` itself unedited, per the established "paper is not the decision" discipline. A 2026-08-22 addendum to `ADR-0063` (**ratified**, `Status: ACCEPTED`, per the owner's "CEO RATIFICATION — ADR-0063 ADDENDUM" instruction) records a narrow qualification - `ADR-0063`'s original claim of independently satisfying `Q8_CLOSURE_MATRIX.md` s4 must not be relied upon without it, following `DP-015`'s finding that the carve-out's general reach is genuinely ambiguous - and explicitly decouples civil-date rendering from the current FOUNDATION-exit checkpoint, matching `ADR-0067`'s equivalent treatment of boundary-proximity indicators.** `ADR-0064` ratifies `DP-013` Option C (independent reference + PyJHora) and records the executed reproduction: H-02 independently confirmed for the Sun (2 of 12 sankranti, exact match to the original audit), PyJHora recorded as an evidenced limitation (cannot resolve the defect's own precision scale, by either method tested) rather than manufactured agreement. `TRANSIT_V1` unmodified by the reproduction itself; **pushed and CI-confirmed green** (run `32375941348`, all four jobs, both new steps genuinely executed under the hash-pinned oracle environment). A fix option was chosen 2026-08-21 - see `ADR-0065`.** **`ADR-0062` adds the permanent ACE execution-state mechanism (`docs/ACE_EXECUTION_STATE.md`) plus an explicit prohibition on the user relaying reports between Claude and ChatGPT - operationalizes `ADR-0056`'s already-ratified s11 point 3, does not reopen it.** **`ADR-0060` ratifies `DP-011` Option C seeded by Option B: Rahu Kalam/Yamaganda/Gulika become named, profile-selectable variants; the PyJHora 4.8.7 `trikalam()` convention is independently inspected, transcribed and frozen as the seed variant `PYJHORA_TRIKALAM_V1`. Authorizes only that one variant's implementation/certification work - does not itself certify it, does not authorize a second variant, and does not authorize Muhurta-specific consumption. `ADR-0061` records that implementation as built, locally verified, then **pushed and CI-confirmed green** (run `32358109807`, all four jobs, oracle job genuinely executing `TRIKALAM_V1`'s Gate F) - a 2026-08-20 evidence addendum records the CI confirmation and a recovered, expected M-03 drift finding (177->180, same class as `ADR-0053`/`ADR-0054`); a second 2026-08-20 addendum records a genuine ULP battery added to Gate C (exact sunrise weekday-rollover instant, with negative control), remediating a CEO-audit finding that the prior Gate C was a pinning/tolerance check, not a true ULP battery - **pushed and CI-confirmed green** (run `32361308330`, all four jobs, oracle-job log directly confirming `ulp_boundary_checked: True, ulp_negative_control_verified: True`). A third 2026-08-20 addendum records the **owner's acceptance of `TRIKALAM_V1`'s FOUNDATION per-capability checkpoint** - `TRIKALAM_V1` is now FOUNDATION checkpoint-accepted / production-certified. FOUNDATION's own phase-exit criteria remain open: civil-date rendering is now explicitly deferred by decision (`ADR-0063`, `DP-012` Option C), not implemented; H-01 and H-02 still lack any ratified decision paper.** **`ADR-0056` formalizes the four-role AI collaboration model (USER/CLAUDE/CHATGPT/CODEX); Codex is explicitly excluded from the ACE workflow. `ADR-0057` (CEO-audit HOLD remediation) adds ACE interaction mode and mandatory session-start audit to `specs/CLAUDE_WORKFLOW.md`. `ADR-0058` adds an execution-continuity rule (do not stop prematurely; five terminal stop conditions) to the same document; its `specs/CLAUDE_WORKFLOW.md` edit is committed (`20a9589e3d567bbf86e36b13bf2d61ca734e728e`). `ADR-0059` records the CEO-approved `PANCHANGA_V1` Gate F (genuine PyJHora external-oracle comparison for tithi/yoga/karana, nakshatra explicitly excluded): implemented, committed (`4177d6108236e64d07f6b23499307001f0d7c421`), pushed, and **CI-confirmed green** (run `32242462766`, all four jobs, oracle job genuinely executing Gate F: 66 comparisons, 0 mismatches, negative control verified) under the hash-pinned oracle environment. A 2026-08-19 evidence addendum to `ADR-0059` records the owner's acceptance of Panchanga's FOUNDATION per-capability checkpoint (`Q8_CLOSURE_MATRIX.md` s4); this does not close FOUNDATION's own phase-exit criteria, which still require Rahu Kalam/Yamaganda/Gulika, H-01, and H-02.** Tier-0 is **FORMALLY LOCKED** (ADR-0034), the only s12 Locked artifact. The registry vargas and the sign conventions are **owner-ratified but NOT s12 Locked** (ADR-0035 D3, ADR-0036 D3). **Q8 is now CLOSED** (ADR-0048); **Phase G exited and FOUNDATION entry criteria were independently confirmed satisfied** (this session's evidence reports). **FOUNDATION's first work package, rise/set, is CERTIFIED (`ADR-0054`, `RISE_SET_V1`)**: five owner-ratified conventions (upper-limb disc, standard -50' refraction, elevation accounted for, structured NO_RISE/NO_SET, conventions in `CalculationProfile`/`BirthData`), zero calculation impact on any existing certified capability, two genuine defects found and fixed during its own construction (recorded in the entry). **Panchanga classification-only work (tithi/vara/nakshatra/yoga/karana at a given instant) is now authorised (`ADR-0055`)**: engine-wide 1e-10 promote-up boundary convention, vara consumes the certified rise/set layer, element transition-timing deferred. **Rahu Kalam/Yamaganda/Gulika: `DP-011` (`ADR-0055` item 2's authorized paper) is now ratified (`ADR-0060`, Option C seeded by Option B) and its seed variant `PYJHORA_TRIKALAM_V1` is implemented and CI-confirmed (`ADR-0061`); a second variant remains explicitly NOT authorised.** No later phase (Muhurta, Varshaphal, Prashna, Mundane, BTR, Interpretation, Convergence, UI, ML) is thereby authorised - `docs/Q8_CLOSURE_MATRIX.md` s4 requires its own per-capability checkpoint for each. **Still PROPOSED: ADR-0003, ADR-0004, ADR-0013, ADR-0014, ADR-0018 through ADR-0032, ADR-0038, and ADR-0047.** **`ADR-0079` (`KP_SIGNIFICATOR_V1` certification-integrity repair) is now `ACCEPTED`, ratified 2026-08-28 per the owner's "CEO AUTHORIZATION — ADR-0079 RATIFICATION" instruction, recorded in the "Ratification of ADR-0079" sub-entry - `DP-030`'s own separate primary-source question remains fully open and unaddressed by this ratification.** `ADR-0047`'s originally-reported G5 sample accounting (22/22 complete, 16 independent, 4 ADB_MATCH, 2 unresolved, 14 events) was briefly, and **erroneously**, corrected to "12/22 attempted" by a 2026-08-18 addendum that has since been found (owner-directed forensic reconciliation) to rest on a conflation of the 22-person sample with an unrelated 5-person bridging pilot; a second, later 2026-08-18 addendum **restores 22/22 as the authoritative state** (16 independent, 4 ADB_MATCH: Fichera/Aimar/Serantoni/Bobet, 2 unresolved: Veen/Perquier, 14 independent events) and marks the "12/22" addendum SUPERSEDED/RETRACTED, preserved unedited. `ADR-0047` remains PROPOSED, not ratified, throughout. Ratification is per-entry; an owner existing is not the register being ratified. Includes the ADR-0018 remote-CI evidence addendum (2026-08-11), the ADR-0047 "12/22" addendum (2026-08-18, now retracted), and the ADR-0047 restoration addendum (2026-08-18). |
-| Version | 4.33.0 |
+| Version | 4.46.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-01 (ADR-0139 s15: WP-K1 stage S2 implemented: KP-P, RUL 13, published, attested, admitted, applied, projected and explained; gate AE) |
+| Last updated | 2026-12-03 (ADR-0147: WP-C3 closed; CONVERGENCE V1 exited; the PR #76 merge authorized) |
 | Review cadence | TBD |
 
 # Decision Log (ADR register)
@@ -14580,6 +14580,692 @@ own last clause; the owner's message holds them.)
 - **Evidence:** the library was walked recursively through the read-only mount: 37 PDFs (Parashari 14, KP 22, Jaimini 1), with folders
   04 to 11 empty on 2026-11-30. All 37 were catalogued by SHA-256, and a second run rehashed none. The 21 KP hashes of `ADR-0139` s11 are
   unchanged; one KP book was added since.
+
+---
+
+## ADR-0141 - WP-K1 closure (KP as the second certified analytical system); CONVERGENCE architecture decisions and certification planning authorized (owner decision)
+
+- **Date:** 2026-12-01
+- **Status:** **ACCEPTED** (owner decision, quoted verbatim below, 2026-12-01). CONVERGENCE implementation is NOT authorized.
+- **Context:** WP-K1 (`ADR-0139`) delivered KP as a second, isolated analytical system: stage S1 on synthetic fixtures (gate AD) and
+  stage S2, KP-P, the genuine KP record (gate AE; s14, s15). The CEO passed both stages at
+  `db73985aa92975651aff205e4415d44ef07d94ed`.
+- **Decision (owner text, verbatim):**
+
+> I accept the CEO's final PASS for WP-K1 stages S1 and S2 at HEAD db73985aa92975651aff205e4415d44ef07d94ed.
+>
+> I authorize merging PR #75 into main, recording the milestone closure, and proceeding with CONVERGENCE architecture decisions and certification planning.
+>
+> CONVERGENCE implementation remains subject to approval of its architecture and fixed exit criteria.
+
+- **Milestone closure.**
+  - **The merge.** PR #75 was merged as a normal two-parent merge, pinned to the approved head: merge commit
+    `057cb6275dcc2312cb90ca96c262bb77e988668c`, parents `c469d395c824b225d61a5b98c00c153a407c124a` (main) and
+    `db73985aa92975651aff205e4415d44ef07d94ed`. No squash, rebase or branch deletion. Post-merge CI on `main`: `46611741239 (4/4)`.
+  - **WP-K1 is closed.** ACE now has two independently certified analytical systems:
+    - Parashari, through INTERPRETATION (`ADR-0133` to `ADR-0138`);
+    - KP (`ADR-0139`).
+  - **Deferred:** KP-D, any rule on L6, DBA marriage timing, predictive accuracy, real-data application, P8.
+- **CONVERGENCE, as authorized.**
+  - **Prepared now.** The architecture decisions and certification plan are `DP-043`. It presents options for the independence
+    design's s11 decisions, for four gaps the WP-K1 evidence exposes, for H8's open questions and ratification, and for fixed exit
+    criteria. It decides nothing.
+  - **Entry** (Q8 matrix s8; `ADR-0139` s6) still needs:
+    - H8 ratified;
+    - the independence design approved;
+    - the cut level and the unknown-relationship policy decided;
+    - the owner's approval of the architecture and the fixed exit criteria.
+- **Consequences:**
+  - No CONVERGENCE code is written until the owner decides `DP-043` and approves its architecture and exit criteria.
+  - The first implementation work package `DP-043` proposes, WP-C1 (factor nodes), needs its own authorization.
+- **Evidence:** PR #75; merge `057cb62`; CI `46607659707` at `db73985` (4/4); post-merge CI `46611741239 (4/4)`; `ADR-0139` s15.
+
+---
+
+## ADR-0142 - CONVERGENCE: DP-043 accepted; H8 and the independence design ratified as amended; WP-C1 (factor dependencies) authorized and its design fixed
+
+- **Date:** 2026-12-01
+- **Status:** **ACCEPTED** (owner decision, recorded in `DP-043` s12 at `e8f944e`).
+  - **Authorized:** WP-C1 only.
+  - **Not authorized:** WP-C2 and WP-C3 (each subject to its certification checkpoint), merge, real-data application, rule allocation,
+    prediction and confidence computation.
+- **Context:** `ADR-0141` authorized CONVERGENCE architecture decisions and certification planning. The CEO held `DP-043` 1.0.0 on four
+  architecture defects and passed 2.0.0 at `de9db9a`, subject to four clarifications. `DP-043` s12 records the owner's approval.
+- **Decision (owner text, verbatim, as `DP-043` s12 records it):** "approved", to the consolidated request covering:
+  1. decisions C1 to C11;
+  2. H8 ratification and the amended evidence independence design;
+  3. exit criteria CE1 to CE15 and all mandatory adversarial cases;
+  4. WP-C1 exit criteria W1 to W8;
+  5. the four CEO clarifications;
+  6. implementation and certification of WP-C1.
+
+### 1. What is accepted and ratified
+
+- **`DP-043` 2.0.0** s3 to s9: C1 to C11, CE1 to CE15, the mandatory adversarial cases, W1 to W8.
+- **The four CEO clarifications of `DP-043` s12,** which control where the proposal differs:
+  - factor-incomplete rows never raise S or I, even when every row is incomplete. Unavailable factor provenance is reported. A verified
+    recomputation does not inherit its predecessor's unknown-factor penalty;
+  - a hitting set describes invalidation of recorded support, not the falsity of a life-event proposition. Equally optimal sets are
+    broken deterministically;
+  - V1 compares only compatible untimed natal propositions; future dated comparisons consider actual temporal scope;
+  - absence of a certified opposing rule means disagreement capability is not established, not that disagreement is impossible.
+    Where no comparable pair exists, the answer is "not applicable".
+- **`docs/H8_CONVERGENCE_SPEC.md` is RATIFIED, as amended by `DP-043` and the clarifications** (its s16).
+- **`docs/EVIDENCE_INDEPENDENCE_DESIGN.md` is APPROVED, as amended by `DP-043` and the clarifications** (its s14).
+- **The CONVERGENCE entry criteria** (Q8 matrix s8) are met for WP-C1:
+  - H8 ratified;
+  - the independence design approved;
+  - the cut level (C1) and the unknown-relationship policy (C2) decided.
+  The CEO's independence-computation checkpoint (WP-C2) and exit (WP-C3) remain.
+
+### 2. WP-C1 design (fixed before coding, against W1 to W8)
+
+| # | Design |
+|---|---|
+| W1 | **Vocabulary.** `engine/evidence/factor_vocabulary.json` is a closed table:<ul><li>ten **underlying** factors: the seven planets, the lunar node axis (Rahu and Ketu are one), the ascendant and the midheaven;</li><li>four **profile-factor** kinds: sidereal position (Sun to Ketu), motion (Sun to Ketu), ascendant sign, and Placidus cusp 1 to 12. Each names the underlying factors it derives from.</li></ul>It is pinned by SHA-256 in `engine/evidence/factors.py`, which refuses an altered table or an unlisted factor |
+| W2 | **Read-sets.** Each evaluator in use reports its **full read-set**:<ul><li>`engine.interpretation.conditions.read_set` (Parashari: the ascendant sign, plus the sidereal position of each graha a condition reads);</li><li>`engine.kp_interpretation.conditions.read_set` (KP signification: all twelve Placidus cusps and the sidereal positions of all nine grahas, whichever disjunct decides, plus the sub-lord's motion).</li></ul>The certifier holds an **independent validator**, written apart, and a **perturbation check**: changing any factor outside the read-set leaves the evaluation unchanged. Both run over the 144 synthetic charts for every certified, evaluable rule |
+| W3 | **Additive graph version 2.** A separate factor layer, in new append-only tables: `evidence_factor_sets`, `factor_nodes`, `factor_edges`.<ul><li>Node kinds: UNDERLYING_FACTOR, PROFILE_FACTOR, PROFILE_CHART (`engine/evidence/factor_graph.py`).</li><li>The layer links to the version-1 input, chart and evidence nodes by key.</li><li>The version-1 tables, node kinds and graph checks are untouched, so every version-1 graph and gates A to AE stay byte-identical.</li></ul> |
+| W4 | **Checked completeness.**<ul><li>On persist, the store computes the factor set of every untimed natal or KP item through the governed module of the verifier it holds (`engine.projection.natal`, `engine.projection.kp_natal`; `expected_factor_set`), and records it with its layer, in the same transaction. Failure refuses the write.</li><li>On every checked read, the store recomputes the set and the layer and refuses any missing, extra or substituted factor or edge.</li></ul> |
+| W5 | **Profile separation.** A profile factor's identity carries its profile, and an underlying factor's does not. One body under the Lahiri and KP ayanamshas gives two PROFILE_FACTOR nodes and one UNDERLYING_FACTOR node, and a PROFILE_CHART per profile under the shared chart frame |
+| W6 | **Legacy fail-closed.** `EvidenceStore.factor_status()`:<ul><li>a row with no factor set (recorded before version 2, planted, or dated with no evaluator) reads exactly as before and is reported factor-unavailable, with its reason;</li><li>a verified recomputation is judged on its own recomputed factors, never its predecessor's. Both verifiers accept a store-validated `recomputes` link.</li></ul> |
+| W7 | No certified calculation, kernel or registry publication changes; no recorded row is rewritten |
+| W8 | A new gate, **AF_factor_dependencies**, with refusals and single-check controls, the WP-C1 adversarial cases (profile-separated shared root; an OR condition's unused factors; incomplete legacy; recomputation) and a shared-required-factor case. Then a mutation audit; all certifiers, drift, C2 to C4, pytest with no skip; CI 4/4 |
+
+**Declared changes to existing gates:** none to recorded outputs. Gate AF and its capability are added. The store gains three
+append-only tables and one read check, and the two verifiers accept a validated recomputation link. No existing refusal, count or
+control changes.
+
+### 3. WP-C1 implementation record (W1 to W8)
+
+WP-C1 is implemented to s2 at `b735dd611c62f2ddd0ee856103432e5891489d1f`, in PR #76, CI `46635857221`.
+
+| # | Result |
+|---|---|
+| W1 | `engine/evidence/factor_vocabulary.json`, pinned at `af1d1914…0fd`: ten underlying factors and four profile-factor kinds. Gate AF refuses an altered table (only the pin can), a table deriving from an unlisted factor under its own pin, an unlisted factor, and a factor set whose underlying factors are not its profile factors'. Each has a control or a mutant |
+| W2 | `read_set` in both evaluators. Over the 144 synthetic charts, for every certified evaluable rule (16 Parashari records: the 4 evaluable pinned synthetic records and the 12 admitted version-2 records; 3 KP records: RUL 11, 12 and KP-P v2), each read-set equals the independent validator's. Perturbing any factor outside a read-set (an unread graha; an outer planet; a non-sub-lord's motion) never changes an evaluation. KP-P's read-set is the same on every chart, whichever disjunct decides (the OR case). Defective read-sets are detected |
+| W3 | The factor layer (UNDERLYING_FACTOR, PROFILE_FACTOR, PROFILE_CHART) lives in three new append-only tables. The version-1 tables, node kinds and graph checks are unchanged. Gates A to AE are byte-identical |
+| W4 | The store computes each untimed item's factor set through the governed module of the verifier it holds, records it with its layer on persist, and recomputes both on every checked read. Gate AF refuses a missing, extra or substituted factor, a missing node, an extra edge into an item, and a factor set on a dated item. Each has a single-check control |
+| W5 | One body under Lahiri and KP: two profile factors and two profile charts, one underlying factor, one shared chart frame |
+| W6 | A legacy row reads as before and is reported factor-incomplete, with its reason; so is a dated row. A verified recomputation of a legacy row is factor-complete on its own record |
+| W7 | No kernel, certified calculation, registry publication or recorded row changed |
+| W8 | Gate AF: 13 refusals, 8 legitimate cases, 8 single-check controls. WP-C1 mutation audit: 19 of 19 caught, none surviving. All 25 certifiers, artifact drift, C2 to C4 and pytest (2,480 passed, none skipped) pass; CI 4/4 |
+
+**Changes outside the factor layer, all declared:**
+- the evidence store's import allowlist gains `factors` and `factor_graph` (`test_evidence_wp_e4`);
+- both verifiers accept a store-validated recomputation link;
+- the certification artifact gains gate AF and capability `convergence.factor_dependencies`.
+
+No existing gate's recorded output changed.
+
+WP-C2 and WP-C3, merge, real data, prediction and confidence remain unauthorized.
+
+### 4. Remediation of the CEO's WP-C1 HOLD (H1)
+
+The CEO held WP-C1 at `db849b8`.
+
+- **The defect.** The checked read compared the factor edges into an item's evidence node exactly, but for the layer's internal
+  nodes it only checked that the expected edges existed. An extra, incorrect dependency into one of them was not refused.
+- **Reproduced at `db849b8` before any change.** An edge from another planet's underlying factor into a factor-complete item's
+  PROFILE_FACTOR was accepted, and the item still read factor-complete.
+- **The correction (`EvidenceStore._require_factor_incoming`).** Every node of the item's factor layer must have exactly the
+  incoming edges its own identity fixes, none missing and none extra:
+  - an underlying factor's come from its chart's input node;
+  - a profile chart's come from its chart frame;
+  - a profile factor's come from the underlying factors it derives from and from its profile chart.
+- **Why this is enough.** Items sharing a node expect the same edges into it, so shared nodes are accepted. An item's dependency
+  set is the ancestors of its evidence node, so it is exactly the read-set (DP-043 s4.3). The existence check it replaces is
+  subsumed.
+- **Gate AF additions:**
+  - three refusals: an extra dependency into a profile factor, a profile chart and an underlying factor, each in its own store;
+  - three single-check controls on the new check;
+  - one legitimate case: KP-P and the KP promise fixture share every factor node on one chart, and both read factor-complete.
+  Gate AF is now 16 refusals, 9 legitimate cases and 11 controls.
+- **Evidence.** Mutation audit 21 of 21 caught, two new mutants included. All certifiers, artifact drift, C2 to C4 and pytest
+  (2,480 passed, none skipped) pass. CI `46647637961` at `4646b5b00224a96cecda508a942fa071a3a92090`.
+- **An intermediate CI failure.** The first push (`edf3c8f`, CI 46646172025) failed the report-agreement test: a date-only restore of
+  the evidence-foundations report left it disagreeing with its regenerated artifact. The regenerated report was committed
+  (`4646b5b`). No result changed.
+- **Unchanged:** W1 to W8, legacy semantics, certified lineage, and gates A to AE.
+
+---
+
+## ADR-0143 - CONVERGENCE: WP-C1 closure ratified; WP-C2 (the independence computation) authorized, its design and exit criteria fixed; the permanent source-discovery directive (owner decision)
+
+- **Date:** 2026-12-02
+- **Status:** **ACCEPTED** (owner decision, quoted verbatim below, 2026-12-02).
+  - **Authorized:** WP-C2.
+  - **Not authorized:** WP-C3, merge, real-data use, prediction and confidence computation.
+- **Context:** WP-C1 (`ADR-0142` s2 to s4) was implemented, held once by the CEO (H1) and remediated at
+  `220a51af5c7b89b7a93335b21eba1f817e40fbcd` (CI 4/4).
+- **Decision (owner text, verbatim):**
+
+> WP-C1 closure already ratified at `220a51af5c7b89b7a93335b21eba1f817e40fbcd`. WP-C2 authorized.
+>
+> Verify current Git state, persist ratification if outstanding, and proceed with WP-C2 under ADR-0142 and DP-043. Preserve existing certification gates and lineage. Return one consolidated evidence packet at the independence-computation checkpoint.
+>
+> Record the new permanent owner directive: publicly available source discovery is permitted; all material acquisition is owner-controlled. No external correspondence, organizational verification requests, purchases, subscriptions or registrations. Internal validation requirements remain unchanged.
+>
+> No WP-C3, merge, real-data use, prediction or confidence computation.
+
+### 1. WP-C1 closure
+
+WP-C1 is closed at `220a51a`:
+- W1 to W8 are met (`ADR-0142` s3, s4);
+- gate AF: 16 refusals, 9 legitimate cases, 11 controls;
+- the WP-C1 mutation audit caught 21 of 21.
+
+The ratification was outstanding in the repository on 2026-12-02 and is persisted here.
+
+### 2. The permanent source-discovery directive
+
+This is in force from 2026-12-02 for all work. It is recorded in `docs/INTERPRETATION_SOURCE_WITNESSES.md` s6.
+
+- **Permitted:** discovery of publicly available sources (finding what exists and where).
+- **Owner-controlled:** every acquisition of material, of any kind.
+- **Never done:**
+  - external correspondence;
+  - organizational verification requests;
+  - purchases, subscriptions or registrations.
+- **Unchanged:** internal validation requirements (`ADR-0140`; `docs/VALIDATION_STANDARD.md`).
+
+### 3. WP-C2 design (fixed before coding; `DP-043` s3, s7 C11; `ADR-0142` s1 clarifications)
+
+**Package.** `engine/convergence/` imports only `engine.evidence` and the standard library: no system code (CE8).
+
+**`independence.py` is the pure computation.** Over the support units of one side (one polarity) and a declared cut (factor or
+chart), it computes:
+
+| Figure | Definition |
+|---|---|
+| N | the item and unit counts |
+| S | the exact maximum set packing of the **complete** units' dependency sets |
+| I | the exact maximum set of complete units that are pairwise H4-positive INDEPENDENT: different systems, different origins, disjoint dependency sets at the cut, no derivation |
+| Minimal invalidating set | the minimum hitting set of the complete units' dependency sets, the lexicographically smallest among the minimum ones. It describes invalidation of recorded support, never the falsity of a proposition |
+| Pair classes | SHARED, INDEPENDENT or UNKNOWN; they partition all P = U(U−1)/2 pairs, and a pair with an incomplete unit is UNKNOWN |
+| K | the UNKNOWN pairs inside the chosen packing |
+| Flag | "independence unestablished", raised exactly when K > 0 |
+
+- **Incomplete units** are reported as unavailable and never enter S, I or the hitting set. If every unit is incomplete, then
+  S = I = 0 with N > 0.
+- **Refused:** any correlation input; more than 16 units per side; a dependency universe above 40. Nothing is approximated.
+- **Each polarity is computed on its own.** Nothing is netted.
+
+**`dependencies.py` builds support units from checked store reads only** (`load`, `factor_status`, `factor_layer`,
+`item_graph`).
+
+| Step | How |
+|---|---|
+| Grouping | items linked by a recomputation or a derivation link, or duplicates (the same rule version, entity, chart and evaluated facts), are one unit |
+| Completeness | a unit is complete if any member's factor set is verified. A verified recomputation is not penalized for an incomplete predecessor |
+| Factor-cut dependency set | the members' underlying-factor keys, rule-node keys and evidence-ancestor keys |
+| Chart-cut dependency set | additionally, the origin (input) and chart-frame keys and the profile-chart keys |
+| Origin | the input-node key |
+| System | the producing system |
+
+Mixed polarities on one side are refused.
+
+### 4. WP-C2 exit criteria (fixed before coding)
+
+| # | Criterion |
+|---|---|
+| V1 | Isolation: `engine/convergence` imports only `engine.evidence` and the standard library |
+| V2 | S equals an independent brute-force validator (every subset) on every battery case: hand-built families including the AND counterexample (S = 1) and a deterministic random battery. On single-factor cases, an independent max-flow equals S |
+| V3 | The minimal invalidating set is a minimum hitting set. Its size equals the validator's, and it is the lexicographically smallest minimum set. S never exceeds its size |
+| V4 | I equals the validator; I ≤ S on every case; on single-entity store evidence I ≤ 1 |
+| V5 | Pair classes partition P exactly. UNKNOWN never counts in I. CORRELATED is never produced. K and the flag are exact |
+| V6 | Any correlation input is refused, a null measurement included, so no measurement can raise a figure |
+| V7 | Each polarity is computed on its own; adding opposing units never changes the supporting figures |
+| V8 | Incomplete units never raise S or I, even when all units are incomplete; they are reported as unavailable |
+| V9 | Recomputations, derivations and duplicates are one unit. A verified recomputation of a legacy row is a complete unit |
+| V10 | Store adversarial cases: profile-separated shared root (a Parashari item and a KP item on one chart reading one planet) gives S = 1 at both cuts, with the shared factor in the hitting set; shared required factor (Jupiter ∧ Saturn, Venus ∧ Saturn) gives S = 1 and hitting set {Saturn} |
+| V11 | Determinism: identical inputs give identical figures |
+| V12 | Limits: refused above the bounds, never approximated |
+| V13 | A new gate, **AG_independence_computation**, with refusals and single-check controls; a WP-C2 mutation audit with no survivor; all certifiers, drift, C2 to C4, pytest with no skip; CI 4/4. Gates A to AF are byte-identical |
+
+### 5. WP-C2 implementation record (V1 to V13): for the CEO's independence-computation checkpoint
+
+WP-C2 is implemented to s3 at `5e6581b19c24a6379b05183dc8dd9fdc0b6e1717`, in PR #76, CI `46827432140`.
+
+| # | Result |
+|---|---|
+| V1 | `engine/convergence/` (`independence.py`, `dependencies.py`) imports only `engine.evidence` and the standard library; gate AG checks every module's imports |
+| V2 | S equals an independent bitmask validator, written apart, on five hand-built families and on 240 deterministic random families. The AND counterexample gives S = 1, hitting set {saturn}. On single-factor cases an independent augmenting-path max-flow equals S, and a path count is shown to give 2 where the packing gives 1 |
+| V3 | The hitting set equals the validator's lexicographically smallest minimum set, and S never exceeds its size |
+| V4 | I equals the validator and I ≤ S. One shared origin keeps I at 1 with S = 2. On single-entity store evidence I = 1 |
+| V5 | Pair classes partition P exactly in every case. UNKNOWN never counts in I. No CORRELATED class exists. K and the flag are exact |
+| V6 | Correlation input is refused, a null measurement included (`require_structural`) |
+| V7 | One polarity per side (`require_one_polarity`). Figures are per side and never netted |
+| V8 | In every random family, removing the incomplete units leaves S and I unchanged. An all-incomplete side gives S = I = 0, with its units reported unavailable |
+| V9 | A verified recomputation and its legacy row are one complete unit. A duplicate is one unit. A legacy row alone is unavailable |
+| V10 | A Parashari item and a KP item on one chart, reading one planet, give S = 1 at both cuts and I = 1, with a hitting set of shared underlying factors. The shared-required-factor family gives S = 1 and {saturn} |
+| V11 | Identical inputs give identical units and figures |
+| V12 | More than 16 units, a universe above 40, and a hitting-set search above 2,000,000 are each refused, never approximated (`require_bounds`; the search bound) |
+| V13 | Gate AG: 9 refusals, 10 legitimate cases, 4 single-check controls. WP-C2 mutation audit: 15 of 15 caught, none surviving. All 25 certifiers, artifact drift, C2 to C4 and pytest (2,484 passed, none skipped) pass; CI 4/4. Gates A to AF are byte-identical |
+
+**Found in implementation:**
+- **Derivation inheritance was unreachable.** No factor-complete item carries a derivation link in V1, since the verified untimed
+  items never do, so a branch inheriting a derived item's ancestor dependencies could never run. It was removed rather than
+  shipped as dead code. Derivation links still merge units, and a derived item is factor-incomplete in V1. Inheritance is
+  needed, and must be certified, only once a complete derived item can exist.
+- **One hand-built expectation was wrong:** the chain's lexicographically smallest minimum hitting set is {a, c}, not {b, c}.
+  The validator caught it.
+- **A mutation survivor closed.** The first audit's survivor (recomputations not merged) showed that the gate's recomputation was
+  also a duplicate. A recomputation onto a revised entity record (revision 2), which only the link can merge, was added, and the
+  rerun caught all mutants.
+- **A capability member removed.** A dataclass's `__post_init__` cannot be reached by a static reading, and none is declared
+  elsewhere, so it was removed from the capability's members.
+
+**Not done:** WP-C3 (claims, result, vocabulary, explanation); merge; real data; prediction; confidence.
+
+### 6. Remediation of the CEO's WP-C2 HOLD (V4)
+
+The CEO held WP-C2 at `064ce11a`.
+
+- **The defect.** `dependencies.py` took a unit's origin from its revision-specific input node. So a KP item on revision 1 and a
+  revised Parashari item on revision 2 of one entity were classed INDEPENDENT, contrary to V4's I ≤ 1 for single-entity
+  evidence.
+- **Reproduced at `064ce11` before any change.** Gate AG's original KP item and its revised Parashari item gave I = 2 at both
+  cuts, with the pair classed INDEPENDENT.
+- **The correction (`dependencies.unit_origin`).** The origin against which H4 s10's INDEPENDENT is judged is the entity, the
+  native whose charts the item reads. Every revision and chart of one entity shares it. The cuts, the dependency sets and every
+  graph identity are unchanged.
+- **After the fix.** The same case gives I = 1, with the pair classed UNKNOWN.
+- **Gate AG additions:**
+  - the adversarial case (two revisions are never independent);
+  - a single-check control (a revision-specific origin admits I = 2);
+  - mutant N16.
+  Gate AG is now 9 refusals, 11 legitimate cases and 5 controls.
+- **Evidence.** Mutation audit 16 of 16 caught. All certifiers, drift, C2 to C4 and pytest (2,484 passed, none skipped) pass. CI `46843752394` at
+  `d4bf220889d0f42144592ac2c46fc1fd0e66ceb9`. V1 to V13 are re-verified.
+- **A nonblocking discovery, recorded in the backlog and not changed** (`ADR-0144` point 7).
+  - S counts units on different revisions of one entity separately, because the ratified underlying-factor and input-node
+    identities carry the revision. S remains the upper bound, and I is correct.
+  - So `DP-043` s3.4's statement that the chart cut gives S = 1 for one entity holds only within one revision.
+  - Whether revisions should share underlying factors is a decision for a later work package, not a change made here.
+
+### 7. Remediation of the CEO's WP-C2 HOLD H2 (the chart-cut origin)
+
+The CEO closed H1 (s6) and held WP-C2 narrowly at `1d33752` (PR #76 comment `7340950944`).
+
+- **The finding.** `DP-043` s3.4, accepted by `ADR-0142` s1, requires every natal unit of one entity to share an origin at the
+  chart cut, so S at the chart cut is 1 for a non-empty, complete, single-entity side.
+- **Reproduced at `1d33752` before any change.** The KP item on revision 1 and the revised Parashari item on revision 2 gave
+  S = 2 at the chart cut, with the pair UNKNOWN.
+- **The correction (`dependencies.shared_origin_dependency`).** At the chart cut only, each unit's dependency set gains the
+  entity's shared origin, read from the checked item's entity.
+  - The factor cut is unchanged, and S there stays revision-specific.
+  - No graph node or identity is created or changed, and WP-C1 is not reopened.
+  - No design decision beyond this was needed.
+- **After the fix.** Chart cut: S = 1, I = 1, one SHARED pair, and the entity's shared origin as the single invalidating
+  dependency. Factor cut: S = 2, I = 1, unchanged.
+- **Gate AG additions:**
+  - that known-answer case;
+  - a single-check control (a revision-specific origin separates the revisions, S = 2);
+  - the chart-cut composition check, now including the shared origin;
+  - mutant N17.
+  Gate AG is now 9 refusals, 12 legitimate cases and 6 controls.
+- **Evidence.** Mutation audit 17 of 17 caught. All certifiers, drift, C2 to C4 and pytest (2,484 passed, none skipped) pass. CI `46853936145` at
+  `171bd9473d11974e97e068e47c0c985df901db41`. Gates A to AF are unchanged.
+- **The backlog item of s6** is narrowed to the factor cut, which may remain revision-specific (the CEO's direction).
+
+---
+
+## ADR-0144 - Strategic continuity and decision discipline: a permanent owner directive
+
+- **Date:** 2026-12-02
+- **Status:** **ACCEPTED.** The owner approved the directive on 2026-12-02 and asked that it be persisted wherever required. It is
+  conveyed in PR #76 comment `7337245163`; this entry is the committed record.
+- **Context:** The owner asked that strategy, scope and sequence be kept in Git and protected from drift by conversation. This
+  complements `ADR-0056` (role separation) and `ADR-0058` (execution continuity), which stand unchanged.
+- **Decision (owner-approved text, verbatim):**
+
+> 1. Git is the authoritative source of project strategy, scope, priorities and implementation sequence.
+> 2. Before recommending a strategic change, verify the applicable ratified Charter, ADRs, roadmap, architectural dependencies and current execution state.
+> 3. Distinguish established decisions, new proposals, unresolved questions and authorized implementation.
+> 4. Never reinterpret a status question, exploratory discussion or expression of interest as authorization to change direction.
+> 5. Preserve ratified priorities unless material new evidence demonstrates a reason to reconsider them.
+> 6. Present any proposed strategic change with its evidence, justification, dependency analysis, impact and alternatives. Require explicit owner ratification before changing the roadmap.
+> 7. Record nonblocking discoveries in the existing backlog. Do not interrupt authorized implementation unnecessarily.
+> 8. Do not reopen completed milestones without evidence of a material defect.
+> 9. Maintain execution continuity under ADR-0058. Minimize redundant reviews, prompts, documentation and human intervention.
+> 10. Optimize for completion of the ratified product contract, not the subject of the most recent conversation.
+>
+> Applies permanently to all ACE agents unless explicitly amended by the owner.
+
+- **Where it is recorded:**
+  - `specs/CLAUDE_WORKFLOW.md`, section "Strategic continuity and decision discipline", by reference to this entry;
+  - `.claude/rules/governance.md`, by reference;
+  - its point 7 is applied first in `ADR-0143` s6, whose discovery is recorded in `docs/PROJECT_BACKLOG.md`.
+- **Consequences:** This is not a change to the roadmap, scope or any implementation authorization. It adds no work package and
+  changes no gate. WP-C3 and merge remain unauthorized.
+
+---
+
+## ADR-0145 - A bounded Codex support role, and the standing GitHub responsibility and delegation rule (owner directive)
+
+- **Date:** 2026-12-02
+- **Status:** **ACCEPTED** (owner directive, PR #76 comment `7339573345`, 2026-12-02; this entry is its committed record).
+- **Context:** `ADR-0056` and `docs/PROJECT_CONSTITUTION.md` s11 point 4 exclude Codex from the ACE workflow "unless the user
+  explicitly changes the ACE workflow in a future decision entry". This is that entry, and it is narrow.
+- **Decision (owner text, verbatim):**
+
+> ## Owner directive — bounded Codex support role (2026-12-02)
+>
+> The owner authorizes the use of Codex for non-core work to make productive use of the existing subscription and conserve Claude's tokens, where this can be done without compromising the certified kernel or independent CEO review. This is a narrow amendment to the absolute Codex exclusion in ADR-0056 / PROJECT_CONSTITUTION s11 and owner rules s10; it does not replace the three-party decision and certification authority model.
+>
+> **Standing role allocation:**
+> - Owner: final ratifying authority; all material acquisition remains owner-controlled.
+> - ChatGPT: CEO, architect, task allocator and independent final auditor. Decides whether a task is eligible for delegation, sets its bounded objective and acceptance criteria, independently checks evidence, and retains all PASS/HOLD/FAIL authority.
+> - Claude: sole core repository builder/executor, first auditor, official certification runner, editor/committer of canonical ACE records; owns integration and any production change.
+> - Codex: auxiliary research and execution worker under CEO direction, not a decision or certification authority. Use where it materially reduces Claude effort: public-source discovery (no acquisition or outreach); lawful owner-supplied dataset inventory, integrity and data-quality analysis outside protected holdouts; independent read-only reproduction and diagnostic scripts in isolated scratch workspaces; report/ADR/specification drafts, reference indexes, documentation consistency and repository inventory; synthetic exploratory checks and non-production prototypes. All outputs are proposals or supporting evidence until reviewed.
+>
+> **Controls:** CEO assigns only work consistent with the current ratified roadmap, scope and permissions; do not create speculative work to consume tokens. Prefer Codex for eligible tasks that can be isolated and run without delaying Claude. No Codex edits/commits to the ACE repository, no active branch/worktree interference, no production calculations, rule allocation, official certifier modifications, protected holdout access, unauthorized real-data use or external correspondence/verification/purchases/subscriptions/registrations. No agent audits its own work as independent evidence; ChatGPT verifies Codex findings and Claude integrates only accepted material, with official verification and CEO audit as applicable. Output must be small, reproducible and tied to pinned inputs/SHAs, commands, hashes, findings and limitations; use existing canonical handoff rather than a competing state system. No new approval needed for eligible non-core assignments within authorized scope, but new scope still requires its usual approval.
+>
+> At the next existing governance update, Claude records this bounded owner-authorized amendment in an unused ADR, reconciles ADR-0056 / PROJECT_CONSTITUTION s11 point 4, CLAUDE_WORKFLOW.md and standing agent instructions by reference, and incorporates the earlier strategic-continuity directive in comment 7337245163. Preserve document statuses and all other role restrictions. No interruption of WP-C2 H1 remediation, no roadmap change, no WP-C3 or merge authorization. This comment is owner-direction evidence pending canonical committed integration; it is not itself a commit.
+>
+> ### Permanent GitHub responsibility and delegation rule — owner reaffirmed 2026-12-02
+>
+> - Before any substantial Claude assignment, ChatGPT MUST recover the ratified strategy and current authorized milestone from Git and perform a delegation screen. Assign eligible isolated non-core work to Codex where available and genuinely efficient; retain core work with Claude. Do not ask the owner to repeat this instruction or authorize routine eligible assignments. If Codex is unavailable or delegation adds overhead, keep the shortest safe path and state any material limitation.
+> - Claude retains implementation, local tests/certification, branch commits and pushes, creation/update of implementation PRs, and execution of an expressly approved merge. Do not transfer uncommitted work between agents simply to distribute token usage.
+> - ChatGPT owns live Git/CI evidence retrieval, independent checkpoint audits, posting concise CEO findings and owner-ratified governance decisions on the applicable GitHub PR, and final PASS/HOLD/FAIL. Use Git directly; do not make the owner relay evidence that already exists in Git. Record significant decisions through the canonical Claude integration process; a PR comment is not a committed ADR. No self-approval or unauthorized merge.
+> - The CEO must recover these standing rules at session start and at every milestone transition, apply the strategic-continuity gate (comment 7337245163), and identify any material deviation before issuing a new directive. Keep audit and assignment concise; do not add a separate work package, recurring report, or extra approval cycle solely for task allocation.
+>
+> Incorporate this clarification together with the existing bounded Codex and strategic-continuity directives at the next authorized governance update. It is an operating allocation only, not a roadmap change or permission to change the current WP-C2 checkpoint.
+
+- **What it changes:**
+  - **Codex** gains a bounded auxiliary role for eligible non-core work under the CEO's direction. It is never a decision or
+    certification authority. It does not edit or commit to the ACE repository. Its outputs are proposals or supporting evidence
+    until ChatGPT verifies them and Claude integrates the accepted material.
+  - **Every other role restriction stands:** the three-party decision and certification model, `ADR-0056`'s role separation,
+    `ADR-0058` continuity and `ADR-0144` strategic continuity, which this entry incorporates by reference.
+- **Where it is referenced:**
+  - `docs/PROJECT_CONSTITUTION.md` s11 point 4 (its status kept: DRAFT);
+  - `specs/CLAUDE_WORKFLOW.md`;
+  - `CLAUDE.md`.
+  `ADR-0056` is not edited; this entry amends its Codex exclusion narrowly.
+- **Consequences:** No roadmap change. No work package, WP-C3 or merge authorization. No gate changes.
+
+---
+
+## ADR-0146 - CONVERGENCE: WP-C2 closure ratified; WP-C3 (claims, result, vocabulary, explanation) authorized, its design and exit criteria frozen (owner decision)
+
+- **Date:** 2026-12-02
+- **Status:** **ACCEPTED** (owner ratification, PR #76 comment `7342656948`, 2026-12-02).
+  - **Authorized:** WP-C3 implementation and certification only.
+  - **Not authorized:** merge, real data, prediction and confidence computation. The final CONVERGENCE phase exit is a separate
+    decision.
+- **Context:** The CEO passed the WP-C2 independence-computation checkpoint at `ad06398` (comment `7342530788`).
+- **Decision (owner text, verbatim):**
+
+> I ratify WP-C2 closure at ad06398e94df78eee53bc4b70cfb4013b513200e and authorize WP-C3 implementation and certification only. Preserve all existing gates, governance and roadmap. No merge, real data, prediction or confidence computation.
+
+### 1. WP-C2 closure
+
+WP-C2 is closed at `ad06398`:
+- V1 to V13 are met (`ADR-0143` s5 to s7);
+- gate AG: 9 refusals, 12 legitimate cases, 6 controls;
+- the WP-C2 mutation audit caught 17 of 17.
+
+### 2. WP-C3 design (frozen before coding; `DP-043` s5 to s9, s12; `ADR-0142`; `ADR-0143`; Charter AT11, AT13, AT16)
+
+**`engine/convergence/claims.py`: claims.**
+
+- **Form.** Each rule version's claim lives in a separately pinned claim publication, `engine/convergence/claim_publication.json`,
+  keyed by RUL number, version, variant and content hash. It is never inferred from text.
+  - This is the form `DP-043` C9 takes here. Adding a claim to a published rule as a new rule version would move the pinned
+    snapshots (`ADR-0132` s3) that the earlier gates preserve. The C9 properties are kept: governed, bound to one rule version,
+    and owner-approved per genuine rule.
+- **What a claim holds:**
+  - a proposition, from a closed vocabulary;
+  - a domain (`jataka`);
+  - a scope (`natal-d1`);
+  - a timing class (`untimed-natal`);
+  - qualifiers.
+- **Genuine claims.** A genuine rule carries a claim only when the owner has approved that rule's claim, by decision entry.
+  - None is approved in WP-C3, so the publication holds synthetic fixture claims only: `synthetic.proposition-a` on RUL 1 v1
+    (Parashari, positive), RUL 3 v1 `reading-b` (Parashari, negative), RUL 11 (KP, positive) and RUL 12 (KP, negative); and
+    `synthetic.proposition-b` on RUL 3 v1 `reading-a`.
+  - A genuine analysis therefore states that no reliable answer can be established, and why (AT13).
+- **Refused:** an altered publication; an unlisted proposition; a claim whose content hash is not the published rule's; a genuine
+  claim not owner-approved.
+
+**`engine/convergence/result.py`: the result.** `converge()` takes a store, the evidence identifiers, a reading scope (entity
+and chart label), a proposition, a cut and a mode (genuine or synthetic). It:
+
+| Step | What it does |
+|---|---|
+| Reads | the items through checked reads only |
+| Refuses | items outside the reading scope |
+| Excludes and lists | items of the other mode (a genuine analysis reads no synthetic item); unclaimed items; incompatible items, where V1 compares only equal proposition, domain, scope, untimed-natal timing class and qualifiers |
+| Splits | the compatible items by polarity |
+| Computes | each side's figures with WP-C2 (`support_units`, `compute`), never netted |
+| Records | the WP-C2 figures and, per supporting pair, "could have disagreed" (`DP-043` s6.3, as clarified) |
+| Labels | `DP-043` s6.4, as amended |
+| Reports | the birth-data certainty from the recorded origin, an orthogonal qualifier; BTR as absent |
+| Identity | SHA-256 over every element of `DP-043` s5 |
+
+"Could have disagreed" holds only if each system has an admitted rule of the opposite polarity on the proposition, and the
+units are separated at the cut. Otherwise the answer is "not established", with its reason, or "not applicable" when there is
+no comparable pair.
+
+Labels:
+- **insufficient evidence:** fewer than two systems contribute units on one polarity, or no compatible claim exists;
+- **conflict:** both polarities have units;
+- **moderate convergence:** one polarity, two or more systems, I < 2;
+- **strong convergence** (I ≥ 2) is refused in V1.
+
+**`engine/convergence/explanation.py`: the explanation.**
+- FACT and LIMITATION sentences, built from the result's fields only.
+- It ends with the explanation boundary's non-prediction text.
+- It contains no confidence, prediction or performance.
+
+### 3. WP-C3 exit criteria (frozen before coding)
+
+| # | Criterion |
+|---|---|
+| Y1 | Claims: the pinned publication; the closed vocabulary; binding by identity and content hash; genuine claims only when owner-approved, none in V1. Altered, unlisted, unbound and unapproved claims are refused, each with a control |
+| Y2 | Compatibility (CE13): compared only when proposition, domain, scope, timing class and qualifiers are equal; every other item is listed as not compared, with its reason; V1 compares untimed natal propositions only |
+| Y3 | Synthetic exclusion (CE14): a genuine analysis reads no synthetic item and lists them as excluded; a synthetic result is marked synthetic and never genuine |
+| Y4 | Separate polarities (CE6): each side has its own figures; nothing is netted; conflict reports both |
+| Y5 | Figures (CE1, CE2 to CE5 through WP-C2): N, the bound pair (I, S), the cut, the minimal invalidating set (stated as invalidation of recorded support, not the falsity of the proposition), the pair classes and the flag, at both cuts |
+| Y6 | Disagreement capability (CE1; `DP-043` s6.3 as clarified): "could have disagreed", "not established" with its reason, or "not applicable", per pair |
+| Y7 | Vocabulary (CE10): insufficient evidence, conflict and moderate convergence are each produced by a gate case; strong convergence is refused in V1, with a refusal case and a control |
+| Y8 | Uncertainty (CE7): the birth-data certainty is an orthogonal qualifier read from the recorded origin; BTR is absent; the WP-C2 flags are carried |
+| Y9 | Decomposability (CE9): every result decomposes into units, items, systems, rules and invalidating dependencies; it carries no confidence, prediction or performance field |
+| Y10 | Identity (CE11): deterministic, over the specification and algorithm versions, the graph versions, the cut, the proposition, the scope, the evidence identifiers with their record hashes, the graph keys used, and the rule-publication, claim-publication and factor-vocabulary pins. Identical inputs give the identical identity; a changed cut or input gives a different one |
+| Y11 | Scope and answer (AT13): the result names its reading scope; items outside it are refused; when no reliable answer exists, the result says so and why |
+| Y12 | Explanation: FACT and LIMITATION sentences from the result only, ending in the non-prediction text |
+| Y13 | Isolation (CE8; AT11): `engine/convergence` imports only `engine.evidence` and the standard library |
+| Y14 | A new gate, **AH_convergence_result**, with refusals and single-check controls; a WP-C3 mutation audit with no survivor; all certifiers, drift, C2 to C4, pytest with no skip; CI 4/4. Gates A to AG are byte-identical (AT16) |
+
+### 4. WP-C3 implementation record (Y1 to Y14) and the CONVERGENCE exit packet: for the CEO's CONVERGENCE exit checkpoint
+
+WP-C3 is implemented to s2 and s3 at `63d1106`, in PR #76, CI `46882732763`. With WP-C1 (`ADR-0142`) and WP-C2 (`ADR-0143`), this
+completes the CONVERGENCE V1 work packages. The phase exit is the owner's separate decision.
+
+| # | Result |
+|---|---|
+| Y1 | `claim_publication.json` is pinned (`8c5ccaa0…`) and holds the five synthetic claims of s2. Each is read only for its published rule's content hash. `OWNER_APPROVED_GENUINE` is empty. Refused, each under its own pin: an altered publication, an unlisted proposition, a claim bound to another content hash, a claim on an unpublished rule version, two claims on one rule version, and an unapproved genuine claim (RUL 13 v2). Controls: `require_vocabulary`, `require_bound`, `require_approved`, and the altered publication loading under its own pin |
+| Y2 | Not compared, each with its reason: an item claiming proposition-b; a dated item on a claimed rule; a claim with other qualifiers. Each changes no figure |
+| Y3 | A genuine analysis of the mixed chart (synthetic negatives RUL 3 reading-b and RUL 12 beside the genuine positive RUL 13 v2) reads no synthetic item. It lists every synthetic item as excluded and the genuine item as unclaimed, and gives insufficient evidence. A synthetic result is marked synthetic. Control: `mode_exclusion` |
+| Y4 | Conflict on the mixed chart: the positive (RUL 1, RUL 11) and negative (RUL 3 reading-b, RUL 12) sides are each equal to their own items' WP-C2 figures, reported side by side, never netted |
+| Y5 | Each side carries N, (I, S), the cut, the minimal invalidating set, the pair classes and the flag: at the factor cut N 2, S 1, I 1, one SHARED pair. At the chart cut, S 1, every unit holds the entity's shared origin, and the set has one dependency |
+| Y6 | "Could have disagreed" only when each system has an opposite rule on the proposition in this mode and the units are separated. Otherwise "not established", with its reason: no opposite rule (genuine mode; proposition-b), not separated, or factor provenance unavailable. With one unit, "not applicable". On store evidence every pair is "not established: not separated at the cut" |
+| Y7 | Insufficient evidence (one system), conflict (mixed chart) and moderate convergence (a PROMISED chart with RUL 1 and RUL 11) are each a gate case. Strong convergence (a hand-built side with I = 2) is refused. Control: `require_not_strong` |
+| Y8 | The recorded origin certainty (reported or uncertain) qualifies the result without changing its label or figures. BTR is absent |
+| Y9 | Every unit decomposes into its items, its system and its rules. Every invalidating dependency is one of the side's recorded dependencies. No result field names a confidence, a prediction or a performance |
+| Y10 | Identical inputs, in any order, give the identical result and identity. A changed cut, proposition, input set or mode changes it, and so does a changed claim-publication pin alone, with the result record unchanged |
+| Y11 | Items of another entity or another chart are refused. Control: `require_scope`. With no reliable answer, the result says so and why |
+| Y12 | Each explanation is FACT and LIMITATION sentences from the result. It states the invalidating set as invalidation of recorded support, not as the proposition's falsity, and ends in the non-prediction text |
+| Y13 | `engine/convergence/` imports only `engine.evidence` and the standard library (gates AG and AH) |
+| Y14 | Gate AH: 13 refusals, 17 legitimate cases, 7 controls. WP-C3 mutation audit: 28 of 28 caught. All 25 certifiers, artifact drift, C2 to C4 and pytest (2,489 passed, none skipped) pass; CI 4/4. Gates A to AG are byte-identical. The anti-fitting module count rose from 238 to 241 (three new modules) |
+
+**DP-043 CE1 to CE15:**
+
+| CE | Where certified |
+|---|---|
+| CE1 | Y5 and Y6 (gate AH) |
+| CE2, CE3, CE5 | WP-C2 (gate AG; `ADR-0143` s5) |
+| CE4 | Gate AG, and through the result (gate AH refuses a correlation input to `converge`) |
+| CE6 | Y4 |
+| CE7 | Y8 |
+| CE8 | Y13 |
+| CE9 | Y9 |
+| CE10 | Y7 |
+| CE11 | Y10 |
+| CE12 | Y14, with the WP-C1 and WP-C2 audits (21 of 21; 17 of 17) |
+| CE13 | Y2 |
+| CE14 | Y3 |
+| CE15 | Gate AG (incomplete units never change S or I); WP-C1 (gate AF, legacy fail-closed) |
+
+**The mandatory adversarial cases:**
+
+| Case | Where |
+|---|---|
+| shared required factor | gate AG |
+| profile-separated shared root | gates AF and AG |
+| an OR condition reading an unused factor | gate AF |
+| incomplete legacy graph | gates AF and AG |
+| duplicate and recomputed evidence | gate AG |
+| incompatible claims | gate AH (Y2) |
+| a synthetic negative beside a genuine positive | gate AH (Y3) |
+| a correlation input | gates AG and AH |
+
+**Found in implementation:**
+- **The mode exclusion needed its own check.** It was inline, so no single check could be weakened to show that it is what
+  excludes. It became `mode_exclusion`, with a control.
+- **The chart cut's invalidating dependency is not always the origin.** At the chart cut, the units on one revision share chart
+  keys as well as the entity's origin, and the lexicographically smallest single hitting dependency is one of those keys.
+  The gate checks what holds: S = 1, every unit holds the shared origin, and the set has one dependency.
+- **Three cases were added before the audit ran,** because tracing the planned mutants showed they would survive:
+  - `claim_of` ignoring the content hash;
+  - the identity ignoring its inputs or the claim pin;
+  - a same-polarity rule counted as opposite.
+- **Two mutants were caught by a crash.** The first audit caught all 28, but M12 (dated items compared) and M13 (qualifiers not
+  compared) by a `KeyError` in the gate rather than a named failure. The lookups were made explicit, and the rerun on `63d1106`
+  caught all 28 with named failures. M24 (the sides netted) is caught by WP-C2's own refusal ("never netted").
+- **Strong convergence cannot arise from store evidence in V1.** One entity's natal units share its origin, so I ≤ 1. The
+  refusal is exercised on a hand-built side.
+
+**Not done:** merge; real data; prediction; confidence; genuine claims (none is owner-approved); the CONVERGENCE phase exit,
+which is the owner's.
+
+### 5. CEO HOLD on the CONVERGENCE exit (PR #76 comment `7371037402`): remediation record
+
+The CEO held the CONVERGENCE exit at `70afac8` on three findings against criteria already frozen in s3. Each was reproduced on
+`70afac8` before any change. The remediation is at `a25b062`, CI `47071915326`. It adds no scope, rule, claim or data. Where this
+section and s4 differ, this section controls.
+
+| # | Reproduced at `70afac8` | Correction | Certified by gate AH |
+|---|---|---|---|
+| H1 (CE4, Y6) | A genuine analysis, and any analysis with everything excluded, accepted a nonempty correlation tuple, null measurements included. With both sides absent, the disagreement answer was empty | `require_no_correlation` refuses at the entry to `converge`, before anything is read. Only the empty tuple is no input. Each side, an absent one included, answers disagreement capability: "not applicable" with no comparable pair | 15 refusals: five inputs on each of a populated result, a genuine result with no claim, and a result with everything excluded by the mode. 2 controls. The result and the explanation both say "not applicable" |
+| H2 (Y1) | Inserting a claim for RUL 13 v2 into the mapping `claims()` returned made the genuine mixed analysis admit it as support | Nothing is cached. `claims()` reads and validates the pinned publication on every call and returns a mapping of the caller's own, and `claim_of` and the opposing-rule lookup read only that | Inserting, removing and changing a claim in the returned mapping leaves every later lookup, the genuine result and the synthetic result identical. Control: a live shared mapping admits the inserted genuine claim |
+| H3 (CE9; Q8 s8) | The result carried no dependency membership. The chart-cut pair shares five dependencies, and only the count of the one-member invalidating set was explained | Each unit carries its dependency keys; each side names every dependency (key, kind, name) from the checked read that puts it in the set; each pair carries its class and everything it shares; `require_decomposed` refuses a side that does not decompose. The explanation names the invalidating set, each unit's dependencies and what each pair shares | Known answers at both cuts on both sides, equal to gate AF's read-set validator and the gate's own key transcription; a hand-built pair sharing two dependencies beside one hitting dependency; a legacy unit unavailable, never empty, at both cuts. 4 refusals, 1 control |
+
+**The known answers of H3.** At the factor cut the positive pair (RUL 1, RUL 11) shares exactly `angle.ascendant` and
+`body.saturn`, and the negative pair (RUL 3 reading-b, RUL 12) exactly `angle.ascendant` and `body.moon`. At the chart cut each
+pair also shares the recorded birth input, the chart frame and the entity's shared origin: five dependencies. In every case the
+invalidating set is the one dependency `angle.ascendant`. A birth input is named by entity, revision and chart only, never by
+its recorded details.
+
+**Found while remediating, in the same frozen criteria:**
+- **CE4: a bare falsy input.** `0.0`, `None` and `{}` were accepted even by a populated result, because WP-C2's
+  `require_structural` tests truth. The entry check refuses them. `independence.py` is unchanged (see the backlog).
+- **CE11: the decision entry.** The identity did not cover "the decision entry it implements" (`DP-043` s5). The result now
+  carries `decision`, and its specification is `ace-convergence-result-v2`, since its record changed.
+- **CE11: the certification was narrow.** Only the claim pin was shown to be covered. The gate now recomputes four identities
+  from its own transcription of the whole record and of every input.
+- **A mutation survivor closed.** The first run of the extended audit caught 45 of 46. The survivor dropped the decision entry
+  from the record, because the gate's recomputation borrowed the engine's `result_record`. The gate now transcribes the record
+  itself, four more mutants drop other fields, and the rerun caught 50 of 50.
+- **A gate caught this work.** The first full verification failed the issuer gate and its test: the new refusal labels carried
+  evidence identifiers into the certification artifact. The labels now name the kind of input; the evidence was regenerated and
+  the audit and the full verification were repeated on the corrected tree.
+- **s4 corrected.** s4 said the chart cut's single hitting dependency is a chart key. It is the ascendant factor, the
+  lexicographically smallest of the five shared keys. s4's figures for gate AH (13, 17, 7), its audit (28 of 28), its test
+  count and its Y6 and Y9 rows are superseded here.
+
+**Re-run at `a25b062`:**
+- **Y1 to Y14, CE1 to CE15 and the mandatory adversarial cases** hold as mapped in s4, with the additions above: CE1 and Y6 (H1),
+  CE4 (H1), CE9 (H3), CE11 (identity), CE14 and Y1 (H2), CE15 (the legacy unit).
+- **Gate AH:** 31 refusals, 24 legitimate cases, 11 controls. WP-C3 mutation audit: 50 of 50 caught.
+- **Preserved:** gates A to AG are byte-identical against `ad06398` (33 outputs equal, no earlier gate function changed).
+  `independence.py` and every certified calculation and evidence module are unchanged. `dependencies.py` changed only by addition.
+- **Clean verification:** all 25 certifiers, artifact drift, C2 to C4, the governance gates and pytest (2,496 passed, none skipped);
+  CI 4/4.
+
+**Delegation screen (`ADR-0145`):** a bounded production and certification fix, so Claude's; no Codex task.
+
+**Not done:** merge; the phase exit; new rules; real data; prediction; confidence; genuine claims.
+
+### 6. CEO narrow HOLD on CE4 / `ADR-0143` V6 (PR #76 comment `7374169953`): remediation record
+
+At `cdd6a63` the CEO closed H1, H2 and H3 of s5 and kept one finding. The remediation is at `2b5e683`, CI `47087755094`. Where this
+section, s5 and `ADR-0143` (V6, its implementation record) differ on the correlation refusal, this section controls.
+
+**The finding, reproduced at `cdd6a63`.** The exported `independence.compute` accepted `0.0`, `None`, `[]`, `{}`, `''`, an empty
+set and `False` as its correlation input, because `require_structural` tested truth. CE4 and V6 require refusal of any
+correlation input, a null measurement included. No figure was affected, and `converge` already refused them at its entry.
+
+**The correction.** `require_structural` accepts only the empty tuple, as `require_no_correlation` does. That one condition (and
+its docstring) is the only change to certified calculation code.
+
+**Gate AH (38 refusals, 25 legitimate cases, 11 controls):**
+- 7 refusals at `compute` directly: bare zero, `None`, empty list, empty mapping, empty set, empty string and `False`.
+- 1 legitimate case: the default and the empty tuple give equal figures (S 2).
+- The direct guard control: `require_structural` testing truth admits a bare zero. It replaces the populated outer-guard control,
+  which the corrected inner guard now also refuses. The all-excluded outer control is retained.
+
+**Mutation audit (gates first, then tests).** WP-C3: 52 of 52 caught, with two new mutants (the guard tests truth; the guard
+removed). WP-C2: 17 of 17 caught.
+
+**Preserved:** gates A to AG are equal to their outputs at `ad06398` and `cdd6a63`, and no earlier gate function changed. No frozen
+criterion, figure, cut, graph, claim or label rule changed.
+
+**Clean verification at `2b5e683`:** all 25 certifiers, artifact drift, C2 to C4, the governance gates and pytest (2,504 passed, none
+skipped); CI 4/4.
+
+**Backlog:** the `compute` discovery of s5 is resolved here. The label question and the factor-cut revision semantics remain
+nonblocking, with no design change.
+
+**Delegation screen (`ADR-0145`):** a core guard and its certification, so Claude's; no Codex task.
+
+**Not done:** merge; the phase exit; new rules; real data; prediction; confidence; genuine claims.
+
+---
+
+## ADR-0147 - WP-C3 closure ratified; CONVERGENCE V1 exited; the PR #76 merge authorized (owner decision)
+
+- **Date:** 2026-12-03
+- **Status:** **ACCEPTED** (owner ratification, PR #76 comment `7377022931`, 2026-12-03).
+  - **Authorized:** recording this ratification, and the PR #76 merge into `main` on the conditions in s2.
+  - **Not authorized:** next-phase implementation, real data, new genuine claims, prediction, confidence computation, any roadmap change.
+- **Context:** `ADR-0146` s4 to s6 delivered WP-C3 and the CONVERGENCE exit packet. The CEO passed WP-C3 and the CONVERGENCE V1 exit at
+  `ccffd70` (comment `7376964938`), with no outstanding material blocker, subject to the owner.
+- **Decision (owner text, verbatim):**
+
+> I ratify WP-C3 closure and formally declare CONVERGENCE V1 EXITED at ccffd70a9f11bf86b81d1c5d0448fb35d5f19942. I authorize PR #76 to be merged into main after recording the ratification and verifying the final records-only delta and CI. Verify post-merge CI and update canonical state. No next-phase implementation, real data, prediction or confidence computation is authorized.
+
+### 1. Closure and exit
+
+- **WP-C3 is closed** at `ccffd70a9f11bf86b81d1c5d0448fb35d5f19942`, against Y1 to Y14 (`ADR-0146` s3 to s6). WP-C1 closed at `220a51a`
+  (`ADR-0143`) and WP-C2 at `ad06398` (`ADR-0146` s1).
+- **CONVERGENCE V1 is exited** at the same head, against CE1 to CE15, Q8 s8 and `DP-043` as ratified, within the synthetic-only
+  structural scope. Charter AT11, AT13 and AT16 are supported only within that scope.
+- **What the exit does not claim:** no empirical predictive validity, genuine claim admission, real-data use, prediction or confidence.
+- **The basis of the CEO PASS, as the CEO states it:** the guard, gate AH, gates A to AG and the CI runs (`47087755094` at `2b5e683`,
+  `47091708003` at `ccffd70`, 4/4 each) were checked independently. The local certification, pytest and mutation results were reported
+  by Claude and not rerun by the CEO.
+- **Nonblocking backlog, unchanged** (`docs/PROJECT_BACKLOG.md`): the factor-cut revision semantics; the label and factor-incomplete units.
+
+### 2. The merge
+
+- **Conditions:** the delta since `ccffd70` is records only; the base is still `main` `057cb6275dcc2312cb90ca96c262bb77e988668c`; CI
+  is 4/4 at the final head. Then a standard two-parent merge pinned to that head: no squash, rebase or force-push.
+- **After it:** the merge SHA, parents, tree and post-merge CI are verified, and the final pointers reconciled in an addendum to this
+  entry. Until that addendum, read the merge and its CI live from Git.
+
+**Delegation screen (`ADR-0145`):** commits, pushes and the merge are Claude's; the CEO verifies Git and CI; no Codex task.
 
 ---
 

@@ -37,7 +37,8 @@ from engine.evidence.evidence_identifiers import EvidenceId, RuleId
 from engine.evidence.evidence_store import UNTIMED_SCHEMA_VERSION, EvidenceStore
 from engine.evidence.identifiers import EntityId
 from engine.interpretation import application
-from engine.interpretation.conditions import Evaluation, evaluate
+from engine.evidence.factors import FactorSet, factor_set
+from engine.interpretation.conditions import Evaluation, evaluate, read_set
 from engine.models.birth_data import BirthData
 
 #: Where every projected item says it came from. Defined in the evidence model, which refuses it on any dated item.
@@ -98,7 +99,8 @@ def natal_context(evaluations: tuple) -> ChartContext:
                         signs=tuple(sorted(signs)), significators=())
 
 
-def expected_item(entity: EntityId, chart: ChartReference, candidate: ChartCandidate, rule: RuleReference) -> EvidenceItem:
+def expected_item(entity: EntityId, chart: ChartReference, candidate: ChartCandidate, rule: RuleReference,
+                  recomputes: EvidenceId | None = None) -> EvidenceItem:
     """The one untimed item the certified kernel and the published rule give for this chart. Refused when the rule is
     neither a published synthetic Parashari rule nor an admitted verified one, or does not fire on the chart."""
 
@@ -134,7 +136,19 @@ def expected_item(entity: EntityId, chart: ChartReference, candidate: ChartCandi
         chart=chart, chart_context=natal_context(evaluations),
         timing=UntimedNatal(basis=UntimedBasis.NATAL_PLACEMENT), polarity=published.polarity,
         confidence=Confidence(**{name: None for name in CONFIDENCE_COMPONENTS}), historical_performance=None,
-        derived_from=(), recomputes=None, provenance=PROJECTION_PROVENANCE, data_class=DataClass.SYNTHETIC)
+        derived_from=(), recomputes=recomputes, provenance=PROJECTION_PROVENANCE, data_class=DataClass.SYNTHETIC)
+
+
+def expected_factor_set(item: EvidenceItem, candidate: ChartCandidate) -> FactorSet:
+    """The full read-set of the item's rule on its entity chart, recomputed by the certified kernel (ADR-0142 W2, W4):
+    the store records it on write and recomputes it on every checked read."""
+
+    published = rule_registry.for_evidence(item.rule.rule, item.rule.version, item.rule.variant).lookup(
+        item.rule.rule, item.rule.version, item.rule.variant)
+    facts = kernel_chart(candidate).chart()
+    read = {factor for condition in (published.condition, *published.activation_conditions)
+            for factor in read_set(condition, facts)}
+    return factor_set(facts.provenance.profile_name, read)
 
 
 def verify_natal_item(item: EvidenceItem, candidate: ChartCandidate) -> None:
@@ -142,7 +156,8 @@ def verify_natal_item(item: EvidenceItem, candidate: ChartCandidate) -> None:
 
     if type(item) is not EvidenceItem or type(item.timing) is not UntimedNatal:
         raise ProjectionError("the natal verifier checks untimed natal evidence items only")
-    require_expected(item, expected_item(item.entity, item.chart, candidate, item.rule))
+    # A recomputation's link is validated by the store (same entity, rule and system); its content is re-derived here.
+    require_expected(item, expected_item(item.entity, item.chart, candidate, item.rule, item.recomputes))
 
 
 def require_expected(item: EvidenceItem, expected: EvidenceItem) -> None:

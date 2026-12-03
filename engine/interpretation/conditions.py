@@ -82,3 +82,17 @@ def evaluate(condition: Condition, chart: HouseLordChart) -> Evaluation:
     return Evaluation(kind=condition.kind, parameters=tuple(sorted(condition.parameters)),
                       facts=tuple((name, facts[name]) for name in FACT_NAMES[condition.kind]),
                       holds=answer(condition.kind, parameters, facts))
+
+
+def read_set(condition: Condition, chart: HouseLordChart) -> tuple:
+    """The full read-set of one condition's evaluation on this chart, as (kind, subject) pairs (ADR-0142 W2): the Lagna's
+    sign (it fixes every whole-sign house and house sign) and the sidereal position of each graha the condition reads. It
+    is refused exactly where evaluate() is."""
+
+    evaluate(condition, chart)
+    parameters = dict(condition.parameters)
+    if condition.kind == "house_lord_in_house":
+        return tuple(sorted({("ascendant_sign", "Lagna"), ("sidereal_position", chart.lordship(parameters["lord_of"]).lord)}))
+    if condition.kind == "planet_in_house":
+        return tuple(sorted({("ascendant_sign", "Lagna"), ("sidereal_position", parameters["planet"])}))
+    return (("sidereal_position", parameters["planet"]),)

@@ -69,5 +69,21 @@ def evaluate(condition: rule_registry.Condition, chart: KpChart) -> KpEvaluation
                         holds=bool(set(judgment.signification_set) & set(houses)))
 
 
-__all__ = ["CERTIFIED_INPUT", "KIND", "KpConditionError", "KpEvaluation", "evaluate", "require_certified_condition",
-           "require_kp_chart"]
+#: Every profile factor KP_SIGNIFICATOR_V1 reads to decide the 7th cusp's sub-lord's significations, whichever disjunct
+#: decides (DP-043 s3.3): every Placidus cusp (occupancy and ownership of all twelve houses) and every graha's sidereal
+#: position (occupancy, star lords, node substitution). The sub-lord's motion is added per chart (its retrograde qualifier).
+KP_READ_FACTORS = tuple(("placidus_cusp", str(number)) for number in range(1, 13)) + \
+    tuple(("sidereal_position", graha) for graha in significators.KP_GRAHAS)
+
+
+def read_set(condition: rule_registry.Condition, chart: KpChart) -> tuple:
+    """The full read-set of one condition's evaluation on this chart, as (kind, subject) pairs (ADR-0142 W2). It is
+    refused exactly where evaluate() is."""
+
+    evaluate(condition, chart)
+    judgment = significators.judge_marriage(chart)
+    return tuple(sorted(set(KP_READ_FACTORS) | {("motion", judgment.sub_lord)}))
+
+
+__all__ = ["CERTIFIED_INPUT", "KIND", "KP_READ_FACTORS", "KpConditionError", "KpEvaluation", "evaluate", "read_set",
+           "require_certified_condition", "require_kp_chart"]

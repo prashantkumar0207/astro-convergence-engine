@@ -51,6 +51,7 @@ from __future__ import annotations
 import json
 import sqlite3
 import sys
+from dataclasses import dataclass
 from pathlib import Path
 
 from engine.evidence.entity import ChartCandidate, DataClass, ParentLink, RecordProvenance
@@ -60,6 +61,8 @@ from engine.evidence.evidence import (
     RuleSpec, RuleVersion, Supplied, TimingContext, TimingKind, UntimedBasis, UntimedNatal, provenance_differences,
 )
 from engine.evidence.evidence_identifiers import EVD_FAMILY, EVD_LAST, EvidenceId, RuleId
+import engine.evidence.factor_graph as factor_graph
+import engine.evidence.factors as factors_model
 import engine.evidence.provenance_graph as provenance_graph
 import engine.evidence.rule_registry as rule_registry
 from engine.evidence.identifiers import EntityId
@@ -107,7 +110,7 @@ def require_governed_kp_verifier(verifier) -> None:
 
 
 _APPEND_ONLY = ("registered_rule_versions", "evidence_items", "evidence_relationships", "graph_nodes",
-                "graph_edges")
+                "graph_edges", "evidence_factor_sets", "factor_nodes", "factor_edges")
 _SCHEMA = """
 CREATE TABLE IF NOT EXISTS evidence_issuers (family TEXT PRIMARY KEY, last_number INTEGER NOT NULL CHECK (last_number >= 0));
 CREATE TABLE IF NOT EXISTS registered_rule_versions (
@@ -141,6 +144,21 @@ CREATE TABLE IF NOT EXISTS graph_edges (
     target_key TEXT NOT NULL REFERENCES graph_nodes (node_key),
     position INTEGER NOT NULL CHECK (position >= 0),
     UNIQUE (source_key, kind, target_key)
+);
+CREATE TABLE IF NOT EXISTS evidence_factor_sets (
+    evidence_id TEXT PRIMARY KEY REFERENCES evidence_items (evidence_id),
+    payload TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS factor_nodes (
+    node_key TEXT PRIMARY KEY CHECK (length(node_key) = 64),
+    kind TEXT NOT NULL,
+    payload TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS factor_edges (
+    source_key TEXT NOT NULL,
+    kind TEXT NOT NULL,
+    target_key TEXT NOT NULL,
+    PRIMARY KEY (source_key, kind, target_key)
 );
 CREATE TRIGGER IF NOT EXISTS evidence_issuers_never_decrease BEFORE UPDATE ON evidence_issuers
     WHEN NEW.last_number < OLD.last_number
@@ -331,6 +349,19 @@ def relationship_from_record(record: dict) -> Relationship:
                         basis=data["basis"])
 
 
+@dataclass(frozen=True, slots=True)
+class FactorStatus:
+    """Whether an item's factor dependencies are recorded and verified (ADR-0142 W6). `graph_version` is 2 when its
+    factor layer is recorded, 1 otherwise; `factors` is its verified FactorSet, or None with the reason it is unavailable.
+    A recomputation is judged on its own record only: its predecessor's status is never consulted."""
+
+    evidence: EvidenceId
+    graph_version: int
+    complete: bool
+    factors: "factors_model.FactorSet | None"
+    reason: str
+
+
 def _encode(record: dict) -> str:
     return json.dumps(record, sort_keys=True, separators=(",", ":"))
 
@@ -512,8 +543,125 @@ class EvidenceStore:
             except provenance_graph.GraphError as exc:
                 raise StoreError(f"the provenance graph cannot be recorded: {exc}") from exc
             self._write_graph(graph)
+            if self._factor_function(item) is not None:
+                self._write_factors(evidence_id, item, candidate)
             return evidence_id
         return self._transaction(work)
+
+    # ------------------------------------------------------------ the factor layer, graph version 2 (ADR-0142)
+
+    def _factor_function(self, item: EvidenceItem):
+        """The governed function recomputing an item's factor set: `expected_factor_set` of the module whose verifier
+        the store holds for the item's untimed basis. None for an item no evaluator reports a read-set for (dated)."""
+
+        if not _untimed(item):
+            return None
+        governed = GOVERNED_KP_VERIFIER if item.timing.basis is UntimedBasis.KP_CUSP_SIGNIFICATION else \
+            GOVERNED_NATAL_VERIFIER
+        module = sys.modules[governed[0]] if governed[0] in sys.modules else None
+        function = module.__dict__["expected_factor_set"] if module is not None and \
+            "expected_factor_set" in module.__dict__ else None
+        if function is None:
+            raise StoreError(f"{governed[0]}.expected_factor_set is not loaded; an untimed item's factor set is "
+                             f"computed only by its governed module (ADR-0142 W4)")
+        return function
+
+    def _expected_factors(self, evidence_id: EvidenceId, item: EvidenceItem, candidate: ChartCandidate) -> tuple:
+        """The item's factor-set record and factor layer, recomputed from its chart by the governed function."""
+
+        try:
+            found = self._factor_function(item)(item, candidate)
+        except (ValueError, KeyError, TypeError) as exc:
+            raise StoreError(f"{evidence_id}: its factor set cannot be recomputed from its chart: {exc}") from exc
+        nodes, edges = factor_graph.layer(
+            {"entity": item.entity.value, "entity_revision": item.chart.entity_revision,
+             "chart_label": item.chart.chart_label}, item.chart_context.varga,
+            provenance_graph.input_node(item.entity, item.chart, candidate).key,
+            provenance_graph.chart_node(item.entity, item.chart, item.chart_context.varga).key,
+            provenance_graph.evidence_node(evidence_id, item).key, found)
+        return factors_model.factor_set_record(found), nodes, edges
+
+    def _write_factors(self, evidence_id: EvidenceId, item: EvidenceItem, candidate: ChartCandidate) -> None:
+        """Record a new item's factor set and layer. Called only by persist(), inside its transaction (ADR-0142 W4)."""
+
+        record, nodes, edges = self._expected_factors(evidence_id, item, candidate)
+        self._db.execute("INSERT INTO evidence_factor_sets (evidence_id, payload) VALUES (?, ?)",
+                         (evidence_id.value, _encode(record)))
+        for key, (kind, payload) in nodes.items():
+            row = self._db.execute("SELECT kind, payload FROM factor_nodes WHERE node_key = ?", (key,)).fetchone()
+            if row is None:
+                self._db.execute("INSERT INTO factor_nodes (node_key, kind, payload) VALUES (?, ?, ?)", (key, kind, payload))
+            elif tuple(row) != (kind, payload):
+                raise StoreError(f"factor node {key} is already recorded as another node (ADR-0142 W3)")
+        for source, kind, target in edges:
+            self._db.execute("INSERT OR IGNORE INTO factor_edges (source_key, kind, target_key) VALUES (?, ?, ?)",
+                             (source, kind, target))
+
+    def _require_factors(self, evidence_id: EvidenceId, item: EvidenceItem) -> None:
+        """A recorded factor set is exactly its chart's recomputed read-set, and its layer is recorded exactly: a missing,
+        extra or substituted factor, node or edge is refused (ADR-0142 W4). An item with no factor set recorded is
+        factor-incomplete and reads as before (W6)."""
+
+        row = self._db.execute("SELECT payload FROM evidence_factor_sets WHERE evidence_id = ?",
+                               (evidence_id.value,)).fetchone()
+        if row is None:
+            return
+        if self._factor_function(item) is None:
+            raise StoreError(f"{evidence_id}: a factor set is recorded only for an item an evaluator reports a read-set "
+                             f"for (ADR-0142 W4)")
+        record, nodes, edges = self._expected_factors(evidence_id, item, self._candidate(item))
+        if json.loads(row[0]) != record:
+            raise StoreError(f"{evidence_id}: the recorded factor set is not its chart's recomputed read-set: a factor is "
+                             f"missing, extra or substituted (ADR-0142 W4)")
+        for key, (kind, payload) in nodes.items():
+            found = self._db.execute("SELECT kind, payload FROM factor_nodes WHERE node_key = ?", (key,)).fetchone()
+            if found is None or tuple(found) != (kind, payload):
+                raise StoreError(f"{evidence_id}: a node of its factor layer is missing or differs (ADR-0142 W4)")
+        target = provenance_graph.evidence_node(evidence_id, item).key
+        recorded = {tuple(edge) for edge in self._db.execute(
+            "SELECT source_key, kind, target_key FROM factor_edges WHERE target_key = ?", (target,)).fetchall()}
+        if recorded != {edge for edge in edges if edge[2] == target}:
+            raise StoreError(f"{evidence_id}: the factor edges into it are not its recomputed read-set (ADR-0142 W4)")
+        self._require_factor_incoming(evidence_id, nodes, edges)
+
+    def _require_factor_incoming(self, evidence_id: EvidenceId, nodes: dict, edges: tuple) -> None:
+        """Every node of the item's factor layer has exactly its expected incoming edges: none missing, none extra (CEO
+        HOLD H1 on WP-C1; DP-043 s4.3). A node's legitimate incoming edges are fixed by its own identity: an underlying
+        factor's from its chart's input node, a profile chart's from its chart frame, a profile factor's from the
+        underlying factors it derives from and its profile chart. So items sharing a node expect the same edges into it,
+        and an item's dependencies, the ancestors of its evidence node, are exactly its read-set."""
+
+        for key in nodes:
+            recorded = {tuple(edge) for edge in self._db.execute(
+                "SELECT source_key, kind, target_key FROM factor_edges WHERE target_key = ?", (key,)).fetchall()}
+            if recorded != {edge for edge in edges if edge[2] == key}:
+                raise StoreError(f"{evidence_id}: a node of its factor layer has a missing or an extra dependency: its "
+                                 f"incoming edges are not those its identity fixes (ADR-0142 W4)")
+
+    def factor_status(self, evidence_id: EvidenceId) -> FactorStatus:
+        """Whether the item's factor dependencies are recorded and verified, through a checked read (ADR-0142 W6). A
+        recomputation is judged on its own record; its predecessor is never consulted (DP-043 s12)."""
+
+        item = self.load(evidence_id)
+        row = self._db.execute("SELECT payload FROM evidence_factor_sets WHERE evidence_id = ?",
+                               (evidence_id.value,)).fetchone()
+        if row is not None:
+            return FactorStatus(evidence_id, factors_model.FACTOR_GRAPH_VERSION, True,
+                                factors_model.factor_set_from_record(json.loads(row[0])),
+                                "factor set recorded at creation and recomputed on this read")
+        reason = "no evaluator reports a read-set for a dated item" if not _untimed(item) else \
+            "recorded before graph version 2, or written past persist"
+        return FactorStatus(evidence_id, 1, False, None,
+                            f"factor provenance unavailable: {reason}; factor-incomplete (ADR-0142 W6)")
+
+    def factor_layer(self, evidence_id: EvidenceId) -> tuple:
+        """The item's verified factor layer, (nodes, edges), or ((), ()) when it is factor-incomplete (ADR-0142 W3)."""
+
+        item = self.load(evidence_id)
+        if not self.factor_status(evidence_id).complete:
+            return {}, ()
+        _record, nodes, edges = self._expected_factors(evidence_id, item, self._candidate(item))
+        return nodes, edges
 
     def _write_graph(self, graph: provenance_graph.Graph) -> None:
         """Record a new item's nodes and edges. Called only by persist(), inside its transaction (ADR-0122 AC1). A
@@ -904,6 +1052,7 @@ class EvidenceStore:
         self._require_kp_identity_untimed(item)
         if _untimed(item):
             self._require_untimed(item, self._candidate(item))
+        self._require_factors(evidence_id, item)
         return item
 
     def load(self, evidence_id: EvidenceId) -> EvidenceItem:
@@ -1117,4 +1266,5 @@ class EvidenceStore:
 __all__ = ["SCHEMA_VERSION", "UNTIMED_SCHEMA_VERSION", "NATAL_PLACEMENT_KINDS", "GOVERNED_NATAL_VERIFIER",
            "GOVERNED_KP_VERIFIER", "KP_SIGNIFICATION_KINDS", "require_governed_kp_verifier",
            "require_governed_verifier", "EvidenceStore", "EvidenceModelError", "item_to_record", "item_from_record",
-           "rule_to_record", "rule_from_record", "relationship_to_record", "relationship_from_record"]
+           "rule_to_record", "rule_from_record", "relationship_to_record", "relationship_from_record",
+           "FactorStatus"]

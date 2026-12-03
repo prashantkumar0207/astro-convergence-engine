@@ -1,0 +1,130 @@
+{
+ "profile_kinds": {
+  "ascendant_sign": {
+   "Lagna": [
+    "angle.ascendant"
+   ]
+  },
+  "motion": {
+   "Jupiter": [
+    "body.jupiter"
+   ],
+   "Ketu": [
+    "body.lunar_node"
+   ],
+   "Mars": [
+    "body.mars"
+   ],
+   "Mercury": [
+    "body.mercury"
+   ],
+   "Moon": [
+    "body.moon"
+   ],
+   "Rahu": [
+    "body.lunar_node"
+   ],
+   "Saturn": [
+    "body.saturn"
+   ],
+   "Sun": [
+    "body.sun"
+   ],
+   "Venus": [
+    "body.venus"
+   ]
+  },
+  "placidus_cusp": {
+   "1": [
+    "angle.ascendant",
+    "angle.midheaven"
+   ],
+   "10": [
+    "angle.ascendant",
+    "angle.midheaven"
+   ],
+   "11": [
+    "angle.ascendant",
+    "angle.midheaven"
+   ],
+   "12": [
+    "angle.ascendant",
+    "angle.midheaven"
+   ],
+   "2": [
+    "angle.ascendant",
+    "angle.midheaven"
+   ],
+   "3": [
+    "angle.ascendant",
+    "angle.midheaven"
+   ],
+   "4": [
+    "angle.ascendant",
+    "angle.midheaven"
+   ],
+   "5": [
+    "angle.ascendant",
+    "angle.midheaven"
+   ],
+   "6": [
+    "angle.ascendant",
+    "angle.midheaven"
+   ],
+   "7": [
+    "angle.ascendant",
+    "angle.midheaven"
+   ],
+   "8": [
+    "angle.ascendant",
+    "angle.midheaven"
+   ],
+   "9": [
+    "angle.ascendant",
+    "angle.midheaven"
+   ]
+  },
+  "sidereal_position": {
+   "Jupiter": [
+    "body.jupiter"
+   ],
+   "Ketu": [
+    "body.lunar_node"
+   ],
+   "Mars": [
+    "body.mars"
+   ],
+   "Mercury": [
+    "body.mercury"
+   ],
+   "Moon": [
+    "body.moon"
+   ],
+   "Rahu": [
+    "body.lunar_node"
+   ],
+   "Saturn": [
+    "body.saturn"
+   ],
+   "Sun": [
+    "body.sun"
+   ],
+   "Venus": [
+    "body.venus"
+   ]
+  }
+ },
+ "schema": "ace-factor-vocabulary-v1",
+ "underlying": [
+  "angle.ascendant",
+  "angle.midheaven",
+  "body.jupiter",
+  "body.lunar_node",
+  "body.mars",
+  "body.mercury",
+  "body.moon",
+  "body.saturn",
+  "body.sun",
+  "body.venus"
+ ]
+}

@@ -1,7 +1,7 @@
 | Field | Value |
 |---|---|
 | Status | DRAFT - pending owner ratification |
-| Version | 0.1.2 |
+| Version | 0.1.3 |
 | Owner | TBD (docs/OPEN_QUESTIONS.md Q1) |
 | Last updated | 2026-08-18 |
 | Review cadence | TBD |
@@ -101,7 +101,10 @@ however detailed or confident.
    two AI collaborators.
 4. **CODEX - not part of the ACE workflow.** ACE implementation is Claude's; ACE auditing is ChatGPT's.
    No third AI worker is introduced into ACE building or auditing under this section. This exclusion
-   holds unless the user explicitly changes the ACE workflow in a future decision entry.
+   holds unless the user explicitly changes the ACE workflow in a future decision entry. **Narrowly amended by
+   `ADR-0145` (2026-12-02):** Codex may do bounded, non-core auxiliary work under the CEO's direction. It is never a decision
+   or certification authority and makes no repository edits or commits; its outputs are proposals until ChatGPT verifies
+   them and Claude integrates them.
 
 Rules (unchanged, read together with the four roles above): (a) the human owner ratifies all
 decisions - AI output is proposal, not authority; (b) audit findings are verified against the artifact,
@@ -136,6 +139,7 @@ Anything short of all four is, at most, "reported" - and must be labelled so.
 ## 15. Change history
 | Version | Date | Change |
 |---|---|---|
+| 0.1.3 | 2026-12-02 | `ADR-0145`: s11 point 4 notes the narrow, owner-authorized amendment (a bounded Codex support role) by reference. Status unchanged (DRAFT). |
 | 0.1.2 | 2026-08-18 | `ADR-0056`: formalized s11's AI Collaboration Model into an explicit four-role structure (USER, CLAUDE, CHATGPT, CODEX), stated Git as the single source of truth for all AI collaborators, and excluded Codex from the ACE workflow unless a future decision entry changes it. Rules (a)-(d) unchanged; the roles operationalize them, do not replace them. |
 | 0.1.1 | 2026-08-17 | G7 documentation repair (`docs/Q8_CLOSURE_MATRIX.md` s3): added a status-precedence cross-reference note to s11 citing `ADR-0042`'s authority hierarchy, so this document's own `DRAFT` status is not misread against `engineering/ENGINEERING_CONSTITUTION.md`'s `ACTIVE` status. No substantive content changed. |
 | 0.1.0 | 2026-07-11 | Initial constitution (vision/mission/scope pending Q5) |
