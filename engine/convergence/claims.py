@@ -31,7 +31,6 @@ PROPOSITIONS = ("synthetic.proposition-a", "synthetic.proposition-b")
 V1_DOMAIN, V1_SCOPE, V1_TIMING = "jataka", "natal-d1", "untimed-natal"
 #: Genuine rule versions whose claim the owner has approved, by (RUL number, version, variant): none in V1 (ADR-0146 s2).
 OWNER_APPROVED_GENUINE = frozenset()
-_CLAIMS: list = []
 
 
 class ClaimError(ValueError):
@@ -112,9 +111,10 @@ def load_claims(path: Path = CLAIM_PUBLICATION_PATH, pinned_sha256: str = CLAIM_
 
 
 def claims() -> dict:
-    if not _CLAIMS:
-        _CLAIMS.append(load_claims())
-    return _CLAIMS[0]
+    """The pinned claims, read and validated again on every call, in a mapping of the caller's own. Nothing is cached, so
+    nothing a caller does to the mapping it receives can reach a later lookup (CEO HOLD H2 on WP-C3)."""
+
+    return load_claims()
 
 
 def claim_of(rule: RuleId, version: int, variant: str, content_hash: str) -> Claim | None:

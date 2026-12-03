@@ -1,7 +1,7 @@
 {
  "schema": "evidence_foundations_v1_certification",
  "adr": "ADR-0115 s4; ADR-0116 s4; ADR-0119 s3, s5; ADR-0120 s4, s6; ADR-0121; ADR-0122 s4, s6; ADR-0124; ADR-0125; ADR-0127; ADR-0130; ADR-0132; ADR-0133; ADR-0134; ADR-0135; ADR-0136; ADR-0137; ADR-0139",
- "date": "2026-12-02",
+ "date": "2026-12-03",
  "scope": "Structural certification of the EVIDENCE foundations: the H0 entity model, append-only entity store and ENT issuer (ADR-0114 WP-E1), and the H1 event model, append-only event store, separate confirmation records, EVR issuer and seeded event-class vocabulary (ADR-0115 WP-E2), and the H2 historical ledger, protected holdouts, pre-registered protocols and purpose-declared access log (ADR-0116 WP-E3), and the H4 evidence model, append-only evidence store, EVD and RUL issuers, provenance-checked joins, decomposable aggregates and structural relationship records (ADR-0119 WP-E4), and the H5 interpretation rule registry, its hash-pinned fail-closed snapshot and the governed RUL authoring process (ADR-0120 WP-E5; ADR-0121), and the provenance graph recorded at evidence-creation time (ADR-0122 WP-E6); and, for INTERPRETATION work package WP-I1, the synthetic application of Parashari fixture rules and its deterministic explanation (ADR-0133; gate Y), and the untimed natal evidence projected from it (ADR-0134 WP-I2; gate Z), and the synthetic application of the twelve activated provisional source records (ADR-0135 WP-I3; gate AA), and the untimed natal evidence of their twelve attested version-2 records on synthetic charts (ADR-0136 WP-I4; gate AB), and the explanation boundary's authoritative rendering of synthetic and verified evidence (ADR-0137 WP-I5; gate AC), and KP as a second, isolated analytical system on two synthetic KP fixtures (ADR-0139 WP-K1 stage S1; gate AD).",
  "reference": {
   "structure": "the model contracts of ADR-0114 s3, ADR-0115 s5, ADR-0116 s5, ADR-0119 s5, ADR-0120 s6 and ADR-0122 s6, exercised on synthetic records",
@@ -1696,18 +1696,36 @@
   },
   "AH_convergence_result": {
    "classification": "negative_control",
-   "refusals_verified": 13,
-   "legitimate_reads_preserved": 17,
-   "controls_rejected": 7,
+   "refusals_verified": 31,
+   "legitimate_reads_preserved": 24,
+   "controls_rejected": 11,
    "refused": [
     "a claim bound to another content hash, under its own pin",
     "a claim on an unpublished rule version, under its own pin",
-    "a correlation input to a result",
+    "a correlation input (None) to a result (all excluded by the mode)",
+    "a correlation input (None) to a result (genuine, with no claim)",
+    "a correlation input (None) to a result (populated)",
+    "a correlation input (bare zero) to a result (all excluded by the mode)",
+    "a correlation input (bare zero) to a result (genuine, with no claim)",
+    "a correlation input (bare zero) to a result (populated)",
+    "a correlation input (empty list) to a result (all excluded by the mode)",
+    "a correlation input (empty list) to a result (genuine, with no claim)",
+    "a correlation input (empty list) to a result (populated)",
+    "a correlation input (measured pair) to a result (all excluded by the mode)",
+    "a correlation input (measured pair) to a result (genuine, with no claim)",
+    "a correlation input (measured pair) to a result (populated)",
+    "a correlation input (null measured pair) to a result (all excluded by the mode)",
+    "a correlation input (null measured pair) to a result (genuine, with no claim)",
+    "a correlation input (null measured pair) to a result (populated)",
     "a genuine rule's claim not approved by the owner, under its own pin",
+    "a pair sharing a dependency no unit reads",
     "a proposition outside the closed vocabulary",
     "a result read from something other than an evidence store",
     "a result with no evidence",
+    "a side that omits a pair",
+    "a side whose catalogue omits a dependency",
     "an altered claim publication",
+    "an invalidating set outside the side's dependencies",
     "an unlisted proposition, under its own pin",
     "items of another chart than the reading scope",
     "items of another entity than the reading scope",
@@ -1715,6 +1733,12 @@
     "two claims on one rule version, under its own pin"
    ],
    "preserved": [
+    "CE11: each identity equals the gate's own SHA-256 over every element of DP-043 s5: the specification, decision entry and algorithm, the result, every item's record hash, the graph versions, nodes and edges, and the rule, claim and vocabulary pins",
+    "H2: inserting a genuine claim, removing a claim and changing a claim in the mapping claims() returned changes no later lookup: the genuine analysis still admits nothing, and the synthetic result is identical",
+    "H3, CE15: a legacy factor-incomplete unit's dependencies and shared dependencies are unavailable (never empty) at both cuts, and it raises neither S nor I",
+    "H3: a birth input is named by its entity, revision and chart only, never by its recorded details",
+    "H3: a hand-built pair sharing two dependencies beside one hitting dependency reports both; an unavailable pair is unavailable, never empty; a separated pair shares nothing",
+    "H3: at both cuts, each unit's full dependency membership, everything each pair shares (two factors, or five dependencies at the chart cut, beside one hitting dependency) and the invalidating set are in the serialized result and named in the explanation, equal to the gate's own read-sets and key transcription",
     "Y10: identical inputs (in any order) give the identical result and identity; a changed cut, proposition, input set or mode gives a different identity, and so does a changed claim-publication pin alone",
     "Y12: each explanation is FACT and LIMITATION sentences from the result, states the invalidating set as invalidation of recorded support, and ends in the non-prediction text",
     "Y2, Y3: an item claiming another proposition is listed as not compared, and a genuine item is excluded from a synthetic analysis, each with its reason",
@@ -1724,6 +1748,7 @@
     "Y5: each side carries N, the bound pair (I 1 <= S 1), the cut, the minimal invalidating set, the pair classes and the flag",
     "Y5: the chart cut gives each side's figures at that cut: S 1, every unit holding the entity's shared origin, and a single-dependency minimal invalidating set",
     "Y6: 'could have disagreed' only when each system has an opposite rule and the units are separated; otherwise 'not established' with its reason, or 'not applicable' with no pair",
+    "Y6: a side with no item, both sides absent included, says disagreement capability is not applicable, in the result and the explanation",
     "Y7: insufficient evidence when fewer than two systems contribute",
     "Y7: moderate convergence when one polarity has two systems and I < 2",
     "Y8: the recorded birth-data certainty qualifies the result without changing its label or figures; BTR is absent",
@@ -1735,6 +1760,10 @@
    ],
    "controls": [
     "a genuine analysis reads synthetic items without mode_exclusion",
+    "a genuine analysis with nothing admitted accepts a null correlation without require_no_correlation",
+    "a live shared claims mapping admits an inserted genuine claim",
+    "a populated result accepts a bare null measurement without require_no_correlation",
+    "a side with an unnamed dependency is returned without require_decomposed",
     "an unapproved genuine claim loads without require_approved",
     "an unbound claim loads without require_bound",
     "an unlisted proposition loads without require_vocabulary",
@@ -4144,6 +4173,38 @@
     },
     {
      "callable": "engine.convergence.result.require_scope",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AH_convergence_result"
+     ]
+    },
+    {
+     "callable": "engine.convergence.result.require_no_correlation",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AH_convergence_result"
+     ]
+    },
+    {
+     "callable": "engine.convergence.result.require_decomposed",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AH_convergence_result"
+     ]
+    },
+    {
+     "callable": "engine.convergence.result.pair_sharing",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "AH_convergence_result"
+     ]
+    },
+    {
+     "callable": "engine.convergence.dependencies.dependency_catalogue",
      "kind": "callable",
      "disposition": "GATED",
      "exercised_by": [

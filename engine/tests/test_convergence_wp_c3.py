@@ -33,7 +33,8 @@ def test_an_altered_publication_is_refused(tmp_path):
 def test_strong_convergence_is_refused_in_v1():
     units = [unit("A", {"a"}, "kp", "o1"), unit("B", {"b"}, "parashari", "o2")]
     side = result.Side("positive", independence.compute(units, independence.Cut.FACTOR),
-                       tuple(result.SideUnit(u.unit, u.members, u.system, ("RUL-hand",), True) for u in units))
+                       tuple(result.SideUnit(u.unit, u.members, u.system, ("RUL-hand",), tuple(sorted(u.dependencies)))
+                             for u in units), (), result.pair_sharing(units))
     with pytest.raises(result.ConvergenceError, match="strong convergence"):
         result.label_of(side, None)
 
@@ -46,6 +47,23 @@ def test_could_have_disagreed_needs_an_opposite_rule_and_separation():
                                        result.Mode.GENUINE)[0].answer == result.NOT_ESTABLISHED
 
 
+def test_the_public_accessor_returns_a_detached_mapping():
+    found = claims.claims()
+    found.clear()
+    assert len(claims.claims()) == 5
+
+
+@pytest.mark.parametrize("value", [(("A", "B", 0.0),), (("A", "B", 0.9),), 0.0, None, []])
+def test_correlation_input_is_refused_at_the_entry(value):
+    with pytest.raises(result.ConvergenceError, match="correlation input is refused"):
+        result.converge(None, (), None, "natal", "synthetic.proposition-a", independence.Cut.FACTOR, result.Mode.GENUINE, value)
+
+
+def test_a_pair_reports_everything_it_shares_and_an_unavailable_pair_is_not_empty():
+    sharing = result.pair_sharing((unit("A", {"p", "q", "x"}), unit("B", {"p", "q", "y"}, "parashari"), unit("C", None)))
+    assert [(pair.relation, pair.shared) for pair in sharing] == [("shared", ("p", "q")), ("unknown", None), ("unknown", None)]
+
+
 def test_gate_ah_passes_with_its_refusals_and_controls():
     outcome = certifier.gate_ah_convergence_result()
-    assert (outcome["refusals_verified"], outcome["legitimate_reads_preserved"], outcome["controls_rejected"]) == (13, 17, 7)
+    assert (outcome["refusals_verified"], outcome["legitimate_reads_preserved"], outcome["controls_rejected"]) == (31, 24, 11)

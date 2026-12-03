@@ -15,6 +15,24 @@ STRUCTURAL_TEXT = ("V1 is structural only: no correlation is measured, the figur
                    "and agreement is not independence.")
 
 
+def _named(side, keys) -> str:
+    """The dependencies with these keys, each by its kind, its name and its key, as the result carries them."""
+
+    entries = {entry.key: entry for entry in side.dependencies}
+    return "; ".join(f"{entries[key].kind} {entries[key].name} [{key}]" for key in keys)
+
+
+def _pair_sentence(side, pair) -> tuple:
+    subject = f"Units {pair.first} and {pair.second} are {pair.relation}"
+    if pair.shared is None:
+        return (Layer.LIMITATION, f"{subject}: what they share is unavailable, because a unit's factor provenance is "
+                                  f"unavailable.")
+    if not pair.shared:
+        return (Layer.FACT, f"{subject}: they share no recorded dependency at the {side.figures.cut.value} cut.")
+    return (Layer.FACT, f"{subject}: at the {side.figures.cut.value} cut they share {len(pair.shared)} recorded dependencies: "
+                        f"{_named(side, pair.shared)}.")
+
+
 def _side_sentences(side) -> list:
     figures = side.figures
     systems = ", ".join(sorted({unit.system for unit in side.units}))
@@ -23,13 +41,16 @@ def _side_sentences(side) -> list:
                           f"I = {figures.independence} (a lower bound), at the {figures.cut.value} cut."),
              (Layer.FACT, f"The {side.polarity} side's minimal invalidating set has {len(figures.invalidating_set)} recorded "
                           f"dependencies: the fewest whose failure invalidates all of its recorded support. It does not show "
-                          f"the proposition false."),
+                          f"the proposition false. It is: {_named(side, figures.invalidating_set) or 'empty'}."),
              (Layer.FACT, f"The {side.polarity} side's {figures.pair_total} unit pairs are " +
                           ", ".join(f"{count} {name}" for name, count in figures.pair_classes) + ".")]
     for unit in side.units:
         lines.append((Layer.FACT, f"Unit {unit.unit} ({unit.system}; {', '.join(unit.rules)}) holds "
-                                  f"{', '.join(unit.members)}" + ("." if unit.dependencies_available else
-                                                                  "; its factor provenance is unavailable.")))
+                                  f"{', '.join(unit.members)}" + (
+                                      "; its factor provenance is unavailable." if unit.dependencies is None else
+                                      f"; it depends on {len(unit.dependencies)} recorded dependencies: "
+                                      f"{_named(side, unit.dependencies)}.")))
+    lines.extend(_pair_sentence(side, pair) for pair in side.sharing)
     if figures.independence_unestablished:
         lines.append((Layer.LIMITATION, f"On the {side.polarity} side, independence is not established: "
                                         f"{figures.unknown_in_packing} of the separated pairs are of unknown relationship."))

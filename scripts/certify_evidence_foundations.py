@@ -7141,6 +7141,116 @@ def ah_publication(folder: Path, name: str, change) -> tuple:
     return path, hashlib.sha256(raw).hexdigest()
 
 
+def ah_key(kind: str, **identity) -> str:
+    """A node key, transcribed apart from the engine: SHA-256 of the canonical kind and identity."""
+
+    return hashlib.sha256(json.dumps({"identity": identity, "kind": kind}, sort_keys=True, separators=(",", ":"),
+                                     ensure_ascii=True).encode("ascii")).hexdigest()
+
+
+def ah_underlying(reads) -> set:
+    """The underlying factors of a read-set, by the gate's own table (a lunar node is one body; a cusp is two angles)."""
+
+    found = set()
+    for kind, subject in reads:
+        if kind == "ascendant_sign":
+            found.add("angle.ascendant")
+        elif kind == "placidus_cusp":
+            found |= {"angle.ascendant", "angle.midheaven"}
+        else:
+            found.add("body.lunar_node" if subject in ("Rahu", "Ketu") else f"body.{subject.lower()}")
+    return found
+
+
+def ah_dependencies(store, owner, identity: tuple, cut) -> dict:
+    """{key: (kind, name)} for one AH fixture item on the Z_FIRING chart, built from the gate's own read-set validator
+    (gate AF's, written apart from the evaluators) and its own transcription of every node identity."""
+
+    number, version, variant = identity
+    published = rule_registry.for_evidence(RuleId.from_number(number), version, variant).lookup(
+        RuleId.from_number(number), version, variant)
+    if number in (11, 12):
+        reads, profile = af_kp_reads(kp_application.KpSyntheticChart(_ad_origin(Z_FIRING), DataClass.SYNTHETIC).chart()), \
+            "kp_krishnamurti"
+    else:
+        chart = natal.kernel_chart(_z_chart("natal", Z_FIRING)).chart()
+        reads, profile = set().union(*(af_parashari_reads(condition, chart) for condition in (
+            published.condition, *published.activation_conditions))), "parashari_lahiri"
+    base = {"entity": owner.value, "entity_revision": 1, "chart_label": "natal"}
+    place = f"{owner.value} revision 1, chart natal"
+    spec = store.rule_version(RuleReference(rule=RuleId.from_number(number), version=version, variant=variant)).spec
+    found = {ah_key("underlying_factor", **base, factor=name): ("underlying_factor", f"{name} ({place})")
+             for name in ah_underlying(reads)}
+    found[ah_key("rule", rule=f"RUL-{number:06d}", version=version, variant=variant, content_hash=published.content_hash,
+                 knowledge_snapshot_hash=spec.knowledge_snapshot_hash)] = ("rule", f"RUL-{number:06d} v{version} {variant}")
+    if cut is independence.Cut.CHART:
+        found[ah_key("input", **base, local_datetime=Z_FIRING, timezone="UTC", timezone_source="synthetic fixture",
+                     latitude=13.0827, longitude=80.2707, precision="second", origin_certainty="reported")] = (
+            "birth_input", f"recorded birth input ({place})")
+        found[ah_key("derived_chart", **base, varga="D1")] = ("chart_frame", f"chart frame ({place})")
+        found[ah_key("profile_chart", **base, varga="D1", profile=profile)] = ("profile_chart", f"{profile} D1 ({place})")
+        found[f"origin:entity:{owner.value}"] = ("shared_origin", f"shared origin of {owner.value}")
+    return found
+
+
+#: Every field of a result, of a side's figures and of a unit, stated here apart from the engine (CE9, CE11).
+AH_RESULT_FIELDS = ("specification", "decision", "algorithm", "mode", "entity", "chart_label", "proposition", "cut", "support",
+                    "opposition", "label", "answer", "disagreement", "excluded", "birth_data_certainty", "btr", "identity")
+AH_FIGURE_FIELDS = ("cut", "polarity", "items", "units", "unavailable", "separation", "independence", "packing",
+                    "invalidating_set", "pair_classes", "pair_total", "unknown_in_packing", "independence_unestablished")
+
+
+def ah_plain(value):
+    """A frozen value as canonical JSON data: every field of a dataclass or tuple, by the gate's own reading."""
+
+    if isinstance(value, independence.Cut):
+        return value.value
+    if isinstance(value, tuple):
+        return [ah_plain(item) for item in value]
+    return value
+
+
+def ah_record(result) -> dict:
+    """The result's canonical record, transcribed apart from the engine's result_record."""
+
+    def side(found):
+        if found is None:
+            return None
+        return {"polarity": found.polarity,
+                "figures": {name: ah_plain(getattr(found.figures, name)) for name in AH_FIGURE_FIELDS},
+                "units": [{name: ah_plain(getattr(unit, name)) for name in ("unit", "members", "system", "rules", "dependencies")}
+                          for unit in found.units],
+                "dependencies": [[entry.key, entry.kind, entry.name] for entry in found.dependencies],
+                "sharing": [[pair.first, pair.second, pair.relation, ah_plain(pair.shared)] for pair in found.sharing]}
+
+    record = {name: ah_plain(getattr(result, name)) for name in AH_RESULT_FIELDS}
+    record["support"], record["opposition"] = side(result.support), side(result.opposition)
+    record["disagreement"] = [[pair.polarity, pair.first, pair.second, pair.answer, pair.reason] for pair in result.disagreement]
+    return record
+
+
+def ah_identity(store, result, items, compared) -> str:
+    """The identity, transcribed apart from the engine: every element of DP-043 s5 (CE11)."""
+
+    records, pins, versions, graph = {}, set(), {}, set()
+    for value in items:
+        item = store.load(value)
+        records[value.value] = hashlib.sha256(json.dumps(evidence_store_module.item_to_record(value, item), sort_keys=True,
+                                                         separators=(",", ":")).encode("utf-8")).hexdigest()
+        pins.add(store.rule_version(item.rule).spec.knowledge_snapshot_hash)
+    for value in compared:
+        versions[value.value] = 2
+        recorded = store.item_graph(value)
+        nodes, edges = store.factor_layer(value)
+        graph |= {node.key for node in recorded.nodes} | set(nodes) | {" ".join(edge) for edge in edges} | {
+            f"{edge.source.key} {edge.kind.value} {edge.target.key}" for edge in recorded.edges}
+    covered = {**ah_record(result), "identity": "", "inputs": {
+        "records": records, "graph_versions": versions, "graph_keys": sorted(graph), "rule_publication_pins": sorted(pins),
+        "claim_publication_pin": convergence_claims.CLAIM_PUBLICATION_SHA256,
+        "factor_vocabulary_pin": factors_model.FACTOR_VOCABULARY_SHA256}}
+    return hashlib.sha256(json.dumps(covered, sort_keys=True, separators=(",", ":")).encode("utf-8")).hexdigest()
+
+
 def gate_ah_convergence_result():
     """CONVERGENCE WP-C3 (ADR-0146): claims from a pinned publication, bound by rule identity and content hash, genuine ones
     only when owner-approved (none in V1); the result over checked reads, refusing items outside its reading scope,
@@ -7358,7 +7468,9 @@ def gate_ah_convergence_result():
         preserved["Y7: moderate convergence when one polarity has two systems and I < 2"] = True
         strong_units = [ag_unit("A", {"a"}, "kp", "origin-1"), ag_unit("B", {"b"}, "parashari", "origin-2")]
         strong = convergence_result.Side("positive", independence.compute(strong_units, Cut.FACTOR), tuple(
-            convergence_result.SideUnit(unit.unit, unit.members, unit.system, ("RUL-hand",), True) for unit in strong_units))
+            convergence_result.SideUnit(unit.unit, unit.members, unit.system, ("RUL-hand",), tuple(sorted(
+                unit.dependencies))) for unit in strong_units), tuple(convergence_dependencies.Dependency(
+                    key, "hand", key) for key in ("a", "b")), convergence_result.pair_sharing(strong_units))
         refuses("strong convergence (I = 2) in V1", lambda: convergence_result.label_of(strong, None),
                 "strong convergence (I >= 2) is not issued in V1")
         weakened("strong convergence is labelled without require_not_strong", convergence_result, "require_not_strong",
@@ -7397,6 +7509,19 @@ def gate_ah_convergence_result():
                  "publication pin does not change the identity")
         preserved["Y10: identical inputs (in any order) give the identical result and identity; a changed cut, proposition, "
                   "input set or mode gives a different identity, and so does a changed claim-publication pin alone"] = True
+        compared = {"conflict": (conflict, positive_ids | negative_ids), "chart cut": (chart_cut, positive_ids | negative_ids),
+                    "genuine": (genuine_result, set()), "proposition-b": (other_proposition, {ids[(3, 1, "reading-a")]})}
+        for case, (result, used) in compared.items():
+            if convergence_result.result_record(result) != ah_record(result):
+                fail(f"Gate AH: the {case} result's record is not every field of the result, as the gate states it")
+            if ah_identity(store, result, all_ids, used) != result.identity:
+                fail(f"Gate AH: the {case} result's identity is not the SHA-256 over every element of DP-043 s5")
+        if {result.decision for result, _used in compared.values()} != {"ADR-0146; DP-043 2.0.0"} or \
+                {result.specification for result, _used in compared.values()} != {"ace-convergence-result-v2"}:
+            fail("Gate AH: the result does not name its specification version and the decision entry it implements")
+        preserved["CE11: each identity equals the gate's own SHA-256 over every element of DP-043 s5: the specification, "
+                  "decision entry and algorithm, the result, every item's record hash, the graph versions, nodes and edges, "
+                  "and the rule, claim and vocabulary pins"] = True
         if other_proposition.label != Label.INSUFFICIENT.value or [unit.members for unit in other_proposition.support.units] \
                 != [(ids[(3, 1, "reading-a")].value,)]:
             fail("Gate AH: proposition-b does not read only its own claim")
@@ -7470,6 +7595,16 @@ def gate_ah_convergence_result():
         preserved["Y6: 'could have disagreed' only when each system has an opposite rule and the units are separated; "
                   "otherwise 'not established' with its reason, or 'not applicable' with no pair"] = True
 
+        empty = [("positive", convergence_result.NOT_APPLICABLE), ("negative", convergence_result.NOT_APPLICABLE)]
+        one_sided = [(pair.polarity, pair.answer) for pair in moderate.disagreement]
+        if [(pair.polarity, pair.answer) for pair in genuine_result.disagreement] != empty or one_sided != [
+                ("positive", convergence_result.NOT_ESTABLISHED), ("negative", convergence_result.NOT_APPLICABLE)] or \
+                sum("disagreement capability not applicable" in text for _layer, text in
+                    convergence_explanation.render(genuine_result)) != 2:
+            fail("Gate AH: a side with no comparable pair does not say that disagreement capability is not applicable")
+        preserved["Y6: a side with no item, both sides absent included, says disagreement capability is not applicable, in "
+                  "the result and the explanation"] = True
+
         # Y12: the explanation
         for result in (conflict, moderate, genuine_result, chart_cut):
             lines = convergence_explanation.render(result)
@@ -7487,6 +7622,139 @@ def gate_ah_convergence_result():
         preserved["Y12: each explanation is FACT and LIMITATION sentences from the result, states the invalidating set as "
                   "invalidation of recorded support, and ends in the non-prediction text"] = True
 
+        # ---- CEO HOLD H3 (CE9; Q8 s8): full dependency membership, what each pair shares, and the named invalidating set
+        sides = {"support": ((1, 1, "base"), (11, 1, "base")), "opposition": ((3, 1, "reading-b"), (12, 1, "base"))}
+        known = {"support": {"angle.ascendant", "body.saturn"}, "opposition": {"angle.ascendant", "body.moon"}}
+        for result, cut in ((conflict, Cut.FACTOR), (chart_cut, Cut.CHART)):
+            record = convergence_result.result_record(result)
+            lines = [text for _layer, text in convergence_explanation.render(result)]
+            for name, (first, second) in sides.items():
+                expected = {ids[key].value: ah_dependencies(store, owner, key, cut) for key in (first, second)}
+                every = {**expected[ids[first].value], **expected[ids[second].value]}
+                common = sorted(set(expected[ids[first].value]) & set(expected[ids[second].value]))
+                factors = {every[key][1].split(" ")[0] for key in common if every[key][0] == "underlying_factor"}
+                if factors != known[name] or len(common) != (2 if cut is Cut.FACTOR else 5):
+                    fail(f"Gate AH: the known answer for the {name} side at the {cut.value} cut is not as stated: {common}")
+                side = record[name]
+                if {unit["unit"]: unit["dependencies"] for unit in side["units"]} != {
+                        unit: sorted(dependencies) for unit, dependencies in expected.items()} or \
+                        side["dependencies"] != [[key, *every[key]] for key in sorted(every)] or \
+                        side["sharing"] != [[ids[first].value, ids[second].value, "shared", common]] or \
+                        side["figures"]["invalidating_set"] != common[:1]:
+                    fail(f"Gate AH: the {name} side at the {cut.value} cut does not serialize each unit's full dependency "
+                         f"membership, everything the pair shares, and its invalidating set")
+                labelled = {key: f"{every[key][0]} {every[key][1]} [{key}]" for key in every}
+                invalidating = [text for text in lines if f"The {side['polarity']} side's minimal invalidating set has" in text]
+                pair = [text for text in lines if text.startswith(f"Units {ids[first].value} and {ids[second].value} are shared")]
+                if len(invalidating) != 1 or not invalidating[0].endswith(f"It is: {labelled[common[0]]}.") or \
+                        len(pair) != 1 or not pair[0].endswith("; ".join(labelled[key] for key in common) + "."):
+                    fail(f"Gate AH: the explanation does not name the {name} side's invalidating set and everything its pair "
+                         f"shares at the {cut.value} cut")
+                for unit, dependencies in expected.items():
+                    held = [text for text in lines if text.startswith(f"Unit {unit} ")]
+                    if len(held) != 1 or any(labelled[key] not in held[0] for key in dependencies):
+                        fail(f"Gate AH: the explanation does not name every dependency of unit {unit}")
+        preserved["H3: at both cuts, each unit's full dependency membership, everything each pair shares (two factors, or "
+                  "five dependencies at the chart cut, beside one hitting dependency) and the invalidating set are in the "
+                  "serialized result and named in the explanation, equal to the gate's own read-sets and key transcription"] = True
+        text = " ".join(text for _layer, text in convergence_explanation.render(chart_cut))
+        if any(value in text for value in (Z_FIRING, Z_FIRING[:10], "13.0827", "80.2707")):
+            fail("Gate AH: the explanation carries recorded birth details; a birth input is named by entity, revision and chart")
+        preserved["H3: a birth input is named by its entity, revision and chart only, never by its recorded details"] = True
+        hand_units = (ag_unit("A", {"p", "q", "x"}, "kp"), ag_unit("B", {"p", "q", "y"}, "parashari"), ag_unit("C", None, "kp"))
+        hand_side = convergence_result.Side(
+            "positive", independence.compute(hand_units, Cut.FACTOR), tuple(convergence_result.SideUnit(
+                unit.unit, unit.members, unit.system, ("RUL-hand",), None if unit.dependencies is None else
+                tuple(sorted(unit.dependencies))) for unit in hand_units),
+            tuple(convergence_dependencies.Dependency(key, "hand", f"hand {key}") for key in ("p", "q", "x", "y")),
+            convergence_result.pair_sharing(hand_units))
+        convergence_result.require_decomposed(hand_side)
+        hand_lines = convergence_explanation.render(dataclasses.replace(conflict, support=hand_side, opposition=None))
+        if [(pair.first, pair.second, pair.relation, pair.shared) for pair in hand_side.sharing] != [
+                ("A", "B", "shared", ("p", "q")), ("A", "C", "unknown", None), ("B", "C", "unknown", None)] or \
+                hand_side.figures.invalidating_set != ("p",) or \
+                sum("what they share is unavailable" in text and layer == "limitation" for layer, text in hand_lines) != 2 or \
+                not any(text.endswith("they share 2 recorded dependencies: hand hand p [p]; hand hand q [q].")
+                        for _layer, text in hand_lines):
+            fail(f"Gate AH: two units sharing several factors with one hitting dependency: {hand_side}")
+        apart = convergence_result.pair_sharing((ag_unit("A", {"x"}, "kp"), ag_unit("B", {"y"}, "parashari")))
+        if [(pair.relation, pair.shared) for pair in apart] != [("unknown", ())]:
+            fail(f"Gate AH: a separated pair is not reported as sharing nothing: {apart}")
+        preserved["H3: a hand-built pair sharing two dependencies beside one hitting dependency reports both; an unavailable "
+                  "pair is unavailable, never empty; a separated pair shares nothing"] = True
+        legacy_id = _ab_plant(store, EvidenceId.from_number(9_000_000_401), projected, store.rule_version(projected.rule))
+        for cut in Cut:
+            partial = convergence_result.converge(store, (legacy_id, ids[(11, 1, "base")]), owner, "natal", AH_PROPOSITION,
+                                                  cut, Mode.SYNTHETIC)
+            units = {unit.unit: unit.dependencies for unit in partial.support.units}
+            if units[legacy_id.value] is not None or set(units[ids[(11, 1, "base")].value]) != set(
+                    ah_dependencies(store, owner, (11, 1, "base"), cut)) or \
+                    [(pair.relation, pair.shared) for pair in partial.support.sharing] != [("unknown", None)] or \
+                    partial.support.figures.unavailable != (legacy_id.value,) or \
+                    (partial.support.figures.separation, partial.support.figures.independence) != (1, 1) or \
+                    not any(f"Unit {legacy_id.value} " in text and "factor provenance is unavailable" in text
+                            for _layer, text in convergence_explanation.render(partial)):
+                fail(f"Gate AH: a legacy unit's dependencies are not unavailable at the {cut.value} cut: {partial.support}")
+        preserved["H3, CE15: a legacy factor-incomplete unit's dependencies and shared dependencies are unavailable (never "
+                  "empty) at both cuts, and it raises neither S nor I"] = True
+        original_catalogue = convergence_result.dependency_catalogue
+
+        def incomplete(*arguments):
+            found = dict(original_catalogue(*arguments))
+            found.pop(sorted(found)[0])
+            return found
+
+        convergence_result.dependency_catalogue = incomplete
+        try:
+            refuses("a side whose catalogue omits a dependency", lambda: convergence_result.converge(
+                store, all_ids, owner, "natal", AH_PROPOSITION, Cut.FACTOR, Mode.SYNTHETIC), "does not decompose")
+            weakened("a side with an unnamed dependency is returned without require_decomposed", convergence_result,
+                     "require_decomposed", lambda side: None, lambda: convergence_result.converge(
+                         store, all_ids, owner, "natal", AH_PROPOSITION, Cut.FACTOR, Mode.SYNTHETIC).support is not None)
+        finally:
+            convergence_result.dependency_catalogue = original_catalogue
+        refuses("a side that omits a pair", lambda: convergence_result.require_decomposed(
+            dataclasses.replace(conflict.support, sharing=())), "does not decompose")
+        refuses("a pair sharing a dependency no unit reads", lambda: convergence_result.require_decomposed(
+            dataclasses.replace(hand_side, sharing=tuple(dataclasses.replace(pair, shared=("z",))
+                                                         for pair in hand_side.sharing))), "does not decompose")
+        refuses("an invalidating set outside the side's dependencies", lambda: convergence_result.require_decomposed(
+            dataclasses.replace(hand_side, figures=dataclasses.replace(hand_side.figures, invalidating_set=("z",)))),
+            "does not decompose")
+
+        # ---- CEO HOLD H2 (Y1): what the public accessor returns cannot reach a later lookup
+        forged_entry = convergence_claims.ClaimEntry(RuleId.from_number(13), 2, "kp-reader-iv", genuine_rule.content_hash,
+                                                     bound_entry.claim)
+        forged_key = (forged_entry.rule, forged_entry.version, forged_entry.variant)
+
+        def tamper(mapping):
+            mapping[forged_key] = forged_entry
+            mapping.pop((RuleId.from_number(12), 1, "base"), None)
+            key = (RuleId.from_number(11), 1, "base")
+            mapping[key] = dataclasses.replace(mapping[key], claim=dataclasses.replace(
+                mapping[key].claim, proposition="synthetic.proposition-b"))
+
+        tamper(convergence_claims.claims())
+        tamper(convergence_claims.load_claims())
+        if convergence_claims.claims() != published or convergence_claims.claim_of(
+                RuleId.from_number(13), 2, "kp-reader-iv", genuine_rule.content_hash) is not None or \
+                convergence_result.converge(store, all_ids, owner, "natal", AH_PROPOSITION, Cut.FACTOR, Mode.GENUINE) != \
+                genuine_result or convergence_result.converge(store, all_ids, owner, "natal", AH_PROPOSITION, Cut.FACTOR,
+                                                              Mode.SYNTHETIC) != conflict:
+            fail("Gate AH: a caller's change to the mapping the public accessor returned reached a later lookup")
+        preserved["H2: inserting a genuine claim, removing a claim and changing a claim in the mapping claims() returned "
+                  "changes no later lookup: the genuine analysis still admits nothing, and the synthetic result is identical"] = True
+        live = convergence_claims.load_claims()
+
+        def with_live_accessor():
+            convergence_claims.claims()[forged_key] = forged_entry
+            admitted = convergence_result.converge(store, all_ids, owner, "natal", AH_PROPOSITION, Cut.FACTOR, Mode.GENUINE)
+            return admitted.support is not None and [unit.members for unit in admitted.support.units] == [
+                (ids[(13, 2, "kp-reader-iv")].value,)]
+
+        weakened("a live shared claims mapping admits an inserted genuine claim", convergence_claims, "claims",
+                 lambda: live, with_live_accessor)
+
         # ---- refusals: the result's inputs
         other_owner = store.entities.persist(_z_person(_z_chart("natal", Z_SUBSTITUTE)))
         refuses("items of another entity than the reading scope", lambda: convergence_result.converge(
@@ -7496,9 +7764,24 @@ def gate_ah_convergence_result():
         refuses("a proposition outside the closed vocabulary", lambda: convergence_result.converge(
             store, all_ids, owner, "natal", "synthetic.proposition-z", Cut.FACTOR, Mode.SYNTHETIC),
             "not in the closed proposition vocabulary")
-        refuses("a correlation input to a result", lambda: convergence_result.converge(
-            store, all_ids, owner, "natal", AH_PROPOSITION, Cut.FACTOR, Mode.SYNTHETIC,
-            correlations=((ids[(1, 1, "base")].value, ids[(11, 1, "base")].value, 0.0),)), "correlation input is refused")
+        # ---- CEO HOLD H1 (CE4): correlation input is refused at the entry, whatever is excluded
+        unmeasured = {"populated": (all_ids, Mode.SYNTHETIC), "genuine, with no claim": (all_ids, Mode.GENUINE),
+                      "all excluded by the mode": ((ids[(13, 2, "kp-reader-iv")],), Mode.SYNTHETIC)}
+        pair_names = (ids[(1, 1, "base")].value, ids[(11, 1, "base")].value)
+        for case, (names, mode) in unmeasured.items():
+            for kind, value in (("measured pair", ((*pair_names, 0.9),)), ("null measured pair", ((*pair_names, 0.0),)),
+                                ("bare zero", 0.0), ("None", None), ("empty list", [])):
+                refuses(f"a correlation input ({kind}) to a result ({case})", lambda: convergence_result.converge(
+                    store, names, owner, "natal", AH_PROPOSITION, Cut.FACTOR, mode, correlations=value),
+                    "correlation input is refused")
+        weakened("a genuine analysis with nothing admitted accepts a null correlation without require_no_correlation",
+                 convergence_result, "require_no_correlation", lambda correlations: None,
+                 lambda: convergence_result.converge(store, all_ids, owner, "natal", AH_PROPOSITION, Cut.FACTOR, Mode.GENUINE,
+                                                     correlations=((*pair_names, 0.0),)).label == Label.INSUFFICIENT.value)
+        weakened("a populated result accepts a bare null measurement without require_no_correlation", convergence_result,
+                 "require_no_correlation", lambda correlations: None, lambda: convergence_result.converge(
+                     store, all_ids, owner, "natal", AH_PROPOSITION, Cut.FACTOR, Mode.SYNTHETIC, correlations=0.0).label ==
+                 Label.CONFLICT.value)
         refuses("a result with no evidence", lambda: convergence_result.converge(
             store, (), owner, "natal", AH_PROPOSITION, Cut.FACTOR, Mode.SYNTHETIC), "one or more evidence items")
         refuses("a result read from something other than an evidence store", lambda: convergence_result.converge(

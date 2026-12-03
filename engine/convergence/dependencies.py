@@ -20,6 +20,9 @@ This module imports only engine.evidence and the computation. It reads no system
 
 from __future__ import annotations
 
+import json
+from dataclasses import dataclass
+
 import engine.evidence.provenance_graph as provenance_graph
 from engine.convergence.independence import Cut, IndependenceError, SupportUnit
 from engine.evidence.evidence_identifiers import EvidenceId
@@ -60,6 +63,48 @@ def item_dependencies(store: EvidenceStore, evidence_id: EvidenceId, cut: Cut) -
         keys |= {key for key, kind in kinds.items() if kind == "profile_chart"}
         keys.add(shared_origin_dependency(item))
     return frozenset(keys)
+
+
+@dataclass(frozen=True, slots=True)
+class Dependency:
+    """One recorded dependency: its node key, its kind, and its name as the checked records give it."""
+
+    key: str
+    kind: str
+    name: str
+
+
+def dependency_catalogue(store: EvidenceStore, evidence_id: EvidenceId, cut: Cut) -> dict:
+    """{key: Dependency} for one item's dependency set at the cut, or {} when its factor provenance is unavailable. Each is
+    named from the checked read that puts its key in the set; nothing is inferred. A birth input is named by its entity,
+    revision and chart only, never by its recorded details (CEO HOLD H3 on WP-C3)."""
+
+    keys = item_dependencies(store, evidence_id, cut)
+    if keys is None:
+        return {}
+    item = store.load(evidence_id)
+    version = store.rule_version(item.rule)
+    rule_key = provenance_graph.rule_node(version).key
+    found = {rule_key: Dependency(rule_key, "rule", f"{item.rule.rule} v{item.rule.version} {item.rule.variant}")}
+    nodes, _edges = store.factor_layer(evidence_id)
+    for key, (kind, payload) in nodes.items():
+        fields = json.loads(payload)
+        if kind == "underlying_factor":
+            found[key] = Dependency(key, kind, f"{fields['factor']} ({_chart_name(fields)})")
+        elif kind == "profile_chart":
+            found[key] = Dependency(key, kind, f"{fields['profile']} {fields['varga']} ({_chart_name(fields)})")
+    for node in store.item_graph(evidence_id).nodes:
+        if node.kind is provenance_graph.NodeKind.INPUT:
+            found[node.key] = Dependency(node.key, "birth_input", f"recorded birth input ({_chart_name(node.fields())})")
+        elif node.kind is provenance_graph.NodeKind.DERIVED_CHART:
+            found[node.key] = Dependency(node.key, "chart_frame", f"chart frame ({_chart_name(node.fields())})")
+    origin = shared_origin_dependency(item)
+    found[origin] = Dependency(origin, "shared_origin", f"shared origin of {item.entity.value}")
+    return {key: entry for key, entry in found.items() if key in keys}
+
+
+def _chart_name(fields: dict) -> str:
+    return f"{fields['entity']} revision {fields['entity_revision']}, chart {fields['chart_label']}"
 
 
 def _duplicate_key(item) -> tuple:
@@ -115,4 +160,5 @@ def support_units(store: EvidenceStore, evidence_ids, cut: Cut) -> tuple:
     return tuple(sorted(units, key=lambda unit: unit.unit))
 
 
-__all__ = ["item_dependencies", "shared_origin_dependency", "support_units", "unit_origin"]
+__all__ = ["Dependency", "dependency_catalogue", "item_dependencies", "shared_origin_dependency", "support_units",
+           "unit_origin"]

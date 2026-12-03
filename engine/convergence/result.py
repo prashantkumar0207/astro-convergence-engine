@@ -18,6 +18,9 @@ synthetic), from checked evidence reads only:
 7. the recorded birth-data certainty is an orthogonal qualifier; BTR is absent;
 8. the identity is a SHA-256 over every element of DP-043 s5.
 
+Correlation input is refused at the entry, whatever is later excluded (CE4). Each side decomposes into its units, each unit's
+named dependencies, and the dependencies each pair of units shares (CE9).
+
 Nothing here predicts, scores, weights or computes confidence. The minimal invalidating set describes invalidation of recorded
 support, never the falsity of the proposition.
 """
@@ -35,13 +38,15 @@ import engine.evidence.evidence_store as evidence_store
 import engine.evidence.factors as factors_model
 import engine.evidence.rule_registry as rule_registry
 from engine.convergence import claims as claims_model
-from engine.convergence.dependencies import support_units
-from engine.convergence.independence import Cut, Figures, compute
+from engine.convergence.dependencies import dependency_catalogue, support_units
+from engine.convergence.independence import Cut, Figures, compute, pair_class
 from engine.evidence.evidence import UntimedNatal
 from engine.evidence.evidence_identifiers import EvidenceId
 from engine.evidence.identifiers import EntityId
 
-SPEC_VERSION = "ace-convergence-result-v1"
+SPEC_VERSION = "ace-convergence-result-v2"
+#: The decision entry and architecture this result implements: part of its identity (DP-043 s5).
+DECISION = "ADR-0146; DP-043 2.0.0"
 ALGORITHM_VERSION = "ace-independence-v1: exact set packing; H4-positive independence; lexicographic minimum hitting set"
 CAN_DISAGREE, NOT_ESTABLISHED, NOT_APPLICABLE = "could have disagreed", "not established", "not applicable"
 
@@ -64,18 +69,36 @@ class Label(Enum):
 
 @dataclass(frozen=True, slots=True)
 class SideUnit:
+    """One support unit. `dependencies` is its sorted dependency keys at the cut, or None when its factor provenance is
+    unavailable."""
+
     unit: str
     members: tuple
     system: str
     rules: tuple
-    dependencies_available: bool
+    dependencies: tuple | None
+
+
+@dataclass(frozen=True, slots=True)
+class PairSharing:
+    """One pair of units on a side: its exact class and every dependency key the two share, or None when either unit's
+    factor provenance is unavailable."""
+
+    first: str
+    second: str
+    relation: str
+    shared: tuple | None
 
 
 @dataclass(frozen=True, slots=True)
 class Side:
+    """One polarity's side: its figures, its units, every dependency they read (named), and what each pair shares."""
+
     polarity: str
     figures: Figures
     units: tuple
+    dependencies: tuple
+    sharing: tuple
 
 
 @dataclass(frozen=True, slots=True)
@@ -90,6 +113,7 @@ class PairAnswer:
 @dataclass(frozen=True, slots=True)
 class ConvergenceResult:
     specification: str
+    decision: str
     algorithm: str
     mode: str
     entity: str
@@ -105,6 +129,26 @@ class ConvergenceResult:
     birth_data_certainty: tuple
     btr: str
     identity: str
+
+
+def require_no_correlation(correlations) -> None:
+    """V1 is structural-only: any correlation input, a null measurement included, is refused before anything is read, so no
+    exclusion can bypass the refusal (CE4; CEO HOLD H1 on WP-C3). Only the empty tuple is no input."""
+
+    if type(correlations) is not tuple or correlations:
+        raise ConvergenceError("correlation input is refused: V1 is structural-only, and measurement may only ever lower a "
+                               "count (DP-043 C3; CE4)")
+
+
+def require_decomposed(side: Side) -> None:
+    """Every dependency a unit reads, a pair shares or the minimal invalidating set holds is named, and every pair of units
+    is present (CE9; CEO HOLD H3 on WP-C3)."""
+
+    read = {key for unit in side.units for key in unit.dependencies or ()}
+    shared = {key for pair in side.sharing for key in pair.shared or ()}
+    if {entry.key for entry in side.dependencies} != read or not (shared | set(side.figures.invalidating_set)) <= read or \
+            len(side.sharing) != side.figures.pair_total:
+        raise ConvergenceError(f"the {side.polarity} side does not decompose into its named dependencies and pairs (CE9)")
 
 
 def require_scope(items: dict, entity: EntityId, chart_label: str) -> None:
@@ -207,6 +251,15 @@ def _classify(store, items: dict, proposition: str, mode: Mode) -> tuple:
     return tuple(positive), tuple(negative), tuple(excluded)
 
 
+def pair_sharing(units: tuple) -> tuple:
+    """What each pair of a side's units shares: all of it, not only the dependency the minimal invalidating set picks."""
+
+    return tuple(PairSharing(first=first.unit, second=second.unit, relation=pair_class(first, second).value,
+                             shared=None if first.dependencies is None or second.dependencies is None
+                             else tuple(sorted(first.dependencies & second.dependencies)))
+                 for first, second in combinations(sorted(units, key=lambda unit: unit.unit), 2))
+
+
 def _side(store, ids: tuple, polarity: str, cut: Cut, items: dict, correlations) -> tuple:
     if not ids:
         return None, ()
@@ -216,8 +269,15 @@ def _side(store, ids: tuple, polarity: str, cut: Cut, items: dict, correlations)
                                 rules=tuple(sorted({f"{items[EvidenceId(member)].rule.rule} v"
                                                     f"{items[EvidenceId(member)].rule.version} "
                                                     f"{items[EvidenceId(member)].rule.variant}" for member in unit.members})),
-                                dependencies_available=unit.dependencies is not None) for unit in units)
-    return Side(polarity=polarity, figures=figures, units=side_units), units
+                                dependencies=None if unit.dependencies is None else tuple(sorted(unit.dependencies)))
+                       for unit in units)
+    named = {}
+    for evidence_id in ids:
+        named.update(dependency_catalogue(store, evidence_id, cut))
+    side = Side(polarity=polarity, figures=figures, units=side_units, dependencies=tuple(
+        entry for _key, entry in sorted(named.items())), sharing=pair_sharing(units))
+    require_decomposed(side)
+    return side, units
 
 
 def _certainty(store, items: dict, entity: EntityId, chart_label: str) -> tuple:
@@ -244,13 +304,18 @@ def _side_record(side: Side | None) -> dict | None:
         return None
     return {"polarity": side.polarity, "figures": _figures_record(side.figures),
             "units": [{"unit": unit.unit, "members": list(unit.members), "system": unit.system, "rules": list(unit.rules),
-                       "dependencies_available": unit.dependencies_available} for unit in side.units]}
+                       "dependencies": None if unit.dependencies is None else list(unit.dependencies)}
+                      for unit in side.units],
+            "dependencies": [[entry.key, entry.kind, entry.name] for entry in side.dependencies],
+            "sharing": [[pair.first, pair.second, pair.relation, None if pair.shared is None else list(pair.shared)]
+                        for pair in side.sharing]}
 
 
 def result_record(result: ConvergenceResult) -> dict:
     """The result as a canonical record, its identity included."""
 
-    return {"specification": result.specification, "algorithm": result.algorithm, "mode": result.mode,
+    return {"specification": result.specification, "decision": result.decision, "algorithm": result.algorithm,
+            "mode": result.mode,
             "entity": result.entity, "chart_label": result.chart_label, "proposition": result.proposition, "cut": result.cut,
             "support": _side_record(result.support), "opposition": _side_record(result.opposition), "label": result.label,
             "answer": result.answer,
@@ -304,6 +369,7 @@ def converge(store, evidence_ids, entity: EntityId, chart_label: str, propositio
              correlations=()) -> ConvergenceResult:
     """One CONVERGENCE result for one reading scope and proposition (ADR-0146 Y1 to Y12)."""
 
+    require_no_correlation(correlations)
     if not isinstance(store, evidence_store.EvidenceStore) or not isinstance(entity, EntityId) or \
             not isinstance(cut, Cut) or not isinstance(mode, Mode):
         raise ConvergenceError("a result reads a store, for an entity, at a declared cut and mode")
@@ -318,10 +384,10 @@ def converge(store, evidence_ids, entity: EntityId, chart_label: str, propositio
     support, support_units_found = _side(store, positive, "positive", cut, items, correlations)
     opposition, opposition_units_found = _side(store, negative, "negative", cut, items, correlations)
     label = label_of(support, opposition)
-    disagreement = (disagreement_answers("positive", support_units_found, proposition, mode) if support else ()) + \
-        (disagreement_answers("negative", opposition_units_found, proposition, mode) if opposition else ())
+    disagreement = disagreement_answers("positive", support_units_found, proposition, mode) + \
+        disagreement_answers("negative", opposition_units_found, proposition, mode)
     draft = ConvergenceResult(
-        specification=SPEC_VERSION, algorithm=ALGORITHM_VERSION, mode=mode.value, entity=entity.value,
+        specification=SPEC_VERSION, decision=DECISION, algorithm=ALGORITHM_VERSION, mode=mode.value, entity=entity.value,
         chart_label=chart_label, proposition=proposition, cut=cut.value, support=support, opposition=opposition,
         label=label.value, answer=_answer(label, support, opposition, excluded), disagreement=disagreement,
         excluded=excluded, birth_data_certainty=_certainty(store, items, entity, chart_label), btr="absent", identity="")
@@ -330,6 +396,7 @@ def converge(store, evidence_ids, entity: EntityId, chart_label: str, propositio
     return dataclasses.replace(draft, identity=identity)
 
 
-__all__ = ["ALGORITHM_VERSION", "CAN_DISAGREE", "ConvergenceError", "ConvergenceResult", "Label", "Mode", "NOT_APPLICABLE",
-           "NOT_ESTABLISHED", "PairAnswer", "SPEC_VERSION", "Side", "SideUnit", "converge", "disagreement_answers",
-           "label_of", "mode_exclusion", "require_not_strong", "require_scope", "result_record"]
+__all__ = ["ALGORITHM_VERSION", "CAN_DISAGREE", "ConvergenceError", "ConvergenceResult", "DECISION", "Label", "Mode",
+           "NOT_APPLICABLE", "NOT_ESTABLISHED", "PairAnswer", "PairSharing", "SPEC_VERSION", "Side", "SideUnit", "converge", "disagreement_answers",
+           "label_of", "mode_exclusion", "pair_sharing", "require_decomposed", "require_no_correlation", "require_not_strong",
+           "require_scope", "result_record"]
