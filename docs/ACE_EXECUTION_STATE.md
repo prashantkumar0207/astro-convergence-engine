@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | **ACCEPTED (`ADR-0062`) - canonical, machine-checkable current-state record.** Regenerate/refresh on every meaningful implementation task, same discipline as `reports/AI_HANDOFF_CURRENT.md`. |
-| Version | 7.97.0 |
+| Version | 7.98.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-04 (**`ADR-0148` s10: H1 typed comparison corrected; the place-bound parent amendment awaits the owner.**) |
+| Last updated | 2026-12-04 (**`ADR-0148` s12: the place-bound parent implemented; at the CEO's re-audit.**) |
 | Review cadence | Refresh at the start of a session if stale; not load-bearing if it isn't. |
 
 # ACE execution state
@@ -44,21 +44,21 @@ independently is in these fields plus the pointers they name.
 |---|---|
 | `CURRENT_PHASE` | **CONVERGENCE V1 exited** (`ADR-0147`, at `ccffd70`; merged at `bd94ea5`), synthetic-only and structural-only. No later phase is entered. INTERPRETATION exited (`ADR-0138`). |
 | `CURRENT_MILESTONE` | CONVERGENCE V1 closure complete: WP-C1, WP-C2 and WP-C3 closed; PR #76 merged and verified (`ADR-0147` s3). |
-| `CURRENT_AUTHORIZED_TASK` | `SOLAR_RETURN_V1` design, implementation and certification (PR #78 comment `7385742397`, `ADR-0148`). Not authorized: merge, VARSHAPHAL phase entry, real data, genuine claims, prediction, confidence, other scope. |
-| `TASK_OWNER` | USER (`ADR-0148` s10.2), with the CEO's review. |
+| `CURRENT_AUTHORIZED_TASK` | `SOLAR_RETURN_V1` (PR #78 comment `7385742397`, `ADR-0148`), with the `NatalParent` amendment (comment `7391204618`, s11). Not authorized: merge, VARSHAPHAL phase entry, real data, genuine claims, prediction, confidence, other scope. |
+| `TASK_OWNER` | CEO (re-audit of `SOLAR_RETURN_V1`), then USER (its ratification). |
 | `STATUS` | Two certified analytical systems (Parashari; KP, `ADR-0139`). CONVERGENCE V1 exited at `ccffd70` and merged at `bd94ea5`: WP-C1 closed at `220a51a`, WP-C2 at `ad06398`, WP-C3 at `ccffd70`. |
-| `LAST_COMPLETED_ACTION` | H1's typed comparison corrected at `7c4abef` (`ADR-0148` s10.1); the place amendment is PROPOSED (s10.2). |
+| `LAST_COMPLETED_ACTION` | The place-bound parent implemented at `b453750` (`ADR-0148` s12); H1's typed part closed earlier (s10.1). |
 | `LAST_COMMIT` (main) | `87da4265ab46fc37dc024cff86dee93dc217a9a6` (PR #77 merge; parents `bd94ea5` and `0a7a23a`). |
 | `LAST_COMMIT` (convergence-architecture) | `20dfa6be375da827e4f16a1317c85649a07f0e98`, merged; the branch is kept. `SOLAR_RETURN_V1` is on `varshaphal-entry-readiness` (PR #78); live Git gives its tip. |
-| `LAST_CI_RUN` | `47181793726` at `7c4abef` (PR #78): success on all four jobs. `main`: `47110552430` at `87da426`. |
-| `LAST_CEO_DECISION` | HOLD on `SOLAR_RETURN_V1` at `d35d971`: H1, SR1 (comment `7388749446`). |
-| `NEXT_AUTHORIZED_ACTION` | None until the owner decides `ADR-0148` s10.2. |
-| `WAITING_FOR` | USER on `ADR-0148` s10.2. |
-| `BLOCKER` | SR1's place clause: a bare snapshot cannot prove its place (`ADR-0148` s10.2). |
+| `LAST_CI_RUN` | `47199449147` at `b453750` (PR #78): success on all four jobs. `main`: `47110552430` at `87da426`. |
+| `LAST_CEO_DECISION` | H1 typed part closed; s10.2 recommended (comment `7391153245`). The place clause awaits re-audit. |
+| `NEXT_AUTHORIZED_ACTION` | None until the CEO's verdict and the owner's decision on `SOLAR_RETURN_V1`. |
+| `WAITING_FOR` | CEO re-audit of `SOLAR_RETURN_V1`, then USER. |
+| `BLOCKER` | None. |
 | `CEO_APPROVAL_REQUIRED` | None. |
 | `CLAUDE_ACTION_REQUIRED` | None. |
-| `CHATGPT_ACTION_REQUIRED` | Review of `ADR-0148` s10 at PR #78's head. |
-| `USER_ACTION_REQUIRED` | Ratify or redirect `ADR-0148` s10.2. Later and separately: O6, and any merge. |
+| `CHATGPT_ACTION_REQUIRED` | Re-audit of `SOLAR_RETURN_V1` (`ADR-0148` s12) at PR #78's head. |
+| `USER_ACTION_REQUIRED` | After the audit: the ratification of `SOLAR_RETURN_V1` (O6), and separately any merge. |
 | `HANDOFF_REQUIRED` | None beyond this file and the latest entry in `reports/AI_HANDOFF_CURRENT.md`. |
 
 ## How to independently verify every field above
@@ -79,6 +79,7 @@ exactly as `reports/AI_HANDOFF_CURRENT.md` already requires of itself.
 
 | Version | Date | Change |
 |---|---|---|
+| 7.98.0 | 2026-12-04 | **`ADR-0148` s12: `NatalParent`.** Current-status fields reconciled. |
 | 7.97.0 | 2026-12-04 | **`ADR-0148` s10: H1.** Current-status fields reconciled. |
 | 7.96.0 | 2026-12-03 | **`ADR-0148` s9: SOLAR_RETURN_V1 implemented.** Current-status fields reconciled. |
 | 7.95.0 | 2026-12-03 | **`DP-044`: VARSHAPHAL entry readiness.** Current-status fields reconciled. |

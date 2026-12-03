@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | INDEX ONLY - navigation aid, not evidence. See "What this file is" below. |
-| Version | 9.97.0 |
+| Version | 9.98.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-04 (`ADR-0148` s10: H1; the place-bound parent amendment awaits the owner.) |
+| Last updated | 2026-12-04 (`ADR-0148` s12: the place-bound parent implemented.) |
 | Review cadence | Regenerate at the start of a session if stale; not load-bearing if it isn't. |
 
 # AI handoff: current state index
@@ -68,6 +68,16 @@ python scripts/check_adr_numbering.py             # highest issued ADR number
 - `CLAUDE.md` and `.claude/rules/*.md` - operating rules for an AI collaborator in this repository.
 
 ## Task handoff log (Claude -> ChatGPT, most recent first)
+
+### 2026-12-04 - NatalParent implemented (`ADR-0148` s11, s12; owner comment `7391204618`)
+
+- **Ratification recorded first** at `140ef91`, with the CEO clarification (comment `7391153245`).
+- **Implementation:** `b453750`: `NatalParent`, issued only by `natal_parent()`; `solar_return(parent, completed_years, half_width_seconds,
+  origin_certainty)`.
+- **Evidence:** 1,214 of 1,214 one-step places refused; 661 numeric cases bit for bit equal; mutation 94 of 94; pytest 2,600 passed,
+  0 skipped; CI `47199449147`, 4/4. Gates B to H and J unchanged.
+- **Non-claim kept:** integrity against a held identity, not authentication of issuer or birth origin.
+- **Not done:** merge, Q8 satisfaction, VARSHAPHAL entry, real data, prediction, confidence.
 
 ### 2026-12-04 - CEO HOLD H1 (comment `7388749446`): typed comparison corrected; place amendment PROPOSED (`ADR-0148` s10)
 
