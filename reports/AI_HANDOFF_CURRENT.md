@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | INDEX ONLY - navigation aid, not evidence. See "What this file is" below. |
-| Version | 9.95.0 |
+| Version | 9.96.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-03 (`DP-044`: VARSHAPHAL entry readiness, decision-ready.) |
+| Last updated | 2026-12-03 (`ADR-0148` s9: SOLAR_RETURN_V1 at the certification checkpoint.) |
 | Review cadence | Regenerate at the start of a session if stale; not load-bearing if it isn't. |
 
 # AI handoff: current state index
@@ -68,6 +68,16 @@ python scripts/check_adr_numbering.py             # highest issued ADR number
 - `CLAUDE.md` and `.claude/rules/*.md` - operating rules for an AI collaborator in this repository.
 
 ## Task handoff log (Claude -> ChatGPT, most recent first)
+
+### 2026-12-03 - SOLAR_RETURN_V1 implemented; certification checkpoint (`ADR-0148` s9)
+
+- **Directive:** PR #78 comment `7385742397`; CEO conditions in `7385688268`. Design frozen first, at `95cb54b` (the holdout seed).
+- **Implementation:** `7016bba`: `engine/transits/solar_return.py`, references, independent validator, certifier gates A to J, tests. Additive;
+  the kernel and `TRANSIT_V1` are unchanged.
+- **Evidence:** SR1 to SR10 in `ADR-0148` s9. E1-A 3.56 s of 61, E1-B 14.02 s of 31, E2 16.9 s of 63; mutation 53 of 53; pytest 2,564
+  passed, 0 skipped; CI `47169171202`, 4/4. Other artifacts: gates equal; only the declared module count and volatile fields differ.
+- **Open:** `DP-040` and the legacy `returns()` overclaim, unchanged. Q8 s9 stays unmet until CEO PASS and owner ratification (O6).
+- **Not done:** merge, VARSHAPHAL entry, real data, genuine claims, prediction, confidence.
 
 ### 2026-12-03 - VARSHAPHAL entry readiness (`DP-044`, PROPOSED; documents only)
 
