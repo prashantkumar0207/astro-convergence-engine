@@ -65,6 +65,8 @@ SUBSTITUTE = "2021-01-29T05:40:00"
 AH_PLACE = (13.0827, 80.2707)
 FIXTURE_SYSTEM = "tajika_fixture"
 R7_YEARS = 30
+#: A number no certifier store reaches, for the unknown-entity and relabelled-origin controls.
+UNUSED_NUMBER = 99999999
 
 #: ADR-0150 s3.3, transcribed: the base payload's fields, identity excluded. No component field, no placeholder.
 BASE_FIELDS = (
@@ -413,7 +415,7 @@ def gate_r1_parent_binding():
             fail("R1: a minute chart's half-width or certainty is not carried")
         # Binding issuance.
         refused("an unknown entity", "no such H0 entity",
-                lambda: bind(fx.store, fx.entities, EntityId("ENT-00009999"), 1, "natal"), log)
+                lambda: bind(fx.store, fx.entities, EntityId.from_number(UNUSED_NUMBER), 1, "natal"), log)
         refused("an unknown revision", "has no revision 2", lambda: bind(fx.store, fx.entities, owner, 2, "natal"), log)
         refused("an unknown chart label", "is not one chart of", lambda: bind(fx.store, fx.entities, owner, 1, "annual"), log)
         derived = fx.entities.persist(person(chart(SUBSTITUTE), parent=ParentLink(owner, "natal", "synthetic derivation")))
@@ -465,7 +467,7 @@ def gate_r1_parent_binding():
                                           forged.parent_profile, forged_payload)), log, sqlite3.IntegrityError)
         raw.close()
         refused("a payload that does not hash to its identity", "does not hash to its identity",
-                lambda: fx.store._put_binding("0" * 64, "ENT-00000001", 1, "natal", "parashari_lahiri", "x"), log)
+                lambda: fx.store._put_binding("0" * 64, owner.value, 1, "natal", "parashari_lahiri", "x"), log)
         # Annual issuance.
         refused("an unknown binding identifier", "no such binding",
                 lambda: issue(fx.store, fx.entities, "0" * 64, 30, VARSHAPHAL_TAJIKA), log)
@@ -945,8 +947,8 @@ def gate_r7_path_reduction():
                         lambda: admit(dataclasses.replace(unit_a, dependencies=frozenset({"varsha:x"})), store, entities,
                                       cut, natal_unit.system), log)
                 refused(f"L-e: resolver(VAR-A) relabelled entity:ENT-Z ({cut.value})", "differs from the resolver's",
-                        lambda: admit(dataclasses.replace(unit_a, origin="entity:ENT-99999999"), store, entities, cut,
-                                      natal_unit.system), log)
+                        lambda: admit(dataclasses.replace(unit_a, origin=f"entity:{EntityId.from_number(UNUSED_NUMBER).value}"),
+                                      store, entities, cut, natal_unit.system), log)
                 refused(f"a unit under a third system label ({cut.value})", "neither the fixture label",
                         lambda: admit(dataclasses.replace(unit_b, system="kp"), store, entities, cut, natal_unit.system),
                         log)
