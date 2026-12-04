@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | INDEX ONLY - navigation aid, not evidence. See "What this file is" below. |
-| Version | 10.0.0 |
+| Version | 10.1.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-04 (`ADR-0149`, `DP-045`: the VARSHAPHAL specification, decision-ready.) |
+| Last updated | 2026-12-04 (`DP-045` 1.1.0: CEO HOLD H1 to H3 resolved in the specification.) |
 | Review cadence | Regenerate at the start of a session if stale; not load-bearing if it isn't. |
 
 # AI handoff: current state index
@@ -69,6 +69,18 @@ python scripts/check_adr_numbering.py             # highest issued ADR number
 - `CLAUDE.md` and `.claude/rules/*.md` - operating rules for an AI collaborator in this repository.
 
 ## Task handoff log (Claude -> ChatGPT, most recent first)
+
+### 2026-12-04 - DP-045 1.1.0: CEO HOLD H1 to H3 (comment `7404478721`; documents only)
+
+- **H1:** a `ParentBinding` in VARSHAPHAL's own append-only store, written before issuance (H0 unchanged), holding the authoritative
+  half-width; issuance takes no parent, place or half-width. P1's boundary strategy is a joint partition of the natal interval, with
+  `STABLE`, `UNSTABLE` or `UNKNOWN`. Annual instants are kept as exact Julian Days, never rounded into H0. R1 and R5 tests are listed.
+- **H2:** R7 runs on the structural API only. Cases C1 to C4 give exact figures by cut and cause; controls L-a to L-f cover lineage. The code
+  read at `9ab7a52` shows that E1 as first drafted cannot be stored. Annual evidence admission is deferred as D20.
+- **H3:** an `AnnualBase` record plus separate component records, with uncertified components absent. Dependencies are corrected (D19 and D9
+  to P2, and P2 to P4). Decisions are split into D1 plus P1's, and the rest at each package's authorization; open items are fixed at each
+  pre-code freeze.
+- **Unchanged:** the source work (s2, s5 to s10), component scope and the roadmap. Not done: implementation, entry, merge.
 
 ### 2026-12-04 - VARSHAPHAL specification (`ADR-0149`; `DP-045`, PROPOSED; documents only)
 

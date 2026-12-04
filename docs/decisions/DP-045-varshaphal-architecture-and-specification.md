@@ -4,7 +4,7 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | PROPOSED - decision paper and proposed specification. Decides nothing. Authorized by `ADR-0149` (pre-entry only). No implementation, phase entry, certification, registered rule or production schema follows from it. |
-| Version | 1.0.0 |
+| Version | 1.1.0 |
 | Owner | Project Owner (`ADR-0051` D4) |
 | Last updated | 2026-12-04 |
 | Review cadence | On each owner or CEO decision taken on it |
@@ -14,13 +14,13 @@ Document status header - keep current on every edit.
 Written under the owner authorization in PR #78 comment `7401640849` (`ADR-0149`), from `main` =
 `9ab7a52782d6599a4d845063aeb11af1d14d9295`. It is the specification Q8 matrix s9's entry criterion asks for, at the depth of H1 to H8,
 with classical sources named and variants recorded. It is a proposal. Each component below is a separate owner decision, taken
-again at its own CEO checkpoint (s11). Nothing here admits a genuine claim, uses real data, predicts or computes confidence.
+again at its own CEO checkpoint (s12.5). Nothing here admits a genuine claim, uses real data, predicts or computes confidence.
 
 **In one paragraph.** VARSHAPHAL V1 is a structural calculation layer on the certified solar return. For a place-bound natal
-parent and a completed year `n`, it produces one immutable annual record: the annual chart, Muntha, the year lord, the Tajika aspect
-relations, the Sahams and the Mudda periods of that year. Every output carries its parent identity, revision, profile and inherited
-uncertainty. It interprets nothing. The readable sources agree on the frame and on several formulas. They disagree, often explicitly,
-on many details, and those disagreements become the owner choices in s12. Three choices change results in ordinary cases (shown by the
+parent and a completed year `n`, it produces an immutable annual base record (the annual chart, day or night, Muntha and lineage). Each
+later package adds its own immutable component record linked to that base: the year lord, the Tajika aspect relations, the Sahams and the
+Mudda periods. Every output carries its parent binding, revision, profile and inherited uncertainty. It interprets nothing. The readable sources agree on the frame and on several formulas. They disagree, often explicitly,
+on many details, and those disagreements become the owner choices in s14. Three choices change results in ordinary cases (shown by the
 worked examples): the numeric aspect method, the saham add-one rule, and the Mudda year scale. The recommended first package is the
 annual record and parent binding (P1). Each later component waits for its own approval.
 
@@ -133,7 +133,7 @@ Only the owner acquires material (`ADR-0143` s2). Public discovery found nothing
 ```
 SOLAR_RETURN_V1 (certified)  ->  annual record (this paper)  ->  [later, separately authorized] rules, interpretation, evidence
         ^                               |
-   NatalParent  <-  H0 parent record    +-> lineage edges to the parent (s11)
+   NatalParent  <-  ParentBinding <- H0 chart (read only)    +-> lineage edges to the binding (s11)
 ```
 
 **Modules (working names, nothing created by this paper).** One package, `engine/varshaphal/`, with one module per component. A
@@ -148,45 +148,65 @@ dasha profiles.
 - No KP, tropical, mean-ayanamsa or constant-year input is admitted. The parent's profile must equal the annual profile's base (`PARASHARI_LAHIRI`).
 
 **School label.** Tajika is a school with its own rules (Charter s1: domains keep their own workflows). Whether it also becomes a
-`ProducingSystem` member is decision D17. V1 recommends not, because V1 admits no evidence item, and the path-reduction test (s11.4) runs on
-synthetic items under existing members.
+`ProducingSystem` member is decision D17. V1 recommends not, because V1 admits no evidence item, and the path-reduction test (s11.4) runs on the
+structural API with a fixture system label, persisting nothing.
 
 ## 4. The annual record: inputs, outputs, lifecycle and conventions (requirement a)
 
 ### 4.1 Inputs
 
+Annual issuance takes three inputs. It takes no parent object, place, half-width or origin certainty. Those come only from the persisted
+binding (s11.1), so none can be substituted, resealed or narrowed at request time.
+
 | Input | Type and rule |
 |---|---|
-| `parent` | A `NatalParent` (`ADR-0148` s10.2), verified by `SOLAR_RETURN_V1` |
-| `parent_record` | The H0 persisted parent: entity id, revision, chart label, profile and the **expected parent identity recorded at issuance** (s11.1). The parent's identity must equal this recorded value. A recomputed or presented identity is never trusted on its own |
+| `binding` | The identifier of a `ParentBinding` (s11.1) in VARSHAPHAL's append-only binding store. It fixes the H0 entity, revision, chart label, profile, expected `NatalParent` identity and the authoritative half-width |
 | `completed_years` | Integer `n`, 1 to 119 (s4.4). Varsha number `n + 1` |
-| `half_width_seconds` | As in `SOLAR_RETURN_V1`: required, finite, non-negative |
-| `origin_certainty` | Carried from H0, never upgraded |
-| `profile` | A certified `VARSHAPHAL_TAJIKA` profile from the allow-list; any other object is refused |
+| `profile` | A certified `VARSHAPHAL_TAJIKA` profile from the allow-list; any other object is refused. Its base must equal the binding's profile |
 
-No place input exists in V1: the place is the parent's (s5.2).
+Issuance reads the H0 chart again at the bound revision (a checked read). It recomputes the `NatalParent` with `natal_parent()` and compares
+its identity with the binding's stored expected identity. Any difference is refused (s11.1). Only then does it call `solar_return()` with the
+binding's half-width and origin certainty. No place input exists in V1: the place is the parent's (s5.2).
 
-### 4.2 Outputs (one immutable `AnnualRecord`)
+### 4.2 Outputs: an annual base record and separate component records
+
+P1 issues the base record. Each later package issues its own component record. Nothing is added to any record after issue.
+
+**`AnnualBase` (P1, `VARSHA_RECORD_V1`)**
 
 | Field | Content |
 |---|---|
-| Identity | SHA-256 of the typed content (the `ADR-0148` s10.1 form) of everything below except itself |
-| Lineage | Parent entity, revision, chart label, profile, expected parent identity, `n`, profile id, every rule version |
-| Validity | `[SR(n), SR(n + 1))` in Julian Day UT, both from `SOLAR_RETURN_V1`, with both intervals |
+| Identity | SHA-256 of the typed content (the `ADR-0148` s10.1 form) of every field below |
+| Lineage | Binding identifier and identity; H0 entity, revision and chart label; parent profile; expected parent identity; `n`; annual profile id; engine and rule versions |
+| Validity | `SR(n)` and `SR(n + 1)` in Julian Day UT, each with its return interval from `SOLAR_RETURN_V1` (s4.5) |
 | Annual chart | Sidereal longitudes and speeds of the seven planets at `SR(n)`; the Varsha Lagna; day or night (s5.4) |
 | Muntha | Sign (and the degree, if D5 selects it) |
-| Year lord | The lord, the five candidates with every input to the choice, and the rule step that decided it |
-| Aspects | For each pair: aspect place, numeric value, orb membership, itthaśāla or īsarāpha (or none), with the speeds used |
-| Sahams | The selected list, each with its formula id, day or night, add-one applied or not, and boundary flags |
-| Mudda | The ordered periods (and subperiods) as `[start, end)` instants, with the seed and its boundary distance |
-| Uncertainty | For each categorical output, whether it is stable across the birth-time interval (s4.5) |
+| Stability | For each categorical field above: `STABLE`, `UNSTABLE` or `UNKNOWN`, on the partition of s4.5 |
+
+**Component records (P2 to P6), one per capability and version**
+
+| Field | Content |
+|---|---|
+| Identity | SHA-256 of the typed content of every field below |
+| Base | The `AnnualBase` identity it was computed from |
+| Capability and version | For example `VARSHESH_V1`, with the profile choices it uses (from D7 to D15 and D19, as decided) |
+| Content | The year lord (with the five candidates, every input and the deciding step), the aspects, the sahams or the Mudda periods, as s7 to s10 define them once frozen (s13) |
+| Stability | Per categorical output, on the same partition as its base (s4.5) |
+
+**Identity and validity rules:**
+- The base record never names a component record, so issuing a component never changes the base's identity.
+- A component is valid only with the exact base identity it names, and only while that base is not superseded (s4.3).
+- A component not yet certified is **absent**, not empty. No placeholder field, null value or default is written for it, and no reader may
+  present its absence as a result.
+- A new component version is a new record with a new identity. The earlier one stays.
 
 ### 4.3 Lifecycle
 
-- **Issued once, never edited.** The same inputs, profile and engine version reproduce the same record byte for byte (AT3 analogue).
-- **Bound to one parent revision.** A new natal revision does not change an old record. It is marked superseded by a new record issued for
-  the new revision. Nothing is deleted (H0's append-only rule).
-- **Competing natal charts** (`ADR-0020` D3) each give their own annual record. Nothing selects one.
+- **Issued once, never edited**, for the base and for each component. The same inputs, profile and engine version reproduce the same record
+  byte for byte (AT3 analogue).
+- **Bound to one parent revision.** A new natal revision does not change an old record. A new binding and a new base record are issued for the
+  new revision; the old base and its components are marked superseded. Nothing is deleted (H0's append-only rule).
+- **Competing natal charts** (`ADR-0020` D3) each give their own binding and base record. Nothing selects one.
 - **No recomputation in place.** A changed profile or rule version is a new record with a new identity.
 
 ### 4.4 Conventions
@@ -203,15 +223,37 @@ No place input exists in V1: the place is the parent's (s5.2).
 
 ### 4.5 Refusals and uncertainty
 
-**Refused, never repaired:** any `SOLAR_RETURN_V1` refusal; a parent whose identity differs from the recorded one; `n` outside 1 to 119; a
-profile not on the allow-list; an ascendant the Tier-0 house routine cannot compute at the parent's latitude; any NaN, infinity or wrong type.
+**Refused, never repaired:** any `SOLAR_RETURN_V1` refusal; an unknown binding; a parent whose recomputed identity differs from the binding's
+(s11.1); `n` outside 1 to 119; a profile not on the allow-list; an ascendant the Tier-0 house routine cannot compute at the parent's latitude;
+any NaN, infinity or wrong type.
 
-**Uncertainty is propagated, never narrowed** (Charter AT14):
-- `SOLAR_RETURN_V1` gives the return interval for the birth-time half-width.
-- Each categorical output is evaluated at both ends of that interval and at every sign or nakshatra crossing inside it. A changed value is reported as
-  `UNSTABLE`, with every value it takes, and nothing is chosen.
-- The Varsha Lagna moves about one degree in four minutes, so it is the most sensitive output. Muntha depends only on the natal ascendant's sign, so
-  its uncertainty is the natal one, which is carried.
+**Uncertainty is propagated, never narrowed** (Charter AT14). Only the binding's half-width `h` is used (s11.1). Every P1 output is a function
+of one unknown birth instant `t` in the natal interval `I_N = [t0 - h, t0 + h]`. The outputs are therefore correlated, and they are reported
+together, never as independent sets.
+
+**P1's boundary strategy:**
+
+| Output | Interval examined | Decision surface (where its value can change) |
+|---|---|---|
+| Muntha sign | `I_N` | The natal ascendant at a sign cusp. Independent of the annual ascendant |
+| Annual planet signs | The return interval of `SR(n)` | A planet at a sign cusp. The Sun's annual longitude equals its natal longitude by construction, so its sign follows the natal Sun over `I_N` |
+| Varsha Lagna sign | The return interval of `SR(n)` | The annual ascendant at a sign cusp |
+| Day or night (DN1) | The return interval of `SR(n)` | The Sun on the annual ascendant or descendant. This is a horizon crossing, and it can occur inside one sign |
+| Validity | The return intervals of `SR(n)` and `SR(n + 1)` | Either boundary. An instant inside a boundary interval is `UNRESOLVED` for membership, never assigned to a year |
+
+- **Partition.** P1 finds every crossing of these surfaces inside the intervals and maps each sub-interval of `I_N` to its return sub-interval
+  through `SOLAR_RETURN_V1`. Each cell of the partition carries one value of every output. A combination is reported only if it occurs in one cell;
+  none is formed across cells.
+- **Three states.** `STABLE`: proved to take one value over the whole interval. `UNSTABLE`: proved to take each listed value, with its cells.
+  `UNKNOWN`: enclosure cannot be proved, for example with no proven rate bound, or an ascendant the routine cannot compute somewhere in the
+  interval. `UNKNOWN` is never shown as `STABLE`, and nothing is chosen.
+- **What makes it a proof.** Values at the interval ends do not show that nothing changes in between. P1's design ADR names, for each surface,
+  the bracketing method and the rate bound or monotonicity it relies on (for example, that the return instant increases with `t`), and makes
+  that property a gated case. If the property fails or cannot be shown for an input, the output is `UNKNOWN`. P1 claims no enumeration it has
+  not proved.
+- **Later packages.** Each later design ADR lists its own decision surfaces before code: orb limits; haddā, decan and ninth-part boundaries;
+  aspect places; perfection and station; strength ties; saham arcs and the add-one test; the Mudda seed and period boundaries. It refines the
+  same partition of `I_N`, never treats a natal-derived input as independent, and otherwise reports `UNKNOWN`.
 - No probability is attached.
 
 ## 5. Varsha Lagna, houses and day or night
@@ -244,8 +286,8 @@ defines it.** The options are ACE definitions [A]:
 | DN1 | Day when the Sun's ecliptic longitude lies in the half of the ecliptic above the horizon (from the descendant to the ascendant through the midheaven) | Uses only the annual chart. Exactly on the ascendant or descendant: refused as boundary |
 | DN2 | Day between the certified sunrise and sunset (`RISE_SET_V1`) at the parent's place | Uses certified conventions (refraction, disc). Differs from DN1 near the horizon |
 
-**Recommendation:** DN1, because it uses the same frame as the rules it feeds (confidence: medium). Either way, a return within the
-boundary band is reported `UNSTABLE` for day or night (s4.5).
+**Recommendation:** DN1, because it uses the same frame as the rules it feeds (confidence: medium). Either way, a
+horizon crossing inside the return interval makes day or night `UNSTABLE`, or `UNKNOWN` where enclosure cannot be proved (s4.5).
 
 ### 5.5 Worked example (synthetic)
 
@@ -628,59 +670,148 @@ variant (s10.4).
 
 ## 11. Parent binding, evidence graph and path reduction (requirement c)
 
-### 11.1 Persisted parent identity
+### 11.1 Persisted parent binding (D16)
 
-H0's `ParentLink` holds the parent entity, the parent chart label and a derivation string. It has no revision, profile or parent identity
-(`DP-044` s3).
+**What H0 holds today.** `OriginMoment` holds a local date-time string, a time zone and its source, a place and a free-text `precision`.
+`ChartCandidate` adds an origin certainty. `ParentLink` (shape B) holds the parent entity, the parent chart label and a derivation string.
+H0 records no revision or profile in the link, no parent identity and no numeric uncertainty (`DP-044` s3). This paper changes none of it.
 
-**Proposed, additive (D16):** a link that also records:
-- the parent revision;
-- the parent profile;
-- the **expected parent identity**: the `NatalParent` identity at the moment the annual record is issued, stored in the append-only H0 store;
-- the derivation `varshaphal:solar_return:n`.
+**Proposed for P1 (additive; H0's files, semantics and certification unchanged):** a `ParentBinding` record in VARSHAPHAL's own append-only
+binding store, written **before** any annual issuance.
 
-**Verification:** the parent is recomputed from the H0 origin moment's exact instant and place, then compared with the expected identity
-**read from the store**. A parent that verifies against its own identity is not enough: a coherent replacement record is a distinct parent
-(`ADR-0148` s11), and only the stored expected identity detects it. No signing is added; the identity is integrity against a held record, not
-authentication.
+| Field | Content |
+|---|---|
+| H0 reference | Entity, revision and chart label, each confirmed by a checked H0 read when the binding is written. The entity must be a root subject (no `ParentLink`) in V1 |
+| Profile | The parent profile (`PARASHARI_LAHIRI`) |
+| Expected parent identity | The `NatalParent` identity that `natal_parent()` computes from that chart's origin at that revision |
+| Half-width | Seconds, from a mapping table of H0 `precision` texts frozen in P1's design ADR. A precision text not in the table is refused, never guessed |
+| Origin certainty | Copied from the `ChartCandidate`, never upgraded |
+| Identity | SHA-256 of the typed content of the fields above |
 
-**Known gap:** H0's certified readers admit whole-second local times only (`ADR-0148` s10.2). The options:
-- (a) extend the reader, as a separate H0 change with its own authorization; or
-- (b) declare V1's lineage gate for whole-second births only, stated before the holdout is drawn.
+**Rules:**
+- **One binding per H0 reference and profile.** A second binding for the same reference with any other content is refused, so a parent cannot
+  be resealed under an existing reference.
+- **No update or delete.** The store offers no operation that changes or removes a record. A record changed outside the store no longer matches
+  its own identity, and every read refuses it.
+- **No request-time substitution.** Annual issuance takes the binding identifier only (s4.1). It accepts no parent, place, half-width or
+  certainty, so none can be swapped in and no uncertainty can be narrowed. V1 offers no widening either.
+- **Verification at every issuance.** The bound H0 chart is read again, the parent recomputed and its identity compared with the stored
+  expected identity. A changed H0 record, kernel or profile gives a mismatch and a refusal. No signing is added. The identity is integrity
+  against a held record, not authentication (`ADR-0148` s11).
+- **Chart-level lineage is held by the binding.** H0's `ParentLink` is subject-level and names no revision, so V1 does not rely on it for
+  annual lineage.
 
-Recommendation: (b) for V1 (confidence: medium). It is a declared domain, not a fitted one.
+**The whole-second gap, and the derived moment.** H0's certified origin reader admits whole-second local times only (`ADR-0148` s10.2).
+- **Natal side, D18(b):** P1 binds only natal origins the certified reader admits. The limit is declared before the holdout is drawn, so it is a
+  declared domain, not a fitted one. Extending the reader, option (a), would be a separate H0 change with its own authorization.
+- **Annual side:** the limit applies only to natal births, not to the derived moment. `SR(n)` and `SR(n + 1)` are kept in the `AnnualBase`
+  record as Julian Day UT binary64 values, exactly as `SOLAR_RETURN_V1` returns them. They are never rounded, never written as an H0
+  `OriginMoment` and never read back through H0's reader. V1 creates no H0 shape-B entity for the annual moment. A later phase that needs one
+  would need an explicitly authorized, additive H0 storage contract for sub-second derived moments, decided then.
+
+**R1 falsification tests.** Each case below must be refused, except the positive control.
+- **Positive control:** an unchanged binding issues the base record, and a reissue is byte-identical.
+- **Binding issuance:**
+  - an unknown entity, revision or chart label;
+  - an entity that has a `ParentLink`;
+  - a precision text not in the table;
+  - an origin outside the whole-second domain;
+  - a profile not allowed;
+  - a second binding for the same reference with another identity or half-width;
+  - a stored half-width below the table's value.
+- **Annual issuance:**
+  - an unknown binding identifier;
+  - a binding row altered in a test store (identity mismatch);
+  - a bound H0 revision row altered in a test store, so the recomputed parent differs;
+  - another entity's binding presented with this entity's chart;
+  - a call that supplies a parent, place, half-width or certainty. The public signature has no such parameter, checked as `ADR-0148`'s
+    gate A checks `solar_return`.
+- **Correction:** after H0 revision 2 is appended, the revision-1 binding still verifies against revision 1. A base record for revision 2
+  needs a new binding.
 
 ### 11.2 Derived evidence graph
 
-- **The record's lineage edges** go to the parent entity, revision and chart, and to `SOLAR_RETURN_V1`'s certified result.
-- **Every component output's provenance** names the annual record, the rule and the profile (AT11).
-- **No path to other systems.** The annual record is a shape-B derived moment (H0 s3), never a new origin.
+- **The base record's lineage:** its binding, and through it the H0 entity, revision and chart, and `SOLAR_RETURN_V1`'s certified result.
+- **Each component record's lineage:** its base identity, its rule and its profile (AT11).
+- **No path to other systems.** The annual record is a derived moment (H0 s3, shape B in concept), never a new origin. In V1 it is held in
+  VARSHAPHAL's stores, not as an H0 subject (s11.1).
 
 ### 11.3 Annual validity, timing and uncertainty
 
-- **Validity:** each annual output is valid on `[SR(n), SR(n + 1))`. It is timed, unlike untimed natal evidence (H4 s13), and it is not a
-  prediction: V1 issues no claim about events.
-- **Uncertainty:** inherited from the natal record and the half-width and carried unchanged (s4.5). Annual outputs add no independent uncertainty
-  source.
+- **Validity:** each annual output is valid on `[SR(n), SR(n + 1))`, with both boundary intervals (s4.5). It is timed, unlike untimed natal
+  evidence (H4 s13), and it is not a prediction: V1 issues no claim about events.
+- **Uncertainty:** inherited from the natal record through the binding's half-width, and carried unchanged on one joint partition (s4.5). Annual
+  outputs add no independent uncertainty source.
 
-### 11.4 Path reduction, demonstrably, without reopening CONVERGENCE V1
+### 11.4 Path reduction (R7), structurally, without reopening CONVERGENCE V1
 
-CONVERGENCE V1 keys a unit's origin on the evidence item's entity (`engine/convergence/dependencies.py`, `unit_origin` and
-`shared_origin_dependency`). A separate annual entity would not collapse with its natal parent (`DP-044` s3). Two designs:
+**What the certified code allows today** (read at `9ab7a52`):
+- **`converge()`** refuses items outside one entity and one chart label (`result.py`, `require_scope`). The compatible claims are untimed natal
+  only, so no annual item can enter a V1 reading.
+- **The evidence store** refuses an item whose chart label is not a chart of its entity at its revision. An annual chart is not a chart of the
+  native, so E1 as first drafted cannot be stored with existing checked records. (In that draft, an annual item named the native and used the
+  annual chart as its chart.)
+- **The independence count.** `dependencies.support_units` builds units from checked evidence reads, and `independence.compute` takes units and
+  a cut. `unit_origin` is `entity:<ENT>` at either cut; `item_dependencies` adds the shared origin `origin:entity:<ENT>` at the chart cut only.
+  Two units are independent only with different systems, different origins and disjoint, complete dependency sets. A changed label alone does
+  not show two paths: unknown factors, a single system or a recorded link still prevent it.
 
-| Option | Design | Effect on CONVERGENCE V1 |
-|---|---|---|
-| E1 | Annual evidence items name the **native** (the root entity) as their entity, and the annual chart as their chart, with the parent link in lineage. The shape-B record exists for the derived moment; evidence about it is evidence about the native | None. The existing shared-origin key already collapses every natal and annual unit of one native. No CONVERGENCE file changes |
-| E2 | Annual items name a new derived entity; `unit_origin` follows parent links to the root | Changes a certified CONVERGENCE module. That needs its own authorization and recertification |
+**P1's R7 uses the structural API only.** It writes no annual evidence item and makes no claim. It registers no rule, adds no
+`ProducingSystem` member (D17 stays deferred) and changes no natal result scope.
+- **Natal units** come from `support_units` on a synthetic evidence store. Their items follow the existing synthetic natal pattern of the
+  CONVERGENCE V1 tests (data class synthetic, existing registered rules).
+- **Annual units** come from a P1 lineage resolver given an `AnnualBase` identity. It loads the base record, its binding and the bound H0
+  chart by checked reads, verifies the binding as in s11.1, and returns a `SupportUnit`:
+  - origin `entity:<bound ENT>`;
+  - factor-cut dependencies: the base record's output keys (`varsha:<base identity>:<field>`);
+  - chart cut: those keys plus `origin:entity:<bound ENT>`;
+  - the system string is a fixture label, persisted nowhere.
 
-- **Recommendation:** E1 (confidence: high). It reduces paths with no change to certified code, which preserves AT16 and leaves CONVERGENCE V1
-  closed.
-- **The exit test** (Q8 s9: "derived relationships correctly reduce the independent path count, demonstrated by test"):
-  - a synthetic natal unit and a synthetic annual unit of one native agree;
-  - the independent path count is 1, not 2;
-  - **negative control:** the same annual unit relabelled with a fresh entity gives 2, and the gate must catch it.
-- **What this does not claim:** that natal and annual evidence are statistically dependent or independent by any measured amount, or any correlation.
-  It is a structural count only (`ADR-0147` s1).
+  The origin is resolved from checked records, never taken from a supplied label. Where the resolver cannot resolve, it refuses.
+
+**The fixture:**
+
+| Node | Content |
+|---|---|
+| `ENT-A`, `ENT-B` | Two synthetic root natives in a test H0 store, each with one natal chart (`A1`, `B1`) at revision 1, with whole-second origins |
+| `BND-A`, `BND-B` | Their bindings |
+| `VAR-A`, `VAR-B` | Base records for `n = 30` from `BND-A` and `BND-B` |
+| `EVD-1` | One synthetic, factor-complete natal item on `ENT-A`, chart `A1`, under a natal system, polarity support |
+
+Edges: `VAR-A -> BND-A -> (ENT-A, 1, A1)`; `VAR-B -> BND-B -> (ENT-B, 1, B1)`; `EVD-1 -> (ENT-A, 1, A1)`. Every annual unit takes
+`EVD-1`'s polarity (one side). Its system label differs from `EVD-1`'s unless a case states otherwise.
+
+**Figures by case.** S is `separation`, I is `independence` and Pair is the pair class.
+
+| Case | Units | Factor cut: S, I, Pair | Chart cut: S, I, Pair | Cause asserted |
+|---|---|---|---|---|
+| C1 reduction | `EVD-1`; resolver(`VAR-A`) | 2, **1**, UNKNOWN | **1**, **1**, SHARED | Factor cut: the same origin `entity:ENT-A`, with disjoint sets. Chart cut: the common key `origin:entity:ENT-A` |
+| C2 fresh-root positive control | `EVD-1`; resolver(`VAR-B`) | 2, 2, INDEPENDENT | 2, 2, INDEPENDENT | Different systems, different origins, disjoint complete sets |
+| C3 system control | `EVD-1`; resolver(`VAR-B`) with `EVD-1`'s system label | 2, 1, UNKNOWN | 2, 1, UNKNOWN | The same system only. It shows that C1's reduction is not caused by the system |
+| C4 incomplete control | `EVD-1`; resolver(`VAR-B`) with dependencies withheld | 1, 1, UNKNOWN; 1 unavailable | the same | Unestablished, never counted as a reduction |
+
+**Lineage controls.** Each case must be refused by the resolver or the harness, so the same entity label cannot stand in for proven lineage.
+- **L-a:** a base record whose binding is missing from the binding store.
+- **L-b:** `BND-A` carrying the expected identity of `ENT-B`'s parent (identity mismatch).
+- **L-c:** a binding naming a chart label that is not a chart of `ENT-A` at revision 1, or a revision that does not exist.
+- **L-d:** a unit hand-built with origin `entity:ENT-A` and no base record behind it. The harness admits an annual unit only if its origin
+  and dependency keys equal resolver(base identity)'s, so a label alone gives nothing. The only variations it admits are C3's system label and
+  C4's withheld dependencies, and both can only lower a count.
+- **L-e:** resolver(`VAR-A`) relabelled with a fresh origin `entity:ENT-Z` (the first draft's negative control). It is refused because it
+  differs from the resolver's output; it is not counted as 2.
+- **L-f:** a binding to a subject that has a `ParentLink` (s11.1).
+
+C1's reduction exists only through the derived link `VAR-A -> BND-A -> ENT-A`: L-a to L-c remove or corrupt that link, and each is refused.
+
+**Later admission of annual evidence (D20, deferred).** Annual evidence items are out of V1. If a later phase admits them, the smallest additive
+design found is a derived-chart reference in the evidence store: an item on the native may name an `AnnualBase` identity as its chart, checked
+against the binding store, with natal items, `require_scope`, `unit_origin` and the CONVERGENCE files unchanged. It touches the certified
+evidence store, so it needs its own authorization and recertification. E2 (a new derived entity, with `unit_origin` following parent links)
+changes CONVERGENCE V1 and is not recommended. Nothing in P1 depends on D20.
+
+**What this does not claim:** that natal and annual evidence are statistically dependent or independent by any measured amount, or any
+correlation. It is a structural count only (`ADR-0147` s1). Whether R7 meets Q8 s9's exit wording is the CEO's and the owner's call at exit
+(s12.5).
 
 ## 12. Certification plan (requirement d)
 
@@ -688,15 +819,17 @@ CONVERGENCE V1 keys a unit's origin on the evidence item's entity (`engine/conve
 
 | Capability | Depends on | Gates (each measurable, each with a negative control) |
 |---|---|---|
-| `VARSHA_RECORD_V1` (record, Varsha Lagna, day or night, Muntha, lineage) | `SOLAR_RETURN_V1`, Tier-0 | R1 parent verified against the stored expected identity (resealed and foreign parents refused); R2 ascendant equal to the certified Tier-0 routine at `SR(n)`, and to `swetest` on the Linux tier; R3 Muntha by an independent formula, all 12 × 12 sign and year cases; R4 day or night against the chosen rule, boundary band refused or unstable; R5 uncertainty: categorical outputs evaluated across the interval, never narrowed; R6 immutability and byte-identical reissue; R7 path reduction (s11.4) with its negative control |
+| `VARSHA_RECORD_V1` (binding, base record, Varsha Lagna, day or night, Muntha, stability, lineage) | `SOLAR_RETURN_V1`, Tier-0, H0 (read only) | R1 the binding and its falsification tests (s11.1); R2 ascendant equal to the certified Tier-0 routine at `SR(n)`, and to `swetest` on the Linux tier; R3 Muntha by an independent formula, all 12 × 12 sign and year cases; R4 day or night against DN1 at the annual ascendant, including a horizon crossing inside one sign; R5 the s4.5 partition against an independent validator: (i) Muntha `UNSTABLE` with the Varsha Lagna `STABLE`, and the reverse; (ii) a day or night change inside one sign of the Sun; (iii) an instant inside a return boundary interval `UNRESOLVED`; (iv) a failed rate or monotonicity property gives `UNKNOWN`, never `STABLE`; (v) no combination reported across cells; (vi) mutants that examine only interval ends, or only sign and nakshatra crossings, killed; R6 immutability, byte-identical reissue, and a base identity unchanged by any component; R7 path reduction, cases C1 to C4 and controls L-a to L-f (s11.4) |
 | `TAJIKA_DIGNITY_V1` (rulers, exaltations, triplicities, haddā, decans, ninth-parts, pañcavargī) | none | G1 every table equal across two independent transcriptions; G2 decans differ from the Parashari drekkana wherever the tables differ (isolation control); G3 viṃśopaka equal to W1's worked statements (for example the Sun in Aries 17;30 and in Leo 16, printed 205, under the scheme W1 uses there) |
-| `TAJIKA_ASPECT_V1` (places, numeric value, orbs, itthaśāla, īsarāpha) | `VARSHA_RECORD_V1` | A1 the numeric method against an independent implementation over a dense grid of `d`; A2 W1's tables (printed 173 to 179) and its itthaśāla example (1;20, printed 271) as known answers; A3 orb membership at the orb ± one ULP; A4 retrograde and station rules; A5 isolation: no import of `PARASHARI_DRISHTI_V1`, and Parashari drishti values in its place rejected |
-| `VARSHESH_V1` | the two above | V1 the chain of D8 over a synthetic set reaching every step, each step's case asserted; V2 candidate multiplicity; V3 no-aspect and all-weak paths; V4 "death" never produced |
+| `TAJIKA_ASPECT_V1` (places, numeric value, orbs, itthaśāla, īsarāpha) | `VARSHA_RECORD_V1` (base) | A1 the numeric method against an independent implementation over a dense grid of `d`; A2 W1's tables (printed 173 to 179) and its itthaśāla example (1;20, printed 271) as known answers; A3 orb membership at the orb ± one ULP; A4 retrograde and station rules; A5 isolation: no import of `PARASHARI_DRISHTI_V1`, and Parashari drishti values in its place rejected |
+| `VARSHESH_V1` | `VARSHA_RECORD_V1`, `TAJIKA_DIGNITY_V1` (strength, triplicity D19, friendship D9), `TAJIKA_ASPECT_V1` | V1 the chain of D8 over a synthetic set reaching every step, each step's case asserted; V2 candidate multiplicity; V3 no-aspect and all-weak paths; V4 "death" never produced |
 | `SAHAM_V1` | `VARSHA_RECORD_V1`, `TAJIKA_DIGNITY_V1` (lords) | S1 every formula against the second transcription and an independent evaluator; S2 W1's Fortune examples (printed 359 to 363) as known answers; S3 add-one boundary: `C` at `A`, at `B` and one ULP either side; S4 day and night exchange |
 | `MUDDA_DASHA_V1` | `VARSHA_RECORD_V1`, the certified nakshatra classifier, `SOLAR_RETURN_V1` for `SR(n + 1)` | M1 exact sums; M2 Miśra's year lord equal to stepping; M3 W1's examples (printed 843 to 847 table, every cell) as known answers; M4 the year closes at `SR(n + 1)` (Y1 or Y2); M5 seed near nakshatra boundaries (root-found); M6 hermetic baseline (H-05); M7 membership `[start, end)` at every boundary |
 
 **For every capability:**
-- design ADR and holdout seed frozen before code (the `ADR-0148` pattern);
+- design ADR and holdout seed frozen before code (the `ADR-0148` pattern), with the open items of s13 decided there;
+- its decision surfaces listed, and enclosure proved on the s4.5 partition or reported `UNKNOWN`;
+- output as a component record linked to its base (s4.2), never an edit of the base;
 - an independent validator importing nothing from `engine`;
 - a named mutation audit, all killed and any equivalent stated;
 - pytest with no skip;
@@ -727,13 +860,16 @@ an interface exists, or the CEO's own check at the checkpoint. The transcription
   - Vimśottarī-proportional subperiods;
   - 360 civil days;
   - an arc seed in place of a time seed (or the reverse);
-  - a resealed parent;
-  - a fresh-entity annual unit.
+  - a resealed or substituted parent, or a narrowed half-width (s11.1);
+  - a hand-built or relabelled annual unit (s11.4, L-d and L-e);
+  - stability judged at the interval ends only (s4.5).
 
 ### 12.4 Boundary cases (each a gated case)
 
 - Varsha Lagna at a sign cusp ± ULP.
-- Sun exactly on the horizon.
+- Sun exactly on the annual ascendant or descendant, and a horizon crossing inside the return interval within one sign.
+- Natal ascendant at a sign cusp inside the natal interval (Muntha `UNSTABLE`, Varsha Lagna `STABLE`).
+- An instant inside a return boundary interval.
 - Two planets at equal longitude.
 - `d` exactly at a sign boundary for N1, N2 and N3.
 - Distance exactly equal to an orb.
@@ -748,51 +884,65 @@ an interface exists, or the CEO's own check at the checkpoint. The transcription
 
 ### 12.5 Q8 checkpoints
 
-- **Entry:** CEO approval and the owner's decision, after this paper's decisions (s14).
-- **Per component:** a CEO checkpoint at each certificate, then owner ratification.
+- **Entry:** CEO approval and the owner's decision D1, on the bounded architecture (s3, s4, s11 to s13), with P1's decisions (s14, first
+  table). Source conventions that belong to later packages do not block entry or P1.
+- **Per package:** its own authorization and decisions (s14, second table), its design ADR freezing the open items of s13, a CEO checkpoint at
+  its certificate, then owner ratification.
 - **Exit:** every component certified, and R7's path-reduction test passing with its negative control.
 
 ## 13. Implementation sequence
 
 Bounded and dependency-ordered. Each package is a separate authorization and checkpoint.
 
-| Package | Content | Needs |
-|---|---|---|
-| P1 | `VARSHA_RECORD_V1` with the parent binding (D16) and path reduction (R7) | D1 to D6, D16, D18 |
-| P2 | `TAJIKA_DIGNITY_V1` | D9 and the transcriptions |
-| P3 | `TAJIKA_ASPECT_V1` | D7, D8 (orbs) |
-| P4 | `VARSHESH_V1` | P1 to P3, D8 (chain) |
-| P5 | `MUDDA_DASHA_V1` | P1, D12 to D15 |
-| P6 | `SAHAM_V1` | P1, P2, D10, D11 |
+| Package | Content | Depends on | Decisions at its authorization | Still open, fixed at its pre-code freeze |
+|---|---|---|---|---|
+| P1 | `VARSHA_RECORD_V1`: binding (D16), base record, Varsha Lagna, day or night, Muntha, stability partition, R7 | `SOLAR_RETURN_V1`, Tier-0, H0 (read only) | D2 to D6, D16, D18 | The precision-to-half-width table; per surface, the bracketing method and its rate bound or monotonicity property; the holdout seed |
+| P2 | `TAJIKA_DIGNITY_V1` | none | D9, D19 | The two transcriptions; the viṃśopaka scheme G3 uses |
+| P3 | `TAJIKA_ASPECT_V1` | P1 | D7, D8 (orbs) | The chosen numeric method's exact angular geometry at sign boundaries; orb membership at equality; the relative-speed threshold for `NO_RESULT`; its decision surfaces |
+| P4 | `VARSHESH_V1` | P1, P2 (strength, triplicity, friendship), P3 | D8 (chain) | L1's open case: no candidate aspects and the strongest are tied; the "all weak" threshold; its decision surfaces |
+| P5 | `MUDDA_DASHA_V1` | P1 | D12 to D15 | The boundary solver for the chosen year scale; for TF, the Moon's nakshatra entry and exit found by a certified crossing kernel, or `UNKNOWN`; its decision surfaces |
+| P6 | `SAHAM_V1` | P1, P2 (sign lords) | D10, D11 | The add-one comparison at equality; its decision surfaces |
+
+**Nothing in s7 to s10 is frozen.** Those sections record the source rules and their variants. Each component's formulas, tie rules and
+no-result rules are frozen only in its own design ADR, with the open items above stated there as pending choices.
 
 P5 and P6 do not depend on P3 or P4 and could run beside them. **Recommended first package: P1** (confidence: high). Every later component
-needs its record, lineage and uncertainty, and it carries Q8's exit test.
+needs its record, lineage and uncertainty partition, and it carries Q8's exit test.
 
 ## 14. Consolidated owner decisions
 
-None is decided here. Each is taken separately; approving the paper does not approve a component.
+None is decided here. Each is taken separately; approving the paper does not approve a component. **The owner is not asked to decide all of
+them before P1.**
+
+**Now: entry and P1**
 
 | # | Decision | Options | Recommendation (confidence) |
 |---|---|---|---|
-| D1 | VARSHAPHAL entry, with this paper as its specification | Enter; amend; defer | Enter after the CEO audit, with D2 to D18 decided per package (medium) |
+| D1 | VARSHAPHAL entry on this paper's bounded architecture (s3, s4, s11 to s13). Later packages' conventions are decided at their own authorization | Enter; amend; defer | Enter after the CEO audit (medium) |
 | D2 | Varsha place | P1 birthplace; P2 current place (not witnessed) | P1 (high) |
 | D3 | Houses | Sign houses only; add quadrant cusps | Sign houses only in V1 (medium-high) |
-| D4 | Day or night | DN1 ecliptic hemisphere; DN2 certified sunrise and sunset | DN1 (medium) |
+| D4 | Day or night | DN1 ecliptic hemisphere; DN2 certified sunrise and sunset | DN1, as a proposed ACE convention; no witness read defines it (medium) |
 | D5 | Muntha | M1 sign; M2 with degree | M1 (high) |
 | D6 | Range | `n` 1 to 119 | Yes (high) |
-| D7 | Numeric aspect method | N1; N2; N3 (Vāmana or Samarasiṃha ratios) | Owner's choice; if asked, N3 with Samarasiṃha's ratios (low) |
-| D8 | Orbs and year-lord chain | O1 with O2; O3. Chain L1; L1a; L2; L3 | O1 with O2 (medium); L1 (medium) |
-| D9 | Friendship for strength | F1; F2; F3; F4 | F4 (low) |
-| D10 | Saham add-one | H1; H2 | H1 (medium) |
-| D11 | Saham scope | 45 of the 50; all 50 with D3; the 75 | The 45 (medium) |
-| D12 | Mudda year scale | Y1; Y2; Y3; Y4 | Y1 (medium) |
-| D13 | Mudda seed fraction | TF; AF | TF (low-medium) |
-| D14 | Mudda subperiods | G; P | G (high: only witnessed) |
-| D15 | Mudda depth | 2; 3 | 2 (high) |
-| D16 | Persisted parent link | Additive H0 fields with the stored expected identity | Yes (high) |
-| D17 | Tajika as a `ProducingSystem` member | Now; later with evidence admission | Later (medium) |
-| D18 | Path-reduction design and the whole-second gap | E1 or E2; reader extension (a) or declared domain (b) | E1 (high); (b) (medium) |
-| D19 | Triplicity table | T1; T2 | T1 (medium-high) |
+| D16 | Persisted parent binding | A `ParentBinding` in VARSHAPHAL's append-only store, written before issuance, with the half-width policy; H0 unchanged (s11.1) | Yes (high) |
+| D17 | Tajika as a `ProducingSystem` member | Now; later with evidence admission | Defer (medium) |
+| D18 | R7 design and the whole-second gap | Annual units take the native's origin from the verified binding, by the structural API (s11.4). Natal origins: declared whole-second domain (b), or the reader extended (a) | Structural R7 (high); (b) (medium) |
+
+**At each package's authorization, not now**
+
+| # | Package | Decision | Options | Recommendation (confidence) |
+|---|---|---|---|---|
+| D7 | P3 | Numeric aspect method | N1; N2; N3 (Vāmana or Samarasiṃha ratios) | Owner's choice; if asked, N3 with Samarasiṃha's ratios (low) |
+| D8 | P3, P4 | Orbs and year-lord chain | O1 with O2; O3. Chain L1; L1a; L2; L3 | O1 with O2 (medium); L1 (medium) |
+| D9 | P2 | Friendship for strength | F1; F2; F3; F4 | F4 (low) |
+| D10 | P6 | Saham add-one | H1; H2 | H1 (medium) |
+| D11 | P6 | Saham scope | 45 of the 50; all 50 with D3; the 75 | The 45 (medium) |
+| D12 | P5 | Mudda year scale | Y1; Y2; Y3; Y4 | Y1 (medium) |
+| D13 | P5 | Mudda seed fraction | TF; AF | TF (low-medium) |
+| D14 | P5 | Mudda subperiods | G; P | G (high: only witnessed) |
+| D15 | P5 | Mudda depth | 2; 3 | 2 (high) |
+| D19 | P2 | Triplicity table | T1; T2 | T1 (medium-high) |
+| D20 | Later evidence admission, with D17 | Route for annual evidence items | Additive derived-chart reference in the evidence store; E2; none | Decide when evidence admission is proposed; E2 not recommended |
 
 ## 15. Nonclaims and what is not authorized
 
@@ -807,3 +957,4 @@ None is decided here. Each is taken separately; approving the paper does not app
 | Version | Date | Change |
 |---|---|---|
 | 1.0.0 | 2026-12-04 | Created under `ADR-0149` from the owner authorization in PR #78 comment `7401640849`. |
+| 1.1.0 | 2026-12-04 | CEO HOLD H1 to H3 (PR #79 comment `7404478721`). H1: binding, authoritative half-width, P1 boundary strategy and annual instants (s4.1, s4.5, s11.1, s11.3, R1, R5). H2: structural R7 fixture and lineage controls (s11.4). H3: base and component records, package dependencies and decisions by package (s4.2, s4.3, s12.5, s13, s14). Source work (s2, s5 to s10) and component scope unchanged. |
