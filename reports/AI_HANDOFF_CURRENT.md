@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | INDEX ONLY - navigation aid, not evidence. See "What this file is" below. |
-| Version | 10.1.0 |
+| Version | 10.2.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-04 (`DP-045` 1.1.0: CEO HOLD H1 to H3 resolved in the specification.) |
+| Last updated | 2026-12-04 (`ADR-0150`: VARSHAPHAL entered; P1 `VARSHA_RECORD_V1` implemented and certified, pending the CEO's checkpoint.) |
 | Review cadence | Regenerate at the start of a session if stale; not load-bearing if it isn't. |
 
 # AI handoff: current state index
@@ -69,6 +69,29 @@ python scripts/check_adr_numbering.py             # highest issued ADR number
 - `CLAUDE.md` and `.claude/rules/*.md` - operating rules for an AI collaborator in this repository.
 
 ## Task handoff log (Claude -> ChatGPT, most recent first)
+
+### 2026-12-04 - VARSHAPHAL entered; P1 VARSHA_RECORD_V1 implemented and certified (`ADR-0150`; owner comment `7411815250`)
+
+- **Decisions recorded first:** `ADR-0150` s1 (D1 to D6, D16 to D18; D7 to D15, D19, D20 deferred, `DP-045` PROPOSED for them). The design and
+  R1 to R8 were frozen at `04c94be` (the holdout seed) before any P1 code existed.
+- **Implementation:**
+  - `engine/varshaphal/` (store, record);
+  - `validate_varsha_record_holdout.py`, which imports no engine code;
+  - `scripts/certify_varsha_record.py` (R1 to R8; the R7 adapter is verification-only and lives here);
+  - tests and registrations.
+  - Commits: code `cb62697`, `234cdd0`, `d7b2d89`; evidence `b9e6e79`.
+- **Evidence (`ADR-0150` s9):**
+  - holdout 335 STABLE, 25 UNSTABLE, 0 UNKNOWN, each equal to the validator's scan;
+  - Varsha Lagna bit-identical in 36 of 36, swetest worst 0.0002";
+  - R7 C1 to C4 exact, with 14 lineage controls refused;
+  - 57 frozen files identical to `9ab7a52`;
+  - mutation 54 of 54;
+  - pytest 2,632 passed, 0 skipped;
+  - all 27 certifiers pass, and drift passes;
+  - CI `47378365608`, 4/4.
+- **Other artifacts:** only the date, `modules_scanned` (245 to 250) and run metadata differ. In C4, VARSHAPHAL's functions are added and the
+  solar-return functions are now in use.
+- **Not done:** merge, P2 to P6, evidence admission, Q8 exit, real data, genuine claims, prediction, confidence. No Codex task (no interface).
 
 ### 2026-12-04 - DP-045 1.1.0: CEO HOLD H1 to H3 (comment `7404478721`; documents only)
 
