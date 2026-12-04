@@ -644,6 +644,11 @@ def birth_returning(item, target):
 
 
 def joint_check(item, base):
+    """Each joint cell's ten values are the validator's at its middle, and no two cells overlap: one birth, one cell."""
+
+    ordered = sorted(base.cells, key=lambda cell: cell.start)
+    if any(first.end > second.start for first, second in zip(ordered, ordered[1:])):
+        return False
     for cell in base.cells:
         middle = (cell.start + cell.end) / 2.0
         values, _rising, _longitudes = independent.annual(middle, item["latitude"], item["longitude"])
@@ -986,6 +991,19 @@ def gate_r7_path_reduction():
                         forged_store, entities, independence.Cut.CHART, "parashari"), log)
                 finally:
                     forged_store.close()
+            # A base re-pointed at another entity's checked binding, its own lineage fields left as they were.
+            repointed_store = VarshaphalStore(path / "repointed.sqlite")
+            try:
+                put(repointed_store, (bnd_b, store._binding_payload(bnd_b.identity)))
+                values = record._unseal(record.AnnualBase, var_a.identity, store._base_payload(var_a.identity))
+                moved, moved_payload = record._seal(record.AnnualBase, {
+                    **{field.name: getattr(values, field.name) for field in dataclasses.fields(values)
+                       if field.name != "identity"}, "binding": bnd_b.identity})
+                repointed_store._put_base(moved.identity, bnd_b.identity, R7_YEARS, moved_payload)
+                refused("a base re-pointed at another entity's binding", "lineage differs from its binding's",
+                        lambda: lineage(repointed_store, entities, moved.identity), log)
+            finally:
+                repointed_store.close()
             items = sqlite3.connect(str(path / "evidence.sqlite")).execute("SELECT COUNT(*) FROM evidence_items").fetchone()[0]
             if items != 1:
                 fail(f"R7: the evidence store holds {items} items; only EVD-1 was the fixture's")

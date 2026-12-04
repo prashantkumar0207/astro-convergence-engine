@@ -4,6 +4,7 @@ the constructed cases; these tests pin the contract of each public function and 
 import dataclasses
 import inspect
 import json
+import math
 import sqlite3
 
 import pytest
@@ -275,3 +276,26 @@ def test_the_profile_is_the_ratified_one():
     assert dataclasses.astuple(VARSHAPHAL_TAJIKA) == ("VARSHAPHAL_TAJIKA", "P1", "parashari_lahiri", "birthplace", "sign",
                                                       "DN1", "M1", 1, 119, 60.0)
     assert record.PRECISION_HALF_WIDTH == {"second": 1.0, "minute": 60.0, "hour": 3600.0}
+
+
+def test_the_proof_follows_a_quantity_that_leaves_its_sign_and_returns():
+    # Within its bound (2.5 x 2 pi < 16 degrees a day), from 28.5 up to 31 and back: both ends in sign 0, sign 1 attained.
+    def evaluate(x):
+        return {"Moon": 28.5 + 2.5 * math.sin(2.0 * math.pi * x)}, {"Moon": 5.0 * math.pi * math.cos(2.0 * math.pi * x)}
+
+    segments, failed = record._partition(evaluate, ("Moon",), 0.0, 1.0)
+    assert not failed
+    possible, attained = record._sets(segments, "Moon", None)
+    assert possible == attained == {0, 1}
+
+
+def test_a_stored_base_reads_back_exactly(issued):
+    _entities, store, _owner, _binding, base = issued
+    assert record._unseal(record.AnnualBase, base.identity, store._base_payload(base.identity)) == base
+
+
+def test_a_base_needs_its_binding_in_the_store(issued, tmp_path):
+    _entities, store, _owner, _binding, base = issued
+    with VarshaphalStore(tmp_path / "other.sqlite") as other:
+        with pytest.raises(VarshaRecordError, match="refused the record"):
+            other._put_base(base.identity, base.binding, base.completed_years, store._base_payload(base.identity))
