@@ -62,6 +62,8 @@ python scripts/certify_sign_convention.py          # regenerate SIGN_CONVENTION_
 python scripts/certify_support_paths.py            # regenerate SUPPORT_PATHS_V1 certification (needs PyJHora)
 python validate_solar_return_holdout.py            # independent sidereal solar return holdout
 python scripts/certify_solar_return.py             # regenerate SOLAR_RETURN_V1 certification
+python validate_varsha_record_holdout.py           # independent VARSHAPHAL annual base record holdout
+python scripts/certify_varsha_record.py            # regenerate VARSHA_RECORD_V1 certification
 python scripts/certify_evidence_foundations.py     # regenerate EVIDENCE_FOUNDATIONS_V1 structural certification
 ```
 

@@ -1,0 +1,277 @@
+"""VARSHA_RECORD_V1 (ADR-0150). Synthetic births only. The certifier (scripts/certify_varsha_record.py) holds the holdout and
+the constructed cases; these tests pin the contract of each public function and the proof's own refusals."""
+
+import dataclasses
+import inspect
+import json
+import sqlite3
+
+import pytest
+
+from engine.evidence.entity import (
+    ChartCandidate, DataClass, EntityKind, OriginCertainty, OriginMoment, ParentLink, Person, RecordProvenance, Shape)
+from engine.evidence.identifiers import EntityId
+from engine.evidence.store import EntityStore
+from engine.varshaphal import record
+from engine.varshaphal.record import VARSHAPHAL_TAJIKA, bind, issue, lineage, membership, superseded
+from engine.varshaphal.store import VarshaphalStore, VarshaRecordError
+
+PROVENANCE = RecordProvenance(source="synthetic test fixture", method="constructed", schema_version="h1-v2")
+WHEN = "2021-01-28T05:40:00"
+
+
+def chart(when=WHEN, latitude=13.0827, longitude=80.2707, precision="second", certainty="reported", zone="UTC"):
+    return ChartCandidate(label="natal", origin=OriginMoment(local_datetime=when, timezone=zone,
+                                                          timezone_source="synthetic fixture", latitude=latitude,
+                                                          longitude=longitude, precision=precision),
+                          origin_certainty=OriginCertainty(certainty), provenance=PROVENANCE)
+
+
+def person(*charts, parent=None):
+    return Person(kind=EntityKind.PERSON, shape=Shape.ORIGIN if parent is None else Shape.DERIVED, charts=charts,
+                  applicable_domains=("synthetic",), applicable_systems=("parashari",), provenance=PROVENANCE,
+                  data_class=DataClass.SYNTHETIC, parent=parent)
+
+
+@pytest.fixture
+def stores(tmp_path):
+    entities, store = EntityStore(tmp_path / "h0.sqlite"), VarshaphalStore(tmp_path / "varshaphal.sqlite")
+    yield entities, store
+    store.close()
+    entities.close()
+
+
+@pytest.fixture
+def issued(stores):
+    entities, store = stores
+    owner = entities.persist(person(chart()))
+    binding = bind(store, entities, owner, 1, "natal")
+    return entities, store, owner, binding, issue(store, entities, binding.identity, 30, VARSHAPHAL_TAJIKA)
+
+
+def test_the_binding_carries_the_chart_reference_half_width_and_certainty(stores):
+    entities, store = stores
+    owner = entities.persist(person(chart(precision="minute", certainty="uncertain")))
+    binding = bind(store, entities, owner, 1, "natal")
+    assert (binding.entity, binding.revision, binding.chart_label, binding.parent_profile) == \
+        (owner.value, 1, "natal", "parashari_lahiri")
+    assert (binding.half_width_seconds, binding.origin_certainty, binding.precision) == (60.0, "uncertain", "minute")
+    assert bind(store, entities, owner, 1, "natal") == binding
+
+
+def test_issue_and_byte_identical_reissue(issued):
+    entities, store, _owner, binding, base = issued
+    payload = store._base_payload(base.identity)
+    assert issue(store, entities, binding.identity, 30, VARSHAPHAL_TAJIKA) == base
+    assert store._base_payload(base.identity) == payload
+    assert (base.completed_years, base.varsha_number, base.record_version) == (30, 31, "VARSHA_RECORD_V1")
+    assert base.return_interval[0] <= base.return_julian_day <= base.return_interval[1]
+    assert base.next_return_julian_day - base.return_julian_day == pytest.approx(365.2564, abs=0.01)
+
+
+def test_the_base_payload_has_exactly_the_frozen_fields(issued):
+    _entities, store, _owner, _binding, base = issued
+    node = json.loads(store._base_payload(base.identity))
+    assert node[0] == "AnnualBase"
+    assert set(node[1]) == {field.name for field in dataclasses.fields(record.AnnualBase)} - {"identity"}
+    assert not any("component" in name for name in node[1])
+
+
+def test_second_precision_states_are_all_stable(issued):
+    base = issued[4]
+    assert [state.output for state in base.states] == list(record.OUTPUTS)
+    assert all(state.state == "STABLE" and len(state.values) == 1 for state in base.states)
+    assert len(base.cells) == 1 and dict(base.cells[0].values) == {state.output: state.values[0] for state in base.states}
+
+
+@pytest.mark.parametrize("when, precision, message", [
+    ("2021-01-28T05:40:00.5", "second", "not a whole-second"),
+    ("2021-01-28T05:40", "second", "not a whole-second"),
+    ("2021-01-28T05:40:00", "approximately", "has no declared half-width"),
+    ("2021-01-28T05:40:07", "minute", "not written at its stated precision"),
+    ("2021-01-28T05:30:00", "hour", "not written at its stated precision"),
+])
+def test_binding_refuses_unsupported_origin_text(stores, when, precision, message):
+    entities, store = stores
+    owner = entities.persist(person(chart(when, precision=precision)))
+    with pytest.raises(VarshaRecordError, match=message):
+        bind(store, entities, owner, 1, "natal")
+
+
+def test_binding_refuses_ambiguous_and_nonexistent_local_times(stores):
+    entities, store = stores
+    twice = entities.persist(person(chart("2021-11-07T01:30:00", 40.7, -74.0, zone="America/New_York")))
+    never = entities.persist(person(chart("2021-03-14T02:30:00", 40.7, -74.0, zone="America/New_York")))
+    with pytest.raises(VarshaRecordError, match="ambiguous"):
+        bind(store, entities, twice, 1, "natal")
+    with pytest.raises(VarshaRecordError, match="birth input is refused"):
+        bind(store, entities, never, 1, "natal")
+
+
+def test_binding_refuses_unknown_references_derived_subjects_and_high_latitudes(stores):
+    entities, store = stores
+    owner = entities.persist(person(chart()))
+    derived = entities.persist(person(chart(), parent=ParentLink(owner, "natal", "synthetic derivation")))
+    polar = entities.persist(person(chart(latitude=60.01)))
+    for call, message in ((lambda: bind(store, entities, EntityId("ENT-00009999"), 1, "natal"), "no such H0 entity"),
+                          (lambda: bind(store, entities, owner, 2, "natal"), "has no revision 2"),
+                          (lambda: bind(store, entities, owner, 1, "annual"), "is not one chart of"),
+                          (lambda: bind(store, entities, derived, 1, "natal"), "derives from another entity"),
+                          (lambda: bind(store, entities, polar, 1, "natal"), "outside the P1 domain")):
+        with pytest.raises(VarshaRecordError, match=message):
+            call()
+
+
+def test_issue_refuses_other_profiles_years_and_identifiers(issued):
+    entities, store, _owner, binding, _base = issued
+    with pytest.raises(VarshaRecordError, match="certified VARSHAPHAL_TAJIKA"):
+        issue(store, entities, binding.identity, 30, dataclasses.replace(VARSHAPHAL_TAJIKA))
+    for years in (0, 120, True, 30.0):
+        with pytest.raises(VarshaRecordError, match="completed_years"):
+            issue(store, entities, binding.identity, years, VARSHAPHAL_TAJIKA)
+    with pytest.raises(VarshaRecordError, match="no such binding"):
+        issue(store, entities, "f" * 64, 30, VARSHAPHAL_TAJIKA)
+    with pytest.raises(VarshaRecordError, match="record identity"):
+        issue(store, entities, binding.identity[:-1], 30, VARSHAPHAL_TAJIKA)
+
+
+def test_no_parent_place_half_width_or_certainty_is_accepted_at_request_time():
+    assert tuple(inspect.signature(issue).parameters) == ("store", "entities", "binding", "completed_years", "profile")
+    assert tuple(inspect.signature(bind).parameters) == ("store", "entities", "entity", "revision", "chart_label")
+
+
+def test_one_binding_per_reference_and_profile(issued):
+    entities, store, _owner, binding, _base = issued
+    values = {field.name: getattr(binding, field.name) for field in dataclasses.fields(binding) if field.name != "identity"}
+    forged, payload = record._seal(record.ParentBinding, dict(values, half_width_seconds=3600.0))
+    with pytest.raises(VarshaRecordError, match="one binding per H0 reference"):
+        store._put_binding(forged.identity, forged.entity, forged.revision, forged.chart_label, forged.parent_profile, payload)
+    raw = sqlite3.connect(str(store.path))
+    with pytest.raises(sqlite3.IntegrityError, match="UNIQUE"):
+        raw.execute("INSERT INTO parent_bindings VALUES (?, ?, ?, ?, ?, ?)", (forged.identity, forged.entity, forged.revision,
+                                                                              forged.chart_label, forged.parent_profile,
+                                                                              payload))
+    raw.close()
+
+
+@pytest.mark.parametrize("changes, field", [({"half_width_seconds": 0.5}, "half_width_seconds"),
+                                             ({"origin_certainty": "documented"}, "origin_certainty"),
+                                             ({"parent_identity": "0" * 64}, "parent_identity")])
+def test_a_coherent_binding_that_differs_from_h0_is_refused(stores, tmp_path, changes, field):
+    entities, _store = stores
+    owner = entities.persist(person(chart()))
+    true, _payload = record._derive_binding(entities, owner, 1, "natal")
+    values = {name.name: getattr(true, name.name) for name in dataclasses.fields(true) if name.name != "identity"}
+    forged, payload = record._seal(record.ParentBinding, dict(values, **changes))
+    with VarshaphalStore(tmp_path / "forged.sqlite") as other:
+        other._put_binding(forged.identity, forged.entity, forged.revision, forged.chart_label, forged.parent_profile, payload)
+        with pytest.raises(VarshaRecordError, match=f"differs from its H0 record in: {field}"):
+            issue(other, entities, forged.identity, 30, VARSHAPHAL_TAJIKA)
+
+
+def test_triggers_refuse_update_and_delete(issued):
+    store = issued[1]
+    raw = sqlite3.connect(str(store.path))
+    for statement in ("UPDATE parent_bindings SET payload = 'x'", "DELETE FROM parent_bindings",
+                      "UPDATE annual_bases SET payload = 'x'", "DELETE FROM annual_bases"):
+        with pytest.raises(sqlite3.IntegrityError, match="append-only"):
+            raw.execute(statement)
+    raw.close()
+
+
+def test_an_altered_row_does_not_read(issued):
+    entities, store, _owner, binding, base = issued
+    raw = sqlite3.connect(str(store.path), isolation_level=None)
+    raw.execute("DROP TRIGGER bases_no_update")
+    raw.execute("UPDATE annual_bases SET payload = replace(payload, 'VARSHA_RECORD_V1', 'VARSHA_RECORD_V2')")
+    raw.close()
+    with pytest.raises(VarshaRecordError, match="does not hash to its identity"):
+        lineage(store, entities, base.identity)
+    with pytest.raises(VarshaRecordError, match="differs from the stored one|does not hash"):
+        issue(store, entities, binding.identity, 30, VARSHAPHAL_TAJIKA)
+
+
+def test_records_are_frozen(issued):
+    base = issued[4]
+    for value in (base, issued[3], base.states[0], base.cells[0], VARSHAPHAL_TAJIKA):
+        with pytest.raises(dataclasses.FrozenInstanceError):
+            setattr(value, dataclasses.fields(value)[0].name, None)
+
+
+def test_membership_never_assigns_a_boundary_instant_to_a_year(issued):
+    base = issued[4]
+    (a_n, b_n), (a_next, b_next) = base.return_interval, base.next_return_interval
+    assert membership(base, a_n - 1e-3) == "before"
+    assert membership(base, a_n) == membership(base, b_n) == "boundary_start"
+    assert membership(base, (b_n + a_next) / 2.0) == "in_year"
+    assert membership(base, a_next) == membership(base, b_next) == "boundary_end"
+    assert membership(base, b_next + 1e-3) == "after"
+    for value in (2459000, float("nan")):
+        with pytest.raises(VarshaRecordError, match="finite float"):
+            membership(base, value)
+
+
+def test_lineage_and_supersession(issued):
+    entities, store, owner, binding, base = issued
+    found = lineage(store, entities, base.identity)
+    assert (found.base, found.binding, found.entity, found.revision, found.chart_label) == \
+        (base.identity, binding.identity, owner.value, 1, "natal")
+    assert found.output_keys == tuple(f"varsha:{base.identity}:{name}" for name in record.OUTPUTS + ("validity",))
+    assert not superseded(store, entities, base.identity)
+    entities.append_revision(owner, person(chart("2021-01-29T05:40:00")), "synthetic correction")
+    assert superseded(store, entities, base.identity)
+    assert issue(store, entities, binding.identity, 30, VARSHAPHAL_TAJIKA) == base
+    assert bind(store, entities, owner, 2, "natal").identity != binding.identity
+
+
+def test_an_hour_birth_gives_an_unstable_ascendant_with_joint_cells(stores):
+    entities, store = stores
+    owner = entities.persist(person(chart("1962-05-30T16:00:00", 57.5, -4.2, "hour", "documented")))
+    base = issue(store, entities, bind(store, entities, owner, 1, "natal").identity, 29, VARSHAPHAL_TAJIKA)
+    lagna = next(state for state in base.states if state.output == "varsha_lagna")
+    assert lagna.state == "UNSTABLE" and len(lagna.values) >= 3 and lagna.values == lagna.possible
+    assert len(base.cells) >= 3
+    window = (base.return_interval[0] + 2 * record.TAU, base.return_interval[1] - 2 * record.TAU)
+    assert all(window[0] <= cell.start < cell.end <= window[1] for cell in base.cells)
+
+
+def test_the_muntha_rule():
+    assert [record._muntha(sign, years) for sign, years in ((0, 1), (11, 1), (5, 119), (7, 12))] == [1, 0, 4, 7]
+
+
+def test_the_proof_refuses_a_quantity_that_breaks_its_bound():
+    segments, failed = record._partition(lambda x: ({"Moon": (15.0 + 360.0 * x) % 360.0}, {"Moon": 360.0}), ("Moon",),
+                                         0.0, 1.0)
+    assert "Moon" in failed
+    segments, failed = record._partition(lambda x: ({"Moon": (15.0 + 40.0 * x) % 360.0}, {}), ("Moon",), 0.0, 1.0)
+    assert "Moon" in failed and "faster than its rate bound" in failed["Moon"]
+
+
+def test_the_proof_finds_a_crossing_within_its_resolution():
+    segments, failed = record._partition(lambda x: ({"Moon": 25.0 + 10.0 * x}, {"Moon": 10.0}), ("Moon",), 0.0, 1.0)
+    assert not failed
+    boundaries = [segment for segment in segments if segment[0] == "boundary"]
+    assert boundaries and all(segment[2] - segment[1] <= record.W_MIN for segment in boundaries)
+    # Every boundary interval lies where the quantity is within the evaluation tolerance of the surface (speed 10).
+    assert all(abs((segment[1] + segment[2]) / 2.0 - 0.5) <= record.ETA / 10.0 + record.W_MIN for segment in boundaries)
+    cells = record._merge(segments)
+    assert [known["Moon"] for _lo, _hi, known in cells] == [0, 1]
+
+
+def test_an_exhausted_budget_is_unknown(monkeypatch):
+    monkeypatch.setattr(record, "MAX_EVALUATIONS", 3)
+    segments, failed = record._partition(lambda x: ({"Moon": 25.0 + 10.0 * x}, {"Moon": 10.0}), ("Moon",), 0.0, 1.0)
+    assert segments is None and failed == {"Moon": "the evaluation budget is exhausted"}
+
+
+def test_unknown_is_never_shown_as_stable():
+    assert record._state("x", {1, 2}, {1}, None).state == "UNKNOWN"
+    assert record._state("x", {1}, set(), "a reason").state == "UNKNOWN"
+    assert record._state("x", {1}, {1}, None).state == "STABLE"
+    assert record._state("x", {1, 2}, {1, 2}, None).state == "UNSTABLE"
+
+
+def test_the_profile_is_the_ratified_one():
+    assert dataclasses.astuple(VARSHAPHAL_TAJIKA) == ("VARSHAPHAL_TAJIKA", "P1", "parashari_lahiri", "birthplace", "sign",
+                                                      "DN1", "M1", 1, 119, 60.0)
+    assert record.PRECISION_HALF_WIDTH == {"second": 1.0, "minute": 60.0, "hour": 3600.0}
