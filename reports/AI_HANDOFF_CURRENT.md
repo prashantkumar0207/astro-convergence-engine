@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | INDEX ONLY - navigation aid, not evidence. See "What this file is" below. |
-| Version | 9.99.0 |
+| Version | 10.0.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-04 (`ADR-0148` s13: SOLAR_RETURN_V1 ratified; O6 satisfied.) |
+| Last updated | 2026-12-04 (`ADR-0149`, `DP-045`: the VARSHAPHAL specification, decision-ready.) |
 | Review cadence | Regenerate at the start of a session if stale; not load-bearing if it isn't. |
 
 # AI handoff: current state index
@@ -37,8 +37,9 @@ create a competing one.
   FAIL; gives Claude the exact next action when remediation is required. Not a builder; does not
   commit. The one exception, ChatGPT as temporary builder of PR #67 only (`ADR-0132` s4), ended
   with that PR's merge at `89a4631`; Claude audited it independently.
-- **CODEX** - not part of the ACE workflow, unless the user explicitly changes it in a future decision
-  entry.
+- **CODEX** - a bounded auxiliary worker for eligible non-core work under the CEO's direction (`ADR-0145`): never a decision or
+  certification authority, and no edits or commits to this repository. Its output is a proposal until ChatGPT verifies it and Claude
+  integrates it. Every other role restriction stands.
 - **Git is the source of truth** for all of the above. This file is an evidence/index record, not a
   substitute for it.
 
@@ -68,6 +69,22 @@ python scripts/check_adr_numbering.py             # highest issued ADR number
 - `CLAUDE.md` and `.claude/rules/*.md` - operating rules for an AI collaborator in this repository.
 
 ## Task handoff log (Claude -> ChatGPT, most recent first)
+
+### 2026-12-04 - VARSHAPHAL specification (`ADR-0149`; `DP-045`, PROPOSED; documents only)
+
+- **Authorization:** owner, PR #78 comment `7401640849`, recorded first as `ADR-0149`; `DP-045` registered before drafting.
+- **Paper:** `docs/decisions/DP-045-varshaphal-architecture-and-specification.md`. The annual record on `SOLAR_RETURN_V1`; Varsha Lagna,
+  Muntha, Varshesh, Tajika aspects, Sahams and Mudda dasha with source variants and synthetic worked examples; the H0 parent binding and
+  path reduction; gates, holdouts and the Dasha Roadmap s4 disposition; decisions D1 to D19 and packages P1 to P6.
+- **Sources read:** Hāyanaratna (text layer, the chapters listed in s2.1); Tājika Nīlakaṇṭhī, Khemraj, from page images (ST 1.62 to 1.66,
+  2.13 to 2.20, 3.1 to 3.8); Raman (printed 24 to 29). The two Hindi TN scans were not read.
+- **Findings that change results:** the numeric aspect method (it changes the year lord in the paper's example), the saham add-one rule and the
+  Mudda year scale.
+- **Gates:** ADR numbering, identifier families, retired identifiers, ENT, EVR, EVD, drift, capability state and scope coverage pass.
+  Two records commits, because the numbering gate could not decode diacritics on Windows; names in the log are now written without them.
+- **Codex:** eligible for transcription and witness comparison; no interface in this session, none launched. The handoff's role line now
+  reflects `ADR-0145`.
+- **Not done:** implementation, entry, merge, real data, prediction, confidence, roadmap change, scratch deletion.
 
 ### 2026-12-04 - SOLAR_RETURN_V1 ratified; PR #78 merge authorized (`ADR-0148` s13; owner comment `7400556196`)
 
