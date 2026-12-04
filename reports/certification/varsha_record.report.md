@@ -15,12 +15,12 @@ docs/VALIDATION_STANDARD.md s1. Do not edit: regenerate.
 
 ## Gates
 
-- **R1_parent_binding**: positive_control=issued, reissued byte-identical, refusals=46
+- **R1_parent_binding**: positive_control=issued, reissued byte-identical, refusals=59
 - **R2_varsha_lagna**: cases=36, bit_identical_to_snapshot=36, swetest_bound_arcsec=0.5, swetest_worst_arcsec=0.0002, return_bound_days=1.5e-06, return_worst_days=4.656612873077393e-10, signs_compared=36
 - **R3_muntha**: rule_pairs=1428, holdout_compared=36
 - **R4_day_night**: holdout_compared=36
 - **R5_stability**: minimum_unstable=2, minimum_stable=250, membership_cases=12, membership_refusals=5, joint_cells_checked=80, budget_one=every output UNKNOWN, no cell
-- **R6_immutability**: frozen_assignments_refused=5, trigger_refusals=4, base_fields=25
+- **R6_immutability**: frozen_assignments_refused=5, trigger_refusals=4, replacement_refusals=6, constraint_refusals_insert_guard_dropped=2, base_fields=25
 - **R7_path_reduction**: evidence_items=1, adapter=verification-only, in this certifier; nothing it makes is persisted
 - **R8_non_invasiveness**: files_identical_to_main=57, solar_return_validator=PASS
 
