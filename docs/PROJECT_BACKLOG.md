@@ -122,3 +122,7 @@
   - The frozen label rule counts the systems that contribute units. A legacy factor-incomplete unit never raises S or I (CE15),
     but it does count as its system's unit, so moderate convergence can rest on one. The result reports the unit as unavailable.
   - Whether it should count towards the label is a decision for the CEO and the owner. Nothing was changed.
+- [ ] **TRANSIT: `find_crossings` and `returns` edge cases** (`DP-044` s1; `TRANSIT_V1` not reopened).
+  - An exact hit on a window end (M-11) or on an interior grid sample is lost.
+  - A NaN or infinite target yields false events; a bool or an out-of-range longitude is accepted.
+  - A natal longitude from one profile is accepted under another (M-06).

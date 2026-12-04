@@ -1,0 +1,366 @@
+{
+ "schema": "solar_return_v1_certification",
+ "adr": "ADR-0148",
+ "date": "2026-12-03",
+ "scope": "SOLAR_RETURN_V1 (engine/transits/solar_return.py): for a verified natal parent (a PARASHARI_LAHIRI snapshot, the place it was computed from and their identity; ADR-0148 s10.2, s11), the instant 1 to 120 completed sidereal years later at which the Sun's apparent geocentric sidereal longitude equals its natal value, 1900 to 2100, with the return interval of the stated birth-time half-width.",
+ "holdout_seed": "95cb54bed86f7fc84e37bf55d369314a9d197d3e",
+ "gates": {
+  "A_convention_and_parent": {
+   "parent_changes_refused": 214,
+   "typed_aliases_refused": 473,
+   "resealed_changes_refused": 472,
+   "one_step_places_refused": 1214,
+   "identity_decides_at_least": 100,
+   "known_place_collisions": 4,
+   "distinct_issuance_accepted": true,
+   "distinct_identities": 485,
+   "kp_parent_refused": true,
+   "profile": "parashari_lahiri",
+   "exercises": [
+    "solar_return.sidereal"
+   ]
+  },
+  "B_event": {
+   "returns": 48,
+   "residual_bound_arcsec": 0.0001,
+   "residuals_within_bound": true,
+   "swetest_positions": 96,
+   "swetest_bound_arcsec": 0.5,
+   "swetest_worst_arcsec": 0.0,
+   "exercises": [
+    "solar_return.sidereal"
+   ]
+  },
+  "C_iae_2027": {
+   "E1A_bound_seconds": 61.0,
+   "E1A_blind": 13,
+   "E1A_worst_seconds": 3.56,
+   "E1A_development_seconds": [
+    1.64,
+    -0.95
+   ],
+   "E1B_bound_seconds": 31.0,
+   "E1B_birth_to_return": 6,
+   "E1B_worst_seconds": 14.02,
+   "witness_sha256": "8a95f5e08c6fb88b5a33b4c74b66a3f01b877b2c24e8ef5142bbca2ec3bad9f9",
+   "independence": "separate publication and computation; DE405/LE405, the same JPL ephemeris family as ACE's",
+   "exercises": [
+    "solar_return.sidereal"
+   ]
+  },
+  "D_meeus_vsop87": {
+   "bound_seconds": 63.0,
+   "returns": 48,
+   "worst_seconds": 16.9,
+   "delta_t_sources": {
+    "Swiss Ephemeris (shared with the engine)": 33,
+    "IAE table": 15
+   },
+   "terms_twice_transcribed": 129,
+   "delta_t_years": 125,
+   "delta_t_worst_seconds": 1.36,
+   "delta_t_worst_year": 1907,
+   "witness_sha256": "eca5506c1384dbcee5409dfe04a33cecc6df55f688af41862baf51b9305bd436",
+   "independence": "VSOP87, a different theory; no Swiss Ephemeris input; constants fitted to JPL DE200",
+   "exercises": [
+    "solar_return.sidereal"
+   ]
+  },
+  "E_independent_finder": {
+   "returns": 48,
+   "interval_ends": 96,
+   "bound_days": 1.5e-06,
+   "worst_within_one_percent_of_bound": true,
+   "engine_imported_by_finder": false,
+   "geometric_sun_rejected_cases": 29,
+   "exercises": [
+    "solar_return.sidereal"
+   ]
+  },
+  "F_boundaries": {
+   "accepted": [
+    "target 0.0",
+    "target 5e-324",
+    "target 359.99999999999994",
+    "target 1e-09",
+    "the Sun just below 360",
+    "the Sun just above 0",
+    "a 29 February birth, 1 year",
+    "a 29 February birth, 100 years",
+    "120 years",
+    "a birth at the domain start",
+    "a return at the domain end",
+    "half-width 43200",
+    "half-width 0"
+   ],
+   "refused": [
+    "a return past the domain end",
+    "a return interval past the domain end",
+    "a birth before the domain",
+    "a birth after the domain",
+    "a natal endpoint before the domain",
+    "a half-width beyond 43200",
+    "0 completed years",
+    "121 completed years",
+    "an exact hit on the window start",
+    "an exact hit on the window end"
+   ],
+   "exercises": [
+    "solar_return.sidereal"
+   ]
+  },
+  "G_containment_and_uniqueness": {
+   "containment_days_proved": 4.135,
+   "window_half_days": 5.0,
+   "minimum_speed_proved_deg_per_day": 0.9502,
+   "engine_speed_range": [
+    0.9529,
+    1.0198
+   ],
+   "engine_speed_days": 74144,
+   "revolutions_counted": 48,
+   "exercises": [
+    "solar_return.sidereal"
+   ]
+  },
+  "H_uncertainty": {
+   "birth_instants_enclosed": 1008,
+   "sensitivity_is_the_ratio_of_speeds_to": 0.001,
+   "outward_allowance_days": 1e-06,
+   "exercises": [
+    "solar_return.sidereal"
+   ]
+  },
+  "I_refusals_and_controls": {
+   "refusals": 54,
+   "refused": [
+    "issuing for a NaN birth",
+    "issuing for an infinite birth",
+    "issuing for a boolean birth",
+    "issuing for an integer birth",
+    "issuing before the domain",
+    "issuing for a NaN latitude",
+    "issuing for a boolean longitude",
+    "issuing for a text latitude",
+    "issuing for a latitude out of range",
+    "issuing for a longitude out of range",
+    "a dictionary parent",
+    "no parent",
+    "a bare longitude",
+    "a parent without provenance",
+    "a NaN birth",
+    "an infinite birth",
+    "a boolean birth",
+    "another instant's parent",
+    "a NaN latitude",
+    "a boolean longitude",
+    "a text latitude",
+    "a latitude out of range",
+    "a longitude out of range",
+    "a fractional year",
+    "a boolean year",
+    "a negative year",
+    "a NaN half-width",
+    "an infinite half-width",
+    "a negative half-width",
+    "a boolean half-width",
+    "no half-width",
+    "an unknown certainty",
+    "no certainty",
+    "no event",
+    "two events",
+    "a retrograde event",
+    "another kind of event",
+    "another body's event",
+    "another target's event",
+    "another profile's event",
+    "a residual over the bound",
+    "a NaN residual",
+    "an event outside the window",
+    "a boolean direction",
+    "an event's boolean ayanamsa mode",
+    "an interval that does not enclose the return",
+    "a Sun that does not move",
+    "a Sun moving backwards",
+    "a target 8.0 degrees away",
+    "a target -8.0 degrees away",
+    "a target 180.0 degrees away",
+    "another place's parent",
+    "a neighbouring place with the identity kept",
+    "an unbracketed event"
+   ],
+   "negative_controls": {
+    "tropical return": {
+     "rejected_by_E2": 48,
+     "of": 48
+    },
+    "mean ayanamsa": {
+     "rejected_by_E2": 44,
+     "of": 48
+    },
+    "constant 365.25875-day year": {
+     "rejected_by_E2": 48,
+     "of": 48
+    },
+    "KP ayanamsa with a Lahiri natal Sun": {
+     "rejected_by_E2": 48,
+     "of": 48
+    },
+    "wrong number of years": {
+     "rejected_by_E2": 48,
+     "of": 48
+    },
+    "parent one day late": {
+     "rejected_by_E2": 48,
+     "of": 48
+    }
+   },
+   "weakened_guards": [
+    "the bracket",
+    "the window",
+    "the parent check",
+    "the identity check",
+    "the place check",
+    "the typed comparison",
+    "the finite check",
+    "the interval"
+   ],
+   "exercises": [
+    "solar_return.sidereal"
+   ]
+  },
+  "J_non_invasiveness": {
+   "files_identical_to_main": 17,
+   "transit_validator": "PASS",
+   "legacy_returns_not_called": true,
+   "exercises": [
+    "solar_return.sidereal"
+   ]
+  }
+ },
+ "explicit_non_claims": [
+  "certified support, not a production analytical input: no ratified entry serves it (ADR-0148 s8)",
+  "the parent's identity is integrity against an identity already held: it authenticates neither the issuer nor where the birth happened, and a coherent replacement record is a distinct parent (ADR-0148 s11)",
+  "place binding (SR1, s10.2) is pending the CEO's PASS and the owner's ratification of the capability",
+  "not the legacy returns(): its TRANSIT_V1 overclaim stays open, and DP-040 is not decided",
+  "no Varsha Lagna, Muntha, Varshesh, Tajika aspect, Saham or Mudda dasha; VARSHAPHAL is not entered",
+  "no KP, tropical, mean-ayanamsa or constant-year return; those are recorded variants",
+  "no civil date or local time is rendered; the output is Julian Day UT",
+  "no accuracy is claimed for predicted delta T, or for UT1 against UTC beyond 0.9 second",
+  "the apparent and geometric Sun differ by at most 0.37 s, which the external references cannot resolve",
+  "IAE 2027 is a separate publication, not an independent ephemeris theory",
+  "synthetic births only; no real record, no interpretation, no prediction, no confidence"
+ ],
+ "environment": {
+  "python": "3.11.17"
+ },
+ "preconditions": {
+  "data_assets": {
+   "assets_verified": 3,
+   "sha256": {
+    "seas_18.se1": "a2cd8fc33807c78ca9a700c91c2e042258b12fc4796519e00781440b5ad8b2e2",
+    "semo_18.se1": "1ca07bd67c24374d77226180c20a4f9996cba013697894810518e7eb582ca4f7",
+    "sepl_18.se1": "ca1393ceab3a44fbc895887cf789c68819ae6a1cbc9b22225872dbe4ccd99a66"
+   }
+  },
+  "trust_records": {
+   "reference_binary": "swetest",
+   "reference_binary_sha256_verified": "f53943bb6ede1575974270e0a01aff9affdabe58315c1cf69ed4d4738346dac5",
+   "reference_binary_bytes": 712872,
+   "manifest_sha256_verified": "74de363ec1d335ecce26e891634ca9358a4ac198c56c226f22c3d6b4c3401ad1",
+   "manifest_blob_id_verified": "0885f0446ba4306c7afa78eef06a0be2e7b6c5a7",
+   "manifest_anchor_commit": "a62a2c8f9e021575deeac7dee61f53aaae1bc265",
+   "cross_record_assets_agreed": 3,
+   "residual_limitation": "coordinated edits to every repository-held trust record cannot be cryptographically prevented by an in-repository trust anchor; only upstream provenance would anchor this, and it is out of M1 scope"
+  },
+  "anti_fitting": {
+   "modules_scanned": 245,
+   "findings": [],
+   "justified_exceptions": [
+    "Frozen holdout declarations and oracle imports are permitted only outside engine/; all scanned sources remain subject to suspicious-identifier detection."
+   ]
+  }
+ },
+ "result": "PASS",
+ "capability_schema": "ace-capability-enumeration-v1",
+ "capabilities": [
+  {
+   "id": "solar_return.sidereal",
+   "members": [
+    {
+     "callable": "engine.transits.solar_return.solar_return",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "A_convention_and_parent",
+      "B_event",
+      "C_iae_2027",
+      "D_meeus_vsop87",
+      "E_independent_finder",
+      "F_boundaries",
+      "G_containment_and_uniqueness",
+      "H_uncertainty",
+      "I_refusals_and_controls",
+      "J_non_invasiveness"
+     ]
+    },
+    {
+     "callable": "engine.transits.solar_return.natal_parent",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "A_convention_and_parent",
+      "I_refusals_and_controls"
+     ]
+    },
+    {
+     "callable": "engine.transits.solar_return.ORIGIN_CERTAINTIES",
+     "kind": "data",
+     "disposition": "GATED",
+     "exercised_by": [
+      "A_convention_and_parent",
+      "H_uncertainty"
+     ]
+    },
+    {
+     "callable": "engine.transits.solar_return.SIDEREAL_YEAR_DAYS",
+     "kind": "data",
+     "disposition": "GATED",
+     "exercised_by": [
+      "C_iae_2027",
+      "F_boundaries",
+      "G_containment_and_uniqueness"
+     ]
+    },
+    {
+     "callable": "engine.transits.solar_return.WINDOW_HALF_DAYS",
+     "kind": "data",
+     "disposition": "GATED",
+     "exercised_by": [
+      "F_boundaries",
+      "G_containment_and_uniqueness"
+     ]
+    },
+    {
+     "callable": "engine.transits.solar_return.DOMAIN_START_JD",
+     "kind": "data",
+     "disposition": "GATED",
+     "exercised_by": [
+      "F_boundaries"
+     ]
+    },
+    {
+     "callable": "engine.transits.solar_return.DOMAIN_END_JD",
+     "kind": "data",
+     "disposition": "GATED",
+     "exercised_by": [
+      "F_boundaries"
+     ]
+    }
+   ]
+  }
+ ],
+ "scope_not_gated": [],
+ "_artifact_name": "SOLAR_RETURN_V1_certification.json",
+ "_slug": "solar_return"
+}

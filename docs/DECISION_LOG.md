@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | ACTIVE REGISTER. **ACCEPTED (47): ADR-0001, ADR-0002, ADR-0005 through ADR-0012, ADR-0015, ADR-0016, ADR-0017, ADR-0033 through ADR-0037, ADR-0039 through ADR-0042, ADR-0044, ADR-0045, ADR-0046, ADR-0048 through ADR-0069**, owner-ratified across 2026-08-13, 2026-08-14, 2026-08-17, 2026-08-18, 2026-08-19, 2026-08-20, 2026-08-21 and 2026-08-22. **`ADR-0069` ratifies `DP-016` Option 1: H-05 closed via a new hermetic-tier test file (`engine/tests/test_vimshottari_hermetic_baseline.py`) freezing the already-oracle-validated Vimshottari anchor construction for five seed cases, plus a genuine negative control independently verified by actually mutating and reverting the production line in-session. No certified value changes; `certify_vimshottari.py`/`VIMSHOTTARI_V1_certification.json` untouched; M-03 scan surface confirmed unaffected. H-06/H-08/M-02/dasha boundary-proximity indicator not touched.** **`ADR-0068` records the owner's ratification of the FOUNDATION-exit readiness audit: "CEO RATIFICATION — FOUNDATION EXIT. I ratify ADR-0068 and declare FOUNDATION EXITED." All six `Q8_CLOSURE_MATRIX.md` s4 implementation-scope items have a settled, ratified disposition (rise/set, panchanga, `TRIKALAM_V1` certified and checkpointed; H-01/H-02 resolved; boundary-proximity indicators and civil-date rendering explicitly decoupled from the checkpoint by their own ratified decisions, `ADR-0067` and the `ADR-0063` addendum). **FOUNDATION IS FORMALLY EXITED AS OF 2026-08-22.** This does NOT authorize JATAKA - `Q8_CLOSURE_MATRIX.md` s5's own entry criteria (the Dasha roadmap's six steps, `docs/DASHA_CERTIFICATION_ROADMAP.md`, `Status: PROPOSED`) remain separately unmet. No certified calculation changed; no FOUNDATION item reopened; `phase-g-governance` not merged to `main`.** **`ADR-0067` ratifies `DP-015`: H-01/`ADR-0066`'s Q8 carve-out reading confirmed textually valid but novel, no precedent claimed; the carve-out's general reach beyond H-01/H-02 confirmed genuinely ambiguous, not silently generalized to any other FOUNDATION item; boundary-proximity indicators decoupled from the current FOUNDATION-exit checkpoint via `DP-015` §F "Option 3 (AMENDED)", ratified exactly as written - explicitly tracked as future work, not certified, does not gate exit, no future consumer may treat it as certified, any future consumer must certify first or explicitly refuse/gate, no certified values changed, no methodology specified here, a future decision paper determines it.** **`ADR-0066` ratifies `DP-014` Option 2: `find_crossings()` now raises `UnsupportedNodePolicyError` for Rahu/Ketu under any `node_policy` other than the certified mean node, converting H-01's silent transit-event incompleteness into an explicit refusal. No certified `TRANSIT_V1` value changes (confirmed by isolated-venv regeneration - only the already-understood ULP noise and volatile fields differed, and that regenerated artifact was discarded, not committed); Options 1/3 not chosen; Tier-0's Locked scope not touched.** **`ADR-0065` ratifies `DP-013`'s H-02 fix Option 1: `TransitEvent.declared_division`, an additive field classified from the exact `target_longitude`, with a new Gate E (genuine negative control) in `certify_transits.py`. No certified `TRANSIT_V1` value changes; Options 2/3 not chosen; Tier-0's Locked scope not touched.** **`ADR-0063` ratifies `DP-012` Option C: civil-date rendering for dasha boundaries is explicitly deferred, not authorized for implementation - `DP-012` itself unedited, per the established "paper is not the decision" discipline. A 2026-08-22 addendum to `ADR-0063` (**ratified**, `Status: ACCEPTED`, per the owner's "CEO RATIFICATION — ADR-0063 ADDENDUM" instruction) records a narrow qualification - `ADR-0063`'s original claim of independently satisfying `Q8_CLOSURE_MATRIX.md` s4 must not be relied upon without it, following `DP-015`'s finding that the carve-out's general reach is genuinely ambiguous - and explicitly decouples civil-date rendering from the current FOUNDATION-exit checkpoint, matching `ADR-0067`'s equivalent treatment of boundary-proximity indicators.** `ADR-0064` ratifies `DP-013` Option C (independent reference + PyJHora) and records the executed reproduction: H-02 independently confirmed for the Sun (2 of 12 sankranti, exact match to the original audit), PyJHora recorded as an evidenced limitation (cannot resolve the defect's own precision scale, by either method tested) rather than manufactured agreement. `TRANSIT_V1` unmodified by the reproduction itself; **pushed and CI-confirmed green** (run `32375941348`, all four jobs, both new steps genuinely executed under the hash-pinned oracle environment). A fix option was chosen 2026-08-21 - see `ADR-0065`.** **`ADR-0062` adds the permanent ACE execution-state mechanism (`docs/ACE_EXECUTION_STATE.md`) plus an explicit prohibition on the user relaying reports between Claude and ChatGPT - operationalizes `ADR-0056`'s already-ratified s11 point 3, does not reopen it.** **`ADR-0060` ratifies `DP-011` Option C seeded by Option B: Rahu Kalam/Yamaganda/Gulika become named, profile-selectable variants; the PyJHora 4.8.7 `trikalam()` convention is independently inspected, transcribed and frozen as the seed variant `PYJHORA_TRIKALAM_V1`. Authorizes only that one variant's implementation/certification work - does not itself certify it, does not authorize a second variant, and does not authorize Muhurta-specific consumption. `ADR-0061` records that implementation as built, locally verified, then **pushed and CI-confirmed green** (run `32358109807`, all four jobs, oracle job genuinely executing `TRIKALAM_V1`'s Gate F) - a 2026-08-20 evidence addendum records the CI confirmation and a recovered, expected M-03 drift finding (177->180, same class as `ADR-0053`/`ADR-0054`); a second 2026-08-20 addendum records a genuine ULP battery added to Gate C (exact sunrise weekday-rollover instant, with negative control), remediating a CEO-audit finding that the prior Gate C was a pinning/tolerance check, not a true ULP battery - **pushed and CI-confirmed green** (run `32361308330`, all four jobs, oracle-job log directly confirming `ulp_boundary_checked: True, ulp_negative_control_verified: True`). A third 2026-08-20 addendum records the **owner's acceptance of `TRIKALAM_V1`'s FOUNDATION per-capability checkpoint** - `TRIKALAM_V1` is now FOUNDATION checkpoint-accepted / production-certified. FOUNDATION's own phase-exit criteria remain open: civil-date rendering is now explicitly deferred by decision (`ADR-0063`, `DP-012` Option C), not implemented; H-01 and H-02 still lack any ratified decision paper.** **`ADR-0056` formalizes the four-role AI collaboration model (USER/CLAUDE/CHATGPT/CODEX); Codex is explicitly excluded from the ACE workflow. `ADR-0057` (CEO-audit HOLD remediation) adds ACE interaction mode and mandatory session-start audit to `specs/CLAUDE_WORKFLOW.md`. `ADR-0058` adds an execution-continuity rule (do not stop prematurely; five terminal stop conditions) to the same document; its `specs/CLAUDE_WORKFLOW.md` edit is committed (`20a9589e3d567bbf86e36b13bf2d61ca734e728e`). `ADR-0059` records the CEO-approved `PANCHANGA_V1` Gate F (genuine PyJHora external-oracle comparison for tithi/yoga/karana, nakshatra explicitly excluded): implemented, committed (`4177d6108236e64d07f6b23499307001f0d7c421`), pushed, and **CI-confirmed green** (run `32242462766`, all four jobs, oracle job genuinely executing Gate F: 66 comparisons, 0 mismatches, negative control verified) under the hash-pinned oracle environment. A 2026-08-19 evidence addendum to `ADR-0059` records the owner's acceptance of Panchanga's FOUNDATION per-capability checkpoint (`Q8_CLOSURE_MATRIX.md` s4); this does not close FOUNDATION's own phase-exit criteria, which still require Rahu Kalam/Yamaganda/Gulika, H-01, and H-02.** Tier-0 is **FORMALLY LOCKED** (ADR-0034), the only s12 Locked artifact. The registry vargas and the sign conventions are **owner-ratified but NOT s12 Locked** (ADR-0035 D3, ADR-0036 D3). **Q8 is now CLOSED** (ADR-0048); **Phase G exited and FOUNDATION entry criteria were independently confirmed satisfied** (this session's evidence reports). **FOUNDATION's first work package, rise/set, is CERTIFIED (`ADR-0054`, `RISE_SET_V1`)**: five owner-ratified conventions (upper-limb disc, standard -50' refraction, elevation accounted for, structured NO_RISE/NO_SET, conventions in `CalculationProfile`/`BirthData`), zero calculation impact on any existing certified capability, two genuine defects found and fixed during its own construction (recorded in the entry). **Panchanga classification-only work (tithi/vara/nakshatra/yoga/karana at a given instant) is now authorised (`ADR-0055`)**: engine-wide 1e-10 promote-up boundary convention, vara consumes the certified rise/set layer, element transition-timing deferred. **Rahu Kalam/Yamaganda/Gulika: `DP-011` (`ADR-0055` item 2's authorized paper) is now ratified (`ADR-0060`, Option C seeded by Option B) and its seed variant `PYJHORA_TRIKALAM_V1` is implemented and CI-confirmed (`ADR-0061`); a second variant remains explicitly NOT authorised.** No later phase (Muhurta, Varshaphal, Prashna, Mundane, BTR, Interpretation, Convergence, UI, ML) is thereby authorised - `docs/Q8_CLOSURE_MATRIX.md` s4 requires its own per-capability checkpoint for each. **Still PROPOSED: ADR-0003, ADR-0004, ADR-0013, ADR-0014, ADR-0018 through ADR-0032, ADR-0038, and ADR-0047.** **`ADR-0079` (`KP_SIGNIFICATOR_V1` certification-integrity repair) is now `ACCEPTED`, ratified 2026-08-28 per the owner's "CEO AUTHORIZATION — ADR-0079 RATIFICATION" instruction, recorded in the "Ratification of ADR-0079" sub-entry - `DP-030`'s own separate primary-source question remains fully open and unaddressed by this ratification.** `ADR-0047`'s originally-reported G5 sample accounting (22/22 complete, 16 independent, 4 ADB_MATCH, 2 unresolved, 14 events) was briefly, and **erroneously**, corrected to "12/22 attempted" by a 2026-08-18 addendum that has since been found (owner-directed forensic reconciliation) to rest on a conflation of the 22-person sample with an unrelated 5-person bridging pilot; a second, later 2026-08-18 addendum **restores 22/22 as the authoritative state** (16 independent, 4 ADB_MATCH: Fichera/Aimar/Serantoni/Bobet, 2 unresolved: Veen/Perquier, 14 independent events) and marks the "12/22" addendum SUPERSEDED/RETRACTED, preserved unedited. `ADR-0047` remains PROPOSED, not ratified, throughout. Ratification is per-entry; an owner existing is not the register being ratified. Includes the ADR-0018 remote-CI evidence addendum (2026-08-11), the ADR-0047 "12/22" addendum (2026-08-18, now retracted), and the ADR-0047 restoration addendum (2026-08-18). |
-| Version | 4.47.0 |
+| Version | 4.53.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-03 (ADR-0147 s3: the PR #76 merge verified; CONVERGENCE V1 closure complete) |
+| Last updated | 2026-12-04 (ADR-0148 s13: SOLAR_RETURN_V1 ratified; O6 satisfied) |
 | Review cadence | TBD |
 
 # Decision Log (ADR register)
@@ -15276,6 +15276,344 @@ nonblocking, with no design change.
   deletion. Its tree (`83c669d47bab3a6fbeb405374ae82449d0c12bf2`) is identical to the head's, so the records on `main` are those committed.
 - **Post-merge CI on `main`:** `47102163800`, a push run at `bd94ea5`: all four jobs passed.
 - **CONVERGENCE V1 closure is complete.** Nothing further is authorized.
+
+---
+
+## ADR-0148 - DP-044 O1 to O6 ratified; SOLAR_RETURN_V1 authorized; its design and acceptance criteria frozen (owner decision)
+
+- **Date:** 2026-12-03
+- **Status:** **ACCEPTED** for s1 and s2 (owner ratification, PR #78 comment `7385742397`; CEO conditions in comment `7385688268`). s3 to s8 are
+  Claude's design under that authority, frozen in this commit, before any SOLAR_RETURN_V1 code exists.
+  - **Authorized:** SOLAR_RETURN_V1 design, implementation and certification.
+  - **Not authorized:** merge, VARSHAPHAL phase entry, real data, genuine claims, prediction, confidence, any other scope.
+- **Context:** `DP-044` s1 to s4; Q8 matrix s9 (solar return certified before VARSHAPHAL entry).
+- **Decision (owner text, verbatim):**
+
+> I approve DP-044 decisions O1–O6 subject to the CEO conditions in PR #78 comment 7385688268. Authorize SOLAR_RETURN_V1 design, implementation and certification only, with the design ADR and measurable acceptance criteria frozen before coding. Preserve certified lineage, all governance and the ratified roadmap. No merge, VARSHAPHAL phase entry, real data, prediction or confidence computation.
+
+### 1. The six decisions, as ratified
+
+| # | Decision |
+|---|---|
+| O1 | SOLAR_RETURN_V1 is authorized, design first. It is pre-entry work, not phase entry |
+| O2 | The event is the true sidereal return. The constant-year method is recorded as a variant and is not built |
+| O3 | IAE 2027 and Meeus are admitted as candidate numeric reference witnesses, with minimal numeric transcription, subject to s4 |
+| O4 | `PARASHARI_LAHIRI`; 1900 to 2100; 1 to 120 completed years |
+| O5 | An explicit birth-time half-width is mandatory |
+| O6 | SOLAR_RETURN_V1 satisfies Q8 s9's "solar return certified" **only after CEO PASS and owner ratification of the capability**. `DP-040` and the legacy `returns()` overclaim stay open; no generic return certification is implied |
+
+### 2. The CEO conditions, and where each is met
+
+| Condition (comment `7385688268`) | Met in |
+|---|---|
+| 1. Containment, uniqueness, strict bracket signs, fail-closed bracketing, exact grid and end points, finite checks, recomputed complete parent identity, no silent substitution | s3, SR1, SR2, SR6, SR7, SR9 |
+| 2. Witness lineage, time scales, ayanamsa anchors, convention, error budget; tolerances frozen before comparison; birth-to-return tested; exposed rows are development only | s4, s5, s6 |
+| 3. Half-width; return recomputed at both endpoints; monotonic enclosure; outward allowance; sensitivity is a ratio of speeds | s3, SR8 |
+| 4. Q8 satisfaction only after PASS and ratification | O6, s8 |
+
+### 3. Frozen definition
+
+**Shape:** one additive module, `engine/transits/solar_return.py`. `crossing.py`, `events.py`, `speeds.py`, every Tier-0 file and the
+`TRANSIT_V1` gates are unchanged. It calls `find_crossings` with `kind="return"`, never `returns()`.
+
+**Call:** `solar_return(parent, natal_latitude, natal_longitude, completed_years, half_width_seconds, origin_certainty)`.
+
+| Item | Rule |
+|---|---|
+| Convention | The Sun's apparent geocentric longitude, sidereal under `PARASHARI_LAHIRI` as the engine's `FLG_SIDEREAL` gives it (apparent longitude on the true equinox, less the true ayanamsa, so nutation cancels). No profile argument exists: the parent's provenance decides, and any provenance not exactly equal to `profile_provenance(PARASHARI_LAHIRI)` is refused |
+| Parent identity | `parent` must be exactly an `AstronomySnapshot` and must equal, field for field, the snapshot recomputed from its own Julian Day and the given natal place under `PARASHARI_LAHIRI`. The result carries SHA-256 of the complete parent content and place. The place enters nothing else |
+| Finite checks | Parent Julian Day, latitude, longitude and half-width must be real finite floats (an int is accepted for the half-width and the place; a bool never) |
+| `completed_years` | Exactly an `int`, 1 to 120. The Varsha number is `completed_years + 1`. 0 is the natal chart and is refused |
+| Domain | Closed, Julian Day UT: 2415020.5 (1900-01-01 0h) to 2488434.5 (2101-01-01 0h). The birth, both natal endpoints, the return and both return endpoints must lie in it; otherwise the whole call is refused, never clipped |
+| Estimate and window | `t_hat = birth + n x 365.256363004`; window `[t_hat - 5, t_hat + 5]` days |
+| Bracket | At the window start the wrapped difference (Sun minus target) must be strictly negative, at the end strictly positive, both under 10 degrees in size, and the speed strictly positive at both. Otherwise refused as unbracketed |
+| Event | Exactly one event; `kind` "return"; body Sun; direction +1; target equal to the natal longitude; provenance equal to the parent's; residual at most 1e-4 arcsecond; strictly inside the window. Otherwise refused. Nothing is retried, widened or substituted |
+| Time scale | Output is Julian Day UT, with the engine's recorded basis (UTC treated as UT1, at most 0.9 s). No civil date. UT instants rest on Swiss Ephemeris delta T, predicted for the future: no accuracy is claimed for predicted delta T |
+| Half-width | Seconds, finite, 0 to 43200 inclusive. Natal endpoints are `birth - h` and `birth + h`, each moved one float outward when `h > 0`. The Sun is recomputed and the return solved at both endpoints, under the same rules, profile and year |
+| Return interval | `[return(lower) - 1e-6, return(upper) + 1e-6]` days (the kernel's event-time guarantee, outward), refused unless it encloses the central return. Never narrowed. The natal interval, the supplied half-width and the origin certainty are carried unchanged |
+| Why the endpoints enclose | The sidereal Sun is strictly increasing over the domain (SR7), so the return instant is a strictly increasing function of the birth instant, with sensitivity `speed(birth) / speed(return)`, which is not exactly 1 |
+| Origin certainty | One of the H0 values `documented`, `reported`, `uncertain`; anything else is refused; carried, never upgraded |
+
+**Containment and uniqueness (proved by SR7, and enforced at run time by the bracket):** with `P` the largest possible size of the Sun's periodic
+departure from uniform sidereal motion, the advance at `t_hat` is within `2P` of `360 n` degrees. `P` is bounded by the sum of the absolute
+amplitudes of the Meeus Earth series plus its truncation error. The true return therefore lies within `2P / minimum speed` of `t_hat`, which
+must be under 5 days. Two successive returns are over 340 days apart, so a 10-day window holds at most one and it is the `n`-th. Ten days is under the
+kernel's 10.227-day grid step, so there is no interior sample, and the strict bracket excludes an end-point hit. The window is thus outside
+the M-11 family by construction; the grid length alone is not the argument.
+
+### 4. Reference witnesses: lineage and suitability
+
+**E1. Indian Astronomical Ephemeris 2027** (Positional Astronomy Centre; SHA-256 `8a95f5e08c6fb88b5a33b4c74b66a3f01b877b2c24e8ef5142bbca2ec3bad9f9`):
+
+| Point | What the publication states |
+|---|---|
+| Lineage | DE405/LE405 (PDF p. 457). ACE's Swiss Ephemeris files derive from a later JPL ephemeris. **So E1 is a separate publication and computation but the same institutional ephemeris family. It is not claimed as an independent theory** |
+| Sun table | 0h TT; geometric longitude on the mean equinox, apparent longitude on the true equinox, aberration, and nutation in longitude, to 0.01 arcsecond (PDF pp. 25 to 39, odd) |
+| 2028 table | Apparent geocentric longitude to 1 arcsecond "for 5h 29m.0 I.S.T." (PDF pp. 431 on). Converted explicitly as 23:59 UT + delta T 69 s; since the book treats it as 0h TT, a 9.2 s reading ambiguity is budgeted |
+| Ingresses | "Sun enters" instants, I.S.T., 0.1 minute (PDF pp. 392 to 420, even). I.S.T. less 5h 30m is UTC |
+| Ayanamsa | Mean: 23°51'25.53" + 5028.796195 T + 1.1054348 T² + ... (Capitaine 2003, PDF p. 389), in use since 2021. True = mean + nutation; table p. 430 to 0.1 arcsecond. The older anchor (23°15'00" at 1956-03-21) agrees with the polynomial plus the Meeus ch. 22 low-precision nutation to about 0.5 arcsecond. The polynomial governs; that difference is disclosed |
+| Frame accuracy | The text prints an alignment accuracy of "1 - 2 arcseconds". It looks like a misprint for a smaller unit, but it is taken **as printed**: 2 arcseconds in absolute comparisons. It cancels between two rows of the same series |
+| Delta T | Table 1820 to 2024, with 2025 to 2029 extrapolated (PDF p. 445). Its 1993 value, 58.12, breaks the series (58.31 in 1992, 59.98 in 1994) and is kept as printed |
+| Exposure | Seen before this freeze: the Makara and Kumbha ingresses, Sun rows for January 0 to 6, ayanamsa rows on p. 430, and the delta T table. The seen ingresses and Sun rows are **development only**. No engine output has been compared with any of them |
+
+**E2. Meeus, *Astronomical Algorithms*, 2nd ed. 1998** (SHA-256 `eca5506c1384dbcee5409dfe04a33cecc6df55f688af41862baf51b9305bd436`): chapters 25 (printed pp. 166, 167)
+and 32 (pp. 218 to 220), Appendix III Earth L0 to L5 (pp. 418 to 420).
+
+| Point | Statement |
+|---|---|
+| Lineage | VSOP87, the Bureau des Longitudes analytical theory: a different theory, and no Swiss Ephemeris input. Its constants were fitted to a JPL ephemeris (DE200), as was usual; that is disclosed |
+| Accuracy | "An error not exceeding 1 arcsecond between the years -2000 and +6000" (p. 166); the truncation rule of p. 220 gives 0.83 arcsecond for the Earth's L0 |
+| Convention | Geometric longitude, mean equinox of date; aberration -20.4898"/R (p. 167); no nutation, since it cancels against the true ayanamsa. Argument TT |
+| Ayanamsa | The Capitaine polynomial as printed in IAE 2027 (shared input with E1; stated) |
+| Delta T | The IAE table, linearly interpolated, where both instants lie in 1900.0 to 2024.0 (independent of ACE). Outside it, Swiss Ephemeris delta T is used for both instants; that is **shared** and flagged per case |
+| Transcription | Two separate readings of the page images, held in separate files and compared term for term; the book's own example 25.b (L = -43.63484796 rad at JDE 2448908.5) must be reproduced to 1e-8 rad |
+
+**Not used as gates:** PyJHora (same ephemeris, wrong-year results: `DP-044` s2). **Suitability:** both witnesses are suitable for
+bounds of the size frozen below; neither can distinguish the apparent from the geometric Sun (at most 0.37 s), so V1 controls that
+convention instead. No indispensable evidence is missing.
+
+### 5. Frozen tolerances
+
+The slowest sidereal Sun is taken as 0.952 degree a day, so 1 arcsecond is at most 25.21 s. Each figure is the sum of its parts, rounded up to a whole second.
+
+| Bound | Parts | Frozen |
+|---|---|---|
+| E1-A, ingress instants, UT, absolute | Frame 2.00" + ayanamsa and precession model 0.10" + print and internal consistency 0.10" = 2.20" = 55.5 s; print 3.0 s; UT1 0.9 s; predicted delta T 1.5 s | 61 s |
+| E1-B, birth-to-return wholly inside IAE, `n` = 1, TT | Natal: internal consistency 0.05" + rounding 0.0125". Return: rounding 0.5" x 1.25 (cubic Lagrange) = 0.625", ayanamsa 0.0625" + 0.05", interpolation 0.02" = 0.82" = 20.7 s; time reading 9.2 s; delta T 0.8 s | 31 s |
+| E2, birth-to-return, 1900 to 2100 | 2 x 1.00" + aberration 0.02" + precession-rate difference 0.301"/century over 120 years 0.37" = 2.39" = 60.3 s; delta T 2.0 s | 63 s |
+| Delta T cross-check, Swiss against the IAE table, 1900 to 2024, yearly | Declared allowance, not source-derived (the table states no error) | 2.0 s |
+| V1, independent finder on the same ephemeris | Kernel guarantee 1e-6 day + finder and float 0.5e-6 day | 1.5e-6 day (0.13 s) |
+| V2, `swetest` at the natal and return instants (Linux) | The frozen Tier-0 tolerance | 0.5" |
+
+A failure is a failure. No bound is widened, and no case is dropped, after a comparison.
+
+### 6. Cases and access separation
+
+- **Seed:** the full SHA of **the commit that introduces this entry**. Every synthetic holdout case is drawn from `SHA-256(seed:label:index)`, so no
+  case could be known while this entry was written.
+- **E2 and V1 holdout:** 48 births, uniform over the domain, each with `n` uniform over the admissible years.
+- **E1-B holdout:** 6 births, uniform from 2027-01-14 to 2027-04-16 (TT), outside every exposed Sun row.
+- **E1-A holdout:** the 13 unexposed ingresses; the two exposed ones are reported as development.
+- **Development:** synthetic births fixed by hand (a 29 February birth, `n` = 1 and 120, 0°/360° and ULP neighbours, domain edges), used while coding.
+- **Extraction:** IAE rows are taken from the text layer by script, only those the cases need, after this commit. Second differences of each run must
+  be smooth to the print resolution, or the run fails.
+- Synthetic only. No real record and no protected project holdout is used.
+
+### 7. Acceptance criteria (SR1 to SR10)
+
+| # | Gate | Passes when |
+|---|---|---|
+| SR1 | A: convention and parent | Every returned event's provenance equals the parent's; changing any field of the parent (each snapshot field, provenance field, Julian Day by one ULP, place) is refused; the identity hash changes with any of them and with nothing else |
+| SR2 | B: event | 48 holdout and all development returns: one event, residual at most 1e-4", direction +1, inside the window; V2 at most 0.5" |
+| SR3 | C: E1 | E1-A 13 of 13 within 61 s; E1-B 6 of 6 within 31 s |
+| SR4 | D: E2 | 48 of 48 within 63 s, delta T source flagged per case; transcriptions equal; example 25.b reproduced; delta T cross-check within 2.0 s |
+| SR5 | E: independent finder | 48 of 48 and both interval ends within 1.5e-6 day, by code importing nothing from `engine`; the geometric Sun is rejected by this gate |
+| SR6 | F: boundaries | Targets at 0°/360° and one ULP each side; a 29 February birth; `n` = 1 and 120; birth or return at each domain edge (accepted) and one step beyond (refused); half-width 0, 43200 (accepted), beyond (refused); a window whose end is an exact hit is refused, not lost |
+| SR7 | G: containment and uniqueness | From the series: `2P` / minimum speed under 5 days, and speed strictly positive. From the engine: daily speeds 1899 to 2102 all in (0.95, 1.03). Over every holdout, the count of revolutions from birth to return equals `n` exactly, by an independent continuous-longitude count |
+| SR8 | H: uncertainty | The interval encloses the independently solved returns of 21 birth instants across each natal interval; it is never narrower than `h` scaled by the smallest speed ratio; sensitivity equals the ratio of speeds to 1e-3; certainty and half-width carried unchanged |
+| SR9 | I: refusals and controls | Every refusal in s3 fires with its own message. Negative controls each exceed a frozen bound: tropical return, mean ayanamsa, constant 365.25875-day year, KP profile, wrong `n`, wrong parent (+1 day). Weakened guards (window, bracket, parent check, finite check, interval) are each shown to admit what the guard refuses |
+| SR10 | J: non-invasiveness and regression | Git blobs of the kernel and transit modules equal `87da426`; `TRANSIT_V1` gate results equal outside recorded volatile fields; every existing certifier passes; at least 20 named mutants all killed, equivalents proved; pytest with no skips; CI 4/4 |
+
+**Expected consequence, declared now:** registering a new module, certifier and validator raises the anti-fitting scan's module count in every artifact
+(`preconditions.anti_fitting.modules_scanned`). That count, and nothing in any gate, may differ in other artifacts.
+
+### 8. After certification
+
+`SOLAR_RETURN_V1` is recorded as certified support, not a production analytical input, pending the CEO's audit and the owner's ratification. Until then
+Q8 s9 stays unmet, and VARSHAPHAL is not entered.
+
+**Delegation screen (`ADR-0145`):** core calculation and certification, so Claude's; no Codex task.
+
+### 9. Implementation record (SR1 to SR10): for the CEO's certification checkpoint
+
+Implemented to s3 to s7 at `7016bba` in draft PR #78 (design and holdout seed: `95cb54bed86f7fc84e37bf55d369314a9d197d3e`), CI `47169171202`, 4/4.
+No frozen rule, bound, case or criterion changed after the freeze. The certification verdict is the CEO's and the ratification the owner's.
+
+| # | Gate | Result |
+|---|---|---|
+| SR1 | A | 203 one-leaf changes of the parent or place refused; 204 distinct identities, unchanged by year, half-width or certainty; the KP parent refused |
+| SR2 | B (F for development) | 48 of 48 holdout returns: one event, residual at most 1e-4", direct, inside the window. Development returns the same. `swetest`: 96 positions, worst 0.0" (as rounded) of 0.5" |
+| SR3 | C | E1-A 13 of 13 blind ingresses, worst 3.56 s of 61 s (the two development ingresses: 1.64 s and -0.95 s). E1-B 6 of 6, worst 14.02 s of 31 s |
+| SR4 | D | E2 48 of 48, worst 16.9 s of 63 s. Delta T: IAE table in 15 cases, Swiss (shared) in 33. 129 terms equal in both transcriptions; example 25.b reproduced to 3.6e-9 rad of 1e-8. Delta T cross-check: 125 years, worst 1.36 s (1907) of 2.0 s |
+| SR5 | E | 48 returns and 96 interval ends within 1 % of 1.5e-6 day, by a finder importing nothing from `engine`. The geometric Sun is rejected in 29 of 48 cases |
+| SR6 | F | 13 boundary cases accepted and 10 refused, including 0°/360° with ULP neighbours, 29 February, 1 and 120 years, both domain edges, and an exact hit on each window end (lost by the kernel, refused here) |
+| SR7 | G | Containment 4.135 days of 5 and minimum speed 0.9502 degree a day, from the series. Engine speeds 0.9529 to 1.0198 over 74,144 days. 48 of 48 revolution counts exact |
+| SR8 | H | 1,008 birth instants enclosed (48 x 21); sensitivity equals the ratio of speeds to 1e-3 and is not one to one; half-width and certainty unchanged |
+| SR9 | I | 41 refusals, each with its own message; 5 weakened guards. Controls out of the E2 bound: tropical 48 of 48, mean ayanamsa 44, constant year 48, KP-mixed 48, wrong `n` 48, parent one day late 48 |
+| SR10 | J | 17 kernel, transit and astronomy files identical to `87da426`; the `TRANSIT_V1` validator passes; a run with the legacy `returns()` made to raise succeeds. Mutation 53 of 53 killed, none left as equivalent. All 26 certifiers, artifact drift, C2 to C4 pass; pytest 2,564 passed, none skipped; CI 4/4 |
+
+**Other artifacts:** all 25 were regenerated. Every gate is equal to `87da426`'s. Only `modules_scanned` (241 to 245, the consequence declared in s7),
+dates and the recorded run metadata differ. Open tracked overclaims stay at 3: none was closed, narrowed or added.
+
+**Mutation audit, as it happened:** the first run killed 46 of 53. The seven survivors were the year constant, the domain end, a zero bracket end, the
+event direction, the wrap convention, the bracket limit and an unsigned speed. All were gaps in direct coverage (several are unreachable with the real Sun);
+they needed no module change. Direct tests of the frozen constants and of each guard were added, and kill all seven. After the correction below, the
+audit was rerun in full on the final module: 53 of 53 (45 by the gates, 8 by the tests).
+
+**Found and corrected before any engine comparison** (checked reference against reference only):
+- the IAE nutation column was first read one column off;
+- the IAE ingress dates are days of the National (Saka) month, and were converted.
+
+**The first CI run failed, and the module was corrected.** Run `47165254310` at `dd0abdb` failed in both no-oracle jobs on one test, the Stage C
+containment gate, which admits one `getattr` dispatch in engine code; the parent comparison had added a second. The gate was right and is unchanged. The
+module now uses `dataclasses.asdict`. The identity is equal to the earlier one on 200 snapshots, and every certifier, the evidence and the mutation
+audit were rerun on the corrected module.
+
+**Found in gate work, after the engine ran; no bound, case or module rule changed:**
+- the parent-check weakening first used a KP parent, which the enclosure guard also caught; it uses a wrong-place parent;
+- gate J first only read the source for the legacy name; it now also runs the module with `returns()` made to raise.
+
+**Disclosures:**
+- E1 is the same JPL ephemeris family as ACE's; E2's constants were fitted to DE200; V1 and V2 share the Swiss Ephemeris. Only E2 is a different theory.
+- Both Meeus transcriptions were read by Claude. Equality and example 25.b guard against misreading, not against a common source error.
+- E1-A drives the module's solver at a given target, not a birth. E1-B, E2 and V1 are birth to return.
+- The apparent and geometric Sun differ by at most 0.37 s. E1 and E2 cannot resolve that; V1 does, in 29 cases.
+- Mean against true ayanamsa is inside the E2 bound in 4 of 48 cases, so E2 alone does not settle it case by case.
+- Predicted delta T, UT1 against UTC, and the 1956 against polynomial ayanamsa anchor (about 0.5") are as in s3 and s4.
+
+**Nonclaims:** no civil date, Varsha Lagna or annual chart; no KP, tropical, mean-ayanamsa or constant-year return; no real record, interpretation,
+prediction or confidence. The legacy `returns()` overclaim and `DP-040` stay open.
+
+**Status:** certified support pending the CEO's audit and the owner's ratification (s8). Under O6, Q8 s9 stays unmet until both. VARSHAPHAL is not entered.
+
+### 10. CEO HOLD H1 (PR #78 comment `7388749446`): typed comparison corrected; one amendment PROPOSED for the place
+
+**Status:** s10.1 is implemented at `7c4abef`. s10.2 is **PROPOSED**; nothing in it is implemented, and it needs the owner's ratification.
+s9's SR1 row is superseded: SR1 was not met as s7 states it. Astronomical results, bounds, cases and the other criteria are unchanged.
+
+**Both findings were reproduced on the committed module (`d35d971`) before any change:**
+- `(10.0, 77.2)`, `(20.0, 77.2)` and `(0.0, 0.0)` accept a latitude one binary64 step away, and `(0.0, 0.0)` also `-0.0`, each with another
+  identity. At 300 random places, 345 of 600 one-step changes give the identical snapshot.
+- `ayanamsa_mode=True` is accepted in place of 1, with another identity.
+
+**Found while reproducing, same cause:** an integer Julian Day (s3 admits only floats there), a dictionary in place of a dataclass, and
+hexadecimal text in place of a float were accepted.
+
+#### 10.1 Typed content equality (inside the frozen interface)
+
+- `_typed` gives every value its exact type (float, int, bool, text, none, tuple, list, dictionary, each dataclass by name). Any other type is
+  refused. The parent, its provenance, the event and the event's provenance are compared by it, and the parent identity is its SHA-256.
+  Identity values therefore changed; none was pinned or published. `_typed` reads the fields of a dataclass by the repository's existing
+  `__getattribute__` form; the Stage C gate is unchanged.
+- An integer Julian Day is refused.
+- **Gate A:** the 203 changes as before, and now 465 typed aliases of every value refused, the Boolean ayanamsa mode among them, with no shared
+  identity; the unchanged parent is accepted with the same result. **Gate I:** 43 refusals (a Boolean direction; an event's Boolean ayanamsa mode)
+  and 6 weakened guards (the typed comparison by plain equality admits the Boolean mode).
+- **Certificate:** an explicit non-claim now says that place binding is not met.
+
+**Verification at `7c4abef`:** mutation 67 of 67 killed (14 new, on the typed comparison; 57 by the gates, 10 by the tests). The first run
+killed 66: a new control was refused at an interval endpoint as well, so it did not isolate the event check. It now drives the solver directly,
+with a positive control, and kills the survivor. Also: all 26 certifiers, drift and C2 to C4 pass; pytest 2,575
+passed, none skipped; CI `47181793726`, 4/4. Gates B to H and J of this certificate are equal to s9's. In the other 25 artifacts every gate is equal.
+
+#### 10.2 PROPOSED amendment: a place-bound parent
+
+**Why the frozen interface cannot meet SR1.** A snapshot holds no place; only its house outputs depend on it. Two different places can give
+the identical snapshot. The call `(snapshot, place)` is then the same whether `place` is the original or the neighbour, so no check of those
+inputs can refuse one and accept the other. A hash of the supplied place cannot help: it records what was supplied, not the origin.
+
+**Existing records that hold the exact place:**
+
+| Record | Holds | Why it is not proposed as the parent |
+|---|---|---|
+| H0 `OriginMoment` (append-only entity store) | Latitude and longitude exactly; the origin certainty | The certified readers admit whole-second local times only. None of the 48 frozen holdout births is a whole second, so the cases would change. It can be linked later, additively |
+| `BirthData` (the kernel's input) | Latitude and longitude exactly; microseconds (all 48 births reproduce exactly) | It holds no snapshot or identity, so a changed place is another valid input and nothing refuses it |
+
+**The amendment (additive; Tier-0, the kernel and every certified file unchanged):**
+
+| Item | Frozen (s3) | Amended |
+|---|---|---|
+| Parent | Exactly an `AstronomySnapshot`, with a separately supplied place | Exactly a `NatalParent` (new, frozen dataclass in `solar_return.py`): the snapshot, the latitude and longitude it was computed from, and its identity (SHA-256 of the typed content of the three) |
+| Issue | None | `natal_parent(julian_day, natal_latitude, natal_longitude)` only. It computes the snapshot from those inputs. No function attaches a place to an existing snapshot |
+| Call | `solar_return(parent, natal_latitude, natal_longitude, completed_years, half_width_seconds, origin_certainty)` | `solar_return(parent, completed_years, half_width_seconds, origin_certainty)`. No place is supplied at return time |
+| Verification | Snapshot recomputed from the supplied place and compared | Snapshot recomputed from the parent's own instant and place, compared by type; the identity recomputed and compared. Any difference is refused |
+| SR1 | Any changed field, the place included, is refused | **Unchanged**, and met as written: a place changed by one binary64 step, or `-0.0` for `0.0`, no longer matches the identity |
+
+**What it claims, and does not.** The place in a result is the one its parent's snapshot was computed from. It does not prove that this place is
+where the birth happened: that is the H0 origin's certainty, carried and never upgraded. Code that issues a new parent for a neighbouring
+place gets a different parent with a different identity; that is not detectable inside the calculation, only against a record of the first identity.
+
+**Unchanged:** every other s3 rule, s4 witnesses, s5 tolerances, s6 cases and seed, s7 criteria, the solver and the interval.
+
+**Acceptance, frozen with the amendment:**
+- known-answer place collisions refused: the places above, one step each way in latitude and longitude, and `-0.0`; and, over at least 300 random
+  places, every one-step change (colliding or not);
+- each field of `NatalParent` changed alone, or of a wrong type, refused; a bare snapshot refused; a stale or foreign identity refused;
+- the unchanged parent accepted, and every existing numeric result equal bit for bit;
+- mutants on the identity check, the place fields, the issuer and the type check, all killed; all existing gates, cases and audits rerun.
+
+**Owner decision requested:** ratify s10.2 as written, or direct otherwise. Until then SOLAR_RETURN_V1 stays on HOLD for SR1's place clause, and Q8 s9 stays unmet.
+
+### 11. s10.2 ratified (owner decision; PR #78 comment `7391204618`), recorded before coding
+
+**Status:** s10.2 is **ACCEPTED**, subject to the CEO clarification below (comment `7391153245`). s10.1 is closed by the CEO. Owner text, verbatim:
+
+> I ratify ADR-0148 section 10.2 at 7dbc0e695339e3f8a9e90c773ca99489be6a22ed, subject to the CEO clarification in PR #78 comment 7391153245. Authorize the NatalParent amendment, implementation and certification only. Preserve all other frozen criteria, reference bounds, cases, numerical results and certified lineage. No merge, VARSHAPHAL entry, real data, prediction, confidence or roadmap change.
+
+**CEO clarification, binding on the implementation:**
+- The identity is content-addressed integrity relative to an existing identity. It does not authenticate the issuer or the real birth origin.
+- A caller can construct a coherent replacement record with a newly computed identity. That is a distinct parent, not evidence that the prior one was
+  unchanged. A later persisted H0 parent or revision link must compare against the expected recorded identity. No signing or storage is added.
+- To verify: exact wrapper and field types; coordinates normalized at issuance only; recomputation and identity checks; retained-identity one-field
+  collisions; a distinct coherent issuance as a positive control; no path that attaches a place to a bare snapshot.
+- Numeric results equal bit for bit. Identity values may change with the format.
+- The honest non-claim stays until CEO PASS and the owner's ratification of the capability.
+
+### 12. s10.2 implementation record: for the CEO's re-audit
+
+Implemented as ratified at `b453750`, after s11 was recorded at `140ef91`. CI `47199449147`, 4/4. No other frozen rule, bound, case, seed, criterion or
+certified file changed. SR1 is claimed as s7 states it, for the amended parent; s9's SR1 row stays superseded.
+
+| s10.2 acceptance | Result |
+|---|---|
+| Known-answer collisions | `(10.0, 77.2)` and `(20.0, 77.2)` one latitude step, `(0.0, 0.0)` one step in either coordinate and either sign of zero: the snapshots are identical, and the kept identity is refused by the identity check |
+| Random places | 300 places from the holdout seed, every one-step change of either coordinate, colliding or not: with the known places, 1,214 of 1,214 refused. Where the snapshot is identical (over 100), only the identity refuses |
+| Field, type and identity controls | 214 changes refused: every leaf, a bare snapshot, a subclass, a tuple, a nested parent, and a missing, empty, upper-case, foreign-instant or foreign-place identity. 473 typed aliases refused, including an integer coordinate inside a parent. 472 snapshot changes or aliases refused even with a newly computed identity |
+| Normalization at issuance only | Integer coordinates become floats in `natal_parent()`; an integer coordinate inside a parent is refused. 10 issuance refusals |
+| Distinct coherent issuance | A parent issued for a colliding neighbour is accepted, with another identity and every other result field equal. A replacement record with its own identity is that distinct parent, as s11 states |
+| No attachment path | The public functions are exactly `natal_parent(julian_day, natal_latitude, natal_longitude)` and `solar_return(parent, completed_years, half_width_seconds, origin_certainty)` (checked by gate A). `parent_identity(snapshot, place)` no longer exists publicly |
+| Numeric results | Bit for bit equal to `140ef91`'s module: 661 cases (every holdout birth at three half-widths, E1-B, boundary and domain-edge cases, 500 random), 522 results and 139 refusals with equal messages. Gates B to H and J equal. Identity values changed with the format |
+| Mutants | 94 of 94 killed (82 by the gates, 12 by the tests), 27 of them new |
+
+- **Two of the new mutants were first killed only by a crash in the test input,** not by the property. They were rewritten to isolate it, the identity's
+  separation of the axes and signs of zero got a direct test, and the audit was rerun in full.
+- **A count was corrected:** gate A first reported 218 refused changes, 4 of which were checks that a known collision exists. They are now counted
+  apart (214 and 4); every result was rerun on the corrected gate.
+- **Gate I:** 54 refusals and 8 weakened guards (the identity check and the place check are new).
+- **Regression:** all 26 certifiers, 25 validators, drift and C2 to C4 pass; pytest 2,600 passed, none skipped. In the other 25 artifacts every gate is equal.
+  C4: the entry point `natal_parent` replaces `parent_identity`, so in-use covered goes from 384 to 383 and not in use from 144 to 145.
+
+**Non-claims kept in the certificate:** the identity is integrity against an identity already held, and authenticates neither the issuer nor the birth
+origin; place binding is pending the CEO's PASS and the owner's ratification. Q8 s9 stays unmet, and VARSHAPHAL is not entered.
+
+### 13. SOLAR_RETURN_V1 ratified (O6 satisfied); the PR #78 merge authorized (owner decision; PR #78 comment `7400556196`)
+
+**Status:** **ACCEPTED** (2026-12-04). CEO PASS on SR1 to SR10 and s10.2 at `fd0c03b3c71eabc70909da247fb19daec6d87fd7` (comment `7400506042`); H1 is
+closed. Owner text, verbatim:
+
+> I ratify SOLAR_RETURN_V1 at fd0c03b3c71eabc70909da247fb19daec6d87fd7 and declare the solar-return prerequisite of Q8 section 9 satisfied under O6. I authorize merging PR #78 after recording the ratification, verifying the records-only delta, unchanged base and green CI. Verify post-merge CI and reconcile canonical state. No VARSHAPHAL phase entry, real data, prediction, confidence or roadmap change.
+
+**Effect:**
+- `SOLAR_RETURN_V1` is ratified certified support, not a production analytical input, within its frozen synthetic-only scope.
+- **The solar-return prerequisite of Q8 s9 is satisfied** (with `ADR-0147`'s CONVERGENCE exit, the other one). Statements in s8 to s12 that it is
+  unmet, or that the audit or ratification is pending, are history and superseded here.
+- **VARSHAPHAL is not entered.** Its entry criterion, a specification at the depth H1 to H8 reached, is pending, as is its own owner decision.
+- **The certificate's nonclaim that place binding is pending** (`certification/SOLAR_RETURN_V1_certification.json`, and its report) was true of its
+  run and is resolved by this record. The artifact and its certifier are unchanged: no code, gate, reference input or number may change here.
+  The wording, and the same word in a comment of `scripts/check_capability_state.py`, is corrected only with a later authorized change. Every other nonclaim stands, the identity's limits (s11) among them.
+- **Still required later:** a persisted H0 parent or revision link in the Varshaphal design, compared with the expected recorded identity.
+- **Open, unchanged:** `DP-040` and the legacy `returns()` overclaim.
+
+**The basis of the CEO PASS, as the CEO states it:** the exact head, base, CI (`47199449147` and `47202492209`, 4/4 each), the code and controls and the
+certification gates were inspected. The 661-case numeric regression, mutation, pytest and full local suites were reported by Claude and not rerun; no
+fresh source audit was made.
+
+**Merge conditions:** the delta since the ratified head is records only; the base is still `main` `87da4265ab46fc37dc024cff86dee93dc217a9a6`; CI is 4/4
+at the final head. Then a standard two-parent merge pinned to that head: no squash, rebase or force-push. The merge SHA, its parents, content and
+post-merge CI are verified and reported in the closure packet. They are read live from Git (`ADR-0062`); by the directive, no further
+records-only PR is opened for pointers.
+
+**Delegation screen (`ADR-0145`):** commits, pushes and the merge are Claude's; the CEO verifies Git and CI; no Codex task.
 
 ---
 

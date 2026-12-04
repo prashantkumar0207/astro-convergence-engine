@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | INDEX ONLY - navigation aid, not evidence. See "What this file is" below. |
-| Version | 9.94.0 |
+| Version | 9.99.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-03 (PR #76 merged and verified; CONVERGENCE V1 closure complete.) |
+| Last updated | 2026-12-04 (`ADR-0148` s13: SOLAR_RETURN_V1 ratified; O6 satisfied.) |
 | Review cadence | Regenerate at the start of a session if stale; not load-bearing if it isn't. |
 
 # AI handoff: current state index
@@ -68,6 +68,51 @@ python scripts/check_adr_numbering.py             # highest issued ADR number
 - `CLAUDE.md` and `.claude/rules/*.md` - operating rules for an AI collaborator in this repository.
 
 ## Task handoff log (Claude -> ChatGPT, most recent first)
+
+### 2026-12-04 - SOLAR_RETURN_V1 ratified; PR #78 merge authorized (`ADR-0148` s13; owner comment `7400556196`)
+
+- **CEO PASS** at `fd0c03b3c71eabc70909da247fb19daec6d87fd7` (comment `7400506042`); **owner ratification** at the same head.
+- **O6:** the solar-return prerequisite of Q8 s9 is satisfied. VARSHAPHAL is not entered; its specification is pending.
+- **Certificate:** unchanged. Its "pending" place-binding nonclaim is resolved by s13, not by an edit.
+- **Records only:** decision log, state, this file, and `docs/ENGINE_STATUS.md` prose. The capability block is unchanged.
+- **Merge and post-merge CI:** read live from Git and reported in the closure packet; no further pointer PR.
+- **Open:** `DP-040`, the legacy `returns()` overclaim, the later H0 parent link.
+
+### 2026-12-04 - NatalParent implemented (`ADR-0148` s11, s12; owner comment `7391204618`)
+
+- **Ratification recorded first** at `140ef91`, with the CEO clarification (comment `7391153245`).
+- **Implementation:** `b453750`: `NatalParent`, issued only by `natal_parent()`; `solar_return(parent, completed_years, half_width_seconds,
+  origin_certainty)`.
+- **Evidence:** 1,214 of 1,214 one-step places refused; 661 numeric cases bit for bit equal; mutation 94 of 94; pytest 2,600 passed,
+  0 skipped; CI `47199449147`, 4/4. Gates B to H and J unchanged.
+- **Non-claim kept:** integrity against a held identity, not authentication of issuer or birth origin.
+- **Not done:** merge, Q8 satisfaction, VARSHAPHAL entry, real data, prediction, confidence.
+
+### 2026-12-04 - CEO HOLD H1 (comment `7388749446`): typed comparison corrected; place amendment PROPOSED (`ADR-0148` s10)
+
+- **Reproduced first, at `d35d971`:** one-step place collisions (345 of 600) and `ayanamsa_mode=True`.
+- **Corrected at `7c4abef`:** strict typed comparison and identity; integer Julian Day refused. 465 typed aliases refused; mutation 67 of 67;
+  pytest 2,575 passed, 0 skipped; CI `47181793726`, 4/4. Numeric gates unchanged.
+- **Not corrected:** place binding. A bare snapshot cannot prove its place, so the frozen interface cannot meet SR1's place clause;
+  `ADR-0148` s10.2 proposes one additive amendment and needs the owner.
+- **Not done:** the amendment, merge, Q8 satisfaction, VARSHAPHAL entry, real data, prediction, confidence.
+
+### 2026-12-03 - SOLAR_RETURN_V1 implemented; certification checkpoint (`ADR-0148` s9)
+
+- **Directive:** PR #78 comment `7385742397`; CEO conditions in `7385688268`. Design frozen first, at `95cb54b` (the holdout seed).
+- **Implementation:** `7016bba`: `engine/transits/solar_return.py`, references, independent validator, certifier gates A to J, tests. Additive;
+  the kernel and `TRANSIT_V1` are unchanged.
+- **Evidence:** SR1 to SR10 in `ADR-0148` s9. E1-A 3.56 s of 61, E1-B 14.02 s of 31, E2 16.9 s of 63; mutation 53 of 53; pytest 2,564
+  passed, 0 skipped; CI `47169171202`, 4/4. Other artifacts: gates equal; only the declared module count and volatile fields differ.
+- **Open:** `DP-040` and the legacy `returns()` overclaim, unchanged. Q8 s9 stays unmet until CEO PASS and owner ratification (O6).
+- **Not done:** merge, VARSHAPHAL entry, real data, genuine claims, prediction, confidence.
+
+### 2026-12-03 - VARSHAPHAL entry readiness (`DP-044`, PROPOSED; documents only)
+
+- **Directive:** PR #77 comment `7381182414`, at `main` `87da4265ab46fc37dc024cff86dee93dc217a9a6` (PR #77 merged; CI 47110552430 4/4).
+- **Packet:** `docs/decisions/DP-044-varshaphal-entry-readiness-and-solar-return-certification.md`. Nothing implemented, certified or
+  entered; no code or artifact change.
+- **Next:** CEO audit, then the owner's decisions O1 to O6.
 
 ### 2026-12-03 - PR #76 merged and verified; CONVERGENCE V1 closure complete (`ADR-0147` s3)
 

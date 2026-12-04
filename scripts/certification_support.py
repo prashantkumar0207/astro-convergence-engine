@@ -78,7 +78,7 @@ _HOLDOUT_IDS = re.compile(r"\bH(?:1[01]|[1-9])_[a-z]", re.IGNORECASE)
 
 #: Production code must never import verification-only material.
 _FORBIDDEN_IMPORTS = re.compile(
-    r"^\s*(?:from|import)\s+(?:jhora|brihat_fixtures|legacy|engine\.tests)\b", re.MULTILINE
+    r"^\s*(?:from|import)\s+(?:jhora|brihat_fixtures|solar_return_references|legacy|engine\.tests)\b", re.MULTILINE
 )
 
 # M-03: all source locations that can shape a certification claim are scanned,
@@ -97,6 +97,7 @@ CERTIFIER_SOURCES = (
     "scripts/certify_panchanga.py", "scripts/certify_parashari_drishti.py",
     "scripts/certify_parashari_house_lord.py", "scripts/certify_parashari_yoga.py",
     "scripts/certify_rise_set.py", "scripts/certify_sign_convention.py",
+    "scripts/certify_solar_return.py",
     "scripts/certify_support_paths.py", "scripts/certify_transits.py",
     "scripts/certify_trikalam.py", "scripts/certify_vimshottari.py",
 )
@@ -110,10 +111,10 @@ VALIDATOR_SOURCES = (
     "validate_kp_significator_holdout.py",
     "validate_panchanga_holdout.py", "validate_parashari_drishti_holdout.py",
     "validate_parashari_house_lord_holdout.py", "validate_parashari_yoga_holdout.py",
-    "validate_rise_set_holdout.py", "validate_transits_holdout.py",
+    "validate_rise_set_holdout.py", "validate_solar_return_holdout.py", "validate_transits_holdout.py",
     "validate_trikalam_holdout.py", "validate_vimshottari_holdout.py",
 )
-FIXTURE_SOURCES = ("brihat_fixtures.py",)
+FIXTURE_SOURCES = ("brihat_fixtures.py", "solar_return_references.py")
 # scripts/capability_declarations.py is scanned because it shapes what every artifact claims.
 DECLARATION_SOURCES = ("scripts/capability_declarations.py",)
 SCAN_TARGETS = ("engine", *CERTIFIER_SOURCES, *VALIDATOR_SOURCES, *FIXTURE_SOURCES, *DECLARATION_SOURCES)

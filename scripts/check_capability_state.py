@@ -93,7 +93,8 @@ FROZEN_EVIDENCE = frozenset({
 # a documentation edit cannot move a declared capability out of the declared set.
 # PARASHARI_HOUSE_LORD_V1 joins it under ADR-0133 D5 (PROPOSED): it supports INTERPRETATION's synthetic condition
 # evaluation and no ratified entry serves it in production, so it is in no declaring list either.
-NON_DECLARING_SUPPORT = frozenset({"PARASHARI_HOUSE_LORD_V1", "SUPPORT_PATHS_V1"})
+# SOLAR_RETURN_V1 joins it under ADR-0148 s8, pending the owner's ratification of the capability.
+NON_DECLARING_SUPPORT = frozenset({"PARASHARI_HOUSE_LORD_V1", "SOLAR_RETURN_V1", "SUPPORT_PATHS_V1"})
 
 # Structural certification of the EVIDENCE foundations (ADR-0115 s4). It is NOT astrological-calculation
 # certification and NOT a production analytical input, so it has its own list, apart from certified

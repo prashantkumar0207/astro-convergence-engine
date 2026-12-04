@@ -21,7 +21,7 @@ Evaluated from each artifact's own declarations, never by parsing `scope` prose:
 The gate reads the 22 scope-bearing artifacts named by ADR-0102 s2, plus SUPPORT_PATHS_V1,
 which ADR-0108 s4 item 5's certification route added later, and EVIDENCE_FOUNDATIONS_V1, the
 structural EVIDENCE certification ADR-0115 s4 added, and PARASHARI_HOUSE_LORD_V1, the certified
-support ADR-0133 D5 (PROPOSED) adds. The four frozen artifacts carry
+support ADR-0133 D5 (PROPOSED) adds, and SOLAR_RETURN_V1 (ADR-0148). The four frozen artifacts carry
 no such content; their dispositions live in the backlog.
 
 Exit 0 = PASS, 1 = FAIL. Paths are injectable so the negative controls can run the
@@ -51,7 +51,7 @@ SCOPE_BEARING_ARTIFACTS = (
     "PARASHARI_DRISHTI_V1_certification.json", "PARASHARI_HOUSE_LORD_V1_certification.json",
     "PARASHARI_YOGA_V1_certification.json",
     "RISE_SET_V1_certification.json", "SIGN_CONVENTION_V1_certification.json",
-    "SUPPORT_PATHS_V1_certification.json",
+    "SOLAR_RETURN_V1_certification.json", "SUPPORT_PATHS_V1_certification.json",
     "TRANSIT_V1_certification.json", "TRIKALAM_V1_certification.json",
     "VARGA_D2_V1_certification.json", "VARGA_D3_V1_certification.json",
     "VARGA_D4_V1_certification.json", "VARGA_D7_V1_certification.json",
@@ -72,6 +72,7 @@ CERTIFIERS = {
     "PARASHARI_YOGA_V1_certification.json": "certify_parashari_yoga.py",
     "RISE_SET_V1_certification.json": "certify_rise_set.py",
     "SIGN_CONVENTION_V1_certification.json": "certify_sign_convention.py",
+    "SOLAR_RETURN_V1_certification.json": "certify_solar_return.py",
     "SUPPORT_PATHS_V1_certification.json": "certify_support_paths.py",
     "EVIDENCE_FOUNDATIONS_V1_certification.json": "certify_evidence_foundations.py",
     "TRANSIT_V1_certification.json": "certify_transits.py",
