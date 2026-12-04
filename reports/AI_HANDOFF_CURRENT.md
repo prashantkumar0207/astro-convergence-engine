@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | INDEX ONLY - navigation aid, not evidence. See "What this file is" below. |
-| Version | 10.3.0 |
+| Version | 10.4.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-05 (`ADR-0150` s10: CEO HOLD H1 and M18 resolved; P1 pending the CEO's delta checkpoint.) |
+| Last updated | 2026-12-05 (`ADR-0150` s11: the H1 rowid residual closed; P1 pending the CEO's delta checkpoint.) |
 | Review cadence | Regenerate at the start of a session if stale; not load-bearing if it isn't. |
 
 # AI handoff: current state index
@@ -69,6 +69,27 @@ python scripts/check_adr_numbering.py             # highest issued ADR number
 - `CLAUDE.md` and `.claude/rules/*.md` - operating rules for an AI collaborator in this repository.
 
 ## Task handoff log (Claude -> ChatGPT, most recent first)
+
+### 2026-12-05 - P1 delta: the H1 residual, the implicit rowid (`ADR-0150` s11; comment `7421546404`)
+
+- **M18:** closed by the CEO.
+- **Residual reproduced first** on `72d2a44`, with issued records on a raw connection (`recursive_triggers` OFF, `foreign_keys` ON). `INSERT OR
+  REPLACE` and `REPLACE` named the held row's `rowid`, `oid` or `_rowid_`, with a fresh identity and natural key. All 12 attempts, on both
+  tables, were admitted, and each removed the held row.
+- **Fix (`9262c78`, schema `ace-varshaphal-store-v2`):**
+  - both tables are `WITHOUT ROWID`; every s10 guard, trigger and constraint is kept;
+  - a store opens only with exactly this schema, or creates it in an empty file in one transaction;
+  - any other store, the earlier rowid schemas included, is refused with its bytes unchanged. Nothing is migrated.
+- **Controls:**
+  - R1: identity-only collisions (another natural key), 6; rowid, 9;
+  - R6: rowid, 9; schema refusals at open, 6;
+  - positive: an empty file is created, and a store reopens and reissues byte-identical.
+  - R1 goes from 59 to 74 refusals, and R6 from 18 to 33. 10 new tests.
+- **Mutation:** 59 of 59. M57 and M58 (a rowid restored) fail R1 and R6 respectively as an admitted rowid replacement; M59 (another schema
+  accepted) fails R6. M49 is caught by the tests only (disclosed).
+- **Evidence:** `1758468`; only `VARSHA_RECORD_V1` changes.
+- **Regression:** pytest 2,656 passed, 0 skipped; all 27 certifiers pass; drift passes. CI `47409042756`, 4/4.
+- **Not done:** merge, P2 to P6, real data, genuine claims, prediction, confidence, scratch deletion. No Codex task.
 
 ### 2026-12-05 - P1 delta: CEO HOLD H1 and M18 (`ADR-0150` s10; comment `7419816595`)
 
