@@ -438,7 +438,7 @@ def replacement_controls(fx, table, collisions, log):
     held = db.execute(f"SELECT * FROM {table} ORDER BY identity").fetchall()
     noun = {"parent_bindings": "parent bindings", "annual_bases": "annual base records"}[table]
     for collision, values in collisions:
-        for verb in ("INSERT", "INSERT OR REPLACE", "REPLACE"):
+        for verb in ("INSERT OR REPLACE", "REPLACE", "INSERT"):
             refused(f"{verb} on {table} meeting a held {collision}", f"{noun} are append-only: one is already held",
                     lambda verb=verb, values=values: db.execute(
                         f"{verb} INTO {table} VALUES ({', '.join('?' * len(values))})", values), log, sqlite3.IntegrityError)
@@ -515,7 +515,7 @@ def gate_r1_parent_binding():
         fresh = bind(fx.store, fx.entities, other, 1, "natal")
         held = {name: fx.store._binding_payload(name.identity) for name in (binding, fresh)}
         collisions = []
-        for name, kind in ((binding, "binding with a base"), (fresh, "fresh binding")):
+        for name, kind in ((fresh, "fresh binding"), (binding, "binding with a base")):
             forged, forged_payload = forge(name, half_width_seconds=3600.0)
             key = (name.entity, name.revision, name.chart_label, name.parent_profile)
             collisions += [(f"natural key ({kind}; a coherent forgery)", (forged.identity, *key, forged_payload)),
