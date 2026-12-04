@@ -2,7 +2,9 @@
 
 One SQLite database, apart from H0's. A parent binding is unique per H0 reference and parent profile, and an annual base per
 binding and year, by database constraints that do not depend on any record's own hash. Triggers refuse every UPDATE and
-DELETE, so even direct SQL cannot rewrite a record. A row whose payload does not hash to its identity is refused on every
+DELETE, and every INSERT that meets a held identity or natural key, so even direct SQL cannot rewrite a record: INSERT OR
+REPLACE and REPLACE are refused before SQLite's conflict resolution would delete the held row, whatever the connection's
+recursive_triggers setting (ADR-0150 s10). A row whose payload does not hash to its identity is refused on every
 read. Records are written and read only through engine.varshaphal.record, which re-derives each from its sources.
 """
 
@@ -31,6 +33,16 @@ CREATE TABLE IF NOT EXISTS annual_bases (
     payload TEXT NOT NULL,
     UNIQUE (binding, completed_years)
 );
+CREATE TRIGGER IF NOT EXISTS bindings_no_replace BEFORE INSERT ON parent_bindings
+    WHEN EXISTS (SELECT 1 FROM parent_bindings WHERE identity = NEW.identity OR (entity_id = NEW.entity_id AND
+                 revision = NEW.revision AND chart_label = NEW.chart_label AND parent_profile = NEW.parent_profile))
+    BEGIN SELECT RAISE(ABORT, 'parent bindings are append-only: one is already held under this identity or H0 reference');
+    END;
+CREATE TRIGGER IF NOT EXISTS bases_no_replace BEFORE INSERT ON annual_bases
+    WHEN EXISTS (SELECT 1 FROM annual_bases WHERE identity = NEW.identity OR (binding = NEW.binding AND
+                 completed_years = NEW.completed_years))
+    BEGIN SELECT RAISE(ABORT, 'annual base records are append-only: one is already held under this identity or year');
+    END;
 CREATE TRIGGER IF NOT EXISTS bindings_no_update BEFORE UPDATE ON parent_bindings
     BEGIN SELECT RAISE(ABORT, 'parent bindings are append-only'); END;
 CREATE TRIGGER IF NOT EXISTS bindings_no_delete BEFORE DELETE ON parent_bindings

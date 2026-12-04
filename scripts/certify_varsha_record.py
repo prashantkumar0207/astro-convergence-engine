@@ -67,6 +67,7 @@ FIXTURE_SYSTEM = "tajika_fixture"
 R7_YEARS = 30
 #: A number no certifier store reaches, for the unknown-entity and relabelled-origin controls.
 UNUSED_NUMBER = 99999999
+YEAR_REFUSAL = "completed_years must be an integer from 1 to 119"
 
 #: ADR-0150 s3.3, transcribed: the base payload's fields, identity excluded. No component field, no placeholder.
 BASE_FIELDS = (
@@ -394,6 +395,58 @@ def drop_triggers(path, tables):
     return db
 
 
+class _Reached(Exception):
+    """A downstream call that a refusal should have come before."""
+
+
+def year_refused_first(fx, binding, years, log):
+    """ADR-0150 s10 (M18): issue() refuses a wrong year type or range with its own message, before any downstream call.
+
+    Every call issue() makes after the year guard is replaced by a tripwire, so a value the guard lets through is caught
+    here as an assertion, whatever a later stage would have done with it."""
+
+    reached = []
+
+    def tripwire(name):
+        def called(*_args, **_kwargs):
+            reached.append(name)
+            raise _Reached(name)
+        return called
+
+    with swap("_load_binding", tripwire("_load_binding")), swap("natal_parent", tripwire("natal_parent")), \
+            swap("solar_return", tripwire("solar_return")):
+        try:
+            issue(fx.store, fx.entities, binding.identity, years, VARSHAPHAL_TAJIKA)
+            outcome = None
+        except Exception as error:  # noqa: BLE001 - any other outcome is the contract failure reported below
+            outcome = error
+    if reached or type(outcome) is not VarshaRecordError or str(outcome) != YEAR_REFUSAL or outcome.__cause__ is not None:
+        fail(f"R1: completed years {years!r} are not refused by issue()'s own year guard before any downstream call "
+             f"(reached {reached}; outcome {type(outcome).__name__}: {outcome})")
+    log.append(f"completed years {years!r}")
+
+
+def replacement_controls(fx, table, collisions, log):
+    """ADR-0150 s10 (H1): on a raw connection with recursive_triggers OFF and foreign_keys ON, INSERT, INSERT OR REPLACE and
+    REPLACE meeting a held identity or natural key are each refused, and every held row stays byte-identical."""
+
+    db = sqlite3.connect(str(fx.store.path), isolation_level=None)
+    db.execute("PRAGMA recursive_triggers = OFF")
+    db.execute("PRAGMA foreign_keys = ON")
+    if (db.execute("PRAGMA recursive_triggers").fetchone(), db.execute("PRAGMA foreign_keys").fetchone()) != ((0,), (1,)):
+        fail("the replacement controls' connection is not recursive_triggers OFF and foreign_keys ON")
+    held = db.execute(f"SELECT * FROM {table} ORDER BY identity").fetchall()
+    noun = {"parent_bindings": "parent bindings", "annual_bases": "annual base records"}[table]
+    for collision, values in collisions:
+        for verb in ("INSERT", "INSERT OR REPLACE", "REPLACE"):
+            refused(f"{verb} on {table} meeting a held {collision}", f"{noun} are append-only: one is already held",
+                    lambda verb=verb, values=values: db.execute(
+                        f"{verb} INTO {table} VALUES ({', '.join('?' * len(values))})", values), log, sqlite3.IntegrityError)
+    if db.execute(f"SELECT * FROM {table} ORDER BY identity").fetchall() != held:
+        fail(f"a refused replacement changed {table}")
+    db.close()
+
+
 def gate_r1_parent_binding():
     log = []
     with Fixture() as fx:
@@ -453,19 +506,47 @@ def gate_r1_parent_binding():
         refused("a profile named by text", "certified VARSHAPHAL_TAJIKA",
                 lambda: issue(fx.store, fx.entities, binding.identity, 30, "VARSHAPHAL_TAJIKA"), log)
         for years in (0, 120, True, 30.0, "30"):
-            refused(f"completed years {years!r}", "completed_years must be",
-                    lambda years=years: issue(fx.store, fx.entities, binding.identity, years, VARSHAPHAL_TAJIKA), log)
+            year_refused_first(fx, binding, years, log)
         refused("a second binding with another half-width (by API)", "one binding per H0 reference",
                 lambda: put(fx.store, forge(binding, half_width_seconds=3600.0)), log)
         refused("a second binding with another identity (by API)", "one binding per H0 reference",
                 lambda: put(fx.store, forge(binding, binding_version="VARSHAPHAL_PARENT_BINDING_V0")), log)
-        raw = sqlite3.connect(str(fx.store.path), isolation_level=None)
-        forged, forged_payload = forge(binding, half_width_seconds=3600.0)
-        refused("a second binding by raw SQL against the UNIQUE constraint", "UNIQUE constraint failed", lambda: raw.execute(
-            "INSERT INTO parent_bindings (identity, entity_id, revision, chart_label, parent_profile, payload) "
-            "VALUES (?, ?, ?, ?, ?, ?)", (forged.identity, forged.entity, forged.revision, forged.chart_label,
-                                          forged.parent_profile, forged_payload)), log, sqlite3.IntegrityError)
-        raw.close()
+        # H1 (ADR-0150 s10): replacement by raw SQL, of a binding with a base and of a fresh one without.
+        fresh = bind(fx.store, fx.entities, other, 1, "natal")
+        held = {name: fx.store._binding_payload(name.identity) for name in (binding, fresh)}
+        collisions = []
+        for name, kind in ((binding, "binding with a base"), (fresh, "fresh binding")):
+            forged, forged_payload = forge(name, half_width_seconds=3600.0)
+            key = (name.entity, name.revision, name.chart_label, name.parent_profile)
+            collisions += [(f"natural key ({kind}; a coherent forgery)", (forged.identity, *key, forged_payload)),
+                           (f"identity ({kind}; another payload)", (name.identity, *key, forged_payload))]
+        replacement_controls(fx, "parent_bindings", collisions, log)
+        if any(fx.store._binding_payload(name.identity) != text for name, text in held.items()) or \
+                bind(fx.store, fx.entities, owner, 1, "natal") != binding or \
+                bind(fx.store, fx.entities, other, 1, "natal") != fresh or \
+                issue(fx.store, fx.entities, binding.identity, 30, VARSHAPHAL_TAJIKA) != base or \
+                fx.store._base_payload(base.identity) != payload or \
+                lineage(fx.store, fx.entities, base.identity).binding != binding.identity:
+            fail("R1: after the refused replacements, a held binding no longer reads, rebinds or reissues byte-identical")
+        newcomer = fx.entities.persist(person(chart(SUBSTITUTE, *AH_PLACE)))
+        if bind(fx.store, fx.entities, newcomer, 1, "natal").entity != newcomer.value:
+            fail("R1: a new valid H0 reference is not bound after the refused replacements")
+        with Fixture() as guarded:
+            owner_g = guarded.entities.persist(person(chart(FIRING, *AH_PLACE)))
+            held_g = bind(guarded.store, guarded.entities, owner_g, 1, "natal")
+            forged, forged_payload = forge(held_g, half_width_seconds=3600.0)
+            key = (held_g.entity, held_g.revision, held_g.chart_label, held_g.parent_profile)
+            raw = sqlite3.connect(str(guarded.store.path), isolation_level=None)
+            raw.execute("DROP TRIGGER bindings_no_replace")
+            refused("a second binding by raw SQL against the UNIQUE constraint (insert guard dropped)",
+                    "UNIQUE constraint failed", lambda: raw.execute(
+                        "INSERT INTO parent_bindings VALUES (?, ?, ?, ?, ?, ?)", (forged.identity, *key, forged_payload)),
+                    log, sqlite3.IntegrityError)
+            refused("a binding by raw SQL against the primary key (insert guard dropped)", "UNIQUE constraint failed",
+                    lambda: raw.execute("INSERT INTO parent_bindings VALUES (?, ?, ?, ?, ?, ?)",
+                                        (held_g.identity, held_g.entity, 2, held_g.chart_label, held_g.parent_profile,
+                                         forged_payload)), log, sqlite3.IntegrityError)
+            raw.close()
         refused("a payload that does not hash to its identity", "does not hash to its identity",
                 lambda: fx.store._put_binding("0" * 64, owner.value, 1, "natal", "parashari_lahiri", "x"), log)
         # Annual issuance.
@@ -824,14 +905,41 @@ def gate_r6_immutability(results):
         if fx.store._base_payload(base.identity) != payload or issue(fx.store, fx.entities, binding.identity, item["years"],
                                                                      VARSHAPHAL_TAJIKA) != base:
             fail("R6: a refused recomputation changed the stored base")
+        # H1 (ADR-0150 s10): replacement of the held base by raw SQL, by its natural key and by its identity.
+        altered = payload.replace("VARSHA_RECORD_V1", "VARSHA_RECORD_V2")
+        another_year = item["years"] + 1 if item["years"] < record.MAX_COMPLETED_YEARS else item["years"] - 1
+        replacement_controls(fx, "annual_bases", (
+            ("natural key (binding, year; a coherent other payload)",
+             (varsha_store._digest(altered), binding.identity, item["years"], altered)),
+            ("identity (another year and payload)", (base.identity, binding.identity, another_year, altered))), log)
+        if fx.store._base_payload(base.identity) != payload or \
+                lineage(fx.store, fx.entities, base.identity).binding != binding.identity or \
+                issue(fx.store, fx.entities, binding.identity, item["years"], VARSHAPHAL_TAJIKA) != base:
+            fail("R6: after the refused replacements, the held base no longer reads or reissues byte-identical")
+        later = issue(fx.store, fx.entities, binding.identity, another_year, VARSHAPHAL_TAJIKA)
+        if later.completed_years != another_year or lineage(fx.store, fx.entities, later.identity).base != later.identity:
+            fail("R6: a new valid year is not issued after the refused replacements")
+        with Fixture() as guarded:
+            _owner, held_binding, held_base = issued(guarded, item)
+            raw = sqlite3.connect(str(guarded.store.path), isolation_level=None)
+            raw.execute("DROP TRIGGER bases_no_replace")
+            text = guarded.store._base_payload(held_base.identity).replace("VARSHA_RECORD_V1", "VARSHA_RECORD_V2")
+            refused("a second base by raw SQL against the UNIQUE constraint (insert guard dropped)",
+                    "UNIQUE constraint failed", lambda: raw.execute("INSERT INTO annual_bases VALUES (?, ?, ?, ?)", (
+                        varsha_store._digest(text), held_binding.identity, item["years"], text)),
+                    log, sqlite3.IntegrityError)
+            refused("a base by raw SQL against the primary key (insert guard dropped)", "UNIQUE constraint failed",
+                    lambda: raw.execute("INSERT INTO annual_bases VALUES (?, ?, ?, ?)", (
+                        held_base.identity, held_binding.identity, another_year, text)), log, sqlite3.IntegrityError)
+            raw.close()
         db = sqlite3.connect(str(fx.store.path), isolation_level=None)
         for table, label in (("parent_bindings", "parent bindings"), ("annual_bases", "annual base records")):
             refused(f"UPDATE on {table}", f"{label} are append-only",
                     lambda table=table: db.execute(f"UPDATE {table} SET payload = 'x'"), log, sqlite3.IntegrityError)
             refused(f"DELETE on {table}", f"{label} are append-only",
                     lambda table=table: db.execute(f"DELETE FROM {table}"), log, sqlite3.IntegrityError)
-        if db.execute("SELECT COUNT(*) FROM annual_bases").fetchone()[0] != 1:
-            fail("R6: a reissue added a row")
+        if db.execute("SELECT COUNT(*) FROM annual_bases").fetchone()[0] != 2:
+            fail("R6: a reissue added a row (the held base and the one new year only)")
         db.close()
         if superseded(fx.store, fx.entities, base.identity):
             fail("R6: a base is superseded before any correction")
@@ -842,6 +950,8 @@ def gate_r6_immutability(results):
             fail("R6: after a new H0 revision, the base is not superseded, or no longer verifies")
     return {"frozen_assignments_refused": sum(1 for label in log if label.startswith("assigning")),
             "trigger_refusals": sum(1 for label in log if label.split()[0] in ("UPDATE", "DELETE")),
+            "replacement_refusals": sum(1 for label in log if " meeting a held " in label),
+            "constraint_refusals_insert_guard_dropped": sum(1 for label in log if "(insert guard dropped)" in label),
             "base_fields": len(BASE_FIELDS), "refused": log,
             "superseded": "set by H0 revision 2; the revision-1 base still verifies and reissues byte-identical"}
 

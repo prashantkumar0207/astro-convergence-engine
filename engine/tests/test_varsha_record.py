@@ -14,6 +14,7 @@ from engine.evidence.entity import (
 from engine.evidence.identifiers import EntityId
 from engine.evidence.store import EntityStore
 from engine.varshaphal import record
+from engine.varshaphal import store as record_store
 from engine.varshaphal.record import VARSHAPHAL_TAJIKA, bind, issue, lineage, membership, superseded
 from engine.varshaphal.store import VarshaphalStore, VarshaRecordError
 
@@ -127,13 +128,37 @@ def test_issue_refuses_other_profiles_years_and_identifiers(issued):
     entities, store, _owner, binding, _base = issued
     with pytest.raises(VarshaRecordError, match="certified VARSHAPHAL_TAJIKA"):
         issue(store, entities, binding.identity, 30, dataclasses.replace(VARSHAPHAL_TAJIKA))
-    for years in (0, 120, True, 30.0):
-        with pytest.raises(VarshaRecordError, match="completed_years"):
-            issue(store, entities, binding.identity, years, VARSHAPHAL_TAJIKA)
     with pytest.raises(VarshaRecordError, match="no such binding"):
         issue(store, entities, "f" * 64, 30, VARSHAPHAL_TAJIKA)
     with pytest.raises(VarshaRecordError, match="record identity"):
         issue(store, entities, binding.identity[:-1], 30, VARSHAPHAL_TAJIKA)
+
+
+@pytest.mark.parametrize("years", [0, 120, -1, True, False, 30.0, "30", None])
+def test_the_year_guard_refuses_before_any_downstream_call(issued, monkeypatch, years):
+    """ADR-0150 s10 (M18): the module's own guard refuses, not a later stage and not a TypeError."""
+
+    entities, store, _owner, binding, _base = issued
+    reached = []
+
+    class Reached(Exception):
+        pass
+
+    def tripwire(name):
+        def called(*_args, **_kwargs):
+            reached.append(name)
+            raise Reached(name)
+        return called
+
+    for name in ("_load_binding", "natal_parent", "solar_return"):
+        monkeypatch.setattr(record, name, tripwire(name))
+    try:
+        issue(store, entities, binding.identity, years, VARSHAPHAL_TAJIKA)
+        outcome = None
+    except Exception as error:  # noqa: BLE001 - every other outcome is the contract failure asserted below
+        outcome = error
+    assert reached == [] and type(outcome) is VarshaRecordError and outcome.__cause__ is None and \
+        str(outcome) == "completed_years must be an integer from 1 to 119", (reached, repr(outcome))
 
 
 def test_no_parent_place_half_width_or_certainty_is_accepted_at_request_time():
@@ -148,11 +173,65 @@ def test_one_binding_per_reference_and_profile(issued):
     with pytest.raises(VarshaRecordError, match="one binding per H0 reference"):
         store._put_binding(forged.identity, forged.entity, forged.revision, forged.chart_label, forged.parent_profile, payload)
     raw = sqlite3.connect(str(store.path))
+    row = (forged.identity, forged.entity, forged.revision, forged.chart_label, forged.parent_profile, payload)
+    with pytest.raises(sqlite3.IntegrityError, match="append-only: one is already held"):
+        raw.execute("INSERT INTO parent_bindings VALUES (?, ?, ?, ?, ?, ?)", row)
+    raw.execute("DROP TRIGGER bindings_no_replace")
     with pytest.raises(sqlite3.IntegrityError, match="UNIQUE"):
-        raw.execute("INSERT INTO parent_bindings VALUES (?, ?, ?, ?, ?, ?)", (forged.identity, forged.entity, forged.revision,
-                                                                              forged.chart_label, forged.parent_profile,
-                                                                              payload))
+        raw.execute("INSERT INTO parent_bindings VALUES (?, ?, ?, ?, ?, ?)", row)
     raw.close()
+
+
+def _raw(store):
+    raw = sqlite3.connect(str(store.path), isolation_level=None)
+    raw.execute("PRAGMA recursive_triggers = OFF")
+    raw.execute("PRAGMA foreign_keys = ON")
+    assert (raw.execute("PRAGMA recursive_triggers").fetchone(), raw.execute("PRAGMA foreign_keys").fetchone()) == ((0,), (1,))
+    return raw
+
+
+@pytest.mark.parametrize("verb", ["INSERT", "INSERT OR REPLACE", "REPLACE"])
+def test_no_binding_is_replaced_by_raw_sql(issued, verb):
+    """ADR-0150 s10 (H1): by identity or by H0 reference, with and without a dependent base."""
+
+    entities, store, owner, binding, base = issued
+    fresh = bind(store, entities, entities.persist(person(chart("2021-01-29T05:40:00"))), 1, "natal")
+    raw = _raw(store)
+    held = raw.execute("SELECT * FROM parent_bindings ORDER BY identity").fetchall()
+    for name in (binding, fresh):
+        values = {field.name: getattr(name, field.name) for field in dataclasses.fields(name) if field.name != "identity"}
+        forged, payload = record._seal(record.ParentBinding, dict(values, half_width_seconds=3600.0))
+        key = (name.entity, name.revision, name.chart_label, name.parent_profile)
+        for identity in (forged.identity, name.identity):
+            with pytest.raises(sqlite3.IntegrityError, match="parent bindings are append-only: one is already held"):
+                raw.execute(f"{verb} INTO parent_bindings VALUES (?, ?, ?, ?, ?, ?)", (identity, *key, payload))
+    assert raw.execute("SELECT * FROM parent_bindings ORDER BY identity").fetchall() == held
+    raw.close()
+    assert bind(store, entities, owner, 1, "natal") == binding
+    assert issue(store, entities, binding.identity, 30, VARSHAPHAL_TAJIKA) == base
+    newcomer = entities.persist(person(chart("2021-01-30T05:40:00")))
+    assert bind(store, entities, newcomer, 1, "natal").entity == newcomer.value
+
+
+@pytest.mark.parametrize("verb", ["INSERT", "INSERT OR REPLACE", "REPLACE"])
+def test_no_base_is_replaced_by_raw_sql(issued, verb):
+    """ADR-0150 s10 (H1): by identity or by (binding, year)."""
+
+    entities, store, _owner, binding, base = issued
+    payload = store._base_payload(base.identity)
+    altered = payload.replace("VARSHA_RECORD_V1", "VARSHA_RECORD_V2")
+    raw = _raw(store)
+    for values in ((record_store._digest(altered), binding.identity, 30, altered), (base.identity, binding.identity, 31, altered)):
+        with pytest.raises(sqlite3.IntegrityError, match="annual base records are append-only: one is already held"):
+            raw.execute(f"{verb} INTO annual_bases VALUES (?, ?, ?, ?)", values)
+    assert raw.execute("SELECT identity, payload FROM annual_bases").fetchall() == [(base.identity, payload)]
+    raw.execute("DROP TRIGGER bases_no_replace")
+    with pytest.raises(sqlite3.IntegrityError, match="UNIQUE"):
+        raw.execute("INSERT INTO annual_bases VALUES (?, ?, ?, ?)", (record_store._digest(altered), binding.identity, 30, altered))
+    raw.close()
+    assert store._base_payload(base.identity) == payload and lineage(store, entities, base.identity).base == base.identity
+    assert issue(store, entities, binding.identity, 30, VARSHAPHAL_TAJIKA) == base
+    assert issue(store, entities, binding.identity, 31, VARSHAPHAL_TAJIKA).completed_years == 31
 
 
 @pytest.mark.parametrize("changes, field", [({"half_width_seconds": 0.5}, "half_width_seconds"),
