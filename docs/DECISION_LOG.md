@@ -15641,7 +15641,7 @@ records-only PR is opened for pointers.
   Roadmap s4 disposition for Mudda (H-04 to H-08, interval ownership), the preservation of every prior gate and the Q8 checkpoints; (e) source
   and rule provenance with witness hashes, editions, locators, witness reconciliation, conflicting variants and the open owner choices. A bounded
   implementation sequence and consolidated owner decisions, not a blanket approval.
-- **Sources:** the owner-supplied Hāyanaratna, Tājika Nīlakaṇṭhī and Raman witnesses named in `DP-044` s3. An unread scan, a derivative reading or
+- **Sources:** the owner-supplied Hayanaratna, Tajika Nilakanthi and Raman witnesses named in `DP-044` s3. An unread scan, a derivative reading or
   a candidate comparator is not an authority. A missing source is named with its passage, edition and consequence; only the owner acquires
   material (`ADR-0143` s2).
 - **Delegation screen (`ADR-0145`):** source-locator indexing, witness comparison and documentation consistency are eligible Codex support, but
