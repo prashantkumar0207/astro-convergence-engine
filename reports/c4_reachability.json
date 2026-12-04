@@ -785,7 +785,7 @@
    "status": "NOT_IN_USE"
   },
   "engine.astronomy.astronomy_snapshot.astronomy_snapshot": {
-   "caller_count": 5,
+   "caller_count": 8,
    "callers": [
     "engine.calculations.calculations.calculate",
     "engine.calculations.calculations.calculate_from_datetime",
@@ -1352,10 +1352,11 @@
    "status": "IN_USE_COVERED"
   },
   "engine.core.julian_day.julian_day": {
-   "caller_count": 2,
+   "caller_count": 3,
    "callers": [
     "engine.calculations.calculations.calculate",
-    "engine.calculations.calculations.calculate_from_datetime"
+    "engine.calculations.calculations.calculate_from_datetime",
+    "engine.varshaphal.record._natal_instant"
    ],
    "covered": true,
    "file": "engine/core/julian_day.py",
@@ -1371,9 +1372,10 @@
    "status": "IN_USE_COVERED"
   },
   "engine.core.validation.validate_birth_data": {
-   "caller_count": 1,
+   "caller_count": 2,
    "callers": [
-    "engine.calculations.calculations.calculate"
+    "engine.calculations.calculations.calculate",
+    "engine.varshaphal.record._natal_instant"
    ],
    "covered": true,
    "file": "engine/core/validation.py",
@@ -3237,9 +3239,11 @@
    "status": "IN_USE_COVERED"
   },
   "engine.evidence.store.EntityStore.history": {
-   "caller_count": 1,
+   "caller_count": 3,
    "callers": [
-    "engine.evidence.store.EntityStore.load"
+    "engine.evidence.store.EntityStore.load",
+    "engine.varshaphal.record._derive_binding",
+    "engine.varshaphal.record.superseded"
    ],
    "covered": true,
    "file": "engine/evidence/store.py",
@@ -4816,9 +4820,10 @@
    "status": "IN_USE_COVERED"
   },
   "engine.services.time_service.utc_datetime": {
-   "caller_count": 1,
+   "caller_count": 2,
    "callers": [
-    "engine.calculations.calculations.calculate"
+    "engine.calculations.calculations.calculate",
+    "engine.varshaphal.record._natal_instant"
    ],
    "covered": true,
    "file": "engine/services/time_service.py",
@@ -4865,14 +4870,25 @@
    "status": "IN_USE_COVERED"
   },
   "engine.transits.solar_return.natal_parent": {
+   "caller_count": 3,
+   "callers": [
+    "engine.varshaphal.record._derive_binding",
+    "engine.varshaphal.record._stability",
+    "engine.varshaphal.record.issue"
+   ],
    "covered": true,
    "file": "engine/transits/solar_return.py",
-   "status": "NOT_IN_USE"
+   "status": "IN_USE_COVERED"
   },
   "engine.transits.solar_return.solar_return": {
+   "caller_count": 2,
+   "callers": [
+    "engine.varshaphal.record._stability",
+    "engine.varshaphal.record.issue"
+   ],
    "covered": true,
    "file": "engine/transits/solar_return.py",
-   "status": "NOT_IN_USE"
+   "status": "IN_USE_COVERED"
   },
   "engine.transits.speeds.grid_step_days": {
    "caller_count": 1,
@@ -4887,12 +4903,46 @@
    "covered": false,
    "file": "engine/transits/view.py",
    "status": "NOT_IN_USE"
+  },
+  "engine.varshaphal.record.bind": {
+   "covered": true,
+   "file": "engine/varshaphal/record.py",
+   "status": "NOT_IN_USE"
+  },
+  "engine.varshaphal.record.issue": {
+   "covered": true,
+   "file": "engine/varshaphal/record.py",
+   "status": "NOT_IN_USE"
+  },
+  "engine.varshaphal.record.lineage": {
+   "covered": true,
+   "file": "engine/varshaphal/record.py",
+   "status": "NOT_IN_USE"
+  },
+  "engine.varshaphal.record.membership": {
+   "covered": true,
+   "file": "engine/varshaphal/record.py",
+   "status": "NOT_IN_USE"
+  },
+  "engine.varshaphal.record.superseded": {
+   "covered": true,
+   "file": "engine/varshaphal/record.py",
+   "status": "NOT_IN_USE"
+  },
+  "engine.varshaphal.store.VarshaphalStore.close": {
+   "caller_count": 1,
+   "callers": [
+    "engine.varshaphal.store.VarshaphalStore.__exit__"
+   ],
+   "covered": true,
+   "file": "engine/varshaphal/store.py",
+   "status": "IN_USE_COVERED"
   }
  },
  "schema": "ace-c4-reachability-v1",
  "summary": {
-  "IN_USE_COVERED": 383,
-  "NOT_IN_USE": 145,
+  "IN_USE_COVERED": 386,
+  "NOT_IN_USE": 148,
   "UNKNOWN": 1
  },
  "universe_exclusions": {
