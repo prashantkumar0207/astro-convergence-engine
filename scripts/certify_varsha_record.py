@@ -68,6 +68,46 @@ R7_YEARS = 30
 #: A number no certifier store reaches, for the unknown-entity and relabelled-origin controls.
 UNUSED_NUMBER = 99999999
 YEAR_REFUSAL = "completed_years must be an integer from 1 to 119"
+ROWID_ALIASES = ("rowid", "oid", "_rowid_")
+SCHEMA_REFUSAL = "does not hold exactly the ace-varshaphal-store-v2 schema"
+#: The P1 store schema as committed at 72d2a44, transcribed: ordinary rowid tables. b089ee1's is the same without the two
+#: BEFORE INSERT guards. ADR-0150 s11 refuses both at open; nothing is migrated.
+LEGACY_ROWID_SCHEMA = """
+CREATE TABLE IF NOT EXISTS parent_bindings (
+    identity TEXT PRIMARY KEY CHECK (length(identity) = 64),
+    entity_id TEXT NOT NULL,
+    revision INTEGER NOT NULL CHECK (revision >= 1),
+    chart_label TEXT NOT NULL,
+    parent_profile TEXT NOT NULL,
+    payload TEXT NOT NULL,
+    UNIQUE (entity_id, revision, chart_label, parent_profile)
+);
+CREATE TABLE IF NOT EXISTS annual_bases (
+    identity TEXT PRIMARY KEY CHECK (length(identity) = 64),
+    binding TEXT NOT NULL REFERENCES parent_bindings (identity),
+    completed_years INTEGER NOT NULL,
+    payload TEXT NOT NULL,
+    UNIQUE (binding, completed_years)
+);
+CREATE TRIGGER IF NOT EXISTS bindings_no_replace BEFORE INSERT ON parent_bindings
+    WHEN EXISTS (SELECT 1 FROM parent_bindings WHERE identity = NEW.identity OR (entity_id = NEW.entity_id AND
+                 revision = NEW.revision AND chart_label = NEW.chart_label AND parent_profile = NEW.parent_profile))
+    BEGIN SELECT RAISE(ABORT, 'parent bindings are append-only: one is already held under this identity or H0 reference');
+    END;
+CREATE TRIGGER IF NOT EXISTS bases_no_replace BEFORE INSERT ON annual_bases
+    WHEN EXISTS (SELECT 1 FROM annual_bases WHERE identity = NEW.identity OR (binding = NEW.binding AND
+                 completed_years = NEW.completed_years))
+    BEGIN SELECT RAISE(ABORT, 'annual base records are append-only: one is already held under this identity or year');
+    END;
+CREATE TRIGGER IF NOT EXISTS bindings_no_update BEFORE UPDATE ON parent_bindings
+    BEGIN SELECT RAISE(ABORT, 'parent bindings are append-only'); END;
+CREATE TRIGGER IF NOT EXISTS bindings_no_delete BEFORE DELETE ON parent_bindings
+    BEGIN SELECT RAISE(ABORT, 'parent bindings are append-only'); END;
+CREATE TRIGGER IF NOT EXISTS bases_no_update BEFORE UPDATE ON annual_bases
+    BEGIN SELECT RAISE(ABORT, 'annual base records are append-only'); END;
+CREATE TRIGGER IF NOT EXISTS bases_no_delete BEFORE DELETE ON annual_bases
+    BEGIN SELECT RAISE(ABORT, 'annual base records are append-only'); END;
+"""
 
 #: ADR-0150 s3.3, transcribed: the base payload's fields, identity excluded. No component field, no placeholder.
 BASE_FIELDS = (
@@ -447,6 +487,89 @@ def replacement_controls(fx, table, collisions, log):
     db.close()
 
 
+def rowid_controls(fx, table, held_identity, fresh, log):
+    """ADR-0150 s11 (H1 residual): no implicit rowid, under any alias, is a third conflict key. INSERT OR REPLACE and
+    REPLACE naming the held row's rowid with a fresh identity and a fresh natural key are refused, the table has no rowid
+    to read, and every held row stays byte-identical. Run on a raw connection, recursive_triggers OFF, foreign_keys ON."""
+
+    db = sqlite3.connect(str(fx.store.path), isolation_level=None)
+    db.execute("PRAGMA recursive_triggers = OFF")
+    db.execute("PRAGMA foreign_keys = ON")
+    if (db.execute("PRAGMA recursive_triggers").fetchone(), db.execute("PRAGMA foreign_keys").fetchone()) != ((0,), (1,)):
+        fail("the rowid controls' connection is not recursive_triggers OFF and foreign_keys ON")
+    columns = {"parent_bindings": "identity, entity_id, revision, chart_label, parent_profile, payload",
+               "annual_bases": "identity, binding, completed_years, payload"}[table]
+    held = db.execute(f"SELECT * FROM {table} ORDER BY identity").fetchall()
+    for alias in ROWID_ALIASES:
+        try:  # The held row's rowid where one exists (only under a defect); otherwise any number.
+            number = db.execute(f"SELECT {alias} FROM {table} WHERE identity = ?", (held_identity,)).fetchone()[0]
+        except sqlite3.OperationalError:
+            number = 1
+        for verb in ("INSERT OR REPLACE", "REPLACE"):
+            refused(f"{verb} on {table} naming the held row's {alias} (a fresh identity and natural key)",
+                    f"has no column named {alias}", lambda verb=verb, alias=alias, number=number: db.execute(
+                        f"{verb} INTO {table} ({alias}, {columns}) VALUES (?, {', '.join('?' * len(fresh))})",
+                        (number, *fresh)), log, sqlite3.OperationalError)
+        refused(f"reading {alias} from {table}", f"no such column: {alias}",
+                lambda alias=alias: db.execute(f"SELECT {alias} FROM {table}").fetchall(), log, sqlite3.OperationalError)
+    if db.execute(f"SELECT * FROM {table} ORDER BY identity").fetchall() != held:
+        fail(f"a refused rowid replacement changed {table}")
+    db.close()
+
+
+def schema_controls(log):
+    """ADR-0150 s11: a store opens only with exactly the current schema, or is created in an empty file. An earlier rowid
+    schema, or an altered one, is refused before anything in it is written: the file's bytes are unchanged."""
+
+    current = list(varsha_store._SCHEMA)
+    legacy_b089ee1 = "\n".join("CREATE " + part for part in ("\n" + LEGACY_ROWID_SCHEMA.strip()).split("\nCREATE ")[1:]
+                               if "_no_replace" not in part)
+    cases = (
+        ("the rowid schema of b089ee1", [legacy_b089ee1]),
+        ("the rowid schema of 72d2a44", [LEGACY_ROWID_SCHEMA]),
+        ("the current schema with annual_bases as a rowid table",
+         [statement.replace(") WITHOUT ROWID", ")") if "TABLE annual_bases" in statement else statement
+          for statement in current]),
+        ("the current schema without one trigger", [statement for statement in current if "bases_no_update" not in statement]),
+        ("the current schema with an extra trigger",
+         current + ["CREATE TRIGGER bases_extra AFTER INSERT ON annual_bases BEGIN SELECT 1; END"]),
+        ("only one of the two tables", current[:1]),
+    )
+    with tempfile.TemporaryDirectory(prefix="varsha_schema_") as folder:
+        for number, (label, statements) in enumerate(cases):
+            path = Path(folder) / f"old_{number}.sqlite"
+            raw = sqlite3.connect(str(path), isolation_level=None)
+            for statement in statements:
+                raw.executescript(statement + ";")
+            raw.execute("INSERT INTO parent_bindings VALUES (?, ?, 1, 'natal', 'parashari_lahiri', 'held')",
+                        ("a" * 64, EntityId.from_number(UNUSED_NUMBER).value))
+            raw.close()
+            before = path.read_bytes()
+            refused(f"a store with {label}", SCHEMA_REFUSAL, lambda path=path: VarshaphalStore(path), log)
+            if path.read_bytes() != before:
+                fail(f"opening a store with {label} changed its file")
+        empty = Path(folder) / "empty.sqlite"
+        empty.touch()
+        with VarshaphalStore(empty):
+            pass
+        reader = sqlite3.connect(str(empty))
+        created = dict(reader.execute("SELECT name, sql FROM sqlite_master WHERE type IN ('table', 'trigger')").fetchall())
+        reader.close()
+        if created != varsha_store._EXPECTED:
+            fail("an empty store is not created with exactly the current schema")
+        with VarshaphalStore(empty):
+            pass
+    with Fixture() as fx:
+        owner = fx.entities.persist(person(chart(FIRING, *AH_PLACE)))
+        binding = bind(fx.store, fx.entities, owner, 1, "natal")
+        base = issue(fx.store, fx.entities, binding.identity, R7_YEARS, VARSHAPHAL_TAJIKA)
+        fx.store.close()
+        fx.store = VarshaphalStore(fx.store.path)
+        if bind(fx.store, fx.entities, owner, 1, "natal") != binding or \
+                issue(fx.store, fx.entities, binding.identity, R7_YEARS, VARSHAPHAL_TAJIKA) != base:
+            fail("a reopened current store does not rebind and reissue byte-identical")
+
+
 def gate_r1_parent_binding():
     log = []
     with Fixture() as fx:
@@ -519,8 +642,14 @@ def gate_r1_parent_binding():
             forged, forged_payload = forge(name, half_width_seconds=3600.0)
             key = (name.entity, name.revision, name.chart_label, name.parent_profile)
             collisions += [(f"natural key ({kind}; a coherent forgery)", (forged.identity, *key, forged_payload)),
-                           (f"identity ({kind}; another payload)", (name.identity, *key, forged_payload))]
+                           (f"identity ({kind}; another payload)", (name.identity, *key, forged_payload)),
+                           (f"identity only ({kind}; another chart label, so another natural key)",
+                            (name.identity, name.entity, name.revision, "identity-probe", name.parent_profile,
+                             forged_payload))]
         replacement_controls(fx, "parent_bindings", collisions, log)
+        probe, probe_payload = forge(fresh, chart_label="rowid-probe")
+        rowid_controls(fx, "parent_bindings", fresh.identity, (probe.identity, fresh.entity, fresh.revision, "rowid-probe",
+                                                               fresh.parent_profile, probe_payload), log)
         if any(fx.store._binding_payload(name.identity) != text for name, text in held.items()) or \
                 bind(fx.store, fx.entities, owner, 1, "natal") != binding or \
                 bind(fx.store, fx.entities, other, 1, "natal") != fresh or \
@@ -912,6 +1041,9 @@ def gate_r6_immutability(results):
             ("natural key (binding, year; a coherent other payload)",
              (varsha_store._digest(altered), binding.identity, item["years"], altered)),
             ("identity (another year and payload)", (base.identity, binding.identity, another_year, altered))), log)
+        probe = altered.replace("VARSHA_RECORD_V2", "VARSHA_RECORD_ROWID_PROBE")
+        rowid_controls(fx, "annual_bases", base.identity,
+                       (varsha_store._digest(probe), binding.identity, another_year, probe), log)
         if fx.store._base_payload(base.identity) != payload or \
                 lineage(fx.store, fx.entities, base.identity).binding != binding.identity or \
                 issue(fx.store, fx.entities, binding.identity, item["years"], VARSHAPHAL_TAJIKA) != base:
@@ -948,10 +1080,13 @@ def gate_r6_immutability(results):
         if not superseded(fx.store, fx.entities, base.identity) or lineage(fx.store, fx.entities, base.identity).revision != 1 \
                 or issue(fx.store, fx.entities, binding.identity, item["years"], VARSHAPHAL_TAJIKA) != base:
             fail("R6: after a new H0 revision, the base is not superseded, or no longer verifies")
+    schema_controls(log)
     return {"frozen_assignments_refused": sum(1 for label in log if label.startswith("assigning")),
             "trigger_refusals": sum(1 for label in log if label.split()[0] in ("UPDATE", "DELETE")),
             "replacement_refusals": sum(1 for label in log if " meeting a held " in label),
             "constraint_refusals_insert_guard_dropped": sum(1 for label in log if "(insert guard dropped)" in label),
+            "rowid_refusals": sum(1 for label in log if "naming the held row's" in label or label.startswith("reading ")),
+            "schema_refusals": sum(1 for label in log if label.startswith("a store with")),
             "base_fields": len(BASE_FIELDS), "refused": log,
             "superseded": "set by H0 revision 2; the revision-1 base still verifies and reissues byte-identical"}
 

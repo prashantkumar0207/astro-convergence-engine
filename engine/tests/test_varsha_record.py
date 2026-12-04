@@ -202,9 +202,10 @@ def test_no_binding_is_replaced_by_raw_sql(issued, verb):
         values = {field.name: getattr(name, field.name) for field in dataclasses.fields(name) if field.name != "identity"}
         forged, payload = record._seal(record.ParentBinding, dict(values, half_width_seconds=3600.0))
         key = (name.entity, name.revision, name.chart_label, name.parent_profile)
-        for identity in (forged.identity, name.identity):
+        other_key = (name.entity, name.revision, "identity-probe", name.parent_profile)
+        for row in ((forged.identity, *key), (name.identity, *key), (name.identity, *other_key)):
             with pytest.raises(sqlite3.IntegrityError, match="parent bindings are append-only: one is already held"):
-                raw.execute(f"{verb} INTO parent_bindings VALUES (?, ?, ?, ?, ?, ?)", (identity, *key, payload))
+                raw.execute(f"{verb} INTO parent_bindings VALUES (?, ?, ?, ?, ?, ?)", (*row, payload))
     assert raw.execute("SELECT * FROM parent_bindings ORDER BY identity").fetchall() == held
     raw.close()
     assert bind(store, entities, owner, 1, "natal") == binding
@@ -232,6 +233,68 @@ def test_no_base_is_replaced_by_raw_sql(issued, verb):
     assert store._base_payload(base.identity) == payload and lineage(store, entities, base.identity).base == base.identity
     assert issue(store, entities, binding.identity, 30, VARSHAPHAL_TAJIKA) == base
     assert issue(store, entities, binding.identity, 31, VARSHAPHAL_TAJIKA).completed_years == 31
+
+
+@pytest.mark.parametrize("verb", ["INSERT OR REPLACE", "REPLACE"])
+@pytest.mark.parametrize("alias", ["rowid", "oid", "_rowid_"])
+def test_no_record_is_replaced_through_an_implicit_rowid(issued, verb, alias):
+    """ADR-0150 s11 (H1 residual): both tables are WITHOUT ROWID, so no rowid alias is a third conflict key."""
+
+    entities, store, _owner, binding, base = issued
+    fresh = bind(store, entities, entities.persist(person(chart("2021-01-29T05:40:00"))), 1, "natal")
+    raw = _raw(store)
+    held = {table: raw.execute(f"SELECT * FROM {table} ORDER BY identity").fetchall()
+            for table in ("parent_bindings", "annual_bases")}
+    attempts = (("parent_bindings", "identity, entity_id, revision, chart_label, parent_profile, payload",
+                 ("b" * 64, fresh.entity, fresh.revision, "rowid-probe", fresh.parent_profile, "x")),
+                ("annual_bases", "identity, binding, completed_years, payload", ("c" * 64, binding.identity, 31, "x")))
+    for table, columns, values in attempts:
+        with pytest.raises(sqlite3.OperationalError, match=f"no such column: {alias}"):
+            raw.execute(f"SELECT {alias} FROM {table}")
+        with pytest.raises(sqlite3.OperationalError, match=f"has no column named {alias}"):
+            raw.execute(f"{verb} INTO {table} ({alias}, {columns}) VALUES (1, {', '.join('?' * len(values))})", values)
+        assert raw.execute(f"SELECT * FROM {table} ORDER BY identity").fetchall() == held[table]
+    raw.close()
+    assert issue(store, entities, binding.identity, 30, VARSHAPHAL_TAJIKA) == base
+    assert bind(store, entities, entities.persist(person(chart("2021-01-30T05:40:00"))), 1, "natal").revision == 1
+
+
+_ROWID_TABLES = (
+    "CREATE TABLE parent_bindings (identity TEXT PRIMARY KEY CHECK (length(identity) = 64), entity_id TEXT NOT NULL, "
+    "revision INTEGER NOT NULL CHECK (revision >= 1), chart_label TEXT NOT NULL, parent_profile TEXT NOT NULL, "
+    "payload TEXT NOT NULL, UNIQUE (entity_id, revision, chart_label, parent_profile));"
+    "CREATE TABLE annual_bases (identity TEXT PRIMARY KEY CHECK (length(identity) = 64), binding TEXT NOT NULL REFERENCES "
+    "parent_bindings (identity), completed_years INTEGER NOT NULL, payload TEXT NOT NULL, UNIQUE (binding, completed_years));")
+
+
+@pytest.mark.parametrize("schema", [_ROWID_TABLES, ";".join(record_store._SCHEMA[:2]) + ";",
+                                    ";".join(record_store._SCHEMA[:-1]) + ";"])
+def test_a_store_with_another_schema_is_refused_unchanged(tmp_path, schema):
+    """ADR-0150 s11: an earlier rowid store, or one missing triggers, is refused before anything is written."""
+
+    path = tmp_path / "old.sqlite"
+    raw = sqlite3.connect(str(path), isolation_level=None)
+    raw.executescript(schema)
+    raw.execute("INSERT INTO parent_bindings VALUES (?, 'held', 1, 'natal', 'parashari_lahiri', 'held')", ("a" * 64,))
+    raw.close()
+    before = path.read_bytes()
+    with pytest.raises(VarshaRecordError, match="does not hold exactly the ace-varshaphal-store-v2 schema"):
+        VarshaphalStore(path)
+    assert path.read_bytes() == before
+
+
+def test_an_empty_file_gets_the_schema_and_a_store_reopens(issued, tmp_path):
+    entities, store, owner, binding, base = issued
+    empty = tmp_path / "empty.sqlite"
+    empty.touch()
+    VarshaphalStore(empty).close()
+    reader = sqlite3.connect(str(empty))
+    assert dict(reader.execute("SELECT name, sql FROM sqlite_master WHERE type IN ('table', 'trigger')").fetchall()) == \
+        record_store._EXPECTED
+    reader.close()
+    with VarshaphalStore(store.path) as again:
+        assert bind(again, entities, owner, 1, "natal") == binding
+        assert issue(again, entities, binding.identity, 30, VARSHAPHAL_TAJIKA) == base
 
 
 @pytest.mark.parametrize("changes, field", [({"half_width_seconds": 0.5}, "half_width_seconds"),

@@ -4,8 +4,12 @@ One SQLite database, apart from H0's. A parent binding is unique per H0 referenc
 binding and year, by database constraints that do not depend on any record's own hash. Triggers refuse every UPDATE and
 DELETE, and every INSERT that meets a held identity or natural key, so even direct SQL cannot rewrite a record: INSERT OR
 REPLACE and REPLACE are refused before SQLite's conflict resolution would delete the held row, whatever the connection's
-recursive_triggers setting (ADR-0150 s10). A row whose payload does not hash to its identity is refused on every
-read. Records are written and read only through engine.varshaphal.record, which re-derives each from its sources.
+recursive_triggers setting (ADR-0150 s10). Both tables are WITHOUT ROWID, so no implicit rowid (or its aliases oid and
+_rowid_) exists as a third conflict key (ADR-0150 s11). A store is opened only when its tables and triggers are exactly this
+schema, or when it has none and the schema is created in one transaction. Any other store, an earlier rowid schema included,
+is refused before anything in it is written, and nothing is migrated. A row whose payload does not hash to its identity is
+refused on every read. Records are written and read only through engine.varshaphal.record, which re-derives each from its
+sources.
 """
 
 from __future__ import annotations
@@ -14,10 +18,11 @@ import hashlib
 import sqlite3
 from pathlib import Path
 
-SCHEMA_VERSION = "ace-varshaphal-store-v1"
+SCHEMA_VERSION = "ace-varshaphal-store-v2"
 
-_SCHEMA = """
-CREATE TABLE IF NOT EXISTS parent_bindings (
+#: The schema, statement by statement, in the form SQLite records in sqlite_master (no IF NOT EXISTS, no semicolon).
+_SCHEMA = (
+    """CREATE TABLE parent_bindings (
     identity TEXT PRIMARY KEY CHECK (length(identity) = 64),
     entity_id TEXT NOT NULL,
     revision INTEGER NOT NULL CHECK (revision >= 1),
@@ -25,33 +30,35 @@ CREATE TABLE IF NOT EXISTS parent_bindings (
     parent_profile TEXT NOT NULL,
     payload TEXT NOT NULL,
     UNIQUE (entity_id, revision, chart_label, parent_profile)
-);
-CREATE TABLE IF NOT EXISTS annual_bases (
+) WITHOUT ROWID""",
+    """CREATE TABLE annual_bases (
     identity TEXT PRIMARY KEY CHECK (length(identity) = 64),
     binding TEXT NOT NULL REFERENCES parent_bindings (identity),
     completed_years INTEGER NOT NULL,
     payload TEXT NOT NULL,
     UNIQUE (binding, completed_years)
-);
-CREATE TRIGGER IF NOT EXISTS bindings_no_replace BEFORE INSERT ON parent_bindings
+) WITHOUT ROWID""",
+    """CREATE TRIGGER bindings_no_replace BEFORE INSERT ON parent_bindings
     WHEN EXISTS (SELECT 1 FROM parent_bindings WHERE identity = NEW.identity OR (entity_id = NEW.entity_id AND
                  revision = NEW.revision AND chart_label = NEW.chart_label AND parent_profile = NEW.parent_profile))
     BEGIN SELECT RAISE(ABORT, 'parent bindings are append-only: one is already held under this identity or H0 reference');
-    END;
-CREATE TRIGGER IF NOT EXISTS bases_no_replace BEFORE INSERT ON annual_bases
+    END""",
+    """CREATE TRIGGER bases_no_replace BEFORE INSERT ON annual_bases
     WHEN EXISTS (SELECT 1 FROM annual_bases WHERE identity = NEW.identity OR (binding = NEW.binding AND
                  completed_years = NEW.completed_years))
     BEGIN SELECT RAISE(ABORT, 'annual base records are append-only: one is already held under this identity or year');
-    END;
-CREATE TRIGGER IF NOT EXISTS bindings_no_update BEFORE UPDATE ON parent_bindings
-    BEGIN SELECT RAISE(ABORT, 'parent bindings are append-only'); END;
-CREATE TRIGGER IF NOT EXISTS bindings_no_delete BEFORE DELETE ON parent_bindings
-    BEGIN SELECT RAISE(ABORT, 'parent bindings are append-only'); END;
-CREATE TRIGGER IF NOT EXISTS bases_no_update BEFORE UPDATE ON annual_bases
-    BEGIN SELECT RAISE(ABORT, 'annual base records are append-only'); END;
-CREATE TRIGGER IF NOT EXISTS bases_no_delete BEFORE DELETE ON annual_bases
-    BEGIN SELECT RAISE(ABORT, 'annual base records are append-only'); END;
-"""
+    END""",
+    """CREATE TRIGGER bindings_no_update BEFORE UPDATE ON parent_bindings
+    BEGIN SELECT RAISE(ABORT, 'parent bindings are append-only'); END""",
+    """CREATE TRIGGER bindings_no_delete BEFORE DELETE ON parent_bindings
+    BEGIN SELECT RAISE(ABORT, 'parent bindings are append-only'); END""",
+    """CREATE TRIGGER bases_no_update BEFORE UPDATE ON annual_bases
+    BEGIN SELECT RAISE(ABORT, 'annual base records are append-only'); END""",
+    """CREATE TRIGGER bases_no_delete BEFORE DELETE ON annual_bases
+    BEGIN SELECT RAISE(ABORT, 'annual base records are append-only'); END""",
+)
+_TABLES = ("parent_bindings", "annual_bases")
+_EXPECTED = {statement.split()[2]: statement for statement in _SCHEMA}
 
 
 class VarshaRecordError(ValueError):
@@ -68,8 +75,32 @@ class VarshaphalStore:
     def __init__(self, path: Path | str):
         self.path = Path(path)
         self._db = sqlite3.connect(str(self.path), isolation_level=None, timeout=10.0)
-        self._db.execute("PRAGMA foreign_keys = ON")
-        self._db.executescript(_SCHEMA)
+        try:
+            self._db.execute("PRAGMA foreign_keys = ON")
+            self._open_schema()
+        except BaseException:
+            self._db.close()
+            raise
+
+    def _open_schema(self) -> None:
+        """Create the schema in an empty store, accept it exactly, or refuse the store without writing to it."""
+
+        self._db.execute("BEGIN IMMEDIATE")
+        try:
+            present = dict(self._db.execute(
+                "SELECT name, sql FROM sqlite_master WHERE type IN ('table', 'trigger') AND tbl_name IN (?, ?)",
+                _TABLES).fetchall())
+            if not present:
+                for statement in _SCHEMA:
+                    self._db.execute(statement)
+            elif present != _EXPECTED:
+                raise VarshaRecordError(
+                    f"the store does not hold exactly the {SCHEMA_VERSION} schema (an earlier rowid schema, or an altered "
+                    "one): it is refused, and nothing in it is changed or migrated")
+        except BaseException:
+            self._db.execute("ROLLBACK")
+            raise
+        self._db.execute("COMMIT")
 
     def close(self) -> None:
         self._db.close()
