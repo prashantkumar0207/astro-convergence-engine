@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | PROPOSED - index of decision papers. Papers present options; they decide nothing. |
-| Version | 4.27.0 |
+| Version | 4.28.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-03 (DP-044 allocated: VARSHAPHAL entry readiness) |
+| Last updated | 2026-12-04 (DP-045 allocated: VARSHAPHAL specification) |
 | Review cadence | TBD |
 
 # Decision Papers
@@ -76,11 +76,13 @@ register uses for ADR-0015 through ADR-0017.
 | DP-042 | **`Q-E`: which certification artifacts does `ADR-0101` s2/s3 bind?** Forensic evidence brief for CEO adjudication of `DP-041`'s `Q-E` only, from a fresh source-level reading at `c47faa9c`. Separates the measured corpus (26), `check_capability_state.py`'s live enforcement universe (22, its single use being exclusion from that gate's live *sources*), and the `ADR-0101` normative obligation universe, which **no instrument states**. Establishes that all 22 non-frozen artifacts have a CI-run certifier while all 4 frozen artifacts have none, and that the frozen four are also exactly the four with no `scope` and the four named in `ADR-0094` s4. **Preserves an intra-`ADR-0101` contradiction rather than reconciling it:** L9145 and L9162/L9259 point at 26 while L9189 and L9216, equally ratified, frame the work over 22. Corrects additively, without editing `DP-041`, that paper's claim that three frozen files are backed by no `ADR`. Records four candidate readings and the exact CEO decision required, and finds `Q-E` **cannot** be resolved without owner-level interpretation or amendment. **Selects none of 26 / 22 / mixed.** | OPEN |
 | DP-043 | **CONVERGENCE architecture decisions and certification plan.** Options and a labelled recommendation for the `docs/EVIDENCE_INDEPENDENCE_DESIGN.md` s11 decisions, the gaps the WP-K1 evidence exposes (factor granularity, profile-less chart nodes, cross-system relation, claim alignment), H8's open questions and ratification, the CONVERGENCE architecture, fixed exit criteria and certification gates (`ADR-0141`). Decides nothing. | CONVERGENCE entry (Q8 matrix s8) | OPEN, allocated before drafting |
 | DP-044 | **VARSHAPHAL entry readiness and solar-return certification.** Current capability and nonclaims of the solar return, a minimal `SOLAR_RETURN_V1` certification proposal with external references, the Q8 matrix s9 requirement map with pending classical-source and variant decisions, and the owner decisions needed for the first package (CEO directive, PR #77 comment `7381182414`). Decides nothing. | `SOLAR_RETURN_V1` authorization, then VARSHAPHAL entry (Q8 matrix s9) | O1 to O6 ratified by `ADR-0148`; Q8 satisfaction remains conditional |
+| DP-045 | **VARSHAPHAL architecture and specification at H1 to H8 depth.** The annual chart's domain, inputs, outputs and conventions on the certified `SOLAR_RETURN_V1`; Varsha Lagna, Muntha, Varshesh, school-isolated Tajika aspects, Sahams and Mudda dasha with source variants; the H0 parent binding and derived evidence graph; gates, holdouts and the Dasha Roadmap s4 disposition; witnesses and open owner choices (owner authorization, PR #78 comment `7401640849`, `ADR-0149`). Decides nothing. | VARSHAPHAL entry (Q8 matrix s9) | PROPOSED; allocated before drafting |
 
 ## Change history
 
 | Version | Date | Change |
 |---|---|---|
+| 4.28.0 | 2026-12-04 | Allocated `DP-045` (VARSHAPHAL architecture and specification), per ADR-0040: registered and committed before the paper (`ADR-0149`). |
 | 4.27.0 | 2026-12-03 | `DP-044` O1 to O6 recorded in `ADR-0148`. |
 | 4.26.0 | 2026-12-03 | Allocated `DP-044` (VARSHAPHAL entry readiness and solar-return certification), per ADR-0040: registered and committed before the paper. |
 | 4.25.0 | 2026-12-01 | Allocated `DP-043` (CONVERGENCE architecture decisions and certification plan) before drafting, per ADR-0040. |
