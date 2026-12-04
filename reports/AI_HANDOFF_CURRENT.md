@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | INDEX ONLY - navigation aid, not evidence. See "What this file is" below. |
-| Version | 10.2.0 |
+| Version | 10.3.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-04 (`ADR-0150`: VARSHAPHAL entered; P1 `VARSHA_RECORD_V1` implemented and certified, pending the CEO's checkpoint.) |
+| Last updated | 2026-12-05 (`ADR-0150` s10: CEO HOLD H1 and M18 resolved; P1 pending the CEO's delta checkpoint.) |
 | Review cadence | Regenerate at the start of a session if stale; not load-bearing if it isn't. |
 
 # AI handoff: current state index
@@ -69,6 +69,26 @@ python scripts/check_adr_numbering.py             # highest issued ADR number
 - `CLAUDE.md` and `.claude/rules/*.md` - operating rules for an AI collaborator in this repository.
 
 ## Task handoff log (Claude -> ChatGPT, most recent first)
+
+### 2026-12-05 - P1 delta: CEO HOLD H1 and M18 (`ADR-0150` s10; comment `7419816595`)
+
+- **H1 reproduced first** on `b089ee1`, with issued records on a raw connection (`recursive_triggers` OFF, `foreign_keys` ON). `INSERT OR
+  REPLACE` and `REPLACE` were admitted in 8 of 10 cases, and each removed or rewrote the held row. The other 2 were refused only by the
+  foreign key.
+- **Fix (`2983925`):** schema-level `BEFORE INSERT` guards on both tables refuse any insert that meets a held identity or natural key. Reissue
+  and new inserts are unchanged, and the `UNIQUE` and primary-key constraints are kept.
+- **Controls:**
+  - R1: 12 binding replacements and 2 constraint checks with the guard dropped;
+  - R6: 6 base replacements and 2 constraint checks;
+  - after each: rows byte-identical, reads and reissue byte-identical, and a new reference or year accepted.
+- **M18:** the year controls run `issue()` with tripwires on every downstream call and assert the module's exact refusal. 8 new tests assert
+  the same way.
+- **Further commits:** ordering `ce1a93b`; evidence `803a53e`, in which only `VARSHA_RECORD_V1` changes (R1 46 to 59, R6 10 to 18; R2 to R5,
+  R7 and R8 byte-identical).
+- **Mutation:** 56 of 56. M55 and M56 (the guards removed) fail R1 and R6 respectively as an admitted `INSERT OR REPLACE`. M18 fails the
+  contract assertion, not a crash.
+- **Regression:** pytest 2,646 passed, 0 skipped; all 27 certifiers pass; drift passes. CI `47395787226`, 4/4.
+- **Not done:** merge, P2 to P6, real data, genuine claims, prediction, confidence, scratch deletion. No Codex task.
 
 ### 2026-12-04 - VARSHAPHAL entered; P1 VARSHA_RECORD_V1 implemented and certified (`ADR-0150`; owner comment `7411815250`)
 
