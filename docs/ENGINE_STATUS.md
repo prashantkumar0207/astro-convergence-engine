@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | CURRENT - regenerate on every certified change. Reconciled against live repository evidence 2026-09-05 per `ADR-0093`. Section 6's machine-readable capability block is now mechanically enforced against live sources by `scripts/check_capability_state.py` (`ADR-0094`); **the prose in sections 1-5 is not machine-checked and remains a manual discipline.** |
-| Version | 3.5.0 |
+| Version | 3.5.1 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-03 (`SOLAR_RETURN_V1` added as certified support, not a production analytical input (`ADR-0148`), effective only on the CEO's PASS, the owner's ratification and the merge.) |
+| Last updated | 2026-12-04 (`SOLAR_RETURN_V1` certified support ratified by the owner (`ADR-0148` s13); effective on the PR #78 merge.) |
 | Review cadence | TBD (see docs/OPEN_QUESTIONS.md Q1) |
 
 # Consolidated engine status
@@ -43,7 +43,7 @@ FOUNDATION capabilities are certified: rise and set with declared conventions (`
 
 **House lordship and whole-sign placement are certified support, not a production analytical input (`PARASHARI_HOUSE_LORD_V1`, `ADR-0133` D5, PROPOSED, `engine/parashari/house_lord.py`).** For a D1 chart under `parashari_lahiri` it gives each house's sign, its classical lord and the lord's sign and house, and each graha's sign and house, checked against an independent validator and PyJHora's house-owner table. Only INTERPRETATION's synthetic condition evaluation reads it, and it makes no interpretive claim.
 
-**The sidereal solar return is certified support, not a production analytical input (`SOLAR_RETURN_V1`, `ADR-0148`, pending the owner's ratification, `engine/transits/solar_return.py`).** For a verified `parashari_lahiri` natal snapshot it gives the return after 1 to 120 completed years, 1900 to 2100, with the interval the stated birth-time half-width allows, checked against an independent finder, the Indian Astronomical Ephemeris 2027 and Meeus (VSOP87). It is not the legacy `returns()`, whose scope overclaim stays open, and it is no part of a Varshaphal chart.
+**The sidereal solar return is certified support, not a production analytical input (`SOLAR_RETURN_V1`, `ADR-0148`, ratified in s13, `engine/transits/solar_return.py`).** For a verified `parashari_lahiri` natal parent it gives the return after 1 to 120 completed years, 1900 to 2100, with the interval the stated birth-time half-width allows, checked against an independent finder, the Indian Astronomical Ephemeris 2027 and Meeus (VSOP87). It is not the legacy `returns()`, whose scope overclaim stays open, and it is no part of a Varshaphal chart.
 
 Sign conventions are explicit and enforced (`engine/astrology/sign.py` and `sign_conventions.py`). See the open-items section for what this did and deliberately did not change.
 
@@ -147,6 +147,7 @@ gates its capability and cites an ACCEPTED decision entry.
 
 | Version | Date | Change |
 |---|---|---|
+| 3.5.1 | 2026-12-04 | Section 2: `SOLAR_RETURN_V1` ratified (`ADR-0148` s13). No list or count changes. |
 | 3.5.0 | 2026-12-03 | Section 6: `SOLAR_RETURN_V1` joins `certified_support_not_declared` (`ADR-0148` s8): the sidereal solar return, not a production analytical input. Counts 25/23 -> 26/24. Section 2 gains one paragraph. **Effective only on the CEO's PASS, the owner's ratification and the merge.** |
 | 3.4.0 | 2026-11-26 | Section 6: `PARASHARI_HOUSE_LORD_V1` joins `certified_support_not_declared`. It certifies house lordship and whole-sign placement for INTERPRETATION's synthetic condition evaluation (`ADR-0133` D5) and is not a production analytical input. Counts 24/22 -> 25/23 for its certifier and validator. Section 2 gains one paragraph saying so. **Proposed with WP-I1 (`ADR-0133`, PROPOSED); it takes effect only on that PR's approval and merge.** |
 | 3.3.0 | 2026-11-09 | Section 6 gains `certified_evidence_structure_not_calculation`: `EVIDENCE_FOUNDATIONS_V1` is structural certification of the EVIDENCE foundations (H0 and H1). It is not astrological-calculation certification, not a production analytical input, and in no declaring or support list (`ADR-0115` s4). Certifier count 23 -> 24. **Proposed with WP-E2; it takes effect only on that PR's approval and merge.** |

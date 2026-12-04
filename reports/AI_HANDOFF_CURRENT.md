@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | INDEX ONLY - navigation aid, not evidence. See "What this file is" below. |
-| Version | 9.98.0 |
+| Version | 9.99.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-04 (`ADR-0148` s12: the place-bound parent implemented.) |
+| Last updated | 2026-12-04 (`ADR-0148` s13: SOLAR_RETURN_V1 ratified; O6 satisfied.) |
 | Review cadence | Regenerate at the start of a session if stale; not load-bearing if it isn't. |
 
 # AI handoff: current state index
@@ -68,6 +68,15 @@ python scripts/check_adr_numbering.py             # highest issued ADR number
 - `CLAUDE.md` and `.claude/rules/*.md` - operating rules for an AI collaborator in this repository.
 
 ## Task handoff log (Claude -> ChatGPT, most recent first)
+
+### 2026-12-04 - SOLAR_RETURN_V1 ratified; PR #78 merge authorized (`ADR-0148` s13; owner comment `7400556196`)
+
+- **CEO PASS** at `fd0c03b3c71eabc70909da247fb19daec6d87fd7` (comment `7400506042`); **owner ratification** at the same head.
+- **O6:** the solar-return prerequisite of Q8 s9 is satisfied. VARSHAPHAL is not entered; its specification is pending.
+- **Certificate:** unchanged. Its "pending" place-binding nonclaim is resolved by s13, not by an edit.
+- **Records only:** decision log, state, this file, and `docs/ENGINE_STATUS.md` prose. The capability block is unchanged.
+- **Merge and post-merge CI:** read live from Git and reported in the closure packet; no further pointer PR.
+- **Open:** `DP-040`, the legacy `returns()` overclaim, the later H0 parent link.
 
 ### 2026-12-04 - NatalParent implemented (`ADR-0148` s11, s12; owner comment `7391204618`)
 
