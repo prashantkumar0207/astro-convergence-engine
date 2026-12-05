@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | **ACCEPTED (`ADR-0062`) - canonical, machine-checkable current-state record.** Regenerate/refresh on every meaningful implementation task, same discipline as `reports/AI_HANDOFF_CURRENT.md`. |
-| Version | 8.6.0 |
+| Version | 8.7.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-05 (**`ADR-0150` s13: `VARSHA_RECORD_V1` ratified as certified support (owner decision); no merge; the next package awaits the owner's decision.**) |
+| Last updated | 2026-12-06 (**`ADR-0152`: forensic remediation bundle executed on `forensic-remediation-2026-12-05`; draft PR and consolidated CEO checkpoint; no merge.**) |
 | Review cadence | Refresh at the start of a session if stale; not load-bearing if it isn't. |
 
 # ACE execution state
@@ -42,23 +42,23 @@ independently is in these fields plus the pointers they name.
 
 | Field | Value |
 |---|---|
-| `CURRENT_PHASE` | **VARSHAPHAL entered** (`ADR-0150` s1, owner decision, PR #79 comment `7411815250`). CONVERGENCE V1 exited (`ADR-0147`); INTERPRETATION exited (`ADR-0138`). |
-| `CURRENT_MILESTONE` | P1 `VARSHA_RECORD_V1` **ratified certified support** (`ADR-0150` s13), on the CEO's PASS at `e9b7b17`, on `varshaphal-specification` (draft PR #79, not merged). Q8 s9's exit is not met; P2 to P6 are not authorized. |
-| `CURRENT_AUTHORIZED_TASK` | None beyond recording the ratification (`ADR-0150` s13). Not authorized: merge, P2 to P6, D7 to D15, D19, D20, evidence admission, real data, genuine claims, prediction, confidence, roadmap change, acquisition or contact, scratch deletion. |
-| `TASK_OWNER` | USER (the next VARSHAPHAL package, and whether PR #79 is merged). |
-| `STATUS` | Two certified analytical systems (Parashari; KP, `ADR-0139`). Certified support, not declared: `PARASHARI_HOUSE_LORD_V1`, `SOLAR_RETURN_V1`, `SUPPORT_PATHS_V1`, and `VARSHA_RECORD_V1` (ratified, `ADR-0150` s13; effective on the PR #79 merge, not authorized). |
-| `LAST_COMPLETED_ACTION` | `ADR-0150` s13: the CEO's PASS at `e9b7b17` and the owner's ratification of `VARSHA_RECORD_V1` recorded; mutation-source provenance reconciled (`5a4501f` is the tree of commit `a83b6de`; no code changed from `a83b6de` to `e9b7b17`). Records only. |
-| `LAST_COMMIT` (main) | `9ab7a52782d6599a4d845063aeb11af1d14d9295` (PR #78 merge). Unchanged. |
-| `LAST_COMMIT` (convergence-architecture) | `20dfa6be375da827e4f16a1317c85649a07f0e98`, merged; the branch is kept. `varshaphal-specification` (PR #79, draft) holds `DP-045`, `ADR-0150` and P1; live Git gives its tip. |
-| `LAST_CI_RUN` | `47483102100` at `e9b7b17` (the CEO-passed head): success on all four jobs. Evidence run `47481390516` at `3ab22a6`, 4/4. Later runs on PR #79 are read live (`gh run list`). |
-| `LAST_CEO_DECISION` | PASS on P1 `VARSHA_RECORD_V1` at `e9b7b17` (relayed by the owner; not posted on PR #79 at the time of writing). Before: HOLD at `a4e0863` on exact-schema admission; before that, HOLDs at `72d2a44` (comment `7421546404`) and `b089ee1` (comment `7419816595`). |
-| `NEXT_AUTHORIZED_ACTION` | None until the owner decides the next package. Claude's proposal: P2 `TAJIKA_DIGNITY_V1` (handoff, 2026-12-05). |
-| `WAITING_FOR` | USER: the next VARSHAPHAL package and its decisions, and whether PR #79 is merged. |
+| `CURRENT_PHASE` | **VARSHAPHAL entered** (`ADR-0150` s1). A forensic remediation bundle (`ADR-0152`, owner decision) is executed alongside it; no phase change. CONVERGENCE V1 exited (`ADR-0147`); INTERPRETATION exited (`ADR-0138`). |
+| `CURRENT_MILESTONE` | `ADR-0152` forensic remediation (F11, D1 to D7) implemented and certified locally on `forensic-remediation-2026-12-05` (draft remediation PR to `main`; number and head in live GitHub), awaiting the CEO's one consolidated certification checkpoint on PR #80. `VARSHA_RECORD_V1` is certified support, effective with the PR #79 merge (`dea7ea5`). |
+| `CURRENT_AUTHORIZED_TASK` | `ADR-0152` (PR #80 comments `7437908101` and `7437928539`): implement, certify, commit, push the remediation branch, open the draft PR and post one consolidated checkpoint. Not authorized: merge, force-push, scratch deletion, real data, protected-holdout exposure, prediction or confidence, a new Codex assignment, P2 implementation; O1 to O3 stay pending. |
+| `TASK_OWNER` | CHATGPT (the consolidated certification checkpoint), then USER (any merge). |
+| `STATUS` | Two certified analytical systems (Parashari; KP, `ADR-0139`). Certified support, not declared: `PARASHARI_HOUSE_LORD_V1`, `SOLAR_RETURN_V1`, `SUPPORT_PATHS_V1`, `VARSHA_RECORD_V1`. On the remediation branch only (not merged): `TRANSIT_V1` gates F to H and the three overclaims disposed; `TRIKALAM_V1` local-day contract; `EVIDENCE_FOUNDATIONS_V1` H2 exposure rule; Tier-0 fractional-second carry; KP judgment guard and sign-boundary fields. No certification PASS has been issued for the bundle. |
+| `LAST_COMPLETED_ACTION` | `ADR-0152` s3: the bundle executed against criteria frozen at `79369da`; all 27 CI certifiers PASS in WSL; 33 required named mutations killed, 1 equivalent recorded; governance and coverage gates PASS; records reconciled (`REMEDIATION_RECORD.md` 2.0.0). |
+| `LAST_COMMIT` (main) | `dea7ea53f265b44fe9cd89b564354526c7517a39` (PR #79 merge; re-verified with `git ls-remote` for `ADR-0152`). |
+| `LAST_COMMIT` (branches) | `forensic-remediation-2026-12-05`: the `ADR-0152` remediation branch (live Git gives its tip). P2 `tajika-dignity-v1` (PR #80, draft) is `7607e3f3916cdf9251b49195ee9ab2d18146bffe`, untouched; it holds its own `ADR-0151` records, so whichever of the two PRs merges second reconciles this file and the handoff. |
+| `LAST_CI_RUN` | For the remediation head: in the PR #80 checkpoint comment and live `gh run list --branch forensic-remediation-2026-12-05`. Before: `47483102100` at `e9b7b17`, 4/4. |
+| `LAST_CEO_DECISION` | Disposition of checkpoint `7437868297` (PR #80 comment `7437908101`: F11, D1 to D7), ratified by the owner (comment `7437928539`) and recorded as `ADR-0152`. Before: PASS on P1 `VARSHA_RECORD_V1` at `e9b7b17`. |
+| `NEXT_AUTHORIZED_ACTION` | Post the consolidated certification checkpoint on PR #80 once CI on the draft remediation PR completes. Nothing after it is authorized. |
+| `WAITING_FOR` | CHATGPT: PASS, HOLD or FAIL on the consolidated checkpoint. USER: any merge, and O1 to O3. |
 | `BLOCKER` | None. |
-| `CEO_APPROVAL_REQUIRED` | None now. The next package's design ADR gets a CEO checkpoint at its certificate. |
-| `CLAUDE_ACTION_REQUIRED` | None. |
-| `CHATGPT_ACTION_REQUIRED` | Optional: review Claude's next-package proposal before the owner decides. |
-| `USER_ACTION_REQUIRED` | Decide the next package (proposed: P2, with D9 and D19, and the second-transcription route) and whether to authorize the PR #79 merge. Q8 s9 exit sufficiency stays a separate decision. |
+| `CEO_APPROVAL_REQUIRED` | The consolidated `ADR-0152` certification checkpoint (including the disclosed S5 gate correction and post-freeze test corrections). |
+| `CLAUDE_ACTION_REQUIRED` | Watch CI on the draft remediation PR and post the checkpoint; then act only on the CEO's direction. |
+| `CHATGPT_ACTION_REQUIRED` | Audit the remediation PR against `ADR-0152`, `EXIT_CRITERIA.md` v2.0.0 and `REMEDIATION_RECORD.md` v2.0.0. |
+| `USER_ACTION_REQUIRED` | None until the CEO's checkpoint decision; then any merge decision and O1 to O3. |
 | `HANDOFF_REQUIRED` | None beyond this file and the latest entry in `reports/AI_HANDOFF_CURRENT.md`. |
 ## How to independently verify every field above
 
@@ -83,6 +83,7 @@ exactly as `reports/AI_HANDOFF_CURRENT.md` already requires of itself.
 | 8.4.0 | 2026-12-05 | **`ADR-0150` s11: the H1 residual (implicit rowid) closed.** Current-status fields reconciled. |
 | 8.5.0 | 2026-12-05 | **`ADR-0150` s12: exact-schema admission (the indexes) closed.** Current-status fields reconciled. |
 | 8.6.0 | 2026-12-05 | **`ADR-0150` s13: `VARSHA_RECORD_V1` ratified (owner decision); mutation-source provenance reconciled.** Current-status fields reconciled. |
+| 8.7.0 | 2026-12-06 | **`ADR-0152`: forensic remediation bundle (F11, D1 to D7) executed; `main` is `dea7ea5` (PR #79 merged).** Current-status fields reconciled, including the stale `main` and PR #79 fields. |
 | 8.1.0 | 2026-12-04 | **`DP-045` 1.1.0: CEO HOLD H1 to H3.** Current-status fields reconciled. |
 | 8.0.0 | 2026-12-04 | **`ADR-0149`, `DP-045`: the VARSHAPHAL specification.** Current-status fields reconciled. |
 | 7.99.0 | 2026-12-04 | **`ADR-0148` s13: SOLAR_RETURN_V1 ratified.** Current-status fields reconciled. |

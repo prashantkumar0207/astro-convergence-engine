@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | IMPLEMENTED AND CERTIFIED - decision entry ADR-0006 PROPOSED pending owner ratification (Q1) |
-| Version | 1.0.0 |
+| Version | 1.1.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-08-09 |
+| Last updated | 2026-12-05 (`ADR-0152` D2: additive sign-boundary proximity fields) |
 | Review cadence | TBD (see docs/OPEN_QUESTIONS.md Q1) |
 
 # KP lordship chain layer specification
@@ -40,7 +40,7 @@ New package engine/kp/, isolated per the school-separation rule:
 
 engine/kp/tables.py: frozen data tables (lord order, Vimshottari years, KP sign lords) with classical citations. Constructor-style validation at import: years sum to 120, table lengths exact.
 engine/kp/intervals.py: the exact-rational interval walk and boundary generator, migrated with identical mathematics from legacy/kp.py, including the Decimal(str(x)) float conversion rule, documented as the KP layer's numeric contract.
-engine/kp/chain.py: kp_chain(longitude) returning a typed KpChain model (sign, SL, nakshatra index and name, NL, SB, SS, nearest_boundary_arcsec).
+engine/kp/chain.py: kp_chain(longitude) returning a typed KpChain model (sign, SL, nakshatra index and name, NL, SB, SS, nearest_boundary_arcsec). Under `ADR-0152` D2, nearest_boundary_arcsec keeps its certified legacy value and covers the star, sub and sub-sub boundaries only (it never included the sign boundary; H-07); the additive fields sign_boundary_arcsec (distance to the nearer sign boundary) and nearest_any_boundary_arcsec (the minimum of the two) cover the sign boundary. Lordships are unchanged.
 engine/kp/chart.py: kp_chart(birth_data) which requests an AstronomySnapshot EXPLICITLY under KP_KRISHNAMURTI (never the default profile, per the lock's methodology-isolation rule), asserts node_policy is mean, attaches the chain to every planet, cusp, and the ascendant, and carries the snapshot Provenance through to the output.
 engine/models/kp_chain.py and engine/models/kp_chart.py: typed models. KP output uses KP terminology only; nothing is written into Parashari models.
 
@@ -96,3 +96,4 @@ Published via owner bundle relay: origin/kp-chain-v1 pushed, main fast-forwarded
 | Version | Date | Change |
 |---|---|---|
 | 1.0.0 | 2026-08-09 | Lifted into docs/ from the out-of-repository plan document(s): KP_MIGRATION_PLAN.md. Content preserved; header, provenance note and change history added per docs/DOCUMENTATION_STANDARD.md s2. |
+| 1.1.0 | 2026-12-05 | `ADR-0152` D2 (owner decision): the legacy `nearest_boundary_arcsec` scope stated accurately (star, sub and sub-sub only); additive `sign_boundary_arcsec` and `nearest_any_boundary_arcsec` recorded. No certified value changes. |

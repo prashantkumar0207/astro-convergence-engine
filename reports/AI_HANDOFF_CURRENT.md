@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | INDEX ONLY - navigation aid, not evidence. See "What this file is" below. |
-| Version | 10.6.0 |
+| Version | 10.7.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-05 (`ADR-0150` s13: `VARSHA_RECORD_V1` ratified; next-package proposal P2 for the owner's decision.) |
+| Last updated | 2026-12-06 (`ADR-0152`: forensic remediation bundle executed; draft remediation PR and the consolidated CEO checkpoint on PR #80; no merge.) |
 | Review cadence | Regenerate at the start of a session if stale; not load-bearing if it isn't. |
 
 # AI handoff: current state index
@@ -69,6 +69,35 @@ python scripts/check_adr_numbering.py             # highest issued ADR number
 - `CLAUDE.md` and `.claude/rules/*.md` - operating rules for an AI collaborator in this repository.
 
 ## Task handoff log (Claude -> ChatGPT, most recent first)
+
+### 2026-12-06 - `ADR-0152` forensic remediation bundle (F11, D1 to D7) executed; draft remediation PR; consolidated CEO checkpoint on PR #80
+
+- **Authority:** the CEO's disposition (PR #80 comment `7437908101`), ratified by the owner (comment `7437928539`), recorded as `ADR-0152` (`ADR-0151` stays reserved for P2).
+- **Re-verified:** `main` `dea7ea5` (PR #79 merged); P2 `7607e3f` untouched, sealed hashes unchanged; branch `forensic-remediation-2026-12-05` based on `dea7ea5`.
+- **Criteria first:** `EXIT_CRITERIA.md` v2.0.0 and its tests frozen at `79369da` before any code.
+- **Implemented:**
+  - F11: `judge_marriage` full-profile guard and the synthetic-fixture marker;
+  - D1: Tier-0 carry at 1,000,000 us;
+  - D2: KP `sign_boundary_arcsec` and `nearest_any_boundary_arcsec`;
+  - D3: `entered_division` and TRANSIT_V1 gate F;
+  - D4: TRIKALAM local-day contract with an explicit IANA zone, and Gate F against live PyJHora at the true offset;
+  - D5: H2 pre-selection exposure, L5 and disqualification;
+  - D6: `returns()` inherited, gates G and H, three overclaims closed;
+  - D7: exact crossing roots, SR gate F completeness, enumerated re-pins with historic lineage.
+- **Local evidence:**
+  - all 27 CI certifiers PASS (WSL);
+  - only TRANSIT_V1, TRIKALAM_V1, EVIDENCE_FOUNDATIONS_V1, SOLAR_RETURN_V1 and SIGN_CONVENTION_V1 change by decision;
+  - 33 required mutations killed, 1 equivalent recorded (`mutations_v2.json`);
+  - governance and coverage gates PASS;
+  - full pytest is in `REMEDIATION_RECORD.md` v2.0.0 s8;
+  - CI run IDs are in the PR #80 checkpoint.
+- **Disclosed for audit:**
+  - post-freeze test corrections (PEP 495 fold comparison; a no-op "P" row; three TRIKALAM tests);
+  - the `check_scope_coverage.py` S5 correction for a fully inherited capability (`ADR-0099` s5), with controls and M-S5;
+  - an extended mutation set.
+- **Records:** `docs/ACE_EXECUTION_STATE.md` 8.7.0 (stale `main` and PR #79 fields reconciled), `docs/ENGINE_STATUS.md` 3.6.2, `docs/KP_CHAIN_SPEC.md` 1.1.0, `docs/PROJECT_BACKLOG.md` (M-11 resolved).
+- **Not done:** no merge, force-push, scratch deletion, real data, protected-holdout exposure, prediction or confidence, Codex task or P2 work; O1 to O3 pending. **No certification PASS is claimed.**
+- **Next:** the CEO's PASS, HOLD or FAIL on the consolidated checkpoint; any merge is the owner's.
 
 ### 2026-12-05 - P1 `VARSHA_RECORD_V1` ratified (`ADR-0150` s13); next-package proposal
 
