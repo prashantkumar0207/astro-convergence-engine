@@ -3,10 +3,10 @@ Document status header - keep current on every edit.
 -->
 | Field | Value |
 |---|---|
-| Status | **OPEN: awaiting the CEO's independent second transcription**, which waits on access to W1's original pages (`ADR-0151` s3, s7). Claude's first transcription is sealed outside Git; only its SHA-256 is recorded here. |
-| Version | 0.2.0 |
+| Status | **RECONCILED, PRE-FREEZE** (`ADR-0151` s8). Both transcriptions agree in all 815 structured cells. The freeze waits on the owner's decision O1 and the CEO's approvals O2 and O3. Claude's first transcription stays sealed outside Git; only its SHA-256 is recorded here. |
+| Version | 0.3.0 |
 | Owner | Project Owner (`ADR-0051` D4); second transcriber: ChatGPT as CEO (`ADR-0151` s1) |
-| Last updated | 2026-12-05 (`ADR-0151` s7: rights clarified; public locators for W1 added) |
+| Last updated | 2026-12-05 (`ADR-0151` s8: second transcription received; reconciliation recorded) |
 | Review cadence | On the second transcription's arrival, at the reveal and reconciliation, and at the design freeze |
 
 # TAJIKA_DIGNITY_V1: source locators and second-transcription worksheet (P2)
@@ -99,14 +99,19 @@ The reconciliation reports which kind each disagreement or agreement falls in.
 
 | Field | Value |
 |---|---|
-| Transcriber | (CEO) |
-| Copy used | (hash, or edition and source) |
-| Date | |
-| Returned at | (PR comment id) |
+| Transcriber | ChatGPT as ACE CEO |
+| Copy used | The owner's library copy of W1. The CEO computed its SHA-256 independently: equal to s2 (6,020,289 bytes, 1,045 pages) |
+| Date | 2026-12-05 |
+| Returned at | PR #80 comment `7435933060`; its JSON block has SHA-256 `07e7bed50650a893ad64630fdef4a03f955a74c5051619c362a135c104b63657` |
 
 ## 8. Reconciliation record
 
-Filled at the reveal (s4, steps 3 and 4).
+Recorded in `ADR-0151` s8 (2026-12-05). The CEO's instruction (PR #80 comment `7436049343`) keeps Claude's sealed files outside Git until the owner decides O1. The sealed hashes were rechecked and are unchanged.
+
+- **Result:** 815 structured cells compared; 815 agree; 0 differ. The comparison script's ability to fail is shown by 9 planted single-cell perturbations, all detected. The descriptive fields are consistent.
+- **Independence:** 453 of the 815 cells were never stated in `DP-045`; the other 362 were exposed there (s6). One edition; both transcribers read the text layer.
+- **Source discrepancies:** R1 to R10, with Claude's proposed resolutions for the CEO's approval (`ADR-0151` s8). Both transcriptions record R1 to R5; Claude found R6 and R7 against the page.
+- **G3:** cannot be met as worded. The proposed replacement (known answers, W1's printed bounds, and the equality reading recorded as not satisfiable) waits on CEO approval.
 
 ## 9. Change history
 
@@ -114,3 +119,4 @@ Filled at the reveal (s4, steps 3 and 4).
 |---|---|---|
 | 0.1.0 | 2026-12-05 | Created under `ADR-0151`: locators, form and protocol. Claude's first transcription sealed outside Git. |
 | 0.2.0 | 2026-12-05 | `ADR-0151` s7: the rights clarification; W1's public locators; the second transcription waits on page access. |
+| 0.3.0 | 2026-12-05 | `ADR-0151` s8: second transcription received from the owner's library copy (the page-access wait is closed); s7 and s8 filled; reconciliation recorded. |

@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | INDEX ONLY - navigation aid, not evidence. See "What this file is" below. |
-| Version | 10.8.0 |
+| Version | 10.9.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-05 (`ADR-0151` s7: the CEO's interim decision on P2; the second transcription awaits W1 page access.) |
+| Last updated | 2026-12-05 (`ADR-0151` s8: P2 reconciled; pre-freeze checkpoint on PR #80; waiting on O1 to O3.) |
 | Review cadence | Regenerate at the start of a session if stale; not load-bearing if it isn't. |
 
 # AI handoff: current state index
@@ -69,6 +69,29 @@ python scripts/check_adr_numbering.py             # highest issued ADR number
 - `CLAUDE.md` and `.claude/rules/*.md` - operating rules for an AI collaborator in this repository.
 
 ## Task handoff log (Claude -> ChatGPT, most recent first)
+
+### 2026-12-05 - P2 reconciled; pre-freeze checkpoint (`ADR-0151` s8; CEO comment `7436049343`)
+
+- **Inputs:**
+  - the CEO's second transcription, comment `7435933060` (JSON block SHA-256 `07e7bed5...3657`);
+  - Claude's sealed transcription and notes, rechecked equal to `ADR-0151` s3 and kept unchanged and outside Git.
+- **Reconciliation:**
+  - 815 of 815 structured cells agree, after normalizing representation only;
+  - the comparator caught all 9 planted single-cell perturbations;
+  - the descriptive fields are consistent;
+  - 453 of the cells were never stated in `DP-045`.
+- **Source discrepancies, with proposed resolutions:** R1 to R10. R1 (twofold table labels: follow the verses), R2 (Mercury's Virgo hadda: 7) and R6 (note 35's ninth-part range: follow the rule) change values.
+- **G3:** cannot be met as worded. Under the twofold scheme with F4, the Sun's supremum is 13;20;42 in Aries and 12;34;10 in Leo. Proposed replacement:
+  - G3a, known answers, exact;
+  - G3b, W1's printed bounds: Mercury at most 18, every planet below 20. Already evaluated: Mercury 17;45;50, so this is disclosed as a consistency check, not a blind test;
+  - G3c, the equality reading recorded as not satisfiable;
+  - 9 negative controls.
+- **Decisions needed:**
+  - O1, owner: ratify `ADR-0151` s7 (recommended), or a narrower option under which G1 cannot be rerun by CI;
+  - O2, CEO: G3;
+  - O3, CEO: R1 to R10;
+  - O4, CEO: optionally, inspect the sealed files on request.
+- **Not done:** freeze, code, publication of the sealed files, P3 to P6, merge, real data, genuine claims, prediction, confidence, roadmap change, scratch deletion. No Codex task.
 
 ### 2026-12-05 - P2: the CEO's interim decision recorded (`ADR-0151` s7)
 

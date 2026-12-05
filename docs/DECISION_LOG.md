@@ -16518,6 +16518,152 @@ CEO text, verbatim:
 
 **Delegation screen (`ADR-0145`):** recording is Claude's. The second transcription and the G3 approval are the CEO's. No Codex task.
 
+### 8. Reconciliation record and pre-freeze proposals (CEO instruction, PR #80 comment `7436049343`)
+
+**Status:** **PROPOSED.** The record is Claude's work. Every proposal here waits for the approvals listed below. Nothing is frozen, and
+no P2 code exists.
+
+**Instruction and inputs.** The CEO's instruction, in PR #80 comment `7436049343`, asks Claude to:
+- verify both sealed hashes;
+- reconcile the two transcriptions locally against W1, cell by cell;
+- record source discrepancies and independence limits;
+- keep the sealed witness transcriptions outside Git, pending the owner's explicit ratification of s7's clarification (forensic comments
+  `7436014031` and `7436020054`).
+
+The inputs:
+
+| Input | Identity |
+|---|---|
+| The CEO's second transcription | PR #80 comment `7435933060`. Its JSON block has SHA-256 `07e7bed50650a893ad64630fdef4a03f955a74c5051619c362a135c104b63657`. The CEO checked W1's hash independently and read printed 185 to 207 and 451 to 453; the comment states that no `DP-045` reread was made |
+| Claude's sealed first transcription | Rechecked: SHA-256 `52aaae03...76f2`, equal to s3. Last modified 2026-12-05 08:27 UTC, before PR #80 existed and before the CEO's transcription (09:47 UTC). Kept unchanged and read-only; the comparison used a copy |
+| Claude's sealed reading notes | Rechecked: SHA-256 `c57e2bf6...2eb9e62`, equal to s3. Last modified 08:28 UTC |
+| Comparison script, outside Git | `reconcile.py`, SHA-256 `88ffe346946e5c1c59630af5fb8f6b1c40373a85b1372702b02ada4fd5c04ebf`. It normalizes representation only (number or string, `7 30` or `7;30`, diacritics and case in printed labels) and corrects no value |
+
+**Result: 815 structured cells compared, 815 agree, 0 differ.** The cells cover:
+- domicile (verse and table) and exaltation (verse and table);
+- haddas in three forms (12 signs x 5 rulers and extents each);
+- decans in three forms, with the two decan rules;
+- the ninth-part starting signs;
+- F4 (verse with Rahu, and the table);
+- the four printed strength tables, with their labels as printed;
+- the full values, and the twofold verse values;
+- T1 (both tables), and both triplicity verses.
+
+**The script can fail.** Nine single-cell perturbations of the CEO's file were each detected:
+- a hadda ruler swapped;
+- Mercury's Virgo hadda set to 6;
+- the Parashari drekkana in Aries;
+- Rahu dropped;
+- the 1;45 cell "corrected" to 1;52;
+- the twofold row label "corrected";
+- a T2-style ruler for Sagittarius;
+- a wrong ninth-part start;
+- a wrong exaltation degree.
+
+**Descriptive fields, compared by reading.** Each is consistent between the two transcriptions:
+- the fall rule;
+- the name of the fifth dignity;
+- the musallaha rulers;
+- the "others are enemies" rule, and the choice of table;
+- ST 1.40, the Tajikatilaka fractions and the Paddhatibhusana fractions;
+- both exaltation rules;
+- the divisor;
+- all four gradings;
+- W1's stated strengths.
+
+The CEO added two remarks:
+- note 32 (printed 197) is a variant in wording only; checked against the page, the musallaha rulers are unaffected;
+- W1 does not say what happens at exactly six signs; that point is resolved in R9 below.
+
+**Independence.**
+- 453 of the 815 agreeing cells were never stated in `DP-045`: every hadda cell (360), and the printed strength tables, full values and
+  dignity list (93).
+- The other 362 were exposed in `DP-045` s7.1 to s7.3 and s8.3, and are not blind for the CEO.
+- Both transcriptions come from one edition, so they guard against misreading, not against an error in the edition.
+- Both transcribers used the PDF's text layer: Claude with PyMuPDF and a table parser, the CEO with `pdftotext -layout`. Claude read the
+  verses by hand; the CEO inspected six table pages visually. An error in the text layer itself could affect both readings. The CEO's
+  visual inspection covers the tables on printed 190, 192, 202, 203, 452 and 453.
+- The CEO is also P2's auditor (s4).
+
+**Source discrepancies, and Claude's proposed resolutions for the freeze (CEO approval sought; see O3 below).** Both transcriptions
+record R1 to R5 identically. Claude found R6 and R7 while reconciling against the page; neither transcription recorded them.
+
+| # | Discrepancy in W1 | Proposed resolution |
+|---|---|---|
+| R1 | The twofold tables (printed 202 Sanskrit, 203 English) label the 15/7;30/3;45 row decan and the 10/5/2;30 row hadda. Both twofold verses (Tajikasara 74 to 75; Paddhatibhusana 30), the Grahajnabharana full values (printed 199) and the fourfold and fivefold tables all give hadda 15 and decan 10 | Follow the verses: hadda 15/7;30/3;45, decan 10/5/2;30. The labels are recorded as a discrepancy in the printed tables |
+| R2 | Mercury's hadda in Virgo: printed 205 says the first six degrees; the verse and both tables say 7 (note 35: every text witness reads six) | 7, as in the table |
+| R3 | The fivefold table's great-enemy domicile cell is 1;45, where 30/16 = 1;52;30. The other fractional cells are truncated to minutes | Recorded and not used: F4 has no great enemy, and the fivefold scheme is not used |
+| R4 | Rahu is a friend of Mercury, Venus and Saturn in the F4 table, with its own verse, but is absent from their verse lists | Recorded and not used: P2 computes strength only for the seven planets, and Rahu rules no sign or dignity |
+| R5 | Samarasimha calls the fifth dignity triplicity, but its rulers are the decan lords (note 27) | The fifth dignity is the decan (T4). T1 is a separate P2 table (D19), not a pancavargi component |
+| R6 | Note 35 places one of Mercury's ninth-parts in Virgo at 13;20 to 16;40. The ninth-part rule both transcriptions record (earth signs from Capricorn) gives Taurus (Venus) there; Mercury's are 16;40 to 20 and 26;40 to 30 | Follow the rule (T5). Note 35's range is not followed |
+| R7 | Note 36 says Mercury in Virgo's last ninth-part is in Saturn's terms. By the hadda table, 26;40 to 28 is Mars's and 28 to 30 Saturn's | An editorial remark; no effect |
+| R8 | Haribhatta's decan formula (add 2, 0, 5; reduce by 7; count from the Sun) does not state whether the sign number starts at 0 or 1 | The decan table governs, and the formula is not implemented. The validator derives the table independently from the ST 1.30 rule |
+| R9 | Exaltation strength: the arc from the fall, taken at most six signs, divided by 9 (Vamana and Balabhadra agree). W1 does not say what happens at exactly six signs | `arc = min(d, 360 - d)` and strength = `arc / 9`. Both branches give the same value at 180, so the choice does not affect any output |
+| R10 | The gradings (Tajikasara 76; Paddhatibhusana 31; Hillaja, for periods and for the year ruler) differ | Recorded, not applied: P2 reports the number only. The "all weak" threshold is P4's (`DP-045` s13) |
+
+**G3: a material change is required (CEO approval needed before the freeze, s7).**
+
+*Why G3 cannot be met as worded.* `DP-045` s12.1 asks for the vimshopaka to equal W1's worked statements, "for example the Sun in Aries
+17;30 and in Leo 16, printed 205". Both transcriptions record why this fails:
+- the statements give no longitude;
+- they belong to an objection about maximum strength, not to a calculation;
+- they assume hadda, decan and ninth-part strengths the Sun cannot hold, since the Sun rules no hadda.
+
+Claude computed, with exact fractions over every breakpoint of the reconciled tables under the twofold scheme and F4 (exploration
+outside Git, `g3_probe.py`, SHA-256 `014598e3b79a9b333ee063395c8e57345025b9a0e8e33b960473faf1621026ab`):
+- the Sun's supremum is 5765/432 = 13;20;42 in Aries, and 905/72 = 12;34;10 in Leo;
+- so no position reproduces 17;30 or 16.
+
+*Proposed replacement criterion: G3 = G3a and G3b, with G3c recorded.*
+- **G3a, known answers.** A set of synthetic (planet, longitude) cases, frozen in the design before code.
+  - Each expected value is derived by hand in the freeze from the reconciled tables, under the twofold scheme with F4, in exact rational
+    arithmetic.
+  - The independent validator, which imports nothing from `engine`, derives each one again.
+  - The engine must equal both exactly, as a `Fraction`.
+  - Coverage:
+    - every planet;
+    - each of the four dignities in each of its three states (own, friend, enemy);
+    - exaltation at the exaltation degree (20), at the fall (0), and at an arc of exactly 180;
+    - every hadda, decan and ninth-part boundary of at least one sign, at the boundary and one ULP either side;
+    - the cases R1, R2 and R6 decide (for example Mercury at Virgo 3, 6;30 and 15).
+- **G3b, W1's bounds (printed 207, in both transcriptions)**, under the frozen scheme. The engine's per-planet supremum is the maximum
+  over each piece, taking both ends; the pieces come from the validator's breakpoint set. It must equal the validator's own supremum and
+  satisfy:
+  - Mercury's supremum is at most 18;
+  - every planet's supremum is below 20.
+
+  **Disclosure:** the probe has already evaluated these bounds. Mercury's supremum is 1279/72 = 17;45;50 and the highest of the others is
+  Mars's, 17;06;57. G3b is therefore a check that W1's claims are consistent with the scheme, not a blind test. If a bound fails, it is
+  reported as a finding, never tuned.
+- **G3c, recorded:** the equality reading of 17;30 and 16 is not satisfiable, for the reason above. No test or expected value uses 17;30
+  or 16.
+
+*G3 negative controls.* Each must fail G3a or G3b:
+1. the hadda and decan values swapped to follow the printed table labels (R1);
+2. Mercury's Virgo hadda at 6 (R2);
+3. the ninth-part of note 35 (R6);
+4. fourfold or fivefold values in place of the twofold;
+5. a substituted friendship table, with the groups exchanged for one planet;
+6. the exaltation arc not folded at 180;
+7. a divisor other than 4, or exaltation omitted;
+8. the Parashari drekkana in place of the Tajika decans (this also fails G2);
+9. an engine that returns 20 when domicile and exaltation are both its own.
+
+**Outstanding decisions before the freeze.**
+
+| # | Who | Decision | Options, with Claude's recommendation |
+|---|---|---|---|
+| O1 | Owner | Whether to ratify s7's narrow clarification of `DP-045` s2.1 | (a) **Ratify as recorded** (recommended): the reconciled tables enter the design and the engine, and both transcriptions are committed unchanged at the freeze, so G1 can be a repository gate that CI reruns. (b) Narrower: the reconciled tables enter, but both transcriptions stay outside Git with only their hashes. Then G1 is a one-time recorded check that CI cannot rerun. (c) Neither: P2 cannot be implemented, because the engine must hold the tables |
+| O2 | CEO | The G3 replacement above, with its controls | Approve; amend; reject |
+| O3 | CEO | The resolutions R1 to R10, especially R1, R2 and R6, which change values | Approve; amend |
+| O4 | CEO | Inspecting Claude's sealed files before O1 is decided | On request on PR #80. Until then they stay unpublished and unchanged |
+
+**After O1 to O3:** the freeze in s9 of this entry, then implementation, certification, Claude's self-audit and one consolidated CEO
+checkpoint, without routine interruptions (`ADR-0151` s1; comment `7436049343`).
+
+**Not done:** freeze, code, publication of the sealed files, P3 to P6, merge, real data, genuine claims, prediction, confidence,
+roadmap change, scratch deletion. D9 = F4 and D19 = T1 are unchanged. No Codex task.
+
 ---
 
 ## ADR template (copy, do not edit above the line)
