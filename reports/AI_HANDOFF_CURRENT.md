@@ -94,7 +94,8 @@ python scripts/check_adr_numbering.py             # highest issued ADR number
 - **Disclosed for audit:**
   - post-freeze test corrections (PEP 495 fold comparison; a no-op "P" row; three TRIKALAM tests);
   - the `check_scope_coverage.py` S5 correction for a fully inherited capability (`ADR-0099` s5), with controls and M-S5;
-  - an extended mutation set.
+  - an extended mutation set;
+  - the CI C3 negative-control probe, made vacuous by D6 and failed on run `47567636766`, repaired to plant its own violation (verified against a disabled gate).
 - **Records:** `docs/ACE_EXECUTION_STATE.md` 8.7.0 (stale `main` and PR #79 fields reconciled), `docs/ENGINE_STATUS.md` 3.6.2, `docs/KP_CHAIN_SPEC.md` 1.1.0, `docs/PROJECT_BACKLOG.md` (M-11 resolved).
 - **Not done:** no merge, force-push, scratch deletion, real data, protected-holdout exposure, prediction or confidence, Codex task or P2 work; O1 to O3 pending. **No certification PASS is claimed.**
 - **Next:** the CEO's PASS, HOLD or FAIL on the consolidated checkpoint; any merge is the owner's.

@@ -16426,7 +16426,10 @@ byte-identical to `dea7ea5`.
    - The WP-E5 AC13 path-diff test allows exactly the two `ADR-0152` files in `engine/astrology`, with independent
      proof that the TRIKALAM offsets, `PERIOD_FRACTION` and every existing sign declaration are unchanged.
    - The WP-E3 AC9 test no longer freezes entries served before the lock (D5).
-   - A backlog-stripped S5 control that became vacuous now plants its own open overclaim.
+   - A backlog-stripped S5 control that became vacuous now plants its own open overclaim. Its CI twin (`ci.yml`
+     "Negative control, C2, C3 and C4") failed for the same reason on run `47567636766`. It now plants the overclaim
+     on artifact copies and requires the S5 line. Verified: the old probe is vacuous on the real tree, the repaired
+     step passes, and with C3 disabled the step fails.
 3. **`check_scope_coverage.py` S5 correction.** An ungated capability whose every member is `INHERITED_NEUTRALITY_PROVEN`
    is covered through S9 (`ADR-0099` s5). This was required for 1-B: before it, the gate reported `transits.returns`
    as an overclaim. One non-inherited member keeps the capability an overclaim. Controls:

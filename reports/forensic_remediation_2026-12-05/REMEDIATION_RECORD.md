@@ -263,6 +263,14 @@ full suite:
 - `test_stage_b_coverage_gates.py::test_c3_command_line_fails_when_the_backlog_is_stripped` relied on the three real
   open overclaims; with them closed it became vacuous. It now plants the pre-`ADR-0152` open overclaim on the copies
   before stripping the backlog, so it still proves the command line fails S5.
+- `.github/workflows/ci.yml`, step "Negative control, C2, C3 and C4 must each actually fail": its C3 probe stripped
+  the backlog's open overclaims and expected C3 to fail. With none left open, the probe was vacuous and CI run
+  `47567636766` (head `e911356`) failed it ("C3=0"). The probe now plants an open, untracked `transits.returns`
+  overclaim on copies of the artifacts. It also requires an `S5 SCOPE OVERCLAIM` line in the output, as the C4 probe
+  already does for its expected line.
+  - Verified in WSL: the old probe exits 0 on the real tree (reproducing the failure), and the repaired step passes.
+  - With `check_scope_coverage.py` disabled (exits 0 unconditionally), the repaired step fails. The gate was restored
+    afterwards and its bytes verified.
 **
 - `test_trikalam.py`: rewritten for the explicit timezone. Its negative control patches `_vedic_weekday`.
 - `test_kp_significators.py`: the synthetic marker.
