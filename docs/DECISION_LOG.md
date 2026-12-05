@@ -16478,6 +16478,46 @@ request, and only the reconciled tables enter the repository.
 - The CEO: the second transcription, as the owner named.
 - No Codex task.
 
+### 7. CEO decision on the interim handoff: rights clarification, G3 approval, transcription pending (2026-12-05)
+
+**Status:** CEO decision, relayed by the owner. It was not posted on PR #80 when this was written; that PR had no comments, at head
+`bd99b8b0cd87b2aac02a6608fdd1897e6419f74c`.
+
+CEO text, verbatim:
+
+> P1 merge verified. P2 authorization and blind protocol accepted.
+>
+> ADR-0151 s5: structured W1 rule-value transcriptions may enter Git with CC BY 4.0 attribution; no reproduced prose, scans or W2–W5 material. Record the narrow clarification of DP-045 s2.1.
+>
+> CEO second transcription awaits original W1 page access. Preserve sealed files unchanged. No reveal, reconciliation, freeze or implementation yet.
+>
+> If G3 requires a material criterion change, obtain CEO approval before freeze and code.
+>
+> All existing scope restrictions remain.
+
+**Effect:**
+- **Accepted by the CEO:** the merge verification (`ADR-0150` s14), and s1 to s4 and s6 of this entry.
+- **The narrow clarification of `DP-045` s2.1.** It replaces s5's conditional alternative.
+  - **Allowed:** structured transcriptions of W1's rule values may enter the repository, with attribution under CC BY 4.0. That means
+    signs, planets, degrees, points and strength values, with locators and short descriptions in ACE's words.
+  - **Still barred:** reproduced prose (source text or translation), page images, scans, and any material from W2 to W5.
+  - **`DP-045` itself is not edited.** This entry records the clarification, and governs where the two differ.
+- **The second transcription is pending.** The CEO needs access to W1's original pages.
+  - W1 is open access, with public locators: DOI `10.1163/9789004433717` (Brill), and the OAPEN library record, handle
+    `20.500.12657/42540`. The Directory of Open Access Books also lists it.
+  - Claude gives no copy of the file, under `ADR-0143`.
+  - The worksheet's s2 records these locators. The copy used is identified on the form by its SHA-256, compared with s2's.
+- **Held until the second transcription is posted:** the reveal, the reconciliation, the freeze and any implementation. Both sealed files
+  stay unchanged; s3 holds their hashes.
+- **G3. This tightens s6 step 3.** If settling G3 requires a material change to its criterion in `DP-045` s12.1, Claude asks for the CEO's
+  approval before the freeze and before any code. The CEO's checkpoint after certification is not enough. The proposal will state:
+  - the reconciled reading;
+  - why the wording cannot be met as written;
+  - the replacement criterion.
+- **Scope unchanged.** Every restriction in s1's not-authorized list remains.
+
+**Delegation screen (`ADR-0145`):** recording is Claude's. The second transcription and the G3 approval are the CEO's. No Codex task.
+
 ---
 
 ## ADR template (copy, do not edit above the line)

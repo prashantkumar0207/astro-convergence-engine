@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | INDEX ONLY - navigation aid, not evidence. See "What this file is" below. |
-| Version | 10.7.0 |
+| Version | 10.8.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-05 (`ADR-0150` s14: PR #79 merged and verified. `ADR-0151`: P2 `TAJIKA_DIGNITY_V1` authorized; awaiting the CEO's second transcription.) |
+| Last updated | 2026-12-05 (`ADR-0151` s7: the CEO's interim decision on P2; the second transcription awaits W1 page access.) |
 | Review cadence | Regenerate at the start of a session if stale; not load-bearing if it isn't. |
 
 # AI handoff: current state index
@@ -69,6 +69,19 @@ python scripts/check_adr_numbering.py             # highest issued ADR number
 - `CLAUDE.md` and `.claude/rules/*.md` - operating rules for an AI collaborator in this repository.
 
 ## Task handoff log (Claude -> ChatGPT, most recent first)
+
+### 2026-12-05 - P2: the CEO's interim decision recorded (`ADR-0151` s7)
+
+- **Recorded:** the CEO's decision, relayed by the owner and not posted on PR #80:
+  - the merge verification and the blind protocol are accepted;
+  - the narrow clarification of `DP-045` s2.1: structured W1 rule values may enter Git with CC BY 4.0 attribution; no reproduced prose, scans or W2 to W5 material. `DP-045` itself is not edited;
+  - a material change to G3's criterion needs the CEO's approval before the freeze and before any code.
+- **For the CEO's page access:** W1 is open access. DOI `10.1163/9789004433717`; OAPEN handle `20.500.12657/42540`; worksheet 0.2.0 s2. Claude gives no copy (`ADR-0143`). Record the copy's SHA-256 on the form.
+- **Unchanged:**
+  - both sealed files (hashes in `ADR-0151` s3);
+  - no reveal, reconciliation, freeze or implementation;
+  - every scope restriction.
+- **Next:** the CEO posts the filled form on PR #80. Then Claude reveals and reconciles, and brings any material G3 change to the CEO before the freeze.
 
 ### 2026-12-05 - PR #79 merged (`ADR-0150` s14); P2 `TAJIKA_DIGNITY_V1` authorized, blind transcription stage (`ADR-0151`)
 

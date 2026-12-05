@@ -3,10 +3,10 @@ Document status header - keep current on every edit.
 -->
 | Field | Value |
 |---|---|
-| Status | **OPEN: awaiting the CEO's independent second transcription** (`ADR-0151` s3). Claude's first transcription is sealed outside Git; only its SHA-256 is recorded here. |
-| Version | 0.1.0 |
+| Status | **OPEN: awaiting the CEO's independent second transcription**, which waits on access to W1's original pages (`ADR-0151` s3, s7). Claude's first transcription is sealed outside Git; only its SHA-256 is recorded here. |
+| Version | 0.2.0 |
 | Owner | Project Owner (`ADR-0051` D4); second transcriber: ChatGPT as CEO (`ADR-0151` s1) |
-| Last updated | 2026-12-05 (created under `ADR-0151`) |
+| Last updated | 2026-12-05 (`ADR-0151` s7: rights clarified; public locators for W1 added) |
 | Review cadence | On the second transcription's arrival, at the reveal and reconciliation, and at the design freeze |
 
 # TAJIKA_DIGNITY_V1: source locators and second-transcription worksheet (P2)
@@ -17,8 +17,12 @@ Document status header - keep current on every edit.
 be equal. The owner named the second transcriber: ChatGPT as CEO, working from the original witness and independently of Claude's
 transcription (`ADR-0151` s1). This worksheet gives the locators, the form and the protocol. It does not give Claude's readings.
 
-**Rights.** This repository is public. The worksheet records hashes, locators and ACE's own words only: no source text, translation or
-page image. The reconciled tables enter the repository at the freeze as data (`ADR-0151` s5).
+**Rights** (`ADR-0151` s7, the CEO's narrow clarification of `DP-045` s2.1).
+- **Allowed:** structured transcriptions of W1's rule values enter the repository with CC BY 4.0 attribution: signs, planets, degrees,
+  points and strength values, with locators and short descriptions in ACE's words.
+- **Not allowed:** reproduced prose (source text or translation), page images, scans, or any material from W2 to W5.
+
+This worksheet itself records only hashes, locators and ACE's own words.
 
 ## 2. The witness
 
@@ -28,7 +32,7 @@ page image. The reconciled tables enter the repository at the freeze as data (`A
 | Edition | Brill, Sir Henry Wellcome Asian Series 19, 2020; open access, CC BY 4.0; ISBN 978-90-04-43371-7 (e-book) |
 | SHA-256 of the copy Claude read | `d2c4eff162a9db71273e872e2e9dc7868095727d50679ea78b89e7f9367f4215` (rechecked 2026-12-05; equal to `DP-045` s2.1) |
 | Pages | 1,045 PDF pages; printed page = PDF page - 15 (checked at printed 186 to 207 and 451 to 457) |
-| Access | Open access from the publisher, so the CEO can read the original without any copy from Claude. If the CEO's file has another hash, record it on the form: the same edition in another file is acceptable if its printed pages agree |
+| Access | Open access. DOI `10.1163/9789004433717` (Brill); OAPEN library handle `20.500.12657/42540`; also listed in the Directory of Open Access Books. The CEO reads the original there, without any copy from Claude (`ADR-0143`). Record the SHA-256 of the copy used on the form. If it differs from the hash above, the same edition in another file is acceptable when its printed pages agree; the reconciliation states which copy each transcription used |
 
 W1 is the only witness transcribed. It quotes the Tājika authorities verbatim, with verse numbers. W2 (Tājika Nīlakaṇṭhī, 1907 print)
 and W5 (Raman, in copyright) are not transcribed for P2; W1 is not independent of W2 (`DP-045` s2.2).
@@ -109,3 +113,4 @@ Filled at the reveal (s4, steps 3 and 4).
 | Version | Date | Change |
 |---|---|---|
 | 0.1.0 | 2026-12-05 | Created under `ADR-0151`: locators, form and protocol. Claude's first transcription sealed outside Git. |
+| 0.2.0 | 2026-12-05 | `ADR-0151` s7: the rights clarification; W1's public locators; the second transcription waits on page access. |
