@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | **ACCEPTED (`ADR-0062`) - canonical, machine-checkable current-state record.** Regenerate/refresh on every meaningful implementation task, same discipline as `reports/AI_HANDOFF_CURRENT.md`. |
-| Version | 8.6.0 |
+| Version | 8.9.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-05 (**`ADR-0150` s13: `VARSHA_RECORD_V1` ratified as certified support (owner decision); no merge; the next package awaits the owner's decision.**) |
+| Last updated | 2026-12-05 (**`ADR-0151` s8: the two transcriptions reconciled (815 of 815 cells agree); G3 replacement and discrepancy resolutions proposed; the freeze waits on owner decision O1 and CEO approvals O2, O3.**) |
 | Review cadence | Refresh at the start of a session if stale; not load-bearing if it isn't. |
 
 # ACE execution state
@@ -42,23 +42,23 @@ independently is in these fields plus the pointers they name.
 
 | Field | Value |
 |---|---|
-| `CURRENT_PHASE` | **VARSHAPHAL entered** (`ADR-0150` s1, owner decision, PR #79 comment `7411815250`). CONVERGENCE V1 exited (`ADR-0147`); INTERPRETATION exited (`ADR-0138`). |
-| `CURRENT_MILESTONE` | P1 `VARSHA_RECORD_V1` **ratified certified support** (`ADR-0150` s13), on the CEO's PASS at `e9b7b17`, on `varshaphal-specification` (draft PR #79, not merged). Q8 s9's exit is not met; P2 to P6 are not authorized. |
-| `CURRENT_AUTHORIZED_TASK` | None beyond recording the ratification (`ADR-0150` s13). Not authorized: merge, P2 to P6, D7 to D15, D19, D20, evidence admission, real data, genuine claims, prediction, confidence, roadmap change, acquisition or contact, scratch deletion. |
-| `TASK_OWNER` | USER (the next VARSHAPHAL package, and whether PR #79 is merged). |
-| `STATUS` | Two certified analytical systems (Parashari; KP, `ADR-0139`). Certified support, not declared: `PARASHARI_HOUSE_LORD_V1`, `SOLAR_RETURN_V1`, `SUPPORT_PATHS_V1`, and `VARSHA_RECORD_V1` (ratified, `ADR-0150` s13; effective on the PR #79 merge, not authorized). |
-| `LAST_COMPLETED_ACTION` | `ADR-0150` s13: the CEO's PASS at `e9b7b17` and the owner's ratification of `VARSHA_RECORD_V1` recorded; mutation-source provenance reconciled (`5a4501f` is the tree of commit `a83b6de`; no code changed from `a83b6de` to `e9b7b17`). Records only. |
-| `LAST_COMMIT` (main) | `9ab7a52782d6599a4d845063aeb11af1d14d9295` (PR #78 merge). Unchanged. |
-| `LAST_COMMIT` (convergence-architecture) | `20dfa6be375da827e4f16a1317c85649a07f0e98`, merged; the branch is kept. `varshaphal-specification` (PR #79, draft) holds `DP-045`, `ADR-0150` and P1; live Git gives its tip. |
-| `LAST_CI_RUN` | `47483102100` at `e9b7b17` (the CEO-passed head): success on all four jobs. Evidence run `47481390516` at `3ab22a6`, 4/4. Later runs on PR #79 are read live (`gh run list`). |
-| `LAST_CEO_DECISION` | PASS on P1 `VARSHA_RECORD_V1` at `e9b7b17` (relayed by the owner; not posted on PR #79 at the time of writing). Before: HOLD at `a4e0863` on exact-schema admission; before that, HOLDs at `72d2a44` (comment `7421546404`) and `b089ee1` (comment `7419816595`). |
-| `NEXT_AUTHORIZED_ACTION` | None until the owner decides the next package. Claude's proposal: P2 `TAJIKA_DIGNITY_V1` (handoff, 2026-12-05). |
-| `WAITING_FOR` | USER: the next VARSHAPHAL package and its decisions, and whether PR #79 is merged. |
-| `BLOCKER` | None. |
-| `CEO_APPROVAL_REQUIRED` | None now. The next package's design ADR gets a CEO checkpoint at its certificate. |
-| `CLAUDE_ACTION_REQUIRED` | None. |
-| `CHATGPT_ACTION_REQUIRED` | Optional: review Claude's next-package proposal before the owner decides. |
-| `USER_ACTION_REQUIRED` | Decide the next package (proposed: P2, with D9 and D19, and the second-transcription route) and whether to authorize the PR #79 merge. Q8 s9 exit sufficiency stays a separate decision. |
+| `CURRENT_PHASE` | **VARSHAPHAL entered** (`ADR-0150` s1). CONVERGENCE V1 exited (`ADR-0147`); INTERPRETATION exited (`ADR-0138`). |
+| `CURRENT_MILESTONE` | P2 `TAJIKA_DIGNITY_V1` (`ADR-0151`; D9 F4, D19 T1): **reconciled, pre-freeze** (s8). The CEO's second transcription (PR #80 comment `7435933060`) and Claude's sealed first transcription agree in all 815 structured cells. P1 `VARSHA_RECORD_V1` is in force on `main`. Q8 s9's exit is not met. |
+| `CURRENT_AUTHORIZED_TASK` | P2 only (`ADR-0151` s1). Done: locators, both transcriptions, reconciliation. Next, after O1 to O3: freeze, implementation, certification, self-audit, one consolidated CEO checkpoint. Not authorized: P3 to P6, the P2 merge, D7, D8, D10 to D15, D20, real data, genuine claims, prediction, confidence, roadmap change, acquisition or contact, scratch deletion, Codex. |
+| `TASK_OWNER` | USER (O1: the rights clarification) and CHATGPT (CEO; O2: G3, O3: discrepancy resolutions). Then CLAUDE. |
+| `STATUS` | Two certified analytical systems (Parashari; KP, `ADR-0139`). Certified support, not declared: `PARASHARI_HOUSE_LORD_V1`, `SOLAR_RETURN_V1`, `SUPPORT_PATHS_V1`, `VARSHA_RECORD_V1` (in force on `main`, `ADR-0150` s14). |
+| `LAST_COMPLETED_ACTION` | `ADR-0151` s8: sealed hashes rechecked; reconciliation 815 of 815 cells agree (comparator shown able to fail by 9 planted perturbations); source discrepancies R1 to R10 with proposed resolutions; G3 replacement proposed (G3a known answers, G3b W1's printed bounds, G3c equality reading not satisfiable) with 9 negative controls. Sealed files stay outside Git. |
+| `LAST_COMMIT` (main) | `dea7ea53f265b44fe9cd89b564354526c7517a39` (PR #79 merge, `ADR-0150` s14). |
+| `LAST_COMMIT` (branches) | `varshaphal-specification` merged at `f10ad7c` and kept. `tajika-dignity-v1` (P2, draft PR) branches from `dea7ea5`; live Git gives its tip. |
+| `LAST_CI_RUN` | `47503212529` at `6153b33` (PR #80): success on all four jobs. Later P2 runs are read live (`gh run list --branch tajika-dignity-v1`). |
+| `LAST_CEO_DECISION` | PR #80 comment `7436049343`: reconcile locally, keep the sealed transcriptions outside Git pending the owner's ratification of `ADR-0151` s7, and return one pre-freeze checkpoint; no freeze or code until the approvals are resolved. Second transcription: comment `7435933060`. |
+| `NEXT_AUTHORIZED_ACTION` | Owner: O1. CEO: O2 and O3 (and O4 if wanted). Then Claude: the freeze (`ADR-0151` s9), implementation, certification, self-audit, checkpoint. |
+| `WAITING_FOR` | USER: O1 (ratify, narrow or reject `ADR-0151` s7). CHATGPT (CEO): O2 (G3 replacement) and O3 (resolutions R1 to R10). |
+| `BLOCKER` | The freeze and all P2 code wait on O1 to O3 (`ADR-0151` s8; comment `7436049343`). |
+| `CEO_APPROVAL_REQUIRED` | O2 and O3 before the freeze. After certification: the consolidated P2 checkpoint. |
+| `CLAUDE_ACTION_REQUIRED` | None until O1 to O3 are decided. |
+| `CHATGPT_ACTION_REQUIRED` | Review the pre-freeze checkpoint on PR #80; decide O2 and O3. |
+| `USER_ACTION_REQUIRED` | O1: whether to ratify `ADR-0151` s7's narrow clarification of `DP-045` s2.1 (recommended: ratify as recorded). Later: P2 ratification after the CEO checkpoint; the P2 merge; Q8 s9 exit sufficiency stays separate. |
 | `HANDOFF_REQUIRED` | None beyond this file and the latest entry in `reports/AI_HANDOFF_CURRENT.md`. |
 ## How to independently verify every field above
 
@@ -83,6 +83,9 @@ exactly as `reports/AI_HANDOFF_CURRENT.md` already requires of itself.
 | 8.4.0 | 2026-12-05 | **`ADR-0150` s11: the H1 residual (implicit rowid) closed.** Current-status fields reconciled. |
 | 8.5.0 | 2026-12-05 | **`ADR-0150` s12: exact-schema admission (the indexes) closed.** Current-status fields reconciled. |
 | 8.6.0 | 2026-12-05 | **`ADR-0150` s13: `VARSHA_RECORD_V1` ratified (owner decision); mutation-source provenance reconciled.** Current-status fields reconciled. |
+| 8.7.0 | 2026-12-05 | **`ADR-0150` s14: PR #79 merged and verified. `ADR-0151`: P2 `TAJIKA_DIGNITY_V1` authorized; blind transcription stage.** Current-status fields reconciled. |
+| 8.8.0 | 2026-12-05 | **`ADR-0151` s7: the CEO's interim decision (rights clarification; G3 approval before the freeze; transcription pending W1 page access).** Current-status fields reconciled. |
+| 8.9.0 | 2026-12-05 | **`ADR-0151` s8: reconciliation (815 of 815 agree) and pre-freeze proposals; waiting on O1 to O3.** Current-status fields reconciled; the stale page-access wait is closed. |
 | 8.1.0 | 2026-12-04 | **`DP-045` 1.1.0: CEO HOLD H1 to H3.** Current-status fields reconciled. |
 | 8.0.0 | 2026-12-04 | **`ADR-0149`, `DP-045`: the VARSHAPHAL specification.** Current-status fields reconciled. |
 | 7.99.0 | 2026-12-04 | **`ADR-0148` s13: SOLAR_RETURN_V1 ratified.** Current-status fields reconciled. |

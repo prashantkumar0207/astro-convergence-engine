@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | CURRENT - regenerate on every certified change. Reconciled against live repository evidence 2026-09-05 per `ADR-0093`. Section 6's machine-readable capability block is now mechanically enforced against live sources by `scripts/check_capability_state.py` (`ADR-0094`); **the prose in sections 1-5 is not machine-checked and remains a manual discipline.** |
-| Version | 3.6.1 |
+| Version | 3.6.2 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-05 (`VARSHA_RECORD_V1` certified support ratified by the owner (`ADR-0150` s13); effective on the PR #79 merge, which is not authorized.) |
+| Last updated | 2026-12-05 (PR #79 merged at `dea7ea5` (`ADR-0150` s14): `VARSHA_RECORD_V1` ratified certified support in force on `main`.) |
 | Review cadence | TBD (see docs/OPEN_QUESTIONS.md Q1) |
 
 # Consolidated engine status
@@ -149,6 +149,7 @@ gates its capability and cites an ACCEPTED decision entry.
 
 | Version | Date | Change |
 |---|---|---|
+| 3.6.2 | 2026-12-05 | PR #79 merged at `dea7ea5` (`ADR-0150` s14): `VARSHA_RECORD_V1`, ratified in `ADR-0150` s13, is in force on `main`. No list, count or prose changes. |
 | 3.6.1 | 2026-12-05 | Section 2: `VARSHA_RECORD_V1` ratified (`ADR-0150` s13). No list or count changes. Effective on the PR #79 merge, which is not authorized. |
 | 3.6.0 | 2026-12-04 | Section 6: `VARSHA_RECORD_V1` joins `certified_support_not_declared` (`ADR-0150` s8): the VARSHAPHAL annual base record, not a production analytical input. Counts 26/24 -> 27/25. Section 2 gains one paragraph. **Effective only on the CEO's PASS, the owner's ratification and the merge.** |
 | 3.5.1 | 2026-12-04 | Section 2: `SOLAR_RETURN_V1` ratified (`ADR-0148` s13). No list or count changes. |
