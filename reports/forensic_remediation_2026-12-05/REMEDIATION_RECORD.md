@@ -313,6 +313,11 @@ M-D4-4a (equivalent, s7) and M-S5.
   - `SOLAR_RETURN_V1`: gate F accepted 13 to 15;
   - `SIGN_CONVENTION_V1`: the declaration registry gains `KpChain.sign_boundary_arcsec` (not an index);
   - each artifact's console and report files.
+- **Rendered reports:** each committed artifact's `.report.md` must render byte for byte from its JSON
+  (`test_certification_evidence_agreement.py`). The first push restored `sign_convention.report.md` and
+  `solar_return.report.md` as volatile-only while committing their JSON, so CI run `47567636766`'s no-oracle job
+  failed that test on the date line. Both were re-rendered from the committed JSON with the certifiers' own
+  `certification_support._render`; the test passes (11 pairs) and drift passes (85 of 85).
 - **Every other artifact:** identical outside volatile fields. They were not committed. `VARSHA_RECORD_V1` and
   `KP_SIGNIFICATOR_V1` did not change substantively.
 - **Governance and coverage gates:** ADR numbering, retired identifiers, identifier families, reachability, scope
