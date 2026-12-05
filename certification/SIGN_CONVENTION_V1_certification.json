@@ -1,7 +1,7 @@
 {
  "schema": "sign_convention_v1_certification",
  "adr": "ADR-0012",
- "date": "2026-12-04",
+ "date": "2026-12-05",
  "scope": "explicit, machine-checked sign-index conventions across every layer; no certified value renumbered",
  "decisions": {
   "SC-A": "inert Sign value type as the shared convention carrier",
@@ -62,6 +62,11 @@
   "DrishtiChart.planet_signs": {
    "convention": "one_based",
    "shape": "dict_values",
+   "accessor": null
+  },
+  "KpChain.sign_boundary_arcsec": {
+   "convention": "not_an_index",
+   "shape": "scalar",
    "accessor": null
   },
   "KpChain.sign_lord": {

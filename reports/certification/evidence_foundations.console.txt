@@ -8,8 +8,8 @@ D_event_store_refusals: 60
 E_event_class_registry: 0
 F_negative_controls: 8
 G_ledger_integrity: 0
-H_ledger_refusals: 64
-I_holdout_leakage: 10
+H_ledger_refusals: 67
+I_holdout_leakage: 12
 J_evidence_integrity: 0
 K_evidence_refusals: 55
 L_relationships_and_provenance: 12

@@ -1,15 +1,20 @@
-"""Tests for engine.astrology.trikalam (ADR-0060, PYJHORA_TRIKALAM_V1)."""
+"""Tests for engine.astrology.trikalam (ADR-0060, PYJHORA_TRIKALAM_V1; local-day contract ADR-0152 D4).
+
+The local-day contract itself is frozen in test_trikalam_local_day.py. These tests keep ADR-0060's table pinning,
+the independent-validator sweep, the 21 weekday x element combinations, the circumpolar refusal and the ULP
+battery at the sunrise weekday rollover, each now under an explicit IANA timezone.
+"""
 
 from __future__ import annotations
 
 import sys
+from datetime import datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import pytest
-import swisseph as swe
 
 from engine.astrology import trikalam as trikalam_module
-from engine.astrology.panchanga import VaraStatus, _midnight_ut, vara
 from engine.astrology.trikalam import (
     PERIOD_FRACTION,
     PYJHORA_TRIKALAM_V1,
@@ -30,6 +35,7 @@ _HOLDOUT = validator._HOLDOUT_DATES
 _CIRCUMPOLAR = validator._CIRCUMPOLAR_HOLDOUT
 _PROFILES = (PARASHARI_LAHIRI, KP_KRISHNAMURTI)
 _ELEMENTS = (TrikalamElement.RAHU_KALAM, TrikalamElement.YAMAGANDA, TrikalamElement.GULIKA)
+DELHI = (28.6667, 77.2167, "Asia/Kolkata")
 
 #: Transcribed independently a THIRD time here, directly from ADR-0060's
 #: quoted PyJHora source, to pin the frozen table against silent drift -
@@ -39,6 +45,10 @@ _EXPECTED_OFFSETS = {
     TrikalamElement.GULIKA: (0.75, 0.625, 0.5, 0.375, 0.25, 0.125, 0.0),
     TrikalamElement.YAMAGANDA: (0.5, 0.375, 0.25, 0.125, 0.0, 0.75, 0.625),
 }
+
+
+def local_jd(day, hour, minute, zone_name):
+    return validator.jd_of(datetime(*day, hour, minute, tzinfo=ZoneInfo(zone_name)))
 
 
 def test_frozen_offset_table_matches_adr_0060_transcription():
@@ -53,68 +63,56 @@ def test_period_fraction_is_one_eighth():
 
 @pytest.mark.parametrize("profile", _PROFILES, ids=lambda p: p.name)
 def test_dense_sweep_matches_independent_validator(profile):
-    for holdout_id, (y, m, d), lat, lon in _HOLDOUT:
-        jd = swe.julday(y, m, d, 12.0, swe.GREG_CAL)
+    for holdout_id, day, lat, lon, zone_name in _HOLDOUT:
+        query = validator.local_noon_jd(day, zone_name)
         for element in _ELEMENTS:
-            result = trikalam_period(element, jd, lat, lon, 0.0, profile, True, PYJHORA_TRIKALAM_V1)
-            ref = validator.exact_trikalam(element.value, jd, lat, lon, 0.0, profile, True)
+            result = trikalam_period(element, query, lat, lon, 0.0, profile, True, PYJHORA_TRIKALAM_V1,
+                                     timezone=zone_name)
+            ref = validator.exact_trikalam(element.value, day, query, lat, lon, zone_name, 0.0, profile, True)
+            assert result.status == TrikalamStatus.OK and ref.determinate, (holdout_id, element)
+            assert result.weekday_index == ref.weekday_index
+            assert abs(result.start_julian_day_ut - ref.start_julian_day_ut) <= validator.AGREEMENT_DAYS
+            assert abs(result.end_julian_day_ut - ref.end_julian_day_ut) <= validator.AGREEMENT_DAYS
 
-            assert result.status == TrikalamStatus.OK, (holdout_id, element)
-            assert ref.determinate
-            assert result.start_julian_day_ut == ref.start_julian_day_ut, (holdout_id, element)
-            assert result.end_julian_day_ut == ref.end_julian_day_ut, (holdout_id, element)
 
-
-@pytest.mark.parametrize("holdout_id,date_tuple,lat,lon", _HOLDOUT, ids=[h[0] for h in _HOLDOUT])
-def test_period_duration_is_exactly_one_eighth_of_day_length(holdout_id, date_tuple, lat, lon):
-    y, m, d = date_tuple
-    jd = swe.julday(y, m, d, 12.0, swe.GREG_CAL)
-    midnight = _midnight_ut(jd)
-    rise = sunrise(midnight, lat, lon, 0.0, PARASHARI_LAHIRI, True)
-    set_ = sunset(midnight, lat, lon, 0.0, PARASHARI_LAHIRI, True)
-    assert rise.status == RiseSetStatus.OK and set_.status == RiseSetStatus.OK
-    day_duration = set_.julian_day_ut - rise.julian_day_ut
-
+@pytest.mark.parametrize("holdout_id,day,lat,lon,zone_name", _HOLDOUT, ids=[h[0] for h in _HOLDOUT])
+def test_period_is_one_eighth_of_a_positive_local_daylight(holdout_id, day, lat, lon, zone_name):
     for element in _ELEMENTS:
-        result = trikalam_period(element, jd, lat, lon, 0.0, PARASHARI_LAHIRI, True, PYJHORA_TRIKALAM_V1)
+        result = trikalam_period(element, validator.local_noon_jd(day, zone_name), lat, lon, 0.0, PARASHARI_LAHIRI,
+                                 True, PYJHORA_TRIKALAM_V1, timezone=zone_name)
         assert result.status == TrikalamStatus.OK
-        assert result.end_julian_day_ut - result.start_julian_day_ut == pytest.approx(
-            PERIOD_FRACTION * day_duration, abs=1e-8
-        )
+        daylight = result.sunset_julian_day_ut - result.sunrise_julian_day_ut
+        assert daylight > 0
+        assert result.end_julian_day_ut - result.start_julian_day_ut == pytest.approx(PERIOD_FRACTION * daylight,
+                                                                                    abs=1e-8)
+        assert result.sunrise_julian_day_ut <= result.start_julian_day_ut < result.end_julian_day_ut \
+            <= result.sunset_julian_day_ut
 
 
 def test_all_21_weekday_element_combinations_pin_to_the_frozen_table():
-    """A calendar week (7 consecutive days) starting from a known Sunday,
-    at a mid-latitude reference location, exercises every weekday for
-    every element - checks the offset actually used, not just that some
-    number was returned."""
+    """A calendar week from a known Sunday (2025-03-02), queried at local noon in Delhi: every weekday for every
+    element, checking the offset actually used against the independently retyped table."""
 
-    lat, lon = 28.6667, 77.2167  # Delhi, matches H4/H10/H11's location.
-    sunday_jd = swe.julday(2025, 3, 2, 12.0, swe.GREG_CAL)  # 2025-03-02 is a Sunday.
-
+    lat, lon, zone_name = DELHI
     for day_offset in range(7):
-        jd = sunday_jd + day_offset
-        weekday = vara(jd, lat, lon, 0.0, PARASHARI_LAHIRI, True)
-        assert weekday.status == VaraStatus.OK
-        assert weekday.index == day_offset, "holdout date arithmetic assumption broke"
-
-        midnight = _midnight_ut(jd)
-        rise = sunrise(midnight, lat, lon, 0.0, PARASHARI_LAHIRI, True)
-        set_ = sunset(midnight, lat, lon, 0.0, PARASHARI_LAHIRI, True)
-        day_duration = set_.julian_day_ut - rise.julian_day_ut
-
+        day = (2025, 3, 2 + day_offset)
+        result_by_element = {}
         for element in _ELEMENTS:
-            result = trikalam_period(element, jd, lat, lon, 0.0, PARASHARI_LAHIRI, True, PYJHORA_TRIKALAM_V1)
-            expected_start = rise.julian_day_ut + day_duration * _EXPECTED_OFFSETS[element][day_offset]
-            assert result.start_julian_day_ut == pytest.approx(expected_start, abs=1e-9)
+            result = trikalam_period(element, local_jd(day, 12, 0, zone_name), lat, lon, 0.0, PARASHARI_LAHIRI, True,
+                                     PYJHORA_TRIKALAM_V1, timezone=zone_name)
+            assert result.status == TrikalamStatus.OK and result.weekday_index == day_offset
+            daylight = result.sunset_julian_day_ut - result.sunrise_julian_day_ut
+            expected = result.sunrise_julian_day_ut + daylight * _EXPECTED_OFFSETS[element][day_offset]
+            assert result.start_julian_day_ut == pytest.approx(expected, abs=1e-9)
+            result_by_element[element] = result
+        assert len({r.sunrise_julian_day_ut for r in result_by_element.values()}) == 1
 
 
-@pytest.mark.parametrize("holdout_id,date_tuple,lat,lon", _CIRCUMPOLAR, ids=[h[0] for h in _CIRCUMPOLAR])
-def test_circumpolar_is_indeterminate(holdout_id, date_tuple, lat, lon):
-    y, m, d = date_tuple
-    jd = swe.julday(y, m, d, 12.0, swe.GREG_CAL)
+@pytest.mark.parametrize("holdout_id,day,lat,lon,zone_name", _CIRCUMPOLAR, ids=[h[0] for h in _CIRCUMPOLAR])
+def test_circumpolar_is_indeterminate(holdout_id, day, lat, lon, zone_name):
     for element in _ELEMENTS:
-        result = trikalam_period(element, jd, lat, lon, 0.0, PARASHARI_LAHIRI, True, PYJHORA_TRIKALAM_V1)
+        result = trikalam_period(element, validator.local_noon_jd(day, zone_name), lat, lon, 0.0, PARASHARI_LAHIRI,
+                                 True, PYJHORA_TRIKALAM_V1, timezone=zone_name)
         assert result.status == TrikalamStatus.INDETERMINATE
         assert result.start_julian_day_ut is None
         assert result.end_julian_day_ut is None
@@ -122,41 +120,34 @@ def test_circumpolar_is_indeterminate(holdout_id, date_tuple, lat, lon):
 
 
 def test_unknown_variant_raises():
-    jd = swe.julday(2025, 3, 2, 12.0, swe.GREG_CAL)
     with pytest.raises(ValueError):
-        trikalam_period(TrikalamElement.RAHU_KALAM, jd, 28.6667, 77.2167, variant="NOT_A_REAL_VARIANT")
+        trikalam_period(TrikalamElement.RAHU_KALAM, local_jd((2025, 3, 2), 12, 0, "Asia/Kolkata"), 28.6667, 77.2167,
+                        variant="NOT_A_REAL_VARIANT", timezone="Asia/Kolkata")
+
+
+def _delhi_sunrise(day=(2025, 3, 2)):
+    lat, lon, zone_name = DELHI
+    rise = sunrise(local_jd(day, 0, 0, zone_name), lat, lon, 0.0, PARASHARI_LAHIRI, True)
+    assert rise.status == RiseSetStatus.OK
+    return rise.julian_day_ut
 
 
 def test_pre_sunrise_instant_mirrors_pyjhora_mixed_behaviour():
-    """ADR-0060 Decision item 7(b): the window is computed from the query
-    instant's OWN calendar-day sunrise/sunset (not rolled back), but the
-    offset is selected using panchanga.vara's rolled-back weekday. An
-    instant a few hours before a day's sunrise must therefore: (a) use
-    that SAME day's sunrise/sunset for the window, and (b) use the
-    PREVIOUS day's weekday to select the offset."""
+    """An instant an hour before a local day's sunrise uses that SAME local day's daylight for the window, and the
+    PREVIOUS day's weekday (PyJHora vedic_weekday) to select the offset."""
 
-    lat, lon = 28.6667, 77.2167
-    midnight = swe.julday(2025, 3, 2, 0.0, swe.GREG_CAL)  # 2025-03-02 00:00 UT, a Sunday.
-    day_rise = sunrise(midnight, lat, lon, 0.0, PARASHARI_LAHIRI, True)
-    assert day_rise.status == RiseSetStatus.OK
-
-    before_sunrise = day_rise.julian_day_ut - (1.0 / 24.0)  # one hour earlier, still 2025-03-02 UT.
-    weekday = vara(before_sunrise, lat, lon, 0.0, PARASHARI_LAHIRI, True)
-    assert weekday.status == VaraStatus.OK
-    assert weekday.index == 6, "expected Saturday (rolled back from Sunday)"
-
-    result = trikalam_period(
-        TrikalamElement.RAHU_KALAM, before_sunrise, lat, lon, 0.0, PARASHARI_LAHIRI, True, PYJHORA_TRIKALAM_V1
-    )
-    assert result.status == TrikalamStatus.OK
-    assert result.weekday_index == 6
-
-    day_set = sunset(midnight, lat, lon, 0.0, PARASHARI_LAHIRI, True)
-    day_duration = day_set.julian_day_ut - day_rise.julian_day_ut
-    expected_start = day_rise.julian_day_ut + day_duration * _EXPECTED_OFFSETS[TrikalamElement.RAHU_KALAM][6]
-    assert result.start_julian_day_ut == pytest.approx(expected_start, abs=1e-9), (
-        "window must use THIS calendar day's sunrise, not the rolled-back day's"
-    )
+    lat, lon, zone_name = DELHI
+    day_rise = _delhi_sunrise()
+    before_sunrise = day_rise - 1.0 / 24.0
+    result = trikalam_period(TrikalamElement.RAHU_KALAM, before_sunrise, lat, lon, 0.0, PARASHARI_LAHIRI, True,
+                             PYJHORA_TRIKALAM_V1, timezone=zone_name)
+    assert result.status == TrikalamStatus.OK and result.local_date == "2025-03-02"
+    assert result.weekday_index == 6, "expected Saturday (rolled back from Sunday)"
+    assert result.sunrise_julian_day_ut == day_rise
+    day_set = sunset(day_rise, lat, lon, 0.0, PARASHARI_LAHIRI, True)
+    daylight = day_set.julian_day_ut - day_rise
+    expected_start = day_rise + daylight * _EXPECTED_OFFSETS[TrikalamElement.RAHU_KALAM][6]
+    assert result.start_julian_day_ut == pytest.approx(expected_start, abs=1e-9)
 
 
 #: ULP-scale epsilon for the boundary battery below - roughly 86 microseconds
@@ -168,87 +159,36 @@ _ULP_EPSILON_DAYS = 1e-9
 
 
 def test_ulp_boundary_at_the_exact_sunrise_weekday_rollover():
-    """A genuine ULP battery, not a tolerance check: perturbs the query
-    instant by _ULP_EPSILON_DAYS on either side of the EXACT sunrise Julian
-    Day where panchanga.vara's weekday rolls over, and asserts the offset
-    selection flips at exactly that instant - the discontinuity ADR-0060
-    item 7(b) documents, tested at floating-point resolution rather than a
-    coarse (e.g. one-hour) approximation of it."""
-
-    lat, lon = 28.6667, 77.2167
-    midnight = swe.julday(2025, 3, 2, 0.0, swe.GREG_CAL)  # 2025-03-02, a Sunday.
-    day_rise = sunrise(midnight, lat, lon, 0.0, PARASHARI_LAHIRI, True)
-    assert day_rise.status == RiseSetStatus.OK
-    exact_sunrise = day_rise.julian_day_ut
-
-    just_before = exact_sunrise - _ULP_EPSILON_DAYS
-    just_at_or_after = exact_sunrise  # panchanga.vara's own boundary is `>=`.
-
-    before = trikalam_period(TrikalamElement.RAHU_KALAM, just_before, lat, lon, 0.0, PARASHARI_LAHIRI, True, PYJHORA_TRIKALAM_V1)
-    at_boundary = trikalam_period(TrikalamElement.RAHU_KALAM, just_at_or_after, lat, lon, 0.0, PARASHARI_LAHIRI, True, PYJHORA_TRIKALAM_V1)
-
+    lat, lon, zone_name = DELHI
+    exact_sunrise = _delhi_sunrise()
+    before = trikalam_period(TrikalamElement.RAHU_KALAM, exact_sunrise - _ULP_EPSILON_DAYS, lat, lon, 0.0,
+                             PARASHARI_LAHIRI, True, PYJHORA_TRIKALAM_V1, timezone=zone_name)
+    at_boundary = trikalam_period(TrikalamElement.RAHU_KALAM, exact_sunrise, lat, lon, 0.0, PARASHARI_LAHIRI, True,
+                                  PYJHORA_TRIKALAM_V1, timezone=zone_name)
     assert before.status == TrikalamStatus.OK and at_boundary.status == TrikalamStatus.OK
     assert before.weekday_index == 6, "1 ULP before sunrise must still be the rolled-back weekday (Saturday)"
     assert at_boundary.weekday_index == 0, "at/after sunrise must already be the new weekday (Sunday)"
-    # A genuine discontinuity: the two starts must differ by roughly a full
-    # offset-table step (0.125 x day-length, at least ~30 minutes at any
-    # holdout latitude), not by anything resembling the 1e-9 day input
-    # perturbation - proving the flip is a real logic branch, not noise.
+    assert before.sunrise_julian_day_ut == at_boundary.sunrise_julian_day_ut == exact_sunrise
     assert abs(at_boundary.start_julian_day_ut - before.start_julian_day_ut) > 0.02
 
 
 def test_negative_control_ulp_boundary_battery_actually_fails_on_a_broken_rollback(monkeypatch):
-    """Demonstrates the ULP test above is failure-capable: temporarily
-    breaks panchanga.vara's rollback (so the weekday no longer flips at the
-    sunrise boundary), confirms the SAME assertion this file's ULP test
-    uses would then fail, restores the real function, and re-verifies the
-    boundary is precise again. Mirrors this repository's established
-    negative-control pattern (test_panchanga.py, certify_panchanga.py's
-    Gate F)."""
-
-    lat, lon = 28.6667, 77.2167
-    midnight = swe.julday(2025, 3, 2, 0.0, swe.GREG_CAL)
-    day_rise = sunrise(midnight, lat, lon, 0.0, PARASHARI_LAHIRI, True)
-    exact_sunrise = day_rise.julian_day_ut
-    just_before = exact_sunrise - _ULP_EPSILON_DAYS
-
-    import engine.astrology.trikalam as trikalam_module
-
-    real_vara = trikalam_module.vara
-
-    def _always_same_weekday(*args, **kwargs):
-        # Always report the pre-rollover weekday - the rollback never happens.
-        result = real_vara(*args, **kwargs)
-        if result.status != VaraStatus.OK:
-            return result
-        from dataclasses import replace
-        return replace(result, index=6)
-
-    monkeypatch.setattr(trikalam_module, "vara", _always_same_weekday)
-    try:
-        broken_before = trikalam_period(TrikalamElement.RAHU_KALAM, just_before, lat, lon, 0.0, PARASHARI_LAHIRI, True, PYJHORA_TRIKALAM_V1)
-        broken_at = trikalam_period(TrikalamElement.RAHU_KALAM, exact_sunrise, lat, lon, 0.0, PARASHARI_LAHIRI, True, PYJHORA_TRIKALAM_V1)
-        negative_control_caught = broken_at.weekday_index != 0  # would fail the real test's assertion
-        assert negative_control_caught, "negative control: broken rollback was NOT caught by the ULP boundary check"
-    finally:
-        monkeypatch.undo()
-
-    assert trikalam_module.vara is real_vara
-    restored_before = trikalam_period(TrikalamElement.RAHU_KALAM, just_before, lat, lon, 0.0, PARASHARI_LAHIRI, True, PYJHORA_TRIKALAM_V1)
-    restored_at = trikalam_period(TrikalamElement.RAHU_KALAM, exact_sunrise, lat, lon, 0.0, PARASHARI_LAHIRI, True, PYJHORA_TRIKALAM_V1)
-    assert restored_before.weekday_index == 6
+    lat, lon, zone_name = DELHI
+    exact_sunrise = _delhi_sunrise()
+    monkeypatch.setattr(trikalam_module, "_vedic_weekday", lambda local_day, query, rise: 6)
+    broken_at = trikalam_period(TrikalamElement.RAHU_KALAM, exact_sunrise, lat, lon, 0.0, PARASHARI_LAHIRI, True,
+                                PYJHORA_TRIKALAM_V1, timezone=zone_name)
+    assert broken_at.weekday_index != 0, "negative control: broken rollback was NOT caught by the ULP boundary check"
+    monkeypatch.undo()
+    restored_at = trikalam_period(TrikalamElement.RAHU_KALAM, exact_sunrise, lat, lon, 0.0, PARASHARI_LAHIRI, True,
+                                  PYJHORA_TRIKALAM_V1, timezone=zone_name)
     assert restored_at.weekday_index == 0
 
 
 def test_negative_control_broken_offset_table_is_caught_by_independent_reference(monkeypatch):
-    """Demonstrates the independent validator (validate_trikalam_holdout,
-    a genuinely separate re-typed table) actually catches a corrupted
-    engine table, then confirms it is undone and agreement is restored -
-    mirrors test_panchanga.py's established negative-control pattern."""
-
-    jd = swe.julday(2025, 3, 2, 12.0, swe.GREG_CAL)  # H10, a Sunday.
-    lat, lon = 28.6667, 77.2167
-
+    lat, lon, zone_name = DELHI
+    day = (2025, 3, 2)
+    query = validator.local_noon_jd(day, zone_name)
     broken_table = {
         PYJHORA_TRIKALAM_V1: {
             TrikalamElement.RAHU_KALAM: (0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0),  # wrong on purpose
@@ -257,18 +197,15 @@ def test_negative_control_broken_offset_table_is_caught_by_independent_reference
         }
     }
     monkeypatch.setattr(trikalam_module, "_OFFSETS", broken_table)
-
-    broken_result = trikalam_period(
-        TrikalamElement.RAHU_KALAM, jd, lat, lon, 0.0, PARASHARI_LAHIRI, True, PYJHORA_TRIKALAM_V1
-    )
-    ref = validator.exact_trikalam("rahu_kalam", jd, lat, lon, 0.0, PARASHARI_LAHIRI, True)
-    assert broken_result.start_julian_day_ut != ref.start_julian_day_ut, (
-        "negative control did not actually break anything - test is vacuous"
-    )
-
+    broken = trikalam_period(TrikalamElement.RAHU_KALAM, query, lat, lon, 0.0, PARASHARI_LAHIRI, True,
+                             PYJHORA_TRIKALAM_V1, timezone=zone_name)
+    ref = validator.exact_trikalam("rahu_kalam", day, query, lat, lon, zone_name, 0.0, PARASHARI_LAHIRI, True)
+    assert abs(broken.start_julian_day_ut - ref.start_julian_day_ut) > validator.AGREEMENT_DAYS
     monkeypatch.undo()
+    restored = trikalam_period(TrikalamElement.RAHU_KALAM, query, lat, lon, 0.0, PARASHARI_LAHIRI, True,
+                               PYJHORA_TRIKALAM_V1, timezone=zone_name)
+    assert abs(restored.start_julian_day_ut - ref.start_julian_day_ut) <= validator.AGREEMENT_DAYS
 
-    restored_result = trikalam_period(
-        TrikalamElement.RAHU_KALAM, jd, lat, lon, 0.0, PARASHARI_LAHIRI, True, PYJHORA_TRIKALAM_V1
-    )
-    assert restored_result.start_julian_day_ut == ref.start_julian_day_ut
+
+def test_validator_passes():
+    assert validator._run()["mismatches"] == []

@@ -99,10 +99,13 @@ def test_separation_agrees_with_hardened_aspects_including_unnormalised_inputs()
 
 @pytest.mark.parametrize("field, value", [
     ("profile_name", "kp_krishnamurti"), ("ayanamsa_mode", swe.SIDM_KRISHNAMURTI), ("frame", "tropical"),
-    ("house_system", "P"), ("node_policy", "true"), ("ephemeris_mode", "moseph"), ("time_basis", "TT"),
+    ("house_system", "W"), ("node_policy", "true"), ("ephemeris_mode", "moseph"), ("time_basis", "TT"),
 ])
 def test_view_refuses_any_natal_provenance_field_that_differs(field, value):
+    # Post-freeze correction (disclosed in REMEDIATION_RECORD v2): the frozen row used house_system "P", which is
+    # PARASHARI_LAHIRI's own Placidus value and so altered nothing; "W" differs. Each row must really differ.
     natal = _natal()
+    assert dataclasses.asdict(natal.provenance)[field] != value
     altered = dataclasses.replace(natal, provenance=dataclasses.replace(natal.provenance, **{field: value}))
     with pytest.raises(TransitProfileError, match=field):
         transit_view(altered, swe.julday(2025, 3, 21, 6.0), 28.6, 77.2, PARASHARI_LAHIRI)

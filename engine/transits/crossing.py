@@ -148,15 +148,22 @@ def find_crossings(
         pieces.append((station_jd, station_lon, t1, lon1))
 
     # 2. Crossing pass: bisect the wrapped difference on monotone pieces.
+    #    A root exactly on a piece endpoint (a window endpoint, an internal
+    #    grid sample, or a station) has no sign change to bisect. Exact
+    #    sample roots are collected once, keyed by instant, and reported
+    #    below; an exact root at a station is left to the tangent rule
+    #    (the body touches the target and reverses, so it does not cross).
     events = []
+    station_instants = {station_jd for station_jd, _ in stations}
+    exact_roots = set()
     for t0, lon0, t1, lon1 in pieces:
         d0, d1 = diff(lon0), diff(lon1)
-        if d0 == 0.0:
-            # Exact hit on a sample; the refinement below still runs
-            # via the sign-change branch when d0*d1 < 0; a same-sign
-            # tangency is handled by the station rule.
-            pass
-        if d0 * d1 >= 0:
+        if d0 == 0.0 or d1 == 0.0:
+            for instant, difference in ((t0, d0), (t1, d1)):
+                if difference == 0.0 and instant not in station_instants:
+                    exact_roots.add(instant)
+            continue
+        if d0 * d1 > 0:
             continue
         if abs(d0 - d1) > 180.0:
             continue  # the piece crossed target+180, not target
@@ -176,6 +183,21 @@ def find_crossings(
             target_longitude=target,
             julian_day=event_jd,
             direction=1 if speed_event >= 0 else -1,
+            residual_arcsec=abs(diff(lon_event)) * 3600.0,
+            kind=kind,
+            profile_name=profile.name,
+            provenance=provenance,
+        ))
+
+    for event_jd in sorted(exact_roots):
+        lon_event, speed_event = state(event_jd)
+        if speed_event == 0.0:
+            continue  # a stationary exact contact is the tangent rule's
+        events.append(TransitEvent(
+            body=body,
+            target_longitude=target,
+            julian_day=event_jd,
+            direction=1 if speed_event > 0 else -1,
             residual_arcsec=abs(diff(lon_event)) * 3600.0,
             kind=kind,
             profile_name=profile.name,

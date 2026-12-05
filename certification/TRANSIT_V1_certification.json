@@ -1,8 +1,8 @@
 {
  "schema": "transit_v1_certification",
  "adr": "ADR-0008",
- "date": "2026-12-04",
- "scope": "longitude-crossing primitive; sign/nakshatra ingresses (with declared_division, H-02 fix Option 1, ADR-0065); returns; natal conjunctions; natal-relative view",
+ "date": "2026-12-05",
+ "scope": "longitude-crossing primitive; sign/nakshatra ingresses (with declared_division, H-02 fix Option 1, ADR-0065, and the direction-aware entered_division, ADR-0152 D3); returns (inherited from find_crossings through a committed neutrality test, ADR-0152 D6 / DP-040 1-B); natal conjunctions (gate G, DP-040 2-A); natal-relative view (gate H, DP-040 3-A)",
  "decisions": {
   "TR-A": "event-time guarantee 1e-6 day; bisection bracket 1e-9 day",
   "TR-B": "45 deg max motion per sample, speed bounds x safety 4",
@@ -318,6 +318,34 @@
     "transits.nakshatra_ingress",
     "transits.sign_ingress"
    ]
+  },
+  "F_entered_division": {
+   "cases_checked": 59,
+   "retrograde_cases": 4,
+   "wrap_cases": 3,
+   "negative_control_verified": true,
+   "exercises": [
+    "transits.crossing",
+    "transits.nakshatra_ingress",
+    "transits.sign_ingress"
+   ]
+  },
+  "G_natal_conjunctions": {
+   "pairs_checked": 14,
+   "tie_orders_checked": 3,
+   "negative_control_verified": true,
+   "exercises": [
+    "transits.natal_conjunctions"
+   ]
+  },
+  "H_natal_view": {
+   "provenance_fields_refused": 7,
+   "contacts": 90,
+   "separations_checked": 50090,
+   "negative_control_verified": true,
+   "exercises": [
+    "transits.natal_view"
+   ]
   }
  },
  "explicit_non_claims": [
@@ -369,7 +397,8 @@
      "exercised_by": [
       "A_residual_battery",
       "D_independent_validator",
-      "E_declared_division"
+      "E_declared_division",
+      "F_entered_division"
      ]
     }
    ]
@@ -385,7 +414,8 @@
       "A_residual_battery",
       "C_oracle_anchors",
       "D_independent_validator",
-      "E_declared_division"
+      "E_declared_division",
+      "F_entered_division"
      ]
     }
    ]
@@ -400,7 +430,8 @@
      "exercised_by": [
       "A_residual_battery",
       "D_independent_validator",
-      "E_declared_division"
+      "E_declared_division",
+      "F_entered_division"
      ]
     }
    ]
@@ -411,9 +442,10 @@
     {
      "callable": "engine.transits.events.returns",
      "kind": "callable",
-     "disposition": "OPEN_SCOPE_OVERCLAIM",
+     "disposition": "INHERITED_NEUTRALITY_PROVEN",
      "exercised_by": [],
-     "backlog_entry": "OVERCLAIM-TRANSIT-RETURNS"
+     "delegate": "engine.transits.crossing.find_crossings",
+     "neutrality_test": "engine/tests/test_transit_scope_dispositions.py::test_returns_is_neutral_over_find_crossings"
     }
    ]
   },
@@ -423,9 +455,10 @@
     {
      "callable": "engine.transits.events.natal_conjunctions",
      "kind": "callable",
-     "disposition": "OPEN_SCOPE_OVERCLAIM",
-     "exercised_by": [],
-     "backlog_entry": "OVERCLAIM-TRANSIT-NATAL-CONJUNCTIONS"
+     "disposition": "GATED",
+     "exercised_by": [
+      "G_natal_conjunctions"
+     ]
     }
    ]
   },
@@ -435,9 +468,10 @@
     {
      "callable": "engine.transits.view.transit_view",
      "kind": "callable",
-     "disposition": "OPEN_SCOPE_OVERCLAIM",
-     "exercised_by": [],
-     "backlog_entry": "OVERCLAIM-TRANSIT-NATAL-VIEW"
+     "disposition": "GATED",
+     "exercised_by": [
+      "H_natal_view"
+     ]
     }
    ]
   }

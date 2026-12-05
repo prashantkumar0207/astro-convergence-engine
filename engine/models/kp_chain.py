@@ -35,10 +35,22 @@ class KpChain:
     sub_sub_lord
         SS: KP sub-sub lord.
     nearest_boundary_arcsec
-        Distance to the closest owning-interval boundary at any
-        level, in arcseconds. Small values mean the classification
-        is boundary-critical and upstream longitude precision
-        dominates the result.
+        Legacy proximity (certified KP_CHAIN_V1 value, unchanged):
+        distance in arcseconds to the closest STAR (nakshatra), SUB
+        or SUB-SUB boundary only. It does NOT include the sign
+        boundary, so a longitude at a sign edge that is not also a
+        star edge can show a large value here while its sign (and
+        sign lord) is boundary-critical (forensic F06; ADR-0152 D2).
+    sign_boundary_arcsec
+        ADR-0152 D2 (additive): distance in arcseconds to the nearest
+        sign boundary (a multiple of 30 degrees), from the same exact
+        rational longitude.
+    nearest_any_boundary_arcsec
+        ADR-0152 D2 (additive): the complete-chain warning, the
+        minimum of `nearest_boundary_arcsec` and
+        `sign_boundary_arcsec`. Small values mean some level of the
+        classification (sign, star, sub or sub-sub) is
+        boundary-critical and upstream longitude precision dominates.
     """
 
     sign_number: int
@@ -53,6 +65,8 @@ class KpChain:
     sub_sub_lord: str
 
     nearest_boundary_arcsec: float
+    sign_boundary_arcsec: float
+    nearest_any_boundary_arcsec: float
 
     @property
     def sign_zero_based(self) -> int:

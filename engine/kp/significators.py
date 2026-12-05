@@ -36,6 +36,7 @@ occupant/significator pool.
 
 import hashlib
 
+from engine.kp.chart import KP_SYNTHETIC_FIXTURE_PROVENANCE, require_kp_profile
 from engine.kp.tables import KP_LORD_FULL_NAMES
 from engine.models.kp_chart import KpChart
 from engine.models.kp_significator import KpSignificatorJudgment
@@ -204,10 +205,14 @@ def judge_marriage(chart: KpChart) -> KpSignificatorJudgment:
     PROMISED or DENIED (ADR-0078 section 7; root DECISION_LOG.md D-003's
     zero-tolerance discipline extended to categorical completeness).
 
-    `chart` must be a KpChart built under the ratified KP_KRISHNAMURTI
-    profile (engine.kp.chart.kp_chart/kp_chart_from_snapshot already
-    enforce this)."""
+    `chart` must carry the complete ratified KP_KRISHNAMURTI provenance
+    (as engine.kp.chart.kp_chart/kp_chart_from_snapshot produce), or the
+    self-declared KP_SYNTHETIC_FIXTURE_PROVENANCE of a hand-built
+    rule-logic fixture. Anything else, including no provenance, raises
+    KpProfileError naming the differing fields (ADR-0152 F11)."""
 
+    if chart.provenance != KP_SYNTHETIC_FIXTURE_PROVENANCE:
+        require_kp_profile(chart.provenance)
     cusp_lons = [cusp.longitude for cusp in chart.cusps]
     sub_lord = full_name(chart.cusps[6].chain.sub_lord)
     sigs = signification_set(sub_lord, chart, cusp_lons)

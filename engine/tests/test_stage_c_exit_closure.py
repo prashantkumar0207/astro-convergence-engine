@@ -435,12 +435,17 @@ def test_no_finding_is_open_and_the_clause_is_established():
     assert c4.open_findings(json.loads(BACKLOG.read_text(encoding="utf-8"))) == {}
 
 
-def test_the_three_transit_overclaims_are_untouched():
+def test_the_three_transit_overclaims_are_closed_only_by_adr_0152():
+    """Stage C left them untouched; they close by owner decision ADR-0152 D6 (DP-040 1-B, 2-A, 3-A), not here."""
+
     backlog = json.loads(BACKLOG.read_text(encoding="utf-8"))
     entries = {entry["id"]: entry for entry in backlog["entries"]}
-    for entry in ("OVERCLAIM-TRANSIT-RETURNS", "OVERCLAIM-TRANSIT-NATAL-CONJUNCTIONS", "OVERCLAIM-TRANSIT-NATAL-VIEW"):
-        assert entries[entry]["status"] == "OPEN"
-        assert entries[entry]["disposition"] == "OPEN_SCOPE_OVERCLAIM"
+    expected = {"OVERCLAIM-TRANSIT-RETURNS": "RESOLVED_INHERITED_NEUTRALITY_PROVEN",
+                "OVERCLAIM-TRANSIT-NATAL-CONJUNCTIONS": "RESOLVED_CERTIFIED",
+                "OVERCLAIM-TRANSIT-NATAL-VIEW": "RESOLVED_CERTIFIED"}
+    for name, disposition in expected.items():
+        assert entries[name]["status"] == "CLOSED" and entries[name]["disposition"] == disposition
+        assert "ADR-0152 D6" in entries[name]["evidence"]
 
 
 def test_withdrawing_the_support_artifact_reopens_the_findings_through_the_command_line(tmp_path):

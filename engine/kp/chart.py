@@ -9,7 +9,7 @@ point verifies provenance and rejects anything else (Decision KP-B:
 mean node is asserted, matching the certified legacy KP profile).
 """
 
-from dataclasses import asdict
+from dataclasses import asdict, replace
 
 import swisseph as swe
 
@@ -37,6 +37,12 @@ class KpProfileError(ValueError):
 #: (Krishnamurti ayanamsa, Placidus cusps, mean node, sidereal frame, strict Swiss ephemeris), not
 #: only its name (forensic finding F11, 2026-12-05).
 KP_PROVENANCE = profile_provenance(KP_KRISHNAMURTI)
+
+#: The self-declared marker a hand-built rule-logic fixture carries (ADR-0152 F11). It is the KP
+#: provenance with ephemeris_mode="synthetic_fixture": `judge_marriage` judges it (so the frozen rule
+#: logic stays testable on synthetic charts), but no astronomy path can produce it and both
+#: `kp_chart_from_snapshot` and the interpretation boundary refuse it as a non-KP profile.
+KP_SYNTHETIC_FIXTURE_PROVENANCE = replace(KP_PROVENANCE, ephemeris_mode="synthetic_fixture")
 
 
 def require_kp_profile(provenance) -> None:

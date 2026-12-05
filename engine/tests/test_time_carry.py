@@ -81,7 +81,23 @@ def test_carry_across_second_minute_date_and_dst_edges(args, expected_utc):
     data = birth(*args)
     validate_birth_data(data)
     assert utc_iso(data) == expected_utc
-    assert local_datetime(data) == datetime.fromisoformat(expected_utc)
+    # Post-freeze correction (disclosed in REMEDIATION_RECORD v2): compare instants explicitly. PEP 495 makes any
+    # inter-zone `==` involving a repeated (fold) local time False even for identical instants, so the frozen
+    # `local == utc` comparison could never pass for the fall-back rows. Expected values are unchanged.
+    local = local_datetime(data)
+    assert local.tzinfo == ZoneInfo(args[6])
+    assert local.astimezone(timezone.utc) == datetime.fromisoformat(expected_utc)
+    assert local.timestamp() == datetime.fromisoformat(expected_utc).timestamp()
+
+
+@pytest.mark.parametrize("fold, wall, offset_hours, wall_fold", [
+    (0, (1, 0, 0), -5, 1),  # 01:59:59 EDT + 1 s = 01:00:00 EST (the repeated hour's second occurrence)
+    (1, (2, 0, 0), -5, 0),  # 01:59:59 EST + 1 s = 02:00:00 EST
+])
+def test_fall_back_carry_wall_time_offset_and_fold(fold, wall, offset_hours, wall_fold):
+    local = local_datetime(birth(2025, 11, 2, 1, 59, 59.9999999, "America/New_York", fold))
+    assert (local.hour, local.minute, local.second, local.microsecond) == wall + (0,)
+    assert local.utcoffset().total_seconds() == offset_hours * 3600 and local.fold == wall_fold
 
 
 def test_spring_forward_carry_local_wall_time_is_after_the_gap():

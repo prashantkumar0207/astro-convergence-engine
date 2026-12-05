@@ -138,3 +138,56 @@ def test_the_forensic_backward_windows_are_gone():
         assert result.status == TrikalamStatus.OK
         assert result.end_julian_day_ut - result.start_julian_day_ut > 0
         assert timedelta(days=result.end_julian_day_ut - result.start_julian_day_ut) > timedelta(minutes=60)
+
+
+def test_rounding_overshoot_past_sunset_is_capped_not_hidden():
+    """Added after the freeze (disclosed in REMEDIATION_RECORD v2): offset 0.875 + 1/8 = 1 ends exactly at sunset,
+    and the two float roundings carry the computed end past sunset on a small share of real days (63 of 4380 sampled
+    daylights). Those ordinary days must stay OK with the end capped at sunset, never be hidden as INDETERMINATE."""
+
+    found = 0
+    for _, _, lat, lon, tz in CASES:
+        day = date(2024, 1, 7)  # a Sunday: Rahu Kalam offset 0.875
+        for _ in range(160):
+            key = (day.year, day.month, day.day)
+            rise, set_ = expected_daylight(key, lat, lon, tz)
+            daylight = set_ - rise
+            if rise + daylight * 0.875 + 0.125 * daylight > set_:
+                result = trikalam_period(TrikalamElement.RAHU_KALAM, local_jd(key, 12, 0, tz), lat, lon, timezone=tz)
+                assert result.status == TrikalamStatus.OK and result.weekday_index == 0
+                assert result.end_julian_day_ut == set_
+                found += 1
+            day += timedelta(days=7)
+    assert found >= 2
+
+
+def test_window_outside_its_daylight_is_refused_not_reported(monkeypatch):
+    """Added after the freeze (disclosed in REMEDIATION_RECORD v2): with the frozen offsets (at most 0.875) a positive
+    daylight always contains its window, so the containment check is a fail-closed guard. Patched with an offset
+    that would carry the window past sunset, the result must be INDETERMINATE, never a reported window."""
+
+    import engine.astrology.trikalam as trikalam_module
+
+    broken = {PYJHORA_TRIKALAM_V1: dict(_OFFSETS[PYJHORA_TRIKALAM_V1])}
+    broken[PYJHORA_TRIKALAM_V1][TrikalamElement.RAHU_KALAM] = (0.95,) * 7
+    monkeypatch.setattr(trikalam_module, "_OFFSETS", broken)
+    day, lat, lon, tz = (2025, 3, 21), 35.6762, 139.6503, "Asia/Tokyo"
+    result = trikalam_period(TrikalamElement.RAHU_KALAM, local_jd(day, 12, 0, tz), lat, lon, timezone=tz)
+    assert result.status == TrikalamStatus.INDETERMINATE and result.start_julian_day_ut is None
+
+
+@pytest.mark.parametrize("weekday_day", range(23, 30))  # 2025-03-23 (Sunday) to 2025-03-29 (Saturday)
+@pytest.mark.parametrize("element", ELEMENTS)
+def test_swapped_pairing_refused_for_every_offset(element, weekday_day):
+    """Added after the freeze (disclosed in REMEDIATION_RECORD v2): the F01 shape (a 'sunset' before sunrise) must be
+    refused for every weekday offset, including 0.0 and 0.875, where a window check alone could pass."""
+
+    day, lat, lon, tz = (2025, 3, weekday_day), 35.6762, 139.6503, "Asia/Tokyo"
+    rise, _ = expected_daylight(day, lat, lon, tz)
+
+    def early_set(start, *args, **kwargs):
+        return RiseSetResult(RiseSetStatus.OK, rise - 0.37, "set")
+
+    with patch("engine.astrology.trikalam.sunset", early_set):
+        result = trikalam_period(element, local_jd(day, 12, 0, tz), lat, lon, timezone=tz)
+    assert result.status == TrikalamStatus.INDETERMINATE and result.start_julian_day_ut is None

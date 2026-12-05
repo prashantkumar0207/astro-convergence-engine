@@ -100,8 +100,14 @@ def test_the_view_check_rejects_a_foreign_or_missing_natal_provenance():
     assert not view_provenance_is_complete(dataclasses.replace(view, natal_provenance=None), natal, PARASHARI_LAHIRI)
 
 
-def test_the_three_transit_overclaims_stay_open():
+def test_the_three_transit_overclaims_are_disposed_only_by_adr_0152():
+    """M-05 left them open; the owner disposed of them under DP-040 (1-B, 2-A, 3-A) in ADR-0152 D6."""
+
     backlog = json.loads((ROOT / "docs" / "CERTIFICATION_REMEDIATION_BACKLOG.json").read_text(encoding="utf-8"))
     entries = {entry["id"]: entry for entry in backlog["entries"]}
-    for name in ("OVERCLAIM-TRANSIT-RETURNS", "OVERCLAIM-TRANSIT-NATAL-CONJUNCTIONS", "OVERCLAIM-TRANSIT-NATAL-VIEW"):
-        assert entries[name]["status"] == "OPEN" and entries[name]["disposition"] == "OPEN_SCOPE_OVERCLAIM"
+    expected = {"OVERCLAIM-TRANSIT-RETURNS": "RESOLVED_INHERITED_NEUTRALITY_PROVEN",
+                "OVERCLAIM-TRANSIT-NATAL-CONJUNCTIONS": "RESOLVED_CERTIFIED",
+                "OVERCLAIM-TRANSIT-NATAL-VIEW": "RESOLVED_CERTIFIED"}
+    for name, disposition in expected.items():
+        assert entries[name]["status"] == "CLOSED" and entries[name]["disposition"] == disposition
+        assert "ADR-0152 D6" in entries[name]["evidence"]

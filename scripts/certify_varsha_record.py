@@ -150,7 +150,7 @@ PUBLIC_FUNCTIONS = {"bind": ("store", "entities", "entity", "revision", "chart_l
 SUBSTITUTABLE = ("parent", "place", "latitude", "longitude", "half_width", "half_width_seconds", "certainty",
                  "origin_certainty", "natal_parent")
 
-#: Git blobs at main 9ab7a52 (ADR-0150 s3.1): H0, every file in engine/evidence/ and engine/convergence/, SOLAR_RETURN_V1, its
+#: Git blobs at main 9ab7a52 (ADR-0150 s3.1), with the enumerated ADR-0152 re-pins (see ADR_0152_REPINS): H0, every file in engine/evidence/ and engine/convergence/, SOLAR_RETURN_V1, its
 #: crossing kernel, and the Tier-0 astronomy files SOLAR_RETURN_V1 freezes.
 FROZEN_BLOBS = {
     "engine/convergence/__init__.py": "fa2353e37298eadfc67cb85fcfa3a38556c5dc51",
@@ -174,7 +174,7 @@ FROZEN_BLOBS = {
     "engine/evidence/factor_vocabulary.json": "6bb84ddceccb72ca98d50148fbc033ca65284194",
     "engine/evidence/factors.py": "91bfed4df3a3c98e4122c0200f69f313da747d3a",
     "engine/evidence/identifiers.py": "65e05f597726d85b5ee0444fe557b22fa9eeda9b",
-    "engine/evidence/ledger.py": "44eb99288f0d317c943328be7b000e7ac8e7706b",
+    "engine/evidence/ledger.py": "99d3b2107c3e12c865757bfe7a8efb047fd40ffd",
     "engine/evidence/provenance_graph.py": "31ac80ef9b9db4ddff80178745e894ddf13adb45",
     "engine/evidence/rule_registry.py": "4121af1796715eb1dfda2a58c601248373279c12",
     "engine/evidence/rule_registry_data/KP_FIXTURE_MANIFEST.json": "b276469acd4be0e62f82a2e9372e6f893acda79f",
@@ -199,7 +199,7 @@ FROZEN_BLOBS = {
     "engine/evidence/rule_registry_data/verified_snapshot.json": "22fb98b46c2dca83b38046dbd098803337187f41",
     "engine/evidence/rule_registry_data/verified_source.json": "bbd41d6a19bcbd0821bba8a36b807046b3cc97dc",
     "engine/evidence/store.py": "b6da5c83d24461daeee80d946097423bcff8266b",
-    "engine/transits/crossing.py": "4c041c9b1cbe74de3421b4e4c9595928c92119b3",
+    "engine/transits/crossing.py": "bccb817cab8e2c3c73c8e805cc7ffe9db56c4b51",
     "engine/transits/solar_return.py": "dc348cefad56968d0186417d08ad5a7a2bfc71aa",
     "engine/astronomy/astronomy_snapshot.py": "5c597ec15a26de334e292ecac667c7ee4fb257b4",
     "engine/astronomy/ayanamsa.py": "7880f5ebd9bd605545d8984eb89ea3430ce5c22b",
@@ -210,6 +210,13 @@ FROZEN_BLOBS = {
     "engine/astronomy/sidereal_planets.py": "a9c4af0de1c21076629bbd9c4c70be14da275257",
     "engine/models/astronomy_snapshot.py": "52887a1032a4ca94f1b35fcd266beda6ff38a45c",
     "engine/models/provenance.py": "8b7fc0331e7c4e73359b8f2306b828c112eafbde",
+}
+
+#: ADR-0152 D7 / X-3: the enumerated re-pins, made after regression; the historic ADR-0150 s3.1 lineage (main 9ab7a52) is kept here.
+#: (historic pin, current pin); only these files changed, every other pin above is unchanged.
+ADR_0152_REPINS = {
+    "engine/evidence/ledger.py": ("44eb99288f0d317c943328be7b000e7ac8e7706b", "99d3b2107c3e12c865757bfe7a8efb047fd40ffd"),
+    "engine/transits/crossing.py": ("4c041c9b1cbe74de3421b4e4c9595928c92119b3", "bccb817cab8e2c3c73c8e805cc7ffe9db56c4b51"),
 }
 
 
@@ -1352,7 +1359,7 @@ def gate_r8_non_invasiveness():
     for path, blob in FROZEN_BLOBS.items():
         data = (ROOT / path).read_bytes().replace(b"\r\n", b"\n")
         if support._git_blob_id(data) != blob:
-            fail(f"R8: {path} differs from main 9ab7a52")
+            fail(f"R8: {path} differs from its pin (main 9ab7a52 lineage; ADR-0152 re-pins)")
     for folder in ("engine/evidence", "engine/convergence"):
         present = {path.relative_to(ROOT).as_posix() for path in (ROOT / folder).rglob("*")
                    if path.is_file() and "__pycache__" not in path.parts}

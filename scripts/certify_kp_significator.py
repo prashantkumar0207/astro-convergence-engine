@@ -79,7 +79,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import certification_support as support  # noqa: E402
 
 from engine.kp.chain import kp_chain  # noqa: E402
-from engine.kp.chart import kp_chart  # noqa: E402
+from engine.kp.chart import KP_SYNTHETIC_FIXTURE_PROVENANCE, kp_chart  # noqa: E402
 from engine.kp.significators import (  # noqa: E402
     DENY_HOUSES,
     KP_GRAHAS,
@@ -159,7 +159,8 @@ def make_synthetic_chart(cusp_longitudes, body_longitudes, retrograde_names=froz
         )
         for name, lon in body_longitudes.items()
     )
-    return KpChart(julian_day=0.0, bodies=bodies, cusps=cusps, ascendant=bodies[0], provenance=None)
+    return KpChart(julian_day=0.0, bodies=bodies, cusps=cusps, ascendant=bodies[0],
+                   provenance=KP_SYNTHETIC_FIXTURE_PROVENANCE)
 
 
 def find_longitude_with_sub_lord(target_lord: str, start: float = 0.0, step: float = 0.01) -> float:

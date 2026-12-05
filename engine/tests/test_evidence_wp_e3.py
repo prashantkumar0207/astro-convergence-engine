@@ -405,9 +405,16 @@ def test_ac9_the_leakage_check_flags_planted_leaks(world):
 
 
 def test_ac9_a_development_read_before_the_lock_is_not_a_leak(world):
-    members = world.admitted(4)
-    world.ledger.read(Purpose.DEVELOPMENT)
-    world.ledger.freeze_and_select("four", members, 2)
+    """A development read before the lock is not an L1 to L4 leak. Under ADR-0152 D5 it does make every entry it
+    served ineligible for the freeze (H2 pre-selection exposure), so the read here serves only entries outside the
+    frozen set, and freezing a served entry is refused."""
+
+    members = world.admitted(6)
+    for outside in members[4:]:
+        world.ledger.read(Purpose.DEVELOPMENT, event_id=outside)
+    with pytest.raises(LedgerError, match="pre-selection exposure"):
+        world.ledger.freeze_and_select("served", members[3:5], 1)
+    world.ledger.freeze_and_select("four", members[:4], 2)
     assert leakage_findings(world.ledger.path) == []
 
 
