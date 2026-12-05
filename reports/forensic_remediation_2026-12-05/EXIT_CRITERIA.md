@@ -3,101 +3,169 @@ Document status header - keep current on every edit.
 -->
 | Field | Value |
 |---|---|
-| Status | PROPOSED - frozen before code under the owner-authorized CEO directive on PR #80 (comment 7436605137); not ratified |
-| Version | 1.1.0 |
+| Status | PROPOSED - frozen before code for the owner-ratified bundle (PR #80 comments 7437908101 and 7437928539; recorded as `ADR-0152`). Criteria v1.x (KP and F03 only) are retained in s9 as history |
+| Version | 2.0.0 |
 | Owner | Project Owner (`ADR-0051` D4) |
 | Last updated | 2026-12-05 |
-| Review cadence | Until the remediation checkpoint is audited |
+| Review cadence | Until the consolidated CEO certification checkpoint |
 
-# Forensic remediation 2026-12-05: frozen exit criteria and controls
+# Forensic remediation 2026-12-05: frozen exit criteria for the ratified bundle (F11, D1 to D7)
 
-Base: `main` at `dea7ea53f265b44fe9cd89b564354526c7517a39`. P2 (`tajika-dignity-v1` at
-`7607e3f3916cdf9251b49195ee9ab2d18146bffe`) is not touched. Finding labels (F01 to F11) are the input
-forensic register's own labels. They are not repository identifiers.
+Base: `main` `dea7ea53f265b44fe9cd89b564354526c7517a39`. P2 (`7607e3f3916cdf9251b49195ee9ab2d18146bffe`) is
+untouched; O1 to O3 remain pending. Finding labels (F01 to F11) are the forensic register's input labels, not
+repository identifiers. Every test named below is committed in the freeze commit before the code it tests, and
+must fail on the code it replaces wherever it tests a defect. No expected failure counts as a pass: at
+completion the full suite has zero skips and zero xfails.
 
-These criteria, and the tests named here, are committed before any code change. The tests must fail on
-the unchanged code where they test a defect (reproduction), and pass afterwards.
+## Common completion conditions
 
-## 1. Repairs under existing ratified contracts
+- C-1. Full `pytest`: zero failures, zero skips, zero xfails.
+- C-2. Every affected certifier passes: KP chain, KP significator, sign convention, evidence foundations,
+  current engine (Tier-0), transits, solar return, varsha record, trikalam, rise/set, panchanga, plus every other
+  certifier unchanged. Artifacts differ from `dea7ea5` only in volatile fields, except the artifacts whose content
+  this bundle changes by decision (TRANSIT_V1, TRIKALAM_V1, EVIDENCE_FOUNDATIONS_V1, SOLAR_RETURN_V1,
+  VARSHA_RECORD_V1, KP_SIGNIFICATOR_V1 where its gate detail changes); each such change is enumerated in the
+  remediation record.
+- C-3. Governance and coverage gates: ADR numbering, retired identifiers, identifier families, artifact drift,
+  reachability (C4), scope coverage.
+- C-4. Named mutations listed per item, all killed, run by a committed-procedure runner whose output is recorded.
+- C-5. Blob pins: only the enumerated changed files are re-pinned (s8), under `ADR-0152`, after regression; every
+  other pinned blob is byte-identical to `dea7ea5`.
+- C-6. Four-job CI on the pushed draft PR.
 
-### 1.1 KP full-profile boundary (F11)
+## 1. F11 KP full-profile boundary (retained, extended)
 
-Contract: `ADR-0006` (KP chart under `KP_KRISHNAMURTI`) and `ADR-0078` (KP_SIGNIFICATOR_V1, Placidus).
-The profile has five computed provenance fields that matter: Krishnamurti ayanamsa, Placidus (`P`),
-mean node, sidereal frame and strict Swiss ephemeris. The default `time_basis` is also checked.
+Entry paths audited: `kp_chart(BirthData)`, `kp_chart_from_snapshot`, `kp_interpretation.application`
+(`KpSyntheticChart.chart()`), `kp_interpretation.conditions.evaluate`, and the public `judge_marriage`.
 
-| # | Criterion | Test (`engine/tests/test_kp_full_profile_guard.py`) |
-|---|---|---|
-| K-1 | The stock profile is accepted, and the chart's provenance equals the profile, field by field | `test_stock_profile_accepted_and_provenance_is_complete`, `test_birthdata_entry_point_carries_complete_profile` |
-| K-2 | Verdicts under the stock profile are unchanged on the 13 forensic dates | `test_stock_profile_verdicts_unchanged` |
-| K-3 | The whole-sign variant is refused on all 13 forensic dates | `test_whole_sign_variant_refused_on_every_forensic_sample` |
-| K-4 | Seven other house systems, unverified ephemeris and an altered frame, house system, ephemeris mode or time basis are refused, and the refusal names the field | `test_non_placidus_house_systems_refused`, `test_unverified_ephemeris_policy_refused`, `test_snapshot_with_altered_provenance_field_refused` |
-| K-5 | The existing name, ayanamsa and node refusals still hold | `test_existing_name_ayanamsa_node_refusals_still_hold` |
-| K-6 | The condition guard refuses a chart that isn't under the full profile, including one with no provenance | `test_condition_guard_refuses_*` |
-| K-7 | Amended in v1.1.0 (s4). `judge_marriage` stays unguarded and its stock verdict is unchanged | `test_judgment_itself_is_not_a_profile_gate` |
-| K-8 | The changed forensic judgment can't be reached through the adapter or the interpretation boundary | `test_whole_sign_judgment_unreachable_through_any_path` |
-| K-9 | `certify_kp_chain.py`, `certify_kp_significator.py` and `certify_evidence_foundations.py` pass with artifacts unchanged outside volatile fields | Certifier runs |
+- K-1 to K-6, K-8: as v1.1.0 (`engine/tests/test_kp_full_profile_guard.py`).
+- K-7 (replaces the v1.1.0 withdrawal). `judge_marriage` refuses a chart with no provenance or with any provenance
+  other than the full KP profile. Hand-built rule-logic fixtures carry an explicit marker,
+  `KP_SYNTHETIC_FIXTURE_PROVENANCE` (the KP profile with `ephemeris_mode="synthetic_fixture"`), which
+  `judge_marriage` accepts and which the adapter never produces and `require_kp_chart` refuses. Tests:
+  `test_judgment_refuses_missing_or_foreign_provenance`, `test_synthetic_fixture_marker_is_judged_but_never_public`.
+- K-9. Evidence-foundations Gate AD's control "a KP chart under another profile is answered without
+  require_kp_chart" is amended to name the later refusing check (`handed_to`), which proves layering instead of
+  failing on it. Its other controls are unchanged.
+- Mutations: M-K1 house system, M-K2 ephemeris mode, M-K3 condition guard name-only, M-K4 judgment guard removed,
+  M-K5 judgment guard accepts `None`.
 
-Out of scope: a forged provenance that claims `P` over other cusps. Provenance is a declaration, not a
-proof of how the snapshot was computed.
+## 2. D1 Tier-0 fractional-second carry (lock amendment)
 
-Named mutations, each of which must be killed:
-- M-K1: drop the house-system comparison.
-- M-K2: drop the ephemeris-mode comparison.
-- M-K3: revert the condition guard to a name-only check.
-- M-K4: withdrawn in v1.1.0 (s4).
+Rounding contract, frozen: the microsecond is Python `round((second mod 1) x 10^6)` on the binary float, as today.
+When it is below 10^6 the conversion is exactly today's construction (bit-identical result). When it equals 10^6,
+the original civil instant is resolved first, from the whole second and `fold` in the IANA zone, and one second of
+elapsed time is then added in UTC; the returned local time is that instant in the zone. No input in [0, 60) is
+refused for being near 60. No leap seconds: 60 stays invalid and is never produced.
 
-### 1.2 Crossing completeness at exact sample roots (F03): held for decision in v1.1.0 (s4)
+Tests (`engine/tests/test_time_carry.py`):
+- T0-1 reproduction: 22.9999999 converts and `calculate()` succeeds; UTC is the whole-second instant plus 1 s.
+- T0-2 preservation: 200,000 seeded inputs that convert today give bit-identical `local_datetime` and
+  `utc_datetime` (compared with an inline copy of the old formula), fields and `fold` included.
+- T0-3 carries with hand-stated expected UTC: second to minute, minute to hour, 23:59:59.9999999 on 31 December
+  to the next year, the New York spring-forward second before the gap (to 03:00 EDT), and both folds of the
+  New York fall-back hour.
+- T0-4 agreement: over an edge grid (seconds 0, 0.4999995, 0.9999994, 0.9999995, 59.9999994, 59.9999995,
+  59.9999999; minute, day, year, DST gap and fold edges; an LMT-era date), every input validation accepts converts
+  without error to an instant within [whole second, whole second + 1 s]; every DST-gap input is refused by
+  validation.
+- T0-5 no leap second: 60.0 is refused; no conversion yields second 60.
+- Recertification: `certify_current_engine.py`, `test_tier0_certification.py` and
+  `test_official_swetest_reference.py` pass with the Tier-0 artifact unchanged outside volatile fields.
+- Mutations: M-T0-1 drop the carry, M-T0-2 carry in wall-clock time instead of elapsed time, M-T0-3 ignore `fold`
+  when resolving, M-T0-4 truncate instead of round.
 
-Contract: `find_crossings` docstring, "All events ... in [jd_start, jd_end]" (closed window), under
-TRANSIT_V1 (`ADR-0008`). The tangent rule is unchanged.
+## 3. D2 KP proximity
 
-| # | Criterion | Test (`engine/tests/test_transit_exact_roots.py`) |
-|---|---|---|
-| T-1 | A root exactly at the window start, or exactly at the window end, is reported once, in both directions | `test_root_exactly_at_window_*` |
-| T-2 | A root exactly on an internal grid sample is reported once, in both directions | `test_root_exactly_on_internal_sample_is_reported_once` |
-| T-3 | A root on a sample at the 0/360 wrap is reported once, for target 0 and target 360 | `test_wraparound_root_exactly_on_sample_at_zero_degrees` |
-| T-4 | The sign and nakshatra wrappers inherit T-2 | `test_exact_internal_sample_root_through_sign_and_nakshatra_wrappers` |
-| T-5 | A station that touches the target, on a sample or between samples, gives exactly one direction-0 tangent and no crossing | `test_station_touching_target_*` |
-| T-6 | No false roots: a trajectory that never reaches the target, and an exact antipode on a sample, give nothing | `test_trajectory_that_never_reaches_target_has_no_false_root`, `test_antipode_exactly_on_samples_is_not_a_root` |
-| T-7 | A multi-root event set equals an independent closed-form validator | `test_long_window_event_set_matches_independent_validator` |
-| T-8 | Controls: an interior root is still reported once. Real-ephemeris certified timing is unchanged: `certify_transits.py` and `certify_solar_return.py` artifacts are unchanged outside volatile fields | `test_root_strictly_inside_is_reported_once_control`, certifier runs |
+- P-1 `nearest_boundary_arcsec` keeps its legacy value everywhere (legacy equivalence unchanged) and is labelled
+  star, sub and sub-sub only.
+- P-2 new `sign_boundary_arcsec` (distance to the nearer sign boundary) and `nearest_any_boundary_arcsec`
+  (minimum of the two). At 29.999999 degrees: sign 0.0036 arcsec, nearest-any 0.0036, legacy 380.0036.
+- P-3 independent exact (Fraction) recomputation of the sign distance over a seeded battery; lordships unchanged.
+- P-4 consumer audit: no engine consumer reads either proximity field (recorded with the grep).
+- Tests: `engine/tests/test_kp_chain_sign_boundary.py`. Mutations: M-P1 omit sign distance from the minimum,
+  M-P2 measure only the lower sign edge.
 
-Named mutations, each of which must be killed:
-- M-T1: drop exact sample roots again.
-- M-T2: report an exact root at a station as a crossing.
-- M-T3: report a shared-sample root from both adjacent pieces.
-- M-T4: invert the direction of an exact root.
+## 4. D3 transit `entered_division`
 
-## 2. Items returned for decision before code
+Semantics, frozen: for `sign_ingress` and `nakshatra_ingress`, `entered_division` is the division the body is in
+immediately after the event: for direction +1 the division beginning at the boundary, for direction -1 the
+division ending at it (wrapping 1 to 12 or 27). For a tangent (direction 0) it is `None` (no entry). For every
+other kind it is `None`. `declared_division` is unchanged (exact-boundary classification, `ADR-0065`).
 
-These need a contract, lock or normative change, so no code is written for them here.
+- E-1 synthetic forward and retrograde crossings of all 12 sign and 27 nakshatra boundaries, including 0/360,
+  checked against an independent after-event classification.
+- E-2 tangent and plain-crossing semantics.
+- E-3 the forensic Mercury case: JD UT 2460769.0196..., retrograde across 333;20: entered 25, declared 26.
+- E-4 TRANSIT_V1 new gate `F_entered_division` (real ephemeris, forward and retrograde, wrap, negative control);
+  docstrings of the model and events corrected.
+- Tests: `engine/tests/test_transit_entered_division.py`. Mutations: M-E1 ignore direction, M-E2 no wrap,
+  M-E3 tangent given a division.
 
-- **Tier-0 time conversion (F05).** `time_service` is inside the formally locked Tier-0 pipeline (`ADR-0005`, `ADR-0034`).
-- **KP proximity warning (F06).** Correcting it changes a field that is certified as equivalent to the legacy kernel.
-- **Transit destination label (F02).** The current behaviour is the value `ADR-0065` ratified and its Gate E asserts.
-- **Trikalam day pairing (F01).** Correct output needs a calendar or day-pairing convention. Gate B and Gate F share the defect, as common-mode references.
-- **H2 pre-selection exposure (F04).** This needs a new normative eligibility rule.
-- **The three TRANSIT_V1 overclaims (F07).** Each needs a DP-040 owner disposition.
+## 5. D4 Trikalam local-day pairing
 
-## 3. Common gates
+Contract, frozen (variant offsets and `PERIOD_FRACTION` unchanged):
+- `trikalam_period` requires an explicit IANA `timezone` (keyword-only, no default); none is inferred.
+- The local day is the civil date of the query instant in that zone; it starts at local 00:00 resolved with
+  `fold=0`.
+- Daylight: the first sunrise at or after the local day's start, which must fall before the next local day's start,
+  paired with the first sunset after that sunrise.
+- Weekday (PyJHora `vedic_weekday`): the civil weekday of the local date, rolled back one day if the query instant
+  precedes that sunrise.
+- The window is `sunrise + offset x daylight`, length `daylight / 8`. Status OK only if the daylight is strictly
+  positive and the window lies within it; otherwise INDETERMINATE (polar or unavailable).
 
-- Full `pytest`.
-- The four governance and drift gates: `check_adr_numbering.py`, `check_retired_identifiers.py`, `check_identifier_families.py` and `check_artifact_drift.py`.
-- The affected certifiers run on this host.
-- CI only if the branch is pushed, which needs authorization.
+Tests (`engine/tests/test_trikalam_local_day.py`): Tokyo and San Francisco on 2025-03-21, H3 Sydney and
+H7 Tokyo, both longitude signs, DST (New York and London in July), a pre-sunrise query, a local-midnight query,
+polar day and night, a missing timezone (TypeError), an invalid timezone, and the negative control (rise and set
+swapped by patching) refused rather than reported. Certifier: Gate B independent re-derivation with its own
+local-day pairing; Gate F against live PyJHora with the true UTC offset (no tz=0), including H3, H7, both
+signs and DST; holdout timezones named explicitly. Mutations: M-D4-1 UT-midnight pairing, M-D4-2 sunset searched
+from the local midnight, M-D4-3 no weekday rollback, M-D4-4 no positivity check.
 
-## 4. Amendments after the freeze (v1.1.0)
+## 6. D5 H2 pre-selection exposure
 
-Both amendments come from failures in existing certifiers. Neither changes an assertion that is kept.
+Rule, frozen: an EVR served by any granted read whose purpose is selection, tuning, rectification or development,
+before a freeze, is ineligible for that freeze. Exposure attaches to the EVR across revisions and corrections. A
+refused (attempted) read, and an audit read, do not expose. The check and the freeze are one transaction. A
+holdout that has a pre-freeze-exposed member (an older store) is reported by `leakage_findings` (finding L5) and is
+disqualified for blind validation: protocol registration and protected-validation reads against it are refused.
+Nothing is erased.
 
-1. **K-7 and M-K4 withdrawn.**
-   - A guard inside `judge_marriage` made evidence-foundations Gate AD fail. Its control weakens `require_kp_chart` alone and expects that to admit an other-profile chart, and the new guard refused first.
-   - The guard was also bypassable by design. The KP_SIGNIFICATOR_V1 certifier and tests judge synthetic charts with no provenance.
-   - The guard was removed, and Gate AD was not changed. Enforcement is at the adapter, the only producer of computed KP charts, and at the interpretation boundary (`require_kp_chart`).
-2. **F03 held for a decision.**
-   - The kernel fix passed T-1 to T-7 and killed M-T1 to M-T4. It then broke existing pinned evidence: `engine/transits/crossing.py` is blob-frozen by `ADR-0148` SR10 (SOLAR_RETURN_V1 gate J) and by `ADR-0150` s3.1 (VARSHA_RECORD).
-   - SOLAR_RETURN_V1 gate F, its pytest twin and SR6 assert the M-11 loss as a premise.
-   - Re-pinning those blobs and changing that premise amends owner-ratified acceptance criteria, so it needs a decision first.
-   - On this branch the six defect tests are marked strict `xfail` (`raises=AssertionError`). Each still runs and must fail, and its assertions are unchanged. The controls run as ordinary tests.
-   - The fix is on local branch `forensic-remediation-f03-candidate`.
+- Tests (`engine/tests/test_h2_pre_selection_exposure.py`): each excluded purpose refused; viewed-then-corrected
+  refused; attempted-refused and audit reads eligible; untouched eligible; refusal is atomic (no set, holdout or
+  protection rows); a legacy exposure is flagged L5 and disqualified with history intact.
+- Certifier: evidence-foundations Gate I's clean path no longer reads for development before freezing (the
+  read moves after the freeze, where it checks exclusion); Gates H and I gain the refusals and controls above.
+- Mutations: M-H1 no eligibility check, M-H2 count refused reads, M-H3 per-revision exposure, M-H4 no
+  disqualification.
+
+## 7. D6 TRANSIT_V1 overclaims (DP-040 1-B, 2-A, 3-A)
+
+- R-1 (1-B) `returns()` is `INHERITED_NEUTRALITY_PROVEN`, delegate `find_crossings`, with the committed neutrality
+  test `engine/tests/test_transit_scope_dispositions.py::test_returns_is_neutral_over_find_crossings`,
+  element-for-element equality including a tangent case.
+- R-2 (2-A) TRANSIT_V1 gate `G_natal_conjunctions`: labels, (label, event) pairs, time order across targets and
+  stable caller order for ties, with a negative control.
+- R-3 (3-A) TRANSIT_V1 gate `H_natal_view`: full-profile guard (any differing provenance field refused, negative
+  control), separation range [0, 180] and agreement with `engine.astronomy.aspects`, contact set equal to the
+  9 x 10 cross product.
+- R-4 the three backlog entries close; scope coverage reports 0 open transit overclaims.
+- Mutations: M-R1 neutrality broken, M-R2 unstable tie order, M-R3 name-only view guard, M-R4 separation not folded.
+
+## 8. D7 exact crossing roots and pins
+
+- X-1 the frozen F03 tests (`engine/tests/test_transit_exact_roots.py`) pass with no xfail.
+- X-2 the M-11 loss assertion is replaced, in `test_solar_return.py` and SOLAR_RETURN_V1 gate F, by positive
+  completeness (the kernel reports the exact endpoint hit once) plus the unchanged solar-return refusal.
+- X-3 enumerated re-pins (`certify_solar_return.py` SR10 and `certify_varsha_record.py` s3.1), only for files this
+  bundle changes: `engine/transits/crossing.py`, `events.py`, `view.py`, `engine/models/transit_event.py`,
+  `scripts/certify_transits.py`, `validate_transits_holdout.py` if changed, and `engine/evidence/ledger.py`.
+- Mutations: M-T1 to M-T4 (s9).
+
+## 9. History: criteria v1.0.0 and v1.1.0
+
+v1.0.0 froze K-1 to K-9 and T-1 to T-8 at commit `f0b2520`. v1.1.0 (commit `466c520`) withdrew the judgment guard
+(now K-7 above) and held F03 for a decision (now D7). The v1.x count statement "11 MIXED, 2 UNDETERMINED,
+1 DENIED" was wrong: the 13 dates are 10 MIXED, 2 UNDETERMINED and 1 DENIED. "Six F03 tests" are six test
+functions with 13 parametrized cases, which is the 13 xfails.

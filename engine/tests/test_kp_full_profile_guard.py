@@ -125,19 +125,37 @@ def test_condition_guard_refuses_chart_without_provenance():
         require_kp_chart(chart)
 
 
-def test_judgment_itself_is_not_a_profile_gate():
-    """Amended after the freeze (criteria v1.1.0): `judge_marriage` stays unguarded. Its certifier and tests judge
-    synthetic charts with no provenance, so a guard there is bypassable by design, and evidence-foundations Gate AD
-    requires `require_kp_chart` to be the check that refuses. Enforcement is at the adapter (the only producer of
-    computed KP charts) and the interpretation boundary."""
+def test_judgment_refuses_missing_or_foreign_provenance():
+    """K-7 (criteria v2.0.0): the public judgment refuses a chart with no provenance or a non-KP provenance."""
 
     chart = _valid_chart()
     assert judge_marriage(chart).verdict == "DENIED"
+    with pytest.raises(KpProfileError):
+        judge_marriage(dataclasses.replace(chart, provenance=None))
+    for field, value in (("house_system", "W"), ("profile_name", "parashari_lahiri"), ("ephemeris_mode", "moseph")):
+        with pytest.raises(KpProfileError, match=field):
+            judge_marriage(dataclasses.replace(chart, provenance=dataclasses.replace(chart.provenance, **{field: value})))
+
+
+def test_synthetic_fixture_marker_is_judged_but_never_public():
+    """Hand-built rule-logic fixtures declare themselves; the marker is judged, never produced by the adapter, and
+    refused at the interpretation boundary."""
+
+    from engine.kp.chart import KP_SYNTHETIC_FIXTURE_PROVENANCE
+
+    assert KP_SYNTHETIC_FIXTURE_PROVENANCE == dataclasses.replace(EXPECTED, ephemeris_mode="synthetic_fixture")
+    chart = dataclasses.replace(_valid_chart(), provenance=KP_SYNTHETIC_FIXTURE_PROVENANCE)
+    assert judge_marriage(chart).verdict == "DENIED"
+    with pytest.raises(KpConditionError):
+        require_kp_chart(chart)
+    snapshot = astronomy_snapshot(_jd(2), LAT, LON, KP_KRISHNAMURTI)
+    with pytest.raises(KpProfileError):
+        kp_chart_from_snapshot(dataclasses.replace(snapshot, provenance=KP_SYNTHETIC_FIXTURE_PROVENANCE))
 
 
 def test_whole_sign_judgment_unreachable_through_any_path():
     """The forensic changed verdict (DENIED -> MIXED at day 24) needs a whole-sign chart. The adapter refuses to
-    build one, and a chart relabelled away from the full profile is refused at the interpretation boundary."""
+    build one, and a chart relabelled away from the full profile is refused by both downstream guards."""
 
     variant = dataclasses.replace(KP_KRISHNAMURTI, house_system=b"W")
     with pytest.raises(KpProfileError):
@@ -146,3 +164,5 @@ def test_whole_sign_judgment_unreachable_through_any_path():
     relabelled = dataclasses.replace(chart, provenance=dataclasses.replace(chart.provenance, house_system="W"))
     with pytest.raises(KpConditionError):
         require_kp_chart(relabelled)
+    with pytest.raises(KpProfileError):
+        judge_marriage(relabelled)
