@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | INDEX ONLY - navigation aid, not evidence. See "What this file is" below. |
-| Version | 10.5.0 |
+| Version | 10.6.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-05 (`ADR-0150` s12: exact-schema admission (the indexes) closed; P1 pending the CEO's delta checkpoint.) |
+| Last updated | 2026-12-05 (`ADR-0150` s13: `VARSHA_RECORD_V1` ratified; next-package proposal P2 for the owner's decision.) |
 | Review cadence | Regenerate at the start of a session if stale; not load-bearing if it isn't. |
 
 # AI handoff: current state index
@@ -69,6 +69,28 @@ python scripts/check_adr_numbering.py             # highest issued ADR number
 - `CLAUDE.md` and `.claude/rules/*.md` - operating rules for an AI collaborator in this repository.
 
 ## Task handoff log (Claude -> ChatGPT, most recent first)
+
+### 2026-12-05 - P1 `VARSHA_RECORD_V1` ratified (`ADR-0150` s13); next-package proposal
+
+- **Recorded:**
+  - the CEO's PASS at `e9b7b17` and the owner's ratification of `VARSHA_RECORD_V1` as certified support, both relayed by the owner and not posted on PR #79;
+  - the provenance reconciliation: `5a4501f` is the git tree of commit `a83b6de`, and no code changed from `a83b6de` to `e9b7b17`;
+  - `docs/ENGINE_STATUS.md` 3.6.1, recording the ratification as effective on the PR #79 merge, which is not authorized.
+
+  Lineage, nonclaims, deferred decisions and M49 (nonblocking) are unchanged.
+- **Q8 s9:** the exit is not met. It needs P2 to P6 certified, each with a CEO checkpoint and the owner's ratification, and R7's sufficiency audited for the exit.
+- **Proposal (not authorized; the owner decides): next package P2 `TAJIKA_DIGNITY_V1`** (`DP-045` s13; confidence medium-high).
+  - **It has no dependency,** and P4 (Varshesh) and P6 (Sahams) both need it; P4 also needs P3.
+  - **It is the lowest numerical risk:** tables, with gates G1 to G3 and no stability partition.
+  - **Its G2 control supports Q8 s9's school-isolation gate:** Tajika decans against the Parashari drekkana.
+  - **At authorization:** D9 (friendship; `DP-045` recommends F4, low) and D19 (triplicity; T1, medium-high).
+  - **At the pre-code freeze:** the two transcriptions, and G3's vimshopaka scheme.
+  - **Route the owner must name:** `DP-045` s12.2 needs a second, independent transcription. Codex is outside the ACE workflow, and Claude reading twice is not independent, so the CEO's check at the checkpoint or another owner-named route.
+- **Alternatives:**
+  - P3 `TAJIKA_ASPECT_V1` is unblocked, but D7 is an owner's choice that `DP-045` rates low, and P4 still needs P2;
+  - P5 `MUDDA_DASHA_V1` is an unblocked leaf with the heaviest boundary work (D12 to D15), and could later run beside P2.
+- **Sequencing:** authorize the PR #79 merge (a records-only delta since `e9b7b17`) before P2 starts, so P2 branches from `main` and is not stacked on an unmerged branch.
+- **Not done:** merge, P2 to P6, real data, genuine claims, prediction, confidence, roadmap change, scratch deletion. No Codex task.
 
 ### 2026-12-05 - P1 delta: exact-schema admission, the indexes (`ADR-0150` s12; CEO HOLD at `a4e0863`)
 

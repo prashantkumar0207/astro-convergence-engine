@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | CURRENT - regenerate on every certified change. Reconciled against live repository evidence 2026-09-05 per `ADR-0093`. Section 6's machine-readable capability block is now mechanically enforced against live sources by `scripts/check_capability_state.py` (`ADR-0094`); **the prose in sections 1-5 is not machine-checked and remains a manual discipline.** |
-| Version | 3.6.0 |
+| Version | 3.6.1 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-04 (`VARSHA_RECORD_V1` joins certified support (`ADR-0150` s8), pending the CEO's checkpoint and the owner's ratification.) |
+| Last updated | 2026-12-05 (`VARSHA_RECORD_V1` certified support ratified by the owner (`ADR-0150` s13); effective on the PR #79 merge, which is not authorized.) |
 | Review cadence | TBD (see docs/OPEN_QUESTIONS.md Q1) |
 
 # Consolidated engine status
@@ -45,7 +45,7 @@ FOUNDATION capabilities are certified: rise and set with declared conventions (`
 
 **The sidereal solar return is certified support, not a production analytical input (`SOLAR_RETURN_V1`, `ADR-0148`, ratified in s13, `engine/transits/solar_return.py`).** For a verified `parashari_lahiri` natal parent it gives the return after 1 to 120 completed years, 1900 to 2100, with the interval the stated birth-time half-width allows, checked against an independent finder, the Indian Astronomical Ephemeris 2027 and Meeus (VSOP87). It is not the legacy `returns()`, whose scope overclaim stays open, and it is no part of a Varshaphal chart.
 
-**The VARSHAPHAL annual base record is certified support, not a production analytical input (`VARSHA_RECORD_V1`, `ADR-0150`, pending the CEO's checkpoint and the owner's ratification, `engine/varshaphal/`).** For a root natal chart held in H0 it binds the chart's exact reference, then gives for 1 to 119 completed years both solar returns, the signs of the seven planets and of the Varsha Lagna at the birthplace, day or night (DN1, an ACE convention) and the Muntha, each proved stable or unstable across the birth-time interval, or unknown. It interprets nothing, admits no annual evidence and is not Varshaphal reading.
+**The VARSHAPHAL annual base record is certified support, not a production analytical input (`VARSHA_RECORD_V1`, `ADR-0150`, ratified in s13, `engine/varshaphal/`).** For a root natal chart held in H0 it binds the chart's exact reference, then gives for 1 to 119 completed years both solar returns, the signs of the seven planets and of the Varsha Lagna at the birthplace, day or night (DN1, an ACE convention) and the Muntha, each proved stable or unstable across the birth-time interval, or unknown. It interprets nothing, admits no annual evidence and is not Varshaphal reading.
 
 Sign conventions are explicit and enforced (`engine/astrology/sign.py` and `sign_conventions.py`). See the open-items section for what this did and deliberately did not change.
 
@@ -149,6 +149,7 @@ gates its capability and cites an ACCEPTED decision entry.
 
 | Version | Date | Change |
 |---|---|---|
+| 3.6.1 | 2026-12-05 | Section 2: `VARSHA_RECORD_V1` ratified (`ADR-0150` s13). No list or count changes. Effective on the PR #79 merge, which is not authorized. |
 | 3.6.0 | 2026-12-04 | Section 6: `VARSHA_RECORD_V1` joins `certified_support_not_declared` (`ADR-0150` s8): the VARSHAPHAL annual base record, not a production analytical input. Counts 26/24 -> 27/25. Section 2 gains one paragraph. **Effective only on the CEO's PASS, the owner's ratification and the merge.** |
 | 3.5.1 | 2026-12-04 | Section 2: `SOLAR_RETURN_V1` ratified (`ADR-0148` s13). No list or count changes. |
 | 3.5.0 | 2026-12-03 | Section 6: `SOLAR_RETURN_V1` joins `certified_support_not_declared` (`ADR-0148` s8): the sidereal solar return, not a production analytical input. Counts 25/23 -> 26/24. Section 2 gains one paragraph. **Effective only on the CEO's PASS, the owner's ratification and the merge.** |

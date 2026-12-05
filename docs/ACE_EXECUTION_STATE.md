@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | **ACCEPTED (`ADR-0062`) - canonical, machine-checkable current-state record.** Regenerate/refresh on every meaningful implementation task, same discipline as `reports/AI_HANDOFF_CURRENT.md`. |
-| Version | 8.5.0 |
+| Version | 8.6.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-05 (**`ADR-0150` s12: exact-schema admission (the indexes) closed; the rowid residual and M18 closed by the CEO; P1 pending the CEO's delta checkpoint.**) |
+| Last updated | 2026-12-05 (**`ADR-0150` s13: `VARSHA_RECORD_V1` ratified as certified support (owner decision); no merge; the next package awaits the owner's decision.**) |
 | Review cadence | Refresh at the start of a session if stale; not load-bearing if it isn't. |
 
 # ACE execution state
@@ -43,22 +43,22 @@ independently is in these fields plus the pointers they name.
 | Field | Value |
 |---|---|
 | `CURRENT_PHASE` | **VARSHAPHAL entered** (`ADR-0150` s1, owner decision, PR #79 comment `7411815250`). CONVERGENCE V1 exited (`ADR-0147`); INTERPRETATION exited (`ADR-0138`). |
-| `CURRENT_MILESTONE` | P1 `VARSHA_RECORD_V1` implemented and certified, R1 to R8 (`ADR-0150` s9), with the CEO HOLD deltas (s10 to s12) at `3ab22a6` on `varshaphal-specification` (draft PR #79). Q8 s9's exit is not met; P2 to P6 are not authorized. |
-| `CURRENT_AUTHORIZED_TASK` | P1 design, implementation and certification only (`ADR-0150`). Not authorized: merge, P2 to P6, D7 to D15, D19, D20, evidence admission, real data, genuine claims, prediction, confidence, roadmap change, acquisition or contact, scratch deletion. |
-| `TASK_OWNER` | CEO (the P1 certification checkpoint), then USER. |
-| `STATUS` | Two certified analytical systems (Parashari; KP, `ADR-0139`). Certified support, not declared: `PARASHARI_HOUSE_LORD_V1`, `SOLAR_RETURN_V1`, `SUPPORT_PATHS_V1`, and `VARSHA_RECORD_V1` (pending the CEO's checkpoint and the owner's ratification). |
-| `LAST_COMPLETED_ACTION` | `ADR-0150` s12 (CEO HOLD at `a4e0863`, exact-schema admission): extra indexes reproduced on actual P1 stores at `a4e0863` (12 of 12: the store opened, and `REPLACE` removed a held row); closed at `a83b6de` by checking the whole `sqlite_master` inventory (10 rows, the two automatic constraint indexes included) at open and inside every write's transaction; evidence `3ab22a6` (R6 47; R8's import list gains `contextlib`; all else unchanged). Mutation 62 of 62. pytest 2,666 passed, 0 skipped; all 27 certifiers pass; drift passes. |
+| `CURRENT_MILESTONE` | P1 `VARSHA_RECORD_V1` **ratified certified support** (`ADR-0150` s13), on the CEO's PASS at `e9b7b17`, on `varshaphal-specification` (draft PR #79, not merged). Q8 s9's exit is not met; P2 to P6 are not authorized. |
+| `CURRENT_AUTHORIZED_TASK` | None beyond recording the ratification (`ADR-0150` s13). Not authorized: merge, P2 to P6, D7 to D15, D19, D20, evidence admission, real data, genuine claims, prediction, confidence, roadmap change, acquisition or contact, scratch deletion. |
+| `TASK_OWNER` | USER (the next VARSHAPHAL package, and whether PR #79 is merged). |
+| `STATUS` | Two certified analytical systems (Parashari; KP, `ADR-0139`). Certified support, not declared: `PARASHARI_HOUSE_LORD_V1`, `SOLAR_RETURN_V1`, `SUPPORT_PATHS_V1`, and `VARSHA_RECORD_V1` (ratified, `ADR-0150` s13; effective on the PR #79 merge, not authorized). |
+| `LAST_COMPLETED_ACTION` | `ADR-0150` s13: the CEO's PASS at `e9b7b17` and the owner's ratification of `VARSHA_RECORD_V1` recorded; mutation-source provenance reconciled (`5a4501f` is the tree of commit `a83b6de`; no code changed from `a83b6de` to `e9b7b17`). Records only. |
 | `LAST_COMMIT` (main) | `9ab7a52782d6599a4d845063aeb11af1d14d9295` (PR #78 merge). Unchanged. |
 | `LAST_COMMIT` (convergence-architecture) | `20dfa6be375da827e4f16a1317c85649a07f0e98`, merged; the branch is kept. `varshaphal-specification` (PR #79, draft) holds `DP-045`, `ADR-0150` and P1; live Git gives its tip. |
-| `LAST_CI_RUN` | `47481390516` at `3ab22a6`: success on all four jobs; pytest 2,666 and the VARSHA certifier (R1 74, R6 47) in both no-oracle jobs, the certifier also under the network guard. Later runs on PR #79 are read live (`gh run list`). |
-| `LAST_CEO_DECISION` | HOLD at `a4e0863`, limited to exact-schema admission (indexes left out of the comparison); the rowid residual and M18 CLOSED; M49 nonblocking (relayed by the owner; no PR comment id at the time of writing). Before: H1 HOLD narrowed to the implicit rowid, M18 CLOSED, at `72d2a44` (comment `7421546404`). Before that: HOLD on P1 at `b089ee1` (comment `7419816595`): H1 (REPLACE past the append-only triggers) and the M18 evidence weakness. Earlier: PASS on `DP-045` 1.1.0 with conditions (comment `7411730219`), ratified by the owner (comment `7411815250`). |
-| `NEXT_AUTHORIZED_ACTION` | None until the CEO's delta checkpoint and the owner's decision. |
-| `WAITING_FOR` | CEO audit of the P1 delta checkpoint (`ADR-0150` s12), then USER. |
+| `LAST_CI_RUN` | `47483102100` at `e9b7b17` (the CEO-passed head): success on all four jobs. Evidence run `47481390516` at `3ab22a6`, 4/4. Later runs on PR #79 are read live (`gh run list`). |
+| `LAST_CEO_DECISION` | PASS on P1 `VARSHA_RECORD_V1` at `e9b7b17` (relayed by the owner; not posted on PR #79 at the time of writing). Before: HOLD at `a4e0863` on exact-schema admission; before that, HOLDs at `72d2a44` (comment `7421546404`) and `b089ee1` (comment `7419816595`). |
+| `NEXT_AUTHORIZED_ACTION` | None until the owner decides the next package. Claude's proposal: P2 `TAJIKA_DIGNITY_V1` (handoff, 2026-12-05). |
+| `WAITING_FOR` | USER: the next VARSHAPHAL package and its decisions, and whether PR #79 is merged. |
 | `BLOCKER` | None. |
-| `CEO_APPROVAL_REQUIRED` | The P1 delta checkpoint (exact-schema admission). |
+| `CEO_APPROVAL_REQUIRED` | None now. The next package's design ADR gets a CEO checkpoint at its certificate. |
 | `CLAUDE_ACTION_REQUIRED` | None. |
-| `CHATGPT_ACTION_REQUIRED` | Audit `ADR-0150` s12 and the evidence at PR #79's head. |
-| `USER_ACTION_REQUIRED` | After the audit: whether to ratify `VARSHA_RECORD_V1` as certified support. Q8 s9 exit sufficiency is a separate decision. |
+| `CHATGPT_ACTION_REQUIRED` | Optional: review Claude's next-package proposal before the owner decides. |
+| `USER_ACTION_REQUIRED` | Decide the next package (proposed: P2, with D9 and D19, and the second-transcription route) and whether to authorize the PR #79 merge. Q8 s9 exit sufficiency stays a separate decision. |
 | `HANDOFF_REQUIRED` | None beyond this file and the latest entry in `reports/AI_HANDOFF_CURRENT.md`. |
 ## How to independently verify every field above
 
@@ -82,6 +82,7 @@ exactly as `reports/AI_HANDOFF_CURRENT.md` already requires of itself.
 | 8.3.0 | 2026-12-05 | **`ADR-0150` s10: CEO HOLD H1 and the M18 evidence weakness resolved.** Current-status fields reconciled. |
 | 8.4.0 | 2026-12-05 | **`ADR-0150` s11: the H1 residual (implicit rowid) closed.** Current-status fields reconciled. |
 | 8.5.0 | 2026-12-05 | **`ADR-0150` s12: exact-schema admission (the indexes) closed.** Current-status fields reconciled. |
+| 8.6.0 | 2026-12-05 | **`ADR-0150` s13: `VARSHA_RECORD_V1` ratified (owner decision); mutation-source provenance reconciled.** Current-status fields reconciled. |
 | 8.1.0 | 2026-12-04 | **`DP-045` 1.1.0: CEO HOLD H1 to H3.** Current-status fields reconciled. |
 | 8.0.0 | 2026-12-04 | **`ADR-0149`, `DP-045`: the VARSHAPHAL specification.** Current-status fields reconciled. |
 | 7.99.0 | 2026-12-04 | **`ADR-0148` s13: SOLAR_RETURN_V1 ratified.** Current-status fields reconciled. |
