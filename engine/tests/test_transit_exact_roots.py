@@ -23,6 +23,14 @@ from engine.transits.crossing import TIME_TOLERANCE_DAYS, find_crossings
 from engine.transits.events import nakshatra_ingresses, sign_ingresses
 from engine.transits.speeds import grid_step_days
 
+#: Amended after the freeze (criteria v1.1.0): the kernel fix is held for a decision because
+#: engine/transits/crossing.py is blob-frozen by ADR-0148 SR10 (SOLAR_RETURN_V1) and ADR-0150 s3.1
+#: (VARSHA_RECORD), and SOLAR_RETURN_V1 gate F asserts the M-11 loss. Strict: each marked test must still
+#: fail with an AssertionError on this kernel, so the defect stays demonstrated and any change turns the
+#: suite red. The candidate fix, with these marks removed, is on local branch forensic-remediation-f03-candidate.
+PENDING_DECISION = pytest.mark.xfail(strict=True, raises=AssertionError,
+                                     reason="F03 exact-root fix awaits decision (crossing.py frozen by ADR-0148/ADR-0150)")
+
 BODY = "Mercury"
 ORIGIN = 2460927.5
 
@@ -77,6 +85,7 @@ def test_root_strictly_inside_is_reported_once_control(speed):
     assert_matches(events, analytic_linear_roots(30.0, speed, ORIGIN, jd_start, jd_end))
 
 
+@PENDING_DECISION
 @pytest.mark.parametrize("speed", [1.0, -1.0])
 def test_root_exactly_at_window_start_is_reported_once(speed):
     jd_start, jd_end = ORIGIN, ORIGIN + 0.8
@@ -85,6 +94,7 @@ def test_root_exactly_at_window_start_is_reported_once(speed):
     assert events[0].julian_day == jd_start
 
 
+@PENDING_DECISION
 @pytest.mark.parametrize("speed", [1.0, -1.0])
 def test_root_exactly_at_window_end_is_reported_once(speed):
     jd_start, jd_end = ORIGIN - 0.8, ORIGIN
@@ -93,6 +103,7 @@ def test_root_exactly_at_window_end_is_reported_once(speed):
     assert events[0].julian_day == jd_end
 
 
+@PENDING_DECISION
 @pytest.mark.parametrize("speed", [1.0, -1.0])
 @pytest.mark.parametrize("index", [1, 2])
 def test_root_exactly_on_internal_sample_is_reported_once(speed, index):
@@ -104,6 +115,7 @@ def test_root_exactly_on_internal_sample_is_reported_once(speed, index):
     assert events[0].julian_day == sample
 
 
+@PENDING_DECISION
 def test_wraparound_root_exactly_on_sample_at_zero_degrees():
     jd_start, jd_end = ORIGIN - 0.3, ORIGIN + 30.0
     sample = grid(jd_start, jd_end)[1]
@@ -113,6 +125,7 @@ def test_wraparound_root_exactly_on_sample_at_zero_degrees():
     assert_matches(events, analytic_linear_roots(0.0, 1.0, sample, jd_start, jd_end))
 
 
+@PENDING_DECISION
 @pytest.mark.parametrize("speed", [1.0, -1.0])
 def test_exact_internal_sample_root_through_sign_and_nakshatra_wrappers(speed):
     jd_start, jd_end = ORIGIN - 0.3, ORIGIN + 10.0
@@ -166,6 +179,7 @@ def test_antipode_exactly_on_samples_is_not_a_root():
     assert run(linear(210.0, 1.0, sample), 30.0, jd_start, jd_start + 20.0) == ()
 
 
+@PENDING_DECISION
 @pytest.mark.parametrize("speed", [1.0, -1.0])
 def test_long_window_event_set_matches_independent_validator(speed):
     """Many roots, one exactly on an internal sample, over several wraps (speed 1 deg/day, 800 days)."""

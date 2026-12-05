@@ -6,9 +6,9 @@ signification set intersects the group, which is KP_SIGNIFICATOR_V1's own inters
 promise group only, DENIED the denial group only, MIXED both, UNDETERMINED neither. Every other cusp, house set or kind
 is refused (ADR-0139 KD2).
 
-The input must be a KpChart whose provenance records KP_KRISHNAMURTI. A Parashari chart or fact is refused (K7). Each
-evaluation records the facts it read, exactly as judge_marriage gives them: the sub-lord, the signification set, the
-verdict and the retrograde qualifier.
+The input must be a KpChart whose provenance records the complete KP_KRISHNAMURTI profile. A Parashari chart or fact is
+refused (K7). Each evaluation records the facts it read, exactly as judge_marriage gives them: the sub-lord, the
+signification set, the verdict and the retrograde qualifier.
 """
 
 from __future__ import annotations
@@ -18,6 +18,7 @@ from dataclasses import dataclass
 import engine.evidence.rule_registry as rule_registry
 from engine.astronomy.profile import KP_KRISHNAMURTI
 from engine.kp import significators
+from engine.kp.chart import KpProfileError, require_kp_profile
 from engine.models.kp_chart import KpChart
 
 CERTIFIED_INPUT = "KP_SIGNIFICATOR_V1"
@@ -42,9 +43,11 @@ def require_kp_chart(chart) -> None:
     if type(chart) is not KpChart:
         raise KpConditionError(f"a KP condition is answered only from a KpChart, never from {type(chart).__name__} "
                                f"(ADR-0139 K7)")
-    if chart.provenance.profile_name != KP_KRISHNAMURTI.name:
-        raise KpConditionError(f"a KP chart is computed under {KP_KRISHNAMURTI.name}, not "
-                               f"{chart.provenance.profile_name!r} (ADR-0139 K1)")
+    try:
+        require_kp_profile(chart.provenance)
+    except KpProfileError as error:
+        raise KpConditionError(f"a KP chart is computed under the complete {KP_KRISHNAMURTI.name} profile "
+                               f"(ADR-0139 K1): {error}") from error
 
 
 def require_certified_condition(condition: rule_registry.Condition) -> tuple:

@@ -4,7 +4,7 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | PROPOSED - frozen before code under the owner-authorized CEO directive on PR #80 (comment 7436605137); not ratified |
-| Version | 1.0.0 |
+| Version | 1.1.0 |
 | Owner | Project Owner (`ADR-0051` D4) |
 | Last updated | 2026-12-05 |
 | Review cadence | Until the remediation checkpoint is audited |
@@ -34,8 +34,8 @@ mean node, sidereal frame and strict Swiss ephemeris. The default `time_basis` i
 | K-4 | Seven other house systems, unverified ephemeris and an altered frame, house system, ephemeris mode or time basis are refused, and the refusal names the field | `test_non_placidus_house_systems_refused`, `test_unverified_ephemeris_policy_refused`, `test_snapshot_with_altered_provenance_field_refused` |
 | K-5 | The existing name, ayanamsa and node refusals still hold | `test_existing_name_ayanamsa_node_refusals_still_hold` |
 | K-6 | The condition guard refuses a chart that isn't under the full profile, including one with no provenance | `test_condition_guard_refuses_*` |
-| K-7 | `judge_marriage` refuses a chart whose provenance isn't the full profile. Synthetic charts with no provenance, used by the certifier and tests, stay usable | `test_judgment_refuses_chart_whose_provenance_is_not_the_kp_profile` |
-| K-8 | The changed forensic judgment can't be reached through either guard | `test_whole_sign_judgment_unreachable_through_any_path` |
+| K-7 | Amended in v1.1.0 (s4). `judge_marriage` stays unguarded and its stock verdict is unchanged | `test_judgment_itself_is_not_a_profile_gate` |
+| K-8 | The changed forensic judgment can't be reached through the adapter or the interpretation boundary | `test_whole_sign_judgment_unreachable_through_any_path` |
 | K-9 | `certify_kp_chain.py`, `certify_kp_significator.py` and `certify_evidence_foundations.py` pass with artifacts unchanged outside volatile fields | Certifier runs |
 
 Out of scope: a forged provenance that claims `P` over other cusps. Provenance is a declaration, not a
@@ -45,9 +45,9 @@ Named mutations, each of which must be killed:
 - M-K1: drop the house-system comparison.
 - M-K2: drop the ephemeris-mode comparison.
 - M-K3: revert the condition guard to a name-only check.
-- M-K4: remove the judgment guard.
+- M-K4: withdrawn in v1.1.0 (s4).
 
-### 1.2 Crossing completeness at exact sample roots (F03)
+### 1.2 Crossing completeness at exact sample roots (F03): held for decision in v1.1.0 (s4)
 
 Contract: `find_crossings` docstring, "All events ... in [jd_start, jd_end]" (closed window), under
 TRANSIT_V1 (`ADR-0008`). The tangent rule is unchanged.
@@ -86,3 +86,18 @@ These need a contract, lock or normative change, so no code is written for them 
 - The four governance and drift gates: `check_adr_numbering.py`, `check_retired_identifiers.py`, `check_identifier_families.py` and `check_artifact_drift.py`.
 - The affected certifiers run on this host.
 - CI only if the branch is pushed, which needs authorization.
+
+## 4. Amendments after the freeze (v1.1.0)
+
+Both amendments come from failures in existing certifiers. Neither changes an assertion that is kept.
+
+1. **K-7 and M-K4 withdrawn.**
+   - A guard inside `judge_marriage` made evidence-foundations Gate AD fail. Its control weakens `require_kp_chart` alone and expects that to admit an other-profile chart, and the new guard refused first.
+   - The guard was also bypassable by design. The KP_SIGNIFICATOR_V1 certifier and tests judge synthetic charts with no provenance.
+   - The guard was removed, and Gate AD was not changed. Enforcement is at the adapter, the only producer of computed KP charts, and at the interpretation boundary (`require_kp_chart`).
+2. **F03 held for a decision.**
+   - The kernel fix passed T-1 to T-7 and killed M-T1 to M-T4. It then broke existing pinned evidence: `engine/transits/crossing.py` is blob-frozen by `ADR-0148` SR10 (SOLAR_RETURN_V1 gate J) and by `ADR-0150` s3.1 (VARSHA_RECORD).
+   - SOLAR_RETURN_V1 gate F, its pytest twin and SR6 assert the M-11 loss as a premise.
+   - Re-pinning those blobs and changing that premise amends owner-ratified acceptance criteria, so it needs a decision first.
+   - On this branch the six defect tests are marked strict `xfail` (`raises=AssertionError`). Each still runs and must fail, and its assertions are unchanged. The controls run as ordinary tests.
+   - The fix is on local branch `forensic-remediation-f03-candidate`.

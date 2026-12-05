@@ -798,9 +798,10 @@
    "status": "IN_USE_COVERED"
   },
   "engine.astronomy.astronomy_snapshot.profile_provenance": {
-   "caller_count": 4,
+   "caller_count": 5,
    "callers": [
     "engine.astronomy.astronomy_snapshot.astronomy_snapshot",
+    "engine.kp.chart",
     "engine.transits.crossing.find_crossings",
     "engine.transits.solar_return._require_event",
     "engine.transits.solar_return._verified_parent"
@@ -3864,6 +3865,16 @@
    "file": "engine/kp/chart.py",
    "status": "IN_USE_COVERED"
   },
+  "engine.kp.chart.require_kp_profile": {
+   "caller_count": 2,
+   "callers": [
+    "engine.kp.chart.kp_chart_from_snapshot",
+    "engine.kp_interpretation.conditions.require_kp_chart"
+   ],
+   "covered": true,
+   "file": "engine/kp/chart.py",
+   "status": "IN_USE_COVERED"
+  },
   "engine.kp.intervals.all_boundaries": {
    "covered": true,
    "file": "engine/kp/intervals.py",
@@ -4941,7 +4952,7 @@
  },
  "schema": "ace-c4-reachability-v1",
  "summary": {
-  "IN_USE_COVERED": 386,
+  "IN_USE_COVERED": 387,
   "NOT_IN_USE": 148,
   "UNKNOWN": 1
  },

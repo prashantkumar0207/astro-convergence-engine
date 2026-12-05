@@ -9,13 +9,17 @@ point verifies provenance and rejects anything else (Decision KP-B:
 mean node is asserted, matching the certified legacy KP profile).
 """
 
+from dataclasses import asdict
+
 import swisseph as swe
 
+from engine.astronomy.astronomy_snapshot import profile_provenance
 from engine.astronomy.profile import KP_KRISHNAMURTI, NODE_POLICY_MEAN
 from engine.calculations.calculations import calculate
 from engine.kp.chain import kp_chain
 from engine.models.birth_data import BirthData
 from engine.models.kp_chart import KpBody, KpChart, KpCusp
+from engine.models.provenance import Provenance
 
 #: Bodies carried on a KP chart, in the certified legacy kernel order:
 #: the nine classical grahas plus the outer planets.
@@ -29,13 +33,39 @@ class KpProfileError(ValueError):
     """Raised when KP assembly is attempted on a non-KP snapshot."""
 
 
+#: The complete provenance a KP chart must carry: the ratified KP_KRISHNAMURTI profile in full
+#: (Krishnamurti ayanamsa, Placidus cusps, mean node, sidereal frame, strict Swiss ephemeris), not
+#: only its name (forensic finding F11, 2026-12-05).
+KP_PROVENANCE = profile_provenance(KP_KRISHNAMURTI)
+
+
+def require_kp_profile(provenance) -> None:
+    """Refuse anything whose provenance is not the complete KP_KRISHNAMURTI profile.
+
+    Each differing field is named. A provenance is a declaration of how the facts were computed; this
+    check enforces the declaration and cannot detect one that is false.
+    """
+
+    if not isinstance(provenance, Provenance):
+        raise KpProfileError("KP requires the complete kp_krishnamurti provenance; none is carried")
+    actual, expected = asdict(provenance), asdict(KP_PROVENANCE)
+    differing = [name for name in expected if actual[name] != expected[name]]
+    if differing:
+        raise KpProfileError(
+            "KP requires the complete kp_krishnamurti profile; differing provenance fields: "
+            + ", ".join(f"{name}={actual[name]!r}" for name in differing)
+        )
+
+
 def kp_chart_from_snapshot(snapshot) -> KpChart:
     """
     Attach KP chains to an existing snapshot.
 
-    The snapshot MUST have been computed under KP_KRISHNAMURTI with
-    the mean node policy; anything else raises KpProfileError
-    (cross-system snapshot reuse is forbidden by the lock).
+    The snapshot MUST have been computed under the complete
+    KP_KRISHNAMURTI profile (name, Krishnamurti ayanamsa, Placidus,
+    mean node, sidereal frame, strict ephemeris); anything else raises
+    KpProfileError (cross-system snapshot reuse is forbidden by the
+    lock).
     """
 
     provenance = snapshot.provenance
@@ -50,6 +80,7 @@ def kp_chart_from_snapshot(snapshot) -> KpChart:
         raise KpProfileError("KP requires the Krishnamurti ayanamsa")
     if provenance.node_policy != NODE_POLICY_MEAN:
         raise KpProfileError("KP requires the mean node (Decision KP-B)")
+    require_kp_profile(provenance)
 
     bodies = []
     for name in KP_CHART_BODIES:
