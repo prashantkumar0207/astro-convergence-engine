@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | INDEX ONLY - navigation aid, not evidence. See "What this file is" below. |
-| Version | 10.4.0 |
+| Version | 10.5.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-05 (`ADR-0150` s11: the H1 rowid residual closed; P1 pending the CEO's delta checkpoint.) |
+| Last updated | 2026-12-05 (`ADR-0150` s12: exact-schema admission (the indexes) closed; P1 pending the CEO's delta checkpoint.) |
 | Review cadence | Regenerate at the start of a session if stale; not load-bearing if it isn't. |
 
 # AI handoff: current state index
@@ -69,6 +69,27 @@ python scripts/check_adr_numbering.py             # highest issued ADR number
 - `CLAUDE.md` and `.claude/rules/*.md` - operating rules for an AI collaborator in this repository.
 
 ## Task handoff log (Claude -> ChatGPT, most recent first)
+
+### 2026-12-05 - P1 delta: exact-schema admission, the indexes (`ADR-0150` s12; CEO HOLD at `a4e0863`)
+
+- **CEO:** the rowid residual and M18 closed; M49 nonblocking; HOLD limited to exact-schema admission.
+- **Reproduced first** on actual P1 stores at `a4e0863`: issued records; an extra UNIQUE index (plain, partial or expression)
+  added on a raw connection; the store opened over it; then `INSERT OR REPLACE` and `REPLACE` (`recursive_triggers` OFF,
+  `foreign_keys` ON) with a fresh identity and natural key. 12 of 12 opened and removed a held row, on both tables.
+- **Fix (`a83b6de`):**
+  - the complete permitted inventory is pinned: every `sqlite_master` row, 10 in all (2 tables, 6 triggers, and the 2
+    automatic `UNIQUE` indexes, `sqlite_autoindex_<table>_2`);
+  - a store opens only when its whole `sqlite_master` equals it; an empty file is created and verified in one transaction;
+  - the check runs again inside every write's transaction;
+  - any other store is refused with its bytes unchanged. Nothing is migrated.
+- **Controls (R6):** 8 extra indexes on issued stores refused at open, each then reopened without the index and reissued
+  byte-identical; 4 indexes added after open refused at the next write; 2 more raw-built stores refused. R6 goes from 33 to 47
+  refusals; R1 stays at 74. 10 new tests.
+- **Mutation:** 62 of 62; every stage run for the 16 store mutants. M60 (indexes not verified) fails R6, and with it the reproduction opens 12 of 12 stores and loses held rows; M61 and M62 (a write skips the check) fail R6's write-time controls. M49 is caught by the tests only (nonblocking).
+- **Evidence:** `3ab22a6`; only `VARSHA_RECORD_V1` changes: R6, and R8's import list (gains the standard-library
+  `contextlib`; R8's verdict unchanged).
+- **Regression:** pytest 2,666 passed, 0 skipped; all 27 certifiers pass; drift passes. CI `47481390516`, 4/4.
+- **Not done:** merge, P2 to P6, real data, genuine claims, prediction, confidence, roadmap change, scratch deletion. No Codex task.
 
 ### 2026-12-05 - P1 delta: the H1 residual, the implicit rowid (`ADR-0150` s11; comment `7421546404`)
 

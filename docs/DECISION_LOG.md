@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | ACTIVE REGISTER. **ACCEPTED (47): ADR-0001, ADR-0002, ADR-0005 through ADR-0012, ADR-0015, ADR-0016, ADR-0017, ADR-0033 through ADR-0037, ADR-0039 through ADR-0042, ADR-0044, ADR-0045, ADR-0046, ADR-0048 through ADR-0069**, owner-ratified across 2026-08-13, 2026-08-14, 2026-08-17, 2026-08-18, 2026-08-19, 2026-08-20, 2026-08-21 and 2026-08-22. **`ADR-0069` ratifies `DP-016` Option 1: H-05 closed via a new hermetic-tier test file (`engine/tests/test_vimshottari_hermetic_baseline.py`) freezing the already-oracle-validated Vimshottari anchor construction for five seed cases, plus a genuine negative control independently verified by actually mutating and reverting the production line in-session. No certified value changes; `certify_vimshottari.py`/`VIMSHOTTARI_V1_certification.json` untouched; M-03 scan surface confirmed unaffected. H-06/H-08/M-02/dasha boundary-proximity indicator not touched.** **`ADR-0068` records the owner's ratification of the FOUNDATION-exit readiness audit: "CEO RATIFICATION — FOUNDATION EXIT. I ratify ADR-0068 and declare FOUNDATION EXITED." All six `Q8_CLOSURE_MATRIX.md` s4 implementation-scope items have a settled, ratified disposition (rise/set, panchanga, `TRIKALAM_V1` certified and checkpointed; H-01/H-02 resolved; boundary-proximity indicators and civil-date rendering explicitly decoupled from the checkpoint by their own ratified decisions, `ADR-0067` and the `ADR-0063` addendum). **FOUNDATION IS FORMALLY EXITED AS OF 2026-08-22.** This does NOT authorize JATAKA - `Q8_CLOSURE_MATRIX.md` s5's own entry criteria (the Dasha roadmap's six steps, `docs/DASHA_CERTIFICATION_ROADMAP.md`, `Status: PROPOSED`) remain separately unmet. No certified calculation changed; no FOUNDATION item reopened; `phase-g-governance` not merged to `main`.** **`ADR-0067` ratifies `DP-015`: H-01/`ADR-0066`'s Q8 carve-out reading confirmed textually valid but novel, no precedent claimed; the carve-out's general reach beyond H-01/H-02 confirmed genuinely ambiguous, not silently generalized to any other FOUNDATION item; boundary-proximity indicators decoupled from the current FOUNDATION-exit checkpoint via `DP-015` §F "Option 3 (AMENDED)", ratified exactly as written - explicitly tracked as future work, not certified, does not gate exit, no future consumer may treat it as certified, any future consumer must certify first or explicitly refuse/gate, no certified values changed, no methodology specified here, a future decision paper determines it.** **`ADR-0066` ratifies `DP-014` Option 2: `find_crossings()` now raises `UnsupportedNodePolicyError` for Rahu/Ketu under any `node_policy` other than the certified mean node, converting H-01's silent transit-event incompleteness into an explicit refusal. No certified `TRANSIT_V1` value changes (confirmed by isolated-venv regeneration - only the already-understood ULP noise and volatile fields differed, and that regenerated artifact was discarded, not committed); Options 1/3 not chosen; Tier-0's Locked scope not touched.** **`ADR-0065` ratifies `DP-013`'s H-02 fix Option 1: `TransitEvent.declared_division`, an additive field classified from the exact `target_longitude`, with a new Gate E (genuine negative control) in `certify_transits.py`. No certified `TRANSIT_V1` value changes; Options 2/3 not chosen; Tier-0's Locked scope not touched.** **`ADR-0063` ratifies `DP-012` Option C: civil-date rendering for dasha boundaries is explicitly deferred, not authorized for implementation - `DP-012` itself unedited, per the established "paper is not the decision" discipline. A 2026-08-22 addendum to `ADR-0063` (**ratified**, `Status: ACCEPTED`, per the owner's "CEO RATIFICATION — ADR-0063 ADDENDUM" instruction) records a narrow qualification - `ADR-0063`'s original claim of independently satisfying `Q8_CLOSURE_MATRIX.md` s4 must not be relied upon without it, following `DP-015`'s finding that the carve-out's general reach is genuinely ambiguous - and explicitly decouples civil-date rendering from the current FOUNDATION-exit checkpoint, matching `ADR-0067`'s equivalent treatment of boundary-proximity indicators.** `ADR-0064` ratifies `DP-013` Option C (independent reference + PyJHora) and records the executed reproduction: H-02 independently confirmed for the Sun (2 of 12 sankranti, exact match to the original audit), PyJHora recorded as an evidenced limitation (cannot resolve the defect's own precision scale, by either method tested) rather than manufactured agreement. `TRANSIT_V1` unmodified by the reproduction itself; **pushed and CI-confirmed green** (run `32375941348`, all four jobs, both new steps genuinely executed under the hash-pinned oracle environment). A fix option was chosen 2026-08-21 - see `ADR-0065`.** **`ADR-0062` adds the permanent ACE execution-state mechanism (`docs/ACE_EXECUTION_STATE.md`) plus an explicit prohibition on the user relaying reports between Claude and ChatGPT - operationalizes `ADR-0056`'s already-ratified s11 point 3, does not reopen it.** **`ADR-0060` ratifies `DP-011` Option C seeded by Option B: Rahu Kalam/Yamaganda/Gulika become named, profile-selectable variants; the PyJHora 4.8.7 `trikalam()` convention is independently inspected, transcribed and frozen as the seed variant `PYJHORA_TRIKALAM_V1`. Authorizes only that one variant's implementation/certification work - does not itself certify it, does not authorize a second variant, and does not authorize Muhurta-specific consumption. `ADR-0061` records that implementation as built, locally verified, then **pushed and CI-confirmed green** (run `32358109807`, all four jobs, oracle job genuinely executing `TRIKALAM_V1`'s Gate F) - a 2026-08-20 evidence addendum records the CI confirmation and a recovered, expected M-03 drift finding (177->180, same class as `ADR-0053`/`ADR-0054`); a second 2026-08-20 addendum records a genuine ULP battery added to Gate C (exact sunrise weekday-rollover instant, with negative control), remediating a CEO-audit finding that the prior Gate C was a pinning/tolerance check, not a true ULP battery - **pushed and CI-confirmed green** (run `32361308330`, all four jobs, oracle-job log directly confirming `ulp_boundary_checked: True, ulp_negative_control_verified: True`). A third 2026-08-20 addendum records the **owner's acceptance of `TRIKALAM_V1`'s FOUNDATION per-capability checkpoint** - `TRIKALAM_V1` is now FOUNDATION checkpoint-accepted / production-certified. FOUNDATION's own phase-exit criteria remain open: civil-date rendering is now explicitly deferred by decision (`ADR-0063`, `DP-012` Option C), not implemented; H-01 and H-02 still lack any ratified decision paper.** **`ADR-0056` formalizes the four-role AI collaboration model (USER/CLAUDE/CHATGPT/CODEX); Codex is explicitly excluded from the ACE workflow. `ADR-0057` (CEO-audit HOLD remediation) adds ACE interaction mode and mandatory session-start audit to `specs/CLAUDE_WORKFLOW.md`. `ADR-0058` adds an execution-continuity rule (do not stop prematurely; five terminal stop conditions) to the same document; its `specs/CLAUDE_WORKFLOW.md` edit is committed (`20a9589e3d567bbf86e36b13bf2d61ca734e728e`). `ADR-0059` records the CEO-approved `PANCHANGA_V1` Gate F (genuine PyJHora external-oracle comparison for tithi/yoga/karana, nakshatra explicitly excluded): implemented, committed (`4177d6108236e64d07f6b23499307001f0d7c421`), pushed, and **CI-confirmed green** (run `32242462766`, all four jobs, oracle job genuinely executing Gate F: 66 comparisons, 0 mismatches, negative control verified) under the hash-pinned oracle environment. A 2026-08-19 evidence addendum to `ADR-0059` records the owner's acceptance of Panchanga's FOUNDATION per-capability checkpoint (`Q8_CLOSURE_MATRIX.md` s4); this does not close FOUNDATION's own phase-exit criteria, which still require Rahu Kalam/Yamaganda/Gulika, H-01, and H-02.** Tier-0 is **FORMALLY LOCKED** (ADR-0034), the only s12 Locked artifact. The registry vargas and the sign conventions are **owner-ratified but NOT s12 Locked** (ADR-0035 D3, ADR-0036 D3). **Q8 is now CLOSED** (ADR-0048); **Phase G exited and FOUNDATION entry criteria were independently confirmed satisfied** (this session's evidence reports). **FOUNDATION's first work package, rise/set, is CERTIFIED (`ADR-0054`, `RISE_SET_V1`)**: five owner-ratified conventions (upper-limb disc, standard -50' refraction, elevation accounted for, structured NO_RISE/NO_SET, conventions in `CalculationProfile`/`BirthData`), zero calculation impact on any existing certified capability, two genuine defects found and fixed during its own construction (recorded in the entry). **Panchanga classification-only work (tithi/vara/nakshatra/yoga/karana at a given instant) is now authorised (`ADR-0055`)**: engine-wide 1e-10 promote-up boundary convention, vara consumes the certified rise/set layer, element transition-timing deferred. **Rahu Kalam/Yamaganda/Gulika: `DP-011` (`ADR-0055` item 2's authorized paper) is now ratified (`ADR-0060`, Option C seeded by Option B) and its seed variant `PYJHORA_TRIKALAM_V1` is implemented and CI-confirmed (`ADR-0061`); a second variant remains explicitly NOT authorised.** No later phase (Muhurta, Varshaphal, Prashna, Mundane, BTR, Interpretation, Convergence, UI, ML) is thereby authorised - `docs/Q8_CLOSURE_MATRIX.md` s4 requires its own per-capability checkpoint for each. **Still PROPOSED: ADR-0003, ADR-0004, ADR-0013, ADR-0014, ADR-0018 through ADR-0032, ADR-0038, and ADR-0047.** **`ADR-0079` (`KP_SIGNIFICATOR_V1` certification-integrity repair) is now `ACCEPTED`, ratified 2026-08-28 per the owner's "CEO AUTHORIZATION — ADR-0079 RATIFICATION" instruction, recorded in the "Ratification of ADR-0079" sub-entry - `DP-030`'s own separate primary-source question remains fully open and unaddressed by this ratification.** `ADR-0047`'s originally-reported G5 sample accounting (22/22 complete, 16 independent, 4 ADB_MATCH, 2 unresolved, 14 events) was briefly, and **erroneously**, corrected to "12/22 attempted" by a 2026-08-18 addendum that has since been found (owner-directed forensic reconciliation) to rest on a conflation of the 22-person sample with an unrelated 5-person bridging pilot; a second, later 2026-08-18 addendum **restores 22/22 as the authoritative state** (16 independent, 4 ADB_MATCH: Fichera/Aimar/Serantoni/Bobet, 2 unresolved: Veen/Perquier, 14 independent events) and marks the "12/22" addendum SUPERSEDED/RETRACTED, preserved unedited. `ADR-0047` remains PROPOSED, not ratified, throughout. Ratification is per-entry; an owner existing is not the register being ratified. Includes the ADR-0018 remote-CI evidence addendum (2026-08-11), the ADR-0047 "12/22" addendum (2026-08-18, now retracted), and the ADR-0047 restoration addendum (2026-08-18). |
-| Version | 4.58.0 |
+| Version | 4.59.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-05 (ADR-0150 s11: the H1 residual (the implicit rowid) closed with WITHOUT ROWID and an exact-schema open; for the CEO's delta checkpoint) |
+| Last updated | 2026-12-05 (ADR-0150 s12: exact-schema admission closed over the whole sqlite_master inventory, the indexes included; for the CEO's delta checkpoint) |
 | Review cadence | TBD |
 
 # Decision Log (ADR register)
@@ -16151,6 +16151,122 @@ read, and the re-derivation from H0 on every issuance.
 
 **Status:** certified support pending the CEO's checkpoint and the owner's ratification (s8). Q8 s9's exit is not met, and P2 to P6 stay
 unauthorized.
+
+### 12. Delta record: exact-schema admission and the indexes (CEO HOLD at `a4e0863`)
+
+The CEO's HOLD was relayed by the owner, and was not posted on PR #79 at the time of writing. In it, the CEO closed the rowid
+residual and M18, recorded M49 as nonblocking, and held P1 on one point: `_open_schema()` left indexes
+out of the schema comparison. On the committed DDL, an extra UNIQUE index on `parent_bindings (revision)` or
+`annual_bases (binding)` passed the comparison, and both `REPLACE` verbs then deleted held rows under a fresh identity and
+natural key. This delta closes that. No frozen rule, bound, constant, case, seed, reference or criterion in s3 to s5 changes.
+Every s9 to s11 control is kept. No H0 file or previously certified file is touched.
+
+**Reproduced before the fix, on actual P1 stores at `a4e0863`** (SQLite 3.45.1). Records were issued through `bind` and
+`issue`. The store was closed, an index was added on a raw connection, and the store was opened again through
+`VarshaphalStore`. Then a raw connection (`recursive_triggers` OFF and `foreign_keys` ON, both read back) ran `INSERT OR
+REPLACE` and `REPLACE` with a fresh identity and a fresh natural key that met only the extra index:
+- on `parent_bindings`, another chart label under the held binding's reference;
+- on `annual_bases`, another year under the held binding.
+
+Three forms of UNIQUE index per table (plain, partial and expression) give 12 cases. In all 12, the store opened over the extra
+index, and the replacement removed the held row. This is the CEO's 4 of 4, widened to partial and expression indexes.
+
+**The permitted inventory.** The store's file holds nothing but the P1 store (s3.2: "one SQLite database, apart from H0's").
+Its complete permitted inventory is every row SQLite records in `sqlite_master`, as (type, name, table, SQL). There are 10
+rows, the same on SQLite 3.45.1 and 3.49.1:
+- the two `WITHOUT ROWID` tables;
+- the six triggers;
+- the two automatic indexes SQLite makes for the tables' `UNIQUE` constraints, `sqlite_autoindex_parent_bindings_2` and
+  `sqlite_autoindex_annual_bases_2`, recorded with no SQL. A `WITHOUT ROWID` table's primary key is the table itself and has
+  no index of its own.
+
+The inventory is pinned in `store.py` (`_INVENTORY`): the tables and triggers as their statements, and the two automatic
+indexes transcribed by name. It is not read from a store that the code itself created.
+
+**The fix (``a83b6de``; schema still `ace-varshaphal-store-v2`, since the DDL is unchanged):**
+- **At open:** a store opens only if its whole `sqlite_master` equals the inventory. A file with no objects at all gets the
+  schema created, and the created inventory is verified in the same `BEGIN IMMEDIATE` transaction. Any other store is
+  refused before anything in it is written, with its file's bytes unchanged. That covers an extra index of any kind (UNIQUE,
+  partial, expression or non-unique), any other object, and every s11 case. Nothing is migrated.
+- **Before every write:** the same check runs again inside each write's transaction, ahead of the read and the INSERT. An
+  index added by another connection after the store opened is refused at the next write, before anything is written.
+- **Changed behaviour, disclosed:** a file holding other objects but none of the store's is now refused, where s11 would
+  have created the schema beside them. No code path shares the store's file, and no P1 store exists outside temporary test and
+  certifier folders, so no real data is refused. No owner decision is needed: s3.2's contract is unchanged.
+
+After the fix, the same 12 cases are all refused at open, with the file's bytes unchanged. The s11 rowid reproduction still
+admits 0 of 12, and the s10 reproduction still refuses 10 of 10. The raw `REPLACE` itself still succeeds for a writer who can
+add an index: that writer can change the schema, which no schema guard can stop (the s11 nonclaim). The store refuses to
+open or write such a file.
+
+**New controls, R6:**
+
+| Control | Count |
+|---|---|
+| An actual P1 store, with issued records, given an extra index: UNIQUE, partial UNIQUE, expression UNIQUE and non-unique, on each table. Each is refused at open with the file's bytes unchanged. Positive control: once the index is dropped, the same store opens and rebinds and reissues byte-identical, so the refusal changed nothing | 8 |
+| An index added after the store opened, on each table: a UNIQUE one the new row would meet, and a non-unique one it would not. Each is refused at the next write (`bind`, or `issue` for a new year), with the file's bytes unchanged | 4 |
+| Raw-built stores, added to s11's six: the current schema with an extra non-unique index, and the current schema beside another table | 2 |
+
+Positive controls:
+- an empty file is created with exactly the 10-row inventory, the two automatic indexes included;
+- a current store reopens, and rebinds and reissues byte-identical;
+- every s10 and s11 control is kept.
+
+R6 goes from 33 to 47 refusals. R1 stays at 74. There are 10 new tests:
+- 5 extra indexes on an issued store, refused at open and reopened without them;
+- 4 for an index added after open: on each table, a UNIQUE one and a non-unique one;
+- 1 store beside another table.
+
+Two existing tests drop a trigger on a raw connection and then write through the store. Each now re-creates the trigger, from
+`_SCHEMA`, before that write. Without it, the inventory check would refuse first, and the tests would no longer reach the row
+comparison and the reissue they assert. Their assertions are unchanged.
+
+**Mutation, at ``a83b6de``:**
+- **New mutants:**
+  - M60: indexes are not verified (the inventory leaves them out);
+  - M61: a binding write skips the inventory check;
+  - M62: a base write skips the inventory check.
+- **Re-pointed, same intent:**
+  - M59 now skips the check at open;
+  - M51 and M53 match one indent deeper;
+  - M47, M57 and M58 also adjust the automatic-index inventory, so each still reaches the control it was written for, and is
+    not caught first by the inventory check.
+
+  Every store mutant still creates and reopens a store.
+- **Result:** 62 of 62 killed, none equivalent. The first stage to catch each mutant was the tests for 50, the validator for 5 and the gates for 7. Every stage was run for all 16 store mutants (M47 to M62). Each fails the tests, except M50 and M52, which the gates catch, as before.
+  - **M60:** the gates fail in R6: a store with an extra non-unique index is not refused. With M60 applied, the index reproduction opens all 12 stores over the extra index, and each loses a held row.
+  - **M61 and M62:** the gates fail in R6 at the write-time control. With either applied, a write goes into a store given a non-unique index after open; with a colliding UNIQUE index, only SQLite's own constraint stops it, with another message.
+  - **M57 and M58:** the gates fail at the rowid control, as in s11. The reproduction admits 6 of 6 rowid replacements on the mutated table.
+  - **M59:** the gates fail in R6: the `b089ee1` rowid schema is not refused.
+  - **M49:** caught by the tests only, as disclosed in s11, and recorded by the CEO as nonblocking.
+  - **The validator passes under every store mutant**, as it should: it does not exercise the store.
+- **Admission shown directly, after the fix:** the write probe refuses all 4 writes into a store given an index after open,
+  with the file unchanged.
+
+**Evidence (``3ab22a6``):** regenerated at ``a83b6de``. Only `VARSHA_RECORD_V1`'s artifact, report and console change, apart
+from the run date:
+- R6 gains the 14 new refusals and their counts;
+- R8's recorded list of the modules `engine/varshaphal` imports gains `contextlib`, from the standard library. R8's verdict
+  and its check that 57 files are identical are unchanged.
+
+R1 to R5 and R7 are byte-identical.
+
+**Regression at ``3ab22a6``:**
+- **Gates:** ADR numbering, retired identifiers, identifier families, scope coverage, capability state, reachability, and the ENT, EVR and EVD identifier gates all pass.
+- **pytest:** 2,666 passed, none skipped (2,656 plus the 10 new tests).
+- **Validators:** all 26 pass.
+- **Certifiers:** all 27 pass on regeneration.
+- **C4 reachability:** unchanged at 386, 148 and 1.
+- **Artifact drift:** PASS on 85 files. Regeneration changed only volatile run metadata: dates, source revision and execution time.
+
+**CI:** `47481390516` at `3ab22a6`, 4/4. In both no-oracle jobs, pytest passed 2,666, the VARSHA validator passed, and the certifier passed with R1 at 74 and R6 at 47, also under the network guard.
+
+**Nonclaims:** as s6, s10 and s11. The inventory check refuses a store whose schema was changed. It does not stop a writer
+who can change the schema from deleting rows in that file, and it is not issuer authentication. There, the defences are the
+refusal at open and at every write, the hash check on every read, and the re-derivation from H0 on every issuance.
+
+**Status:** certified support pending the CEO's checkpoint and the owner's ratification (s8). Q8 s9's exit is not met, and P2
+to P6 stay unauthorized.
 
 ---
 
