@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | INDEX ONLY - navigation aid, not evidence. See "What this file is" below. |
-| Version | 9.99.0 |
+| Version | 10.6.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-04 (`ADR-0148` s13: SOLAR_RETURN_V1 ratified; O6 satisfied.) |
+| Last updated | 2026-12-05 (`ADR-0150` s13: `VARSHA_RECORD_V1` ratified; next-package proposal P2 for the owner's decision.) |
 | Review cadence | Regenerate at the start of a session if stale; not load-bearing if it isn't. |
 
 # AI handoff: current state index
@@ -37,8 +37,9 @@ create a competing one.
   FAIL; gives Claude the exact next action when remediation is required. Not a builder; does not
   commit. The one exception, ChatGPT as temporary builder of PR #67 only (`ADR-0132` s4), ended
   with that PR's merge at `89a4631`; Claude audited it independently.
-- **CODEX** - not part of the ACE workflow, unless the user explicitly changes it in a future decision
-  entry.
+- **CODEX** - a bounded auxiliary worker for eligible non-core work under the CEO's direction (`ADR-0145`): never a decision or
+  certification authority, and no edits or commits to this repository. Its output is a proposal until ChatGPT verifies it and Claude
+  integrates it. Every other role restriction stands.
 - **Git is the source of truth** for all of the above. This file is an evidence/index record, not a
   substitute for it.
 
@@ -68,6 +69,141 @@ python scripts/check_adr_numbering.py             # highest issued ADR number
 - `CLAUDE.md` and `.claude/rules/*.md` - operating rules for an AI collaborator in this repository.
 
 ## Task handoff log (Claude -> ChatGPT, most recent first)
+
+### 2026-12-05 - P1 `VARSHA_RECORD_V1` ratified (`ADR-0150` s13); next-package proposal
+
+- **Recorded:**
+  - the CEO's PASS at `e9b7b17` and the owner's ratification of `VARSHA_RECORD_V1` as certified support, both relayed by the owner and not posted on PR #79;
+  - the provenance reconciliation: `5a4501f` is the git tree of commit `a83b6de`, and no code changed from `a83b6de` to `e9b7b17`;
+  - `docs/ENGINE_STATUS.md` 3.6.1, recording the ratification as effective on the PR #79 merge, which is not authorized.
+
+  Lineage, nonclaims, deferred decisions and M49 (nonblocking) are unchanged.
+- **Q8 s9:** the exit is not met. It needs P2 to P6 certified, each with a CEO checkpoint and the owner's ratification, and R7's sufficiency audited for the exit.
+- **Proposal (not authorized; the owner decides): next package P2 `TAJIKA_DIGNITY_V1`** (`DP-045` s13; confidence medium-high).
+  - **It has no dependency,** and P4 (Varshesh) and P6 (Sahams) both need it; P4 also needs P3.
+  - **It is the lowest numerical risk:** tables, with gates G1 to G3 and no stability partition.
+  - **Its G2 control supports Q8 s9's school-isolation gate:** Tajika decans against the Parashari drekkana.
+  - **At authorization:** D9 (friendship; `DP-045` recommends F4, low) and D19 (triplicity; T1, medium-high).
+  - **At the pre-code freeze:** the two transcriptions, and G3's vimshopaka scheme.
+  - **Route the owner must name:** `DP-045` s12.2 needs a second, independent transcription. Codex is outside the ACE workflow, and Claude reading twice is not independent, so the CEO's check at the checkpoint or another owner-named route.
+- **Alternatives:**
+  - P3 `TAJIKA_ASPECT_V1` is unblocked, but D7 is an owner's choice that `DP-045` rates low, and P4 still needs P2;
+  - P5 `MUDDA_DASHA_V1` is an unblocked leaf with the heaviest boundary work (D12 to D15), and could later run beside P2.
+- **Sequencing:** authorize the PR #79 merge (a records-only delta since `e9b7b17`) before P2 starts, so P2 branches from `main` and is not stacked on an unmerged branch.
+- **Not done:** merge, P2 to P6, real data, genuine claims, prediction, confidence, roadmap change, scratch deletion. No Codex task.
+
+### 2026-12-05 - P1 delta: exact-schema admission, the indexes (`ADR-0150` s12; CEO HOLD at `a4e0863`)
+
+- **CEO:** the rowid residual and M18 closed; M49 nonblocking; HOLD limited to exact-schema admission.
+- **Reproduced first** on actual P1 stores at `a4e0863`: issued records; an extra UNIQUE index (plain, partial or expression)
+  added on a raw connection; the store opened over it; then `INSERT OR REPLACE` and `REPLACE` (`recursive_triggers` OFF,
+  `foreign_keys` ON) with a fresh identity and natural key. 12 of 12 opened and removed a held row, on both tables.
+- **Fix (`a83b6de`):**
+  - the complete permitted inventory is pinned: every `sqlite_master` row, 10 in all (2 tables, 6 triggers, and the 2
+    automatic `UNIQUE` indexes, `sqlite_autoindex_<table>_2`);
+  - a store opens only when its whole `sqlite_master` equals it; an empty file is created and verified in one transaction;
+  - the check runs again inside every write's transaction;
+  - any other store is refused with its bytes unchanged. Nothing is migrated.
+- **Controls (R6):** 8 extra indexes on issued stores refused at open, each then reopened without the index and reissued
+  byte-identical; 4 indexes added after open refused at the next write; 2 more raw-built stores refused. R6 goes from 33 to 47
+  refusals; R1 stays at 74. 10 new tests.
+- **Mutation:** 62 of 62; every stage run for the 16 store mutants. M60 (indexes not verified) fails R6, and with it the reproduction opens 12 of 12 stores and loses held rows; M61 and M62 (a write skips the check) fail R6's write-time controls. M49 is caught by the tests only (nonblocking).
+- **Evidence:** `3ab22a6`; only `VARSHA_RECORD_V1` changes: R6, and R8's import list (gains the standard-library
+  `contextlib`; R8's verdict unchanged).
+- **Regression:** pytest 2,666 passed, 0 skipped; all 27 certifiers pass; drift passes. CI `47481390516`, 4/4.
+- **Not done:** merge, P2 to P6, real data, genuine claims, prediction, confidence, roadmap change, scratch deletion. No Codex task.
+
+### 2026-12-05 - P1 delta: the H1 residual, the implicit rowid (`ADR-0150` s11; comment `7421546404`)
+
+- **M18:** closed by the CEO.
+- **Residual reproduced first** on `72d2a44`, with issued records on a raw connection (`recursive_triggers` OFF, `foreign_keys` ON). `INSERT OR
+  REPLACE` and `REPLACE` named the held row's `rowid`, `oid` or `_rowid_`, with a fresh identity and natural key. All 12 attempts, on both
+  tables, were admitted, and each removed the held row.
+- **Fix (`9262c78`, schema `ace-varshaphal-store-v2`):**
+  - both tables are `WITHOUT ROWID`; every s10 guard, trigger and constraint is kept;
+  - a store opens only with exactly this schema, or creates it in an empty file in one transaction;
+  - any other store, the earlier rowid schemas included, is refused with its bytes unchanged. Nothing is migrated.
+- **Controls:**
+  - R1: identity-only collisions (another natural key), 6; rowid, 9;
+  - R6: rowid, 9; schema refusals at open, 6;
+  - positive: an empty file is created, and a store reopens and reissues byte-identical.
+  - R1 goes from 59 to 74 refusals, and R6 from 18 to 33. 10 new tests.
+- **Mutation:** 59 of 59. M57 and M58 (a rowid restored) fail R1 and R6 respectively as an admitted rowid replacement; M59 (another schema
+  accepted) fails R6. M49 is caught by the tests only (disclosed).
+- **Evidence:** `1758468`; only `VARSHA_RECORD_V1` changes.
+- **Regression:** pytest 2,656 passed, 0 skipped; all 27 certifiers pass; drift passes. CI `47409042756`, 4/4.
+- **Not done:** merge, P2 to P6, real data, genuine claims, prediction, confidence, scratch deletion. No Codex task.
+
+### 2026-12-05 - P1 delta: CEO HOLD H1 and M18 (`ADR-0150` s10; comment `7419816595`)
+
+- **H1 reproduced first** on `b089ee1`, with issued records on a raw connection (`recursive_triggers` OFF, `foreign_keys` ON). `INSERT OR
+  REPLACE` and `REPLACE` were admitted in 8 of 10 cases, and each removed or rewrote the held row. The other 2 were refused only by the
+  foreign key.
+- **Fix (`2983925`):** schema-level `BEFORE INSERT` guards on both tables refuse any insert that meets a held identity or natural key. Reissue
+  and new inserts are unchanged, and the `UNIQUE` and primary-key constraints are kept.
+- **Controls:**
+  - R1: 12 binding replacements and 2 constraint checks with the guard dropped;
+  - R6: 6 base replacements and 2 constraint checks;
+  - after each: rows byte-identical, reads and reissue byte-identical, and a new reference or year accepted.
+- **M18:** the year controls run `issue()` with tripwires on every downstream call and assert the module's exact refusal. 8 new tests assert
+  the same way.
+- **Further commits:** ordering `ce1a93b`; evidence `803a53e`, in which only `VARSHA_RECORD_V1` changes (R1 46 to 59, R6 10 to 18; R2 to R5,
+  R7 and R8 byte-identical).
+- **Mutation:** 56 of 56. M55 and M56 (the guards removed) fail R1 and R6 respectively as an admitted `INSERT OR REPLACE`. M18 fails the
+  contract assertion, not a crash.
+- **Regression:** pytest 2,646 passed, 0 skipped; all 27 certifiers pass; drift passes. CI `47395787226`, 4/4.
+- **Not done:** merge, P2 to P6, real data, genuine claims, prediction, confidence, scratch deletion. No Codex task.
+
+### 2026-12-04 - VARSHAPHAL entered; P1 VARSHA_RECORD_V1 implemented and certified (`ADR-0150`; owner comment `7411815250`)
+
+- **Decisions recorded first:** `ADR-0150` s1 (D1 to D6, D16 to D18; D7 to D15, D19, D20 deferred, `DP-045` PROPOSED for them). The design and
+  R1 to R8 were frozen at `04c94be` (the holdout seed) before any P1 code existed.
+- **Implementation:**
+  - `engine/varshaphal/` (store, record);
+  - `validate_varsha_record_holdout.py`, which imports no engine code;
+  - `scripts/certify_varsha_record.py` (R1 to R8; the R7 adapter is verification-only and lives here);
+  - tests and registrations.
+  - Commits: code `cb62697`, `234cdd0`, `d7b2d89`; evidence `b9e6e79`.
+- **Evidence (`ADR-0150` s9):**
+  - holdout 335 STABLE, 25 UNSTABLE, 0 UNKNOWN, each equal to the validator's scan;
+  - Varsha Lagna bit-identical in 36 of 36, swetest worst 0.0002";
+  - R7 C1 to C4 exact, with 14 lineage controls refused;
+  - 57 frozen files identical to `9ab7a52`;
+  - mutation 54 of 54;
+  - pytest 2,632 passed, 0 skipped;
+  - all 27 certifiers pass, and drift passes;
+  - CI `47378365608`, 4/4.
+- **Other artifacts:** only the date, `modules_scanned` (245 to 250) and run metadata differ. In C4, VARSHAPHAL's functions are added and the
+  solar-return functions are now in use.
+- **Not done:** merge, P2 to P6, evidence admission, Q8 exit, real data, genuine claims, prediction, confidence. No Codex task (no interface).
+
+### 2026-12-04 - DP-045 1.1.0: CEO HOLD H1 to H3 (comment `7404478721`; documents only)
+
+- **H1:** a `ParentBinding` in VARSHAPHAL's own append-only store, written before issuance (H0 unchanged), holding the authoritative
+  half-width; issuance takes no parent, place or half-width. P1's boundary strategy is a joint partition of the natal interval, with
+  `STABLE`, `UNSTABLE` or `UNKNOWN`. Annual instants are kept as exact Julian Days, never rounded into H0. R1 and R5 tests are listed.
+- **H2:** R7 runs on the structural API only. Cases C1 to C4 give exact figures by cut and cause; controls L-a to L-f cover lineage. The code
+  read at `9ab7a52` shows that E1 as first drafted cannot be stored. Annual evidence admission is deferred as D20.
+- **H3:** an `AnnualBase` record plus separate component records, with uncertified components absent. Dependencies are corrected (D19 and D9
+  to P2, and P2 to P4). Decisions are split into D1 plus P1's, and the rest at each package's authorization; open items are fixed at each
+  pre-code freeze.
+- **Unchanged:** the source work (s2, s5 to s10), component scope and the roadmap. Not done: implementation, entry, merge.
+
+### 2026-12-04 - VARSHAPHAL specification (`ADR-0149`; `DP-045`, PROPOSED; documents only)
+
+- **Authorization:** owner, PR #78 comment `7401640849`, recorded first as `ADR-0149`; `DP-045` registered before drafting.
+- **Paper:** `docs/decisions/DP-045-varshaphal-architecture-and-specification.md`. The annual record on `SOLAR_RETURN_V1`; Varsha Lagna,
+  Muntha, Varshesh, Tajika aspects, Sahams and Mudda dasha with source variants and synthetic worked examples; the H0 parent binding and
+  path reduction; gates, holdouts and the Dasha Roadmap s4 disposition; decisions D1 to D19 and packages P1 to P6.
+- **Sources read:** Hāyanaratna (text layer, the chapters listed in s2.1); Tājika Nīlakaṇṭhī, Khemraj, from page images (ST 1.62 to 1.66,
+  2.13 to 2.20, 3.1 to 3.8); Raman (printed 24 to 29). The two Hindi TN scans were not read.
+- **Findings that change results:** the numeric aspect method (it changes the year lord in the paper's example), the saham add-one rule and the
+  Mudda year scale.
+- **Gates:** ADR numbering, identifier families, retired identifiers, ENT, EVR, EVD, drift, capability state and scope coverage pass.
+  Two records commits, because the numbering gate could not decode diacritics on Windows; names in the log are now written without them.
+- **Codex:** eligible for transcription and witness comparison; no interface in this session, none launched. The handoff's role line now
+  reflects `ADR-0145`.
+- **Not done:** implementation, entry, merge, real data, prediction, confidence, roadmap change, scratch deletion.
 
 ### 2026-12-04 - SOLAR_RETURN_V1 ratified; PR #78 merge authorized (`ADR-0148` s13; owner comment `7400556196`)
 

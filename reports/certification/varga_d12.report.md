@@ -5,14 +5,14 @@ docs/VALIDATION_STANDARD.md s1. Do not edit: regenerate.
 
 - Decision entry: ADR-0010
 - Supersedes provisional identifier: ADR-VARGA-D12-001
-- Date: 2026-12-03
+- Date: 2026-12-04
 - Scope: D12 Dwadasamsa (Parashara variant); first production use of the CyclicVargaRule path
 - Result: **PASS**
 
 ## Preconditions
 
 - Data assets verified against CHECKSUMS.sha256: 3
-- Anti-fitting scan: 245 production modules, 0 findings
+- Anti-fitting scan: 250 production modules, 0 findings
 
 ## Gates
 

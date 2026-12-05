@@ -130,6 +130,7 @@ _HOUSE_LORD = "engine.parashari.house_lord"
 _PANCHANGA = "engine.astrology.panchanga"
 _RISE_SET = "engine.astronomy.rise_set"
 _SOLAR_RETURN = "engine.transits.solar_return"
+_VARSHA = "engine.varshaphal.record"
 _EVENTS = "engine.transits.events"
 _NAVAMSA = "engine.astrology.navamsa_chart"
 _DASHAMSA = "engine.astrology.dashamsa_chart"
@@ -344,6 +345,23 @@ ARTIFACT_DECLARATIONS = {
             _data(f"{_SOLAR_RETURN}.WINDOW_HALF_DAYS", "F_boundaries", "G_containment_and_uniqueness"),
             _data(f"{_SOLAR_RETURN}.DOMAIN_START_JD", "F_boundaries"),
             _data(f"{_SOLAR_RETURN}.DOMAIN_END_JD", "F_boundaries"),
+        )],
+    },
+    # ADR-0150 s8: certified support, not a production input. No annual evidence is admitted (D17 deferred).
+    "VARSHA_RECORD_V1_certification.json": {
+        "capabilities": [_cap(
+            "varshaphal.annual_base_record",
+            _fn(f"{_VARSHA}.bind", "R1_parent_binding", "R6_immutability", "R7_path_reduction"),
+            _fn(f"{_VARSHA}.issue", "R1_parent_binding", "R2_varsha_lagna", "R3_muntha", "R4_day_night", "R5_stability",
+                "R6_immutability", "R7_path_reduction"),
+            _fn(f"{_VARSHA}.membership", "R5_stability"),
+            _fn(f"{_VARSHA}.lineage", "R1_parent_binding", "R6_immutability", "R7_path_reduction"),
+            _fn(f"{_VARSHA}.superseded", "R6_immutability"),
+            _fn("engine.varshaphal.store.VarshaphalStore.close", "R7_path_reduction"),
+            _data(f"{_VARSHA}.VARSHAPHAL_TAJIKA", "R1_parent_binding", "R8_non_invasiveness"),
+            _data(f"{_VARSHA}.PRECISION_HALF_WIDTH", "R1_parent_binding"),
+            _data(f"{_VARSHA}.RATE_BOUNDS", "R5_stability"),
+            _data(f"{_VARSHA}.LATITUDE_LIMIT", "R1_parent_binding"),
         )],
     },
     "TRIKALAM_V1_certification.json": {

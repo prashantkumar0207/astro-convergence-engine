@@ -1,0 +1,13 @@
+============================================================
+VARSHA_RECORD_V1 CERTIFICATION
+============================================================
+R1 parent binding  : 74 refusals; positive control PASS
+R2 Varsha Lagna    : 36 bit-identical; swetest worst 0.0002 arcsec
+R3 Muntha          : 1428 rule pairs; 36 holdout compared
+R4 day or night    : 36 holdout compared; case (ii) PASS
+R5 stability       : {'STABLE': 335, 'UNSTABLE': 25, 'UNKNOWN': 0}; 80 joint cells; 4 weakened checks caught
+R6 immutability    : 47 refusals
+R7 path reduction  : C1 to C4 as DP-045 s11.4; 14 lineage controls refused
+R8 non-invasiveness: 57 files identical
+archived           : certification/VARSHA_RECORD_V1_certification.json
+RESULT             : PASS

@@ -1,0 +1,896 @@
+{
+ "schema": "varsha_record_v1_certification",
+ "adr": "ADR-0150",
+ "date": "2026-12-05",
+ "scope": "VARSHA_RECORD_V1 (engine/varshaphal/): for a root natal chart held in H0 with a whole-second local time, a stated precision and a latitude within 60 degrees, an append-only ParentBinding, then for 1 to 119 completed years an append-only annual base record: SOLAR_RETURN_V1's SR(n) and SR(n + 1) with their intervals, the seven planets' signs and the Varsha Lagna at SR(n) at the birthplace, day or night (DN1) and the Muntha (M1), each proved STABLE or UNSTABLE across the birth-time interval, or UNKNOWN, with joint cells; its lineage, validity membership and supersession.",
+ "holdout_seed": "04c94be4afa070d316c73d9feaec2cb6e04e8d1d",
+ "gates": {
+  "R1_parent_binding": {
+   "positive_control": "issued, reissued byte-identical",
+   "refusals": 74,
+   "refused": [
+    "an unknown entity",
+    "an unknown revision",
+    "an unknown chart label",
+    "an entity with a ParentLink",
+    "the precision text 'approximately'",
+    "the precision text 'Second'",
+    "the precision text 'day'",
+    "the precision text 'minutes'",
+    "an origin outside the whole-second domain (fraction)",
+    "an origin outside the whole-second domain (space)",
+    "an origin outside the whole-second domain (no seconds)",
+    "an origin outside the whole-second domain (short month)",
+    "a minute chart written at 2021-01-28T05:40:07",
+    "a hour chart written at 2021-01-28T05:40:00",
+    "a hour chart written at 2021-01-28T05:00:09",
+    "an ambiguous local time",
+    "a nonexistent local time",
+    "a latitude beyond 60 degrees",
+    "an equal profile that is not the certified one",
+    "a profile named by text",
+    "completed years 0",
+    "completed years 120",
+    "completed years True",
+    "completed years 30.0",
+    "completed years '30'",
+    "a second binding with another half-width (by API)",
+    "a second binding with another identity (by API)",
+    "INSERT OR REPLACE on parent_bindings meeting a held natural key (fresh binding; a coherent forgery)",
+    "REPLACE on parent_bindings meeting a held natural key (fresh binding; a coherent forgery)",
+    "INSERT on parent_bindings meeting a held natural key (fresh binding; a coherent forgery)",
+    "INSERT OR REPLACE on parent_bindings meeting a held identity (fresh binding; another payload)",
+    "REPLACE on parent_bindings meeting a held identity (fresh binding; another payload)",
+    "INSERT on parent_bindings meeting a held identity (fresh binding; another payload)",
+    "INSERT OR REPLACE on parent_bindings meeting a held identity only (fresh binding; another chart label, so another natural key)",
+    "REPLACE on parent_bindings meeting a held identity only (fresh binding; another chart label, so another natural key)",
+    "INSERT on parent_bindings meeting a held identity only (fresh binding; another chart label, so another natural key)",
+    "INSERT OR REPLACE on parent_bindings meeting a held natural key (binding with a base; a coherent forgery)",
+    "REPLACE on parent_bindings meeting a held natural key (binding with a base; a coherent forgery)",
+    "INSERT on parent_bindings meeting a held natural key (binding with a base; a coherent forgery)",
+    "INSERT OR REPLACE on parent_bindings meeting a held identity (binding with a base; another payload)",
+    "REPLACE on parent_bindings meeting a held identity (binding with a base; another payload)",
+    "INSERT on parent_bindings meeting a held identity (binding with a base; another payload)",
+    "INSERT OR REPLACE on parent_bindings meeting a held identity only (binding with a base; another chart label, so another natural key)",
+    "REPLACE on parent_bindings meeting a held identity only (binding with a base; another chart label, so another natural key)",
+    "INSERT on parent_bindings meeting a held identity only (binding with a base; another chart label, so another natural key)",
+    "INSERT OR REPLACE on parent_bindings naming the held row's rowid (a fresh identity and natural key)",
+    "REPLACE on parent_bindings naming the held row's rowid (a fresh identity and natural key)",
+    "reading rowid from parent_bindings",
+    "INSERT OR REPLACE on parent_bindings naming the held row's oid (a fresh identity and natural key)",
+    "REPLACE on parent_bindings naming the held row's oid (a fresh identity and natural key)",
+    "reading oid from parent_bindings",
+    "INSERT OR REPLACE on parent_bindings naming the held row's _rowid_ (a fresh identity and natural key)",
+    "REPLACE on parent_bindings naming the held row's _rowid_ (a fresh identity and natural key)",
+    "reading _rowid_ from parent_bindings",
+    "a second binding by raw SQL against the UNIQUE constraint (insert guard dropped)",
+    "a binding by raw SQL against the primary key (insert guard dropped)",
+    "a payload that does not hash to its identity",
+    "an unknown binding identifier",
+    "a binding identifier that is not an identity",
+    "a store that is not a VarshaphalStore",
+    "entities that are not an H0 EntityStore",
+    "a stored half-width below the table's",
+    "a stored certainty upgraded",
+    "a coherent binding for another entity's parent",
+    "another entity's binding presented with this entity's chart",
+    "a binding naming another parent profile",
+    "a binding row altered in its store",
+    "a base row altered in its store",
+    "a bound H0 revision row altered (the recomputed parent differs)",
+    "a binding read against another H0 store's entity of the same number",
+    "issue() called with parent=",
+    "issue() called with half_width_seconds=",
+    "issue() called with origin_certainty=",
+    "issue() called with latitude="
+   ],
+   "public_signatures": {
+    "bind": [
+     "store",
+     "entities",
+     "entity",
+     "revision",
+     "chart_label"
+    ],
+    "issue": [
+     "store",
+     "entities",
+     "binding",
+     "completed_years",
+     "profile"
+    ],
+    "membership": [
+     "base",
+     "julian_day"
+    ],
+    "lineage": [
+     "store",
+     "entities",
+     "base"
+    ],
+    "superseded": [
+     "store",
+     "entities",
+     "base"
+    ]
+   },
+   "exercises": [
+    "varshaphal.annual_base_record"
+   ]
+  },
+  "R2_varsha_lagna": {
+   "cases": 36,
+   "bit_identical_to_snapshot": 36,
+   "swetest_bound_arcsec": 0.5,
+   "swetest_worst_arcsec": 0.0002,
+   "return_bound_days": 1.5e-06,
+   "return_worst_days": 4.656612873077393e-10,
+   "signs_compared": 36,
+   "exercises": [
+    "varshaphal.annual_base_record"
+   ]
+  },
+  "R3_muntha": {
+   "rule_pairs": 1428,
+   "holdout_compared": 36,
+   "exercises": [
+    "varshaphal.annual_base_record"
+   ]
+  },
+  "R4_day_night": {
+   "holdout_compared": 36,
+   "constructed_ii": {
+    "day_night": [
+     "day",
+     "night"
+    ],
+    "sun_sign": [
+     5
+    ]
+   },
+   "exercises": [
+    "varshaphal.annual_base_record"
+   ]
+  },
+  "R5_stability": {
+   "holdout_states": {
+    "STABLE": 335,
+    "UNSTABLE": 25,
+    "UNKNOWN": 0
+   },
+   "minimum_unstable": 2,
+   "minimum_stable": 250,
+   "constructed": {
+    "i-a": {
+     "local": "1971-03-09T04:29:00",
+     "latitude": 28.6,
+     "longitude": 77.2,
+     "precision": "minute",
+     "years": 20,
+     "states": {
+      "muntha": [
+       "UNSTABLE",
+       [
+        8,
+        9
+       ]
+      ],
+      "varsha_lagna": [
+       "STABLE",
+       [
+        2
+       ]
+      ],
+      "day_night": [
+       "STABLE",
+       [
+        "day"
+       ]
+      ],
+      "sign.Sun": [
+       "STABLE",
+       [
+        10
+       ]
+      ],
+      "sign.Moon": [
+       "STABLE",
+       [
+        8
+       ]
+      ],
+      "sign.Mars": [
+       "STABLE",
+       [
+        1
+       ]
+      ],
+      "sign.Mercury": [
+       "STABLE",
+       [
+        11
+       ]
+      ],
+      "sign.Jupiter": [
+       "STABLE",
+       [
+        3
+       ]
+      ],
+      "sign.Venus": [
+       "STABLE",
+       [
+        11
+       ]
+      ],
+      "sign.Saturn": [
+       "STABLE",
+       [
+        9
+       ]
+      ]
+     }
+    },
+    "i-b": {
+     "local": "1983-07-21T17:53:00",
+     "latitude": 19.1,
+     "longitude": 72.9,
+     "precision": "minute",
+     "years": 4,
+     "states": {
+      "muntha": [
+       "STABLE",
+       [
+        3
+       ]
+      ],
+      "varsha_lagna": [
+       "UNSTABLE",
+       [
+        0,
+        11
+       ]
+      ],
+      "day_night": [
+       "STABLE",
+       [
+        "night"
+       ]
+      ],
+      "sign.Sun": [
+       "STABLE",
+       [
+        3
+       ]
+      ],
+      "sign.Moon": [
+       "STABLE",
+       [
+        1
+       ]
+      ],
+      "sign.Mars": [
+       "STABLE",
+       [
+        3
+       ]
+      ],
+      "sign.Mercury": [
+       "STABLE",
+       [
+        2
+       ]
+      ],
+      "sign.Jupiter": [
+       "STABLE",
+       [
+        0
+       ]
+      ],
+      "sign.Venus": [
+       "STABLE",
+       [
+        2
+       ]
+      ],
+      "sign.Saturn": [
+       "STABLE",
+       [
+        7
+       ]
+      ]
+     }
+    },
+    "ii": {
+     "local": "1990-10-02T13:00:00",
+     "latitude": -33.9,
+     "longitude": 18.4,
+     "precision": "hour",
+     "years": 18,
+     "states": {
+      "muntha": [
+       "UNSTABLE",
+       [
+        3,
+        4
+       ]
+      ],
+      "varsha_lagna": [
+       "UNSTABLE",
+       [
+        4,
+        5
+       ]
+      ],
+      "day_night": [
+       "UNSTABLE",
+       [
+        "day",
+        "night"
+       ]
+      ],
+      "sign.Sun": [
+       "STABLE",
+       [
+        5
+       ]
+      ],
+      "sign.Moon": [
+       "STABLE",
+       [
+        6
+       ]
+      ],
+      "sign.Mars": [
+       "STABLE",
+       [
+        6
+       ]
+      ],
+      "sign.Mercury": [
+       "STABLE",
+       [
+        5
+       ]
+      ],
+      "sign.Jupiter": [
+       "STABLE",
+       [
+        8
+       ]
+      ],
+      "sign.Venus": [
+       "STABLE",
+       [
+        6
+       ]
+      ],
+      "sign.Saturn": [
+       "STABLE",
+       [
+        4
+       ]
+      ]
+     }
+    },
+    "iv": {
+     "local": "1962-05-30T16:00:00",
+     "latitude": 57.5,
+     "longitude": -4.2,
+     "precision": "hour",
+     "years": 29,
+     "states": {
+      "muntha": [
+       "UNSTABLE",
+       [
+        10,
+        11
+       ]
+      ],
+      "varsha_lagna": [
+       "UNSTABLE",
+       [
+        0,
+        1,
+        10,
+        11
+       ]
+      ],
+      "day_night": [
+       "STABLE",
+       [
+        "night"
+       ]
+      ],
+      "sign.Sun": [
+       "STABLE",
+       [
+        1
+       ]
+      ],
+      "sign.Moon": [
+       "STABLE",
+       [
+        8
+       ]
+      ],
+      "sign.Mars": [
+       "STABLE",
+       [
+        3
+       ]
+      ],
+      "sign.Mercury": [
+       "STABLE",
+       [
+        0
+       ]
+      ],
+      "sign.Jupiter": [
+       "STABLE",
+       [
+        3
+       ]
+      ],
+      "sign.Venus": [
+       "STABLE",
+       [
+        3
+       ]
+      ],
+      "sign.Saturn": [
+       "STABLE",
+       [
+        9
+       ]
+      ]
+     }
+    },
+    "enclosure": {
+     "local": "1995-01-17T20:00:00",
+     "latitude": 35.0,
+     "longitude": 3.7676255195127197,
+     "precision": "second",
+     "years": 40,
+     "states": {
+      "muntha": [
+       "STABLE",
+       [
+        8
+       ]
+      ],
+      "varsha_lagna": [
+       "UNKNOWN",
+       [
+        7
+       ]
+      ],
+      "day_night": [
+       "STABLE",
+       [
+        "night"
+       ]
+      ],
+      "sign.Sun": [
+       "STABLE",
+       [
+        9
+       ]
+      ],
+      "sign.Moon": [
+       "STABLE",
+       [
+        0
+       ]
+      ],
+      "sign.Mars": [
+       "STABLE",
+       [
+        7
+       ]
+      ],
+      "sign.Mercury": [
+       "STABLE",
+       [
+        9
+       ]
+      ],
+      "sign.Jupiter": [
+       "STABLE",
+       [
+        11
+       ]
+      ],
+      "sign.Venus": [
+       "STABLE",
+       [
+        7
+       ]
+      ],
+      "sign.Saturn": [
+       "STABLE",
+       [
+        3
+       ]
+      ]
+     }
+    }
+   },
+   "membership_cases": 12,
+   "membership_refusals": 5,
+   "joint_cells_checked": 80,
+   "lowered_bounds": {
+    "Moon": [
+     "the speed of Moon exceeds its rate bound"
+    ],
+    "ascendant": [
+     "natal_ascendant moved faster than its rate bound",
+     "ascendant moved faster than its rate bound",
+     "a quantity it depends on failed its rate bound"
+    ]
+   },
+   "budget_one": "every output UNKNOWN, no cell",
+   "weakened_checks": {
+    "ends_only": "varsha_lagna [1, 10] against the scan's [0, 1, 10, 11]",
+    "no_horizon_surface": "day_night STABLE ['night'] against the scan's ['day', 'night']",
+    "no_property_check": "a lowered ascendant bound gives varsha_lagna UNSTABLE (R5(f) requires UNKNOWN); a Moon lapping all twelve signs in one day is proved to stay in one",
+    "outward_enclosure_removed": "varsha_lagna STABLE [7], a sign reachable within the kernel's tolerance (6) dropped; with the enclosure it is UNKNOWN, possible [6, 7]"
+   },
+   "exercises": [
+    "varshaphal.annual_base_record"
+   ]
+  },
+  "R6_immutability": {
+   "frozen_assignments_refused": 5,
+   "trigger_refusals": 4,
+   "replacement_refusals": 6,
+   "constraint_refusals_insert_guard_dropped": 2,
+   "rowid_refusals": 9,
+   "schema_refusals": 8,
+   "index_refusals_at_open": 8,
+   "index_refusals_at_write": 4,
+   "base_fields": 25,
+   "refused": [
+    "assigning ParentBinding.identity",
+    "assigning AnnualBase.identity",
+    "assigning OutputState.output",
+    "assigning VarshaphalProfile.name",
+    "assigning Cell.start",
+    "a reissue under a lowered bound (a differing recomputation)",
+    "INSERT OR REPLACE on annual_bases meeting a held natural key (binding, year; a coherent other payload)",
+    "REPLACE on annual_bases meeting a held natural key (binding, year; a coherent other payload)",
+    "INSERT on annual_bases meeting a held natural key (binding, year; a coherent other payload)",
+    "INSERT OR REPLACE on annual_bases meeting a held identity (another year and payload)",
+    "REPLACE on annual_bases meeting a held identity (another year and payload)",
+    "INSERT on annual_bases meeting a held identity (another year and payload)",
+    "INSERT OR REPLACE on annual_bases naming the held row's rowid (a fresh identity and natural key)",
+    "REPLACE on annual_bases naming the held row's rowid (a fresh identity and natural key)",
+    "reading rowid from annual_bases",
+    "INSERT OR REPLACE on annual_bases naming the held row's oid (a fresh identity and natural key)",
+    "REPLACE on annual_bases naming the held row's oid (a fresh identity and natural key)",
+    "reading oid from annual_bases",
+    "INSERT OR REPLACE on annual_bases naming the held row's _rowid_ (a fresh identity and natural key)",
+    "REPLACE on annual_bases naming the held row's _rowid_ (a fresh identity and natural key)",
+    "reading _rowid_ from annual_bases",
+    "a second base by raw SQL against the UNIQUE constraint (insert guard dropped)",
+    "a base by raw SQL against the primary key (insert guard dropped)",
+    "UPDATE on parent_bindings",
+    "DELETE on parent_bindings",
+    "UPDATE on annual_bases",
+    "DELETE on annual_bases",
+    "a store with the rowid schema of b089ee1",
+    "a store with the rowid schema of 72d2a44",
+    "a store with the current schema with annual_bases as a rowid table",
+    "a store with the current schema without one trigger",
+    "a store with the current schema with an extra trigger",
+    "a store with only one of the two tables",
+    "a store with the current schema with an extra non-unique index",
+    "a store with the current schema and another table",
+    "a P1 store given a UNIQUE index on parent_bindings (revision)",
+    "a P1 store given a partial UNIQUE index on parent_bindings",
+    "a P1 store given an expression UNIQUE index on parent_bindings",
+    "a P1 store given a non-unique index on parent_bindings",
+    "a P1 store given a UNIQUE index on annual_bases (binding)",
+    "a P1 store given a partial UNIQUE index on annual_bases",
+    "a P1 store given an expression UNIQUE index on annual_bases",
+    "a P1 store given a non-unique index on annual_bases",
+    "writing to parent_bindings in a P1 store given a UNIQUE index on parent_bindings (revision) after it opened",
+    "writing to parent_bindings in a P1 store given a non-unique index on parent_bindings after it opened",
+    "writing to annual_bases in a P1 store given a UNIQUE index on annual_bases (binding) after it opened",
+    "writing to annual_bases in a P1 store given a non-unique index on annual_bases after it opened"
+   ],
+   "superseded": "set by H0 revision 2; the revision-1 base still verifies and reissues byte-identical",
+   "exercises": [
+    "varshaphal.annual_base_record"
+   ]
+  },
+  "R7_path_reduction": {
+   "figures": {
+    "C1_factor": {
+     "separation": 2,
+     "independence": 1,
+     "pair_classes": [
+      "unknown"
+     ],
+     "unavailable": 0
+    },
+    "C2_factor": {
+     "separation": 2,
+     "independence": 2,
+     "pair_classes": [
+      "independent"
+     ],
+     "unavailable": 0
+    },
+    "C3_factor": {
+     "separation": 2,
+     "independence": 1,
+     "pair_classes": [
+      "unknown"
+     ],
+     "unavailable": 0
+    },
+    "C4_factor": {
+     "separation": 1,
+     "independence": 1,
+     "pair_classes": [
+      "unknown"
+     ],
+     "unavailable": 1
+    },
+    "C1_chart": {
+     "separation": 1,
+     "independence": 1,
+     "pair_classes": [
+      "shared"
+     ],
+     "unavailable": 0
+    },
+    "C2_chart": {
+     "separation": 2,
+     "independence": 2,
+     "pair_classes": [
+      "independent"
+     ],
+     "unavailable": 0
+    },
+    "C3_chart": {
+     "separation": 2,
+     "independence": 1,
+     "pair_classes": [
+      "unknown"
+     ],
+     "unavailable": 0
+    },
+    "C4_chart": {
+     "separation": 1,
+     "independence": 1,
+     "pair_classes": [
+      "unknown"
+     ],
+     "unavailable": 1
+    }
+   },
+   "causes": {
+    "factor": {
+     "natal_keys": 3,
+     "annual_keys": 11
+    },
+    "chart": {
+     "natal_keys": 7,
+     "annual_keys": 12
+    }
+   },
+   "lineage_controls_refused": [
+    "L-d: a hand-built unit with no base record (factor)",
+    "L-d: a hand-built unit naming VAR-A with other keys (factor)",
+    "L-e: resolver(VAR-A) relabelled entity:ENT-Z (factor)",
+    "a unit under a third system label (factor)",
+    "L-d: a hand-built unit with no base record (chart)",
+    "L-d: a hand-built unit naming VAR-A with other keys (chart)",
+    "L-e: resolver(VAR-A) relabelled entity:ENT-Z (chart)",
+    "a unit under a third system label (chart)",
+    "L-a: a base record whose binding is missing",
+    "L-b: BND-A carrying ENT-B's parent identity",
+    "L-c: a binding naming a chart ENT-A does not have",
+    "L-c: a binding naming a revision that does not exist",
+    "L-f: a binding to a subject with a ParentLink",
+    "a base re-pointed at another entity's binding"
+   ],
+   "evidence_items": 1,
+   "adapter": "verification-only, in this certifier; nothing it makes is persisted",
+   "exercises": [
+    "varshaphal.annual_base_record"
+   ]
+  },
+  "R8_non_invasiveness": {
+   "files_identical_to_main": 57,
+   "imports": [
+    "__future__",
+    "contextlib",
+    "dataclasses",
+    "engine.astronomy.astronomy_snapshot",
+    "engine.astronomy.profile",
+    "engine.core.julian_day",
+    "engine.core.validation",
+    "engine.evidence.identifiers",
+    "engine.evidence.store",
+    "engine.models.birth_data",
+    "engine.services.time_service",
+    "engine.transits.solar_return",
+    "engine.varshaphal.store",
+    "hashlib",
+    "json",
+    "math",
+    "pathlib",
+    "re",
+    "sqlite3"
+   ],
+   "public_api": [
+    "AnnualBase",
+    "AnnualLineage",
+    "Cell",
+    "OutputState",
+    "ParentBinding",
+    "VarshaRecordError",
+    "VarshaphalProfile",
+    "VarshaphalStore",
+    "bind",
+    "issue",
+    "lineage",
+    "membership",
+    "superseded"
+   ],
+   "solar_return_validator": "PASS",
+   "regression": "every certifier, validator and pytest: the CI run and the local regression record (ADR-0150 s9)",
+   "exercises": [
+    "varshaphal.annual_base_record"
+   ]
+  }
+ },
+ "explicit_non_claims": [
+  "certified support, not a production analytical input: no ratified entry serves it (ADR-0150 s8)",
+  "not a reading: no interpretation, prediction or confidence; no house, lord, aspect, saham or period",
+  "DN1 is an ACE convention, not source-certified",
+  "the precision table states record precision, not the empirical accuracy of a clock or a record",
+  "identities are integrity against held records: a coherent forgery is not detected as forgery, and no issuer is authenticated",
+  "R7 is a structural count on a verification fixture: no annual evidence is admitted, no cross-domain convergence is performed, and no statistical independence is claimed; C2's I = 2 follows from deliberately distinct fixture systems, origins and dependencies",
+  "joint combinations are sound, not claimed complete",
+  "rate bounds are verified over a dense scan, not proved analytically for every instant; a run-time violation gives UNKNOWN",
+  "Q8 s9's exit is not met; P2 to P6 are not authorized",
+  "synthetic births only; no real record"
+ ],
+ "environment": {
+  "python": "3.11.17"
+ },
+ "preconditions": {
+  "data_assets": {
+   "assets_verified": 3,
+   "sha256": {
+    "seas_18.se1": "a2cd8fc33807c78ca9a700c91c2e042258b12fc4796519e00781440b5ad8b2e2",
+    "semo_18.se1": "1ca07bd67c24374d77226180c20a4f9996cba013697894810518e7eb582ca4f7",
+    "sepl_18.se1": "ca1393ceab3a44fbc895887cf789c68819ae6a1cbc9b22225872dbe4ccd99a66"
+   }
+  },
+  "trust_records": {
+   "reference_binary": "swetest",
+   "reference_binary_sha256_verified": "f53943bb6ede1575974270e0a01aff9affdabe58315c1cf69ed4d4738346dac5",
+   "reference_binary_bytes": 712872,
+   "manifest_sha256_verified": "74de363ec1d335ecce26e891634ca9358a4ac198c56c226f22c3d6b4c3401ad1",
+   "manifest_blob_id_verified": "0885f0446ba4306c7afa78eef06a0be2e7b6c5a7",
+   "manifest_anchor_commit": "a62a2c8f9e021575deeac7dee61f53aaae1bc265",
+   "cross_record_assets_agreed": 3,
+   "residual_limitation": "coordinated edits to every repository-held trust record cannot be cryptographically prevented by an in-repository trust anchor; only upstream provenance would anchor this, and it is out of M1 scope"
+  },
+  "anti_fitting": {
+   "modules_scanned": 250,
+   "findings": [],
+   "justified_exceptions": [
+    "Frozen holdout declarations and oracle imports are permitted only outside engine/; all scanned sources remain subject to suspicious-identifier detection."
+   ]
+  }
+ },
+ "result": "PASS",
+ "capability_schema": "ace-capability-enumeration-v1",
+ "capabilities": [
+  {
+   "id": "varshaphal.annual_base_record",
+   "members": [
+    {
+     "callable": "engine.varshaphal.record.bind",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "R1_parent_binding",
+      "R6_immutability",
+      "R7_path_reduction"
+     ]
+    },
+    {
+     "callable": "engine.varshaphal.record.issue",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "R1_parent_binding",
+      "R2_varsha_lagna",
+      "R3_muntha",
+      "R4_day_night",
+      "R5_stability",
+      "R6_immutability",
+      "R7_path_reduction"
+     ]
+    },
+    {
+     "callable": "engine.varshaphal.record.membership",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "R5_stability"
+     ]
+    },
+    {
+     "callable": "engine.varshaphal.record.lineage",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "R1_parent_binding",
+      "R6_immutability",
+      "R7_path_reduction"
+     ]
+    },
+    {
+     "callable": "engine.varshaphal.record.superseded",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "R6_immutability"
+     ]
+    },
+    {
+     "callable": "engine.varshaphal.store.VarshaphalStore.close",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "R7_path_reduction"
+     ]
+    },
+    {
+     "callable": "engine.varshaphal.record.VARSHAPHAL_TAJIKA",
+     "kind": "data",
+     "disposition": "GATED",
+     "exercised_by": [
+      "R1_parent_binding",
+      "R8_non_invasiveness"
+     ]
+    },
+    {
+     "callable": "engine.varshaphal.record.PRECISION_HALF_WIDTH",
+     "kind": "data",
+     "disposition": "GATED",
+     "exercised_by": [
+      "R1_parent_binding"
+     ]
+    },
+    {
+     "callable": "engine.varshaphal.record.RATE_BOUNDS",
+     "kind": "data",
+     "disposition": "GATED",
+     "exercised_by": [
+      "R5_stability"
+     ]
+    },
+    {
+     "callable": "engine.varshaphal.record.LATITUDE_LIMIT",
+     "kind": "data",
+     "disposition": "GATED",
+     "exercised_by": [
+      "R1_parent_binding"
+     ]
+    }
+   ]
+  }
+ ],
+ "scope_not_gated": [],
+ "_artifact_name": "VARSHA_RECORD_V1_certification.json",
+ "_slug": "varsha_record"
+}
