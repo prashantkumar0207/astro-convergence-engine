@@ -70,6 +70,23 @@ UNUSED_NUMBER = 99999999
 YEAR_REFUSAL = "completed_years must be an integer from 1 to 119"
 ROWID_ALIASES = ("rowid", "oid", "_rowid_")
 SCHEMA_REFUSAL = "does not hold exactly the ace-varshaphal-store-v2 schema"
+#: ADR-0150 s12: extra indexes on an actual P1 store. A UNIQUE one is a further conflict key: with it, REPLACE under a fresh
+#: identity and natural key deletes a held row. The non-unique ones are no conflict key, and are refused as unexpected objects.
+EXTRA_INDEXES = (
+    ("a UNIQUE index on parent_bindings (revision)", "parent_bindings",
+     "CREATE UNIQUE INDEX extra ON parent_bindings (revision)"),
+    ("a partial UNIQUE index on parent_bindings", "parent_bindings",
+     "CREATE UNIQUE INDEX extra ON parent_bindings (parent_profile) WHERE revision >= 1"),
+    ("an expression UNIQUE index on parent_bindings", "parent_bindings",
+     "CREATE UNIQUE INDEX extra ON parent_bindings (length(identity))"),
+    ("a non-unique index on parent_bindings", "parent_bindings", "CREATE INDEX extra ON parent_bindings (chart_label)"),
+    ("a UNIQUE index on annual_bases (binding)", "annual_bases", "CREATE UNIQUE INDEX extra ON annual_bases (binding)"),
+    ("a partial UNIQUE index on annual_bases", "annual_bases",
+     "CREATE UNIQUE INDEX extra ON annual_bases (binding) WHERE completed_years >= 1"),
+    ("an expression UNIQUE index on annual_bases", "annual_bases",
+     "CREATE UNIQUE INDEX extra ON annual_bases (length(identity))"),
+    ("a non-unique index on annual_bases", "annual_bases", "CREATE INDEX extra ON annual_bases (completed_years)"),
+)
 #: The P1 store schema as committed at 72d2a44, transcribed: ordinary rowid tables. b089ee1's is the same without the two
 #: BEFORE INSERT guards. ADR-0150 s11 refuses both at open; nothing is migrated.
 LEGACY_ROWID_SCHEMA = """
@@ -518,8 +535,9 @@ def rowid_controls(fx, table, held_identity, fresh, log):
 
 
 def schema_controls(log):
-    """ADR-0150 s11: a store opens only with exactly the current schema, or is created in an empty file. An earlier rowid
-    schema, or an altered one, is refused before anything in it is written: the file's bytes are unchanged."""
+    """ADR-0150 s11, s12: a store opens only when every object in its file is exactly the current schema's inventory, or it
+    is created in a file with no objects. An earlier rowid schema, an altered one, or an extra object is refused before
+    anything in it is written: the file's bytes are unchanged."""
 
     current = list(varsha_store._SCHEMA)
     legacy_b089ee1 = "\n".join("CREATE " + part for part in ("\n" + LEGACY_ROWID_SCHEMA.strip()).split("\nCREATE ")[1:]
@@ -534,6 +552,8 @@ def schema_controls(log):
         ("the current schema with an extra trigger",
          current + ["CREATE TRIGGER bases_extra AFTER INSERT ON annual_bases BEGIN SELECT 1; END"]),
         ("only one of the two tables", current[:1]),
+        ("the current schema with an extra non-unique index", current + ["CREATE INDEX extra ON parent_bindings (revision)"]),
+        ("the current schema and another table", current + ["CREATE TABLE notes (note TEXT)"]),
     )
     with tempfile.TemporaryDirectory(prefix="varsha_schema_") as folder:
         for number, (label, statements) in enumerate(cases):
@@ -553,10 +573,11 @@ def schema_controls(log):
         with VarshaphalStore(empty):
             pass
         reader = sqlite3.connect(str(empty))
-        created = dict(reader.execute("SELECT name, sql FROM sqlite_master WHERE type IN ('table', 'trigger')").fetchall())
+        created = set(reader.execute("SELECT type, name, tbl_name, sql FROM sqlite_master").fetchall())
         reader.close()
-        if created != varsha_store._EXPECTED:
-            fail("an empty store is not created with exactly the current schema")
+        automatic = {("index", f"sqlite_autoindex_{table}_2", table, None) for table in ("parent_bindings", "annual_bases")}
+        if created != varsha_store._INVENTORY or len(created) != 10 or not automatic <= created:
+            fail("an empty store is not created with exactly the current inventory (2 tables, 6 triggers, 2 automatic indexes)")
         with VarshaphalStore(empty):
             pass
     with Fixture() as fx:
@@ -568,6 +589,52 @@ def schema_controls(log):
         if bind(fx.store, fx.entities, owner, 1, "natal") != binding or \
                 issue(fx.store, fx.entities, binding.identity, R7_YEARS, VARSHAPHAL_TAJIKA) != base:
             fail("a reopened current store does not rebind and reissue byte-identical")
+
+
+def index_controls(log):
+    """ADR-0150 s12 (CEO HOLD at a4e0863): an extra index on an actual P1 store, its records issued. The store is refused at
+    open, with its file's bytes unchanged; once the index is dropped again, the same store opens and rebinds and reissues
+    byte-identical, so the refusal changed nothing. An index added while a store is open is refused at its next write, on
+    either table, before anything is written: a UNIQUE one the new row would meet, and a non-unique one it would not."""
+
+    for label, table, statement in EXTRA_INDEXES:
+        with Fixture() as fx:
+            owner = fx.entities.persist(person(chart(FIRING, *AH_PLACE)))
+            binding = bind(fx.store, fx.entities, owner, 1, "natal")
+            base = issue(fx.store, fx.entities, binding.identity, R7_YEARS, VARSHAPHAL_TAJIKA)
+            path = fx.store.path
+            fx.store.close()
+            raw = sqlite3.connect(str(path), isolation_level=None)
+            raw.execute(statement)
+            raw.close()
+            before = path.read_bytes()
+            refused(f"a P1 store given {label}", SCHEMA_REFUSAL, lambda path=path: VarshaphalStore(path).close(), log)
+            if path.read_bytes() != before:
+                fail(f"refusing a P1 store given {label} changed its file")
+            raw = sqlite3.connect(str(path), isolation_level=None)
+            raw.execute("DROP INDEX extra")
+            raw.close()
+            fx.store = VarshaphalStore(path)
+            if bind(fx.store, fx.entities, owner, 1, "natal") != binding or \
+                    issue(fx.store, fx.entities, binding.identity, R7_YEARS, VARSHAPHAL_TAJIKA) != base:
+                fail(f"a P1 store refused for {label} does not, without it, rebind and reissue byte-identical")
+    for label, table, statement in (EXTRA_INDEXES[0], EXTRA_INDEXES[3], EXTRA_INDEXES[4], EXTRA_INDEXES[7]):
+        with Fixture() as fx:
+            owner = fx.entities.persist(person(chart(FIRING, *AH_PLACE)))
+            binding = bind(fx.store, fx.entities, owner, 1, "natal")
+            issue(fx.store, fx.entities, binding.identity, R7_YEARS, VARSHAPHAL_TAJIKA)
+            raw = sqlite3.connect(str(fx.store.path), isolation_level=None)
+            raw.execute(statement)
+            raw.close()
+            before = fx.store.path.read_bytes()
+            if table == "parent_bindings":
+                other = fx.entities.persist(person(chart(SUBSTITUTE, *AH_PLACE)))
+                write = lambda: bind(fx.store, fx.entities, other, 1, "natal")  # noqa: E731
+            else:
+                write = lambda: issue(fx.store, fx.entities, binding.identity, R7_YEARS + 1, VARSHAPHAL_TAJIKA)  # noqa: E731
+            refused(f"writing to {table} in a P1 store given {label} after it opened", SCHEMA_REFUSAL, write, log)
+            if fx.store.path.read_bytes() != before:
+                fail(f"a write refused for {label} changed the store's file")
 
 
 def gate_r1_parent_binding():
@@ -1081,12 +1148,15 @@ def gate_r6_immutability(results):
                 or issue(fx.store, fx.entities, binding.identity, item["years"], VARSHAPHAL_TAJIKA) != base:
             fail("R6: after a new H0 revision, the base is not superseded, or no longer verifies")
     schema_controls(log)
+    index_controls(log)
     return {"frozen_assignments_refused": sum(1 for label in log if label.startswith("assigning")),
             "trigger_refusals": sum(1 for label in log if label.split()[0] in ("UPDATE", "DELETE")),
             "replacement_refusals": sum(1 for label in log if " meeting a held " in label),
             "constraint_refusals_insert_guard_dropped": sum(1 for label in log if "(insert guard dropped)" in label),
             "rowid_refusals": sum(1 for label in log if "naming the held row's" in label or label.startswith("reading ")),
             "schema_refusals": sum(1 for label in log if label.startswith("a store with")),
+            "index_refusals_at_open": sum(1 for label in log if label.startswith("a P1 store given")),
+            "index_refusals_at_write": sum(1 for label in log if label.startswith("writing to ")),
             "base_fields": len(BASE_FIELDS), "refused": log,
             "superseded": "set by H0 revision 2; the revision-1 base still verifies and reissues byte-identical"}
 

@@ -182,6 +182,10 @@ def test_one_binding_per_reference_and_profile(issued):
     raw.close()
 
 
+def _statement(name):
+    return next(statement for statement in record_store._SCHEMA if statement.split()[2] == name)
+
+
 def _raw(store):
     raw = sqlite3.connect(str(store.path), isolation_level=None)
     raw.execute("PRAGMA recursive_triggers = OFF")
@@ -229,6 +233,7 @@ def test_no_base_is_replaced_by_raw_sql(issued, verb):
     raw.execute("DROP TRIGGER bases_no_replace")
     with pytest.raises(sqlite3.IntegrityError, match="UNIQUE"):
         raw.execute("INSERT INTO annual_bases VALUES (?, ?, ?, ?)", (record_store._digest(altered), binding.identity, 30, altered))
+    raw.execute(_statement("bases_no_replace"))  # the exact schema again, so the store writes (ADR-0150 s12)
     raw.close()
     assert store._base_payload(base.identity) == payload and lineage(store, entities, base.identity).base == base.identity
     assert issue(store, entities, binding.identity, 30, VARSHAPHAL_TAJIKA) == base
@@ -268,9 +273,11 @@ _ROWID_TABLES = (
 
 
 @pytest.mark.parametrize("schema", [_ROWID_TABLES, ";".join(record_store._SCHEMA[:2]) + ";",
-                                    ";".join(record_store._SCHEMA[:-1]) + ";"])
+                                    ";".join(record_store._SCHEMA[:-1]) + ";",
+                                    ";".join(record_store._SCHEMA) + ";CREATE TABLE notes (note TEXT);"])
 def test_a_store_with_another_schema_is_refused_unchanged(tmp_path, schema):
-    """ADR-0150 s11: an earlier rowid store, or one missing triggers, is refused before anything is written."""
+    """ADR-0150 s11, s12: an earlier rowid store, one missing triggers, or one holding another object, is refused before
+    anything is written."""
 
     path = tmp_path / "old.sqlite"
     raw = sqlite3.connect(str(path), isolation_level=None)
@@ -289,12 +296,63 @@ def test_an_empty_file_gets_the_schema_and_a_store_reopens(issued, tmp_path):
     empty.touch()
     VarshaphalStore(empty).close()
     reader = sqlite3.connect(str(empty))
-    assert dict(reader.execute("SELECT name, sql FROM sqlite_master WHERE type IN ('table', 'trigger')").fetchall()) == \
-        record_store._EXPECTED
+    created = set(reader.execute("SELECT type, name, tbl_name, sql FROM sqlite_master").fetchall())
     reader.close()
+    assert created == record_store._INVENTORY and len(created) == 10
+    assert {("index", "sqlite_autoindex_parent_bindings_2", "parent_bindings", None),
+            ("index", "sqlite_autoindex_annual_bases_2", "annual_bases", None)} <= created
     with VarshaphalStore(store.path) as again:
         assert bind(again, entities, owner, 1, "natal") == binding
         assert issue(again, entities, binding.identity, 30, VARSHAPHAL_TAJIKA) == base
+
+
+_EXTRA_INDEXES = ["CREATE UNIQUE INDEX extra ON parent_bindings (revision)",
+                  "CREATE UNIQUE INDEX extra ON annual_bases (binding)",
+                  "CREATE UNIQUE INDEX extra ON parent_bindings (parent_profile) WHERE revision >= 1",
+                  "CREATE UNIQUE INDEX extra ON annual_bases (length(identity))",
+                  "CREATE INDEX extra ON annual_bases (completed_years)"]
+
+
+@pytest.mark.parametrize("statement", _EXTRA_INDEXES)
+def test_a_store_given_an_extra_index_is_refused_unchanged(issued, statement):
+    """ADR-0150 s12: an extra index on an issued store (a UNIQUE one is a further conflict key for REPLACE) is refused at
+    open with the file unchanged; without the index, the same store opens and reissues byte-identical."""
+
+    entities, store, owner, binding, base = issued
+    store.close()
+    raw = sqlite3.connect(str(store.path), isolation_level=None)
+    raw.execute(statement)
+    raw.close()
+    before = store.path.read_bytes()
+    with pytest.raises(VarshaRecordError, match="does not hold exactly the ace-varshaphal-store-v2 schema"):
+        VarshaphalStore(store.path)
+    assert store.path.read_bytes() == before
+    raw = sqlite3.connect(str(store.path), isolation_level=None)
+    raw.execute("DROP INDEX extra")
+    raw.close()
+    with VarshaphalStore(store.path) as again:
+        assert bind(again, entities, owner, 1, "natal") == binding
+        assert issue(again, entities, binding.identity, 30, VARSHAPHAL_TAJIKA) == base
+
+
+@pytest.mark.parametrize("table, statement", [("parent_bindings", _EXTRA_INDEXES[0]),
+                                              ("parent_bindings", "CREATE INDEX extra ON parent_bindings (chart_label)"),
+                                              ("annual_bases", _EXTRA_INDEXES[1]), ("annual_bases", _EXTRA_INDEXES[4])])
+def test_an_index_added_after_open_is_refused_at_the_next_write(issued, table, statement):
+    """ADR-0150 s12: the inventory is checked again inside every write's transaction, whether or not the new row would
+    meet the extra index."""
+
+    entities, store, _owner, binding, _base = issued
+    raw = sqlite3.connect(str(store.path), isolation_level=None)
+    raw.execute(statement)
+    raw.close()
+    before = store.path.read_bytes()
+    with pytest.raises(VarshaRecordError, match="does not hold exactly the ace-varshaphal-store-v2 schema"):
+        if table == "parent_bindings":
+            bind(store, entities, entities.persist(person(chart("2021-01-29T05:40:00"))), 1, "natal")
+        else:
+            issue(store, entities, binding.identity, 31, VARSHAPHAL_TAJIKA)
+    assert store.path.read_bytes() == before
 
 
 @pytest.mark.parametrize("changes, field", [({"half_width_seconds": 0.5}, "half_width_seconds"),
@@ -327,6 +385,7 @@ def test_an_altered_row_does_not_read(issued):
     raw = sqlite3.connect(str(store.path), isolation_level=None)
     raw.execute("DROP TRIGGER bases_no_update")
     raw.execute("UPDATE annual_bases SET payload = replace(payload, 'VARSHA_RECORD_V1', 'VARSHA_RECORD_V2')")
+    raw.execute(_statement("bases_no_update"))  # the exact schema again, so the write path reaches the row (ADR-0150 s12)
     raw.close()
     with pytest.raises(VarshaRecordError, match="does not hash to its identity"):
         lineage(store, entities, base.identity)
