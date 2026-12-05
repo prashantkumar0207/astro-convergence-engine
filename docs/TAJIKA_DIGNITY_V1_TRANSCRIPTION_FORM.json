@@ -1,0 +1,98 @@
+{
+  "form": "TAJIKA_DIGNITY_V1 second transcription (ADR-0151 s3). Fill every null from the witness itself, as printed, without correction. Where a value is unreadable or ambiguous, write the string 'UNREADABLE: <why>'.",
+  "transcriber": null,
+  "witness": "W1",
+  "witness_sha256_checked": null,
+  "conventions": "Signs and planets in English (Rahu as 'Rahu'). Degrees and points exactly as printed, sexagesimal as 'd;mm' strings. Where W1 prints a rule both in verse (translation) and as a table, or as both an English and a Sanskrit table, fill each form separately.",
+  "T1_domicile": {
+    "locator": "printed 186-187",
+    "verse": {"Aries": null, "Taurus": null, "Gemini": null, "Cancer": null, "Leo": null, "Virgo": null, "Libra": null, "Scorpio": null,
+              "Sagittarius": null, "Capricorn": null, "Aquarius": null, "Pisces": null},
+    "table_english": {"Sun": null, "Moon": null, "Mars": null, "Mercury": null, "Jupiter": null, "Venus": null, "Saturn": null}
+  },
+  "T2_exaltation": {
+    "locator": "printed 188-189",
+    "verse": {"Sun": [null, null], "Moon": [null, null], "Mars": [null, null], "Mercury": [null, null], "Jupiter": [null, null],
+              "Venus": [null, null], "Saturn": [null, null]},
+    "fall_rule": null,
+    "table_english": {"Sun": {"exaltation": [null, null], "fall": [null, null]}, "Moon": {"exaltation": [null, null], "fall": [null, null]},
+                      "Mars": {"exaltation": [null, null], "fall": [null, null]}, "Mercury": {"exaltation": [null, null], "fall": [null, null]},
+                      "Jupiter": {"exaltation": [null, null], "fall": [null, null]}, "Venus": {"exaltation": [null, null], "fall": [null, null]},
+                      "Saturn": {"exaltation": [null, null], "fall": [null, null]}}
+  },
+  "T3_hadda": {
+    "locator": "printed 188-191",
+    "note": "each sign: five [ruler, extent in degrees] pairs, in the printed order",
+    "verse": {"Aries": null, "Taurus": null, "Gemini": null, "Cancer": null, "Leo": null, "Virgo": null, "Libra": null, "Scorpio": null,
+              "Sagittarius": null, "Capricorn": null, "Aquarius": null, "Pisces": null},
+    "table_english": {"Aries": null, "Taurus": null, "Gemini": null, "Cancer": null, "Leo": null, "Virgo": null, "Libra": null, "Scorpio": null,
+                      "Sagittarius": null, "Capricorn": null, "Aquarius": null, "Pisces": null},
+    "table_sanskrit": {"Aries": null, "Taurus": null, "Gemini": null, "Cancer": null, "Leo": null, "Virgo": null, "Libra": null, "Scorpio": null,
+                       "Sagittarius": null, "Capricorn": null, "Aquarius": null, "Pisces": null}
+  },
+  "T4_decan": {
+    "locator": "printed 190-195",
+    "note": "each sign: the three rulers, 0-10, 10-20, 20-30",
+    "verse": {"Aries": null, "Taurus": null, "Gemini": null, "Cancer": null, "Leo": null, "Virgo": null, "Libra": null, "Scorpio": null,
+              "Sagittarius": null, "Capricorn": null, "Aquarius": null, "Pisces": null},
+    "table_english": {"Aries": null, "Taurus": null, "Gemini": null, "Cancer": null, "Leo": null, "Virgo": null, "Libra": null, "Scorpio": null,
+                      "Sagittarius": null, "Capricorn": null, "Aquarius": null, "Pisces": null},
+    "table_sanskrit": {"Aries": null, "Taurus": null, "Gemini": null, "Cancer": null, "Leo": null, "Virgo": null, "Libra": null, "Scorpio": null,
+                       "Sagittarius": null, "Capricorn": null, "Aquarius": null, "Pisces": null},
+    "rule_ST_1_30": null,
+    "rule_Haribhatta": null,
+    "name_in_five_dignities": null
+  },
+  "T5_ninth_part": {
+    "locator": "printed 194-197",
+    "start_sign": {"Aries": null, "Taurus": null, "Gemini": null, "Cancer": null, "Leo": null, "Virgo": null, "Libra": null, "Scorpio": null,
+                   "Sagittarius": null, "Capricorn": null, "Aquarius": null, "Pisces": null},
+    "musallaha_rulers": null
+  },
+  "T6_friendship_F4": {
+    "locator": "printed 185",
+    "verse": null,
+    "others": null,
+    "table_english": {"Sun": {"friends": null, "enemies": null}, "Moon": {"friends": null, "enemies": null},
+                      "Mars": {"friends": null, "enemies": null}, "Mercury": {"friends": null, "enemies": null},
+                      "Jupiter": {"friends": null, "enemies": null}, "Venus": {"friends": null, "enemies": null},
+                      "Saturn": {"friends": null, "enemies": null}},
+    "choice": null
+  },
+  "T7_pancavargi": {
+    "locator": "printed 186-187, 198-207",
+    "note": "every printed table as a list of rows, each row [label as printed, cells as printed]; every verse value as printed",
+    "dignities_Samarasimha": null,
+    "full_values_Grahajnabharana": null,
+    "ST_1_40_verse": null,
+    "fourfold_table_english_p203": null,
+    "fivefold_verse_Tajikatilaka": null,
+    "fivefold_table_english_p203": null,
+    "twofold_verse_Paddhatibhusana_30": null,
+    "twofold_verse_Tajikasara_74_75": null,
+    "twofold_table_english_p203": null,
+    "twofold_table_sanskrit_p202": null,
+    "exaltation_rule_Vamana": null,
+    "exaltation_rule_Balabhadra": null,
+    "divisor_Paddhatibhusana_31": null,
+    "grading_Tajikasara_76": null,
+    "grading_Paddhatibhusana_31": null,
+    "grading_Hillaja_periods": null,
+    "grading_Hillaja_year_ruler": null
+  },
+  "T8_triplicity_T1": {
+    "locator": "printed 451-453",
+    "verse_Tejahsimha": null,
+    "verse_Manittha": {"day": null, "night": null},
+    "table_english": {"Aries": null, "Taurus": null, "Gemini": null, "Cancer": null, "Leo": null, "Virgo": null, "Libra": null, "Scorpio": null,
+                      "Sagittarius": null, "Capricorn": null, "Aquarius": null, "Pisces": null},
+    "table_sanskrit": {"Aries": null, "Taurus": null, "Gemini": null, "Cancer": null, "Leo": null, "Virgo": null, "Libra": null, "Scorpio": null,
+                       "Sagittarius": null, "Capricorn": null, "Aquarius": null, "Pisces": null}
+  },
+  "T9_stated_strengths": {
+    "locator": "printed 204-207",
+    "note": "every strength figure W1 states in these pages: planet, position, figure, and what W1 says it is (a value, a maximum, or a bound)",
+    "statements": null
+  },
+  "remarks": null
+}

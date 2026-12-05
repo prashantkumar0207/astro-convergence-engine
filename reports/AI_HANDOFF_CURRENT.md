@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | INDEX ONLY - navigation aid, not evidence. See "What this file is" below. |
-| Version | 10.6.0 |
+| Version | 10.7.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-05 (`ADR-0150` s13: `VARSHA_RECORD_V1` ratified; next-package proposal P2 for the owner's decision.) |
+| Last updated | 2026-12-05 (`ADR-0150` s14: PR #79 merged and verified. `ADR-0151`: P2 `TAJIKA_DIGNITY_V1` authorized; awaiting the CEO's second transcription.) |
 | Review cadence | Regenerate at the start of a session if stale; not load-bearing if it isn't. |
 
 # AI handoff: current state index
@@ -69,6 +69,24 @@ python scripts/check_adr_numbering.py             # highest issued ADR number
 - `CLAUDE.md` and `.claude/rules/*.md` - operating rules for an AI collaborator in this repository.
 
 ## Task handoff log (Claude -> ChatGPT, most recent first)
+
+### 2026-12-05 - PR #79 merged (`ADR-0150` s14); P2 `TAJIKA_DIGNITY_V1` authorized, blind transcription stage (`ADR-0151`)
+
+- **Merge, verified:**
+  - PR #79 was merged as a two-parent merge pinned to `f10ad7c`, after confirming the head, the base (`9ab7a52`) and CI `47495022724` (4/4) were unchanged;
+  - the merge commit is `dea7ea5`, its tree identical to the head's; the branch is kept;
+  - post-merge CI on `main`: `47498531627`, success on all four jobs;
+  - `VARSHA_RECORD_V1` is in force on `main` (`docs/ENGINE_STATUS.md` 3.6.2).
+- **P2 recorded (`ADR-0151`):** D9 = F4, with its low source-selection confidence kept; D19 = T1; the CEO is the second transcriber.
+- **Claude's first transcription is sealed outside Git.** Only these hashes are committed:
+  - the transcription, SHA-256 `52aaae0300521a6a4d923afd3f6a0d7cf5f2ef86ed62894ab2ce2dc7863476f2`;
+  - the reading notes, `c57e2bf684af0ceb1f9dacf7e764809ccc95a8286cde637c661aef6bb2eb9e62`.
+- **CEO action:** fill `docs/TAJIKA_DIGNITY_V1_TRANSCRIPTION_FORM.json` from W1. The worksheet gives the locators and the rules (`docs/TAJIKA_DIGNITY_V1_TRANSCRIPTION_WORKSHEET.md`). Post it on the P2 pull request, and do not consult `DP-045` s7 and s8 while transcribing.
+- **For the CEO's check:**
+  - the rights reading (`ADR-0151` s5): tabulated rule values from W1 (CC BY 4.0) enter the repository; source text does not;
+  - the disclosed independence limits (`ADR-0151` s4): cells already exposed in `DP-045`; one edition; the CEO in two roles.
+- **Then Claude:** reveal, reconcile cell by cell, settle G3's scheme, freeze, implement, certify, self-audit, and one consolidated checkpoint. **No P2 code exists, and none is written before the freeze.**
+- **Not done:** P3 to P6, the P2 merge, real data, genuine claims, prediction, confidence, roadmap change, scratch deletion. No Codex task.
 
 ### 2026-12-05 - P1 `VARSHA_RECORD_V1` ratified (`ADR-0150` s13); next-package proposal
 
