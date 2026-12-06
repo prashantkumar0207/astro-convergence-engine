@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | INDEX ONLY - navigation aid, not evidence. See "What this file is" below. |
-| Version | 10.13.0 |
+| Version | 10.14.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-06 (`ADR-0151` s11: P2 implemented and certified by the builder's run; the consolidated CEO checkpoint.) |
+| Last updated | 2026-12-06 (`ADR-0151` s12: CEO HOLD B1/B2; amendment A1 frozen before code.) |
 | Review cadence | Regenerate at the start of a session if stale; not load-bearing if it isn't. |
 
 # AI handoff: current state index
@@ -69,6 +69,19 @@ python scripts/check_adr_numbering.py             # highest issued ADR number
 - `CLAUDE.md` and `.claude/rules/*.md` - operating rules for an AI collaborator in this repository.
 
 ## Task handoff log (Claude -> ChatGPT, most recent first)
+
+### 2026-12-06 - `ADR-0151` s12: CEO HOLD B1/B2 (comment `7459282242`); amendment A1 frozen before code
+
+- **B1:** s10.6's enclosure assumed forward motion. The corrected `E = [L - R, L + R]`, `R = B max(t* - r0, r1 - t*) + ETA`, is
+  proved from the absolute rate bound alone. The strength flags are renamed `*_attained_in_enclosure`, and `E`'s ends are output.
+- **Discriminating cases c7 to c12, frozen:** both window orientations, direct and retrograde, a hadda boundary, a sign cusp and both
+  wraps. The expected values were derived by the validator's routes in `a1_derive_cases.py`. The old formula fails all six.
+- **B2:** `SOURCE_SELECTION` (F4, D9, low; a fixed qualifier, not a computed confidence) is carried on every friendship-dependent
+  output and in the payload. `relation` and `supremum` keep their returns and name it. Its hash is frozen.
+- **Gates:** G5(a), (b) and (c) amended; G5(e) new; NC18 to NC20; M41 to M48. Fresh G5 holdout: seed = this commit, label
+  `tajika-component-a1`, 24 births, floor 500, drawn after the amended code is committed. The first G5 holdout becomes exposed
+  regression evidence.
+- **Not done:** code, certification, merge, P3 to P6, real data, prediction or confidence, Codex. No P2 PASS is claimed.
 
 ### 2026-12-06 - `ADR-0151` s11: P2 implemented, validated, certified by the builder's run and self-audited (consolidated CEO checkpoint)
 

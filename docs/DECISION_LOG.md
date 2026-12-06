@@ -17234,6 +17234,176 @@ It does not claim a P2 certification PASS, merge anything, start P3 to P6, use r
 confidence, change the roadmap, delete scratch material or start a Codex task. ENGINE_STATUS 3.7.0's listing takes effect only
 on the CEO's checkpoint, the owner's ratification and the merge.
 
+### 12. Amendment A1 to the s10 design (CEO HOLD B1 and B2, PR #80 comment `7459282242`), frozen before code (2026-12-06)
+
+The CEO audited head `f12fa25` and returned HOLD on two bounded items. **The CEO's disposition, verbatim** (ASCII: dashes as `-`,
+the degree sign as ` deg`, plus-minus as `+/-`):
+
+> ## CEO P2 certification checkpoint - HOLD (G5 enclosure proof and D9 disclosure only)
+>
+> Audited exact head `f12fa258464629470144e3391b87aedcf6b8157b`, base/main `b37537637119400529d9806efd5b812c2e44a5b3`, checkpoint 7459096173. Verified CI 47658431812 4/4, both no-oracle logs 3307 passed (plain and network-guarded) and independent Tajika validator PASS, 65/65 G7 pins against both Git trees, zero old production changes. Freeze eb03f97 preceded engine/validator commit 8e3b72a; both blobs are unchanged at head, all frozen evidence files unchanged. Independently SHA-256 hashed raw published witness bytes: 3/3 match the s10.3 hashes, including the original sealed first transcription and notes. Reviewed reconciliation/independent table routes, committed G1-G7 results, 40 distinct recorded killed mutants, and the disclosed containment changes. No objection to the tightly pinned dataclass/dict-read additions in containment tests, G1 F4 direct coverage, raw-byte G7 checks, five unit-test-only kills (within the frozen mutation contract), or the P1 R8 allowed-import inventory change. The reported clone mishap is disclosed, final clean-run evidence and CI stand; no demonstrated contamination. I did not independently rerun the full repository suite, mutation battery or protected holdout, or reconstruct Claude's local checkout chronology.
+>
+> **B1 - G5: an absolute rate bound does not prove the asymmetric enclosure in the frozen design.** ADR-0151 s10.6 and tajika_dignity.py L467-468 use E=[L-B(t*-r0)-ETA, L+B(r1-t*)+ETA]. P1's rate bounds are on absolute speed (record.py L54, L417, L429), not positive motion. Solar return independently solves both endpoints (solar_return.py L309-315), and enforces only r0<t*<r1, not symmetry. Exact synthetic counterexample to the claimed proof, executed in integer microdegree arithmetic (not a real ephemeris chart or an actual issued base): Mercury L=5.99 deg, speed=-2 deg/day, B=2.6, ETA=0.000001 deg, t*=0, r0=-0.01 day, r1=+0.001 day. Existing E=[5.963999,5.992601]; real rate-admissible synthetic trajectory L(t)=5.99-2t has earlier endpoint 6.01 deg, outside E, and later endpoint 5.988 deg. Aries hadda boundary 6 deg: the existing range reports only Jupiter:enemy and hence STABLE, while the admitted rate-bounded trajectory includes Venus:friend. This falsifies the claimed inference from the stated hypotheses; no claim that a real chart has been observed failing. The flaw is in the frozen design itself, which my pre-freeze review missed. Correct under existing bounded P2 authority: use the sound absolute-bound enclosure L +/- [B*max(t*-r0,r1-t*)+ETA], exact Fraction arithmetic, or a tighter independently justified direction-aware enclosure; no new assumption of monotonic direction. Freeze the corrected proof and discriminating controls before code; asymmetric windows in both orientations, direct and retrograde, sign/sub-sign/wrap boundaries and strength coverage; old formula must fail. Preserve all certified P1/SR/kernel files. Recheck G5 labels, possible/attained and strength enclosure semantics, not just numeric range.
+>
+> **B2 - D9 fixed source-selection disclosure absent from output.** ADR-0151 s1 explicitly requires every friendship-dependent P2 output to state F4's low source-selection confidence. Module L91 CHOICES includes only friendship=F4; DignityPoint, DignityInterval, PlanetStrength, TajikaDignityComponent and canonical payload carry no explicit low source-selection qualifier (docstring and artifact nonclaim do not fulfill output contract). Artifact even asserts every friendship-dependent output carries it. Add the immutable source-selection provenance to official structured/serialized outputs (not empirical/predictive confidence), preserve numeric values and primitive computational API where possible; explicitly freeze how standalone primitive returns are accompanied by that provenance. Gate its presence and canonical identity; removal mutant must fail. No new confidence computation.
+>
+> **Bounded corrective path:** append a narrow ADR-0151 amendment to the frozen s10 design, retain original freeze and raw evidence. Treat first G5 holdout as exposed regression evidence, not blind validation of the amended implementation; precommit a fresh G5 seed/protocol with unchanged count 24 and floor 500, draw expected values only after the amended implementation and validator are committed, no tuning to it. Keep existing G1-G4 evidence/controls (re-run regression; do not repeat source research or re-transcribe). Re-run affected certifier, original and added mutants, complete regression/drift/C2-C4/CI, one delta checkpoint. No broader milestone reopening, no changes to source tables, F4/T1, P1, protected old witness bytes or certified lineage. No P3-P6, merge, real data, prediction/confidence or Codex task. No P2 PASS yet.
+
+This amendment is narrow. s10 and its freeze commit `eb03f97`, the raw witness evidence, the tables, F4, T1, P1, `SOLAR_RETURN_V1`
+and the kernel are unchanged. G1 to G4 and their evidence and controls stand; they are rerun as regression. No source research or
+transcription is repeated. s11 stays as the record of the first implementation. Where this section differs from s10.6, s10.8,
+s10.9 and s10.10, it governs.
+
+#### 12.1 B1: the enclosure, corrected
+
+**The defect.** s10.6's `E = [L - B(t* - r0) - ETA, L + B(r1 - t*) + ETA]` assumes forward motion. P1's `RATE_BOUNDS` bound the
+absolute speed, and the solar return fixes only `r0 <= t* <= r1`, not symmetry. A retrograde planet is ahead of `L` before `t*` and
+behind it after, so the old interval can miss real positions. The CEO's synthetic counterexample (Mercury, `L = 5.99`, speed -2,
+`B = 2.6`, `t* - r0 = 0.01`, `r1 - t* = 0.001`) is reproduced exactly by c7 below: the old enclosure reports the hadda `STABLE` at
+Jupiter, while an admissible trajectory reaches Venus. s10.6's inference did not follow from its hypotheses. s11 claimed a sound
+enclosure on that inference; that claim is withdrawn.
+
+**The corrected enclosure.** With `L` the recorded longitude at `t*`, `B = RATE_BOUNDS[p]` and `ETA` both P1's, all exact in
+`Fraction` from the stored floats:
+
+    R = B * max(t* - r0, r1 - t*) + ETA,        E = [L - R, L + R]
+
+**Proof.** The true longitude at `t*` lies within `ETA` of `L` (P1's float bound). For every `t` in `[r0, r1]`, the bound on the
+absolute rate gives `|lambda(t) - lambda(t*)| <= B |t - t*| <= B max(t* - r0, r1 - t*)`. So `lambda(t)` lies in `[L - R, L + R]`.
+No direction of motion is assumed, and none is used. If `2R >= 360`, `E` is the full circle `[L - R, L - R + 360]`. The rate bounds
+keep P1's disclosure: they were verified over a dense scan, not proved analytically (s10.11).
+
+**Semantics, rechecked:**
+- **Possible values:** every value over `E`.
+- **Attained:** the value over `[L - ETA, L + ETA]` when it is single. The recorded birth itself attains it. Unchanged.
+- **States:** `STABLE` with one possible value, otherwise `UNKNOWN`. Never `UNSTABLE`. The four reasons are unchanged.
+- **Strength:** the exact infimum and supremum of the vimshopaka over `E`. Each flag records whether that bound is reached at some
+  longitude inside `E`. That is a property of the enclosure, not attainment by a birth, and the fields are renamed to say so:
+  `infimum_attained_in_enclosure` and `supremum_attained_in_enclosure`.
+- **The enclosure itself is output.** `PlanetStrength` gains `enclosure_low` and `enclosure_high`: `E`'s ends as exact fraction
+  text, unwrapped (they may lie outside `[0, 360)`), or `None` when the strength is `UNKNOWN`. This makes the formula directly
+  checkable.
+
+**Discriminating constructed cases, frozen now.** Each is a coherent forged base (s11.6 item 1). Every one uses Mercury with
+`B = 2.6`, `ETA = 1e-6`, `t*` the held base's return, and offsets that are exact in binary: `LONG = 1/128` and `SHORT = 1/1024` day.
+The expected values were derived before code by `a1_derive_cases.py` from the corrected formula, using the independent validator's
+routes; the engine was not imported. "Old" is what s10.6's formula gives.
+
+| Case | Covers | L, speed | t* - r0, r1 - t* | E (corrected) | Expected (corrected) | Old formula gives | Old formula fails |
+|---|---|---|---|---|---|---|---|
+| c7 | retrograde, longer before t*: a hadda boundary above L | 5.99, -2.0 | 1/128, 1/1024 | [28191047440839403295347/4722366482869645213696, 28382903023938948377997/4722366482869645213696] | hadda UNKNOWN {Jupiter:enemy, Venus:friend}; decan STABLE {Mars:enemy}; ninth_part STABLE {Venus:friend}; strength [789672642803569694003827/170005193383307227693056, 316414789061173255016239/56668397794435742564352] | hadda STABLE {Jupiter:enemy}; decan STABLE {Mars:enemy}; ninth_part STABLE {Venus:friend} | misses the linear trajectory; misses an admissible extreme; hadda: an admissible value is not possible; hadda: STABLE while the linear trajectory crosses; the strength enclosure misses an admissible strength |
+| c8 | retrograde, longer after t*: a sign cusp below L | 30.01, -2.0 | 1/1024, 1/128 | [141622290359368287703667/4722366482869645213696, 141814145942467832786317/4722366482869645213696] | hadda UNKNOWN {Saturn:friend, Venus:friend}; decan UNKNOWN {Mercury:own, Venus:friend}; ninth_part UNKNOWN {Jupiter:enemy, Saturn:friend}; strength [1115610377451232613028467/170005193383307227693056, 1700195085289450753305997/170005193383307227693056] | hadda STABLE {Venus:friend}; decan STABLE {Mercury:own}; ninth_part STABLE {Saturn:friend} | misses the linear trajectory; misses an admissible extreme; hadda: an admissible value is not possible; hadda: STABLE while the linear trajectory crosses; decan: an admissible value is not possible; decan: STABLE while the linear trajectory crosses; ninth_part: an admissible value is not possible; ninth_part: STABLE while the linear trajectory crosses; the strength enclosure misses an admissible strength |
+| c9 | direct, longer before t*: a hadda boundary below L | 6.01, 2.0 | 1/128, 1/1024 | [28285494770496794186355/4722366482869645213696, 28477350353596339269005/4722366482869645213696] | hadda UNKNOWN {Jupiter:enemy, Venus:friend}; decan STABLE {Mars:enemy}; ninth_part STABLE {Venus:friend}; strength [263255696711075694964945/56668397794435742564352, 949338814513177155939725/170005193383307227693056] | hadda UNKNOWN {Jupiter:enemy, Venus:friend}; decan STABLE {Mars:enemy}; ninth_part STABLE {Venus:friend} | misses an admissible extreme; the strength enclosure misses an admissible strength |
+| c10 | direct, longer after t*: a hadda boundary above L | 5.99, 2.0 | 1/1024, 1/128 | [28191047440839403295347/4722366482869645213696, 28382903023938948377997/4722366482869645213696] | hadda UNKNOWN {Jupiter:enemy, Venus:friend}; decan STABLE {Mars:enemy}; ninth_part STABLE {Venus:friend}; strength [789672642803569694003827/170005193383307227693056, 316414789061173255016239/56668397794435742564352] | hadda UNKNOWN {Jupiter:enemy, Venus:friend}; decan STABLE {Mars:enemy}; ninth_part STABLE {Venus:friend} | misses an admissible extreme; the strength enclosure misses an admissible strength |
+| c11 | retrograde, longer after t*: wraps below 0 | 0.01, -2.0 | 1/1024, 1/128 | [-48704126721076088205/4722366482869645213696, 143151456378468994445/4722366482869645213696] | hadda UNKNOWN {Jupiter:enemy, Saturn:friend}; decan STABLE {Mars:enemy}; ninth_part UNKNOWN {Jupiter:enemy, Mars:enemy}; strength [25/6, 245/48] | hadda STABLE {Jupiter:enemy}; decan STABLE {Mars:enemy}; ninth_part STABLE {Mars:enemy} | misses the linear trajectory; misses an admissible extreme; hadda: an admissible value is not possible; hadda: STABLE while the linear trajectory crosses; ninth_part: an admissible value is not possible; ninth_part: STABLE while the linear trajectory crosses; the strength enclosure misses an admissible strength |
+| c12 | retrograde, longer before t*: wraps above 360 | 359.99, -2.0 | 1/128, 1/1024 | [1699908782376693850886771/4722366482869645213696, 1700100637959793395969421/4722366482869645213696] | hadda UNKNOWN {Jupiter:enemy, Saturn:friend}; decan STABLE {Mars:enemy}; ninth_part UNKNOWN {Jupiter:enemy, Mars:enemy}; strength [25/6, 245/48] | hadda STABLE {Saturn:friend}; decan STABLE {Mars:enemy}; ninth_part STABLE {Jupiter:enemy} | misses the linear trajectory; misses an admissible extreme; hadda: an admissible value is not possible; hadda: STABLE while the linear trajectory crosses; ninth_part: an admissible value is not possible; ninth_part: STABLE while the linear trajectory crosses; the strength enclosure misses an admissible strength |
+
+Reproducible: `reports/tajika_dignity_v1/a1_derive_cases.py` (SHA-256 `5991a4dc4fe806568891bc20799feb751d2b706aea025ffdd012a5dcae9a774a`) writes `reports/tajika_dignity_v1/a1_cases.json` (SHA-256 `c13904aaa549ef262c78be39f9de1dea81948e9076e9a036fd9dc35892de6077`).
+
+**The old formula fails every case.** It misses an admissible extreme in all six. In c7, c8, c11 and c12 it also misses the linear
+trajectory at the recorded speed: it reports a sub-sign output `STABLE` while that trajectory crosses a surface, and it leaves out
+possible values. Its strength enclosure misses an admissible strength in all six. Together the cases cover both window orientations,
+direct and retrograde motion, a sub-sign boundary, a sign cusp and both wraps.
+
+#### 12.2 B2: the D9 source-selection provenance in the outputs
+
+s1 requires every friendship-dependent output to state F4's low source-selection confidence. The module gains one immutable constant:
+
+    SOURCE_SELECTION = (("friendship_table", "F4"), ("decision", "D9"), ("source_selection_confidence", "low"),
+                        ("nature", "a fixed qualifier on the choice of source; not a computed, empirical or predictive confidence"))
+
+Its canonical JSON (the payload's rule) is `[["friendship_table","F4"],["decision","D9"],["source_selection_confidence","low"],["nature","a fixed qualifier on the choice of source; not a computed, empirical or predictive confidence"]]`, with SHA-256 `b231b5df34bf0137b2121240f8c6176e89f6945b26aca992b44e4a9b0aca2e89`.
+
+**Where it is carried.** As the field `source_selection`, equal to `SOURCE_SELECTION`, on:
+- every `DignityPoint` (`dignity`);
+- every `DignityInterval` (`interval_dignity`);
+- each of the 28 dignity `DignityState`s of a component;
+- every `PlanetStrength`, whether `ENCLOSED` or `UNKNOWN`;
+- the `TajikaDignityComponent` itself.
+
+It therefore appears in the canonical payload and enters the identity. The triplicity state does not depend on friendship, so its
+`source_selection` is `None`.
+
+**Standalone primitives.** These return bare values, unchanged, so that the computational API is preserved:
+- `relation(p, q)` returns `own`, `friend` or `enemy`;
+- `supremum(p)` returns `(value, where, attained)`.
+
+Each is accompanied by `SOURCE_SELECTION`, which its docstring names. `triplicity_ruler` is not friendship-dependent and carries
+none.
+
+No numeric value changes. No confidence is computed. `COMPONENT_VERSION` stays `P2`, because nothing was persisted or certified.
+
+#### 12.3 Gates, amended
+
+- **G1 to G4:** unchanged, rerun as regression. G2's public API check is unchanged: classes gain fields; no function changes its
+  parameters.
+- **G5(a):** the payload's fields are s10.6's plus `source_selection`.
+- **G5(b):** on the fresh holdout of s12.4 (24 births, floor 500), unchanged, plus:
+  - each `ENCLOSED` strength's `enclosure_low` and `enclosure_high` equal `L -/+ R`. `R` is computed exactly by the validator's own
+    formula from the base's stored `L`, `t*`, `r0` and `r1`, with `B` and `ETA` the validator's copies of P1's values (asserted
+    equal to P1's);
+  - every longitude in the validator's own dense scan lies inside `E`.
+
+  The original 24 births are rerun with the same checks as **exposed regression evidence**, without a floor.
+- **G5(c):** c1 to c6 unchanged, plus c7 to c12. Each must hold four conditions:
+  - the engine's `E` equals the frozen enclosure;
+  - the linear trajectory and every admissible extreme lie inside `E`;
+  - each sub-sign output's state and possible values equal the frozen expectation;
+  - the strength enclosure equals the frozen `expected_strength`, which contains every admissible strength (the validator's
+    interval over the admissible hull).
+- **G5(d):** unchanged.
+- **G5(e), new, the provenance:**
+  - `SOURCE_SELECTION`'s canonical JSON hashes to s12.2's value;
+  - every holdout `DignityPoint` and `DignityInterval` carries it;
+  - every component's 28 dignity states, 7 strengths and top-level field carry it, and the triplicity state carries `None`;
+  - each serialized payload holds it at each of those places;
+  - the docstrings of `relation` and `supremum` name `SOURCE_SELECTION`.
+- **G6:** NC1 to NC17 unchanged, plus three new controls:
+  - **NC18**, s10.6's old enclosure, rejected by G5(b) and G5(c);
+  - **NC19**, the provenance removed from every output, rejected by G5(a) and G5(e);
+  - **NC20**, the provenance's confidence relabelled `high`, rejected by G5(e).
+- **G7:** unchanged: the same pins at `b375376`. The mutation audit covers M01 to M40, re-anchored to the amended text with the same
+  meaning, plus M41 to M48:
+  - M41: s10.6's old enclosure restored;
+  - M42: the radius from `min`, not `max`;
+  - M43: the radius from the recorded speed instead of `B`;
+  - M44: the provenance dropped from `DignityPoint`;
+  - M45: the provenance dropped from the component;
+  - M46: the provenance dropped from `PlanetStrength`;
+  - M47: the confidence relabelled `high`;
+  - M48: the provenance attached to the triplicity.
+
+  Each must be killed or proved equivalent. Then every certifier and validator, C2 to C4, drift, pytest with no skip, and CI 4/4.
+
+#### 12.4 The fresh G5 holdout
+
+The first G5 holdout (s10.9's seed, label `tajika-component`) has been seen. It becomes exposed regression evidence, not blind
+validation of the amended implementation.
+
+**The fresh holdout:**
+- **Seed:** the full SHA of the commit that records this section.
+- **Label:** `tajika-component-a1`.
+- **Draw:** 24 births drawn by s10.9's rules, with a floor of 500 `STABLE` of 696.
+- **Order:** the amended module, its tests and the amended validator are committed before the draw. Expected values come from the
+  validator only, the draw is used once, and nothing is tuned to it.
+
+G4's points and intervals keep s10.9's seed: their gates and their code paths are unchanged.
+
+#### 12.5 What changes, and what does not
+
+- **Changes:**
+  - `engine/varshaphal/tajika_dignity.py`: the enclosure, the renamed strength flags, the enclosure ends, the provenance fields and
+    the constant;
+  - its tests;
+  - the validator: the fresh seed, the enclosure and provenance checks, and the scanned longitude range;
+  - the certifier: G5, c7 to c12, NC18 to NC20 and the mutation list;
+  - the capability declaration: `SOURCE_SELECTION`, exercised by G5.
+- **Unchanged:** the tables, F4, T1, `freeze.json`, the witness files, `reconcile.py`, `derive_freeze.py`, P1, `SOLAR_RETURN_V1`,
+  the kernel and every pinned file.
+
+Not authorized: P3 to P6, any merge, real data, prediction or confidence, a Codex task, or a P2 PASS by the builder. One delta
+checkpoint follows.
+
 ---
 
 ## ADR-0152 - Forensic remediation bundle (F11, D1 to D7) ratified: Tier-0 fractional-second carry, KP full-profile judgment guard and sign-boundary proximity, transit `entered_division`, TRIKALAM local-day contract, H2 pre-selection exposure, DP-040 1-B/2-A/3-A, exact crossing roots and enumerated re-pins (owner decision)
