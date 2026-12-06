@@ -61,9 +61,9 @@ def test_anti_fitting_scan_covers_every_declared_certification_source():
     # its disposition assigned to Phase G item G7 and never executed.
     # Stage C: 22 -> 23. `scripts/certify_support_paths.py` added (ADR-0108 s4 item 5's certification route).
     # WP-E2: 23 -> 24. `scripts/certify_evidence_foundations.py` added (ADR-0115 s4, structural, no oracle).
-    # SOLAR_RETURN_V1 added (ADR-0148); VARSHA_RECORD_V1 added (ADR-0150).
-    assert len(support.CERTIFIER_SOURCES) == 27
-    assert len(support.VALIDATOR_SOURCES) == 25
+    # SOLAR_RETURN_V1 added (ADR-0148); VARSHA_RECORD_V1 added (ADR-0150); TAJIKA_DIGNITY_V1 added (ADR-0151 s10).
+    assert len(support.CERTIFIER_SOURCES) == 28
+    assert len(support.VALIDATOR_SOURCES) == 26
     assert support.FIXTURE_SOURCES == ("brihat_fixtures.py", "solar_return_references.py")
     discovered_certifiers = {
         str(path.relative_to(ROOT)).replace("\\", "/")
