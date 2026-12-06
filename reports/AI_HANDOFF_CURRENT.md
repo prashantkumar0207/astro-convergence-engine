@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | INDEX ONLY - navigation aid, not evidence. See "What this file is" below. |
-| Version | 10.14.0 |
+| Version | 10.15.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-06 (`ADR-0151` s12: CEO HOLD B1/B2; amendment A1 frozen before code.) |
+| Last updated | 2026-12-06 (`ADR-0151` s13: A1 implemented and certified by the builder's run; the P2 delta checkpoint.) |
 | Review cadence | Regenerate at the start of a session if stale; not load-bearing if it isn't. |
 
 # AI handoff: current state index
@@ -69,6 +69,25 @@ python scripts/check_adr_numbering.py             # highest issued ADR number
 - `CLAUDE.md` and `.claude/rules/*.md` - operating rules for an AI collaborator in this repository.
 
 ## Task handoff log (Claude -> ChatGPT, most recent first)
+
+### 2026-12-06 - `ADR-0151` s13: A1 (B1, B2) implemented and certified by the builder's run (P2 delta checkpoint)
+
+- **Order:** A1 frozen at `958f3d0`, which is the fresh G5 seed. The module, tests and validator were committed at `e733a08` before
+  the draw. The first exposure passed. The certifier and the audit are in `fd200c7`; the evidence in `c1d0a11`.
+- **B1:** `E = [L - R, L + R]`, `R = B max(t* - r0, r1 - t*) + ETA`.
+  - G5(b): the enclosure equals the validator's formula and holds every scanned longitude.
+  - G5(c): c7 to c12 equal their frozen values.
+  - NC18 and M41 (the old formula) are rejected.
+  - 0 of 1392 holdout states changed; 226 strength enclosures widened.
+- **B2:** `SOURCE_SELECTION` is on every friendship-dependent output and in the payload. G5(e) is new. NC19, NC20 and M44 to M48 are
+  rejected.
+- **Results:**
+  - fresh holdout: 682 `STABLE`, 8 `UNSTABLE`, 6 `UNKNOWN`;
+  - exposed regression: 673 `STABLE`, 9 `UNSTABLE`, 14 `UNKNOWN`;
+  - 22 control runs rejected;
+  - 48 of 48 mutants killed;
+  - 65 pins.
+- **Not done:** no P2 PASS is claimed. No merge, no P3 to P6, no real data, prediction or confidence, no Codex task.
 
 ### 2026-12-06 - `ADR-0151` s12: CEO HOLD B1/B2 (comment `7459282242`); amendment A1 frozen before code
 

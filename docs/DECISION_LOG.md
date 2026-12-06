@@ -17404,6 +17404,156 @@ G4's points and intervals keep s10.9's seed: their gates and their code paths ar
 Not authorized: P3 to P6, any merge, real data, prediction or confidence, a Codex task, or a P2 PASS by the builder. One delta
 checkpoint follows.
 
+### 13. A1 implementation record (B1 and B2): for the CEO's delta checkpoint (2026-12-06)
+
+This executes s12 under the CEO's bounded corrective path (PR #80 comment `7459282242`). **This record is the builder's evidence. It is
+not a P2 certification PASS: that verdict is the CEO's, and the owner ratifies.**
+
+#### 13.1 Order of work
+
+1. **`958f3d0` froze A1 (s12) before any A1 code.** That covered the corrected enclosure and its proof, c7 to c12 with expected values
+   derived independently (`a1_derive_cases.py`; the old formula fails all six), `SOURCE_SELECTION` and its hash, the amended gates,
+   NC18 to NC20, M41 to M48, and the fresh-seed protocol. Its full SHA is the fresh G5 seed.
+2. **`e733a08` committed the amended module, its tests (255, no skip) and the amended validator before the fresh holdout was
+   drawn.** The new tests were shown to reject s10.6's enclosure: the CEO's counterexample, symmetry and both wraps.
+3. **First exposure of the fresh holdout** (24 births, label `tajika-component-a1`): 682 `STABLE`, 8 `UNSTABLE`, 6 `UNKNOWN` against the floor of 500. The validator
+   passed on all of them. The exposed s10.9 births, rerun as regression, gave 673 `STABLE`, 9 `UNSTABLE`, 14 `UNKNOWN`, unchanged from s11. **The engine has not
+   changed since `e733a08`.**
+4. `fd200c7` holds the certifier, the 48-mutant audit and the declaration; `c1d0a11` holds the regenerated evidence.
+
+#### 13.2 B1: what changed and what it proves
+
+- **The enclosure.** It is now `E = [L - R, L + R]` with `R = B max(t* - r0, r1 - t*) + ETA`, exact in `Fraction`. `PlanetStrength`
+  outputs `E`'s ends. Its bound flags are renamed `infimum_attained_in_enclosure` and `supremum_attained_in_enclosure`, since they
+  describe the enclosure, not a birth.
+- **G5(b), on the fresh holdout and the exposed births.** Every `ENCLOSED` strength's ends equal the validator's own statement of the
+  formula, computed from the base's stored values with the validator's copies of P1's bounds; those copies are asserted equal to
+  P1's. Every scanned longitude lies inside `E`.
+- **G5(c), c7 to c12.** For each case:
+  - the engine's `E` equals the frozen enclosure;
+  - the linear trajectory and every admissible extreme lie inside it;
+  - each sub-sign state and possible set equals the frozen expectation;
+  - the strength bounds equal the frozen ones, which contain every admissible strength.
+
+  The old formula is rejected: NC18 by G5(b) and G5(c) (231 and 26 failures), and M41 by G5(b), G5(c) and pytest.
+- **Labels, possible and attained, rechecked.** Possible values are still every value over `E`. Attained is still the value over
+  `[L - ETA, L + ETA]` when single. States are `STABLE` or `UNKNOWN`, never `UNSTABLE`.
+- **Why the exposed counts did not move.** Every holdout output was compared under the old and the corrected enclosure: 0 of 1392
+  states changed (696 fresh, 696 exposed). The strength bounds did change, in 118 of 168 fresh and 108 of 168 exposed enclosures,
+  which widened as they should. The return windows of these synthetic births are short, so the extra width crosses no categorical
+  surface. The defect was a gap in the proof, which c7 to c12 now exercise. No real chart was observed failing; none is claimed.
+
+#### 13.3 B2: what changed and what it proves
+
+- **Where the provenance is carried.** `SOURCE_SELECTION` (F4, D9, low; fixed provenance, not a computed confidence) is on every
+  `DignityPoint`, `DignityInterval` and `PlanetStrength`, on the 28 dignity states and on the component itself. It appears at each
+  of those places in the canonical payload. The triplicity carries `None`.
+- **The primitives.** `relation` and `supremum` keep their returns and name it in their docstrings.
+- **No numeric change.** G1 to G4 reran unchanged.
+- **G5(e) checks:**
+  - the canonical hash;
+  - all 240 holdout points and 60 intervals;
+  - every fresh component's states, strengths and top-level field, in the objects and in the payload;
+  - the two docstrings.
+
+  The provenance's removal is rejected: NC19 by G5(a) and G5(e), NC20 (relabelled `high`) by G5(e), and M44 to M48 each by G5(e)
+  and pytest.
+
+#### 13.4 Results (certifier run of `fd200c7`; artifact `certification/TAJIKA_DIGNITY_V1_certification.json`)
+
+| Gate | Result |
+|---|---|
+| G1 to G4 | Rerun; their artifact sections equal `c9c1e5a`'s exactly: 815 of 815; 9 and 10 perturbations; 27 and 9; 194 cases, 82 of 84 states; the seven suprema; G3c; 240 points, 60 intervals, 24 T1 cells |
+| G5 | Fresh holdout: 682 `STABLE`, 8 `UNSTABLE`, 6 `UNKNOWN`. Exposed regression: 673 `STABLE`, 9 `UNSTABLE`, 14 `UNKNOWN`. Every enclosure equals s12.1 and holds the scan. c1 to c12 pass. Seven refusals. The provenance holds everywhere |
+| G6 | 22 control runs, each rejected by its named gates, NC18 to NC20 included (table below) |
+| G7 | 65 files equal `b375376` by blob. Mutation audit: 48 of 48 killed, none equivalent |
+
+| Control | Rejected by (failures) |
+|---|---|
+| NC1 hadda and decan values swapped (R1) | G1d (1), G3a (194) |
+| NC2 Mercury's Virgo hadda at 6 (R2) | G1d (1), G3a (5) |
+| NC3 note 35's ninth-part (R6) | G3a (7) |
+| NC4a fourfold values in place of the twofold | G1d (1), G3a (128) |
+| NC4b fivefold values in place of the twofold | G1d (1), G3a (155) |
+| NC5 Mercury moved into the Sun's group | G1d (20), G3a (101) |
+| NC6 the exaltation arc not folded at 180 | G3a (109) |
+| NC7a a divisor of 5 | G1d (1), G3a (194) |
+| NC7b exaltation omitted | G3a (187) |
+| NC8 the Parashari drekkana in place of the Tajika decans | G2 (55), G3a (107) |
+| NC9 20 whenever domicile and exaltation are both the planet's own | G3a (45) |
+| NC10 a T2-style triplicity | G1d (1), G4c (16) |
+| NC11 T1 with day and night exchanged | G1d (1), G4c (16) |
+| NC12 each sign given the next sign's hadda row | G1d (1), G3a (152) |
+| NC13 stability from the recorded point only (no enclosure) | G5c (39) |
+| NC14 sub-sign surfaces ignored (STABLE whenever the sign is) | G5c (14) |
+| NC15 the base's failed rate proof ignored | G5c (4) |
+| NC16 interval values judged at the interval ends only | G4b (50) |
+| NC17 a hand-built or relabelled annual base accepted | G5d (3) |
+| NC18 s10.6's old enclosure (s12.1) | G5b (231), G5c (26) |
+| NC19 the provenance removed from every output (s12.2) | G5a (24), G5e (1) |
+| NC20 the provenance's confidence relabelled high (s12.2) | G5e (1165) |
+
+#### 13.5 Mutation audit
+
+The runner is s11.4's, over M01 to M48. M34's anchor follows the amended text; its meaning is unchanged. The unmutated module passes
+first (pytest 255 passed in 3.74s; every check empty). **48 of 48 were killed.** Results: `reports/tajika_dignity_v1/mutations.json` (module SHA-256
+`316eb561e23a0626368f92f9c34373ba323aa4167804c436c3ce193651195d4a`, runner `d770ca280a1d78e5d7db925e9ea229537c2d6ef61a537f7a8f069acaf3fdea77`, certifier `52ec1d4bd9f7bb163cb10f7e9b29365dbfc59c8312e9e816bcda39f65f63f7d5`). A1's mutants:
+
+| Mutant | Killed by the checks | pytest |
+|---|---|---|
+| M41 s10.6's old enclosure restored | G5b, G5c | killed |
+| M42 the radius from min, not max | G5b, G5c | killed |
+| M43 the radius from the recorded speed instead of B | G5b, G5c | killed |
+| M44 the provenance dropped from DignityPoint | G5e | killed |
+| M45 the provenance dropped from the component | G5e | killed |
+| M46 the provenance dropped from PlanetStrength | G5e | killed |
+| M47 the confidence relabelled high | G5e | killed |
+| M48 the provenance attached to the triplicity | G5e | killed |
+
+#### 13.6 Regression, drift and CI
+
+| Check | Where | Result |
+|---|---|---|
+| Full pytest | Windows, the tree of `fd200c7` | 3322 passed, 0 failed, 0 skipped (s11: 3307; the 15 added are A1's tests) |
+| Every certifier | Linux, a native clone at `fd200c7` | All 28 PASS (base 10 including `certify_tajika_dignity`, oracle 18); tier-0 pytest 5 passed |
+| Evidence | `c1d0a11` | Against `c9c1e5a`, only the tajika artifacts changed beyond the volatile fields; `current_engine` changed in its source revision and timestamp only. The Linux tajika artifact equals the Windows run committed in `fd200c7` except for line endings and the interpreter version |
+| Artifact drift | `check_artifact_drift.py` | PASS: 88 files identical outside the volatile fields |
+| Governance gates | `check_adr_numbering`, `check_retired_identifiers`, `check_identifier_families` | All PASS |
+| C2 to C4 | `check_capability_state` (C2); `check_scope_coverage` (C3: 28 artifacts, 526 members, `SOURCE_SELECTION` added); `check_reachability` (C4: the committed `reports/c4_reachability.json` equals this run; 393 in use and covered, 150 not in use, as in s11; 0 violations) | All PASS |
+| CI | GitHub Actions on PR #80 | Given in the CEO checkpoint by run ID: this record precedes the push |
+
+G1 to G4 were rerun inside the same certifier run and gave s11.3's results.
+
+#### 13.7 Self-audit
+
+1. **`PlanetStrength` changed shape**: two fields were added and two renamed. This is a structured output, not a primitive. The
+   rename states what the flags mean, and the enclosure ends make s12.1's formula checkable from the payload. The primitive API is
+   unchanged, and G2's public-API check passes.
+2. **The corrected enclosure changed no state in the 48 holdout births:** 0 of 1392 outputs, while 226 strength enclosures widened
+   (13.2). c7 to c12 are therefore the discriminating evidence for B1.
+3. **c7 to c12 are coherent forged bases, as c4 to c6 are.** Only Mercury's longitude and speed and the return interval are
+   replaced, around the held return `t*`. The offsets are exact in binary at that Julian day, which the certifier checks before use.
+4. **NC19 removes the component's field and sets the constant to `None`,** so that both G5(a) and G5(e) see the removal, as s12.3
+   names them.
+5. **G5(e) started at 40 holdout points in a draft.** It was widened to all 240 before the mutation audit ran, which strengthens it.
+6. **`COMPONENT_VERSION` stays `P2`**, because nothing was persisted or certified. Component identities differ from s11's, since the
+   payload changed.
+7. **The validator unwraps its scanned longitudes about its own central position.** It then shifts them by whole turns to the base's
+   `L` before testing them against `E`.
+8. **Mutants killed by pytest alone are now four** (M18 to M21, input validation). M28 (no wrap past 360) is now also killed by the
+   certifier's checks, through c11 and c12.
+9. **The committed evidence is the Linux run.** `fd200c7` first carried the Windows certifier run, which wrote CRLF. `c1d0a11`
+   replaces it with the Linux run, in the lineage's LF. Apart from line endings, the two differ only in the interpreter version. The
+   Linux native clone held the previous run's outputs, already committed at `c9c1e5a`. They were stashed there, not discarded,
+   before the checkout.
+10. **s11's other readings stand**, except where s12 governs: the containment inventories, G1's direct F4 reading and the raw-byte
+   G7 pins.
+
+#### 13.8 What this record does not do
+
+It does not claim a P2 certification PASS, merge anything, start P3 to P6, use real data, predict, compute confidence, change the
+tables, F4, T1, P1 or the witness, delete scratch material, or start a Codex task.
+
 ---
 
 ## ADR-0152 - Forensic remediation bundle (F11, D1 to D7) ratified: Tier-0 fractional-second carry, KP full-profile judgment guard and sign-boundary proximity, transit `entered_division`, TRIKALAM local-day contract, H2 pre-selection exposure, DP-040 1-B/2-A/3-A, exact crossing roots and enumerated re-pins (owner decision)
