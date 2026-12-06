@@ -321,7 +321,7 @@
   "synthetic births only; no real record"
  ],
  "environment": {
-  "python": "3.12.10"
+  "python": "3.11.17"
  },
  "preconditions": {
   "data_assets": {
