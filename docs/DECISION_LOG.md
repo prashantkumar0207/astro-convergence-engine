@@ -17035,6 +17035,205 @@ Each is killed, or proved equivalent with the proof stated. The runner and its r
 The freeze, the implementation, the validator, the certification and the self-audit are Claude's. The CEO's checkpoint follows. No
 Codex task.
 
+### 11. Implementation record (G1 to G7): for the CEO's consolidated checkpoint (2026-12-06)
+
+Executed under s1, s9 and s10 and the CEO's disposition (PR #80 comment `7456364206`), without an approval cycle for routine
+tasks. **This record is the builder's evidence. It is not a P2 certification PASS: that verdict is the CEO's, and the owner
+ratifies.** The certifier's artifact carries `"result": "PASS"` because every gate's checks passed in the run; that field
+records an executed run, not a certification decision.
+
+#### 11.1 What was built
+
+| File | What |
+|---|---|
+| `engine/varshaphal/tajika_dignity.py` | The module of s10.5: the tables as constants, `dignity`, `interval_dignity`, `supremum`, `relation`, `triplicity_ruler`, `issue_component`, `component_payload` |
+| `engine/tests/test_tajika_dignity.py` | 240 tests, no skip: the frozen tables and answers, boundaries, suprema, intervals, refusals, the component record, isolation |
+| `validate_tajika_dignity_holdout.py` | The independent validator of s10.9. It imports nothing from `engine` for its references |
+| `scripts/certify_tajika_dignity.py` | G1 to G7 and NC1 to NC17. Every check takes the module under certification by name, so the controls and the mutants run the same checks against substituted copies |
+| `reports/tajika_dignity_v1/mutations.py`, `mutations.json` | The 40 named mutants of s10.10 and their results |
+| Registrations | CI (the validator, the base certifier step, the network guard), the certification-support lists (28/26), the capability declaration, `NON_DECLARING_SUPPORT`, scope coverage, ENGINE_STATUS 3.7.0, README, the count tests, C4 |
+
+P1's three files, and every other pinned file, are unchanged (G7). The component record is not persisted, so P1's store and schema
+are unchanged.
+
+#### 11.2 Order of work and the holdout
+
+1. The design, the seed and the controls were frozen at `eb03f97` before any P2 code (s10).
+2. The module was written and checked only against exposed material: `freeze.json`'s 194 G3a answers and the G3b and G3c suprema
+   (all equal), and hand-made synthetic births.
+3. **One development defect was found and fixed before the holdout was drawn.** A new pytest test found that the interval scan
+   dropped its last piece: with no surface inside an interval the low end's value was lost, and otherwise the value at the last
+   surface. The fix appends the interval's high end as the last piece's end. A regression test pins both cases, and was shown to
+   fail on the old scan (16.80351... against the true 16.80324...).
+4. The module, tests and validator were committed at `8e3b72a` **before the holdout was drawn**.
+5. The holdout comparison was then run: all 240 points, 60 intervals and 24 births passed, with 673 of 696 outputs `STABLE`, 9
+   `UNSTABLE` and 14 `UNKNOWN`. **The engine has not changed since `8e3b72a`.** The certifier, the negative controls and the
+   mutation runner re-execute the same comparison on the same seed; nothing was tuned against it.
+
+#### 11.3 Results (certifier run of `4c2a4bb`; artifact `certification/TAJIKA_DIGNITY_V1_certification.json`)
+
+| Gate | Result |
+|---|---|
+| G1 | The three witness files hash to s10.3. `reconcile.py` (hash-checked) reruns to 815 of 815, 0 raw disagreements, equal as parsed JSON to `g1_reconciliation.json`. `derive_freeze.py` (hash-checked) reproduces `freeze.json` exactly. The engine's tables equal `freeze.json` cell by cell: 12, 7, 60, 36, 12, 49, 12, 2, 24. All nine s8 perturbations are reported by `reconcile.py`; one perturbed engine cell of each of the 10 tables fails G1(d) |
+| G2 | 27 cells give the Tajika lord and never `D3_PARASHARA`'s; 9 agree. The decans equal the validator's ST 1.30 derivation. The import rule holds by syntax tree; nothing else in `engine` imports the module; the public API is s10.5's exactly. The drekkana substituted for the decans fails G2 and G3a |
+| G3a | All 194 frozen cases: the engine equals the frozen answer and the validator's independent derivation exactly. 82 of 84 states are reachable; Sun own hadda and Moon own hadda are structurally impossible (the hadda rulers are Mars, Mercury, Jupiter, Venus and Saturn only) |
+| G3b | The seven suprema equal the validator's and s10.2's, with every location and attained flag. Mercury 1279/72 (17;45;50) <= 18; all below 20. Mars and Jupiter are limits from the left |
+| G3c | The Sun's supremum is 5765/432 in Aries (below 17;30) and 905/72 in Leo (below 16): the equality reading is unsatisfiable. No expected value uses 17;30 or 16 |
+| G4 | 240 points equal the validator's in every field; 60 intervals equal its sets, bounds and flags; 24 T1 cells equal its Tejahsimha derivation |
+| G5 | 24 births: each component names its base, leaves the base's bytes unchanged and reissues byte-identical; the payload has exactly s10.6's fields and is canonical. Against the dense scan: 673 `STABLE`, 9 `UNSTABLE`, 14 `UNKNOWN` (673 of 696 `STABLE`; floor 500). Constructed: c1 (an hour birth whose Moon crosses a hadda and a ninth-part surface) gives `UNKNOWN` with two possible values; c2 (a lowered Moon bound, at the base and at the component) gives every Moon output and the Moon's strength `UNKNOWN`; c3 (a minute birth with a sunrise in its return interval, the Varsha Lagna fixed) gives the triplicity `UNSTABLE`, equal to the scan. Seven refusals, six distinct messages (the `AnnualBase` object shares the malformed-identity message, s11.6 item 2): a hand-built base: an identity with no stored record (L-d); a relabelled coherent base (L-e); a tampered stored base; a superseded base; a malformed identity; a wrong store; an AnnualBase object in place of an identity (hand-built) |
+| G6 | All 17 controls rejected by their named gates (19 runs with the sub-controls; table below) |
+| G7 | 65 files equal `b375376` by blob. Mutation audit: 40 of 40 killed, none equivalent. Regression and CI: s11.5 |
+
+**G6, each control and the gates that rejected it** (failure counts):
+
+| Control | Rejected by (failures) |
+|---|---|
+| NC1 hadda and decan values swapped (R1) | G1d (1), G3a (194) |
+| NC2 Mercury's Virgo hadda at 6 (R2) | G1d (1), G3a (5) |
+| NC3 note 35's ninth-part (R6) | G3a (7) |
+| NC4a fourfold values in place of the twofold | G1d (1), G3a (128) |
+| NC4b fivefold values in place of the twofold | G1d (1), G3a (155) |
+| NC5 Mercury moved into the Sun's group | G1d (20), G3a (101) |
+| NC6 the exaltation arc not folded at 180 | G3a (109) |
+| NC7a a divisor of 5 | G1d (1), G3a (194) |
+| NC7b exaltation omitted | G3a (187) |
+| NC8 the Parashari drekkana in place of the Tajika decans | G2 (55), G3a (107) |
+| NC9 20 whenever domicile and exaltation are both the planet's own | G3a (45) |
+| NC10 a T2-style triplicity | G1d (1), G4c (16) |
+| NC11 T1 with day and night exchanged | G1d (1), G4c (16) |
+| NC12 each sign given the next sign's hadda row | G1d (1), G3a (152) |
+| NC13 stability from the recorded point only (no enclosure) | G5c (11) |
+| NC14 sub-sign surfaces ignored (STABLE whenever the sign is) | G5c (4) |
+| NC15 the base's failed rate proof ignored | G5c (4) |
+| NC16 interval values judged at the interval ends only | G4b (50) |
+| NC17 a hand-built or relabelled annual base accepted | G5d (3) |
+
+#### 11.4 Mutation audit (s10.10)
+
+The runner substitutes each of the 40 named mutants into a copy of the module. It runs the certifier's G1(d) to G5(d) checks
+against that copy in-process, and pytest on the test file in a scratch work tree, restoring the file verified by hash. The
+unmutated module passes both first (pytest 240 passed in 9.63s; every check empty). **40 of 40 were killed; none survived, so no equivalence proof is
+needed.** Results: `reports/tajika_dignity_v1/mutations.json` (module SHA-256 `42a63c333b138e27441272a3c3c8ba45e49e4eb22e952d8e21ee3cf2846e1a93`, runner `a33514049aac6353121db23f053f517ba01be19d5e2e9b3efb99162b75588b70`).
+
+| Mutant | Killed by the checks | pytest |
+|---|---|---|
+| M01 an Aries hadda ruler swapped | G1d, G3a, G3b, G3c, G4a, G5b | killed |
+| M02 Mercury's Virgo extent 7 -> 6 | G1d, G3a, G4a | killed |
+| M03 Leo's decans as the drekkana | G1d, G2, G3a, G3b, G3c, G4a, G4b, G5b | killed |
+| M04 Virgo's ninth-part starting at Virgo | G1d, G3a, G3b, G3c, G4a, G4b, G5b, G5c | killed |
+| M05 the ninth-part index rounded | G3a, G3b, G3c, G4a, G4b, G5b, G5c | killed |
+| M06 Mercury in the luminaries' group | G1d, G3a, G3b, G3c, G4a, G4b, G5b, G5c | killed |
+| M07 own read as friend | G1d, G3a, G3b, G3c, G4a, G4b, G5b, G5c | killed |
+| M08 hadda and decan values swapped | G1d, G3a, G3b, G3c, G4a, G4b, G5b, G5c | killed |
+| M09 the enemy value 1/4 -> 1/8 | G1d, G3a, G4a, G4b, G5b, G5c | killed |
+| M10 divisor 5 | G1d, G3a, G3b, G3c, G4a, G4b, G5b, G5c | killed |
+| M11 exaltation divisor 10 | G1d, G3a, G3b, G3c, G4a, G4b, G5b, G5c | killed |
+| M12 the arc not folded | G3a, G3b, G3c, G4a, G4b, G5b, G5c | killed |
+| M13 the fall equal to the exaltation | G3a, G3b, G3c, G4a, G4b, G5b, G5c | killed |
+| M14 exaltation omitted | G3a, G4a | killed |
+| M15 <= at hadda boundaries | G3a, G3b, G4a | killed |
+| M16 a decan boundary owned by the earlier decan | G3a, G4a | killed |
+| M17 the sign index rounded | G2, G3a, G3b, G3c, G4a, G4b, G5b, G5c | killed |
+| M18 360 accepted, unreduced | none (pytest only) | killed |
+| M19 NaN and infinity accepted | none (pytest only) | killed |
+| M20 a bool accepted | none (pytest only) | killed |
+| M21 Rahu accepted | none (pytest only) | killed |
+| M22 T1's day and night swapped | G4c, G5b, G5c | killed |
+| M23 T2-style T1 | G4c, G5b, G5c | killed |
+| M24 supremum ignoring left limits | G3b | killed |
+| M25 attained always true | G3b | killed |
+| M26 intervals by their ends | G3c, G4b, G5b, G5c | killed |
+| M27 intervals ignoring interior (decan and ninth-part) breakpoints | G3b, G3c, G4b, G5b, G5c | killed |
+| M28 no wrap past 360 | none (pytest only) | killed |
+| M29 the enclosure without its rate term | G5b, G5c | passed |
+| M30 ETA dropped | G5c | passed |
+| M31 the base's failure ignored | G5c | passed |
+| M32 the speed check removed | G5c | killed |
+| M33 t* outside the interval not checked | G5c | passed |
+| M34 STABLE with nothing attained | G5b, G5c | passed |
+| M35 domicile from the recorded point only | G5b | passed |
+| M36 the triplicity's possible set taken from the cells only | G5c | passed |
+| M37 a superseded base not refused | G5d | killed |
+| M38 the identity omitting the base | G5a | killed |
+| M39 a non-canonical payload | G5a | passed |
+| M40 strength from the recorded point only | G5b, G5c | passed |
+
+#### 11.5 Regression, drift and CI
+
+| Check | Where | Result |
+|---|---|---|
+| Full pytest | Windows, the tree of `4c2a4bb` | 3307 passed, 0 failed, 0 skipped |
+| Every certifier | Linux, a native clone at `4c2a4bb` | All 28 PASS (base 10 including `certify_tajika_dignity`, oracle 18); tier-0 pytest 5 passed |
+| Evidence | `c9c1e5a` | Beyond the volatile fields, two understood changes, both from P2's new files: `modules_scanned` 250 -> 253 (the module, its certifier and its validator; 0 findings), and P1's R8 import list 19 -> 22 (the module's imports, within `ADR-0150` s3.1's rule; R8 passes) |
+| Artifact drift | `check_artifact_drift.py` | PASS: 88 files identical outside the volatile fields |
+| Governance and coverage gates | `check_adr_numbering`, `check_retired_identifiers`, `check_identifier_families`, `check_capability_state`, `check_scope_coverage` (28 artifacts, 525 members), `check_reachability` | All PASS |
+| CI | GitHub Actions on PR #80 | Given in the CEO checkpoint by run ID: this record precedes the push |
+
+The unmutated module passes the certifier's checks and pytest in the mutation runner, and the Windows certifier run passes, with
+the same G1 to G7 results as the Linux run.
+
+#### 11.6 Self-audit: where the implementation reads the frozen text, stated
+
+Each item is a reading of s10, made in the open; none narrows a gate.
+
+1. **G5(c) gained three constructed inputs beyond s10.8's three.** c4 (the return outside its interval), c5 (Saturn within `ETA`
+   of a ninth-part surface, with a degenerate return interval) and c6 (the triplicity over two cells, with two combinations
+   unattained). Each is a coherent forged base: P1's loader checks integrity and lineage, not recomputation, which is P1's
+   disclosed non-claim. They exist because M30, M33 and M36 would otherwise have no input that exercises them. They are additive.
+2. **G5(d) "hand-built" is read as `DP-045` s11.4 L-d:** an identity with no stored record behind it ("no such base record").
+   An `AnnualBase` object passed in place of an identity is also refused, with P1's malformed-identity message. Those two share a
+   message, which is disclosed here; the other five refusals each have their own.
+3. **NC4 and NC7 were run as sub-controls.** NC4a (fourfold) and NC4b (fivefold) are each rejected by G1(d) and G3a. NC7a (divisor
+   5) is rejected by G1(d) and G3a. NC7b (exaltation omitted) is a code change no table shows, so only G3a rejects it. s10.10 lists
+   G1(d) and G3a for NC7 as a whole.
+4. **The validator's ninth-parts** follow s10.9's element rule, read from Claude's T5 start-sign table, and it asserts that this
+   equals the continuous count of 3;20 parts from Aries.
+5. **G3c's engine check:** the supremum over each sign is `interval_dignity` over the closed sign, checked to exceed the value at
+   the next cusp, so the closed end cannot decide it.
+6. **G7's pins** cover every file in `engine/astronomy/` at `b375376`, not only the seven P1 lists, and every file of
+   `engine/evidence/` and `engine/convergence/`. The blobs are hardcoded, listed from `b375376`, because CI checks out shallow.
+   A file added or removed fails too. **The pins compare raw bytes.** The first draft normalized line endings and failed on
+   `engine/varshaphal/record.py`, which is committed with CRLF at `b375376`. Normalizing would hide a line-ending change, so the
+   comparison is now of the bytes as committed. `core.autocrlf` is false locally and on CI.
+7. **Mutant names read as implemented:** M09 lowers the domicile's enemy value only; M27 drops the decan and ninth-part
+   breakpoints; M34 reports `STABLE` with one possible value and nothing attained; M35 takes the domicile from the recorded sign.
+   The exact substitutions are in `mutations.py`.
+8. **G1(d) reads `F4_GROUPS` directly, not only through `relation`.** C3's S10 static reading showed that G1 declared
+   `F4_GROUPS` but reached it only through `relation`. G1(d) now also checks that the table partitions the seven planets and gives
+   each planet exactly `freeze.json`'s friends. A probe with Mars moved to the other group gives 20 G1(d) failures, while the real
+   module gives none. This strengthens the check: nothing is removed. The mutation audit was rerun on the final certifier
+   (run 3); runs 1 and 2, on earlier drafts, also killed all 40.
+9. **The module uses `getattr`** (once, over its own dataclass fields, to serialize the component payload). C4 therefore lists it among the modules with
+   dynamic dispatch, as it lists `engine.knowledge.registry`. C4: 393 in use and covered (was 388), 150 not in use (was 148),
+   0 violations. `record.superseded` gains its first caller, `issue_component`.
+10. **Five mutants are killed by pytest alone, not by the certifier's checks:** M18 (360 accepted), M19 (NaN and infinity
+   accepted), M20 (a bool accepted), M21 (Rahu accepted) and M28 (no wrap past 360). The first four guard input validation,
+   which the holdout's valid inputs never reach. M28 needs an interval that crosses 360, which no holdout interval does. Each
+   is killed by a named test in `engine/tests/test_tajika_dignity.py`. Of the other 35, 26 are killed by both routes and 9 by the
+   checks alone.
+11. **Two Stage C containment tests pin exact site inventories, and the module adds to both; each inventory is extended
+    narrowly, with its own argument.** `test_stage_c_containment_evidence.py` (ADR-0109 s2) proves that the five knowledge
+    methods C4 places `NOT_IN_USE` cannot be reached dynamically:
+    - The `getattr` inventory gains `getattr(value, field.name)`. The test now also asserts that its names come only from
+      `dataclasses.fields`, which names fields and never methods, and that the module imports nothing from `engine.knowledge`.
+      Three negative controls are each rejected: a planted third site, the new site retargeted to `'get'`, and the module
+      importing `engine.knowledge`.
+    - The `.get` inventory gains two dict receivers, `dict(base.at_recorded_birth)` and `recorded`. The test asserts that
+      `recorded` is assigned only from `dict(...)`.
+
+    Any other new site still fails both tests. The engine was not changed to avoid them: it has been fixed since `8e3b72a`,
+    before the holdout.
+12. **The certifier's checks name the module directly (`td.*`).** The controls and mutants rebind that name for the call, so one
+   code path serves the gates, the controls and the mutants, and C3's static reading sees each declared member.
+13. **What is not claimed:** the non-claims of s10.11 stand. F4 stays low-confidence (D9). G3b is exposed consistency evidence.
+   `UNKNOWN` is not `UNSTABLE`. The component record is not persisted. Synthetic only.
+
+#### 11.7 What this record does not do
+
+It does not claim a P2 certification PASS, merge anything, start P3 to P6, use real data, make a genuine claim, predict, compute
+confidence, change the roadmap, delete scratch material or start a Codex task. ENGINE_STATUS 3.7.0's listing takes effect only
+on the CEO's checkpoint, the owner's ratification and the merge.
+
 ---
 
 ## ADR-0152 - Forensic remediation bundle (F11, D1 to D7) ratified: Tier-0 fractional-second carry, KP full-profile judgment guard and sign-boundary proximity, transit `entered_division`, TRIKALAM local-day contract, H2 pre-selection exposure, DP-040 1-B/2-A/3-A, exact crossing roots and enumerated re-pins (owner decision)

@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | **FROZEN** (`ADR-0151` s10). Both transcriptions agree in all 815 structured cells; O1 is owner-ratified (s9) and O2 and O3 CEO-approved (PR #80 comment `7456364206`). Both sealed files and the CEO's transcription are published unchanged in `reports/tajika_dignity_v1/witness/`, with their hashes and attribution. |
-| Version | 0.4.0 |
+| Version | 0.5.0 |
 | Owner | Project Owner (`ADR-0051` D4); second transcriber: ChatGPT as CEO (`ADR-0151` s1) |
-| Last updated | 2026-12-06 (`ADR-0151` s10: the design freeze; the witness files published after the rights check) |
+| Last updated | 2026-12-06 (`ADR-0151` s11: the implementation reads these tables; G1 checks them cell by cell) |
 | Review cadence | On the second transcription's arrival, at the reveal and reconciliation, and at the design freeze |
 
 # TAJIKA_DIGNITY_V1: source locators and second-transcription worksheet (P2)
@@ -121,6 +121,13 @@ material. Both are published unchanged with the CEO's transcription, in `reports
 The resolved tables, the witness's own discrepancies and the frozen G3 answers are in `freeze.json`, from `derive_freeze.py`.
 s8's statement that Mars has the highest supremum after Mercury is corrected in s10.2: it is Venus, 413/24.
 
+## 8b. Implementation record
+
+Recorded in `ADR-0151` s11 (2026-12-06). `engine/varshaphal/tajika_dignity.py` carries the resolved tables of
+`freeze.json` as constants. G1 reruns `reconcile.py` and `derive_freeze.py`, hash-checked, and compares the engine's tables
+with `freeze.json` cell by cell; one perturbed cell of each table is rejected. The witness files are unchanged. This
+worksheet's content is unchanged: the tables, the witness and the reconciliation stand as frozen.
+
 ## 9. Change history
 
 | Version | Date | Change |
@@ -129,3 +136,4 @@ s8's statement that Mars has the highest supremum after Mercury is corrected in 
 | 0.2.0 | 2026-12-05 | `ADR-0151` s7: the rights clarification; W1's public locators; the second transcription waits on page access. |
 | 0.3.0 | 2026-12-05 | `ADR-0151` s8: second transcription received from the owner's library copy (the page-access wait is closed); s7 and s8 filled; reconciliation recorded. |
 | 0.4.0 | 2026-12-06 | `ADR-0151` s10: frozen. The witness files published unchanged after the rights check; the freeze record (s8a). |
+| 0.5.0 | 2026-12-06 | `ADR-0151` s11: the implementation record (s8b). No table, witness or reconciliation changed. |

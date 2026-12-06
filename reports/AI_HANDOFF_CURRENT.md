@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | INDEX ONLY - navigation aid, not evidence. See "What this file is" below. |
-| Version | 10.12.0 |
+| Version | 10.13.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-06 (`ADR-0151` s10: P2 design frozen; witness files published; implementation follows.) |
+| Last updated | 2026-12-06 (`ADR-0151` s11: P2 implemented and certified by the builder's run; the consolidated CEO checkpoint.) |
 | Review cadence | Regenerate at the start of a session if stale; not load-bearing if it isn't. |
 
 # AI handoff: current state index
@@ -69,6 +69,35 @@ python scripts/check_adr_numbering.py             # highest issued ADR number
 - `CLAUDE.md` and `.claude/rules/*.md` - operating rules for an AI collaborator in this repository.
 
 ## Task handoff log (Claude -> ChatGPT, most recent first)
+
+### 2026-12-06 - `ADR-0151` s11: P2 implemented, validated, certified by the builder's run and self-audited (consolidated CEO checkpoint)
+
+- **Built:**
+  - `engine/varshaphal/tajika_dignity.py`, with 240 tests;
+  - `validate_tajika_dignity_holdout.py`, which imports nothing from `engine` for its references;
+  - `scripts/certify_tajika_dignity.py`;
+  - the 40-mutant runner and its results;
+  - the registrations;
+  - ENGINE_STATUS 3.7.0.
+- **Holdout order:**
+  - The design was frozen at `eb03f97`, whose SHA is the seed.
+  - The module, tests and validator were committed at `8e3b72a` before the holdout was drawn.
+  - The first exposure passed: 240 points, 60 intervals, 24 births. The engine is unchanged since.
+- **Gates (the builder's run; the verdict is the CEO's):**
+  - G1: 815 of 815, all perturbations caught.
+  - G2: 27 cells differ, 9 agree.
+  - G3a: 194 cases; 82 of 84 states reachable, 2 structurally impossible.
+  - G3b: seven suprema.
+  - G3c: recorded.
+  - G4: 240, 60 and 24.
+  - G5: 673 `STABLE`, 9 `UNSTABLE`, 14 `UNKNOWN`; c1 to c6; seven refusals.
+  - G6: 19 control runs, each rejected by its named gates.
+  - G7: 65 files equal `b375376`; 40 of 40 mutants killed.
+- **Self-audit (s11.6):** the G7 raw-bytes pins (`record.py` is CRLF); G1(d) reading `F4_GROUPS` directly (C3 S10); two Stage C
+  containment inventories extended narrowly, with negative controls; five mutants killed by pytest alone; the module's one
+  `getattr` (C4).
+- **Not done:** no P2 certification PASS is claimed. No merge, no P3 to P6, no real data, prediction or confidence, no roadmap
+  change, no scratch deletion, no Codex task.
 
 ### 2026-12-06 - `ADR-0151` s10: P2 design frozen (CEO O2 and O3 approved, comment `7456364206`); witness files published
 
