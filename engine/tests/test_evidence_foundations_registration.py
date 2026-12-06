@@ -90,8 +90,8 @@ def test_c2_rejects_classifying_it_as_astrological_calculation():
 
 def test_c2_rejects_classifying_it_as_certified_support():
     text = _status_text()
-    planted = text.replace('"certified_support_not_declared": ["PARASHARI_HOUSE_LORD_V1", "SOLAR_RETURN_V1", "SUPPORT_PATHS_V1", "VARSHA_RECORD_V1"]',
-                           f'"certified_support_not_declared": ["PARASHARI_HOUSE_LORD_V1", "SOLAR_RETURN_V1", "SUPPORT_PATHS_V1", "VARSHA_RECORD_V1", "{ARTIFACT}"]', 1)
+    planted = text.replace('"certified_support_not_declared": ["PARASHARI_HOUSE_LORD_V1", "SOLAR_RETURN_V1", "SUPPORT_PATHS_V1", "TAJIKA_DIGNITY_V1", "VARSHA_RECORD_V1"]',
+                           f'"certified_support_not_declared": ["PARASHARI_HOUSE_LORD_V1", "SOLAR_RETURN_V1", "SUPPORT_PATHS_V1", "TAJIKA_DIGNITY_V1", "VARSHA_RECORD_V1", "{ARTIFACT}"]', 1)
     assert planted != text
     errors = c2.check(planted)
     _expect(errors, "F18")

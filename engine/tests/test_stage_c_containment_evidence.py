@@ -111,12 +111,27 @@ def test_no_dynamic_route_names_these_classes_or_modules():
 
 
 def test_the_engine_getattr_dispatch_targets_only_the_repository():
-    """The one dynamic dispatch in engine production code cannot reach the five."""
+    """The engine's dynamic dispatch in production code cannot reach the five.
 
-    sites = [ast.unparse(node.args[0]) for relative, tree in _outside().items() if relative.startswith("engine/")
+    Two sites, each pinned exactly; any other site fails. The second (ADR-0151 s11) reads a dataclass's own fields to serialize
+    the Tajika component payload: its attribute name comes only from `dataclasses.fields`, which never names a method, and its
+    module imports nothing from `engine.knowledge`, so it cannot hold one of the five (IMPORTERS pins who can).
+    """
+
+    sites = [(relative, ast.unparse(node)) for relative, tree in _outside().items() if relative.startswith("engine/")
              for node in ast.walk(tree)
              if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == "getattr"]
-    assert sites == ["KnowledgeRepository"]
+    assert sorted(sites) == [("engine/knowledge/registry.py", "getattr(KnowledgeRepository, name)"),
+                             ("engine/varshaphal/tajika_dignity.py", "getattr(value, field.name)")]
+    tree = _outside()["engine/varshaphal/tajika_dignity.py"]
+    comprehension = next(node for node in ast.walk(tree) if isinstance(node, ast.DictComp)
+                         and "getattr(value, field.name)" in ast.unparse(node))
+    assert [ast.unparse(generator.iter) for generator in comprehension.generators] == ["fields(value)"]
+    assert any(isinstance(node, ast.ImportFrom) and node.module == "dataclasses" and "fields" in [a.name for a in node.names]
+               for node in tree.body)
+    imported = {node.module for node in ast.walk(tree) if isinstance(node, ast.ImportFrom)} | \
+               {alias.name for node in ast.walk(tree) if isinstance(node, ast.Import) for alias in node.names}
+    assert not any(name.startswith("engine.knowledge") for name in imported)
 
 
 # ------------------------------------------------------------------ receivers, method by method
@@ -157,7 +172,14 @@ def test_every_get_site_in_engine_production_code_is_named():
                      ("engine/dasha/vimshottari.py", "_SCHOOL_BY_PROFILE"),
                      ("engine/knowledge/resolver.py", "KnowledgeRegistry"),
                      ("engine/kp/significators.py", "SPECIAL_ASPECTS"),
-                     ("engine/main.py", "app")}
+                     ("engine/main.py", "app"),
+                     # ADR-0151 s11: two dicts built by `dict(...)` from the base record's recorded-birth pairs.
+                     ("engine/varshaphal/tajika_dignity.py", "dict(base.at_recorded_birth)"),
+                     ("engine/varshaphal/tajika_dignity.py", "recorded")}
+    tree = _outside()["engine/varshaphal/tajika_dignity.py"]
+    assigned = [ast.unparse(node.value) for node in ast.walk(tree) if isinstance(node, ast.Assign)
+                and ast.unparse(node.targets[0]) == "recorded"]
+    assert assigned == ["dict(base.at_recorded_birth)"]
 
 
 # ------------------------------------------------------------------ controls on a copy of the real tree

@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | INDEX ONLY - navigation aid, not evidence. See "What this file is" below. |
-| Version | 10.9.0 |
+| Version | 10.13.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-06 (`ADR-0152` s5: CEO PASS and owner ratification; the normal two-parent merge of PR #81 authorized; merge checkpoint on PR #81.) |
+| Last updated | 2026-12-06 (`ADR-0151` s11: P2 implemented and certified by the builder's run; the consolidated CEO checkpoint.) |
 | Review cadence | Regenerate at the start of a session if stale; not load-bearing if it isn't. |
 
 # AI handoff: current state index
@@ -69,6 +69,99 @@ python scripts/check_adr_numbering.py             # highest issued ADR number
 - `CLAUDE.md` and `.claude/rules/*.md` - operating rules for an AI collaborator in this repository.
 
 ## Task handoff log (Claude -> ChatGPT, most recent first)
+
+### 2026-12-06 - `ADR-0151` s11: P2 implemented, validated, certified by the builder's run and self-audited (consolidated CEO checkpoint)
+
+- **Built:**
+  - `engine/varshaphal/tajika_dignity.py`, with 240 tests;
+  - `validate_tajika_dignity_holdout.py`, which imports nothing from `engine` for its references;
+  - `scripts/certify_tajika_dignity.py`;
+  - the 40-mutant runner and its results;
+  - the registrations;
+  - ENGINE_STATUS 3.7.0.
+- **Holdout order:**
+  - The design was frozen at `eb03f97`, whose SHA is the seed.
+  - The module, tests and validator were committed at `8e3b72a` before the holdout was drawn.
+  - The first exposure passed: 240 points, 60 intervals, 24 births. The engine is unchanged since.
+- **Gates (the builder's run; the verdict is the CEO's):**
+  - G1: 815 of 815, all perturbations caught.
+  - G2: 27 cells differ, 9 agree.
+  - G3a: 194 cases; 82 of 84 states reachable, 2 structurally impossible.
+  - G3b: seven suprema.
+  - G3c: recorded.
+  - G4: 240, 60 and 24.
+  - G5: 673 `STABLE`, 9 `UNSTABLE`, 14 `UNKNOWN`; c1 to c6; seven refusals.
+  - G6: 19 control runs, each rejected by its named gates.
+  - G7: 65 files equal `b375376`; 40 of 40 mutants killed.
+- **Self-audit (s11.6):** the G7 raw-bytes pins (`record.py` is CRLF); G1(d) reading `F4_GROUPS` directly (C3 S10); two Stage C
+  containment inventories extended narrowly, with negative controls; five mutants killed by pytest alone; the module's one
+  `getattr` (C4).
+- **Not done:** no P2 certification PASS is claimed. No merge, no P3 to P6, no real data, prediction or confidence, no roadmap
+  change, no scratch deletion, no Codex task.
+
+### 2026-12-06 - `ADR-0151` s10: P2 design frozen (CEO O2 and O3 approved, comment `7456364206`); witness files published
+
+- **CEO disposition:** O2 and O3 approved and recorded verbatim (ASCII) in s10.1. The integration is accepted.
+- **The s8 correction (s10.2):** Venus's supremum, 413/24 = 17;12;30 at Taurus 0, is the highest after Mercury's, not Mars's.
+  - The probe's own output was right; Claude's summary misread it.
+  - All seven suprema equal the CEO's independent enumeration.
+  - Mars's and Jupiter's suprema are limits from the left, not attained.
+- **Witness evidence:** both sealed files passed s7's rights check and are published unchanged with the CEO's transcription in
+  `reports/tajika_dignity_v1/witness/`, with `ATTRIBUTION.md`. The three hashes equal s3 and s8.
+- **G1, reproducible:** s8's `reconcile.py`, byte-identical, gives 815 of 815 and 0 raw disagreements. `derive_freeze.py` gives
+  `freeze.json`: the resolved tables, the raw discrepancies with their resolutions, 194 G3a answers, the G3b and G3c suprema, 27 and
+  9 G2 cells, and the reachability matrix (Sun and Moon own hadda structurally impossible).
+- **Frozen before code (s10.4 to s10.10):**
+  - the tables and conventions;
+  - the module and API;
+  - the component record, decision surfaces and the enclosure-or-`UNKNOWN` stability;
+  - G1 to G7;
+  - the holdout rules (seed: this commit's SHA);
+  - 17 negative controls and 40 named mutants.
+- **Not done:** P2 code, certification, any merge, P3 to P6, real data, genuine claims, prediction, confidence, roadmap change, scratch
+  deletion, Codex task.
+
+### 2026-12-06 - `ADR-0151` s9: O1 ratified as recorded in s7 (owner decision); P2 integration recorded
+
+- **Decision:** the owner's instruction of 2026-12-06, transcribed verbatim in `ADR-0151` s9.
+  - **O1 = (a):** s7's narrow clarification of `DP-045` s2.1 is ratified as recorded. Structured W1 rule values may enter Git under
+    CC BY 4.0; prose, scans, page images and W2 to W5 material stay barred.
+  - **Integration:** P2 is integrated with `main` at `b375376` (merge `f752814`, the entry below), and the canonical records are
+    reconciled.
+- **Sealed evidence:** unchanged and outside Git until the freeze. Both files are committed unchanged at the freeze, after a check
+  against s7's rule. O4 is unchanged.
+- **Next:** the CEO's O2 (the G3 replacement) and O3 (R1 to R10). After both are resolved, Claude proceeds under `ADR-0151` s1: the
+  freeze (s10, since s9 is this record), implementation, certification, self-audit and one consolidated CEO checkpoint.
+- **Not authorized:** any merge (P2's included) and any additional milestone. s1's restrictions stand.
+- **Not done:** freeze, P2 code, publication of the sealed files, P3 to P6, real data, genuine claims, prediction, confidence, roadmap
+  change, scratch deletion, Codex task.
+
+### 2026-12-06 - P2 integrated with `main` at `b375376` (owner authorization); canonical records reconciled across both lineages
+
+- **Authority:** the owner's instruction of 2026-12-06, recorded in `ADR-0151` s9 (the records commit after this merge):
+  - integrate P2 with the repaired `main` at `b375376`;
+  - reconcile the canonical records;
+  - ratify O1 as recorded in `ADR-0151` s7;
+  - preserve the sealed evidence.
+
+  No merge and no additional milestone are authorized.
+- **Merge:** a normal two-parent merge of `origin/main` (`b37537637119400529d9806efd5b812c2e44a5b3`) into `tajika-dignity-v1`
+  (`7607e3f`). No rebase and no force-push.
+  - `docs/DECISION_LOG.md` merged automatically; `ADR-0151` precedes `ADR-0152` in identifier order.
+  - Three records conflicted and were reconciled by hand: `docs/ACE_EXECUTION_STATE.md` 8.10.0, `docs/ENGINE_STATUS.md` 3.6.4 and this
+    file 10.10.0.
+  - Every other file equals one parent: P2's worksheet and form equal `7607e3f`; all code, tests, scripts, certification artifacts and
+    other records equal `b375376`.
+- **Version collisions, kept as written:** both lineages issued state 8.7.0 to 8.9.0, handoff 10.7.0 to 10.9.0 and ENGINE_STATUS 3.6.2.
+  Every history row and log entry from both is kept unchanged, and this integration takes the next free versions.
+- **Reconciled:**
+  - the fields that named `main` as `dea7ea5` now name `b375376` (PR #81 merge, post-merge CI `47623236409`, 4/4);
+  - ENGINE_STATUS s2's "effective on the remediation merge" now reads in force on `main`.
+
+  The text of `ADR-0151` and `ADR-0152` is unchanged.
+- **Sealed evidence:** both hashes rechecked and unchanged (`52aaae03...76f2`, `c57e2bf6...9e62`). The files stay outside Git.
+- **Not done:** freeze, P2 code, publication of the sealed files, any merge, P3 to P6, real data, genuine claims, prediction,
+  confidence, roadmap change, scratch deletion, Codex task.
 
 ### 2026-12-06 - `ADR-0152` s5: CEO PASS and owner ratification; normal two-parent merge of PR #81 authorized
 
@@ -144,6 +237,60 @@ python scripts/check_adr_numbering.py             # highest issued ADR number
 - **Records:** `docs/ACE_EXECUTION_STATE.md` 8.7.0 (stale `main` and PR #79 fields reconciled), `docs/ENGINE_STATUS.md` 3.6.2, `docs/KP_CHAIN_SPEC.md` 1.1.0, `docs/PROJECT_BACKLOG.md` (M-11 resolved).
 - **Not done:** no merge, force-push, scratch deletion, real data, protected-holdout exposure, prediction or confidence, Codex task or P2 work; O1 to O3 pending. **No certification PASS is claimed.**
 - **Next:** the CEO's PASS, HOLD or FAIL on the consolidated checkpoint; any merge is the owner's.
+
+### 2026-12-05 - P2 reconciled; pre-freeze checkpoint (`ADR-0151` s8; CEO comment `7436049343`)
+
+- **Inputs:**
+  - the CEO's second transcription, comment `7435933060` (JSON block SHA-256 `07e7bed5...3657`);
+  - Claude's sealed transcription and notes, rechecked equal to `ADR-0151` s3 and kept unchanged and outside Git.
+- **Reconciliation:**
+  - 815 of 815 structured cells agree, after normalizing representation only;
+  - the comparator caught all 9 planted single-cell perturbations;
+  - the descriptive fields are consistent;
+  - 453 of the cells were never stated in `DP-045`.
+- **Source discrepancies, with proposed resolutions:** R1 to R10. R1 (twofold table labels: follow the verses), R2 (Mercury's Virgo hadda: 7) and R6 (note 35's ninth-part range: follow the rule) change values.
+- **G3:** cannot be met as worded. Under the twofold scheme with F4, the Sun's supremum is 13;20;42 in Aries and 12;34;10 in Leo. Proposed replacement:
+  - G3a, known answers, exact;
+  - G3b, W1's printed bounds: Mercury at most 18, every planet below 20. Already evaluated: Mercury 17;45;50, so this is disclosed as a consistency check, not a blind test;
+  - G3c, the equality reading recorded as not satisfiable;
+  - 9 negative controls.
+- **Decisions needed:**
+  - O1, owner: ratify `ADR-0151` s7 (recommended), or a narrower option under which G1 cannot be rerun by CI;
+  - O2, CEO: G3;
+  - O3, CEO: R1 to R10;
+  - O4, CEO: optionally, inspect the sealed files on request.
+- **Not done:** freeze, code, publication of the sealed files, P3 to P6, merge, real data, genuine claims, prediction, confidence, roadmap change, scratch deletion. No Codex task.
+
+### 2026-12-05 - P2: the CEO's interim decision recorded (`ADR-0151` s7)
+
+- **Recorded:** the CEO's decision, relayed by the owner and not posted on PR #80:
+  - the merge verification and the blind protocol are accepted;
+  - the narrow clarification of `DP-045` s2.1: structured W1 rule values may enter Git with CC BY 4.0 attribution; no reproduced prose, scans or W2 to W5 material. `DP-045` itself is not edited;
+  - a material change to G3's criterion needs the CEO's approval before the freeze and before any code.
+- **For the CEO's page access:** W1 is open access. DOI `10.1163/9789004433717`; OAPEN handle `20.500.12657/42540`; worksheet 0.2.0 s2. Claude gives no copy (`ADR-0143`). Record the copy's SHA-256 on the form.
+- **Unchanged:**
+  - both sealed files (hashes in `ADR-0151` s3);
+  - no reveal, reconciliation, freeze or implementation;
+  - every scope restriction.
+- **Next:** the CEO posts the filled form on PR #80. Then Claude reveals and reconciles, and brings any material G3 change to the CEO before the freeze.
+
+### 2026-12-05 - PR #79 merged (`ADR-0150` s14); P2 `TAJIKA_DIGNITY_V1` authorized, blind transcription stage (`ADR-0151`)
+
+- **Merge, verified:**
+  - PR #79 was merged as a two-parent merge pinned to `f10ad7c`, after confirming the head, the base (`9ab7a52`) and CI `47495022724` (4/4) were unchanged;
+  - the merge commit is `dea7ea5`, its tree identical to the head's; the branch is kept;
+  - post-merge CI on `main`: `47498531627`, success on all four jobs;
+  - `VARSHA_RECORD_V1` is in force on `main` (`docs/ENGINE_STATUS.md` 3.6.2).
+- **P2 recorded (`ADR-0151`):** D9 = F4, with its low source-selection confidence kept; D19 = T1; the CEO is the second transcriber.
+- **Claude's first transcription is sealed outside Git.** Only these hashes are committed:
+  - the transcription, SHA-256 `52aaae0300521a6a4d923afd3f6a0d7cf5f2ef86ed62894ab2ce2dc7863476f2`;
+  - the reading notes, `c57e2bf684af0ceb1f9dacf7e764809ccc95a8286cde637c661aef6bb2eb9e62`.
+- **CEO action:** fill `docs/TAJIKA_DIGNITY_V1_TRANSCRIPTION_FORM.json` from W1. The worksheet gives the locators and the rules (`docs/TAJIKA_DIGNITY_V1_TRANSCRIPTION_WORKSHEET.md`). Post it on the P2 pull request, and do not consult `DP-045` s7 and s8 while transcribing.
+- **For the CEO's check:**
+  - the rights reading (`ADR-0151` s5): tabulated rule values from W1 (CC BY 4.0) enter the repository; source text does not;
+  - the disclosed independence limits (`ADR-0151` s4): cells already exposed in `DP-045`; one edition; the CEO in two roles.
+- **Then Claude:** reveal, reconcile cell by cell, settle G3's scheme, freeze, implement, certify, self-audit, and one consolidated checkpoint. **No P2 code exists, and none is written before the freeze.**
+- **Not done:** P3 to P6, the P2 merge, real data, genuine claims, prediction, confidence, roadmap change, scratch deletion. No Codex task.
 
 ### 2026-12-05 - P1 `VARSHA_RECORD_V1` ratified (`ADR-0150` s13); next-package proposal
 

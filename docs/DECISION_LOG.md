@@ -16328,6 +16328,912 @@ How the two came to be named:
 **Next:** no package is authorized here. Claude's assessment of the next work package is a proposal for the owner's decision. It is in
 `reports/AI_HANDOFF_CURRENT.md` (2026-12-05 entry).
 
+### 14. Addendum: the PR #79 merge verified (2026-12-05)
+
+- **Authorization.** The owner accepted the CEO's merge-readiness PASS at `f10ad7c260c0f3d8273289658764f9b34a276079` and authorized the merge
+  after verifying an unchanged head, base and successful CI. The owner text is verbatim in `ADR-0151`. Like s13, it was relayed by the
+  owner, and neither it nor the CEO's PASS is posted on PR #79.
+- **Conditions met before the merge:**
+  - the head was still `f10ad7c`;
+  - the base was still `main` `9ab7a52782d6599a4d845063aeb11af1d14d9295`;
+  - CI `47495022724` at `f10ad7c` was 4/4;
+  - GitHub reported the PR mergeable.
+- **The merge.** PR #79 was merged as a standard two-parent merge, pinned to that head (`--match-head-commit`), at 2026-12-05T08:19:55Z:
+  - merge commit `dea7ea53f265b44fe9cd89b564354526c7517a39`;
+  - parents `9ab7a52782d6599a4d845063aeb11af1d14d9295` (main) and `f10ad7c260c0f3d8273289658764f9b34a276079`.
+
+  There was no squash, rebase, force-push or branch deletion; `varshaphal-specification` is kept at `f10ad7c`. The merge tree
+  (`2013419c7d4794cbdd80b2656dbe08585747b51e`) is identical to the head's, so the records on `main` are those committed, and the certified
+  lineage of s9 to s12 is unchanged.
+- **Post-merge CI on `main`:** `47498531627`, a push run at `dea7ea5`: success on all four jobs (governance, oracle, no-oracle 3.11 and 3.12).
+- **Effect.**
+  - `VARSHA_RECORD_V1` is in force on `main` as ratified certified support (s13); `docs/ENGINE_STATUS.md` 3.6.2.
+  - s13's statement that the merge is not authorized, and `docs/ENGINE_STATUS.md` 3.6.1's, are history.
+  - Q8 s9's exit is still not met (s13).
+
+---
+
+## ADR-0151 - VARSHAPHAL P2 (TAJIKA_DIGNITY_V1) authorized; D9 F4 and D19 T1 ratified; the CEO named second transcriber (owner decision)
+
+- **Date:** 2026-12-05
+- **Status:** **ACCEPTED** for s1 (owner authorization, relayed by the owner and not posted on PR #79; the newest comment there is still
+  `7421546404`). s2 to s6 are Claude's protocol under that authority. **The P2 design is not yet frozen.** It is frozen in this entry
+  after the two transcriptions are reconciled, before any P2 code (s6).
+  - **Authorized (P2 only, under `DP-045` 1.1.0 and Q8 s9):**
+    - source locators and Claude's first transcription;
+    - the CEO's second transcription, and the reconciliation;
+    - settling G3's vimshopaka scheme;
+    - the design freeze, then implementation, certification and Claude's self-audit;
+    - one consolidated CEO checkpoint.
+  - **Not authorized:**
+    - P3 to P6 implementation, and the P2 merge;
+    - D7, D8, D10 to D15 and D20;
+    - real data, genuine claims, prediction and confidence computation;
+    - roadmap change and scratch deletion;
+    - any Codex task.
+- **Context:**
+  - PR #79 is merged and verified (`ADR-0150` s14).
+  - `DP-045` s12.1 sets P2's gates (G1 to G3) and the requirements for every capability; s12.2 requires two independent transcriptions.
+  - `DP-045` s13 puts D9 and D19 at P2's authorization, and the two transcriptions and G3's scheme at its pre-code freeze.
+- **Decision (owner text, verbatim):**
+
+> # OWNER AUTHORIZATION — PR #79 MERGE AND P2
+> I accept the CEO's merge-readiness PASS at `f10ad7c260c0f3d8273289658764f9b34a276079`.
+> Authorize merging PR #79 after verifying unchanged HEAD, base and successful CI. Preserve commit history and certified lineage. Verify the resulting main SHA and post-merge CI, and reconcile canonical records.
+> After successful merge verification, authorize P2 `TAJIKA_DIGNITY_V1` only, under DP-045 v1.1.0 and Q8 s9.
+> - D9: F4, constant Tajika friendship groups; preserve its low source-selection confidence.
+> - D19: T1, the explicit day/night triplicity table.
+> - Independent second transcription: ChatGPT as CEO, using original source witnesses independently of Claude's transcription, before the pre-code freeze.
+> Claude shall prepare the source locators and first transcription without exposing its results to the second transcription process. Reconcile both, settle the G3 viṃśopaka scheme, and freeze the design ADR, references, criteria and negative controls before code.
+> Continue through P2 implementation, certification and self-audit once the freeze requirements are met. Return one consolidated CEO checkpoint.
+> Follow ADR-0058/0143/0144/0145. No P3–P6 implementation, P2 merge, real data, genuine claims, prediction, confidence computation, roadmap change or scratch deletion. No Codex assignment.
+
+### 1. The decisions, as ratified
+
+| # | Decision |
+|---|---|
+| D9 | **F4**: the constant Tajika friendship groups (Tajikasara 73, W1 printed 185). **Source-selection confidence stays low.** W1 leaves the choice of friendship table to the practitioner's own tradition. F4 is chosen because it does not depend on the year's aspects (`DP-045` s8.3), not because a witness prefers it. Every P2 output that depends on friendship states this |
+| D19 | **T1**: the explicit day and night triplicity table (W1 printed 451 to 453; W5 printed 25) |
+| Second transcriber | **ChatGPT as CEO**, from the original witness, independently of Claude's transcription, before the pre-code freeze |
+
+### 2. The witness and the tables
+
+- **Witness:** W1 only: Balabhadra, *Hayanaratna*, edited and translated by Gansten (Brill, 2020), open access under CC BY 4.0.
+  - SHA-256 `d2c4eff162a9db71273e872e2e9dc7868095727d50679ea78b89e7f9367f4215`, rechecked 2026-12-05 and equal to `DP-045` s2.1.
+  - Printed page = PDF page - 15.
+  - W1 quotes the Tajika authorities verbatim, with verse numbers. W2 is not independent of it, and W5 is in copyright (`DP-045` s2.2).
+- **Tables (T1 to T9).** `docs/TAJIKA_DIGNITY_V1_TRANSCRIPTION_WORKSHEET.md` s3 gives the locators:
+  - domicile and exaltation;
+  - hadda and decans;
+  - ninth-parts;
+  - F4;
+  - every pancavargi strength table, verse and grading;
+  - T1;
+  - W1's stated strengths.
+
+  Where W1 gives a rule in more than one form (a verse in translation, an English table, a Sanskrit table), each form is transcribed
+  separately, as printed. Disagreements between the forms are findings.
+
+### 3. The blind protocol, and the sealed first transcription
+
+- **Claude's first transcription** was made before this entry and is held outside Git:
+  - file `transcription_claude.json`, 20,863 bytes, SHA-256 `52aaae0300521a6a4d923afd3f6a0d7cf5f2ef86ed62894ab2ce2dc7863476f2`;
+  - how it was made: the printed tables were parsed from W1's text layer table by table; the verses were read in translation by hand;
+    each verse form was then compared with the parsed tables by script.
+- **Claude's reading notes:** `notes_claude.md`, SHA-256 `c57e2bf684af0ceb1f9dacf7e764809ccc95a8286cde637c661aef6bb2eb9e62`.
+  - They record Claude's findings on the witness, including one on G3's wording.
+  - They are sealed with the transcription so that neither steers the second transcriber.
+- **The second transcription.** The CEO fills `docs/TAJIKA_DIGNITY_V1_TRANSCRIPTION_FORM.json` from W1. The form carries no values. The
+  CEO posts the filled form as a comment on the P2 pull request, with the hash or description of the copy used.
+- **Reveal.** After that comment, Claude commits both sealed files unchanged. Anyone can check them against the two hashes above.
+- **Reconciliation.**
+  - A script compares the two transcriptions cell by cell.
+  - Each difference is settled against the printed page, and the resolution and who confirmed it are recorded.
+  - Where W1's own forms disagree, the reading followed and its reason are recorded.
+  - The worksheet's s8 and this entry hold the record.
+
+### 4. Independence: the limits, disclosed
+
+- **Already exposed.** `DP-045`, committed before this entry and audited by the CEO, states Claude's earlier readings of some of these
+  cells (worksheet s6). Those cells are not blind for the CEO. The hadda table, W1's printed tables as printed, and the other schemes
+  and statements are not stated anywhere in the repository.
+- **One edition.** Two readers of one edition guard against misreading, not against an error in the edition itself.
+- **The CEO in two roles.** The second transcriber is also P2's auditor. The owner chose this; it is recorded, not resolved.
+
+### 5. Rights: a reading for the CEO's check
+
+There are three constraints:
+- `DP-045` s2.1 says that no transcription of any witness enters the repository;
+- s12.2 makes the transcription the gated artifact;
+- and the engine must hold the tables to compute anything.
+
+**Claude's reading:**
+- s2.1 bars reproducing source text: page images, scans and translated prose.
+- Tabulated rule values (signs, planets, degrees and points, with locators and short descriptions in ACE's words) are the
+  specification data. Every certified varga's dual-transcribed rule table already holds data of this kind.
+- W1 is CC BY 4.0 and is attributed. Nothing from W2 to W5 enters.
+- Claude's sealed file holds only such values and short descriptions.
+
+**If the CEO reads s2.1 more strictly,** the reveal commits nothing: the hashes stay the only record, both transcriptions stay on the pull
+request, and only the reconciled tables enter the repository.
+
+### 6. What follows, in order
+
+1. The CEO's second transcription (s3). **Nothing below starts before it is posted.**
+2. The reveal and the reconciliation (s3).
+3. **G3's vimshopaka scheme, settled from the reconciled reading** (`DP-045` s13). If G3's ratified wording in `DP-045` s12.1 cannot be
+   met as worded, the freeze says so, with the reason and the replacement criterion. Nothing is narrowed silently, and the CEO's
+   checkpoint examines that change.
+4. **The design freeze in this entry, before code:**
+   - the reconciled tables and references;
+   - G1 to G3 as measurable criteria, and the requirements of `DP-045` s12.1;
+   - the decision surfaces;
+   - the negative controls of `DP-045` s12.3 that bear on P2: the Parashari drekkana in place of the Tajika decans, and T2 in place of T1. To these, P2 adds the other friendship schemes in place of F4, and a substituted hadda table;
+   - the holdout seed, the independent validator's scope and the named mutation plan.
+5. Implementation, certification and Claude's self-audit.
+6. One consolidated CEO checkpoint.
+
+**Delegation screen (`ADR-0145`):**
+- Claude: the locators, the first transcription, the reconciliation, the design, the code and the certification.
+- The CEO: the second transcription, as the owner named.
+- No Codex task.
+
+### 7. CEO decision on the interim handoff: rights clarification, G3 approval, transcription pending (2026-12-05)
+
+**Status:** CEO decision, relayed by the owner. It was not posted on PR #80 when this was written; that PR had no comments, at head
+`bd99b8b0cd87b2aac02a6608fdd1897e6419f74c`.
+
+CEO text, verbatim:
+
+> P1 merge verified. P2 authorization and blind protocol accepted.
+>
+> ADR-0151 s5: structured W1 rule-value transcriptions may enter Git with CC BY 4.0 attribution; no reproduced prose, scans or W2–W5 material. Record the narrow clarification of DP-045 s2.1.
+>
+> CEO second transcription awaits original W1 page access. Preserve sealed files unchanged. No reveal, reconciliation, freeze or implementation yet.
+>
+> If G3 requires a material criterion change, obtain CEO approval before freeze and code.
+>
+> All existing scope restrictions remain.
+
+**Effect:**
+- **Accepted by the CEO:** the merge verification (`ADR-0150` s14), and s1 to s4 and s6 of this entry.
+- **The narrow clarification of `DP-045` s2.1.** It replaces s5's conditional alternative.
+  - **Allowed:** structured transcriptions of W1's rule values may enter the repository, with attribution under CC BY 4.0. That means
+    signs, planets, degrees, points and strength values, with locators and short descriptions in ACE's words.
+  - **Still barred:** reproduced prose (source text or translation), page images, scans, and any material from W2 to W5.
+  - **`DP-045` itself is not edited.** This entry records the clarification, and governs where the two differ.
+- **The second transcription is pending.** The CEO needs access to W1's original pages.
+  - W1 is open access, with public locators: DOI `10.1163/9789004433717` (Brill), and the OAPEN library record, handle
+    `20.500.12657/42540`. The Directory of Open Access Books also lists it.
+  - Claude gives no copy of the file, under `ADR-0143`.
+  - The worksheet's s2 records these locators. The copy used is identified on the form by its SHA-256, compared with s2's.
+- **Held until the second transcription is posted:** the reveal, the reconciliation, the freeze and any implementation. Both sealed files
+  stay unchanged; s3 holds their hashes.
+- **G3. This tightens s6 step 3.** If settling G3 requires a material change to its criterion in `DP-045` s12.1, Claude asks for the CEO's
+  approval before the freeze and before any code. The CEO's checkpoint after certification is not enough. The proposal will state:
+  - the reconciled reading;
+  - why the wording cannot be met as written;
+  - the replacement criterion.
+- **Scope unchanged.** Every restriction in s1's not-authorized list remains.
+
+**Delegation screen (`ADR-0145`):** recording is Claude's. The second transcription and the G3 approval are the CEO's. No Codex task.
+
+### 8. Reconciliation record and pre-freeze proposals (CEO instruction, PR #80 comment `7436049343`)
+
+**Status:** **PROPOSED.** The record is Claude's work. Every proposal here waits for the approvals listed below. Nothing is frozen, and
+no P2 code exists.
+
+**Instruction and inputs.** The CEO's instruction, in PR #80 comment `7436049343`, asks Claude to:
+- verify both sealed hashes;
+- reconcile the two transcriptions locally against W1, cell by cell;
+- record source discrepancies and independence limits;
+- keep the sealed witness transcriptions outside Git, pending the owner's explicit ratification of s7's clarification (forensic comments
+  `7436014031` and `7436020054`).
+
+The inputs:
+
+| Input | Identity |
+|---|---|
+| The CEO's second transcription | PR #80 comment `7435933060`. Its JSON block has SHA-256 `07e7bed50650a893ad64630fdef4a03f955a74c5051619c362a135c104b63657`. The CEO checked W1's hash independently and read printed 185 to 207 and 451 to 453; the comment states that no `DP-045` reread was made |
+| Claude's sealed first transcription | Rechecked: SHA-256 `52aaae03...76f2`, equal to s3. Last modified 2026-12-05 08:27 UTC, before PR #80 existed and before the CEO's transcription (09:47 UTC). Kept unchanged and read-only; the comparison used a copy |
+| Claude's sealed reading notes | Rechecked: SHA-256 `c57e2bf6...2eb9e62`, equal to s3. Last modified 08:28 UTC |
+| Comparison script, outside Git | `reconcile.py`, SHA-256 `88ffe346946e5c1c59630af5fb8f6b1c40373a85b1372702b02ada4fd5c04ebf`. It normalizes representation only (number or string, `7 30` or `7;30`, diacritics and case in printed labels) and corrects no value |
+
+**Result: 815 structured cells compared, 815 agree, 0 differ.** The cells cover:
+- domicile (verse and table) and exaltation (verse and table);
+- haddas in three forms (12 signs x 5 rulers and extents each);
+- decans in three forms, with the two decan rules;
+- the ninth-part starting signs;
+- F4 (verse with Rahu, and the table);
+- the four printed strength tables, with their labels as printed;
+- the full values, and the twofold verse values;
+- T1 (both tables), and both triplicity verses.
+
+**The script can fail.** Nine single-cell perturbations of the CEO's file were each detected:
+- a hadda ruler swapped;
+- Mercury's Virgo hadda set to 6;
+- the Parashari drekkana in Aries;
+- Rahu dropped;
+- the 1;45 cell "corrected" to 1;52;
+- the twofold row label "corrected";
+- a T2-style ruler for Sagittarius;
+- a wrong ninth-part start;
+- a wrong exaltation degree.
+
+**Descriptive fields, compared by reading.** Each is consistent between the two transcriptions:
+- the fall rule;
+- the name of the fifth dignity;
+- the musallaha rulers;
+- the "others are enemies" rule, and the choice of table;
+- ST 1.40, the Tajikatilaka fractions and the Paddhatibhusana fractions;
+- both exaltation rules;
+- the divisor;
+- all four gradings;
+- W1's stated strengths.
+
+The CEO added two remarks:
+- note 32 (printed 197) is a variant in wording only; checked against the page, the musallaha rulers are unaffected;
+- W1 does not say what happens at exactly six signs; that point is resolved in R9 below.
+
+**Independence.**
+- 453 of the 815 agreeing cells were never stated in `DP-045`: every hadda cell (360), and the printed strength tables, full values and
+  dignity list (93).
+- The other 362 were exposed in `DP-045` s7.1 to s7.3 and s8.3, and are not blind for the CEO.
+- Both transcriptions come from one edition, so they guard against misreading, not against an error in the edition.
+- Both transcribers used the PDF's text layer: Claude with PyMuPDF and a table parser, the CEO with `pdftotext -layout`. Claude read the
+  verses by hand; the CEO inspected six table pages visually. An error in the text layer itself could affect both readings. The CEO's
+  visual inspection covers the tables on printed 190, 192, 202, 203, 452 and 453.
+- The CEO is also P2's auditor (s4).
+
+**Source discrepancies, and Claude's proposed resolutions for the freeze (CEO approval sought; see O3 below).** Both transcriptions
+record R1 to R5 identically. Claude found R6 and R7 while reconciling against the page; neither transcription recorded them.
+
+| # | Discrepancy in W1 | Proposed resolution |
+|---|---|---|
+| R1 | The twofold tables (printed 202 Sanskrit, 203 English) label the 15/7;30/3;45 row decan and the 10/5/2;30 row hadda. Both twofold verses (Tajikasara 74 to 75; Paddhatibhusana 30), the Grahajnabharana full values (printed 199) and the fourfold and fivefold tables all give hadda 15 and decan 10 | Follow the verses: hadda 15/7;30/3;45, decan 10/5/2;30. The labels are recorded as a discrepancy in the printed tables |
+| R2 | Mercury's hadda in Virgo: printed 205 says the first six degrees; the verse and both tables say 7 (note 35: every text witness reads six) | 7, as in the table |
+| R3 | The fivefold table's great-enemy domicile cell is 1;45, where 30/16 = 1;52;30. The other fractional cells are truncated to minutes | Recorded and not used: F4 has no great enemy, and the fivefold scheme is not used |
+| R4 | Rahu is a friend of Mercury, Venus and Saturn in the F4 table, with its own verse, but is absent from their verse lists | Recorded and not used: P2 computes strength only for the seven planets, and Rahu rules no sign or dignity |
+| R5 | Samarasimha calls the fifth dignity triplicity, but its rulers are the decan lords (note 27) | The fifth dignity is the decan (T4). T1 is a separate P2 table (D19), not a pancavargi component |
+| R6 | Note 35 places one of Mercury's ninth-parts in Virgo at 13;20 to 16;40. The ninth-part rule both transcriptions record (earth signs from Capricorn) gives Taurus (Venus) there; Mercury's are 16;40 to 20 and 26;40 to 30 | Follow the rule (T5). Note 35's range is not followed |
+| R7 | Note 36 says Mercury in Virgo's last ninth-part is in Saturn's terms. By the hadda table, 26;40 to 28 is Mars's and 28 to 30 Saturn's | An editorial remark; no effect |
+| R8 | Haribhatta's decan formula (add 2, 0, 5; reduce by 7; count from the Sun) does not state whether the sign number starts at 0 or 1 | The decan table governs, and the formula is not implemented. The validator derives the table independently from the ST 1.30 rule |
+| R9 | Exaltation strength: the arc from the fall, taken at most six signs, divided by 9 (Vamana and Balabhadra agree). W1 does not say what happens at exactly six signs | `arc = min(d, 360 - d)` and strength = `arc / 9`. Both branches give the same value at 180, so the choice does not affect any output |
+| R10 | The gradings (Tajikasara 76; Paddhatibhusana 31; Hillaja, for periods and for the year ruler) differ | Recorded, not applied: P2 reports the number only. The "all weak" threshold is P4's (`DP-045` s13) |
+
+**G3: a material change is required (CEO approval needed before the freeze, s7).**
+
+*Why G3 cannot be met as worded.* `DP-045` s12.1 asks for the vimshopaka to equal W1's worked statements, "for example the Sun in Aries
+17;30 and in Leo 16, printed 205". Both transcriptions record why this fails:
+- the statements give no longitude;
+- they belong to an objection about maximum strength, not to a calculation;
+- they assume hadda, decan and ninth-part strengths the Sun cannot hold, since the Sun rules no hadda.
+
+Claude computed, with exact fractions over every breakpoint of the reconciled tables under the twofold scheme and F4 (exploration
+outside Git, `g3_probe.py`, SHA-256 `014598e3b79a9b333ee063395c8e57345025b9a0e8e33b960473faf1621026ab`):
+- the Sun's supremum is 5765/432 = 13;20;42 in Aries, and 905/72 = 12;34;10 in Leo;
+- so no position reproduces 17;30 or 16.
+
+*Proposed replacement criterion: G3 = G3a and G3b, with G3c recorded.*
+- **G3a, known answers.** A set of synthetic (planet, longitude) cases, frozen in the design before code.
+  - Each expected value is derived by hand in the freeze from the reconciled tables, under the twofold scheme with F4, in exact rational
+    arithmetic.
+  - The independent validator, which imports nothing from `engine`, derives each one again.
+  - The engine must equal both exactly, as a `Fraction`.
+  - Coverage:
+    - every planet;
+    - each of the four dignities in each of its three states (own, friend, enemy);
+    - exaltation at the exaltation degree (20), at the fall (0), and at an arc of exactly 180;
+    - every hadda, decan and ninth-part boundary of at least one sign, at the boundary and one ULP either side;
+    - the cases R1, R2 and R6 decide (for example Mercury at Virgo 3, 6;30 and 15).
+- **G3b, W1's bounds (printed 207, in both transcriptions)**, under the frozen scheme. The engine's per-planet supremum is the maximum
+  over each piece, taking both ends; the pieces come from the validator's breakpoint set. It must equal the validator's own supremum and
+  satisfy:
+  - Mercury's supremum is at most 18;
+  - every planet's supremum is below 20.
+
+  **Disclosure:** the probe has already evaluated these bounds. Mercury's supremum is 1279/72 = 17;45;50 and the highest of the others is
+  Mars's, 17;06;57. G3b is therefore a check that W1's claims are consistent with the scheme, not a blind test. If a bound fails, it is
+  reported as a finding, never tuned.
+- **G3c, recorded:** the equality reading of 17;30 and 16 is not satisfiable, for the reason above. No test or expected value uses 17;30
+  or 16.
+
+*G3 negative controls.* Each must fail G3a or G3b:
+1. the hadda and decan values swapped to follow the printed table labels (R1);
+2. Mercury's Virgo hadda at 6 (R2);
+3. the ninth-part of note 35 (R6);
+4. fourfold or fivefold values in place of the twofold;
+5. a substituted friendship table, with the groups exchanged for one planet;
+6. the exaltation arc not folded at 180;
+7. a divisor other than 4, or exaltation omitted;
+8. the Parashari drekkana in place of the Tajika decans (this also fails G2);
+9. an engine that returns 20 when domicile and exaltation are both its own.
+
+**Outstanding decisions before the freeze.**
+
+| # | Who | Decision | Options, with Claude's recommendation |
+|---|---|---|---|
+| O1 | Owner | Whether to ratify s7's narrow clarification of `DP-045` s2.1 | (a) **Ratify as recorded** (recommended): the reconciled tables enter the design and the engine, and both transcriptions are committed unchanged at the freeze, so G1 can be a repository gate that CI reruns. (b) Narrower: the reconciled tables enter, but both transcriptions stay outside Git with only their hashes. Then G1 is a one-time recorded check that CI cannot rerun. (c) Neither: P2 cannot be implemented, because the engine must hold the tables |
+| O2 | CEO | The G3 replacement above, with its controls | Approve; amend; reject |
+| O3 | CEO | The resolutions R1 to R10, especially R1, R2 and R6, which change values | Approve; amend |
+| O4 | CEO | Inspecting Claude's sealed files before O1 is decided | On request on PR #80. Until then they stay unpublished and unchanged |
+
+**After O1 to O3:** the freeze in s9 of this entry, then implementation, certification, Claude's self-audit and one consolidated CEO
+checkpoint, without routine interruptions (`ADR-0151` s1; comment `7436049343`).
+
+**Not done:** freeze, code, publication of the sealed files, P3 to P6, merge, real data, genuine claims, prediction, confidence,
+roadmap change, scratch deletion. D9 = F4 and D19 = T1 are unchanged. No Codex task.
+
+### 9. Owner decision: P2 integrated with the repaired `main`; O1 ratified as recorded in s7 (2026-12-06)
+
+**Status:** **ACCEPTED** (owner decision). The owner gave this instruction to Claude directly on 2026-12-06. It was not posted on PR #80
+when this was written; the newest comment there was `7445677413`.
+
+Owner text, verbatim (ASCII transcription; the section sign is written "s"):
+
+> Authorize P2 integration with the repaired main at b37537637119400529d9806efd5b812c2e44a5b3, reconciliation of the canonical records,
+> and ratify O1 as recorded in ADR-0151 s7. Preserve the sealed evidence. Proceed with P2 under its existing authorization after the CEO
+> resolves O2 and O3. No merge or additional milestone is authorized.
+
+**Effect:**
+- **O1 is decided: option (a), ratify as recorded (s8).** s7's narrow clarification of `DP-045` s2.1 is owner-ratified.
+  - **Allowed:** structured transcriptions of W1's rule values, attributed under CC BY 4.0. That means signs, planets, degrees, points and
+    strength values, with locators and short descriptions in ACE's words.
+  - **Still barred:** reproduced prose (source text or translation), page images, scans, and any material from W2 to W5.
+  - **`DP-045` itself is not edited.** s7 and this section govern where the two differ.
+  - **Consequence, as s8 states for (a):** the reconciled tables enter the design and the engine, and both transcriptions are committed
+    unchanged at the freeze, so G1 can be a repository gate that CI reruns.
+  - This meets the condition in the CEO's instruction (PR #80 comment `7436049343`) and in the forensic comments `7436014031` and
+    `7436020054`: the clarification needed the owner's explicit ratification.
+- **The sealed evidence is preserved.**
+  - Both sealed files stay unchanged and outside Git until the freeze. Their hashes were rechecked on 2026-12-06 and equal s3's
+    (`52aaae03...76f2`, `c57e2bf6...9e62`).
+  - They are committed at the freeze, unchanged, and at no earlier point. Before that, Claude checks each against s7's rule; a file that
+    holds anything s7 still bars is reported to the CEO instead of committed.
+  - O4 (the CEO's inspection of the sealed files on request) is unchanged.
+- **The integration.** Merge commit `f752814e85b7607e2da51f1de8014f5fbf236994` on `tajika-dignity-v1`, parents `7607e3f` and `b375376`
+  (the PR #81 merge, `ADR-0152` s5).
+  - It is a normal two-parent merge: no rebase and no force-push.
+  - `docs/DECISION_LOG.md` merged automatically, and this entry precedes `ADR-0152`.
+  - Three records were reconciled by hand: the execution state, ENGINE_STATUS and the handoff.
+  - Every other file equals one parent: P2's worksheet and form equal `7607e3f`, and all code, tests, scripts and certification artifacts
+    equal `b375376`.
+- **What follows.** O1 is decided. The CEO's O2 (the G3 replacement and its controls) and O3 (the resolutions R1 to R10) remain.
+  - After the CEO resolves both, Claude proceeds under s1's existing authorization: the freeze, implementation, certification, Claude's
+    self-audit and one consolidated CEO checkpoint.
+  - s8 places the freeze in "s9 of this entry". This section takes s9, so the freeze will be s10. s8 is not edited.
+- **Not authorized:** any merge (P2's included) and any additional milestone. s1's not-authorized list stands unchanged.
+
+**Delegation screen (`ADR-0145`):** the decision is the owner's. The integration and the recording are Claude's. O2 and O3 are the CEO's.
+No Codex task.
+
+### 10. Design freeze, before code: O2 and O3 approved by the CEO; the s8 correction; witness evidence published (2026-12-06)
+
+**Status:** **FROZEN** at the commit that introduces this section. Its full SHA is P2's holdout seed (s10.9). The basis:
+- O1 is owner-ratified (s9);
+- O2 and O3 are approved by the CEO (PR #80 comment `7456364206`);
+- the freeze is Claude's, under s1's authority.
+
+No P2 engine code exists at this commit. Nothing frozen here changes after it; a change would be a new, recorded decision.
+
+#### 10.1 The CEO's disposition
+
+CEO text, verbatim (PR #80 comment `7456364206`; ASCII transcription: en and em dashes are written "-"):
+
+> ## CEO pre-freeze disposition - integration PASS; O2/O3 approved
+>
+> Head `30faa8b0f66a4b1b5e35e982f50322aeac05ac25`, main `b37537637119400529d9806efd5b812c2e44a5b3`; verified integration f752814 parents 7607e3f and b375376, exact tree diff vs main is only four canonical records and the two P2 transcription files (both unchanged from 7607e3f). CI 47635816542 4/4. ADR-0151 s9 records O1(a); accept the integration. Local conflict resolution and sealed-file hash checks are reported by Claude, not independently run here.
+>
+> Reopened owner-supplied W1 PDF, SHA-256 d2c4eff162a9db71273e872e2e9dc7868095727d50679ea78b89e7f9367f4215, printed pp185-207, 451-453 (text layer; visual checks pp203 and 205). Rechecked DP-045 ss7/8/12/13 and ADR-0151 ss1-9. No new source or scheme selected.
+>
+> **O2 APPROVED with a correction to the exploratory G3b summary, not a change to its acceptance bound.** The Sun figures on p205 are part of an objection, with no precise longitude, not reproducible worked examples under F4/twofold. Accept G3a/G3b/G3c and all nine negative controls in s8. Independent exact Fraction breakpoint enumeration from W1 pp185,187,189,191,193,195,199,201 confirms Sun Aries supremum 5765/432, Leo 905/72, Mercury 1279/72. The seven global suprema (Sun, Moon, Mars, Mercury, Jupiter, Venus, Saturn) are 5765/432, 2167/144, 3697/216, 1279/72, 1177/72, 413/24, 2107/144 respectively. **Venus 413/24 = 17;12;30**, not Mars, is the highest other planet: at Taurus 0, own domicile 30, own hadda 15, friend's decan 5, friend's ninth-part 5/2, exaltation 147/9, total divided by 4. Correct the s8 exploratory summary by append-only note in s10; verify independently in G3b. All bounds remain satisfied (Mercury <=18, all <20); use suprema with one-sided limits at discontinuities, do not mislabel as attained maxima. G3b is exposed consistency evidence, not a blind holdout. G3a must cover every planet and all reachable dignity-state combinations specified, explicitly identify structural impossibilities (e.g. Sun/Moon own hadda); no invented examples. Freeze hand-derived exact expected answers before code and independently derive again without engine imports. Retain existing G1/G2, DP-045 s12 common conditions, protected synthetic holdout protocol, decision surfaces and enclosure/UNKNOWN, distinct named mutation/negative controls. Do not replace these with G3 alone.
+>
+> **O3 APPROVED R1-R10 as proposed.** R1 p199 and p201 verses govern (hadda 15, decan 10; printed p203 labels reversed in twofold table). R2 pp189/191 and p205 n35 establish 7 degrees; preserve six as a documented contrary reading. R3 1;45 discrepancy in unused fivefold scheme recorded only. R4 seven-planet F4 scope; Rahu discrepancy retained without introducing nodes. R5 decan distinct from D19 T1 triplicity (pp193-197,453). R6 Virgo begins Capricorn: 13;20-16;40 Taurus/Venus, 16;40-20 Gemini/Mercury and 26;40-30 Virgo/Mercury; use the rule not note35. R7 Mars then Saturn in last Virgo ninth-part per terms; note36 not a new rule. R8 use decan table independently derived from ST1.30 weekday-order formula, not ambiguous Haribhatta indexing. R9 circular distance from fall folded at 180 /9; exactly 180 gives 20 component points. R10 gradings retained as source context, no P4 decision/interpretation. D9 F4 low source-selection confidence and D19 T1 unchanged. These are explicit source-resolution choices for ACE, not claims that W1 is universally correct.
+>
+> **Proceed under existing ADR-0151 s1/s9 authority:** record O2/O3 and the exact correction in s10; check both sealed files against s7 rights restriction before publishing unchanged with hashes/attribution, commit CEO transcription unchanged from 7435933060 (hash checked) and reproducible G1 reconciliation including raw disagreements and separate resolved tables; do not silently edit witness evidence. If any sealed file contains barred material, preserve it outside Git and report the specific blocker. Freeze complete measurable design, seed/holdout and controls before production code. Then P2 implementation, independent validator, certification, self-audit, full regression and CI, one consolidated CEO checkpoint. No additional approval cycle for routine tasks. No new Codex task (explicitly excluded by ADR-0151), no P3-P6, no real data, prediction/confidence, roadmap change, scratch deletion or P2 merge. No P2 certification PASS yet.
+
+**Effect:**
+- **The integration is accepted** (s9; merge `f752814`, CI `47635816542`).
+- **O2 is approved:** G3a, G3b and G3c, and all nine negative controls of s8, with one correction to s8's exploratory summary
+  (s10.2). The acceptance bounds are unchanged.
+- **O3 is approved:** R1 to R10 as proposed in s8. These are ACE's source-resolution choices, not claims that W1 is universally correct.
+- **Unchanged:** D9 = F4 (low source-selection confidence) and D19 = T1.
+- **Retained, not replaced by G3:** G1, G2, `DP-045` s12.1's common conditions, the protected synthetic holdout, the decision surfaces
+  and enclosure or `UNKNOWN`, and distinct named mutations and negative controls.
+
+#### 10.2 Correction to s8 (append-only; s8 is not edited)
+
+s8 says: "the highest of the others is Mars's, 17;06;57". **That is wrong.** Venus's supremum, 413/24 = 17;12;30, is the highest after
+Mercury's. It is attained at Taurus 0:
+- own domicile 30;
+- own hadda 15;
+- a friend's decan, 5 (Mercury);
+- a friend's ninth-part, 5/2 (Capricorn, Saturn);
+- exaltation 147/9 (the arc from the fall at Virgo 27 is 147);
+- the total divided by 4.
+
+**Cause.** The computation was right and the summary was wrong. s8's probe (`g3_probe.py`, SHA-256 `014598e3...026ab`, unchanged) prints
+Venus 17.2083 above Mars 17.1157. Rerun on 2026-12-06 on the committed CEO transcription, it prints both. Claude's prose summary misread
+that output.
+
+**The seven suprema** under the frozen scheme, from the freeze derivation (s10.4). The CEO's independent enumeration gives the same seven
+values. Each is a supremum over the zodiac; "limit" means it is approached from the left at a discontinuity and not attained.
+
+| Planet | Supremum | Sexagesimal | Where | Attained |
+|---|---|---|---|---|
+| Sun | 5765/432 | 13;20;41 2/3 | Aries 13;20 (40/3) | yes |
+| Moon | 2167/144 | 15;02;55 | Cancer 20 (110) | yes |
+| Mars | 3697/216 | 17;06;56 2/3 | Scorpio 6;40 (650/3) | no: limit from the left |
+| Mercury | 1279/72 | 17;45;50 | Virgo 28 (178) | yes |
+| Jupiter | 1177/72 | 16;20;50 | Pisces 16 (346) | no: limit from the left |
+| Venus | 413/24 | 17;12;30 | Taurus 0 (30) | yes |
+| Saturn | 2107/144 | 14;37;55 | Capricorn 22 (292) | yes |
+
+**G3b's bounds hold:** Mercury's supremum is at most 18, and every planet's is below 20. G3b is exposed consistency evidence, not a
+blind holdout (s8's disclosure stands).
+
+#### 10.3 Witness evidence enters Git (s7's rule, ratified in s9)
+
+**The rights check.** Each sealed file was checked field by field against s7's rule before publication.
+- Present: only structured rule values, locators, labels as printed, and short descriptions in the transcriber's own words.
+- Absent: reproduced prose, page images, scans and W2 to W5 material.
+- The one quotation in the notes is from ACE's own `DP-045`.
+- **No sealed file holds barred material, so nothing is held back.**
+
+The CEO's transcription was checked the same way. Its remarks name where the CEO's copy came from, but contain no link; that text is
+already public on PR #80.
+
+**Published unchanged** in `reports/tajika_dignity_v1/witness/`, with `ATTRIBUTION.md` (CC BY 4.0, ACE's words). `.gitattributes` pins
+the files against line-ending conversion.
+
+| File | SHA-256 | Source |
+|---|---|---|
+| `transcription_claude.json` | `52aaae0300521a6a4d923afd3f6a0d7cf5f2ef86ed62894ab2ce2dc7863476f2` | Claude's sealed first transcription, equal to s3 |
+| `notes_claude.md` | `c57e2bf684af0ceb1f9dacf7e764809ccc95a8286cde637c661aef6bb2eb9e62` | Claude's sealed reading notes, equal to s3 |
+| `transcription_ceo.json` | `07e7bed50650a893ad64630fdef4a03f955a74c5051619c362a135c104b63657` | PR #80 comment `7435933060`'s JSON block, exactly (s8's hash). The comment has never been edited: `created_at` = `updated_at` |
+
+**The G1 reconciliation, reproducible in the repository** (`reports/tajika_dignity_v1/`):
+
+| File | SHA-256 | What |
+|---|---|---|
+| `reconcile.py` | `88ffe346946e5c1c59630af5fb8f6b1c40373a85b1372702b02ada4fd5c04ebf` | s8's comparison script, byte-identical |
+| `g1_reconciliation.json` | `1ffd16e080bd5bafde1207ee6041afe4f991c124cda29ab0a729b3bb733c8a78` | Its output on the two committed transcriptions: 815 compared, 815 agree, **0 raw disagreements** (an empty `differ` list) |
+| `derive_freeze.py` | `c412e1c2ff7168226e46fe0098ed4d8408d6e64ce36b26804f05fe7f8786a73f` | The freeze derivation (s10.4). It reads the CEO's transcription (hash-checked) and applies R1 to R10 |
+| `freeze.json` | `184afc53987a7a2d9d3abecffba9487f9bceca3dce023f81874cc82fa7a82720` | Its output: the resolved tables, the witness's own discrepancies with their raw cells and resolutions, the G3a answers, the G3b and G3c suprema, the G2 cells and the reachability matrix |
+
+- The raw comparison and the resolved tables are kept separate. `g1_reconciliation.json` compares the transcriptions as written, and
+  corrects nothing. `freeze.json` holds the resolved reading and, beside it, each discrepancy's raw cells as transcribed.
+- **Witness evidence is never edited.** A transcription found wrong after the freeze is a new, recorded finding; the committed file
+  stays as it is.
+- `reconcile.py` writes its output with the platform's newline. G1 therefore compares its output as parsed JSON, not as bytes.
+
+#### 10.4 The frozen reference tables
+
+The resolved reading is `freeze.json` `tables`, derived by `derive_freeze.py` from the CEO's transcription. Both transcriptions agree in
+every cell (s8); the CEO's is read because its form keys match the resolution rules. Every value comes from the transcription; none is
+typed into the derivation.
+
+| Table | Frozen content | Resolution applied |
+|---|---|---|
+| Domicile rulers | The verse table (12 signs) | None needed |
+| Exaltation | Sun Aries 10, Moon Taurus 3, Mars Capricorn 28, Mercury Virgo 15, Jupiter Cancer 5, Venus Pisces 27, Saturn Libra 20. The fall is the opposite point | None needed |
+| Hadda | The English table, which equals the verse and the Sanskrit table (12 x 5 rulers and extents, each sign summing to 30) | R2: Mercury's Virgo hadda is 7 degrees; p205's six is a documented contrary reading |
+| Decans | The table: Chaldean order from Mars, in weekday order | R8: the validator derives it independently from the ST 1.30 rule; Haribhatta's formula is not implemented |
+| Ninth-parts | Start sign by element: fire from Aries, earth from Capricorn, air from Libra, water from Cancer; each 3;20 | R6: the rule, not note 35; R7: note 36 is not a rule |
+| Friendship (D9 = F4) | Sun, Moon, Mars, Jupiter mutually friends; Mercury, Venus, Saturn mutually friends; the two groups enemies. A planet's own dignity is "own" | R4: seven planets only; Rahu is dropped, and no node is introduced |
+| Strength values (twofold) | Domicile 30, 15, 7;30; hadda 15, 7;30, 3;45; decan 10, 5, 2;30; ninth-part 5, 2;30, 1;15 (own, friend, enemy) | R1: the verses govern; the p202 and p203 row labels are reversed. R3: the fivefold 1;45 is recorded only |
+| Exaltation strength | `d = (x - fall) mod 360`, `arc = min(d, 360 - d)`, strength `arc / 9`; 20 at the exaltation degree, 0 at the fall | R9: exactly 180 gives 20 from either branch |
+| Divisor | The sum of the five, divided by 4 (Paddhatibhusana 31) | None needed |
+| Triplicity (D19 = T1) | The day and night table (12 x 2) | R5: T1 is a separate table, not a pancavargi component |
+| Gradings | Not applied | R10: source context only; no P4 decision |
+
+**Conventions:**
+- **Longitude:** a planet's sidereal longitude, taken exactly (as a `Fraction` of the given number) and reduced to `[0, 360)`.
+- **Ownership:** each sign, hadda, decan and ninth-part owns `[start, end)` (`DP-045` s4.4). A longitude exactly on a boundary belongs to
+  the next part.
+- **Indices:** sign `floor(x / 30)`; decan `floor(d / 10)`; ninth-part `floor(3d / 10)`, where `d` is the degree within the sign.
+- **Ninth-part ruler:** the domicile ruler of the ninth-part's sign (the musallaha rulers, s8).
+- **Relations:** "own" when the ruler is the planet; otherwise "friend" or "enemy" under F4. F4 has no neutral class.
+- **Strength:** `vimshopaka = (domicile + hadda + decan + ninth-part + exaltation) / 4`, an exact `Fraction`, at most 20.
+- **No interpretation:** no grading is applied, and nothing is interpreted or predicted.
+
+#### 10.5 Module, API and isolation
+
+**Module:** one new module, `engine/varshaphal/tajika_dignity.py`. The tables are written into it as constants, a third path beside the
+derivation and the validator.
+
+**Public API, exactly:**
+
+| Name | What |
+|---|---|
+| `TajikaDignityError` | Every refusal |
+| `relation(planet, ruler)` | `"own"`, `"friend"` or `"enemy"` under F4 |
+| `dignity(planet, longitude)` -> `DignityPoint` | The four rulers, relations and values, the ninth-part's sign, the exaltation arc and strength, the raw sum and the vimshopaka, all exact |
+| `interval_dignity(planet, low, high)` -> `DignityInterval` | Over the closed interval `[low, high]` (`low <= high < low + 360`, wrapping past 360): every (ruler, relation) each dignity takes, and the strength's infimum and supremum, each marked attained or a one-sided limit |
+| `supremum(planet)` -> `(value, where, attained)` | The zodiac-wide supremum, with every location as (longitude, `attained` or `left_limit`) |
+| `triplicity_ruler(sign, day_night)` | T1 |
+| `issue_component(store, entities, base)` -> `TajikaDignityComponent` | The component record (s10.6) |
+| `component_payload(component)` | Its canonical bytes |
+
+The record classes `DignityPoint`, `DignityInterval`, `DignityState`, `PlanetStrength` and `TajikaDignityComponent` are frozen
+dataclasses.
+
+**Refused:**
+- a planet outside the seven (Rahu included);
+- a longitude that is a bool, not a real number, NaN or infinite, or for `dignity()`, outside `[0, 360)`;
+- an interval with `low > high` or a width of 360 or more;
+- a sign outside 0 to 11, or a day/night other than `"day"` or `"night"`.
+
+**Isolation (G2):**
+- The module imports only the standard library and `engine.varshaphal.record`. That is inside `ADR-0150` s3.1's rule, which P1's
+  certifier enforces for every file in the package.
+- It imports nothing from `engine.astrology`, `engine.parashari`, KP, interpretation or convergence.
+- No other engine module imports it.
+- P1's files (`__init__.py`, `record.py`, `store.py`) stay byte-identical.
+
+#### 10.6 The component record, decision surfaces and stability
+
+**The record.** `issue_component` reads the base through P1's checked loader: the payload hash, the binding re-derived from H0, and the
+lineage. It refuses:
+- an unknown, malformed, tampered or hand-built base;
+- a superseded base;
+- any store that is not a `VarshaphalStore`.
+
+`TajikaDignityComponent` holds:
+- the identity (SHA-256 of the canonical typed content of every other field);
+- the base's identity;
+- the capability `TAJIKA_DIGNITY_V1` and the version `P2`;
+- the choices: F4, T1, twofold, divisor 4, exaltation divisor 9, `[start, end)`;
+- the output states, the per-planet strengths, and the at-recorded-birth values.
+
+The base never names the component, so issuing it leaves the base's identity and stored bytes unchanged. A reissue is byte-identical.
+The component is not persisted: P1's store and its schema are unchanged. A store for component records would be a later decision.
+
+**Decision surfaces, listed before code:**
+
+| Kind | Surfaces |
+|---|---|
+| Categorical | Sign cusps (`30k`); each sign's hadda boundaries; decan boundaries (10 and 20 within a sign); ninth-part boundaries (`10k/3` within a sign) |
+| Strength kinks (continuous, not categorical) | Each planet's exaltation degree and its fall |
+| Triplicity | The Varsha Lagna's sign cusps, and day or night (the base's surfaces) |
+
+**Outputs and their states.** For each planet: `domicile.<p>`, `hadda.<p>`, `decan.<p>` and `ninth_part.<p>`, each valued `ruler:relation`.
+Then `triplicity.varsha_lagna`, valued as a ruler. The states are `ADR-0150`'s: `STABLE`, `UNSTABLE` or `UNKNOWN`, with the attained and
+possible values. `UNKNOWN` is never shown as `STABLE`, and nothing is chosen.
+
+- **`domicile.<p>`:** the base's `sign.<p>` state, mapped through the domicile table with P1's rule. One possible value gives `STABLE`;
+  possible equal to attained gives `UNSTABLE`; otherwise `UNKNOWN`. A base state that is `UNKNOWN` stays `UNKNOWN`, with its reason.
+- **`hadda.<p>`, `decan.<p>`, `ninth_part.<p>` (sub-sign surfaces).** The base holds each planet's longitude `L` and speed at the recorded
+  birth's return `t*`, and the return interval `[r0, r1]`. Its `RATE_BOUNDS` are `ADR-0150` s3.4's.
+  - **The enclosure:** `E = [L - B(t* - r0) - ETA, L + B(r1 - t*) + ETA]`, computed exactly in `Fraction` from the stored floats.
+  - **Possible values:** every value over `E`.
+  - **Attained value:** the value over `[L - ETA, L + ETA]`, when that interval holds only one. It is attained by the recorded birth itself.
+  - **States:** one possible value gives `STABLE`. Anything else is `UNKNOWN`, with the possible and attained values listed.
+  - **No `UNSTABLE`.** V1 evaluates no instant other than `t*`, so it never proves a second value attained.
+  - **The reasons for `UNKNOWN`:** the base's `sign.<p>` is `UNKNOWN` with no possible value (its rate proof failed); `|speed| > B`; `t*`
+    lies outside `[r0, r1]`; or a possible value is not proved attained.
+- **`triplicity.varsha_lagna`:**
+  - **Possible:** `{T1(s, dn)}` over the base's possible Varsha Lagna signs and possible day or night (a sound superset).
+  - **Attained:** `{T1(cell values)}` over the base's joint cells.
+  - **State:** P1's rule.
+  - **Base failure:** a base output that is `UNKNOWN` with no possible value gives `UNKNOWN`.
+- **Strength:** for each planet, the exact infimum and supremum of the vimshopaka over `E`, each marked attained or a limit, with
+  state `ENCLOSED`. The same failures as above give `UNKNOWN`, which carries no bounds. The value at the recorded longitude `L` is
+  reported separately, exactly, and labelled as such.
+- **No joint output.** No combination of outputs is formed, so none is formed across cells.
+
+#### 10.7 Constants, inherited and not tuned
+
+`ETA = 1e-6` degree and `RATE_BOUNDS` are P1's (`ADR-0150` s3.4, s3.6), read from `engine.varshaphal.record`. P2 adds no tolerance and
+no bound.
+
+#### 10.8 Acceptance criteria
+
+| # | Gate | Passes when |
+|---|---|---|
+| G1 | Transcription equality, witness integrity, resolved tables | (a) The three witness files hash to s10.3's values. (b) `reconcile.py` (hash-checked), rerun on the committed transcriptions, gives 815 compared, 815 agree and an empty `differ` list, equal as parsed JSON to `g1_reconciliation.json`. (c) `derive_freeze.py` (hash-checked), rerun, reproduces `freeze.json` exactly. (d) The engine's tables equal `freeze.json` `tables` cell by cell: 12 domicile, 7 exaltation, 60 hadda pairs, 36 decans, 12 ninth-part starts, 49 relations, 12 values, 2 divisors, 24 triplicity cells. (e) Controls: s8's nine single-cell perturbations of a copy of the CEO transcription are each reported by `reconcile.py`, and one perturbed engine cell of each table fails (d) |
+| G2 | Isolation from the Parashari drekkana | Against `D3_PARASHARA` (each drekkana's lord), the 27 cells where the tables differ give the Tajika lord and never the drekkana's; the 9 where they coincide agree. The engine's decans equal the validator's derivation from the ST 1.30 rule. The import rule of s10.5 holds by syntax tree. Control: the drekkana substituted for the decans fails G2 and G3a |
+| G3a | Known answers | All 194 frozen cases (`freeze.json` `g3a_cases`): the engine equals the frozen answer and the validator's independent derivation exactly, as `Fraction`s. That covers every component's ruler, relation and value, the arc, the exaltation, the raw sum and the vimshopaka. The cases are: (i) every reachable planet, dignity and state, 82 of 84; (ii) per planet, the exaltation degree, the fall, and one ULP either side of the exaltation degree; (iii) every hadda, decan and ninth-part boundary of Aries (for Mars) and Virgo (for Mercury), with both cusps, at the boundary and one float ULP either side; (iv) Mercury at Virgo 3, 6;30 and 15 (R1, R2, R6). **Structural impossibilities, listed:** Sun own hadda and Moon own hadda, because the hadda rulers are Mars, Mercury, Jupiter, Venus and Saturn only. No case is invented, and none uses W1's 17;30 or 16 |
+| G3b | W1's bounds (exposed) | For each planet, the engine's `supremum` equals the validator's and s10.2's table: the value, every location and the attained flag. Mercury's supremum is at most 18, and every planet's is below 20 |
+| G3c | The equality reading, recorded | The Sun's supremum is 5765/432 in Aries, below 17;30, and 905/72 in Leo, below 16. So the equality reading is unsatisfiable. No expected value is derived from 17;30 or 16 |
+| G4 | Protected holdout (capability) | Seeded by s10.9, with expected values from the validator only, used once. (a) 240 points: the engine's `dignity` equals the validator's in every field, exactly. (b) 60 intervals: `interval_dignity` equals the validator's possible sets, and its infimum and supremum with their flags. (c) All 24 triplicity cells equal the validator's derivation from the Tejahsimha verse rule |
+| G5 | Component record and stability | (a) On 24 holdout births (s10.9), each component names its base. The base's identity and stored bytes are unchanged by issuance, and a reissue is byte-identical. The payload has exactly s10.6's fields. (b) Against the validator's dense scan over the return interval (at most 0.5 degree a sample, P1's step): `STABLE` means the scan's one value; `UNSTABLE` means the scan's set exactly; `UNKNOWN` means attained is a subset of the scan, which is a subset of possible. Every scanned strength lies within its enclosure. Where the validator's longitude is more than 0.01 degree from every surface of an output, the at-recorded value equals the validator's. At least 500 of the 696 outputs (24 births x 29) are `STABLE`. (c) Constructed, by search from the seed: a birth whose scanned trajectory crosses a sub-sign surface gives `UNKNOWN` with at least 2 possible values, never `STABLE`; a lowered P1 Moon bound gives the Moon's outputs and strength `UNKNOWN`; a birth with day or night `UNSTABLE`, the Varsha Lagna `STABLE` and `T1(day)` differing from `T1(night)` gives the triplicity `UNSTABLE`, equal to the scan. (d) Refusals, each with its own message: a hand-built or relabelled base, a tampered stored base, a superseded base, a wrong store, a malformed identity |
+| G6 | Negative controls | Each control below, substituted in a copy of the module or monkeypatched, is rejected by the gate named for it |
+| G7 | Non-invasiveness, mutation, regression | The pinned files (P1's three, `SOLAR_RETURN_V1`, the crossing kernel, `varga_d3.py`, Tier-0 astronomy, `engine/evidence/` and `engine/convergence/`) equal `b375376` by blob. Every existing certifier and validator passes. Every other artifact differs only in volatile fields and the anti-fitting module count. C2 to C4 and drift pass. At least 30 named mutants (s10.10), each killed or proved equivalent. pytest passes with no skip, and CI 4/4 |
+
+**Expected consequence, declared now:** a new module, certifier and validator raise `modules_scanned` in every artifact. C4 gains the
+new public functions. ENGINE_STATUS's support list and counts gain P2, pending the CEO's checkpoint and the owner's ratification.
+
+#### 10.9 Holdout and cases
+
+**Seed:** the full SHA of the commit that introduces this section. The validator holds it as a literal, written after the commit.
+
+**Capability holdout (G4).** Each case is drawn from `SHA-256(seed:tajika:i)`:
+- points 0 to 199: the planet is `PLANETS[byte 0 mod 7]`, and the longitude is `360 u`, where `u` is bytes 8 to 15 over `2^64`, as a float;
+- points 200 to 239 sit on a boundary: planet `byte 0 mod 7`, sign `byte 1 mod 12`, kind `byte 2 mod 3` (hadda, decan or ninth-part),
+  the boundary `byte 3 mod count` among that sign's internal boundaries of that kind, and the side `byte 4 mod 3` (the float below, the
+  exact value, the float above);
+- intervals 0 to 59, from `SHA-256(seed:tajika-interval:i)`: the planet as above, `low = 360 u1`, `high = low + 12 u2` (`u2` from bytes
+  16 to 23).
+
+**Component holdout (G5).** 24 births drawn as `ADR-0150` s4's are, from `SHA-256(seed:tajika-component:i)`:
+- `n` from 1 to 119;
+- latitude from -60 to 60, longitude from -180 to 180;
+- the instant in the domain;
+- precision `second`, `minute`, `hour` in turn, and certainty `documented`, `reported`, `uncertain` in turn.
+
+**Expected values** come only from the independent validator (`validate_tajika_dignity_holdout.py`), which imports nothing from
+`engine`. It derives the tables by other routes:
+- decans from the ST 1.30 weekday-order rule;
+- ninth-parts from the element rule;
+- relations from the F4 groups as stated;
+- hadda from Claude's transcription;
+- T1 from the Tejahsimha verse rule;
+- exaltation by Balabhadra's shorter-arc reading.
+
+Positions, returns and scans come from P1's independent validator (no `engine` import). **The holdout is used once.**
+
+**Development:** hand-made synthetic points and births only. No real record and no book chart.
+
+#### 10.10 Negative controls and the mutation plan, named before code
+
+**Negative controls (G6), each with the gate that must reject it:**
+
+| # | Control | Rejected by |
+|---|---|---|
+| NC1 | Hadda and decan values swapped, following the printed labels (R1) | G1(d), G3a |
+| NC2 | Mercury's Virgo hadda at 6 (R2) | G1(d), G3a |
+| NC3 | Note 35's ninth-part (R6) | G3a |
+| NC4 | Fourfold values in place of the twofold, then fivefold | G1(d), G3a |
+| NC5 | A substituted friendship table: Mercury moved into the Sun's group | G1(d), G3a |
+| NC6 | The exaltation arc not folded at 180 | G3a |
+| NC7 | A divisor of 5; separately, exaltation omitted | G1(d), G3a |
+| NC8 | The Parashari drekkana in place of the Tajika decans | G2, G3a |
+| NC9 | An engine returning 20 whenever domicile and exaltation are both the planet's own (Mercury in Virgo) | G3a |
+| NC10 | A T2-style triplicity (each element's first sign's rulers repeated every four signs) in place of T1 | G1(d), G4(c) |
+| NC11 | T1 with day and night exchanged | G1(d), G4(c) |
+| NC12 | A substituted hadda table (each sign given the next sign's row) | G1(d), G3a |
+| NC13 | Stability from the recorded point only (no enclosure) | G5(c) |
+| NC14 | Sub-sign surfaces ignored (hadda, decan and ninth-part `STABLE` whenever the sign is) | G5(c) |
+| NC15 | The base's failed rate proof ignored | G5(c) |
+| NC16 | Interval values judged at the interval ends only | G4(b) |
+| NC17 | A hand-built or relabelled annual base (`DP-045` s11.4 L-d and L-e) | G5(d) |
+
+**Mutation plan (G7): 40 named mutants of `tajika_dignity.py`,** run against pytest and the certifier's G1 to G5:
+- M01: an Aries hadda ruler swapped. M02: Mercury's Virgo extent 7 -> 6. M03: Leo's decans as the drekkana. M04: Virgo's ninth-part
+  starting at Virgo.
+- M05: the ninth-part index rounded. M06: Mercury in the luminaries' group. M07: own read as friend. M08: hadda and decan values
+  swapped.
+- M09: the enemy value 1/4 -> 1/8. M10: divisor 5. M11: exaltation divisor 10. M12: the arc not folded.
+- M13: the fall equal to the exaltation. M14: exaltation omitted. M15: `<=` at hadda boundaries. M16: a decan boundary owned by the
+  earlier decan.
+- M17: the sign index rounded. M18: 360 accepted, unreduced. M19: NaN and infinity accepted. M20: a bool accepted.
+- M21: Rahu accepted. M22: T1's day and night swapped. M23: T2-style T1. M24: `supremum` ignoring left limits.
+- M25: `attained` always true. M26: intervals by their ends. M27: intervals ignoring interior breakpoints. M28: no wrap past 360.
+- M29: the enclosure without its rate term. M30: `ETA` dropped. M31: the base's failure ignored. M32: the speed check removed.
+- M33: `t*` outside the interval not checked. M34: `STABLE` with nothing attained. M35: `domicile` from the recorded point only. M36: the
+  triplicity's possible set taken from the cells only.
+- M37: a superseded base not refused. M38: the identity omitting the base. M39: a non-canonical payload. M40: strength from the
+  recorded point only.
+
+Each is killed, or proved equivalent with the proof stated. The runner and its results are committed with the implementation.
+
+#### 10.11 Non-claims
+
+- **Not a reading.** No interpretation, prediction or confidence; no grading is applied; no year lord is chosen (P4's).
+- **F4's source selection stays low-confidence (D9).** Every output that depends on friendship carries it.
+- **ACE's source resolutions, not universal claims.** R1 to R10 are ACE's choices; they do not say W1 is universally correct.
+- **Two transcriptions of one edition** guard against misreading, not against an error in the edition. Both read the text layer. The
+  CEO is also P2's auditor (s4).
+- **G3b is exposed consistency evidence,** not a blind test.
+- **`UNKNOWN` is not `UNSTABLE`.** A sub-sign `UNKNOWN` says only that the rate-bound enclosure crosses a surface, not that the value
+  changes. Rate bounds are inherited from P1 with its disclosure: verified over a dense scan, not proved analytically.
+- **Synthetic only.** Q8 s9's exit is not met; P3 to P6 are not authorized.
+
+#### 10.12 Delegation screen (`ADR-0145`)
+
+The freeze, the implementation, the validator, the certification and the self-audit are Claude's. The CEO's checkpoint follows. No
+Codex task.
+
+### 11. Implementation record (G1 to G7): for the CEO's consolidated checkpoint (2026-12-06)
+
+Executed under s1, s9 and s10 and the CEO's disposition (PR #80 comment `7456364206`), without an approval cycle for routine
+tasks. **This record is the builder's evidence. It is not a P2 certification PASS: that verdict is the CEO's, and the owner
+ratifies.** The certifier's artifact carries `"result": "PASS"` because every gate's checks passed in the run; that field
+records an executed run, not a certification decision.
+
+#### 11.1 What was built
+
+| File | What |
+|---|---|
+| `engine/varshaphal/tajika_dignity.py` | The module of s10.5: the tables as constants, `dignity`, `interval_dignity`, `supremum`, `relation`, `triplicity_ruler`, `issue_component`, `component_payload` |
+| `engine/tests/test_tajika_dignity.py` | 240 tests, no skip: the frozen tables and answers, boundaries, suprema, intervals, refusals, the component record, isolation |
+| `validate_tajika_dignity_holdout.py` | The independent validator of s10.9. It imports nothing from `engine` for its references |
+| `scripts/certify_tajika_dignity.py` | G1 to G7 and NC1 to NC17. Every check takes the module under certification by name, so the controls and the mutants run the same checks against substituted copies |
+| `reports/tajika_dignity_v1/mutations.py`, `mutations.json` | The 40 named mutants of s10.10 and their results |
+| Registrations | CI (the validator, the base certifier step, the network guard), the certification-support lists (28/26), the capability declaration, `NON_DECLARING_SUPPORT`, scope coverage, ENGINE_STATUS 3.7.0, README, the count tests, C4 |
+
+P1's three files, and every other pinned file, are unchanged (G7). The component record is not persisted, so P1's store and schema
+are unchanged.
+
+#### 11.2 Order of work and the holdout
+
+1. The design, the seed and the controls were frozen at `eb03f97` before any P2 code (s10).
+2. The module was written and checked only against exposed material: `freeze.json`'s 194 G3a answers and the G3b and G3c suprema
+   (all equal), and hand-made synthetic births.
+3. **One development defect was found and fixed before the holdout was drawn.** A new pytest test found that the interval scan
+   dropped its last piece: with no surface inside an interval the low end's value was lost, and otherwise the value at the last
+   surface. The fix appends the interval's high end as the last piece's end. A regression test pins both cases, and was shown to
+   fail on the old scan (16.80351... against the true 16.80324...).
+4. The module, tests and validator were committed at `8e3b72a` **before the holdout was drawn**.
+5. The holdout comparison was then run: all 240 points, 60 intervals and 24 births passed, with 673 of 696 outputs `STABLE`, 9
+   `UNSTABLE` and 14 `UNKNOWN`. **The engine has not changed since `8e3b72a`.** The certifier, the negative controls and the
+   mutation runner re-execute the same comparison on the same seed; nothing was tuned against it.
+
+#### 11.3 Results (certifier run of `4c2a4bb`; artifact `certification/TAJIKA_DIGNITY_V1_certification.json`)
+
+| Gate | Result |
+|---|---|
+| G1 | The three witness files hash to s10.3. `reconcile.py` (hash-checked) reruns to 815 of 815, 0 raw disagreements, equal as parsed JSON to `g1_reconciliation.json`. `derive_freeze.py` (hash-checked) reproduces `freeze.json` exactly. The engine's tables equal `freeze.json` cell by cell: 12, 7, 60, 36, 12, 49, 12, 2, 24. All nine s8 perturbations are reported by `reconcile.py`; one perturbed engine cell of each of the 10 tables fails G1(d) |
+| G2 | 27 cells give the Tajika lord and never `D3_PARASHARA`'s; 9 agree. The decans equal the validator's ST 1.30 derivation. The import rule holds by syntax tree; nothing else in `engine` imports the module; the public API is s10.5's exactly. The drekkana substituted for the decans fails G2 and G3a |
+| G3a | All 194 frozen cases: the engine equals the frozen answer and the validator's independent derivation exactly. 82 of 84 states are reachable; Sun own hadda and Moon own hadda are structurally impossible (the hadda rulers are Mars, Mercury, Jupiter, Venus and Saturn only) |
+| G3b | The seven suprema equal the validator's and s10.2's, with every location and attained flag. Mercury 1279/72 (17;45;50) <= 18; all below 20. Mars and Jupiter are limits from the left |
+| G3c | The Sun's supremum is 5765/432 in Aries (below 17;30) and 905/72 in Leo (below 16): the equality reading is unsatisfiable. No expected value uses 17;30 or 16 |
+| G4 | 240 points equal the validator's in every field; 60 intervals equal its sets, bounds and flags; 24 T1 cells equal its Tejahsimha derivation |
+| G5 | 24 births: each component names its base, leaves the base's bytes unchanged and reissues byte-identical; the payload has exactly s10.6's fields and is canonical. Against the dense scan: 673 `STABLE`, 9 `UNSTABLE`, 14 `UNKNOWN` (673 of 696 `STABLE`; floor 500). Constructed: c1 (an hour birth whose Moon crosses a hadda and a ninth-part surface) gives `UNKNOWN` with two possible values; c2 (a lowered Moon bound, at the base and at the component) gives every Moon output and the Moon's strength `UNKNOWN`; c3 (a minute birth with a sunrise in its return interval, the Varsha Lagna fixed) gives the triplicity `UNSTABLE`, equal to the scan. Seven refusals, six distinct messages (the `AnnualBase` object shares the malformed-identity message, s11.6 item 2): a hand-built base: an identity with no stored record (L-d); a relabelled coherent base (L-e); a tampered stored base; a superseded base; a malformed identity; a wrong store; an AnnualBase object in place of an identity (hand-built) |
+| G6 | All 17 controls rejected by their named gates (19 runs with the sub-controls; table below) |
+| G7 | 65 files equal `b375376` by blob. Mutation audit: 40 of 40 killed, none equivalent. Regression and CI: s11.5 |
+
+**G6, each control and the gates that rejected it** (failure counts):
+
+| Control | Rejected by (failures) |
+|---|---|
+| NC1 hadda and decan values swapped (R1) | G1d (1), G3a (194) |
+| NC2 Mercury's Virgo hadda at 6 (R2) | G1d (1), G3a (5) |
+| NC3 note 35's ninth-part (R6) | G3a (7) |
+| NC4a fourfold values in place of the twofold | G1d (1), G3a (128) |
+| NC4b fivefold values in place of the twofold | G1d (1), G3a (155) |
+| NC5 Mercury moved into the Sun's group | G1d (20), G3a (101) |
+| NC6 the exaltation arc not folded at 180 | G3a (109) |
+| NC7a a divisor of 5 | G1d (1), G3a (194) |
+| NC7b exaltation omitted | G3a (187) |
+| NC8 the Parashari drekkana in place of the Tajika decans | G2 (55), G3a (107) |
+| NC9 20 whenever domicile and exaltation are both the planet's own | G3a (45) |
+| NC10 a T2-style triplicity | G1d (1), G4c (16) |
+| NC11 T1 with day and night exchanged | G1d (1), G4c (16) |
+| NC12 each sign given the next sign's hadda row | G1d (1), G3a (152) |
+| NC13 stability from the recorded point only (no enclosure) | G5c (11) |
+| NC14 sub-sign surfaces ignored (STABLE whenever the sign is) | G5c (4) |
+| NC15 the base's failed rate proof ignored | G5c (4) |
+| NC16 interval values judged at the interval ends only | G4b (50) |
+| NC17 a hand-built or relabelled annual base accepted | G5d (3) |
+
+#### 11.4 Mutation audit (s10.10)
+
+The runner substitutes each of the 40 named mutants into a copy of the module. It runs the certifier's G1(d) to G5(d) checks
+against that copy in-process, and pytest on the test file in a scratch work tree, restoring the file verified by hash. The
+unmutated module passes both first (pytest 240 passed in 9.63s; every check empty). **40 of 40 were killed; none survived, so no equivalence proof is
+needed.** Results: `reports/tajika_dignity_v1/mutations.json` (module SHA-256 `42a63c333b138e27441272a3c3c8ba45e49e4eb22e952d8e21ee3cf2846e1a93`, runner `a33514049aac6353121db23f053f517ba01be19d5e2e9b3efb99162b75588b70`).
+
+| Mutant | Killed by the checks | pytest |
+|---|---|---|
+| M01 an Aries hadda ruler swapped | G1d, G3a, G3b, G3c, G4a, G5b | killed |
+| M02 Mercury's Virgo extent 7 -> 6 | G1d, G3a, G4a | killed |
+| M03 Leo's decans as the drekkana | G1d, G2, G3a, G3b, G3c, G4a, G4b, G5b | killed |
+| M04 Virgo's ninth-part starting at Virgo | G1d, G3a, G3b, G3c, G4a, G4b, G5b, G5c | killed |
+| M05 the ninth-part index rounded | G3a, G3b, G3c, G4a, G4b, G5b, G5c | killed |
+| M06 Mercury in the luminaries' group | G1d, G3a, G3b, G3c, G4a, G4b, G5b, G5c | killed |
+| M07 own read as friend | G1d, G3a, G3b, G3c, G4a, G4b, G5b, G5c | killed |
+| M08 hadda and decan values swapped | G1d, G3a, G3b, G3c, G4a, G4b, G5b, G5c | killed |
+| M09 the enemy value 1/4 -> 1/8 | G1d, G3a, G4a, G4b, G5b, G5c | killed |
+| M10 divisor 5 | G1d, G3a, G3b, G3c, G4a, G4b, G5b, G5c | killed |
+| M11 exaltation divisor 10 | G1d, G3a, G3b, G3c, G4a, G4b, G5b, G5c | killed |
+| M12 the arc not folded | G3a, G3b, G3c, G4a, G4b, G5b, G5c | killed |
+| M13 the fall equal to the exaltation | G3a, G3b, G3c, G4a, G4b, G5b, G5c | killed |
+| M14 exaltation omitted | G3a, G4a | killed |
+| M15 <= at hadda boundaries | G3a, G3b, G4a | killed |
+| M16 a decan boundary owned by the earlier decan | G3a, G4a | killed |
+| M17 the sign index rounded | G2, G3a, G3b, G3c, G4a, G4b, G5b, G5c | killed |
+| M18 360 accepted, unreduced | none (pytest only) | killed |
+| M19 NaN and infinity accepted | none (pytest only) | killed |
+| M20 a bool accepted | none (pytest only) | killed |
+| M21 Rahu accepted | none (pytest only) | killed |
+| M22 T1's day and night swapped | G4c, G5b, G5c | killed |
+| M23 T2-style T1 | G4c, G5b, G5c | killed |
+| M24 supremum ignoring left limits | G3b | killed |
+| M25 attained always true | G3b | killed |
+| M26 intervals by their ends | G3c, G4b, G5b, G5c | killed |
+| M27 intervals ignoring interior (decan and ninth-part) breakpoints | G3b, G3c, G4b, G5b, G5c | killed |
+| M28 no wrap past 360 | none (pytest only) | killed |
+| M29 the enclosure without its rate term | G5b, G5c | passed |
+| M30 ETA dropped | G5c | passed |
+| M31 the base's failure ignored | G5c | passed |
+| M32 the speed check removed | G5c | killed |
+| M33 t* outside the interval not checked | G5c | passed |
+| M34 STABLE with nothing attained | G5b, G5c | passed |
+| M35 domicile from the recorded point only | G5b | passed |
+| M36 the triplicity's possible set taken from the cells only | G5c | passed |
+| M37 a superseded base not refused | G5d | killed |
+| M38 the identity omitting the base | G5a | killed |
+| M39 a non-canonical payload | G5a | passed |
+| M40 strength from the recorded point only | G5b, G5c | passed |
+
+#### 11.5 Regression, drift and CI
+
+| Check | Where | Result |
+|---|---|---|
+| Full pytest | Windows, the tree of `4c2a4bb` | 3307 passed, 0 failed, 0 skipped |
+| Every certifier | Linux, a native clone at `4c2a4bb` | All 28 PASS (base 10 including `certify_tajika_dignity`, oracle 18); tier-0 pytest 5 passed |
+| Evidence | `c9c1e5a` | Beyond the volatile fields, two understood changes, both from P2's new files: `modules_scanned` 250 -> 253 (the module, its certifier and its validator; 0 findings), and P1's R8 import list 19 -> 22 (the module's imports, within `ADR-0150` s3.1's rule; R8 passes) |
+| Artifact drift | `check_artifact_drift.py` | PASS: 88 files identical outside the volatile fields |
+| Governance and coverage gates | `check_adr_numbering`, `check_retired_identifiers`, `check_identifier_families`, `check_capability_state`, `check_scope_coverage` (28 artifacts, 525 members), `check_reachability` | All PASS |
+| CI | GitHub Actions on PR #80 | Given in the CEO checkpoint by run ID: this record precedes the push |
+
+The unmutated module passes the certifier's checks and pytest in the mutation runner, and the Windows certifier run passes, with
+the same G1 to G7 results as the Linux run.
+
+#### 11.6 Self-audit: where the implementation reads the frozen text, stated
+
+Each item is a reading of s10, made in the open; none narrows a gate.
+
+1. **G5(c) gained three constructed inputs beyond s10.8's three.** c4 (the return outside its interval), c5 (Saturn within `ETA`
+   of a ninth-part surface, with a degenerate return interval) and c6 (the triplicity over two cells, with two combinations
+   unattained). Each is a coherent forged base: P1's loader checks integrity and lineage, not recomputation, which is P1's
+   disclosed non-claim. They exist because M30, M33 and M36 would otherwise have no input that exercises them. They are additive.
+2. **G5(d) "hand-built" is read as `DP-045` s11.4 L-d:** an identity with no stored record behind it ("no such base record").
+   An `AnnualBase` object passed in place of an identity is also refused, with P1's malformed-identity message. Those two share a
+   message, which is disclosed here; the other five refusals each have their own.
+3. **NC4 and NC7 were run as sub-controls.** NC4a (fourfold) and NC4b (fivefold) are each rejected by G1(d) and G3a. NC7a (divisor
+   5) is rejected by G1(d) and G3a. NC7b (exaltation omitted) is a code change no table shows, so only G3a rejects it. s10.10 lists
+   G1(d) and G3a for NC7 as a whole.
+4. **The validator's ninth-parts** follow s10.9's element rule, read from Claude's T5 start-sign table, and it asserts that this
+   equals the continuous count of 3;20 parts from Aries.
+5. **G3c's engine check:** the supremum over each sign is `interval_dignity` over the closed sign, checked to exceed the value at
+   the next cusp, so the closed end cannot decide it.
+6. **G7's pins** cover every file in `engine/astronomy/` at `b375376`, not only the seven P1 lists, and every file of
+   `engine/evidence/` and `engine/convergence/`. The blobs are hardcoded, listed from `b375376`, because CI checks out shallow.
+   A file added or removed fails too. **The pins compare raw bytes.** The first draft normalized line endings and failed on
+   `engine/varshaphal/record.py`, which is committed with CRLF at `b375376`. Normalizing would hide a line-ending change, so the
+   comparison is now of the bytes as committed. `core.autocrlf` is false locally and on CI.
+7. **Mutant names read as implemented:** M09 lowers the domicile's enemy value only; M27 drops the decan and ninth-part
+   breakpoints; M34 reports `STABLE` with one possible value and nothing attained; M35 takes the domicile from the recorded sign.
+   The exact substitutions are in `mutations.py`.
+8. **G1(d) reads `F4_GROUPS` directly, not only through `relation`.** C3's S10 static reading showed that G1 declared
+   `F4_GROUPS` but reached it only through `relation`. G1(d) now also checks that the table partitions the seven planets and gives
+   each planet exactly `freeze.json`'s friends. A probe with Mars moved to the other group gives 20 G1(d) failures, while the real
+   module gives none. This strengthens the check: nothing is removed. The mutation audit was rerun on the final certifier
+   (run 3); runs 1 and 2, on earlier drafts, also killed all 40.
+9. **The module uses `getattr`** (once, over its own dataclass fields, to serialize the component payload). C4 therefore lists it among the modules with
+   dynamic dispatch, as it lists `engine.knowledge.registry`. C4: 393 in use and covered (was 388), 150 not in use (was 148),
+   0 violations. `record.superseded` gains its first caller, `issue_component`.
+10. **Five mutants are killed by pytest alone, not by the certifier's checks:** M18 (360 accepted), M19 (NaN and infinity
+   accepted), M20 (a bool accepted), M21 (Rahu accepted) and M28 (no wrap past 360). The first four guard input validation,
+   which the holdout's valid inputs never reach. M28 needs an interval that crosses 360, which no holdout interval does. Each
+   is killed by a named test in `engine/tests/test_tajika_dignity.py`. Of the other 35, 26 are killed by both routes and 9 by the
+   checks alone.
+11. **Two Stage C containment tests pin exact site inventories, and the module adds to both; each inventory is extended
+    narrowly, with its own argument.** `test_stage_c_containment_evidence.py` (ADR-0109 s2) proves that the five knowledge
+    methods C4 places `NOT_IN_USE` cannot be reached dynamically:
+    - The `getattr` inventory gains `getattr(value, field.name)`. The test now also asserts that its names come only from
+      `dataclasses.fields`, which names fields and never methods, and that the module imports nothing from `engine.knowledge`.
+      Three negative controls are each rejected: a planted third site, the new site retargeted to `'get'`, and the module
+      importing `engine.knowledge`.
+    - The `.get` inventory gains two dict receivers, `dict(base.at_recorded_birth)` and `recorded`. The test asserts that
+      `recorded` is assigned only from `dict(...)`.
+
+    Any other new site still fails both tests. The engine was not changed to avoid them: it has been fixed since `8e3b72a`,
+    before the holdout.
+12. **The certifier's checks name the module directly (`td.*`).** The controls and mutants rebind that name for the call, so one
+   code path serves the gates, the controls and the mutants, and C3's static reading sees each declared member.
+13. **What is not claimed:** the non-claims of s10.11 stand. F4 stays low-confidence (D9). G3b is exposed consistency evidence.
+   `UNKNOWN` is not `UNSTABLE`. The component record is not persisted. Synthetic only.
+
+#### 11.7 What this record does not do
+
+It does not claim a P2 certification PASS, merge anything, start P3 to P6, use real data, make a genuine claim, predict, compute
+confidence, change the roadmap, delete scratch material or start a Codex task. ENGINE_STATUS 3.7.0's listing takes effect only
+on the CEO's checkpoint, the owner's ratification and the merge.
+
 ---
 
 ## ADR-0152 - Forensic remediation bundle (F11, D1 to D7) ratified: Tier-0 fractional-second carry, KP full-profile judgment guard and sign-boundary proximity, transit `entered_division`, TRIKALAM local-day contract, H2 pre-selection exposure, DP-040 1-B/2-A/3-A, exact crossing roots and enumerated re-pins (owner decision)
