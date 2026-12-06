@@ -3,10 +3,10 @@ Document status header - keep current on every edit.
 -->
 | Field | Value |
 |---|---|
-| Status | **RECONCILED, PRE-FREEZE** (`ADR-0151` s8). Both transcriptions agree in all 815 structured cells. The freeze waits on the owner's decision O1 and the CEO's approvals O2 and O3. Claude's first transcription stays sealed outside Git; only its SHA-256 is recorded here. |
-| Version | 0.3.0 |
+| Status | **FROZEN** (`ADR-0151` s10). Both transcriptions agree in all 815 structured cells; O1 is owner-ratified (s9) and O2 and O3 CEO-approved (PR #80 comment `7456364206`). Both sealed files and the CEO's transcription are published unchanged in `reports/tajika_dignity_v1/witness/`, with their hashes and attribution. |
+| Version | 0.4.0 |
 | Owner | Project Owner (`ADR-0051` D4); second transcriber: ChatGPT as CEO (`ADR-0151` s1) |
-| Last updated | 2026-12-05 (`ADR-0151` s8: second transcription received; reconciliation recorded) |
+| Last updated | 2026-12-06 (`ADR-0151` s10: the design freeze; the witness files published after the rights check) |
 | Review cadence | On the second transcription's arrival, at the reveal and reconciliation, and at the design freeze |
 
 # TAJIKA_DIGNITY_V1: source locators and second-transcription worksheet (P2)
@@ -113,6 +113,14 @@ Recorded in `ADR-0151` s8 (2026-12-05). The CEO's instruction (PR #80 comment `7
 - **Source discrepancies:** R1 to R10, with Claude's proposed resolutions for the CEO's approval (`ADR-0151` s8). Both transcriptions record R1 to R5; Claude found R6 and R7 against the page.
 - **G3:** cannot be met as worded. The proposed replacement (known answers, W1's printed bounds, and the equality reading recorded as not satisfiable) waits on CEO approval.
 
+## 8a. Freeze record
+
+Recorded in `ADR-0151` s10 (2026-12-06). Each sealed file was checked against s7's rule (ratified in s9) and holds no barred
+material. Both are published unchanged with the CEO's transcription, in `reports/tajika_dignity_v1/witness/`, with
+`ATTRIBUTION.md`. The G1 reconciliation is reproducible there: `reconcile.py`, s8's script, byte-identical, and its output.
+The resolved tables, the witness's own discrepancies and the frozen G3 answers are in `freeze.json`, from `derive_freeze.py`.
+s8's statement that Mars has the highest supremum after Mercury is corrected in s10.2: it is Venus, 413/24.
+
 ## 9. Change history
 
 | Version | Date | Change |
@@ -120,3 +128,4 @@ Recorded in `ADR-0151` s8 (2026-12-05). The CEO's instruction (PR #80 comment `7
 | 0.1.0 | 2026-12-05 | Created under `ADR-0151`: locators, form and protocol. Claude's first transcription sealed outside Git. |
 | 0.2.0 | 2026-12-05 | `ADR-0151` s7: the rights clarification; W1's public locators; the second transcription waits on page access. |
 | 0.3.0 | 2026-12-05 | `ADR-0151` s8: second transcription received from the owner's library copy (the page-access wait is closed); s7 and s8 filled; reconciliation recorded. |
+| 0.4.0 | 2026-12-06 | `ADR-0151` s10: frozen. The witness files published unchanged after the rights check; the freeze record (s8a). |

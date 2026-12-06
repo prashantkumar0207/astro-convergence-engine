@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | INDEX ONLY - navigation aid, not evidence. See "What this file is" below. |
-| Version | 10.11.0 |
+| Version | 10.12.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-06 (`ADR-0151` s9: P2 integrated with `main` at `b375376`; O1 ratified as recorded in s7; integration checkpoint on PR #80; the freeze waits on the CEO's O2 and O3.) |
+| Last updated | 2026-12-06 (`ADR-0151` s10: P2 design frozen; witness files published; implementation follows.) |
 | Review cadence | Regenerate at the start of a session if stale; not load-bearing if it isn't. |
 
 # AI handoff: current state index
@@ -69,6 +69,28 @@ python scripts/check_adr_numbering.py             # highest issued ADR number
 - `CLAUDE.md` and `.claude/rules/*.md` - operating rules for an AI collaborator in this repository.
 
 ## Task handoff log (Claude -> ChatGPT, most recent first)
+
+### 2026-12-06 - `ADR-0151` s10: P2 design frozen (CEO O2 and O3 approved, comment `7456364206`); witness files published
+
+- **CEO disposition:** O2 and O3 approved and recorded verbatim (ASCII) in s10.1. The integration is accepted.
+- **The s8 correction (s10.2):** Venus's supremum, 413/24 = 17;12;30 at Taurus 0, is the highest after Mercury's, not Mars's.
+  - The probe's own output was right; Claude's summary misread it.
+  - All seven suprema equal the CEO's independent enumeration.
+  - Mars's and Jupiter's suprema are limits from the left, not attained.
+- **Witness evidence:** both sealed files passed s7's rights check and are published unchanged with the CEO's transcription in
+  `reports/tajika_dignity_v1/witness/`, with `ATTRIBUTION.md`. The three hashes equal s3 and s8.
+- **G1, reproducible:** s8's `reconcile.py`, byte-identical, gives 815 of 815 and 0 raw disagreements. `derive_freeze.py` gives
+  `freeze.json`: the resolved tables, the raw discrepancies with their resolutions, 194 G3a answers, the G3b and G3c suprema, 27 and
+  9 G2 cells, and the reachability matrix (Sun and Moon own hadda structurally impossible).
+- **Frozen before code (s10.4 to s10.10):**
+  - the tables and conventions;
+  - the module and API;
+  - the component record, decision surfaces and the enclosure-or-`UNKNOWN` stability;
+  - G1 to G7;
+  - the holdout rules (seed: this commit's SHA);
+  - 17 negative controls and 40 named mutants.
+- **Not done:** P2 code, certification, any merge, P3 to P6, real data, genuine claims, prediction, confidence, roadmap change, scratch
+  deletion, Codex task.
 
 ### 2026-12-06 - `ADR-0151` s9: O1 ratified as recorded in s7 (owner decision); P2 integration recorded
 
