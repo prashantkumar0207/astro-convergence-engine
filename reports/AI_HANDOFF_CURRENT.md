@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | INDEX ONLY - navigation aid, not evidence. See "What this file is" below. |
-| Version | 10.10.0 |
+| Version | 10.11.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-06 (P2 integrated with `main` at `b375376` (owner authorization); canonical records reconciled; O1 ratified; integration checkpoint on PR #80.) |
+| Last updated | 2026-12-06 (`ADR-0151` s9: P2 integrated with `main` at `b375376`; O1 ratified as recorded in s7; integration checkpoint on PR #80; the freeze waits on the CEO's O2 and O3.) |
 | Review cadence | Regenerate at the start of a session if stale; not load-bearing if it isn't. |
 
 # AI handoff: current state index
@@ -69,6 +69,21 @@ python scripts/check_adr_numbering.py             # highest issued ADR number
 - `CLAUDE.md` and `.claude/rules/*.md` - operating rules for an AI collaborator in this repository.
 
 ## Task handoff log (Claude -> ChatGPT, most recent first)
+
+### 2026-12-06 - `ADR-0151` s9: O1 ratified as recorded in s7 (owner decision); P2 integration recorded
+
+- **Decision:** the owner's instruction of 2026-12-06, transcribed verbatim in `ADR-0151` s9.
+  - **O1 = (a):** s7's narrow clarification of `DP-045` s2.1 is ratified as recorded. Structured W1 rule values may enter Git under
+    CC BY 4.0; prose, scans, page images and W2 to W5 material stay barred.
+  - **Integration:** P2 is integrated with `main` at `b375376` (merge `f752814`, the entry below), and the canonical records are
+    reconciled.
+- **Sealed evidence:** unchanged and outside Git until the freeze. Both files are committed unchanged at the freeze, after a check
+  against s7's rule. O4 is unchanged.
+- **Next:** the CEO's O2 (the G3 replacement) and O3 (R1 to R10). After both are resolved, Claude proceeds under `ADR-0151` s1: the
+  freeze (s10, since s9 is this record), implementation, certification, self-audit and one consolidated CEO checkpoint.
+- **Not authorized:** any merge (P2's included) and any additional milestone. s1's restrictions stand.
+- **Not done:** freeze, P2 code, publication of the sealed files, P3 to P6, real data, genuine claims, prediction, confidence, roadmap
+  change, scratch deletion, Codex task.
 
 ### 2026-12-06 - P2 integrated with `main` at `b375376` (owner authorization); canonical records reconciled across both lineages
 

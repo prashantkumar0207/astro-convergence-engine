@@ -16664,6 +16664,49 @@ checkpoint, without routine interruptions (`ADR-0151` s1; comment `7436049343`).
 **Not done:** freeze, code, publication of the sealed files, P3 to P6, merge, real data, genuine claims, prediction, confidence,
 roadmap change, scratch deletion. D9 = F4 and D19 = T1 are unchanged. No Codex task.
 
+### 9. Owner decision: P2 integrated with the repaired `main`; O1 ratified as recorded in s7 (2026-12-06)
+
+**Status:** **ACCEPTED** (owner decision). The owner gave this instruction to Claude directly on 2026-12-06. It was not posted on PR #80
+when this was written; the newest comment there was `7445677413`.
+
+Owner text, verbatim (ASCII transcription; the section sign is written "s"):
+
+> Authorize P2 integration with the repaired main at b37537637119400529d9806efd5b812c2e44a5b3, reconciliation of the canonical records,
+> and ratify O1 as recorded in ADR-0151 s7. Preserve the sealed evidence. Proceed with P2 under its existing authorization after the CEO
+> resolves O2 and O3. No merge or additional milestone is authorized.
+
+**Effect:**
+- **O1 is decided: option (a), ratify as recorded (s8).** s7's narrow clarification of `DP-045` s2.1 is owner-ratified.
+  - **Allowed:** structured transcriptions of W1's rule values, attributed under CC BY 4.0. That means signs, planets, degrees, points and
+    strength values, with locators and short descriptions in ACE's words.
+  - **Still barred:** reproduced prose (source text or translation), page images, scans, and any material from W2 to W5.
+  - **`DP-045` itself is not edited.** s7 and this section govern where the two differ.
+  - **Consequence, as s8 states for (a):** the reconciled tables enter the design and the engine, and both transcriptions are committed
+    unchanged at the freeze, so G1 can be a repository gate that CI reruns.
+  - This meets the condition in the CEO's instruction (PR #80 comment `7436049343`) and in the forensic comments `7436014031` and
+    `7436020054`: the clarification needed the owner's explicit ratification.
+- **The sealed evidence is preserved.**
+  - Both sealed files stay unchanged and outside Git until the freeze. Their hashes were rechecked on 2026-12-06 and equal s3's
+    (`52aaae03...76f2`, `c57e2bf6...9e62`).
+  - They are committed at the freeze, unchanged, and at no earlier point. Before that, Claude checks each against s7's rule; a file that
+    holds anything s7 still bars is reported to the CEO instead of committed.
+  - O4 (the CEO's inspection of the sealed files on request) is unchanged.
+- **The integration.** Merge commit `f752814e85b7607e2da51f1de8014f5fbf236994` on `tajika-dignity-v1`, parents `7607e3f` and `b375376`
+  (the PR #81 merge, `ADR-0152` s5).
+  - It is a normal two-parent merge: no rebase and no force-push.
+  - `docs/DECISION_LOG.md` merged automatically, and this entry precedes `ADR-0152`.
+  - Three records were reconciled by hand: the execution state, ENGINE_STATUS and the handoff.
+  - Every other file equals one parent: P2's worksheet and form equal `7607e3f`, and all code, tests, scripts and certification artifacts
+    equal `b375376`.
+- **What follows.** O1 is decided. The CEO's O2 (the G3 replacement and its controls) and O3 (the resolutions R1 to R10) remain.
+  - After the CEO resolves both, Claude proceeds under s1's existing authorization: the freeze, implementation, certification, Claude's
+    self-audit and one consolidated CEO checkpoint.
+  - s8 places the freeze in "s9 of this entry". This section takes s9, so the freeze will be s10. s8 is not edited.
+- **Not authorized:** any merge (P2's included) and any additional milestone. s1's not-authorized list stands unchanged.
+
+**Delegation screen (`ADR-0145`):** the decision is the owner's. The integration and the recording are Claude's. O2 and O3 are the CEO's.
+No Codex task.
+
 ---
 
 ## ADR-0152 - Forensic remediation bundle (F11, D1 to D7) ratified: Tier-0 fractional-second carry, KP full-profile judgment guard and sign-boundary proximity, transit `entered_division`, TRIKALAM local-day contract, H2 pre-selection exposure, DP-040 1-B/2-A/3-A, exact crossing roots and enumerated re-pins (owner decision)

@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | **ACCEPTED (`ADR-0062`) - canonical, machine-checkable current-state record.** Regenerate/refresh on every meaningful implementation task, same discipline as `reports/AI_HANDOFF_CURRENT.md`. |
-| Version | 8.10.0 |
+| Version | 8.11.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-06 (**P2 `tajika-dignity-v1` integrated with `main` at `b375376` (owner authorization, 2026-12-06); canonical records reconciled across both lineages. P2 stays pre-freeze.**) |
+| Last updated | 2026-12-06 (**`ADR-0151` s9: P2 integrated with `main` at `b375376` and O1 ratified as recorded in s7 (owner decision). P2 stays pre-freeze; the freeze waits on the CEO's O2 and O3.**) |
 | Review cadence | Refresh at the start of a session if stale; not load-bearing if it isn't. |
 
 # ACE execution state
@@ -44,19 +44,19 @@ independently is in these fields plus the pointers they name.
 |---|---|
 | `CURRENT_PHASE` | **VARSHAPHAL entered** (`ADR-0150` s1). CONVERGENCE V1 exited (`ADR-0147`); INTERPRETATION exited (`ADR-0138`). The `ADR-0152` forensic remediation is in force on `main` (PR #81 merged, `b375376`); no phase change. |
 | `CURRENT_MILESTONE` | P2 `TAJIKA_DIGNITY_V1` (`ADR-0151`; D9 F4, D19 T1): **reconciled, pre-freeze** (s8), integrated with `main` at `b375376`. The CEO's second transcription (PR #80 comment `7435933060`) and Claude's sealed first transcription agree in all 815 structured cells. On `main`: P1 `VARSHA_RECORD_V1` and the `ADR-0152` remediation. Q8 s9's exit is not met. |
-| `CURRENT_AUTHORIZED_TASK` | P2 only (`ADR-0151` s1), with the owner's instruction of 2026-12-06: integrate P2 with `main` at `b375376`, reconcile the canonical records, and ratify O1 as recorded in `ADR-0151` s7 (recorded in `ADR-0151` s9, in the records commit after this merge). Next, after the CEO resolves O2 and O3: freeze, implementation, certification, self-audit, one consolidated CEO checkpoint. Not authorized: any merge (the P2 merge included), an additional milestone, P3 to P6, D7, D8, D10 to D15, D20, real data, genuine claims, prediction, confidence, roadmap change, acquisition or contact, scratch deletion, Codex. |
+| `CURRENT_AUTHORIZED_TASK` | P2 only (`ADR-0151` s1), with the owner's decision of 2026-12-06 (`ADR-0151` s9): P2 integrated with `main` at `b375376`, the canonical records reconciled, and O1 ratified as recorded in s7. Next, after the CEO resolves O2 and O3: the freeze (`ADR-0151` s10), implementation, certification, self-audit, one consolidated CEO checkpoint. Not authorized: any merge (the P2 merge included), an additional milestone, P3 to P6, D7, D8, D10 to D15, D20, real data, genuine claims, prediction, confidence, roadmap change, acquisition or contact, scratch deletion, Codex. |
 | `TASK_OWNER` | CHATGPT (CEO; O2: G3, O3: discrepancy resolutions). Then CLAUDE (the freeze onward). |
 | `STATUS` | Two certified analytical systems (Parashari; KP, `ADR-0139`). Certified support, not declared: `PARASHARI_HOUSE_LORD_V1`, `SOLAR_RETURN_V1`, `SUPPORT_PATHS_V1`, `VARSHA_RECORD_V1`. In force on `main` since the PR #81 merge (`b375376`; `ADR-0152` s5): `TRANSIT_V1` gates F to H and the three overclaims disposed; `TRIKALAM_V1` local-day contract; `EVIDENCE_FOUNDATIONS_V1` H2 exposure rule; Tier-0 fractional-second carry; KP judgment guard and sign-boundary fields. P2 adds no capability yet. |
-| `LAST_COMPLETED_ACTION` | P2 integrated with `main` at `b375376`: a normal two-parent merge into `tajika-dignity-v1`. `docs/DECISION_LOG.md` merged automatically (`ADR-0151` before `ADR-0152`); the three conflicting records (this file, `docs/ENGINE_STATUS.md`, the handoff) were reconciled by hand; every other file equals one parent. Sealed hashes rechecked, unchanged. Before: `ADR-0151` s8 on P2 (815 of 815 cells agree), and the PR #81 merge on `main`. |
+| `LAST_COMPLETED_ACTION` | `ADR-0151` s9: the owner's decision recorded (O1 ratified as recorded in s7; integration authorized), after the integration merge `f752814` (parents `7607e3f` and `b375376`): `docs/DECISION_LOG.md` merged automatically, the three conflicting records reconciled by hand, every other file equal to one parent. Sealed hashes rechecked, unchanged; the files stay outside Git until the freeze. |
 | `LAST_COMMIT` (main) | `b37537637119400529d9806efd5b812c2e44a5b3` (PR #81 merge, `ADR-0152` s5; parents `dea7ea5` and `d5acfe3`; post-merge CI `47623236409`, 4/4). |
 | `LAST_COMMIT` (branches) | `tajika-dignity-v1` (P2, PR #80, draft): `7607e3f` plus the integration merge with `main` at `b375376`; live Git gives its tip. `forensic-remediation-2026-12-05` merged at `d5acfe3` and kept. `varshaphal-specification` merged at `f10ad7c` and kept. |
 | `LAST_CI_RUN` | On `main`: `47623236409` at `b375376`, 4/4. On P2 before the integration: `47507938488` at `7607e3f`, 4/4. Runs for the integrated P2 head are read live (`gh run list --branch tajika-dignity-v1`). |
 | `LAST_CEO_DECISION` | P2: PR #80 comment `7436049343` (reconcile locally; keep the sealed transcriptions outside Git pending the owner's ratification of `ADR-0151` s7; no freeze or code until the approvals are resolved). Remediation: PASS at `e8e0312` (PR #81 comment `7453245739`). |
-| `NEXT_AUTHORIZED_ACTION` | CEO: O2 and O3 (and O4 if wanted). Then Claude, under `ADR-0151` s1: the freeze, implementation, certification, self-audit and one consolidated CEO checkpoint. |
+| `NEXT_AUTHORIZED_ACTION` | CEO: O2 and O3 (and O4 if wanted). Then Claude, under `ADR-0151` s1: the freeze (`ADR-0151` s10), implementation, certification, self-audit and one consolidated CEO checkpoint. |
 | `WAITING_FOR` | CHATGPT (CEO): O2 (G3 replacement) and O3 (resolutions R1 to R10). |
 | `BLOCKER` | The freeze and all P2 code wait on O2 and O3 (`ADR-0151` s7, s8). |
 | `CEO_APPROVAL_REQUIRED` | O2 and O3 before the freeze. After certification: the consolidated P2 checkpoint. |
-| `CLAUDE_ACTION_REQUIRED` | Record O1's ratification (`ADR-0151` s9); then none until the CEO resolves O2 and O3. |
+| `CLAUDE_ACTION_REQUIRED` | None until the CEO resolves O2 and O3. |
 | `CHATGPT_ACTION_REQUIRED` | Decide O2 and O3 on PR #80 (and O4 if wanted). Optional: review the integration checkpoint. |
 | `USER_ACTION_REQUIRED` | None now (O1 ratified 2026-12-06). Later: P2 ratification after the CEO checkpoint; any P2 merge; Q8 s9 exit sufficiency stays separate. |
 | `HANDOFF_REQUIRED` | None beyond this file and the latest entry in `reports/AI_HANDOFF_CURRENT.md`. |
@@ -90,6 +90,7 @@ exactly as `reports/AI_HANDOFF_CURRENT.md` already requires of itself.
 | 8.8.0 | 2026-12-06 | **`ADR-0152` s4: the CEO's HOLD residuals H1 (D7) and H2 (D4) corrected; `crossing.py` re-pinned with lineage.** Current-status fields reconciled. |
 | 8.9.0 | 2026-12-06 | **`ADR-0152` s5: CEO PASS and owner ratification; PR #81 merge authorized.** Current-status fields reconciled. |
 | 8.10.0 | 2026-12-06 | **P2 integrated with `main` at `b375376` (owner authorization, 2026-12-06).** Current-status fields reconciled across both lineages, including the `main` fields. Both lineages issued 8.7.0 to 8.9.0; all six rows are kept as written (P2's dated 2026-12-05, `main`'s 2026-12-06). |
+| 8.11.0 | 2026-12-06 | **`ADR-0151` s9: O1 ratified as recorded in s7 (owner decision); P2 integrated with `main` at `b375376`.** Current-status fields reconciled. |
 | 8.1.0 | 2026-12-04 | **`DP-045` 1.1.0: CEO HOLD H1 to H3.** Current-status fields reconciled. |
 | 8.0.0 | 2026-12-04 | **`ADR-0149`, `DP-045`: the VARSHAPHAL specification.** Current-status fields reconciled. |
 | 7.99.0 | 2026-12-04 | **`ADR-0148` s13: SOLAR_RETURN_V1 ratified.** Current-status fields reconciled. |
