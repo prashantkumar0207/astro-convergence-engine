@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | CURRENT - regenerate on every certified change. Reconciled against live repository evidence 2026-09-05 per `ADR-0093`. Section 6's machine-readable capability block is now mechanically enforced against live sources by `scripts/check_capability_state.py` (`ADR-0094`); **the prose in sections 1-5 is not machine-checked and remains a manual discipline.** |
-| Version | 3.6.2 |
+| Version | 3.6.3 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-05 (`ADR-0152` forensic remediation bundle (owner decision), on the draft remediation PR; effective on its merge, which is not authorized.) |
+| Last updated | 2026-12-06 (`ADR-0152` remediation bundle (F11, D1 to D7, H1/H2): CEO PASS and owner ratification, `ADR-0152` s5; effective on the PR #81 merge, which the owner authorized.) |
 | Review cadence | TBD (see docs/OPEN_QUESTIONS.md Q1) |
 
 # Consolidated engine status
@@ -149,6 +149,7 @@ gates its capability and cites an ACCEPTED decision entry.
 
 | Version | Date | Change |
 |---|---|---|
+| 3.6.3 | 2026-12-06 | `ADR-0152` s5: the CEO's PASS (PR #81 comment `7453245739`) and the owner's ratification and merge authorization (comment `7453440312`). No list or count changes. Effective on the PR #81 merge. |
 | 3.6.2 | 2026-12-05 | Sections 1 and 2 prose: `ADR-0152` (F11, D1 to D7) recorded for transits, trikalam and the `returns()` disposition. No list or count changes. Effective on the remediation merge, which is not authorized. |
 | 3.6.1 | 2026-12-05 | Section 2: `VARSHA_RECORD_V1` ratified (`ADR-0150` s13). No list or count changes. Effective on the PR #79 merge, which is not authorized. |
 | 3.6.0 | 2026-12-04 | Section 6: `VARSHA_RECORD_V1` joins `certified_support_not_declared` (`ADR-0150` s8): the VARSHAPHAL annual base record, not a production analytical input. Counts 26/24 -> 27/25. Section 2 gains one paragraph. **Effective only on the CEO's PASS, the owner's ratification and the merge.** |

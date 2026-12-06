@@ -16514,6 +16514,63 @@ unchanged. Detail: `REMEDIATION_RECORD.md` v2.1.0 s10. Criteria: `EXIT_CRITERIA.
 **No certification PASS is issued.** The CEO decides PASS, HOLD or FAIL on the delta checkpoint. The owner decides
 any merge.
 
+### 5. CEO PASS and owner ratification; normal merge of PR #81 authorized (PR #81 comments `7453245739` and `7453440312`)
+
+**CEO certification checkpoint (comment `7453245739`): PASS.**
+- **Scope:** the ratified bundle, F11 and D1 to D7, with H1 and H2 closed.
+- **Exact approved head:** `e8e0312e5de1ba6fa1395f6ff7c7b7e1e3329ed1`.
+- **Base:** `main` `dea7ea53f265b44fe9cd89b564354526c7517a39`.
+- **CI:** run `47615759440`, 4/4.
+
+It supersedes the narrow HOLD in comment `7452162163`. The CEO's stated limits:
+- the PASS covers the ratified repair bundle, not every historical ACE capability;
+- the diagnostics used transcribed isolated logic, not a full checkout;
+- the full mutation battery and the repository suite were not independently rerun (the CI logs were read).
+
+The stale dasha docstring stays nonblocking backlog. The PASS was not itself a ratification or a merge authorization.
+
+**Owner ratification and merge authorization (comment `7453440312`, ASCII transcription):**
+
+> The owner replied "Authorise merge" to the CEO PASS and explicit merge request in comment 7453245739. The owner
+> ratifies the certified ADR-0152 remediation bundle (F11, D1-D7, H1/H2) and authorizes normal two-parent merge of PR
+> #81, approved head e8e0312e5de1ba6fa1395f6ff7c7b7e1e3329ed1, base dea7ea53f265b44fe9cd89b564354526c7517a39, CI
+> 47615759440 4/4. These refs were reverified immediately before this authorization.
+>
+> Claude: record the CEO PASS and this ratification in ADR-0152 and canonical state/handoff; if a records-only commit
+> is needed, prove exact non-record equality to the approved head and obtain green four-job CI before merging.
+> Reverify base/head, clean tree, mergeability and CI; ready the draft and perform the normal two-parent merge (no
+> squash/rebase, force push, deletion or unrelated edits). Verify merge SHA, exact reviewed tree and ancestry,
+> post-merge CI 4/4; record closure through the established canonical workflow. Return one concise evidence-backed
+> merge checkpoint on #81. Preserve P2 at 7607e3f3916cdf9251b49195ee9ab2d18146bffe and its sealed evidence; report
+> integration needs without changing P2 or implementing P2. O1-O3 remain pending. No additional scope, new Codex task,
+> real data or confidence/prediction claims authorized. Stop on actual scope drift, merge conflict or failed
+> verification.
+
+**Effect:**
+- The `ADR-0152` remediation bundle (F11, D1 to D7, H1/H2) is owner-ratified.
+- Its capability changes take effect with the PR #81 merge. They are recorded in `docs/ENGINE_STATUS.md` (3.6.3) and
+  in `docs/ACE_EXECUTION_STATE.md`.
+- `TRANSIT_V1`'s gates F to H and its three disposed overclaims, `TRIKALAM_V1`'s local-day contract,
+  `EVIDENCE_FOUNDATIONS_V1`'s H2 exposure rule, the Tier-0 fractional-second carry, and the KP judgment guard and
+  sign-boundary fields: all are effective on `main` from the merge.
+
+**Records-only commit.** This entry, the state, the handoff and `ENGINE_STATUS.md` are recorded in one commit on top
+of the approved head. Its diff from `e8e0312` touches only these four record files; the PR #81 merge checkpoint
+proves it. It must be green on four-job CI before the merge.
+
+**Closure (established workflow, as for PR #79).**
+- The merge SHA, tree and ancestry checks and the post-merge CI run are reported in the PR #81 merge checkpoint.
+- `main` itself is not committed to directly. The next branch reconciles the state and handoff fields that name
+  `main`.
+
+**P2 integration need (reported, not acted on):** P2 (`tajika-dignity-v1`, PR #80, `7607e3f`) is based on `dea7ea5`.
+After this merge it must integrate the new `main` lineage. That includes reconciling `docs/DECISION_LOG.md` (its
+`ADR-0151` goes before this `ADR-0152`, in identifier order, `ADR-0029`), `docs/ACE_EXECUTION_STATE.md` and `reports/AI_HANDOFF_CURRENT.md`, without
+losing `ADR-0151` or its sealed evidence. Nothing here changes or implements P2. O1 to O3 stay pending.
+
+**Not done:** no squash or rebase, force-push, branch deletion, scratch deletion, real data, protected-holdout
+exposure, prediction or confidence, or Codex task. No P2 change.
+
 ---
 
 ## ADR template (copy, do not edit above the line)

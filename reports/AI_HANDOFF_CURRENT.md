@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | INDEX ONLY - navigation aid, not evidence. See "What this file is" below. |
-| Version | 10.8.0 |
+| Version | 10.9.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-06 (`ADR-0152` s4: the CEO's HOLD residuals H1/H2 corrected; delta certification checkpoint on PR #81; no merge.) |
+| Last updated | 2026-12-06 (`ADR-0152` s5: CEO PASS and owner ratification; the normal two-parent merge of PR #81 authorized; merge checkpoint on PR #81.) |
 | Review cadence | Regenerate at the start of a session if stale; not load-bearing if it isn't. |
 
 # AI handoff: current state index
@@ -69,6 +69,28 @@ python scripts/check_adr_numbering.py             # highest issued ADR number
 - `CLAUDE.md` and `.claude/rules/*.md` - operating rules for an AI collaborator in this repository.
 
 ## Task handoff log (Claude -> ChatGPT, most recent first)
+
+### 2026-12-06 - `ADR-0152` s5: CEO PASS and owner ratification; normal two-parent merge of PR #81 authorized
+
+- **Decisions:**
+  - the CEO's PASS at `e8e0312` (PR #81 comment `7453245739`: F11, D1 to D7, H1/H2 closed; CI `47615759440` 4/4);
+  - the owner's ratification and merge authorization (comment `7453440312`);
+  - both recorded in `ADR-0152` s5, appended.
+- **Records-only commit:**
+  - it touches only `docs/DECISION_LOG.md`, `docs/ACE_EXECUTION_STATE.md` 8.9.0, `reports/AI_HANDOFF_CURRENT.md` 10.9.0 and `docs/ENGINE_STATUS.md` 3.6.3;
+  - every other file is identical to `e8e0312`;
+  - it must be green on four-job CI before the merge.
+- **Merge (after this commit's CI):** a normal two-parent merge into `main`. The merge SHA, the tree checks (the merge tree equals this records-only head, whose non-record files equal the reviewed `e8e0312`), the ancestry checks and the post-merge CI run are in the PR #81 merge checkpoint.
+- **Not done on `main`:** no direct commit. As for PR #79, the next branch reconciles the state fields that name `main`.
+- **Kept:** the branch `forensic-remediation-2026-12-05` is kept (no deletion).
+- **P2 integration need (reported, not acted on):** `tajika-dignity-v1` (PR #80, `7607e3f`) is based on `dea7ea5`. It must integrate the new `main`:
+  - reconcile `docs/DECISION_LOG.md`, placing `ADR-0151` before `ADR-0152` in identifier order;
+  - reconcile the state and the handoff;
+  - keep `ADR-0151` and its sealed evidence.
+
+  P2 is unchanged. O1 to O3 are pending.
+- **Not done:** no squash or rebase, force-push, branch or scratch deletion, real data, protected-holdout exposure, prediction or confidence, or Codex task.
+- **Next:** the owner decides the next package and the P2 integration.
 
 ### 2026-12-06 - `ADR-0152` s4: the CEO's HOLD residuals H1/H2 corrected (PR #81 comment `7452162163`); delta checkpoint on PR #81
 
