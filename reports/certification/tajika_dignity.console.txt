@@ -5,8 +5,8 @@ G1 witness, tables : 815 of 815; 9 perturbations detected; 10 engine cells
 G2 isolation       : 27 differ, 9 agree; drekkana control rejected
 G3 known answers   : 194 cases; 7 suprema; G3c recorded
 G4 holdout         : 240 points, 60 intervals, 24 T1 cells
-G5 component       : {'STABLE': 673, 'UNSTABLE': 9, 'UNKNOWN': 14}; 7 refusals
-G6 controls        : 19 rejected
-G7 non-invasiveness: 65 files pinned; 40 mutants
+G5 component       : {'STABLE': 682, 'UNSTABLE': 8, 'UNKNOWN': 6}; 7 refusals
+G6 controls        : 22 rejected
+G7 non-invasiveness: 65 files pinned; 48 mutants
 archived           : certification/TAJIKA_DIGNITY_V1_certification.json
 RESULT             : PASS (the builder's run; the verdict is the CEO's)

@@ -5,7 +5,7 @@ docs/VALIDATION_STANDARD.md s1. Do not edit: regenerate.
 
 - Decision entry: ADR-0151
 - Date: 2026-12-06
-- Scope: TAJIKA_DIGNITY_V1 (engine/varshaphal/tajika_dignity.py): the Tajika dignities of the seven planets (domicile, hadda, decan, ninth-part) under F4 and the twofold values, the exaltation strength and the pancavargi (vimshopaka) strength with divisor 4, exactly, at a longitude and over an interval; the zodiac suprema; the T1 triplicity; and an unpersisted component record of a verified VARSHA_RECORD_V1 annual base, each output proved STABLE or UNSTABLE across the birth-time interval, or UNKNOWN, with strength enclosures.
+- Scope: TAJIKA_DIGNITY_V1 (engine/varshaphal/tajika_dignity.py; ADR-0151 s10 as amended by s12): the Tajika dignities of the seven planets (domicile, hadda, decan, ninth-part) under F4 and the twofold values, the exaltation strength and the pancavargi (vimshopaka) strength with divisor 4, exactly, at a longitude and over an interval; the zodiac suprema; the T1 triplicity; and an unpersisted component record of a verified VARSHA_RECORD_V1 annual base, each output proved STABLE or UNSTABLE across the birth-time interval, or UNKNOWN, with strength enclosures.
 - Result: **PASS**
 
 ## Preconditions
@@ -20,12 +20,12 @@ docs/VALIDATION_STANDARD.md s1. Do not edit: regenerate.
 - **G3_known_answers_and_bounds**: G3a_cases=194, reachable_states=82, G3b_kind=exposed consistency evidence, not a blind holdout (s10.11)
 - **G4_protected_holdout**: points=240, intervals=60, triplicity_cells=24, seed=eb03f978654edf718bc5a2966eecbe0e1039b2b4
 - **G5_component_and_stability**: births=24, outputs=696, min_stable=500
-- **G6_negative_controls**: controls=19
-- **G7_non_invasiveness_and_mutation**: pinned_files=65, pins_commit=b37537637119400529d9806efd5b812c2e44a5b3, mutants=40, killed=40
+- **G6_negative_controls**: controls=22
+- **G7_non_invasiveness_and_mutation**: pinned_files=65, pins_commit=b37537637119400529d9806efd5b812c2e44a5b3, mutants=48, killed=48
 
 ## Capabilities (ADR-0101 s2)
 
-- **varshaphal.tajika_dignity**: 17 members; GATED
+- **varshaphal.tajika_dignity**: 18 members; GATED
 
 ## Scope not gated (ADR-0099 s4)
 
@@ -40,6 +40,9 @@ docs/VALIDATION_STANDARD.md s1. Do not edit: regenerate.
 - two transcriptions of one edition guard against misreading, not against an error in the edition
 - G3b is exposed consistency evidence, not a blind test
 - UNKNOWN is not UNSTABLE; rate bounds are inherited from P1, verified over a dense scan, not proved analytically
+- the enclosure assumes no direction of motion (s12.1); s10.6's directional formula is withdrawn
+- SOURCE_SELECTION is fixed provenance of the source choice (D9), not a computed, empirical or predictive confidence
+- the first G5 holdout (s10.9) is exposed regression evidence; the fresh holdout (s12.4) is the G5 acceptance
 - the component record is not persisted
 - Q8 s9's exit is not met; P3 to P6 are not authorized
 - synthetic births only; no real record

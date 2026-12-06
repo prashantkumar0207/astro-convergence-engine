@@ -1,7 +1,8 @@
-"""The 40 named mutants of ADR-0151 s10.10 (M01 to M40), each an exact source substitution in engine/varshaphal/tajika_dignity.py.
+"""The named mutants of ADR-0151 s10.10 (M01 to M40) and s12.3 (M41 to M48), each an exact source substitution in
+engine/varshaphal/tajika_dignity.py. M01 to M40 keep their meaning; M34's anchor follows the amended text (s12.3).
 
 Each mutant is run two ways, and is killed if either rejects it:
-- the certifier's gate checks G1(d) to G5(d) (scripts/certify_tajika_dignity.py `checks`), in this process, against a copy of
+- the certifier's gate checks G1(d) to G5(e) (scripts/certify_tajika_dignity.py `checks`), in this process, against a copy of
   the module with the substitution (the references, holdout bases and constructed cases built once, before any mutant);
 - pytest on engine/tests/test_tajika_dignity.py in a scratch git work tree (a detached checkout of the commit under audit),
   with the substituted file written in place and the original bytes restored and verified by hash afterwards.
@@ -93,8 +94,8 @@ MUTANTS = (
     ("M33", "t* outside the interval not checked", [("    elif not low_t <= t_star <= high_t:\n", "    elif False:\n")]),
     ("M34", "STABLE with nothing attained", [(
         '    return DignityState(output, "UNKNOWN", tuple(sorted(attained)), tuple(sorted(possible)),\n'
-        '                        "a possible value is not proved attained by any birth in the interval")\n',
-        '    return DignityState(output, "STABLE", tuple(sorted(possible))[:1], tuple(sorted(possible)), "")\n')]),
+        '                        "a possible value is not proved attained by any birth in the interval", source)\n',
+        '    return DignityState(output, "STABLE", tuple(sorted(possible))[:1], tuple(sorted(possible)), "", source)\n')]),
     ("M35", "domicile from the recorded point only", [(
         "    domicile_possible = {_domicile_label(planet, sign) for sign in sign_state.possible}\n"
         "    domicile_attained = {_domicile_label(planet, sign) for sign in sign_state.values}\n",
@@ -114,6 +115,32 @@ MUTANTS = (
         "        strength = PlanetStrength(",
         "        infimum, inf_attained = _extremum(_near_candidates, min)\n"
         "        supremum_, sup_attained = _extremum(_near_candidates, max)\n        strength = PlanetStrength(")]),
+    # ADR-0151 s12.3: A1's mutants.
+    ("M41", "s10.6's old enclosure restored", [(
+        "        radius = rate * max(Fraction(t_star) - Fraction(low_t), Fraction(high_t) - Fraction(t_star)) + eta\n"
+        "        low, high = exact - radius, exact + radius\n",
+        "        low = exact - rate * (Fraction(t_star) - Fraction(low_t)) - eta\n"
+        "        high = exact + rate * (Fraction(high_t) - Fraction(t_star)) + eta\n")]),
+    ("M42", "the radius from min, not max", [(
+        "        radius = rate * max(Fraction(t_star) - Fraction(low_t), Fraction(high_t) - Fraction(t_star)) + eta\n",
+        "        radius = rate * min(Fraction(t_star) - Fraction(low_t), Fraction(high_t) - Fraction(t_star)) + eta\n")]),
+    ("M43", "the radius from the recorded speed instead of B", [(
+        "        rate = Fraction(bound)\n", "        rate = abs(Fraction(speed))\n")]),
+    ("M44", "the provenance dropped from DignityPoint", [(
+        "                        exaltation_arc=arc, exaltation=exaltation, raw=raw, vimshopaka=raw / DIVISOR,\n"
+        "                        source_selection=SOURCE_SELECTION)\n",
+        "                        exaltation_arc=arc, exaltation=exaltation, raw=raw, vimshopaka=raw / DIVISOR,\n"
+        "                        source_selection=None)\n")]),
+    ("M45", "the provenance dropped from the component", [(
+        "profile=annual.profile, choices=CHOICES, source_selection=SOURCE_SELECTION,\n",
+        "profile=annual.profile, choices=CHOICES, source_selection=None,\n")]),
+    ("M46", "the provenance dropped from PlanetStrength", [(
+        '                                  _fraction_text(dignity(planet, exact % 360).vimshopaka), "", SOURCE_SELECTION)\n',
+        '                                  _fraction_text(dignity(planet, exact % 360).vimshopaka), "", None)\n')]),
+    ("M47", "the confidence relabelled high", [(
+        '("source_selection_confidence", "low")', '("source_selection_confidence", "high")')]),
+    ("M48", "the provenance attached to the triplicity", [(
+        '    return None if output.startswith("triplicity.") else SOURCE_SELECTION\n', "    return SOURCE_SELECTION\n")]),
 )
 
 #: Survivors proved equivalent (none expected; filled only with a stated proof).
@@ -177,7 +204,7 @@ def main():
         ctx.close()
     report = {
         "schema": "tajika_dignity_v1_mutations",
-        "adr": "ADR-0151 s10.10",
+        "adr": "ADR-0151 s10.10, s12.3",
         "module": MODULE,
         "module_sha256": digest(source.replace(b"\r\n", b"\n")),
         "runner_sha256": digest(Path(__file__).read_bytes()),

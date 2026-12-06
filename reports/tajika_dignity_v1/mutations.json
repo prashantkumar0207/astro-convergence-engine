@@ -1,14 +1,14 @@
 {
  "schema": "tajika_dignity_v1_mutations",
- "adr": "ADR-0151 s10.10",
+ "adr": "ADR-0151 s10.10, s12.3",
  "module": "engine/varshaphal/tajika_dignity.py",
- "module_sha256": "42a63c333b138e27441272a3c3c8ba45e49e4eb22e952d8e21ee3cf2846e1a93",
- "runner_sha256": "a33514049aac6353121db23f053f517ba01be19d5e2e9b3efb99162b75588b70",
- "certifier_sha256": "9d433443ec4030920b3fddf80cc1a20255a32e301ec6fff5c3020838f8f3b111",
+ "module_sha256": "316eb561e23a0626368f92f9c34373ba323aa4167804c436c3ce193651195d4a",
+ "runner_sha256": "d770ca280a1d78e5d7db925e9ea229537c2d6ef61a537f7a8f069acaf3fdea77",
+ "certifier_sha256": "52ec1d4bd9f7bb163cb10f7e9b29365dbfc59c8312e9e816bcda39f65f63f7d5",
  "baseline_passed": true,
- "baseline_pytest": "240 passed in 9.63s",
- "count": 40,
- "killed": 40,
+ "baseline_pytest": "255 passed in 3.74s",
+ "count": 48,
+ "killed": 48,
  "survivors": [],
  "results": [
   {
@@ -21,12 +21,13 @@
     "G3b",
     "G3c",
     "G4a",
-    "G5b"
+    "G5b",
+    "G5c"
    ],
    "first_failure": "G1(d) table hadda differs from freeze.json",
    "pytest_killed": true,
-   "pytest": "1 failed in 0.27s",
-   "seconds": 6.9,
+   "pytest": "1 failed in 0.29s",
+   "seconds": 2.4,
    "equivalent_proof": null
   },
   {
@@ -40,8 +41,8 @@
    ],
    "first_failure": "G1(d) table hadda differs from freeze.json",
    "pytest_killed": true,
-   "pytest": "1 failed in 0.26s",
-   "seconds": 6.7,
+   "pytest": "1 failed in 0.25s",
+   "seconds": 2.5,
    "equivalent_proof": null
   },
   {
@@ -60,8 +61,8 @@
    ],
    "first_failure": "G1(d) table decans differs from freeze.json",
    "pytest_killed": true,
-   "pytest": "1 failed in 0.26s",
-   "seconds": 6.9,
+   "pytest": "1 failed in 0.30s",
+   "seconds": 3.2,
    "equivalent_proof": null
   },
   {
@@ -80,8 +81,8 @@
    ],
    "first_failure": "G1(d) table ninth_part_start differs from freeze.json",
    "pytest_killed": true,
-   "pytest": "1 failed in 0.27s",
-   "seconds": 7.5,
+   "pytest": "1 failed in 0.25s",
+   "seconds": 2.7,
    "equivalent_proof": null
   },
   {
@@ -100,7 +101,7 @@
    "first_failure": "G3a state Sun.hadda.enemy",
    "pytest_killed": true,
    "pytest": "1 failed, 8 passed in 0.27s",
-   "seconds": 8.1,
+   "seconds": 2.4,
    "equivalent_proof": null
   },
   {
@@ -119,8 +120,8 @@
    ],
    "first_failure": "G1(d) table friends_F4 differs from freeze.json",
    "pytest_killed": true,
-   "pytest": "1 failed in 0.26s",
-   "seconds": 7.8,
+   "pytest": "1 failed in 0.28s",
+   "seconds": 2.6,
    "equivalent_proof": null
   },
   {
@@ -139,8 +140,8 @@
    ],
    "first_failure": "G1(d) relation Sun-Sun",
    "pytest_killed": true,
-   "pytest": "1 failed, 2 passed in 0.28s",
-   "seconds": 8.0,
+   "pytest": "1 failed, 2 passed in 0.34s",
+   "seconds": 2.9,
    "equivalent_proof": null
   },
   {
@@ -159,8 +160,8 @@
    ],
    "first_failure": "G1(d) table twofold differs from freeze.json",
    "pytest_killed": true,
-   "pytest": "1 failed in 0.34s",
-   "seconds": 8.0,
+   "pytest": "1 failed in 0.44s",
+   "seconds": 3.5,
    "equivalent_proof": null
   },
   {
@@ -178,7 +179,7 @@
    "first_failure": "G1(d) table twofold differs from freeze.json",
    "pytest_killed": true,
    "pytest": "1 failed in 0.26s",
-   "seconds": 7.9,
+   "seconds": 3.1,
    "equivalent_proof": null
   },
   {
@@ -197,8 +198,8 @@
    ],
    "first_failure": "G1(d) table divisor differs from freeze.json",
    "pytest_killed": true,
-   "pytest": "1 failed in 0.30s",
-   "seconds": 7.8,
+   "pytest": "1 failed in 0.24s",
+   "seconds": 2.6,
    "equivalent_proof": null
   },
   {
@@ -217,8 +218,8 @@
    ],
    "first_failure": "G1(d) table exaltation_divisor differs from freeze.json",
    "pytest_killed": true,
-   "pytest": "1 failed in 0.28s",
-   "seconds": 7.5,
+   "pytest": "1 failed in 0.25s",
+   "seconds": 2.6,
    "equivalent_proof": null
   },
   {
@@ -236,8 +237,8 @@
    ],
    "first_failure": "G3a state Sun.domicile.own",
    "pytest_killed": true,
-   "pytest": "1 failed, 4 passed in 0.28s",
-   "seconds": 7.6,
+   "pytest": "1 failed, 4 passed in 0.25s",
+   "seconds": 2.4,
    "equivalent_proof": null
   },
   {
@@ -255,8 +256,8 @@
    ],
    "first_failure": "G3a state Sun.domicile.own",
    "pytest_killed": true,
-   "pytest": "1 failed, 4 passed in 0.27s",
-   "seconds": 8.0,
+   "pytest": "1 failed, 4 passed in 0.36s",
+   "seconds": 2.7,
    "equivalent_proof": null
   },
   {
@@ -269,8 +270,8 @@
    ],
    "first_failure": "G3a state Sun.domicile.own",
    "pytest_killed": true,
-   "pytest": "1 failed, 4 passed in 0.30s",
-   "seconds": 7.7,
+   "pytest": "1 failed, 4 passed in 0.37s",
+   "seconds": 2.7,
    "equivalent_proof": null
   },
   {
@@ -284,8 +285,8 @@
    ],
    "first_failure": "G3a exaltation Saturn at its fall (arc 0)",
    "pytest_killed": true,
-   "pytest": "1 failed, 111 passed in 0.33s",
-   "seconds": 7.4,
+   "pytest": "1 failed, 111 passed in 0.50s",
+   "seconds": 2.9,
    "equivalent_proof": null
   },
   {
@@ -298,8 +299,8 @@
    ],
    "first_failure": "G3a exaltation Sun at its exaltation degree (arc 180)",
    "pytest_killed": true,
-   "pytest": "1 failed, 86 passed in 0.33s",
-   "seconds": 7.8,
+   "pytest": "1 failed, 86 passed in 0.29s",
+   "seconds": 2.7,
    "equivalent_proof": null
   },
   {
@@ -318,8 +319,8 @@
    ],
    "first_failure": "G2 Aries decan 3: Saturn, not the Tajika Venus",
    "pytest_killed": true,
-   "pytest": "1 failed, 11 passed in 0.27s",
-   "seconds": 7.9,
+   "pytest": "1 failed, 11 passed in 0.32s",
+   "seconds": 2.6,
    "equivalent_proof": null
   },
   {
@@ -329,8 +330,8 @@
    "by_checks": [],
    "first_failure": null,
    "pytest_killed": true,
-   "pytest": "1 failed, 223 passed in 0.51s",
-   "seconds": 6.4,
+   "pytest": "1 failed, 223 passed in 0.54s",
+   "seconds": 2.8,
    "equivalent_proof": null
   },
   {
@@ -340,8 +341,8 @@
    "by_checks": [],
    "first_failure": null,
    "pytest_killed": true,
-   "pytest": "1 failed, 221 passed in 0.56s",
-   "seconds": 8.2,
+   "pytest": "1 failed, 221 passed in 0.64s",
+   "seconds": 3.1,
    "equivalent_proof": null
   },
   {
@@ -351,8 +352,8 @@
    "by_checks": [],
    "first_failure": null,
    "pytest_killed": true,
-   "pytest": "1 failed, 218 passed in 0.64s",
-   "seconds": 8.6,
+   "pytest": "1 failed, 218 passed in 0.50s",
+   "seconds": 2.7,
    "equivalent_proof": null
   },
   {
@@ -362,8 +363,8 @@
    "by_checks": [],
    "first_failure": null,
    "pytest_killed": true,
-   "pytest": "1 failed, 213 passed in 0.54s",
-   "seconds": 8.4,
+   "pytest": "1 failed, 213 passed in 0.62s",
+   "seconds": 2.7,
    "equivalent_proof": null
   },
   {
@@ -377,8 +378,8 @@
    ],
    "first_failure": "G4(c) Aries day",
    "pytest_killed": true,
-   "pytest": "1 failed, 3 passed in 0.29s",
-   "seconds": 7.9,
+   "pytest": "1 failed, 3 passed in 0.28s",
+   "seconds": 2.9,
    "equivalent_proof": null
   },
   {
@@ -392,8 +393,8 @@
    ],
    "first_failure": "G4(c) Leo day",
    "pytest_killed": true,
-   "pytest": "1 failed, 3 passed in 0.28s",
-   "seconds": 8.0,
+   "pytest": "1 failed, 3 passed in 0.27s",
+   "seconds": 2.6,
    "equivalent_proof": null
   },
   {
@@ -406,7 +407,7 @@
    "first_failure": "G3b Mars: {'supremum': '3677/216', 'where': [['640/3', 'attained']], 'attained': True}",
    "pytest_killed": true,
    "pytest": "1 failed, 203 passed in 0.44s",
-   "seconds": 7.3,
+   "seconds": 2.7,
    "equivalent_proof": null
   },
   {
@@ -418,8 +419,8 @@
    ],
    "first_failure": "G3b Mars: {'supremum': '3697/216', 'where': [['650/3', 'left_limit']], 'attained': True}",
    "pytest_killed": true,
-   "pytest": "1 failed, 203 passed in 0.47s",
-   "seconds": 7.8,
+   "pytest": "1 failed, 203 passed in 0.42s",
+   "seconds": 2.7,
    "equivalent_proof": null
   },
   {
@@ -434,8 +435,8 @@
    ],
    "first_failure": "G3c Sun in Aries: the engine's supremum over the sign is not 5765/432",
    "pytest_killed": true,
-   "pytest": "1 failed, 209 passed in 0.56s",
-   "seconds": 6.9,
+   "pytest": "1 failed, 209 passed in 0.60s",
+   "seconds": 2.5,
    "equivalent_proof": null
   },
   {
@@ -451,19 +452,21 @@
    ],
    "first_failure": "G3b Sun: {'supremum': '1927/144', 'where': [['12', 'attained']], 'attained': True}",
    "pytest_killed": true,
-   "pytest": "1 failed, 201 passed in 0.40s",
-   "seconds": 6.5,
+   "pytest": "1 failed, 201 passed in 0.49s",
+   "seconds": 2.5,
    "equivalent_proof": null
   },
   {
    "id": "M28",
    "name": "no wrap past 360",
    "killed": true,
-   "by_checks": [],
-   "first_failure": null,
+   "by_checks": [
+    "G5c"
+   ],
+   "first_failure": "G5(c) c11: hadda is STABLE ['Jupiter:enemy'], frozen UNKNOWN ['Jupiter:enemy', 'Saturn:friend']",
    "pytest_killed": true,
-   "pytest": "1 failed, 210 passed in 0.51s",
-   "seconds": 7.0,
+   "pytest": "1 failed, 210 passed in 0.48s",
+   "seconds": 2.8,
    "equivalent_proof": null
   },
   {
@@ -474,10 +477,10 @@
     "G5b",
     "G5c"
    ],
-   "first_failure": "G5(b) birth 0: Sun strength ENCLOSED 1570596693793602781450867/170005193383307227693056..174510744804259527465573/18889465931478580854784 misses the scanned 23403713795085649/2533274790395904..5850928",
-   "pytest_killed": false,
-   "pytest": "240 passed in 8.39s",
-   "seconds": 16.0,
+   "first_failure": "G5(b) birth 0: Sun enclosure 430331999878013682061939/4722366482869645213696..430332009322746647801229/4722366482869645213696 is not s12.1's 3442655476381372700149409/37778931862957161709568..34426565",
+   "pytest_killed": true,
+   "pytest": "1 failed, 240 passed in 3.61s",
+   "seconds": 5.9,
    "equivalent_proof": null
   },
   {
@@ -485,12 +488,13 @@
    "name": "ETA dropped",
    "killed": true,
    "by_checks": [
+    "G5b",
     "G5c"
    ],
-   "first_failure": "G5(c) c5: Saturn within ETA of a ninth-part surface is STABLE with 1 possible",
-   "pytest_killed": false,
-   "pytest": "240 passed in 10.06s",
-   "seconds": 17.4,
+   "first_failure": "G5(b) birth 0: Sun enclosure 3442655514160304563106569/37778931862957161709568..3442656559445778075798775/37778931862957161709568 is not s12.1's 3442655476381372700149409/37778931862957161709568..3442",
+   "pytest_killed": true,
+   "pytest": "1 failed, 240 passed in 3.54s",
+   "seconds": 5.9,
    "equivalent_proof": null
   },
   {
@@ -502,8 +506,8 @@
    ],
    "first_failure": "G5(c) c2 (i): hadda.Moon is STABLE although P1's Moon proof failed",
    "pytest_killed": false,
-   "pytest": "240 passed in 9.95s",
-   "seconds": 19.3,
+   "pytest": "255 passed in 3.57s",
+   "seconds": 5.9,
    "equivalent_proof": null
   },
   {
@@ -515,8 +519,8 @@
    ],
    "first_failure": "G5(c) c2 (ii): hadda.Moon is STABLE with the Moon above its bound",
    "pytest_killed": true,
-   "pytest": "1 failed, 235 passed in 7.10s",
-   "seconds": 15.0,
+   "pytest": "1 failed, 235 passed in 3.53s",
+   "seconds": 6.0,
    "equivalent_proof": null
   },
   {
@@ -528,8 +532,8 @@
    ],
    "first_failure": "G5(c) c4: hadda.Sun is STABLE with the return outside its interval",
    "pytest_killed": false,
-   "pytest": "240 passed in 8.84s",
-   "seconds": 16.9,
+   "pytest": "255 passed in 4.00s",
+   "seconds": 9.2,
    "equivalent_proof": null
   },
   {
@@ -540,10 +544,10 @@
     "G5b",
     "G5c"
    ],
-   "first_failure": "G5(b) birth 2: ninth_part.Moon STABLE ['Mars:friend'], scan ['Mars:friend', 'Venus:enemy']",
-   "pytest_killed": false,
-   "pytest": "240 passed in 8.80s",
-   "seconds": 16.4,
+   "first_failure": "G5(b) birth 2: decan.Moon STABLE ['Mercury:enemy'], scan ['Mercury:enemy', 'Venus:enemy']",
+   "pytest_killed": true,
+   "pytest": "1 failed, 240 passed in 3.89s",
+   "seconds": 7.0,
    "equivalent_proof": null
   },
   {
@@ -553,10 +557,10 @@
    "by_checks": [
     "G5b"
    ],
-   "first_failure": "G5(b) birth 5: domicile.Sun STABLE ['Jupiter:friend'], scan ['Jupiter:friend', 'Mars:friend']",
+   "first_failure": "G5(b) exposed birth 5: domicile.Sun STABLE ['Jupiter:friend'], scan ['Jupiter:friend', 'Mars:friend']",
    "pytest_killed": false,
-   "pytest": "240 passed in 17.57s",
-   "seconds": 25.3,
+   "pytest": "255 passed in 4.52s",
+   "seconds": 7.0,
    "equivalent_proof": null
   },
   {
@@ -568,8 +572,8 @@
    ],
    "first_failure": "G5(c) c6: the triplicity over two cells is UNSTABLE ('Moon', 'Sun') of ('Moon', 'Sun')",
    "pytest_killed": false,
-   "pytest": "240 passed in 11.83s",
-   "seconds": 18.6,
+   "pytest": "255 passed in 4.01s",
+   "seconds": 6.4,
    "equivalent_proof": null
   },
   {
@@ -581,8 +585,8 @@
    ],
    "first_failure": "G5(d) not refused: a superseded base",
    "pytest_killed": true,
-   "pytest": "1 failed, 236 passed in 8.33s",
-   "seconds": 13.5,
+   "pytest": "1 failed, 236 passed in 3.37s",
+   "seconds": 5.3,
    "equivalent_proof": null
   },
   {
@@ -592,10 +596,10 @@
    "by_checks": [
     "G5a"
    ],
-   "first_failure": "G5(a) birth 0: the payload's fields are not s10.6's: ['at_recorded_birth', 'capability', 'choices', 'profile', 'states', 'strengths', 'type', 'version']",
+   "first_failure": "G5(a) birth 0: the payload's fields are not s10.6's: ['at_recorded_birth', 'capability', 'choices', 'profile', 'source_selection', 'states', 'strengths', 'type', 'version']",
    "pytest_killed": true,
-   "pytest": "1 failed, 232 passed in 2.37s",
-   "seconds": 9.1,
+   "pytest": "1 failed, 232 passed in 1.22s",
+   "seconds": 3.6,
    "equivalent_proof": null
   },
   {
@@ -607,8 +611,8 @@
    ],
    "first_failure": "G5(a) birth 0: the payload is not canonical",
    "pytest_killed": false,
-   "pytest": "240 passed in 13.70s",
-   "seconds": 21.5,
+   "pytest": "255 passed in 3.82s",
+   "seconds": 6.1,
    "equivalent_proof": null
   },
   {
@@ -619,10 +623,117 @@
     "G5b",
     "G5c"
    ],
-   "first_failure": "G5(b) birth 0: Sun strength ENCLOSED 1570596693793602781450867/170005193383307227693056..174510744804259527465573/18889465931478580854784 misses the scanned 23403713795085649/2533274790395904..5850928",
-   "pytest_killed": false,
-   "pytest": "240 passed in 10.62s",
-   "seconds": 18.1,
+   "first_failure": "G5(b) birth 0: Sun strength ENCLOSED 1635703326932723133190771/170005193383307227693056..545234445459152032976687/56668397794435742564352 misses the scanned 6093469558241149/633318697598976..812462659",
+   "pytest_killed": true,
+   "pytest": "1 failed, 240 passed in 3.66s",
+   "seconds": 6.1,
+   "equivalent_proof": null
+  },
+  {
+   "id": "M41",
+   "name": "s10.6's old enclosure restored",
+   "killed": true,
+   "by_checks": [
+    "G5b",
+    "G5c"
+   ],
+   "first_failure": "G5(b) birth 0: Sun enclosure 220329950490884832604615949/2417851639229258349412352..3442656597224709938755935/37778931862957161709568 is not s12.1's 3442655476381372700149409/37778931862957161709568..",
+   "pytest_killed": true,
+   "pytest": "1 failed, 240 passed in 3.78s",
+   "seconds": 6.3,
+   "equivalent_proof": null
+  },
+  {
+   "id": "M42",
+   "name": "the radius from min, not max",
+   "killed": true,
+   "by_checks": [
+    "G5b",
+    "G5c"
+   ],
+   "first_failure": "G5(b) birth 0: Sun enclosure 220329950490884832604615949/2417851639229258349412352..220330022219904456285326067/2417851639229258349412352 is not s12.1's 3442655476381372700149409/377789318629571617095",
+   "pytest_killed": true,
+   "pytest": "1 failed, 240 passed in 4.55s",
+   "seconds": 6.8,
+   "equivalent_proof": null
+  },
+  {
+   "id": "M43",
+   "name": "the radius from the recorded speed instead of B",
+   "killed": true,
+   "by_checks": [
+    "G5b",
+    "G5c"
+   ],
+   "first_failure": "G5(b) birth 0: Sun enclosure 13770622182605618573514149/151115727451828646838272..13770626111818711982107227/151115727451828646838272 is not s12.1's 3442655476381372700149409/37778931862957161709568..",
+   "pytest_killed": true,
+   "pytest": "1 failed, 240 passed in 4.17s",
+   "seconds": 8.0,
+   "equivalent_proof": null
+  },
+  {
+   "id": "M44",
+   "name": "the provenance dropped from DignityPoint",
+   "killed": true,
+   "by_checks": [
+    "G5e"
+   ],
+   "first_failure": "G5(e) point 0: no provenance",
+   "pytest_killed": true,
+   "pytest": "1 failed, 253 passed in 3.49s",
+   "seconds": 5.8,
+   "equivalent_proof": null
+  },
+  {
+   "id": "M45",
+   "name": "the provenance dropped from the component",
+   "killed": true,
+   "by_checks": [
+    "G5e"
+   ],
+   "first_failure": "G5(e) birth 0: the component does not carry the provenance",
+   "pytest_killed": true,
+   "pytest": "1 failed, 253 passed in 3.59s",
+   "seconds": 6.0,
+   "equivalent_proof": null
+  },
+  {
+   "id": "M46",
+   "name": "the provenance dropped from PlanetStrength",
+   "killed": true,
+   "by_checks": [
+    "G5e"
+   ],
+   "first_failure": "G5(e) birth 0: Sun strength provenance None",
+   "pytest_killed": true,
+   "pytest": "1 failed, 253 passed in 3.44s",
+   "seconds": 5.7,
+   "equivalent_proof": null
+  },
+  {
+   "id": "M47",
+   "name": "the confidence relabelled high",
+   "killed": true,
+   "by_checks": [
+    "G5e"
+   ],
+   "first_failure": "G5(e) SOURCE_SELECTION is not s12.2's value",
+   "pytest_killed": true,
+   "pytest": "1 failed, 252 passed in 3.78s",
+   "seconds": 6.5,
+   "equivalent_proof": null
+  },
+  {
+   "id": "M48",
+   "name": "the provenance attached to the triplicity",
+   "killed": true,
+   "by_checks": [
+    "G5e"
+   ],
+   "first_failure": "G5(e) birth 0: triplicity.varsha_lagna provenance (('friendship_table', 'F4'), ('decision', 'D9'), ('source_selection_confidence', 'low'), ('nature', 'a fixed qualifier on the choice of source; not a ",
+   "pytest_killed": true,
+   "pytest": "1 failed, 253 passed in 3.48s",
+   "seconds": 5.7,
    "equivalent_proof": null
   }
  ]

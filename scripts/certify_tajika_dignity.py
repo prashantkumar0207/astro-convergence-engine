@@ -1,5 +1,6 @@
 """TAJIKA_DIGNITY_V1 CERTIFICATION RUNNER (ADR-0151 s10; the design, G1 to G7, the holdout, NC1 to NC17 and the 40 mutants
-frozen at eb03f97 before this file existed).
+frozen at eb03f97 before this file existed; amendment A1, s12, frozen at 958f3d0: the corrected enclosure, c7 to c12, the D9
+provenance and G5(e), NC18 to NC20, M41 to M48, and the fresh G5 holdout).
 
 Regenerates certification/TAJIKA_DIGNITY_V1_certification.json FROM SCRATCH on every run; the stored JSON is never accepted
 as proof. The holdout's expected values come from the independent validator, run as its own process with the engine never
@@ -75,7 +76,14 @@ PUBLIC_FUNCTIONS = {"relation": ("planet", "ruler"), "dignity": ("planet", "long
                     "triplicity_ruler": ("sign", "day_night"), "issue_component": ("store", "entities", "base"),
                     "component_payload": ("component",)}
 ALLOWED_ENGINE_IMPORTS = {"engine.varshaphal", "engine.varshaphal.record"}
-COMPONENT_FIELDS = {"type", "base", "capability", "version", "profile", "choices", "states", "strengths", "at_recorded_birth"}
+COMPONENT_FIELDS = {"type", "base", "capability", "version", "profile", "choices", "source_selection", "states", "strengths",
+                    "at_recorded_birth"}
+#: s12.1: the discriminating constructed cases, derived before code (a1_derive_cases.py), and their file's SHA-256.
+A1_CASES = OUT / "a1_cases.json"
+A1_CASES_SHA256 = "c13904aaa549ef262c78be39f9de1dea81948e9076e9a036fd9dc35892de6077"
+A1_DERIVE_SHA256 = "5991a4dc4fe806568891bc20799feb751d2b706aea025ffdd012a5dcae9a774a"
+#: s12.2: the 28 friendship-dependent states of a component, then the triplicity (None).
+SOURCE_SELECTION_SHA256 = "b231b5df34bf0137b2121240f8c6176e89f6945b26aca992b44e4a9b0aca2e89"
 
 #: s10.8 G7: git blobs at main b375376 (the P2 integration base): P1's three files, SOLAR_RETURN_V1 and its crossing kernel,
 #: the Parashari D3, the Tier-0 astronomy and models SOLAR_RETURN_V1 freezes, and every file of engine/evidence/ and
@@ -277,7 +285,8 @@ def references():
     data = json.loads(result.stdout)
     counts = {key: len(value) for key, value in data["results"].items()}
     if data["engine_imported"] is not False or data["seed"] != independent.SEED or counts["points"] != 240 or \
-            counts["intervals"] != 60 or counts["births"] != BIRTHS or counts["g3a"] != 194:
+            counts["intervals"] != 60 or counts["births"] != BIRTHS or counts["g3a"] != 194 or \
+            data["g5_seed"] != independent.G5_SEED or counts["births_a1"] != BIRTHS:
         fail(f"the references were not produced apart from the engine, from the frozen seed, in full: {counts}")
     return data["results"]
 
@@ -376,10 +385,14 @@ class Context:
         self.c1 = search(find_c1, "c1")
         self.c3 = search(find_c3, "c3")
         self.fx = Fixture()
-        self.holdout = []
-        for item in self.refs["births"]:
+        self.holdout = []          # s12.4: the fresh G5 holdout
+        for item in self.refs["births_a1"]:
             _owner, _binding, base = issued(self.fx, item)
             self.holdout.append((item, base.identity))
+        self.exposed = []          # s10.9's G5 holdout: exposed regression evidence (s12.4)
+        for item in self.refs["births"]:
+            _owner, _binding, base = issued(self.fx, item)
+            self.exposed.append((item, base.identity))
         first, first_base = self.holdout[0]
         self.c1_base = issued(self.fx, self.c1)[2].identity
         self.c3_base = issued(self.fx, self.c3)[2].identity
@@ -406,6 +419,21 @@ class Context:
         cells = (record.Cell(low, middle, tuple(dict(cell, varsha_lagna=0, day_night="day").items())),
                  record.Cell(middle, high, tuple(dict(cell, varsha_lagna=1, day_night="night").items())))
         self.c6_base = forge(self.fx.store, self.fx.entities, first_base, years[2], states=states, cells=cells).identity
+        # s12.1: c7 to c12, coherent forged bases around the held return t*, with exact binary offsets.
+        if sha256(A1_CASES) != A1_CASES_SHA256 or sha256(OUT / "a1_derive_cases.py") != A1_DERIVE_SHA256:
+            fail("G5(c): a1_cases.json or a1_derive_cases.py is not the frozen file")
+        self.a1_cases = json.loads(A1_CASES.read_text(encoding="utf-8"))
+        self.a1_bases = {}
+        t_star = held.return_julian_day
+        for k, (name, case) in enumerate(self.a1_cases.items()):
+            before, after = Fraction(case["t_star_minus_r0"]), Fraction(case["r1_minus_t_star"])
+            low_t, high_t = t_star - float(before), t_star + float(after)
+            if (Fraction(t_star) - Fraction(low_t), Fraction(high_t) - Fraction(t_star)) != (before, after):
+                fail(f"G5(c) {name}: the offsets are not exact at this return")
+            planets = tuple((p, case["longitude"], case["speed"]) if p == "Mercury" else (p, lon, speed)
+                            for p, lon, speed in held.planets)
+            self.a1_bases[name] = forge(self.fx.store, self.fx.entities, first_base, years[3 + k], planets=planets,
+                                        return_julian_day=t_star, return_interval=(low_t, high_t)).identity
         self.refusals = refusal_fixture(first)
 
     def close(self):
@@ -622,12 +650,16 @@ def check_g4c(ctx):
     return found
 
 
-def components(ctx):
+def components(ctx, which="holdout"):
     cache = ctx.__dict__.setdefault("_components", {})
-    key = id(td)
+    key = (id(td), which)
     if key not in cache:
-        cache[key] = (td, [td.issue_component(ctx.fx.store, ctx.fx.entities, base) for _item, base in ctx.holdout])
+        cache[key] = (td, [td.issue_component(ctx.fx.store, ctx.fx.entities, base) for _item, base in getattr(ctx, which)])
     return cache[key][1]
+
+
+def loaded(ctx, base):
+    return record._load_base(ctx.fx.store, ctx.fx.entities, base)[0]
 
 
 def check_g5a(ctx):
@@ -656,10 +688,26 @@ def check_g5a(ctx):
     return found
 
 
-def check_component(component, item, label, counts=None):
-    """G5(b): the states against the validator's dense scan, the enclosures, and the at-recorded values."""
+def check_component(component, item, label, counts=None, base=None):
+    """G5(b): the states against the validator's dense scan, the enclosures, and the at-recorded values; with the base, each
+    enclosure against s12.1's formula (the validator's statement of it) and the validator's scanned longitudes."""
 
     found = []
+    if base is not None:
+        planets = {name: lon for name, lon, _speed in base.planets}
+        r0, r1 = base.return_interval
+        for strength in component.strengths:
+            if strength.state != "ENCLOSED":
+                continue
+            low, high = independent.enclosure(planets[strength.planet], base.return_julian_day, r0, r1,
+                                              independent.P1_RATE_BOUNDS[strength.planet])
+            if (Fraction(strength.enclosure_low), Fraction(strength.enclosure_high)) != (low, high):
+                found.append(f"{label}: {strength.planet} enclosure {strength.enclosure_low}..{strength.enclosure_high} is "
+                             f"not s12.1's {fs(low)}..{fs(high)}")
+            lo, hi = (Fraction(v) for v in item["longitude_range"][strength.planet])
+            shift = 360 * round((Fraction(planets[strength.planet]) - lo) / 360)
+            if not low <= lo + shift <= hi + shift <= high:
+                found.append(f"{label}: {strength.planet} scanned longitudes {fs(lo)}..{fs(hi)} leave the enclosure")
     recorded = dict(component.at_recorded_birth)
     for state in component.states:
         if counts is not None:
@@ -688,13 +736,18 @@ def check_component(component, item, label, counts=None):
     return found
 
 
-def check_g5b(ctx, counts=None):
+def check_g5b(ctx, counts=None, exposed=None):
     found = []
     counts = {"STABLE": 0, "UNSTABLE": 0, "UNKNOWN": 0} if counts is None else counts
-    for (item, _base), component in zip(ctx.holdout, components(ctx)):
-        found += check_component(component, item, f"G5(b) birth {item['index']}", counts)
+    exposed = {"STABLE": 0, "UNSTABLE": 0, "UNKNOWN": 0} if exposed is None else exposed
+    if any(record.RATE_BOUNDS[p] != b for p, b in independent.P1_RATE_BOUNDS.items()) or record.ETA != independent.P1_ETA:
+        found.append("G5(b) the validator's copies of P1's bounds differ from P1's")
+    for (item, base), component in zip(ctx.holdout, components(ctx)):
+        found += check_component(component, item, f"G5(b) birth {item['index']}", counts, loaded(ctx, base))
     if counts["STABLE"] < MIN_STABLE or sum(counts.values()) != BIRTHS * OUTPUTS_PER_BIRTH:
         found.append(f"G5(b) {counts}: fewer than {MIN_STABLE} STABLE of {BIRTHS * OUTPUTS_PER_BIRTH}")
+    for (item, base), component in zip(ctx.exposed, components(ctx, "exposed")):
+        found += check_component(component, item, f"G5(b) exposed birth {item['index']}", exposed, loaded(ctx, base))
     return found
 
 
@@ -746,6 +799,74 @@ def check_g5c(ctx):
     if t.state != "UNKNOWN" or set(t.possible) != possible or set(t.values) != {td.triplicity_ruler(0, "day"),
                                                                                   td.triplicity_ruler(1, "night")}:
         found.append(f"G5(c) c6: the triplicity over two cells is {t.state} {t.values} of {t.possible}")
+    found += check_a1_cases(ctx)
+    return found
+
+
+def check_a1_cases(ctx):
+    """s12.1's c7 to c12: the enclosure, every admissible path inside it, the frozen states and the strength bounds."""
+
+    found = []
+    for name, case in ctx.a1_cases.items():
+        component = td.issue_component(ctx.fx.store, ctx.fx.entities, ctx.a1_bases[name])
+        strength = next(x for x in component.strengths if x.planet == "Mercury")
+        if strength.state != "ENCLOSED":
+            found.append(f"G5(c) {name}: Mercury's strength is {strength.state}")
+            continue
+        low, high = Fraction(strength.enclosure_low), Fraction(strength.enclosure_high)
+        if [fs(low), fs(high)] != case["enclosure"]:
+            found.append(f"G5(c) {name}: the enclosure {fs(low)}..{fs(high)} is not the frozen {case['enclosure']}")
+        path = [Fraction(x) for x in case["linear_ends"] + case["admissible_hull"]]
+        if not all(low <= x <= high for x in path):
+            found.append(f"G5(c) {name}: an admissible path leaves the enclosure")
+        for dignity_name, want in case["expected"].items():
+            s = state(component, f"{dignity_name}.Mercury")
+            if s.state != want["state"] or sorted(s.possible) != want["possible"]:
+                found.append(f"G5(c) {name}: {dignity_name} is {s.state} {sorted(s.possible)}, frozen {want['state']} "
+                             f"{want['possible']}")
+        if [strength.infimum, strength.supremum] != case["expected_strength"]:
+            found.append(f"G5(c) {name}: the strength bounds {strength.infimum}..{strength.supremum} are not the frozen "
+                         f"{case['expected_strength']}")
+    return found
+
+
+def source_selection_ok(value):
+    return independent.source_selection_ok(value)
+
+
+def check_g5e(ctx):
+    """s12.2: the D9 provenance, its canonical identity, and every friendship-dependent output carrying it."""
+
+    found = []
+    canonical = json.dumps([list(pair) for pair in td.SOURCE_SELECTION], sort_keys=True, separators=(",", ":"),
+                           ensure_ascii=True)
+    if hashlib.sha256(canonical.encode()).hexdigest() != SOURCE_SELECTION_SHA256:
+        found.append("G5(e) SOURCE_SELECTION is not s12.2's value")
+    serialized = [list(pair) for pair in td.SOURCE_SELECTION]
+    for point in ctx.refs["points"]:
+        if not source_selection_ok(td.dignity(point["planet"], independent.exact_input(point["input"])).source_selection):
+            found.append(f"G5(e) point {point['index']}: no provenance")
+    for item in ctx.refs["intervals"]:
+        got = td.interval_dignity(item["planet"], float.fromhex(item["low"]), float.fromhex(item["high"]))
+        if not source_selection_ok(got.source_selection):
+            found.append(f"G5(e) interval {item['index']}: no provenance")
+    for (item, _base), component in zip(ctx.holdout, components(ctx)):
+        label = f"G5(e) birth {item['index']}"
+        payload = json.loads(td.component_payload(component))
+        if not source_selection_ok(component.source_selection) or payload.get("source_selection") != serialized:
+            found.append(f"{label}: the component does not carry the provenance")
+        for s, node in zip(component.states, payload["states"]):
+            friendship = not s.output.startswith("triplicity.")
+            want = serialized if friendship else None
+            if (source_selection_ok(s.source_selection) if friendship else s.source_selection is None) is not True or \
+                    node.get("source_selection") != want:
+                found.append(f"{label}: {s.output} provenance {s.source_selection!r}")
+        for s, node in zip(component.strengths, payload["strengths"]):
+            if not source_selection_ok(s.source_selection) or node.get("source_selection") != serialized:
+                found.append(f"{label}: {s.planet} strength provenance {s.source_selection!r}")
+    for name in ("relation", "supremum"):
+        if "SOURCE_SELECTION" not in (getattr(td, name).__doc__ or ""):
+            found.append(f"G5(e) {name}'s docstring does not name SOURCE_SELECTION")
     return found
 
 
@@ -791,7 +912,8 @@ def check_g5d(ctx, log=None):
 
 
 CHECKS = {"G1d": check_g1d, "G2": check_g2, "G3a": check_g3a, "G3b": check_g3b, "G3c": check_g3c, "G4a": check_g4a,
-          "G4b": check_g4b, "G4c": check_g4c, "G5a": check_g5a, "G5b": check_g5b, "G5c": check_g5c, "G5d": check_g5d}
+          "G4b": check_g4b, "G4c": check_g4c, "G5a": check_g5a, "G5b": check_g5b, "G5c": check_g5c, "G5d": check_g5d,
+          "G5e": check_g5e}
 
 
 def checks(mod, ctx, names=None):
@@ -971,12 +1093,24 @@ def gate_g4(ctx):
 
 def gate_g5(ctx):
     counts = {"STABLE": 0, "UNSTABLE": 0, "UNKNOWN": 0}
+    exposed = {"STABLE": 0, "UNSTABLE": 0, "UNKNOWN": 0}
     require("G5a", check_g5a(ctx))
-    require("G5b", check_g5b(ctx, counts))
+    require("G5b", check_g5b(ctx, counts, exposed))
     require("G5c", check_g5c(ctx))
     log = []
     require("G5d", check_g5d(ctx, log))
-    return {"births": BIRTHS, "states": counts, "outputs": sum(counts.values()), "min_stable": MIN_STABLE,
+    require("G5e", check_g5e(ctx))
+    return {"births": BIRTHS, "holdout": f"fresh (ADR-0151 s12.4): seed {independent.G5_SEED}, label {independent.G5_LABEL}",
+            "states": counts, "outputs": sum(counts.values()), "min_stable": MIN_STABLE,
+            "exposed_regression": {"seed": independent.SEED, "births": BIRTHS, "states": exposed},
+            "enclosure": "R = B max(t* - r0, r1 - t*) + ETA (s12.1): each ENCLOSED strength's ends equal the validator's "
+                         "statement of it from the base's stored values, and hold every scanned longitude",
+            "a1_constructed": {name: {"covers": case["covers"], "enclosure": case["enclosure"],
+                                      "expected": {k: v["state"] for k, v in case["expected"].items()}}
+                               for name, case in ctx.a1_cases.items()},
+            "source_selection": {"sha256": SOURCE_SELECTION_SHA256, "carried_by": [
+                "DignityPoint", "DignityInterval", "28 dignity states per component (the triplicity carries None)",
+                "PlanetStrength", "TajikaDignityComponent"], "primitives_named_in_docstrings": ["relation", "supremum"]},
             "constructed": {"c1_crossing_outputs": ctx.c1["crossing"], "c1_birth": ctx.c1["local"],
                             "c3_birth": ctx.c3["local"], "c3_scan": ctx.c3["sets"]["triplicity.varsha_lagna"],
                             "additional": ["c4: the return outside its interval", "c5: Saturn within ETA of a surface",
@@ -1033,6 +1167,20 @@ NEGATIVE_CONTROLS = (
         "        annual, _binding = record._load_base(store, entities, base)\n",
         "        annual = base if isinstance(base, record.AnnualBase) else record._unseal(record.AnnualBase, base, "
         "store._base_payload(base))\n")])),
+    ("NC18 s10.6's old enclosure (s12.1)", ["G5b", "G5c"], dict(replacements=[(
+        "        radius = rate * max(Fraction(t_star) - Fraction(low_t), Fraction(high_t) - Fraction(t_star)) + eta\n"
+        "        low, high = exact - radius, exact + radius\n",
+        "        low = exact - rate * (Fraction(t_star) - Fraction(low_t)) - eta\n"
+        "        high = exact + rate * (Fraction(high_t) - Fraction(t_star)) + eta\n")])),
+    ("NC19 the provenance removed from every output (s12.2)", ["G5a", "G5e"], dict(replacements=[
+        ("    choices: tuple\n    source_selection: tuple\n    states: tuple\n", "    choices: tuple\n    states: tuple\n"),
+        ("profile=annual.profile, choices=CHOICES, source_selection=SOURCE_SELECTION,\n",
+         "profile=annual.profile, choices=CHOICES,\n"),
+        ("choices=draft.choices, source_selection=draft.source_selection,\n", "choices=draft.choices,\n")],
+        patches={"SOURCE_SELECTION": None})),
+    ("NC20 the provenance's confidence relabelled high (s12.2)", ["G5e"], dict(patches={"SOURCE_SELECTION": (
+        ("friendship_table", "F4"), ("decision", "D9"), ("source_selection_confidence", "high"),
+        ("nature", "a fixed qualifier on the choice of source; not a computed, empirical or predictive confidence"))})),
 )
 
 
@@ -1123,7 +1271,8 @@ def main():
         "schema": "tajika_dignity_v1_certification",
         "adr": "ADR-0151",
         "date": str(date.today()),
-        "scope": ("TAJIKA_DIGNITY_V1 (engine/varshaphal/tajika_dignity.py): the Tajika dignities of the seven planets (domicile, "
+        "scope": ("TAJIKA_DIGNITY_V1 (engine/varshaphal/tajika_dignity.py; ADR-0151 s10 as amended by s12): the Tajika "
+                  "dignities of the seven planets (domicile, "
                   "hadda, decan, ninth-part) under F4 and the twofold values, the exaltation strength and the pancavargi "
                   "(vimshopaka) strength with divisor 4, exactly, at a longitude and over an interval; the zodiac suprema; "
                   "the T1 triplicity; and an unpersisted component record of a verified VARSHA_RECORD_V1 annual base, each "
@@ -1139,6 +1288,9 @@ def main():
             "two transcriptions of one edition guard against misreading, not against an error in the edition",
             "G3b is exposed consistency evidence, not a blind test",
             "UNKNOWN is not UNSTABLE; rate bounds are inherited from P1, verified over a dense scan, not proved analytically",
+            "the enclosure assumes no direction of motion (s12.1); s10.6's directional formula is withdrawn",
+            "SOURCE_SELECTION is fixed provenance of the source choice (D9), not a computed, empirical or predictive confidence",
+            "the first G5 holdout (s10.9) is exposed regression evidence; the fresh holdout (s12.4) is the G5 acceptance",
             "the component record is not persisted",
             "Q8 s9's exit is not met; P3 to P6 are not authorized",
             "synthetic births only; no real record",

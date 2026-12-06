@@ -2,7 +2,7 @@
  "schema": "tajika_dignity_v1_certification",
  "adr": "ADR-0151",
  "date": "2026-12-06",
- "scope": "TAJIKA_DIGNITY_V1 (engine/varshaphal/tajika_dignity.py): the Tajika dignities of the seven planets (domicile, hadda, decan, ninth-part) under F4 and the twofold values, the exaltation strength and the pancavargi (vimshopaka) strength with divisor 4, exactly, at a longitude and over an interval; the zodiac suprema; the T1 triplicity; and an unpersisted component record of a verified VARSHA_RECORD_V1 annual base, each output proved STABLE or UNSTABLE across the birth-time interval, or UNKNOWN, with strength enclosures.",
+ "scope": "TAJIKA_DIGNITY_V1 (engine/varshaphal/tajika_dignity.py; ADR-0151 s10 as amended by s12): the Tajika dignities of the seven planets (domicile, hadda, decan, ninth-part) under F4 and the twofold values, the exaltation strength and the pancavargi (vimshopaka) strength with divisor 4, exactly, at a longitude and over an interval; the zodiac suprema; the T1 triplicity; and an unpersisted component record of a verified VARSHA_RECORD_V1 annual base, each output proved STABLE or UNSTABLE across the birth-time interval, or UNKNOWN, with strength enclosures.",
  "holdout_seed": "eb03f978654edf718bc5a2966eecbe0e1039b2b4",
  "gates": {
   "G1_witness_and_tables": {
@@ -186,13 +186,112 @@
   },
   "G5_component_and_stability": {
    "births": 24,
+   "holdout": "fresh (ADR-0151 s12.4): seed 958f3d04073e7706c1c962f276875b07f855273e, label tajika-component-a1",
    "states": {
-    "STABLE": 673,
-    "UNSTABLE": 9,
-    "UNKNOWN": 14
+    "STABLE": 682,
+    "UNSTABLE": 8,
+    "UNKNOWN": 6
    },
    "outputs": 696,
    "min_stable": 500,
+   "exposed_regression": {
+    "seed": "eb03f978654edf718bc5a2966eecbe0e1039b2b4",
+    "births": 24,
+    "states": {
+     "STABLE": 673,
+     "UNSTABLE": 9,
+     "UNKNOWN": 14
+    }
+   },
+   "enclosure": "R = B max(t* - r0, r1 - t*) + ETA (s12.1): each ENCLOSED strength's ends equal the validator's statement of it from the base's stored values, and hold every scanned longitude",
+   "a1_constructed": {
+    "c7": {
+     "covers": "retrograde, longer before t*: a hadda boundary above L",
+     "enclosure": [
+      "28191047440839403295347/4722366482869645213696",
+      "28382903023938948377997/4722366482869645213696"
+     ],
+     "expected": {
+      "hadda": "UNKNOWN",
+      "decan": "STABLE",
+      "ninth_part": "STABLE"
+     }
+    },
+    "c8": {
+     "covers": "retrograde, longer after t*: a sign cusp below L",
+     "enclosure": [
+      "141622290359368287703667/4722366482869645213696",
+      "141814145942467832786317/4722366482869645213696"
+     ],
+     "expected": {
+      "hadda": "UNKNOWN",
+      "decan": "UNKNOWN",
+      "ninth_part": "UNKNOWN"
+     }
+    },
+    "c9": {
+     "covers": "direct, longer before t*: a hadda boundary below L",
+     "enclosure": [
+      "28285494770496794186355/4722366482869645213696",
+      "28477350353596339269005/4722366482869645213696"
+     ],
+     "expected": {
+      "hadda": "UNKNOWN",
+      "decan": "STABLE",
+      "ninth_part": "STABLE"
+     }
+    },
+    "c10": {
+     "covers": "direct, longer after t*: a hadda boundary above L",
+     "enclosure": [
+      "28191047440839403295347/4722366482869645213696",
+      "28382903023938948377997/4722366482869645213696"
+     ],
+     "expected": {
+      "hadda": "UNKNOWN",
+      "decan": "STABLE",
+      "ninth_part": "STABLE"
+     }
+    },
+    "c11": {
+     "covers": "retrograde, longer after t*: wraps below 0",
+     "enclosure": [
+      "-48704126721076088205/4722366482869645213696",
+      "143151456378468994445/4722366482869645213696"
+     ],
+     "expected": {
+      "hadda": "UNKNOWN",
+      "decan": "STABLE",
+      "ninth_part": "UNKNOWN"
+     }
+    },
+    "c12": {
+     "covers": "retrograde, longer before t*: wraps above 360",
+     "enclosure": [
+      "1699908782376693850886771/4722366482869645213696",
+      "1700100637959793395969421/4722366482869645213696"
+     ],
+     "expected": {
+      "hadda": "UNKNOWN",
+      "decan": "STABLE",
+      "ninth_part": "UNKNOWN"
+     }
+    }
+   },
+   "source_selection": {
+    "sha256": "b231b5df34bf0137b2121240f8c6176e89f6945b26aca992b44e4a9b0aca2e89",
+    "carried_by": [
+     "DignityPoint",
+     "DignityInterval",
+     "28 dignity states per component (the triplicity carries None)",
+     "PlanetStrength",
+     "TajikaDignityComponent"
+    ],
+    "primitives_named_in_docstrings": [
+     "relation",
+     "supremum"
+    ]
+   },
    "constructed": {
     "c1_crossing_outputs": [
      "hadda.Moon",
@@ -224,7 +323,7 @@
    ]
   },
   "G6_negative_controls": {
-   "controls": 19,
+   "controls": 22,
    "rejected_by": {
     "NC1 hadda and decan values swapped (R1)": {
      "G1d": 1,
@@ -279,10 +378,10 @@
      "G3a": 152
     },
     "NC13 stability from the recorded point only (no enclosure)": {
-     "G5c": 11
+     "G5c": 39
     },
     "NC14 sub-sign surfaces ignored (STABLE whenever the sign is)": {
-     "G5c": 4
+     "G5c": 14
     },
     "NC15 the base's failed rate proof ignored": {
      "G5c": 4
@@ -292,6 +391,17 @@
     },
     "NC17 a hand-built or relabelled annual base accepted": {
      "G5d": 3
+    },
+    "NC18 s10.6's old enclosure (s12.1)": {
+     "G5b": 231,
+     "G5c": 26
+    },
+    "NC19 the provenance removed from every output (s12.2)": {
+     "G5a": 24,
+     "G5e": 1
+    },
+    "NC20 the provenance's confidence relabelled high (s12.2)": {
+     "G5e": 1165
     }
    },
    "exercises": [],
@@ -300,8 +410,8 @@
   "G7_non_invasiveness_and_mutation": {
    "pinned_files": 65,
    "pins_commit": "b37537637119400529d9806efd5b812c2e44a5b3",
-   "mutants": 40,
-   "killed": 40,
+   "mutants": 48,
+   "killed": 48,
    "equivalent": [],
    "regression": "every certifier, validator and pytest: the CI run and the local regression record (ADR-0151 s11)",
    "exercises": [],
@@ -316,12 +426,15 @@
   "two transcriptions of one edition guard against misreading, not against an error in the edition",
   "G3b is exposed consistency evidence, not a blind test",
   "UNKNOWN is not UNSTABLE; rate bounds are inherited from P1, verified over a dense scan, not proved analytically",
+  "the enclosure assumes no direction of motion (s12.1); s10.6's directional formula is withdrawn",
+  "SOURCE_SELECTION is fixed provenance of the source choice (D9), not a computed, empirical or predictive confidence",
+  "the first G5 holdout (s10.9) is exposed regression evidence; the fresh holdout (s12.4) is the G5 acceptance",
   "the component record is not persisted",
   "Q8 s9's exit is not met; P3 to P6 are not authorized",
   "synthetic births only; no real record"
  ],
  "environment": {
-  "python": "3.11.17"
+  "python": "3.12.10"
  },
  "preconditions": {
   "data_assets": {
@@ -494,6 +607,14 @@
      "disposition": "GATED",
      "exercised_by": [
       "G1_witness_and_tables"
+     ]
+    },
+    {
+     "callable": "engine.varshaphal.tajika_dignity.SOURCE_SELECTION",
+     "kind": "data",
+     "disposition": "GATED",
+     "exercised_by": [
+      "G5_component_and_stability"
      ]
     }
    ]

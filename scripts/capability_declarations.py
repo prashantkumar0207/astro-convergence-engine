@@ -376,7 +376,7 @@ ARTIFACT_DECLARATIONS = {
             _data(f"{_VARSHA}.LATITUDE_LIMIT", "R1_parent_binding"),
         )],
     },
-    # ADR-0151 s10: certified support pending the CEO's checkpoint and the owner's ratification; not a production input.
+    # ADR-0151 s10, s12: certified support pending the CEO's checkpoint and the owner's ratification; not a production input.
     "TAJIKA_DIGNITY_V1_certification.json": {
         "capabilities": [_cap(
             "varshaphal.tajika_dignity",
@@ -390,6 +390,8 @@ ARTIFACT_DECLARATIONS = {
             *(_data(f"{_TAJIKA}.{name}", "G1_witness_and_tables") for name in (
                 "DOMICILE", "EXALTATION", "HADDA", "DECANS", "NINTH_PART_START", "F4_GROUPS", "TWOFOLD", "DIVISOR",
                 "EXALTATION_DIVISOR", "TRIPLICITY_T1")),
+            # ADR-0151 s12.2: the D9 provenance every friendship-dependent output carries.
+            _data(f"{_TAJIKA}.SOURCE_SELECTION", "G5_component_and_stability"),
         )],
         "empty_exercises": {
             "G6_negative_controls": "runs the other gates' checks against substituted copies of the module, so no "
