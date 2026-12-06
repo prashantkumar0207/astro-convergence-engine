@@ -1,5 +1,5 @@
 """
-Tajika dignities and the pancavargi (vimshopaka) strength (TAJIKA_DIGNITY_V1; ADR-0151 s10; DP-045 s7.1 to s7.3, s8.3).
+Tajika dignities and the pancavargi (vimshopaka) strength (TAJIKA_DIGNITY_V1; ADR-0151 s10, s12; DP-045 s7.1 to s7.3, s8.3).
 
 The tables are W1's (Balabhadra, Hayanaratna, ed. and tr. Gansten, Brill 2020, CC BY 4.0), as reconciled from two independent
 transcriptions and resolved by R1 to R10 (ADR-0151 s8, s10.4): domicile rulers; exaltations, with falls opposite; the haddas;
@@ -13,7 +13,12 @@ sign, hadda, decan and ninth-part owns [start, end).
 The component record reads an annual base record (VARSHA_RECORD_V1) through its checked loader and states, for each planet's
 dignities and the Varsha Lagna's triplicity ruler, whether each is proved STABLE or UNSTABLE across the birth-time interval,
 or UNKNOWN; and each planet's strength enclosure. A sub-sign value is proved only by the rate-bound enclosure around the
-recorded birth's longitude, so it is STABLE or UNKNOWN, never UNSTABLE.
+recorded birth's longitude, E = [L - R, L + R] with R = B max(t* - r0, r1 - t*) + ETA (ADR-0151 s12.1: the bound is on the absolute
+rate, so no direction of motion is assumed), so it is STABLE or UNKNOWN, never UNSTABLE.
+
+Every friendship-dependent output carries SOURCE_SELECTION, D9's fixed statement that F4 was selected with low source-selection
+confidence (ADR-0151 s1, s12.2). It is provenance, not a computed confidence. The bare primitives `relation` and `supremum` are
+accompanied by it, as their docstrings say.
 
 It interprets nothing, predicts nothing and computes no confidence. No grading is applied and no year lord is chosen.
 """
@@ -91,6 +96,10 @@ TRIPLICITY_T1 = (
 CHOICES = (("friendship", "F4"), ("triplicity", "T1"), ("strength_scheme", "twofold"), ("divisor", str(DIVISOR)),
            ("exaltation_divisor", str(EXALTATION_DIVISOR)), ("ownership", "[start, end)"))
 
+#: ADR-0151 s1 and s12.2 (D9): carried by every friendship-dependent output. Fixed provenance, never computed.
+SOURCE_SELECTION = (("friendship_table", "F4"), ("decision", "D9"), ("source_selection_confidence", "low"),
+                    ("nature", "a fixed qualifier on the choice of source; not a computed, empirical or predictive confidence"))
+
 
 class TajikaDignityError(ValueError):
     """Every refusal of TAJIKA_DIGNITY_V1."""
@@ -120,6 +129,7 @@ class DignityPoint:
     exaltation: Fraction
     raw: Fraction
     vimshopaka: Fraction
+    source_selection: tuple
 
 
 @dataclass(frozen=True, slots=True)
@@ -137,6 +147,7 @@ class DignityInterval:
     infimum_attained: bool
     supremum: Fraction
     supremum_attained: bool
+    source_selection: tuple
 
 
 @dataclass(frozen=True, slots=True)
@@ -148,20 +159,26 @@ class DignityState:
     values: tuple
     possible: tuple
     reason: str
+    source_selection: tuple | None
 
 
 @dataclass(frozen=True, slots=True)
 class PlanetStrength:
-    """A planet's vimshopaka enclosure across the birth-time interval, and its value at the recorded longitude."""
+    """A planet's longitude enclosure E across the birth-time interval (its ends unwrapped), the vimshopaka's bounds over E,
+    and its value at the recorded longitude. Each `*_attained_in_enclosure` flag says whether that bound is reached at some
+    longitude inside E: a property of the enclosure, not attainment by a birth (ADR-0151 s12.1)."""
 
     planet: str
     state: str
+    enclosure_low: str | None
+    enclosure_high: str | None
     infimum: str | None
-    infimum_attained: bool | None
+    infimum_attained_in_enclosure: bool | None
     supremum: str | None
-    supremum_attained: bool | None
+    supremum_attained_in_enclosure: bool | None
     at_recorded_longitude: str
     reason: str
+    source_selection: tuple
 
 
 @dataclass(frozen=True, slots=True)
@@ -174,6 +191,7 @@ class TajikaDignityComponent:
     version: str
     profile: str
     choices: tuple
+    source_selection: tuple
     states: tuple
     strengths: tuple
     at_recorded_birth: tuple
@@ -200,7 +218,8 @@ def _exact(value, name: str) -> Fraction:
 
 
 def relation(planet: str, ruler: str) -> str:
-    """The ruler's relation to the planet under F4: own, friend or enemy (F4 has no neutral)."""
+    """The ruler's relation to the planet under F4: own, friend or enemy (F4 has no neutral). Accompanied by SOURCE_SELECTION:
+    F4 was selected with low source-selection confidence (D9; ADR-0151 s12.2)."""
 
     _planet(planet)
     _planet(ruler)
@@ -277,7 +296,8 @@ def dignity(planet: str, longitude) -> DignityPoint:
                         hadda=had[0], hadda_relation=had[1], hadda_value=had[2],
                         decan=dec[0], decan_relation=dec[1], decan_value=dec[2],
                         ninth_part_sign=ninth_sign, ninth_part=nin[0], ninth_part_relation=nin[1], ninth_part_value=nin[2],
-                        exaltation_arc=arc, exaltation=exaltation, raw=raw, vimshopaka=raw / DIVISOR)
+                        exaltation_arc=arc, exaltation=exaltation, raw=raw, vimshopaka=raw / DIVISOR,
+                        source_selection=SOURCE_SELECTION)
 
 
 # ------------------------------------------------------------------------------------------- surfaces and intervals
@@ -367,12 +387,14 @@ def interval_dignity(planet: str, low, high) -> DignityInterval:
     supremum_, sup_attained = _extremum(candidates, max)
     return DignityInterval(planet=planet, low=lo, high=hi, domicile=tuple(sorted(sets[0])), hadda=tuple(sorted(sets[1])),
                            decan=tuple(sorted(sets[2])), ninth_part=tuple(sorted(sets[3])), infimum=infimum,
-                           infimum_attained=inf_attained, supremum=supremum_, supremum_attained=sup_attained)
+                           infimum_attained=inf_attained, supremum=supremum_, supremum_attained=sup_attained,
+                           source_selection=SOURCE_SELECTION)
 
 
 def supremum(planet: str) -> tuple:
     """(value, where, attained): the vimshopaka's supremum over the zodiac, and every location as (longitude, 'attained' or
-    'left_limit'). Each piece between surfaces is linear, so its left end (attained) and its right-end limit decide."""
+    'left_limit'). Each piece between surfaces is linear, so its left end (attained) and its right-end limit decide.
+    Accompanied by SOURCE_SELECTION: the value rests on F4, selected with low source-selection confidence (D9; ADR-0151 s12.2)."""
 
     planet = _planet(planet)
     points = _BREAKPOINTS[planet]
@@ -399,17 +421,24 @@ def _fraction_text(value: Fraction) -> str:
     return f"{value.numerator}/{value.denominator}" if value.denominator != 1 else str(value.numerator)
 
 
+def _source(output: str):
+    """SOURCE_SELECTION for an output that depends on F4; None for the triplicity, which does not (ADR-0151 s12.2)."""
+
+    return None if output.startswith("triplicity.") else SOURCE_SELECTION
+
+
 def _decide(output: str, possible: set, attained: set, reason: str | None) -> DignityState:
     """ADR-0150's rule: STABLE, UNSTABLE or UNKNOWN; UNKNOWN is never shown as STABLE."""
 
+    source = _source(output)
     if reason is not None:
-        return DignityState(output, "UNKNOWN", tuple(sorted(attained)), tuple(sorted(possible)), reason)
+        return DignityState(output, "UNKNOWN", tuple(sorted(attained)), tuple(sorted(possible)), reason, source)
     if len(possible) == 1:
-        return DignityState(output, "STABLE", tuple(possible), tuple(possible), "")
+        return DignityState(output, "STABLE", tuple(possible), tuple(possible), "", source)
     if possible == attained:
-        return DignityState(output, "UNSTABLE", tuple(sorted(attained)), tuple(sorted(possible)), "")
+        return DignityState(output, "UNSTABLE", tuple(sorted(attained)), tuple(sorted(possible)), "", source)
     return DignityState(output, "UNKNOWN", tuple(sorted(attained)), tuple(sorted(possible)),
-                        "a possible value is not proved attained by any birth in the interval")
+                        "a possible value is not proved attained by any birth in the interval", source)
 
 
 def _domicile_label(planet: str, sign: int) -> str:
@@ -463,9 +492,10 @@ def _planet_outputs(planet, base, base_states, longitude, speed):
     eta = Fraction(record.ETA)
     at_recorded = [None, None, None, None]
     if failure is None:
+        # ADR-0151 s12.1: |lambda(t) - lambda(t*)| <= B |t - t*| for every t in [r0, r1], whichever way the planet moves.
         rate = Fraction(bound)
-        low = exact - rate * (Fraction(t_star) - Fraction(low_t)) - eta
-        high = exact + rate * (Fraction(high_t) - Fraction(t_star)) + eta
+        radius = rate * max(Fraction(t_star) - Fraction(low_t), Fraction(high_t) - Fraction(t_star)) + eta
+        low, high = exact - radius, exact + radius
         if high - low >= 360:
             high = low + 360
         sets, candidates = _scan(planet, low, high)
@@ -476,13 +506,15 @@ def _planet_outputs(planet, base, base_states, longitude, speed):
             at_recorded[k] = next(iter(attained)) if attained else None
         infimum, inf_attained = _extremum(candidates, min)
         supremum_, sup_attained = _extremum(candidates, max)
-        strength = PlanetStrength(planet, "ENCLOSED", _fraction_text(infimum), inf_attained, _fraction_text(supremum_),
-                                  sup_attained, _fraction_text(dignity(planet, exact % 360).vimshopaka), "")
+        strength = PlanetStrength(planet, "ENCLOSED", _fraction_text(low), _fraction_text(high), _fraction_text(infimum),
+                                  inf_attained, _fraction_text(supremum_), sup_attained,
+                                  _fraction_text(dignity(planet, exact % 360).vimshopaka), "", SOURCE_SELECTION)
     else:
         for dignity_name in DIGNITIES[1:]:
-            states.append(DignityState(f"{dignity_name}.{planet}", "UNKNOWN", (), (), failure))
-        strength = PlanetStrength(planet, "UNKNOWN", None, None, None, None,
-                                  _fraction_text(dignity(planet, exact % 360).vimshopaka), failure)
+            output = f"{dignity_name}.{planet}"
+            states.append(DignityState(output, "UNKNOWN", (), (), failure, _source(output)))
+        strength = PlanetStrength(planet, "UNKNOWN", None, None, None, None, None, None,
+                                  _fraction_text(dignity(planet, exact % 360).vimshopaka), failure, SOURCE_SELECTION)
     recorded_sign = dict(base.at_recorded_birth).get(f"sign.{planet}")
     at_recorded[0] = None if recorded_sign is None else _domicile_label(planet, recorded_sign)
     labels = tuple((f"{name}.{planet}", value) for name, value in zip(DIGNITIES, at_recorded))
@@ -493,7 +525,8 @@ def _triplicity(base, base_states):
     lagna, day_night = base_states["varsha_lagna"], base_states["day_night"]
     output = "triplicity.varsha_lagna"
     if (lagna.state == "UNKNOWN" and not lagna.possible) or (day_night.state == "UNKNOWN" and not day_night.possible):
-        state = DignityState(output, "UNKNOWN", (), (), "the base could not bound the Varsha Lagna or day or night")
+        state = DignityState(output, "UNKNOWN", (), (), "the base could not bound the Varsha Lagna or day or night",
+                             _source(output))
     else:
         possible = {triplicity_ruler(sign, dn) for sign in lagna.possible for dn in day_night.possible}
         attained = set()
@@ -526,9 +559,9 @@ def issue_component(store, entities, base) -> TajikaDignityComponent:
     states.append(triplicity_state)
     at_recorded.append(triplicity_label)
     draft = TajikaDignityComponent(identity="", base=annual.identity, capability=CAPABILITY, version=COMPONENT_VERSION,
-                                   profile=annual.profile, choices=CHOICES, states=tuple(states), strengths=tuple(strengths),
-                                   at_recorded_birth=tuple(at_recorded))
+                                   profile=annual.profile, choices=CHOICES, source_selection=SOURCE_SELECTION,
+                                   states=tuple(states), strengths=tuple(strengths), at_recorded_birth=tuple(at_recorded))
     identity = hashlib.sha256(component_payload(draft).encode("utf-8")).hexdigest()
     return TajikaDignityComponent(identity=identity, base=draft.base, capability=draft.capability, version=draft.version,
-                                  profile=draft.profile, choices=draft.choices, states=draft.states,
-                                  strengths=draft.strengths, at_recorded_birth=draft.at_recorded_birth)
+                                  profile=draft.profile, choices=draft.choices, source_selection=draft.source_selection,
+                                  states=draft.states, strengths=draft.strengths, at_recorded_birth=draft.at_recorded_birth)

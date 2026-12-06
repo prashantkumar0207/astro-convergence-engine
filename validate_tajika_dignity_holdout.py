@@ -1,4 +1,4 @@
-"""Independent TAJIKA_DIGNITY_V1 validator (ADR-0151 s10.8, s10.9: G2, G3a, G3b, G4, G5).
+"""Independent TAJIKA_DIGNITY_V1 validator (ADR-0151 s10.8, s10.9, amended by s12: G2, G3a, G3b, G4, G5).
 
 The expected values below import nothing from engine, and the tables are derived by other routes than the engine's
 constants and the freeze derivation's reading of the CEO's transcription:
@@ -13,6 +13,8 @@ constants and the freeze derivation's reading of the CEO's transcription:
 - T1 from Tejahsimha's verse rule (Aries to Cancer as given, Leo to Scorpio with day and night exchanged, Sagittarius to Pisces
   constant).
 Positions, returns and scans come from VARSHA_RECORD_V1's independent validator, which imports nothing from engine either.
+The G5 enclosure is checked by this file's own statement of s12.1's formula, with its own copies of P1's bounds; the D9 provenance
+by the SHA-256 of s12.2's canonical form.
 
     python validate_tajika_dignity_holdout.py               # compare the production module with the references
     python validate_tajika_dignity_holdout.py --references   # JSON of the independent results; the engine is never imported
@@ -33,8 +35,16 @@ import swisseph as swe  # noqa: E402
 
 import validate_varsha_record_holdout as annual_validator  # noqa: E402
 
-#: ADR-0151 s10.9: the full SHA of the commit that froze the design.
+#: ADR-0151 s10.9: the full SHA of the commit that froze the design (G4; the first G5 holdout, now exposed regression evidence).
 SEED = "eb03f978654edf718bc5a2966eecbe0e1039b2b4"
+#: ADR-0151 s12.4: the full SHA of the commit that froze amendment A1 (the fresh G5 holdout).
+G5_SEED = "958f3d04073e7706c1c962f276875b07f855273e"
+G5_LABEL = "tajika-component-a1"
+#: ADR-0150 s3.4 and s3.6 as stated there (asserted equal to P1's constants when the engine is compared).
+P1_RATE_BOUNDS = {"Sun": 1.10, "Moon": 16.0, "Mars": 1.0, "Mercury": 2.6, "Jupiter": 0.30, "Venus": 1.6, "Saturn": 0.16}
+P1_ETA = 1e-6
+#: ADR-0151 s12.2: the SHA-256 of SOURCE_SELECTION's canonical JSON.
+SOURCE_SELECTION_SHA256 = "b231b5df34bf0137b2121240f8c6176e89f6945b26aca992b44e4a9b0aca2e89"
 POINTS, BOUNDARY_POINTS, INTERVALS, BIRTHS = 200, 40, 60, 24
 CENTRAL_MARGIN = 0.01
 #: s10.6's reasons that withhold every value of an output (no at-recorded value is then claimed).
@@ -207,8 +217,8 @@ def range_supremum(planet, start=F(0), end=F(360)):
 # ---------------------------------------------------------------------------------------------------------- holdout
 
 
-def digest(label, index):
-    return hashlib.sha256(f"{SEED}:{label}:{index}".encode()).digest()
+def digest(label, index, seed=SEED):
+    return hashlib.sha256(f"{seed}:{label}:{index}".encode()).digest()
 
 
 def unit(data, start):
@@ -266,11 +276,11 @@ def holdout_intervals():
     return found
 
 
-def births():
-    """ADR-0150 s4's rules, drawn from this seed (ADR-0151 s10.9)."""
+def births(seed=SEED, label="tajika-component"):
+    """ADR-0150 s4's rules, drawn from a seed (ADR-0151 s10.9; the fresh G5 holdout, s12.4)."""
     found = []
     for index in range(BIRTHS):
-        data = digest("tajika-component", index)
+        data = digest(label, index, seed)
         part = [int.from_bytes(data[8 * k:8 * k + 8], "big") / 2 ** 64 for k in range(4)]
         years = 1 + min(118, int(part[0] * 119))
         latitude = -60.0 + 120.0 * part[1]
@@ -323,12 +333,15 @@ def component_expected(case):
     sets = {f"{name}.{planet}": set() for planet in PLANETS for name in DIGNITIES}
     sets["triplicity.varsha_lagna"] = set()
     strengths = {planet: [] for planet in PLANETS}
+    reach = {planet: [] for planet in PLANETS}
     for u in annual_validator.scan(low, high):
         found, _rising, where = annual_validator.annual(u, latitude, longitude)
         for planet in PLANETS:
             for name, label in labels(planet, where[planet]).items():
                 sets[f"{name}.{planet}"].add(label)
             strengths[planet].append(evaluate(planet, where[planet])["vimshopaka"])
+            # Unwrapped about the central position: s12.1's enclosure must hold every scanned longitude.
+            reach[planet].append(positions[planet] + ((where[planet] - positions[planet] + 180.0) % 360.0 - 180.0))
         sets["triplicity.varsha_lagna"].add(
             TABLES["triplicity"][found["varsha_lagna"]][0 if found["day_night"] == "day" else 1])
     central_values, margins = {}, {}
@@ -342,7 +355,25 @@ def component_expected(case):
                                              annual_validator.cusp_distance((positions["Sun"] - rising) % 360.0, 180.0))
     return {**case, "return": central, "return_low": low, "return_high": high, "central": central_values,
             "central_margin": margins, "sets": {k: sorted(v) for k, v in sets.items()},
-            "strength_range": {p: [fs(min(v)), fs(max(v))] for p, v in strengths.items()}}
+            "strength_range": {p: [fs(min(v)), fs(max(v))] for p, v in strengths.items()},
+            "longitude_range": {p: [fs(F(min(v))), fs(F(max(v)))] for p, v in reach.items()}}
+
+
+def enclosure(longitude, t_star, r0, r1, bound, eta=P1_ETA):
+    """ADR-0151 s12.1, stated here independently: [L - R, L + R], R = B max(t* - r0, r1 - t*) + ETA, exact; the full circle when
+    2R >= 360. The bound is on the absolute rate, so no direction of motion enters."""
+    L = F(longitude)
+    radius = F(bound) * max(F(t_star) - F(r0), F(r1) - F(t_star)) + F(eta)
+    low, high = L - radius, L + radius
+    return (low, low + 360) if high - low >= 360 else (low, high)
+
+
+def source_selection_ok(value):
+    """s12.2's provenance: the canonical JSON of the value hashes to the frozen SHA-256."""
+    if not isinstance(value, tuple):
+        return False
+    text = json.dumps([list(pair) for pair in value], sort_keys=True, separators=(",", ":"), ensure_ascii=True)
+    return hashlib.sha256(text.encode()).hexdigest() == SOURCE_SELECTION_SHA256
 
 
 # ----------------------------------------------------------------------------------------------------------- output
@@ -390,7 +421,8 @@ def independent_results():
                           "supremum": fs(r["supremum"]), "supremum_attained": r["supremum_attained"]})
     return {"g3a": g3a, "suprema": suprema, "per_sign": per_sign, "points": points, "intervals": intervals,
             "decans": TABLES["decans"], "triplicity": [list(t) for t in TABLES["triplicity"]],
-            "births": [component_expected(case) for case in births()]}
+            "births": [component_expected(case) for case in births()],
+            "births_a1": [component_expected(case) for case in births(G5_SEED, G5_LABEL)]}
 
 
 def compare(results):
@@ -442,13 +474,17 @@ def compare(results):
             if td.triplicity_ruler(sign, dn) != results["triplicity"][sign][k]:
                 failures.append(f"G4 triplicity {SIGNS[sign]} {dn}")
 
+    if any(record.RATE_BOUNDS[p] != b for p, b in P1_RATE_BOUNDS.items()) or record.ETA != P1_ETA:
+        failures.append("G5 the validator's copies of P1's bounds differ from P1's")
     counts = {"STABLE": 0, "UNSTABLE": 0, "UNKNOWN": 0}
-    provenance = RecordProvenance(source="synthetic holdout", method="ADR-0151 s10.9", schema_version="v1")
+    exposed = {"STABLE": 0, "UNSTABLE": 0, "UNKNOWN": 0}
+    provenance = RecordProvenance(source="synthetic holdout", method="ADR-0151 s10.9, s12.4", schema_version="v1")
     with tempfile.TemporaryDirectory(prefix="tajika_") as folder:
         entities = EntityStore(Path(folder) / "h0.sqlite")
         store = VarshaphalStore(Path(folder) / "varshaphal.sqlite")
         try:
-            for item in results["births"]:
+            for item, tally, kind in [(b, counts, "fresh") for b in results["births_a1"]] + \
+                    [(b, exposed, "exposed") for b in results["births"]]:
                 chart = ChartCandidate(label="natal", origin=OriginMoment(
                     local_datetime=item["local"], timezone="UTC", timezone_source="synthetic fixture",
                     latitude=item["latitude"], longitude=item["longitude"], precision=item["precision"]),
@@ -459,16 +495,41 @@ def compare(results):
                 binding = record.bind(store, entities, owner, 1, "natal")
                 base = record.issue(store, entities, binding.identity, item["years"], record.VARSHAPHAL_TAJIKA)
                 component = td.issue_component(store, entities, base.identity)
-                failures += check_component(component, item, f"birth {item['index']}", counts)
+                failures += check_component(component, item, f"{kind} birth {item['index']}", tally, base)
         finally:
             store.close()
             entities.close()
-    return failures, counts
+    if counts["STABLE"] < 500:
+        failures.append(f"G5 the fresh holdout has {counts['STABLE']} STABLE, below the floor of 500")
+    return failures, counts, exposed
 
 
-def check_component(component, item, label, counts):
-    """G5(b): states against the dense scan; strengths contain every scanned strength; the at-recorded values."""
+def check_component(component, item, label, counts, base):
+    """G5(b): states against the dense scan; strengths contain every scanned strength; the at-recorded values; each enclosure
+    equals s12.1's formula from the base's stored values and holds every scanned longitude; s12.2's provenance."""
     failures = []
+    planets = {name: (lon, speed) for name, lon, speed in base.planets}
+    r0, r1 = base.return_interval
+    for strength in component.strengths:
+        if strength.state != "ENCLOSED":
+            continue
+        L = planets[strength.planet][0]
+        low, high = enclosure(L, base.return_julian_day, r0, r1, P1_RATE_BOUNDS[strength.planet])
+        if (F(strength.enclosure_low), F(strength.enclosure_high)) != (low, high):
+            failures.append(f"{label}: {strength.planet} enclosure {strength.enclosure_low}..{strength.enclosure_high}, "
+                            f"s12.1 gives {fs(low)}..{fs(high)}")
+        lo, hi = (F(v) for v in item["longitude_range"][strength.planet])
+        shift = 360 * round((F(L) - lo) / 360)
+        if not low <= lo + shift <= hi + shift <= high:
+            failures.append(f"{label}: {strength.planet} scanned longitudes {lo}..{hi} leave the enclosure")
+    if not source_selection_ok(component.source_selection):
+        failures.append(f"{label}: the component does not carry s12.2's provenance")
+    for state in component.states:
+        wanted = state.output.startswith("triplicity.")
+        if (state.source_selection is None) != wanted or (not wanted and not source_selection_ok(state.source_selection)):
+            failures.append(f"{label}: {state.output} provenance {state.source_selection!r}")
+    if not all(source_selection_ok(s.source_selection) for s in component.strengths):
+        failures.append(f"{label}: a strength does not carry s12.2's provenance")
     recorded = dict(component.at_recorded_birth)
     for state in component.states:
         counts[state.state] += 1
@@ -499,16 +560,16 @@ def main():
     results = independent_results()
     if "--references" in sys.argv[1:]:
         print(json.dumps({"engine_imported": any(name.split(".")[0] == "engine" for name in sys.modules),
-                          "seed": SEED, "results": results}))
+                          "seed": SEED, "g5_seed": G5_SEED, "results": results}))
         return 0
-    failures, counts = compare(results)
+    failures, counts, exposed = compare(results)
     print("=" * 60)
     print("INDEPENDENT TAJIKA DIGNITY VALIDATION")
     print("=" * 60)
     print(f"G3a cases            : {len(results['g3a'])}")
     print(f"Holdout points       : {len(results['points'])}; intervals {len(results['intervals'])}")
-    print(f"Births cross-checked : {len(results['births'])}")
-    print(f"Component states     : {counts}")
+    print(f"Births cross-checked : {len(results['births_a1'])} fresh (s12.4), {len(results['births'])} exposed")
+    print(f"Component states     : fresh {counts}; exposed {exposed}")
     if failures:
         print(f"FAILURES: {len(failures)}; first: {failures[:4]}")
         print("RESULT: FAIL")

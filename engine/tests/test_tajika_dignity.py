@@ -1,4 +1,4 @@
-"""TAJIKA_DIGNITY_V1 (ADR-0151 s10). Synthetic births only. The certifier (scripts/certify_tajika_dignity.py) holds the holdout,
+"""TAJIKA_DIGNITY_V1 (ADR-0151 s10, amended by s12). Synthetic births only. The certifier (scripts/certify_tajika_dignity.py) holds the holdout,
 the constructed cases, the negative controls and the witness gates; these tests pin each public function's contract against
 the frozen answers (reports/tajika_dignity_v1/freeze.json, exposed, not a holdout) and the component record's refusals."""
 
@@ -334,3 +334,117 @@ def test_nothing_else_in_engine_imports_the_module():
         if "tests" in path.parts or path.name == "tajika_dignity.py":
             continue
         assert "tajika_dignity" not in path.read_text(encoding="utf-8-sig"), path
+
+
+# ------------------------------------------------------------------------------------- ADR-0151 s12 (A1): B1 and B2
+
+class _Sign:
+    """A base `sign.<planet>` state that is proved (as P1 gives it), for the enclosure tests."""
+
+    def __init__(self, sign):
+        self.state, self.values, self.possible, self.reason = "STABLE", (sign,), (sign,), ""
+
+
+class _Base:
+    def __init__(self, t_star, low, high, sign):
+        self.return_julian_day, self.return_interval = t_star, (low, high)
+        self.at_recorded_birth = (("sign.Mercury", sign),)
+
+
+def _outputs(longitude, speed, before, after, t_star=0.0):
+    sign = int(longitude // 30) % 12
+    base = _Base(t_star, t_star - before, t_star + after, sign)
+    states, strength, _labels = td._planet_outputs("Mercury", base, {"sign.Mercury": _Sign(sign)}, longitude, speed)
+    return {s.output.split(".")[0]: s for s in states}, strength
+
+
+def _radius(before, after):
+    return Fraction(2.6) * max(Fraction(before), Fraction(after)) + Fraction(1e-6)
+
+
+def test_the_ceo_counterexample_is_enclosed():
+    """PR #80 comment 7459282242: Mercury L=5.99, speed -2, t*-r0=0.01, r1-t*=0.001. L(t)=5.99-2t reaches 6.01 at r0, in
+    Venus's hadda; s10.6's enclosure [5.963999, 5.992601] reported only Jupiter:enemy, STABLE."""
+
+    states, strength = _outputs(5.99, -2.0, 0.01, 0.001)
+    radius = Fraction(2.6) * (Fraction(0.0) - Fraction(-0.01)) + Fraction(1e-6)
+    assert (Fraction(strength.enclosure_low), Fraction(strength.enclosure_high)) == (Fraction(5.99) - radius,
+                                                                                    Fraction(5.99) + radius)
+    assert Fraction(strength.enclosure_high) > Fraction(601, 100)
+    assert states["hadda"].state == "UNKNOWN" and set(states["hadda"].possible) == {"Jupiter:enemy", "Venus:friend"}
+    assert states["hadda"].values == ("Jupiter:enemy",)
+    assert Fraction(strength.supremum) >= td.dignity("Mercury", Fraction(601, 100)).vimshopaka
+    old_high = Fraction(5.99) + Fraction(2.6) * (Fraction(0.001) - Fraction(0.0)) + Fraction(1e-6)
+    assert td.interval_dignity("Mercury", Fraction(5.99) - radius, old_high).hadda == ("Jupiter:enemy",)
+
+
+@pytest.mark.parametrize("speed", [-2.0, 2.0, 0.0])
+def test_the_enclosure_is_symmetric_and_ignores_direction(speed):
+    before, after = Fraction(1, 128), Fraction(1, 1024)
+    _states, one = _outputs(5.99, speed, before, after)
+    _states, other = _outputs(5.99, speed, after, before)
+    expected = (Fraction(5.99) - _radius(before, after), Fraction(5.99) + _radius(before, after))
+    for strength in (one, other):
+        assert (Fraction(strength.enclosure_low), Fraction(strength.enclosure_high)) == expected
+
+
+@pytest.mark.parametrize("longitude, speed, before, after", [
+    (5.99, -2.0, 1 / 128, 1 / 1024), (30.01, -2.0, 1 / 1024, 1 / 128), (6.01, 2.0, 1 / 128, 1 / 1024),
+    (5.99, 2.0, 1 / 1024, 1 / 128), (0.01, -2.0, 1 / 1024, 1 / 128), (359.99, -2.0, 1 / 128, 1 / 1024)])
+def test_every_admissible_extreme_lies_in_the_enclosure_and_its_values_are_possible(longitude, speed, before, after):
+    states, strength = _outputs(longitude, speed, before, after)
+    low, high = Fraction(strength.enclosure_low), Fraction(strength.enclosure_high)
+    L, B = Fraction(longitude), Fraction(2.6)
+    ends = [L - B * Fraction(before), L + B * Fraction(before), L - B * Fraction(after), L + B * Fraction(after),
+            L - Fraction(speed) * Fraction(before), L + Fraction(speed) * Fraction(after)]
+    assert all(low <= x <= high for x in ends)
+    hull = td.interval_dignity("Mercury", min(ends), max(ends))
+    for name in ("hadda", "decan", "ninth_part"):
+        assert set(getattr(hull, name)) <= set(states[name].possible)
+        assert len(states[name].possible) >= 2 or states[name].state == "STABLE"
+    assert Fraction(strength.infimum) <= hull.infimum and hull.supremum <= Fraction(strength.supremum)
+
+
+def test_both_wraps_reach_across_zero():
+    below, strength = _outputs(0.01, -2.0, 1 / 1024, 1 / 128)
+    assert Fraction(strength.enclosure_low) < 0 and "Saturn:friend" in below["hadda"].possible
+    above, strength = _outputs(359.99, -2.0, 1 / 128, 1 / 1024)
+    assert Fraction(strength.enclosure_high) > 360 and "Jupiter:enemy" in above["hadda"].possible
+
+
+def test_the_strength_flags_and_ends_are_named_for_the_enclosure():
+    names = [f.name for f in dataclasses.fields(td.PlanetStrength)]
+    assert names == ["planet", "state", "enclosure_low", "enclosure_high", "infimum", "infimum_attained_in_enclosure",
+                     "supremum", "supremum_attained_in_enclosure", "at_recorded_longitude", "reason", "source_selection"]
+
+
+SOURCE_SHA256 = "b231b5df34bf0137b2121240f8c6176e89f6945b26aca992b44e4a9b0aca2e89"
+
+
+def test_the_source_selection_is_the_frozen_value():
+    import hashlib
+    canonical = json.dumps([list(pair) for pair in td.SOURCE_SELECTION], sort_keys=True, separators=(",", ":"),
+                           ensure_ascii=True)
+    assert hashlib.sha256(canonical.encode()).hexdigest() == SOURCE_SHA256
+    assert dict(td.SOURCE_SELECTION)["source_selection_confidence"] == "low"
+
+
+def test_every_friendship_dependent_output_carries_the_source_selection(stores):
+    assert td.dignity("Mercury", 5).source_selection == td.SOURCE_SELECTION
+    assert td.interval_dignity("Mercury", 5, 7).source_selection == td.SOURCE_SELECTION
+    entities, store = stores
+    component = td.issue_component(store, entities, base_of(entities, store)[1].identity)
+    assert component.source_selection == td.SOURCE_SELECTION
+    assert all(s.source_selection == td.SOURCE_SELECTION for s in component.states[:-1])
+    assert component.states[-1].output == "triplicity.varsha_lagna" and component.states[-1].source_selection is None
+    assert all(s.source_selection == td.SOURCE_SELECTION for s in component.strengths)
+    payload = json.loads(td.component_payload(component))
+    serialized = [list(pair) for pair in td.SOURCE_SELECTION]
+    assert payload["source_selection"] == serialized
+    assert [s["source_selection"] for s in payload["states"]] == [serialized] * 28 + [None]
+    assert all(s["source_selection"] == serialized for s in payload["strengths"])
+
+
+def test_the_primitives_name_the_source_selection():
+    assert "SOURCE_SELECTION" in td.relation.__doc__ and "SOURCE_SELECTION" in td.supremum.__doc__
+    assert "SOURCE_SELECTION" not in td.triplicity_ruler.__doc__
