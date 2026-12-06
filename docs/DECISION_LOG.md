@@ -16330,6 +16330,249 @@ How the two came to be named:
 
 ---
 
+## ADR-0152 - Forensic remediation bundle (F11, D1 to D7) ratified: Tier-0 fractional-second carry, KP full-profile judgment guard and sign-boundary proximity, transit `entered_division`, TRIKALAM local-day contract, H2 pre-selection exposure, DP-040 1-B/2-A/3-A, exact crossing roots and enumerated re-pins (owner decision)
+
+- **Date:** 2026-12-05
+- **Status:** **ACCEPTED** (owner decision). The owner replied "authorised" to the CEO's disposition of checkpoint
+  `7437868297`, PR #80 comment `7437908101`, and recorded the ratification in PR #80 comment `7437928539`. The decision is
+  the CEO's disposition as written; Claude's earlier alternatives are ratified only where they coincide with it. **No
+  certification PASS is issued here.** The execution record in s3 is Claude's report for the CEO's consolidated audit.
+- **Number:** `ADR-0151` is reserved and is not used (the owner's instruction). This entry is `ADR-0152`.
+
+### 1. Owner instruction (PR #80 comment `7437928539`, ASCII transcription)
+
+> The owner replied "authorised" to the consolidated authorization request for CEO comment 7437908101. This is explicit
+> ratification of that complete D1-D7/F11 disposition, including the stated bounded amendments to affected frozen
+> contracts, implementation, certification/regression execution, commits, push of the remediation branch and creation of
+> a draft remediation PR. It is not a ratification of Claude's earlier alternatives where they differ from the CEO
+> disposition.
+>
+> Claude: execute comment 7437908101. Reverify main `dea7ea53f265b44fe9cd89b564354526c7517a39`, local remediation state
+> and P2 `7607e3f3916cdf9251b49195ee9ab2d18146bffe`; record this owner decision in the next available ADR without
+> colliding with reserved ADR-0151. Freeze criteria before further code, preserve historic lineage, reconcile existing
+> canonical records, and push/open the draft remediation PR for CI and one consolidated independent CEO checkpoint.
+> Continue without routine interruptions within this authorization. No merge, force push, scratch deletion, real data,
+> protected holdout exposure, prediction/confidence, new Codex assignment or P2 implementation; O1-O3 remain pending. No
+> certification PASS has been issued.
+
+### 2. Decisions (the CEO disposition, comment `7437908101`, as ratified)
+
+Each item names what it amends. Every amendment is bounded to the text below; nothing else in the named decisions changes.
+
+| Item | Decision | Amends |
+|---|---|---|
+| F11 | Keep the KP full-profile boundary. Every production judgment entry path guards the complete `kp_krishnamurti` provenance: `kp_chart_from_snapshot`, the interpretation boundary `require_kp_chart`, and now `judge_marriage` itself. Hand-built rule-logic fixtures declare themselves with `KP_SYNTHETIC_FIXTURE_PROVENANCE` (the KP provenance with `ephemeris_mode="synthetic_fixture"`), which `judge_marriage` judges and no public path accepts. | `ADR-0078` (KP_SIGNIFICATOR_V1): the judgment refuses a non-KP provenance. Evidence-foundations Gate AD's `require_kp_chart` control names the judgment guard as the later refusing check. |
+| D1 | Narrow Tier-0 lock amendment: a second whose microsecond rounds to 1,000,000 carries. The whole second's civil instant is resolved first, with its `fold`; one second of elapsed time is added in UTC; the result is expressed in the same zone. Every input whose microsecond rounds below 1,000,000 converts exactly as before. No input in [0, 60) is refused for nearness to 60. No leap second. | `ADR-0005` / `ADR-0034` (Tier-0 lock, JD/time pipeline), for `engine/services/time_service.py` only. Lock version, profiles, tolerances and every certified value are unchanged. |
+| D2 | `KpChain.nearest_boundary_arcsec` keeps its certified legacy value and is labelled accurately (star, sub and sub-sub boundaries only). Additive fields: `sign_boundary_arcsec` and `nearest_any_boundary_arcsec` (the minimum of both). Lordships unchanged. | `ADR-0006` (KP_CHAIN_V1): additive fields. Resolves the H-07 completeness gap by addition, without changing the legacy field. |
+| D3 | `declared_division` keeps its `ADR-0065` value (the classifier at the exact boundary). Additive `entered_division`: the division beginning at the boundary for direction +1, the one ending at it for direction -1 (wrapping 1 <-> 12 or 27), `None` for a tangent and for every other kind. New TRANSIT_V1 gate `F_entered_division`. | `ADR-0065`: docstrings that called `declared_division` the division crossed "into" are corrected; its value is unchanged. |
+| D4 | TRIKALAM local-day contract: an explicit IANA timezone is required (never inferred). The local day is the query instant's civil date in that zone, from local 00:00 (fold 0). Daylight is the first sunrise at or after that start, before the next local day, paired with the first sunset after it. Weekday: the local civil weekday, rolled back before sunrise (PyJHora `vedic_weekday`). OK only with positive daylight and a contained window; otherwise INDETERMINATE. The `PYJHORA_TRIKALAM_V1` offsets and `PERIOD_FRACTION` are unchanged. Gate F compares against PyJHora with the zone's true UTC offset (no shared-defect oracle). | `ADR-0060` Decision item 7(b) (the UT-midnight pairing) and `ADR-0061`'s gates B, C, D and F. |
+| D5 | H2 eligibility rule: an EVR served by a granted read for selection, tuning, rectification or development before a freeze is ineligible for it. Exposure attaches to the EVR across revisions and corrections. Refused (attempted) reads and audit reads do not expose. The check runs in the freeze transaction. A holdout with a pre-freeze-exposed member (an older store) is flagged L5 by `leakage_findings` and disqualified for blind validation; nothing is erased. | `ADR-0116` s5 AC9 (access and leakage): adds the pre-selection rule and finding L5. |
+| D6 | DP-040 1-B: `returns()` is `INHERITED_NEUTRALITY_PROVEN` over `find_crossings`, with the committed neutrality test (tangent included). 2-A: `natal_conjunctions()` gated (`G_natal_conjunctions`: labels, pairs, order, stable caller order for ties). 3-A: `transit_view()` gated (`H_natal_view`: full-profile guard naming each differing field, contact set, separation against `engine.astronomy.aspects`). The three backlog overclaims close. | `ADR-0099` s4/s5 and `ADR-0107` (the three open TRANSIT_V1 overclaims); `ADR-0111` (M-05's "stay open" assertion). |
+| D7 | Exact crossing roots: an exact zero of the target difference on a sample instant (not a station) is reported once, with its direction. SOLAR_RETURN_V1 gate F's M-11 loss assertion is replaced by positive completeness (the kernel reports an endpoint hit once) plus the unchanged refusal. Re-pin only the enumerated changed blobs, after regression, keeping the historic lineage. | `ADR-0148` s7 SR10 and gate F; `ADR-0150` s3.1 R8 pins. `PROJECT_BACKLOG.md`'s M-11 edge case is resolved. |
+| General | Criteria frozen before code; forensic xfails removed; full pytest with zero skips and zero xfails; validators, named mutations and CI 4/4. No Codex task. P2 untouched; O1 to O3 pending. | - |
+
+### 3. Execution record (Claude's report for the CEO's consolidated audit; not a PASS)
+
+Detail: `reports/forensic_remediation_2026-12-05/REMEDIATION_RECORD.md` v2.0.0. Criteria: `EXIT_CRITERIA.md` v2.0.0,
+frozen with its tests at `79369da` before any code (on `466c520` the frozen defect tests failed, 202, and the controls
+and proofs passed, 107).
+
+**Re-verification before commit:**
+- `git ls-remote`: `main` is `dea7ea53f265b44fe9cd89b564354526c7517a39`, and the remediation branch's merge base is
+  that commit.
+- P2 (`tajika-dignity-v1`, and `refs/pull/80/head`) is `7607e3f3916cdf9251b49195ee9ab2d18146bffe`, untouched.
+- Its sealed files outside Git hash unchanged (SHA-256 `52aaae03...76f2`, `c57e2bf6...9e62`).
+
+**By item:**
+
+| Item | Implemented | Evidence (local; CI on the pushed head) |
+|---|---|---|
+| F11 | `judge_marriage` guards the complete profile unless the chart carries `KP_SYNTHETIC_FIXTURE_PROVENANCE`; synthetic builders declare the marker; Gate AD's control names the later refusing check | 46 KP-guard tests; M-K1 to M-K5 killed; KP artifacts volatile-only |
+| D1 | Carry at 1,000,000 us: whole second resolved with `fold`, +1 s in UTC, same zone | 91 carry tests (200,000 seeded inputs bit-identical); `certify_current_engine` PASS, artifact volatile-only; Tier-0 pytest pair 5 passed; M-T0-1 to M-T0-4 killed |
+| D2 | `sign_boundary_arcsec`, `nearest_any_boundary_arcsec`; legacy field unchanged and relabelled | 11 tests (exact Fraction); legacy equivalence unchanged; M-P1, M-P2 killed |
+| D3 | `entered_division`; `declared_division` unchanged, docstrings corrected | 82 tests; TRANSIT_V1 gate F, 59 cases (4 retrograde, 3 wrap); M-E1 to M-E3 killed |
+| D4 | Explicit IANA timezone; local-day pairing; weekday rollback; OK only if positive and contained (4-ULP cap) | 59 + 27 tests; validator 30 cases, 174 comparisons; Gate B 168 comparisons; Gate F live PyJHora at true offsets, 16 cases, 96 comparisons, 0 mismatches; 0 of 11,340 ordinary days INDETERMINATE; M-D4-1 to M-D4-6 killed, M-D4-4a equivalent |
+| D5 | Pre-freeze exposure refused in the freeze transaction; L5; disqualification | 10 tests; Gate H refusals 64 to 67, Gate I controls 10 to 12; M-H1 to M-H4 killed; E1 to E4 mapped in the record s4 |
+| D6 | 1-B inherited (delegate and committed test); 2-A gate G; 3-A gate H; three backlog entries CLOSED | 13 tests; gate G 14 pairs; gate H 7 fields, 90 contacts, 50,090 separations; scope coverage 0 open overclaims, 1 inherited claim; M-R1 to M-R4, M-S5 killed |
+| D7 | Exact sample roots reported once; SR gate F completeness replaces the M-11 premise | 20 exact-root tests, no xfail; SOLAR_RETURN_V1 gate F accepted 13 to 15; M-T1 to M-T4 killed |
+
+**Re-pins:** these are the enumerated blobs, re-pinned after regression. Each certifier keeps an `ADR_0152_REPINS` map
+(historic -> current), so the `87da426` and `9ab7a52` lineage stays readable. Every other pinned blob is
+byte-identical to `dea7ea5`.
+- SOLAR_RETURN_V1 gate J:
+  - `engine/transits/crossing.py`: `4c041c9b` -> `bccb817c`;
+  - `events.py`: `622ab4a3` -> `71d17829`;
+  - `view.py`: `9929ab3a` -> `6d105d77`;
+  - `engine/models/transit_event.py`: `d811ce23` -> `2d6edf32`;
+  - `scripts/certify_transits.py`: `b7f3e2db` -> `e26372e3`.
+- VARSHA_RECORD_V1 R8:
+  - `engine/evidence/ledger.py`: `44eb9928` -> `99d3b210`;
+  - `crossing.py`: as above.
+
+**Count reconciliation (F11):**
+- The 13 forensic dates give 13 verdicts: 10 MIXED, 2 UNDETERMINED, 1 DENIED. v1.x's "11 MIXED" was wrong.
+- The six F03 defect tests are six functions with 13 parametrized cases, which were the 13 strict xfails. All now pass
+  unmarked.
+
+**Disclosed for audit:**
+1. **Post-freeze test corrections**, with no expected value changed:
+   - the PEP 495 fold comparison in `test_time_carry.py`, plus one added fall-back wall-time test;
+   - a no-op house-system row ("P" -> "W") in `test_transit_scope_dispositions.py`;
+   - three added TRIKALAM tests, which kill M-D4-4 and M-D4-6.
+2. **Pre-existing tests** that asserted the superseded contract or state were amended. The list is in the record s6.
+   Among them:
+   - `KpChain.sign_boundary_arcsec` is declared `NOT_AN_INDEX` in the SIGN_CONVENTION_V1 registry (required for any
+     sign-named field; it is a distance). SIGN_CONVENTION_V1 is recertified.
+   - The WP-E5 AC13 path-diff test allows exactly the two `ADR-0152` files in `engine/astrology`, with independent
+     proof that the TRIKALAM offsets, `PERIOD_FRACTION` and every existing sign declaration are unchanged.
+   - The WP-E3 AC9 test no longer freezes entries served before the lock (D5).
+   - A backlog-stripped S5 control that became vacuous now plants its own open overclaim. Its CI twin (`ci.yml`
+     "Negative control, C2, C3 and C4") failed for the same reason on run `47567636766`. It now plants the overclaim
+     on artifact copies and requires the S5 line. Verified: the old probe is vacuous on the real tree, the repaired
+     step passes, and with C3 disabled the step fails.
+3. **`check_scope_coverage.py` S5 correction.** An ungated capability whose every member is `INHERITED_NEUTRALITY_PROVEN`
+   is covered through S9 (`ADR-0099` s5). This was required for 1-B: before it, the gate reported `transits.returns`
+   as an overclaim. One non-inherited member keeps the capability an overclaim. Controls:
+   - the accept test fails on the uncorrected gate;
+   - two rejection controls pass on both versions;
+   - mutation M-S5 is killed.
+4. **The mutation set was extended** with M-D4-5, M-D4-6, M-D4-4a (equivalent) and M-S5.
+
+**Runs:**
+- **Certifiers.** All 27 CI certifiers PASS in WSL Ubuntu 24.04 (Python 3.11.17; PyJHora 4.8.7, oracle tier).
+- **Artifacts.** Only TRANSIT_V1, TRIKALAM_V1, EVIDENCE_FOUNDATIONS_V1, SOLAR_RETURN_V1 and SIGN_CONVENTION_V1 (one
+  added declaration), with their reports, change by decision and are committed. Every other artifact is volatile-only and is not committed.
+- **Governance gates.** ADR numbering, retired identifiers, identifier families, reachability (388 / 148 / 1) and
+  scope coverage all PASS. Capability state PASS.
+- **Mutations.** `reports/forensic_remediation_2026-12-05/mutations_v2.py` (committed runner, unmutated baseline required to pass): 33 required named mutations all killed; M-D4-4a recorded as equivalent with its proof (`mutations_v2.json`).
+- **Full pytest (Windows).** 3005 passed, 0 failed, 0 skipped, 0 xfailed (`python -m pytest -q -rsxX`, Python 3.12.10, final tree before commit).
+- **CI.** The CI run IDs for the pushed head are in the PR #80 checkpoint and the handoff.
+
+**Delegation screen (`ADR-0145`):** all work is Claude's; no Codex task.
+
+**Not done:**
+- No merge, force-push or scratch deletion.
+- No real data, no protected-holdout exposure, no prediction or confidence.
+- No P2 work. O1 to O3 stay pending.
+
+**No certification PASS is issued.** The CEO's consolidated checkpoint decides PASS, HOLD or FAIL. The owner decides
+any merge.
+
+### 4. Execution record, v2.1.0 delta: the CEO's HOLD residuals H1 and H2 (PR #81 comment `7452162163`; not a PASS)
+
+The CEO held `0ccefda` on two closure defects inside the existing D7 and D4 criteria and directed their narrow
+correction under this entry's authority. No new authority, work package or gate change is involved. s1 to s3 are
+unchanged. Detail: `REMEDIATION_RECORD.md` v2.1.0 s10. Criteria: `EXIT_CRITERIA.md` v2.1.0 s10, frozen with its tests at
+`2726d05` before any code. On the `0ccefda` code the frozen defect tests failed (35) and the controls passed (27).
+
+**Reproduced against the actual code first:**
+- **H1 (D7).** Mercury, `L = 30 + 0.01 (t - T)^2`, `T = 2460927.5`, window `[T, T + 0.8]`: `find_crossings` returned
+  `()`.
+- **H2 (D4).** `_instant(nextafter(2461041.5, -inf))` returned `2026-01-01 00:00:00` UTC, so the instant was dated
+  `2026-01-01`.
+
+**Corrections (commit `521c9ca`):**
+1. **H1.** `engine/transits/crossing.py`: a zero-speed exact sample root goes to the tangent rule instead of being
+   dropped. That rule's existing dedup keeps any bisected station, so there is no duplicate. The nonstationary
+   exact-root repair is unchanged.
+   - The CEO's case now gives one `tangent`, direction 0, at `T`.
+   - Touching stations at the start, the end and an internal sample (curvature +/-) each give exactly one tangent.
+   - The sign and nakshatra wrappers give `entered_division` None.
+2. **H2.** `engine/astrology/trikalam.py` `_instant`: the JD's exact binary value, floored to the microsecond,
+   replaces nearest-millisecond rounding. Local midnights lie on whole seconds, so no instant is moved across one.
+   The weekday, offset and daylight policy are unchanged.
+   - The CEO's case is now `2025-12-31 23:59:59.999959` UTC, dated `2025-12-31`.
+   - Coverage: UTC, Tokyo and Azores-summer (DST control) midnights, which are exactly representable; New York EDT,
+     Kolkata and London BST, which are not; the exact midnight; the neighbours either side; and representable walks.
+     All are checked against exact Fraction arithmetic.
+3. **Re-pin.** Only `engine/transits/crossing.py`, in SOLAR_RETURN_V1 gate J and VARSHA_RECORD_V1 R8:
+   - historic `4c041c9b` (kept in `ADR_0152_REPINS`);
+   - superseded `bccb817c` (the `0ccefda` pin, recorded in `ADR_0152_SUPERSEDED`);
+   - current `b166b7ac`.
+
+   `trikalam.py` is not pinned.
+4. **Mutations.** M-T5 (zero-speed roots dropped) and M-D4-7 (millisecond rounding) were added. M-T2 was re-anchored
+   to the corrected lines.
+
+**Runs (at `521c9ca`):**
+- **Certifiers.** All 27 CI certifiers and the Tier-0 pytest pair PASS in WSL Ubuntu 24.04.
+- **Artifacts.** Drift PASS: 85 of 85 evidence files are identical outside volatile fields. No artifact changes
+  substantively, so none is re-committed.
+- **Gates.** ADR numbering, retired identifiers, identifier families, reachability (388 / 148 / 1), scope coverage and
+  capability state all PASS.
+- **Mutations.** Baseline 517 passed. All 35 required mutations were killed; M-D4-4a was recorded as equivalent.
+- **Full pytest (Windows).** 3067 passed, 0 failed, 0 skipped, 0 xfailed.
+- **CI.** The CI run ID for the pushed head is in the PR #81 delta checkpoint and the handoff.
+
+**Delegation screen (`ADR-0145`):** all work is Claude's; no Codex task.
+
+**Not done:**
+- No merge, force-push or scratch deletion.
+- No real data, no protected-holdout exposure, no prediction or confidence.
+- PR #80 and P2 are untouched. O1 to O3 stay pending.
+
+**No certification PASS is issued.** The CEO decides PASS, HOLD or FAIL on the delta checkpoint. The owner decides
+any merge.
+
+### 5. CEO PASS and owner ratification; normal merge of PR #81 authorized (PR #81 comments `7453245739` and `7453440312`)
+
+**CEO certification checkpoint (comment `7453245739`): PASS.**
+- **Scope:** the ratified bundle, F11 and D1 to D7, with H1 and H2 closed.
+- **Exact approved head:** `e8e0312e5de1ba6fa1395f6ff7c7b7e1e3329ed1`.
+- **Base:** `main` `dea7ea53f265b44fe9cd89b564354526c7517a39`.
+- **CI:** run `47615759440`, 4/4.
+
+It supersedes the narrow HOLD in comment `7452162163`. The CEO's stated limits:
+- the PASS covers the ratified repair bundle, not every historical ACE capability;
+- the diagnostics used transcribed isolated logic, not a full checkout;
+- the full mutation battery and the repository suite were not independently rerun (the CI logs were read).
+
+The stale dasha docstring stays nonblocking backlog. The PASS was not itself a ratification or a merge authorization.
+
+**Owner ratification and merge authorization (comment `7453440312`, ASCII transcription):**
+
+> The owner replied "Authorise merge" to the CEO PASS and explicit merge request in comment 7453245739. The owner
+> ratifies the certified ADR-0152 remediation bundle (F11, D1-D7, H1/H2) and authorizes normal two-parent merge of PR
+> #81, approved head e8e0312e5de1ba6fa1395f6ff7c7b7e1e3329ed1, base dea7ea53f265b44fe9cd89b564354526c7517a39, CI
+> 47615759440 4/4. These refs were reverified immediately before this authorization.
+>
+> Claude: record the CEO PASS and this ratification in ADR-0152 and canonical state/handoff; if a records-only commit
+> is needed, prove exact non-record equality to the approved head and obtain green four-job CI before merging.
+> Reverify base/head, clean tree, mergeability and CI; ready the draft and perform the normal two-parent merge (no
+> squash/rebase, force push, deletion or unrelated edits). Verify merge SHA, exact reviewed tree and ancestry,
+> post-merge CI 4/4; record closure through the established canonical workflow. Return one concise evidence-backed
+> merge checkpoint on #81. Preserve P2 at 7607e3f3916cdf9251b49195ee9ab2d18146bffe and its sealed evidence; report
+> integration needs without changing P2 or implementing P2. O1-O3 remain pending. No additional scope, new Codex task,
+> real data or confidence/prediction claims authorized. Stop on actual scope drift, merge conflict or failed
+> verification.
+
+**Effect:**
+- The `ADR-0152` remediation bundle (F11, D1 to D7, H1/H2) is owner-ratified.
+- Its capability changes take effect with the PR #81 merge. They are recorded in `docs/ENGINE_STATUS.md` (3.6.3) and
+  in `docs/ACE_EXECUTION_STATE.md`.
+- `TRANSIT_V1`'s gates F to H and its three disposed overclaims, `TRIKALAM_V1`'s local-day contract,
+  `EVIDENCE_FOUNDATIONS_V1`'s H2 exposure rule, the Tier-0 fractional-second carry, and the KP judgment guard and
+  sign-boundary fields: all are effective on `main` from the merge.
+
+**Records-only commit.** This entry, the state, the handoff and `ENGINE_STATUS.md` are recorded in one commit on top
+of the approved head. Its diff from `e8e0312` touches only these four record files; the PR #81 merge checkpoint
+proves it. It must be green on four-job CI before the merge.
+
+**Closure (established workflow, as for PR #79).**
+- The merge SHA, tree and ancestry checks and the post-merge CI run are reported in the PR #81 merge checkpoint.
+- `main` itself is not committed to directly. The next branch reconciles the state and handoff fields that name
+  `main`.
+
+**P2 integration need (reported, not acted on):** P2 (`tajika-dignity-v1`, PR #80, `7607e3f`) is based on `dea7ea5`.
+After this merge it must integrate the new `main` lineage. That includes reconciling `docs/DECISION_LOG.md` (its
+`ADR-0151` goes before this `ADR-0152`, in identifier order, `ADR-0029`), `docs/ACE_EXECUTION_STATE.md` and `reports/AI_HANDOFF_CURRENT.md`, without
+losing `ADR-0151` or its sealed evidence. Nothing here changes or implements P2. O1 to O3 stay pending.
+
+**Not done:** no squash or rebase, force-push, branch deletion, scratch deletion, real data, protected-holdout
+exposure, prediction or confidence, or Codex task. No P2 change.
+
+---
+
 ## ADR template (copy, do not edit above the line)
 
 ## ADR-XXXX - <title>

@@ -13,7 +13,15 @@ C2 astronomy agreement - the residual after removing the predicted
 apparent-minus-geometric aberration - which is the assertion that did
 not previously exist at all; D the
 independent validator; E `declared_division` correctness (H-02 fix,
-ADR-0065) with a genuine negative control. Exit 0 = PASS, 3 = FAIL.
+ADR-0065) with a genuine negative control; F `entered_division`, the
+direction-aware destination (ADR-0152 D3), on real forward, retrograde
+and 0/360-wrap ingresses; G `natal_conjunctions` labels, pairs, order and
+stable tie order (ADR-0152 D6, DP-040 2-A); H `transit_view` full-profile
+guard, contact set and separation (ADR-0152 D6, DP-040 3-A). Each of
+F, G and H carries a negative control. `returns()` is not gated here: it
+inherits `find_crossings` certification through the committed neutrality
+test named in its declaration (ADR-0152 D6, DP-040 1-B; ADR-0099 s5).
+Exit 0 = PASS, 3 = FAIL.
 
 GATE E, WHAT IT CERTIFIES. `ADR-0064` independently reproduced H-02 (the
 ingress-classification seam: a reported crossing instant's own residual,
@@ -49,7 +57,8 @@ import swisseph as swe  # noqa: E402
 from engine.astronomy.profile import KP_KRISHNAMURTI, PARASHARI_LAHIRI  # noqa: E402
 from engine.astronomy.sidereal_planets import sidereal_planet_position  # noqa: E402
 from engine.transits.crossing import RESIDUAL_BOUND_ARCSEC, find_crossings  # noqa: E402
-from engine.transits.events import nakshatra_ingresses, sign_ingresses  # noqa: E402
+from engine.transits.events import nakshatra_ingresses, natal_conjunctions, sign_ingresses  # noqa: E402
+from engine.transits.view import TransitProfileError, transit_view  # noqa: E402
 
 try:
     from jhora.panchanga import drik
@@ -310,6 +319,203 @@ def gate_e_declared_division():
     return {"cases_checked": checked, "negative_control_verified": True}
 
 
+def _division_after(event, count, step_days=0.01):
+    """Independent destination: classify the body's own longitude a short step after the event, with integer
+    arithmetic on the position authority, not with engine/transits/events.py or its classifiers."""
+
+    from engine.astronomy.planet_collection import PLANET_BODIES
+
+    body_id = PLANET_BODIES["MeanNode"] if event.body in ("Rahu", "Ketu") else PLANET_BODIES[event.body]
+    offset = 180.0 if event.body == "Ketu" else 0.0
+    position = sidereal_planet_position(event.julian_day + step_days, body_id, PARASHARI_LAHIRI.ayanamsa_mode,
+                                        strict=PARASHARI_LAHIRI.strict_ephemeris)
+    return int(((position.longitude + offset) % 360.0) * count / 360.0) % count + 1
+
+
+def gate_f_entered_division():
+    """ADR-0152 D3: `entered_division` is the division occupied just after each real ingress (forward, retrograde
+    and the 0/360 wrap), `declared_division` keeps its ADR-0065 value, and a plain crossing carries None. Negative
+    control: a direction-blind `entered_division` is caught by the same comparison on the retrograde events."""
+
+    import engine.transits.events as events_module
+
+    windows = (
+        ("Sun", sign_ingresses, 12, swe.julday(2024, 1, 1, 0.0), 366),
+        ("Moon", nakshatra_ingresses, 27, swe.julday(2024, 1, 1, 0.0), 35),
+        ("Mercury", nakshatra_ingresses, 27, swe.julday(2025, 3, 10, 0.0), 39),
+        ("Mercury", sign_ingresses, 12, swe.julday(2024, 3, 1, 0.0), 120),
+        ("Mars", sign_ingresses, 12, swe.julday(2020, 6, 1, 0.0), 240),
+        ("Rahu", sign_ingresses, 12, swe.julday(2023, 6, 1, 0.0), 240),
+    )
+    collected, checked, retrograde, wraps = [], 0, 0, 0
+    for body, finder, count, start, days in windows:
+        events = finder(body, start, start + days, PARASHARI_LAHIRI)
+        collected.append((finder, body, start, days, count))
+        for event in events:
+            if event.direction == 0:
+                if event.entered_division is not None:
+                    fail(f"Gate F: a tangent at {event.julian_day} enters {event.entered_division}, not None")
+                continue
+            expected = _division_after(event, count)
+            if event.entered_division != expected:
+                fail(f"Gate F: {body} {event.kind} at {event.julian_day} entered {event.entered_division}, "
+                     f"independent {expected}")
+            boundary_owner = int(round(event.target_longitude * count / 360.0)) % count + 1
+            if event.declared_division != boundary_owner:
+                fail(f"Gate F: declared_division moved at {event.julian_day}: {event.declared_division}")
+            checked += 1
+            retrograde += event.direction == -1
+            wraps += event.target_longitude == 0.0 and event.direction == -1
+    if retrograde < 3 or wraps < 2:
+        fail(f"Gate F: the battery lacks retrograde ({retrograde}) or wrap ({wraps}) ingresses")
+    plain = find_crossings("Mercury", 355.0, swe.julday(2024, 3, 1, 0.0), swe.julday(2024, 6, 15, 0.0),
+                           PARASHARI_LAHIRI)
+    if not plain or any(event.entered_division is not None for event in plain):
+        fail("Gate F: a plain crossing carries an entered_division")
+
+    real_entered = events_module._entered
+    events_module._entered = lambda declared, direction, count: declared
+    try:
+        caught = any(event.entered_division != _division_after(event, count)
+                     for finder, body, start, days, count in collected
+                     for event in finder(body, start, start + days, PARASHARI_LAHIRI) if event.direction == -1)
+    finally:
+        events_module._entered = real_entered
+    if not caught:
+        fail("Gate F negative control: a direction-blind entered_division was not caught")
+    return {"cases_checked": checked, "retrograde_cases": retrograde, "wrap_cases": wraps,
+            "negative_control_verified": True}
+
+
+def _expected_conjunctions(body, points, start, stop):
+    """Independent merge: each label's own find_crossings events, ordered by time with ties kept in caller order
+    (an explicit index key, not Python's sort stability)."""
+
+    rows = [(event.julian_day, index, label, event)
+            for index, (label, longitude) in enumerate(points.items())
+            for event in find_crossings(body, longitude, start, stop, PARASHARI_LAHIRI, kind="natal_conjunction")]
+    return tuple((label, event) for _, _, label, event in sorted(rows, key=lambda row: (row[0], row[1])))
+
+
+def gate_g_natal_conjunctions():
+    """ADR-0152 D6 (DP-040 2-A): labels, (label, event) pairs, time order across targets and stable caller order
+    for ties. Negative control: a tie-reversing merge is caught by the same comparison."""
+
+    start = swe.julday(2024, 1, 1, 0.0)
+    cases = [("Sun", {"Moon": 200.0, "Ascendant": 15.0, "Venus": 290.0}, 366),
+             ("Mars", {"Lagna": 100.0, "Saturn": 300.0, "Jupiter": 45.0, "Sun": 250.0}, 700),
+             ("Moon", {"Moon": 10.0, "Ascendant": 190.0}, 60)]
+    pairs_checked = 0
+    for body, points, days in cases:
+        got = natal_conjunctions(body, points, start, start + days, PARASHARI_LAHIRI)
+        if got != _expected_conjunctions(body, points, start, start + days):
+            fail(f"Gate G: natal_conjunctions({body}) differs from the independent merge")
+        if any(event.target_longitude != points[label] or event.kind != "natal_conjunction" for label, event in got):
+            fail(f"Gate G: a label is attached to the wrong target for {body}")
+        pairs_checked += len(got)
+    ties = 0
+    for order in (("Moon", "Lagna lord"), ("Lagna lord", "Moon"), ("C", "A", "B")):
+        points = {label: 200.0 for label in order}
+        got = natal_conjunctions("Sun", points, start, start + 366, PARASHARI_LAHIRI)
+        if [label for label, _ in got] != list(order) or len({event for _, event in got}) != 1:
+            fail(f"Gate G: tied labels {order} did not keep caller order")
+        ties += 1
+
+    # Negative control: a merge that keeps time order but reverses tied labels (ascending by time, ties last-first)
+    # must be caught by the same comparison against the independent merge.
+    tied = {"Moon": 200.0, "Lagna lord": 200.0}
+    honest = natal_conjunctions("Sun", tied, start, start + 366, PARASHARI_LAHIRI)
+    mutant = tuple(sorted(honest, key=lambda pair: pair[1].julian_day, reverse=True))[::-1]
+    if mutant == _expected_conjunctions("Sun", tied, start, start + 366):
+        fail("Gate G negative control: a tie-reversing merge was not caught")
+    return {"pairs_checked": pairs_checked, "tie_orders_checked": ties, "negative_control_verified": True}
+
+
+def gate_h_natal_view():
+    """ADR-0152 D6 (DP-040 3-A): `transit_view` refuses any natal provenance field differing from the transit
+    profile's (each named), refuses a missing provenance, reports the 9 x 10 contact set, and every separation is
+    in [0, 180] and equals `engine.astronomy.aspects.aspect(...).angle`. Negative controls: a name-only guard and
+    an unfolded separation are each caught."""
+
+    import dataclasses
+    import random
+
+    import engine.transits.view as view_module
+    from engine.astronomy.aspects import aspect
+    from engine.astronomy.astronomy_snapshot import astronomy_snapshot
+    from engine.astronomy.planet_collection import CANONICAL_GRAHAS
+
+    natal = astronomy_snapshot(swe.julday(1985, 12, 21, 9.1667), 25.6, 85.1333, PARASHARI_LAHIRI)
+    when = swe.julday(2025, 3, 21, 6.0)
+    alterations = (("profile_name", "kp_krishnamurti"), ("ayanamsa_mode", swe.SIDM_KRISHNAMURTI),
+                   ("frame", "tropical"), ("house_system", "W"), ("node_policy", "true"),
+                   ("ephemeris_mode", "moseph"), ("time_basis", "TT"))
+
+    def refused_naming(altered, field):
+        try:
+            transit_view(altered, when, 28.6, 77.2, PARASHARI_LAHIRI)
+        except TransitProfileError as error:
+            return field in str(error)
+        return False
+
+    for field, value in alterations:
+        if dataclasses.asdict(natal.provenance)[field] == value:
+            fail(f"Gate H: alteration {field}={value!r} changes nothing")
+        altered = dataclasses.replace(natal, provenance=dataclasses.replace(natal.provenance, **{field: value}))
+        if not refused_naming(altered, field):
+            fail(f"Gate H: a natal provenance differing in {field} was not refused by name")
+    for other in (astronomy_snapshot(natal.julian_day, 25.6, 85.1333, KP_KRISHNAMURTI),
+                  dataclasses.replace(natal, provenance=None)):
+        try:
+            transit_view(other, when, 28.6, 77.2, PARASHARI_LAHIRI)
+        except TransitProfileError:
+            continue
+        fail("Gate H: a cross-profile or provenance-less natal snapshot was accepted")
+
+    view = transit_view(natal, when, 28.6, 77.2, PARASHARI_LAHIRI)
+    points = list(CANONICAL_GRAHAS) + ["Ascendant"]
+    if [(c.transiting, c.natal) for c in view.contacts] != [(t, n) for t in CANONICAL_GRAHAS for n in points]:
+        fail("Gate H: the contact set is not the 9 x 10 cross product in order")
+    if view.natal_provenance != natal.provenance or view.provenance.profile_name != PARASHARI_LAHIRI.name:
+        fail("Gate H: the view does not carry both provenances")
+    for contact in view.contacts:
+        expected = aspect(0, view.transit_longitudes[contact.transiting], 1,
+                          view.natal_longitudes[contact.natal]).angle
+        if not (0.0 <= contact.separation <= 180.0) or abs(contact.separation - expected) > 1e-12:
+            fail(f"Gate H: separation {contact.transiting}-{contact.natal} {contact.separation} vs {expected}")
+    rng = random.Random(40)
+    for _ in range(50_000):
+        a, b = rng.uniform(-720, 1080), rng.uniform(-720, 1080)
+        separation = view_module._separation(a, b)
+        if not (0.0 <= separation <= 180.0) or abs(separation - aspect(0, a, 1, b).angle) > 1e-9:
+            fail(f"Gate H: _separation({a}, {b}) = {separation}")
+
+    house_altered = dataclasses.replace(natal, provenance=dataclasses.replace(natal.provenance, house_system="W"))
+    real_asdict = view_module.asdict
+    view_module.asdict = lambda provenance: {"profile_name": provenance.profile_name}
+    try:
+        guard_caught = not refused_naming(house_altered, "house_system")
+    finally:
+        view_module.asdict = real_asdict
+    real_separation = view_module._separation
+    view_module._separation = lambda a, b: abs(a - b)
+    try:
+        unfolded = transit_view(natal, when, 28.6, 77.2, PARASHARI_LAHIRI)
+        separation_caught = any(
+            not (0.0 <= c.separation <= 180.0)
+            or abs(c.separation - aspect(0, unfolded.transit_longitudes[c.transiting], 1,
+                                         unfolded.natal_longitudes[c.natal]).angle) > 1e-12
+            for c in unfolded.contacts)
+    finally:
+        view_module._separation = real_separation
+    if not (guard_caught and separation_caught):
+        fail("Gate H negative control: a name-only guard or an unfolded separation was not caught")
+    if not refused_naming(house_altered, "house_system"):
+        fail("Gate H: the restored guard no longer refuses")
+    return {"provenance_fields_refused": len(alterations), "contacts": len(view.contacts),
+            "separations_checked": 50_000 + len(view.contacts), "negative_control_verified": True}
+
+
 def main():
     tee = support.start_transcript()
     preconditions = support.preflight()
@@ -318,8 +524,10 @@ def main():
         "adr": "ADR-0008",
         "date": str(date.today()),
         "scope": ("longitude-crossing primitive; sign/nakshatra ingresses "
-                  "(with declared_division, H-02 fix Option 1, ADR-0065); "
-                  "returns; natal conjunctions; natal-relative view"),
+                  "(with declared_division, H-02 fix Option 1, ADR-0065, and the direction-aware "
+                  "entered_division, ADR-0152 D3); returns (inherited from find_crossings through a committed "
+                  "neutrality test, ADR-0152 D6 / DP-040 1-B); natal conjunctions (gate G, DP-040 2-A); "
+                  "natal-relative view (gate H, DP-040 3-A)"),
         "decisions": {
             "TR-A": "event-time guarantee 1e-6 day; bisection bracket 1e-9 day",
             "TR-B": "45 deg max motion per sample, speed bounds x safety 4",
@@ -338,6 +546,9 @@ def main():
             "C_oracle_anchors": gate_c_oracle_anchors(),
             "D_independent_validator": gate_d_validator(),
             "E_declared_division": gate_e_declared_division(),
+            "F_entered_division": gate_f_entered_division(),
+            "G_natal_conjunctions": gate_g_natal_conjunctions(),
+            "H_natal_view": gate_h_natal_view(),
         },
         "explicit_non_claims": [
             "aspect-system events (Parashari/Western; aspect-systems phase)",
@@ -360,6 +571,14 @@ def main():
     print(f"oracle anchors    : {gate_c['anchors']} sankrantis, worst delta/tolerance {gate_c['worst_delta_over_tolerance']:.3f}")
     print(f"validator         : PASS")
     print(f"declared_division : {gate_e['cases_checked']} cases, negative_control_verified={gate_e['negative_control_verified']}")
+    gate_f, gate_g, gate_h = (report["gates"][name] for name in ("F_entered_division", "G_natal_conjunctions",
+                                                                 "H_natal_view"))
+    print(f"entered_division  : {gate_f['cases_checked']} cases ({gate_f['retrograde_cases']} retrograde, "
+          f"{gate_f['wrap_cases']} wrap), negative_control_verified={gate_f['negative_control_verified']}")
+    print(f"natal_conjunctions: {gate_g['pairs_checked']} pairs, {gate_g['tie_orders_checked']} tie orders, "
+          f"negative_control_verified={gate_g['negative_control_verified']}")
+    print(f"natal_view        : {gate_h['provenance_fields_refused']} fields refused, {gate_h['contacts']} contacts, "
+          f"negative_control_verified={gate_h['negative_control_verified']}")
     # .as_posix(): a bare str(Path) uses the OS-native separator, which
     # would make this line (captured into the console transcript) differ
     # between a Windows-local run and Linux CI - the same provenance

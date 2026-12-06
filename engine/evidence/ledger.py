@@ -16,6 +16,13 @@
   Protected entries are never served for selection, tuning, rectification or development. Protected
   validation needs a protocol registered after the holdout was locked and before the read, naming
   that holdout, with the holdout holding at least the protocol's minimum N.
+- Pre-selection exposure (ADR-0152 D5): an event served by a granted read for selection, tuning,
+  rectification or development before a freeze is ineligible for that freeze. Exposure attaches to
+  the EVR, so it survives corrections and revisions; a refused (attempted) read and an audit read do
+  not expose. The check runs inside the freeze transaction, before anything is written. A holdout
+  that nonetheless holds a pre-freeze-exposed member (frozen by an older store) is reported by
+  `leakage_findings` as L5 and is disqualified for blind validation: protocol registration and
+  protected-validation reads against it are refused. Nothing is erased.
 - Protocols (ADR-0021 D1; ADR-0113 s2 D2): every pre-registration field, fixed before testing, and
   immutable. No RUL family is registered, so rule references stay empty (ADR-0116 s4).
 
@@ -375,6 +382,30 @@ def _encode(record: dict) -> str:
 
 
 
+def _exposures(db, members, before_access: int) -> list:
+    """(EVR value, purpose, access number) for every granted read for an excluded purpose, at or before
+    `before_access`, that served one of `members` (ADR-0152 D5). Exposure is by EVR value, across revisions."""
+
+    wanted = set(members)
+    excluded = sorted(purpose.value for purpose in EXCLUDED_FROM_PROTECTED)
+    found = []
+    for number, purpose, served in db.execute(
+            "SELECT access_number, purpose, served FROM access_log WHERE granted = 1 AND access_number <= ? "
+            f"AND purpose IN ({', '.join('?' for _ in excluded)}) ORDER BY access_number",
+            (before_access, *excluded)):
+        found.extend((value, purpose, number) for value in json.loads(served) if value in wanted)
+    return found
+
+
+def _holdout_exposures(db, holdout_number: int) -> list:
+    """Pre-freeze exposures of one holdout's protected members, judged at its own lock point."""
+
+    (after,) = db.execute("SELECT after_access FROM holdouts WHERE holdout_number = ?", (holdout_number,)).fetchone()
+    members = [value for (value,) in db.execute(
+        "SELECT event_id FROM protected_events WHERE holdout_number = ?", (holdout_number,))]
+    return _exposures(db, members, after)
+
+
 class HistoricalLedger:
     """The append-only ledger over the event database at `path`, with its holdouts, protocols and access log."""
 
@@ -511,6 +542,8 @@ class HistoricalLedger:
             for member in members:
                 if member.value not in current or current[member.value].outcome is Outcome.REJECTED:
                     raise LedgerError(f"{member} is not a confirmed ledger entry, so it is not eligible")
+            (last_access,) = self._db.execute("SELECT COALESCE(MAX(access_number), 0) FROM access_log").fetchone()
+            self._refuse_exposed(members, last_access)
             frozen = sorted(members)
             seed = secrets.token_hex(32)
             selected = ordered_selection(seed, frozen, size)
@@ -521,7 +554,6 @@ class HistoricalLedger:
             for member in frozen:
                 self._db.execute("INSERT INTO eligible_members (event_id, set_number) VALUES (?, ?)",
                                  (member.value, set_number))
-            (last_access,) = self._db.execute("SELECT COALESCE(MAX(access_number), 0) FROM access_log").fetchone()
             number = self._db.execute(
                 "INSERT INTO holdouts (set_number, after_access, payload) VALUES (?, ?, ?)",
                 (set_number, last_access, _encode(holdout_to_record(holdout)))).lastrowid
@@ -536,6 +568,24 @@ class HistoricalLedger:
             self._db.execute("ROLLBACK")
             raise
         return number
+
+    def _refuse_exposed(self, members, before: int) -> None:
+        """ADR-0152 D5: refuse a freeze if any member was served for an excluded purpose at or before access
+        `before`. Runs inside the freeze transaction, before any row is written."""
+
+        exposed = _exposures(self._db, [member.value for member in members], before)
+        if exposed:
+            raise LedgerError("pre-selection exposure: not eligible for a protected set: " + "; ".join(
+                f"{value} served for {purpose} at access {number}" for value, purpose, number in exposed))
+
+    def _refuse_disqualified(self, holdout: int) -> None:
+        """ADR-0152 D5: a holdout holding a pre-freeze-exposed member is disqualified for blind validation."""
+
+        exposed = _holdout_exposures(self._db, holdout)
+        if exposed:
+            raise LedgerError(f"holdout {holdout} is disqualified for blind validation (pre-selection exposure): "
+                              + "; ".join(f"{value} served for {purpose} at access {number} before the freeze"
+                                          for value, purpose, number in exposed))
 
     def holdout(self, number: int) -> Holdout:
         row = self._db.execute("SELECT payload FROM holdouts WHERE holdout_number = ?", (number,)).fetchone()
@@ -569,6 +619,7 @@ class HistoricalLedger:
             if self._db.execute("SELECT 1 FROM holdouts WHERE holdout_number = ?",
                                 (protocol.holdout,)).fetchone() is None:
                 raise LedgerError(f"a protocol names a locked holdout; there is no holdout {protocol.holdout}")
+            self._refuse_disqualified(protocol.holdout)
             (last_access,) = self._db.execute("SELECT COALESCE(MAX(access_number), 0) FROM access_log").fetchone()
             number = self._db.execute("INSERT INTO protocols (holdout_number, after_access, payload) VALUES (?, ?, ?)",
                                       (protocol.holdout, last_access, payload)).lastrowid
@@ -661,6 +712,7 @@ class HistoricalLedger:
         if row is None:
             raise LedgerError(f"no protocol {protocol} is registered")
         holdout_number, payload = row
+        self._refuse_disqualified(holdout_number)
         minimum = protocol_from_record(json.loads(payload)).minimum_n
         selected = {value for (value,) in self._db.execute(
             "SELECT event_id FROM protected_events WHERE holdout_number = ?", (holdout_number,))}
@@ -709,7 +761,8 @@ def leakage_findings(path: Path | str) -> list:
 
     Flags: a protected entry served to an excluded purpose after its holdout was locked; a protected-
     validation read with no protocol, before its protocol's registration, or serving entries outside
-    that protocol's holdout. It inspects ledger reads only: reads outside the ledger are not logged,
+    that protocol's holdout; and (L5, ADR-0152 D5) a holdout member served to an excluded purpose
+    before its holdout was frozen, which disqualifies that holdout for blind validation. It inspects ledger reads only: reads outside the ledger are not logged,
     so they cannot be detected here.
     """
 
@@ -722,6 +775,8 @@ def leakage_findings(path: Path | str) -> list:
             "SELECT protocol_number, holdout_number, after_access FROM protocols")}
         log = db.execute("SELECT access_number, purpose, protocol_number, granted, served FROM access_log "
                          "ORDER BY access_number").fetchall()
+        pre_freeze = [(holdout, _holdout_exposures(db, holdout))
+                      for (holdout,) in db.execute("SELECT holdout_number FROM holdouts ORDER BY holdout_number")]
     finally:
         db.close()
     excluded = {purpose.value for purpose in EXCLUDED_FROM_PROTECTED}
@@ -746,4 +801,8 @@ def leakage_findings(path: Path | str) -> list:
             for value in served:
                 if value not in locked or locked[value][0] != holdout:
                     findings.append(f"L3 access {number}: {value} is outside protocol {protocol}'s holdout")
+    for holdout, exposures in pre_freeze:
+        for value, purpose, number in exposures:
+            findings.append(f"L5 holdout {holdout}: {value} was served for {purpose} at access {number}, before the "
+                            "holdout was frozen; the holdout is disqualified for blind validation")
     return findings

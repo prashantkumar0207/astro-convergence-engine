@@ -5,5 +5,8 @@ residual battery  : 74 events, max 2.11e-05 arcsec
 oracle anchors    : 24 sankrantis, worst delta/tolerance 0.692
 validator         : PASS
 declared_division : 49 cases, negative_control_verified=True
+entered_division  : 59 cases (4 retrograde, 3 wrap), negative_control_verified=True
+natal_conjunctions: 14 pairs, 3 tie orders, negative_control_verified=True
+natal_view        : 7 fields refused, 90 contacts, negative_control_verified=True
 archived          : certification/TRANSIT_V1_certification.json
 RESULT            : PASS

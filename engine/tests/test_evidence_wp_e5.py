@@ -335,11 +335,45 @@ def test_ac12_nothing_is_applied_and_no_calculation_is_imported():
     assert not [name for name in public if any(word in name for word in ("apply", "evaluate", "match", "fire"))]
 
 
+#: Files an owner decision later changed inside these trees. Each is allowed only with its own proof that the
+#: certified rule content AC13 protects is unchanged (ADR-0152 D4: the TRIKALAM local-day contract keeps the
+#: PYJHORA_TRIKALAM_V1 offsets and PERIOD_FRACTION; ADR-0152 D2: one additive NOT_AN_INDEX declaration).
+AC13_DECIDED_CHANGES = {"engine/astrology/trikalam.py", "engine/astrology/sign_conventions.py"}
+
+
+def _assigned_literal(source: str, name: str):
+    for node in ast.parse(source).body:
+        targets = node.targets if isinstance(node, ast.Assign) else [node.target] if isinstance(node, ast.AnnAssign) else []
+        if any(isinstance(target, ast.Name) and target.id == name for target in targets):
+            return ast.unparse(node.value)
+    raise AssertionError(f"{name} not assigned")
+
+
 def test_ac13_no_certified_rule_table_is_touched():
     changed = subprocess.run(["git", "-C", str(ROOT), "diff", "--name-only", "origin/main", "--",
                               "engine/astrology", "engine/astronomy", "engine/knowledge/data"],
                              capture_output=True, text=True)
-    assert changed.returncode != 0 or changed.stdout.strip() == ""
+    if changed.returncode != 0:
+        return
+    assert set(changed.stdout.split()) <= AC13_DECIDED_CHANGES, changed.stdout
+    for path, names in (("engine/astrology/trikalam.py", ("_OFFSETS", "PERIOD_FRACTION")),):
+        if path in changed.stdout.split():
+            before = subprocess.run(["git", "-C", str(ROOT), "show", f"origin/main:{path}"], capture_output=True,
+                                    text=True, check=True).stdout
+            after = (ROOT / path).read_text(encoding="utf-8")
+            for name in names:
+                assert _assigned_literal(before, name) == _assigned_literal(after, name), name
+    if "engine/astrology/sign_conventions.py" in changed.stdout.split():
+        before = subprocess.run(["git", "-C", str(ROOT), "show", "origin/main:engine/astrology/sign_conventions.py"],
+                                capture_output=True, text=True, check=True).stdout
+        old = ast.literal_eval(_assigned_literal(before, "SIGN_FIELD_CONVENTIONS").replace("ONE_BASED", "'one_based'")
+                               .replace("ZERO_BASED", "'zero_based'").replace("NOT_AN_INDEX", "'not_an_index'")
+                               .replace("SCALAR", "'scalar'").replace("TUPLE_OF_INDEXES", "'tuple_of_indexes'")
+                               .replace("DICT_VALUES", "'dict_values'").replace("DICT_KEYS", "'dict_keys'"))
+        from engine.astrology.sign_conventions import SIGN_FIELD_CONVENTIONS
+        assert {key: SIGN_FIELD_CONVENTIONS[key] for key in old} == old
+        assert set(SIGN_FIELD_CONVENTIONS) - set(old) == {"KpChain.sign_boundary_arcsec"}
+        assert SIGN_FIELD_CONVENTIONS["KpChain.sign_boundary_arcsec"][0] == "not_an_index"
 
 
 def _evidence_world(store):

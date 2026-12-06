@@ -50,14 +50,15 @@ EXAMPLE_25B = (2448908.5, -43.63484796, 1e-8)
 PLACE = (28.6, 77.2)
 DAY = 86400.0
 
-#: Git blobs at main 87da426 (SR10): the kernel, its models, and TRANSIT_V1's certifier and validator.
+#: Git blobs at main 87da426 (SR10), with the enumerated ADR-0152 re-pins (see ADR_0152_REPINS): the kernel,
+#: its models, and TRANSIT_V1's certifier and validator.
 FROZEN_BLOBS = {
-    "engine/transits/crossing.py": "4c041c9b1cbe74de3421b4e4c9595928c92119b3",
-    "engine/transits/events.py": "622ab4a3d16af23554c5824c1fba5f413b70a90f",
+    "engine/transits/crossing.py": "b166b7ac63d55d4477e33289fa142c55fa6b0728",
+    "engine/transits/events.py": "71d178295812b4ca65793dc92f04291696579bf3",
     "engine/transits/speeds.py": "8f32729aa92bf726dec37e2d427ba2e465055b3f",
-    "engine/transits/view.py": "9929ab3a7aada9f5476dcb6ef07f65282b38ab1e",
+    "engine/transits/view.py": "6d105d774d81426c3e8a88796e9e75268a1975f8",
     "engine/transits/__init__.py": "4d730b4e2a9cd3c4ad1018d98ca1134d3ef5889a",
-    "engine/models/transit_event.py": "d811ce23c501e0abb5d534312413a1bf912339f4",
+    "engine/models/transit_event.py": "2d6edf3239e4e6b3dc525da30ab2accd1fabe48a",
     "engine/models/astronomy_snapshot.py": "52887a1032a4ca94f1b35fcd266beda6ff38a45c",
     "engine/models/provenance.py": "8b7fc0331e7c4e73359b8f2306b828c112eafbde",
     "engine/astronomy/astronomy_snapshot.py": "5c597ec15a26de334e292ecac667c7ee4fb257b4",
@@ -67,8 +68,24 @@ FROZEN_BLOBS = {
     "engine/astronomy/ayanamsa.py": "7880f5ebd9bd605545d8984eb89ea3430ce5c22b",
     "engine/astronomy/planet_collection.py": "1fd911171fb6b28130267f7aca599578dba99be5",
     "engine/astronomy/house_positions.py": "ffaf70974f5ab7d18914b0d1dd99d44d885c20f8",
-    "scripts/certify_transits.py": "b7f3e2dbae68311a5e807043a26ec9c8bf29d75c",
+    "scripts/certify_transits.py": "e26372e3220ca86d7c8417f4c9a1e476681c7595",
     "validate_transits_holdout.py": "a734986a40f37d813fd2d5bd0e3e23b84c7d3730",
+}
+
+#: ADR-0152 D7 / X-3: the enumerated re-pins, made after regression; the historic SR10 lineage (main 87da426) is kept here.
+#: (historic pin, current pin); only these files changed, every other pin above is unchanged.
+ADR_0152_REPINS = {
+    "engine/transits/crossing.py": ("4c041c9b1cbe74de3421b4e4c9595928c92119b3", "b166b7ac63d55d4477e33289fa142c55fa6b0728"),
+    "engine/transits/events.py": ("622ab4a3d16af23554c5824c1fba5f413b70a90f", "71d178295812b4ca65793dc92f04291696579bf3"),
+    "engine/transits/view.py": ("9929ab3a7aada9f5476dcb6ef07f65282b38ab1e", "6d105d774d81426c3e8a88796e9e75268a1975f8"),
+    "engine/models/transit_event.py": ("d811ce23c501e0abb5d534312413a1bf912339f4", "2d6edf3239e4e6b3dc525da30ab2accd1fabe48a"),
+    "scripts/certify_transits.py": ("b7f3e2dbae68311a5e807043a26ec9c8bf29d75c", "e26372e3220ca86d7c8417f4c9a1e476681c7595"),
+}
+
+#: Pins superseded within ADR-0152, kept for lineage: crossing.py's first ADR-0152 re-pin (0ccefda) was replaced
+#: by the CEO HOLD H1 correction (PR #81 comment 7452162163: a touching station exactly on the window start).
+ADR_0152_SUPERSEDED = {
+    "engine/transits/crossing.py": ("bccb817cab8e2c3c73c8e805cc7ffe9db56c4b51",),
 }
 
 
@@ -537,14 +554,18 @@ def gate_f_boundaries():
                    lambda: run(ordinary, 10, math.nextafter(43200.0, math.inf)), refused)
     for years in (0, 121):
         expect_refused(f"{years} completed years", "completed_years", lambda: run(ordinary, years), refused)
-    # An exact hit on a window end is lost by the kernel (M-11); here it is refused, never lost.
+    # ADR-0152 D7 replaces the M-11 loss premise. The kernel now reports an exact hit on a window end (positive
+    # completeness: exactly one direct event at that endpoint, zero residual); SOLAR_RETURN_V1 still refuses an
+    # endpoint hit as not strictly bracketed rather than report it (unchanged refusal).
     for label, sign in (("start", -1), ("end", 1)):
         centre = ordinary + 3 * year
         edge = centre + sign * production.WINDOW_HALF_DAYS
         exact = sidereal_planet_position(edge, swe.SUN, PARASHARI_LAHIRI.ayanamsa_mode).longitude
-        if find_crossings("Sun", exact, centre - production.WINDOW_HALF_DAYS, centre + production.WINDOW_HALF_DAYS,
-                          PARASHARI_LAHIRI, kind="return"):
-            fail("gate F: the kernel reported an exact hit on a window end; the M-11 premise changed")
+        reported = find_crossings("Sun", exact, centre - production.WINDOW_HALF_DAYS,
+                                  centre + production.WINDOW_HALF_DAYS, PARASHARI_LAHIRI, kind="return")
+        if [(event.julian_day, event.direction, event.residual_arcsec) for event in reported] != [(edge, 1, 0.0)]:
+            fail(f"gate F: the kernel did not report the exact hit on the window {label} exactly once: {reported}")
+        checked.append(f"the kernel reports an exact hit on the window {label} once (ADR-0152 D7)")
         expect_refused(f"an exact hit on the window {label}", "not strictly bracketed",
                        lambda: production._solve(ordinary, exact, 3), refused)
     return {"accepted": checked, "refused": refused}
@@ -787,7 +808,7 @@ def gate_j_non_invasiveness():
     for path, blob in FROZEN_BLOBS.items():
         data = (ROOT / path).read_bytes().replace(b"\r\n", b"\n")
         if support._git_blob_id(data) != blob:
-            fail(f"gate J: {path} differs from main 87da426")
+            fail(f"gate J: {path} differs from its pin (main 87da426 lineage; ADR-0152 re-pins)")
     result = subprocess.run([sys.executable, str(ROOT / "validate_transits_holdout.py")], capture_output=True, text=True)
     if result.returncode != 0 or "ALL INDEPENDENT TRANSIT CASES PASSED" not in result.stdout:
         fail("gate J: the TRANSIT_V1 validator does not pass")

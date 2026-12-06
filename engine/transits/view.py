@@ -6,12 +6,15 @@ with separations from a natal snapshot's points. Methodology
 isolation: both snapshots MUST carry provenance and MUST have been
 computed under the SAME CalculationProfile; mixing ayanamsas in a
 natal-vs-transit comparison is astrologically meaningless and is
-refused loudly.
+refused loudly. The natal provenance must equal the transit profile's
+complete provenance field by field (ayanamsa, frame, house system,
+node policy, ephemeris mode, time basis), not only its name; every
+differing field is named (ADR-0152 D6, DP-040 3-A).
 """
 
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 
-from engine.astronomy.astronomy_snapshot import astronomy_snapshot
+from engine.astronomy.astronomy_snapshot import astronomy_snapshot, profile_provenance
 from engine.astronomy.profile import CalculationProfile
 from engine.models.provenance import Provenance
 
@@ -59,12 +62,15 @@ def transit_view(
     """
 
     natal_provenance = natal_snapshot.provenance
-    if natal_provenance is None:
+    if not isinstance(natal_provenance, Provenance):
         raise TransitProfileError("natal snapshot carries no provenance")
-    if natal_provenance.profile_name != profile.name:
+    actual, expected = asdict(natal_provenance), asdict(profile_provenance(profile))
+    differing = [name for name in expected if actual[name] != expected[name]]
+    if differing:
         raise TransitProfileError(
-            "natal and transit profiles must match: natal "
-            f"'{natal_provenance.profile_name}' vs transit '{profile.name}'"
+            f"natal and transit profiles must match in full: natal '{natal_provenance.profile_name}' vs transit "
+            f"'{profile.name}'; differing provenance fields: "
+            + ", ".join(f"{name}={actual[name]!r} (expected {expected[name]!r})" for name in differing)
         )
 
     moment = astronomy_snapshot(

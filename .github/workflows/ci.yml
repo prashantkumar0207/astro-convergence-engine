@@ -744,9 +744,24 @@ jobs:
           backlog["entries"] = [e for e in backlog["entries"]
                                 if e.get("disposition") not in ("OPEN_SCOPE_OVERCLAIM", "OPEN_REACHABILITY_FINDING")]
           json.dump(backlog, open("/tmp/backlog_probe.json", "w", encoding="utf-8"))
+          # ADR-0152 D6 closed every real open overclaim, so stripping the backlog alone violates nothing: plant an
+          # open overclaim (transits.returns) on copies of the artifacts, untracked by the stripped backlog.
+          import pathlib, shutil
+          probe = pathlib.Path("/tmp/c3_certification_probe"); probe.mkdir(exist_ok=True)
+          for source in pathlib.Path("certification").glob("*.json"):
+              shutil.copy2(source, probe / source.name)
+          transit = probe / "TRANSIT_V1_certification.json"
+          payload = json.load(open(transit, encoding="utf-8"))
+          for capability in payload["capabilities"]:
+              if capability["id"] == "transits.returns":
+                  capability["members"] = [{"callable": "engine.transits.events.returns", "kind": "callable",
+                                            "disposition": "OPEN_SCOPE_OVERCLAIM", "exercised_by": [],
+                                            "backlog_entry": "OVERCLAIM-PLANTED-CI-PROBE"}]
+          json.dump(payload, open(transit, "w", encoding="utf-8"))
           PY
-          python scripts/check_scope_coverage.py certification /tmp/backlog_probe.json > /dev/null 2>&1
+          python scripts/check_scope_coverage.py /tmp/c3_certification_probe /tmp/backlog_probe.json > /tmp/c3_probe.txt 2>&1
           c3=$?
+          grep -q 'S5 SCOPE OVERCLAIM' /tmp/c3_probe.txt || c3=0
           mkdir -p /tmp/certification_probe
           cp certification/*.json /tmp/certification_probe/
           rm /tmp/certification_probe/SUPPORT_PATHS_V1_certification.json

@@ -1,6 +1,6 @@
 """
 Transit event model (TRANSIT_V1, ADR-0008; `declared_division` field,
-H-02 fix Option 1, ADR-0065).
+H-02 fix Option 1, ADR-0065; `entered_division`, ADR-0152 D3).
 """
 
 from dataclasses import dataclass
@@ -40,15 +40,19 @@ class TransitEvent:
     declared_division
         H-02 fix (ADR-0065, DP-013 Option 1). For "sign_ingress" and
         "nakshatra_ingress" events, the sign (1-12) or nakshatra (1-27)
-        this event is a crossing INTO, classified from the EXACT
-        `target_longitude` (never subject to the root-finder's own
-        residual) rather than by re-classifying the noisy `julian_day`
-        longitude after the fact - the seam `division_index` promotion
-        (`1e-10` degrees) and `find_crossings`' own residual guarantee
-        (`1e-4` arcsec, ~278x wider) could otherwise disagree on. `None`
-        for every other `kind`, where "division" has no defined meaning
-        (a return/natal-conjunction/plain-crossing target is not
-        necessarily a division boundary) - never guessed.
+        the certified classifier assigns to the EXACT boundary
+        `target_longitude`: the division that begins at the boundary,
+        whatever the direction of motion (never subject to the
+        root-finder's own residual). It is the entered division only for
+        direct motion; use `entered_division` for the destination
+        (ADR-0152 D3). `None` for every other `kind`.
+    entered_division
+        ADR-0152 D3. For "sign_ingress" and "nakshatra_ingress" crossings,
+        the division the body occupies immediately after the event: the
+        division beginning at the boundary for direction +1, the division
+        ending at it for direction -1 (wrapping 1 <-> 12 or 27). `None`
+        for a tangent (direction 0: the body touches the boundary and
+        enters nothing) and for every other `kind`.
     """
 
     body: str
@@ -60,3 +64,4 @@ class TransitEvent:
     profile_name: str
     provenance: Provenance
     declared_division: int | None = None
+    entered_division: int | None = None

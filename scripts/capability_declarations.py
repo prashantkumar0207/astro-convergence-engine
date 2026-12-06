@@ -17,7 +17,7 @@ Member dispositions:
                            Not coverage, and no DP-040 option is selected by it.
   INHERITED_NEUTRALITY_PROVEN
                            ADR-0099 s5: a delegator whose neutrality a committed test
-                           proves. Must name that test. No member claims this today.
+                           proves. Must name that test (ADR-0152 D6: transits.returns).
 """
 
 from __future__ import annotations
@@ -55,6 +55,13 @@ def _ungated(path, reason):
 def _overclaim(path, entry):
     return {"callable": path, "kind": "callable", "disposition": OPEN_SCOPE_OVERCLAIM, "exercised_by": [],
             "backlog_entry": entry}
+
+
+def _inherited(path, delegate, neutrality_test):
+    """ADR-0099 s5: a delegator whose neutrality a committed test proves (S9 checks the test exists)."""
+
+    return {"callable": path, "kind": "callable", "disposition": INHERITED, "exercised_by": [],
+            "delegate": delegate, "neutrality_test": neutrality_test}
 
 
 def _cap(capability_id, *members):
@@ -320,19 +327,23 @@ ARTIFACT_DECLARATIONS = {
     "TRANSIT_V1_certification.json": {
         "capabilities": [
             _cap("transits.crossing", _fn("engine.transits.crossing.find_crossings", "A_residual_battery",
-                                          "D_independent_validator", "E_declared_division")),
+                                          "D_independent_validator", "E_declared_division",
+                                          "F_entered_division")),
             _cap("transits.sign_ingress", _fn(f"{_EVENTS}.sign_ingresses", "A_residual_battery", "C_oracle_anchors",
-                                              "D_independent_validator", "E_declared_division")),
+                                              "D_independent_validator", "E_declared_division",
+                                              "F_entered_division")),
             _cap("transits.nakshatra_ingress", _fn(f"{_EVENTS}.nakshatra_ingresses", "A_residual_battery",
-                                                   "D_independent_validator", "E_declared_division")),
-            _cap("transits.returns", _overclaim(f"{_EVENTS}.returns", "OVERCLAIM-TRANSIT-RETURNS")),
-            _cap("transits.natal_conjunctions",
-                 _overclaim(f"{_EVENTS}.natal_conjunctions", "OVERCLAIM-TRANSIT-NATAL-CONJUNCTIONS")),
-            _cap("transits.natal_view",
-                 _overclaim("engine.transits.view.transit_view", "OVERCLAIM-TRANSIT-NATAL-VIEW")),
+                                                   "D_independent_validator", "E_declared_division",
+                                                   "F_entered_division")),
+            # ADR-0152 D6: DP-040 1-B (inherited through the committed neutrality test), 2-A and 3-A (gated).
+            _cap("transits.returns", _inherited(
+                f"{_EVENTS}.returns", "engine.transits.crossing.find_crossings",
+                "engine/tests/test_transit_scope_dispositions.py::test_returns_is_neutral_over_find_crossings")),
+            _cap("transits.natal_conjunctions", _fn(f"{_EVENTS}.natal_conjunctions", "G_natal_conjunctions")),
+            _cap("transits.natal_view", _fn("engine.transits.view.transit_view", "H_natal_view")),
         ],
     },
-    # ADR-0148 s8: certified support, not a production input. It is not the legacy returns(), whose overclaim stays open.
+    # ADR-0148 s8: certified support, not a production input. It is not the legacy returns() (inherited, ADR-0152 D6).
     "SOLAR_RETURN_V1_certification.json": {
         "capabilities": [_cap(
             "solar_return.sidereal",
@@ -369,8 +380,9 @@ ARTIFACT_DECLARATIONS = {
             "trikalam.periods",
             _fn("engine.astrology.trikalam.trikalam_period", "B_dense_sweep", "C_boundary_ulp_and_circumpolar",
                 "E_independent_validator", "F_external_oracle"),
-            _fn(f"{_PANCHANGA}.vara", "B_dense_sweep", "C_boundary_ulp_and_circumpolar", "D_non_invasiveness",
-                "E_independent_validator"),
+            # ADR-0152 D4: the local-day daylight pairing; trikalam no longer consumes panchanga.vara (UT-anchored).
+            _fn("engine.astrology.trikalam.local_daylight", "B_dense_sweep", "C_boundary_ulp_and_circumpolar",
+                "D_non_invasiveness", "E_independent_validator", "F_external_oracle"),
             _data("engine.astrology.trikalam.PYJHORA_TRIKALAM_V1", "A_convention_integrity", "B_dense_sweep",
                   "C_boundary_ulp_and_circumpolar", "E_independent_validator", "F_external_oracle"),
             _data("engine.astrology.trikalam.PERIOD_FRACTION", "A_convention_integrity", "B_dense_sweep"),

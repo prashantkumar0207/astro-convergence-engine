@@ -42,6 +42,12 @@ def kp_chain(longitude) -> KpChain:
         ss_width - ss_position,
     )
 
+    # Legacy proximity: star, sub and sub-sub boundaries only (certified value, unchanged; ADR-0152 D2).
+    legacy_arcsec = float(nearest * 3600)
+    # ADR-0152 D2: the sign boundary, reported separately, and the complete-chain minimum.
+    sign_offset = exact % 30
+    sign_arcsec = float(min(sign_offset, 30 - sign_offset) * 3600)
+
     return KpChain(
         sign_number=sign_index + 1,
         sign_name=SIGN_NAMES[sign_index + 1],
@@ -51,5 +57,7 @@ def kp_chain(longitude) -> KpChain:
         nakshatra_lord=KP_LORDS[star_index],
         sub_lord=KP_LORDS[sub_index],
         sub_sub_lord=KP_LORDS[ss_index],
-        nearest_boundary_arcsec=float(nearest * 3600),
+        nearest_boundary_arcsec=legacy_arcsec,
+        sign_boundary_arcsec=sign_arcsec,
+        nearest_any_boundary_arcsec=min(legacy_arcsec, sign_arcsec),
     )
