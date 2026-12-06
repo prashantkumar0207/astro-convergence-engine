@@ -199,7 +199,7 @@ FROZEN_BLOBS = {
     "engine/evidence/rule_registry_data/verified_snapshot.json": "22fb98b46c2dca83b38046dbd098803337187f41",
     "engine/evidence/rule_registry_data/verified_source.json": "bbd41d6a19bcbd0821bba8a36b807046b3cc97dc",
     "engine/evidence/store.py": "b6da5c83d24461daeee80d946097423bcff8266b",
-    "engine/transits/crossing.py": "bccb817cab8e2c3c73c8e805cc7ffe9db56c4b51",
+    "engine/transits/crossing.py": "b166b7ac63d55d4477e33289fa142c55fa6b0728",
     "engine/transits/solar_return.py": "dc348cefad56968d0186417d08ad5a7a2bfc71aa",
     "engine/astronomy/astronomy_snapshot.py": "5c597ec15a26de334e292ecac667c7ee4fb257b4",
     "engine/astronomy/ayanamsa.py": "7880f5ebd9bd605545d8984eb89ea3430ce5c22b",
@@ -216,7 +216,13 @@ FROZEN_BLOBS = {
 #: (historic pin, current pin); only these files changed, every other pin above is unchanged.
 ADR_0152_REPINS = {
     "engine/evidence/ledger.py": ("44eb99288f0d317c943328be7b000e7ac8e7706b", "99d3b2107c3e12c865757bfe7a8efb047fd40ffd"),
-    "engine/transits/crossing.py": ("4c041c9b1cbe74de3421b4e4c9595928c92119b3", "bccb817cab8e2c3c73c8e805cc7ffe9db56c4b51"),
+    "engine/transits/crossing.py": ("4c041c9b1cbe74de3421b4e4c9595928c92119b3", "b166b7ac63d55d4477e33289fa142c55fa6b0728"),
+}
+
+#: Pins superseded within ADR-0152, kept for lineage: crossing.py's first ADR-0152 re-pin (0ccefda) was replaced
+#: by the CEO HOLD H1 correction (PR #81 comment 7452162163: a touching station exactly on the window start).
+ADR_0152_SUPERSEDED = {
+    "engine/transits/crossing.py": ("bccb817cab8e2c3c73c8e805cc7ffe9db56c4b51",),
 }
 
 

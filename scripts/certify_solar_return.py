@@ -53,7 +53,7 @@ DAY = 86400.0
 #: Git blobs at main 87da426 (SR10), with the enumerated ADR-0152 re-pins (see ADR_0152_REPINS): the kernel,
 #: its models, and TRANSIT_V1's certifier and validator.
 FROZEN_BLOBS = {
-    "engine/transits/crossing.py": "bccb817cab8e2c3c73c8e805cc7ffe9db56c4b51",
+    "engine/transits/crossing.py": "b166b7ac63d55d4477e33289fa142c55fa6b0728",
     "engine/transits/events.py": "71d178295812b4ca65793dc92f04291696579bf3",
     "engine/transits/speeds.py": "8f32729aa92bf726dec37e2d427ba2e465055b3f",
     "engine/transits/view.py": "6d105d774d81426c3e8a88796e9e75268a1975f8",
@@ -75,11 +75,17 @@ FROZEN_BLOBS = {
 #: ADR-0152 D7 / X-3: the enumerated re-pins, made after regression; the historic SR10 lineage (main 87da426) is kept here.
 #: (historic pin, current pin); only these files changed, every other pin above is unchanged.
 ADR_0152_REPINS = {
-    "engine/transits/crossing.py": ("4c041c9b1cbe74de3421b4e4c9595928c92119b3", "bccb817cab8e2c3c73c8e805cc7ffe9db56c4b51"),
+    "engine/transits/crossing.py": ("4c041c9b1cbe74de3421b4e4c9595928c92119b3", "b166b7ac63d55d4477e33289fa142c55fa6b0728"),
     "engine/transits/events.py": ("622ab4a3d16af23554c5824c1fba5f413b70a90f", "71d178295812b4ca65793dc92f04291696579bf3"),
     "engine/transits/view.py": ("9929ab3a7aada9f5476dcb6ef07f65282b38ab1e", "6d105d774d81426c3e8a88796e9e75268a1975f8"),
     "engine/models/transit_event.py": ("d811ce23c501e0abb5d534312413a1bf912339f4", "2d6edf3239e4e6b3dc525da30ab2accd1fabe48a"),
     "scripts/certify_transits.py": ("b7f3e2dbae68311a5e807043a26ec9c8bf29d75c", "e26372e3220ca86d7c8417f4c9a1e476681c7595"),
+}
+
+#: Pins superseded within ADR-0152, kept for lineage: crossing.py's first ADR-0152 re-pin (0ccefda) was replaced
+#: by the CEO HOLD H1 correction (PR #81 comment 7452162163: a touching station exactly on the window start).
+ADR_0152_SUPERSEDED = {
+    "engine/transits/crossing.py": ("bccb817cab8e2c3c73c8e805cc7ffe9db56c4b51",),
 }
 
 

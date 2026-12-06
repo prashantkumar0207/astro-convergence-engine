@@ -1,4 +1,4 @@
-"""Named mutations for criteria v2.0.0 (ADR-0152 bundle). Each mutation edits one file in a scratch COPY of the
+"""Named mutations for criteria v2.0.0 and v2.1.0 (ADR-0152 bundle; v2.1.0 adds M-T5 and M-D4-7 for CEO HOLD H1/H2). Each mutation edits one file in a scratch COPY of the
 remediation tree (a git work tree: the coverage-graph tests list tracked files), runs the named frozen test file(s),
 and restores the original bytes (verified by hash). The unmutated tree must pass every named test first.
 Usage: python -B mutations_v2.py <tree> <out.json> [prefix]"""
@@ -11,6 +11,7 @@ E = "engine/tests/test_transit_entered_division.py"; D4 = "engine/tests/test_tri
 D4b = "engine/tests/test_trikalam.py"; H = "engine/tests/test_h2_pre_selection_exposure.py"
 R = "engine/tests/test_transit_scope_dispositions.py"; X = "engine/tests/test_transit_exact_roots.py"
 SR = "engine/tests/test_solar_return.py"
+XS = "engine/tests/test_transit_stationary_sample_roots.py"; MB = "engine/tests/test_trikalam_midnight_boundary.py"
 S5 = "engine/tests/test_stage_b_coverage_gates.py::test_s5_still_rejects_a_capability_mixing_an_inherited_and_an_untracked_member"
 TS = "engine/services/time_service.py"; CR = "engine/transits/crossing.py"
 M = [
@@ -85,11 +86,22 @@ M = [
  # D7
  ("M-T1 drop exact sample roots", CR, "                    exact_roots.add(instant)\n", "                    pass\n", [X, SR]),
  ("M-T2 exact root at a station reported as crossing", CR,
-  "        if speed_event == 0.0:\n            continue  # a stationary exact contact is the tangent rule's\n", "", [X]),
+  "        if speed_event == 0.0:\n            stations.append((event_jd, lon_event))  # a stationary exact contact is the tangent rule's\n"
+  "            continue\n", "", [X]),
  ("M-T3 shared-sample root reported from both pieces", CR, [("    exact_roots = set()\n", "    exact_roots = []\n"),
   ("exact_roots.add(instant)", "exact_roots.append(instant)"), ("sorted(exact_roots)", "exact_roots")], None, [X]),
  ("M-T4 inverted exact-root direction", CR, "            direction=1 if speed_event > 0 else -1,\n            residual_arcsec=abs(diff(lon_event)) * 3600.0,",
   "            direction=-1 if speed_event > 0 else 1,\n            residual_arcsec=abs(diff(lon_event)) * 3600.0,", [X, SR]),
+ # v2.1.0 H1 (D7): a zero-speed exact sample root no bisected station covers is dropped (the 0ccefda behaviour)
+ ("M-T5 zero-speed exact roots dropped", CR,
+  "            stations.append((event_jd, lon_event))  # a stationary exact contact is the tangent rule's\n", "", [XS]),
+ # v2.1.0 H2 (D4): the JD is rounded to the nearest millisecond before its civil date is taken (the 0ccefda behaviour)
+ ("M-D4-7 millisecond rounding before dating", "engine/astrology/trikalam.py",
+  "    seconds = (Fraction(julian_day_ut) - Fraction(_UNIX_EPOCH_JD)) * 86_400\n    whole = math.floor(seconds)\n"
+  "    microseconds = math.floor((seconds - whole) * 1_000_000)\n"
+  "    return datetime(1970, 1, 1, tzinfo=_utc_zone.utc) + timedelta(seconds=whole, microseconds=microseconds)\n",
+  "    milliseconds = round((julian_day_ut - _UNIX_EPOCH_JD) * 86_400_000)\n"
+  "    return datetime(1970, 1, 1, tzinfo=_utc_zone.utc) + timedelta(milliseconds=milliseconds)\n", [MB]),
  # D6 gate correction (S5 accepts a capability only when EVERY member is inherited; ADR-0099 s5)
  ("M-S5 any inherited member covers the capability", "scripts/check_scope_coverage.py",
   "            inherited = all(isinstance(member, dict)", "            inherited = any(isinstance(member, dict)", [S5]),

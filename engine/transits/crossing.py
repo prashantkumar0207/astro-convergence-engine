@@ -153,6 +153,10 @@ def find_crossings(
     #    sample roots are collected once, keyed by instant, and reported
     #    below; an exact root at a station is left to the tangent rule
     #    (the body touches the target and reverses, so it does not cross).
+    #    A zero-speed exact sample root is such a station even when the
+    #    grid pass bracketed none (a touch exactly on the window start,
+    #    whose zero speed the grid pass nudges to +1e-12): it is handed to
+    #    the tangent rule, which keeps any bracketed station already there.
     events = []
     station_instants = {station_jd for station_jd, _ in stations}
     exact_roots = set()
@@ -192,7 +196,8 @@ def find_crossings(
     for event_jd in sorted(exact_roots):
         lon_event, speed_event = state(event_jd)
         if speed_event == 0.0:
-            continue  # a stationary exact contact is the tangent rule's
+            stations.append((event_jd, lon_event))  # a stationary exact contact is the tangent rule's
+            continue
         events.append(TransitEvent(
             body=body,
             target_longitude=target,

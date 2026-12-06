@@ -60,6 +60,7 @@ from dataclasses import dataclass
 from datetime import date, datetime, timedelta
 from datetime import timezone as _utc_zone
 from enum import Enum
+from fractions import Fraction
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 import swisseph as swe
@@ -166,10 +167,18 @@ def _zone(name) -> ZoneInfo:
 
 
 def _instant(julian_day_ut: float) -> datetime:
-    """The UTC instant of a JD (UT), resolved to the nearest millisecond."""
+    """The UTC instant of a JD (UT), from the float's exact binary value, floored to the microsecond.
 
-    milliseconds = round((julian_day_ut - _UNIX_EPOCH_JD) * 86_400_000)
-    return datetime(1970, 1, 1, tzinfo=_utc_zone.utc) + timedelta(milliseconds=milliseconds)
+    Flooring never moves an instant across a boundary that lies on a whole microsecond, and every local midnight
+    does (zone offsets are whole seconds). So a JD strictly before a local midnight keeps the earlier civil date
+    and a JD at or after it the new one (ADR-0152 D4; CEO HOLD H2, PR #81 comment 7452162163). Rounding to the
+    nearest millisecond, as before, could date an instant up to 0.5 ms before midnight as the next day.
+    """
+
+    seconds = (Fraction(julian_day_ut) - Fraction(_UNIX_EPOCH_JD)) * 86_400
+    whole = math.floor(seconds)
+    microseconds = math.floor((seconds - whole) * 1_000_000)
+    return datetime(1970, 1, 1, tzinfo=_utc_zone.utc) + timedelta(seconds=whole, microseconds=microseconds)
 
 
 def _local_midnight_jd(day: date, zone: ZoneInfo) -> float:
