@@ -4,10 +4,10 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | PROPOSED - frozen before code for the owner-ratified bundle (PR #80 comments 7437908101 and 7437928539; recorded as `ADR-0152`). Criteria v1.x (KP and F03 only) are retained in s9 as history |
-| Version | 2.0.0 |
+| Version | 2.1.0 |
 | Owner | Project Owner (`ADR-0051` D4) |
 | Last updated | 2026-12-05 |
-| Review cadence | Until the consolidated CEO certification checkpoint |
+| Review cadence | Until the CEO's delta checkpoint on the H1/H2 corrections (PR #81 comment 7452162163) |
 
 # Forensic remediation 2026-12-05: frozen exit criteria for the ratified bundle (F11, D1 to D7)
 
@@ -162,6 +162,49 @@ Nothing is erased.
   bundle changes: `engine/transits/crossing.py`, `events.py`, `view.py`, `engine/models/transit_event.py`,
   `scripts/certify_transits.py`, `validate_transits_holdout.py` if changed, and `engine/evidence/ledger.py`.
 - Mutations: M-T1 to M-T4 (s9).
+
+## 10. v2.1.0: the CEO's HOLD residuals H1 and H2 (PR #81 comment 7452162163), frozen before code
+
+The CEO audited `0ccefda` and held on two closure defects inside the existing D7 and D4 criteria. Under `ADR-0152`
+(no new authority), only these two are corrected. Every other v2.0.0 criterion, result and pin is preserved. The
+tests below are committed before the code. On `0ccefda` the defect cases fail (35) and the controls pass (27).
+
+**H1 (D7, X-1). A touching station exactly on a grid sample is one direction-0 tangent.**
+- *Rule:* at the window start, the window end or an internal sample, with either curvature sign, a station that
+  touches the target yields exactly one direction-0 `tangent` event, never a crossing and never nothing. A
+  zero-speed exact sample root that no bisected station covers belongs to the tangent rule. Where a bisected station
+  already covers the instant, the existing event is kept (no duplicate, output unchanged).
+- *Unchanged:* the nonstationary exact-root repair.
+- *Tests:* `engine/tests/test_transit_stationary_sample_roots.py`:
+  - start (the CEO's window `[T, T + 0.8]` and a long window), end and internal sample, curvature +/-;
+  - the sign and nakshatra wrappers, with `entered_division` None;
+  - stationary near-miss controls at both ends;
+  - nonstationary exact-root controls at both ends;
+  - a start tangent followed by a genuine crossing (both reported).
+- *Mutation:* M-T5, zero-speed exact roots dropped (the `0ccefda` behaviour).
+
+**H2 (D4). The query instant's civil date is never taken after moving the instant across a local midnight.**
+- *Rule:* the local day is decided from the JD's exact binary value. A representable JD strictly before a local
+  midnight is dated the earlier day. A JD at or after it is dated the new day. No rounding moves an instant across
+  the boundary, and no tolerance is used.
+- *Unchanged:* the weekday, offset and daylight policy.
+- *Tests:* `engine/tests/test_trikalam_midnight_boundary.py`. Expected values come from exact integer/Fraction
+  boundary arithmetic, independent of `trikalam.py`. The cases are:
+  - the CEO's case (`nextafter(2461041.5, -inf)` in UTC);
+  - midnights exactly representable as a JD: UTC, Asia/Tokyo, and Atlantic/Azores in summer (a DST-derived offset
+    of 0);
+  - midnights that are not representable: America/New_York EDT, Asia/Kolkata, Europe/London BST;
+  - the exact midnight itself;
+  - the last JD before and the first JD at or after each boundary;
+  - a nine-step representable walk across each boundary;
+  - full `trikalam_period` agreement with the same local day one hour away, for all three elements.
+- *Mutation:* M-D4-7, millisecond rounding before dating (the `0ccefda` behaviour).
+
+**Completion:**
+- Every v2.0.0 common condition (C-1 to C-6) is re-run on the corrected head.
+- `engine/transits/crossing.py` is re-pinned in SOLAR_RETURN_V1 gate J and VARSHA_RECORD_V1 R8. The historic
+  `87da426`/`9ab7a52` blob is kept, and the superseded `0ccefda` blob is recorded.
+- `engine/astrology/trikalam.py` is not pinned.
 
 ## 9. History: criteria v1.0.0 and v1.1.0
 
