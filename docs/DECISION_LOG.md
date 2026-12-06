@@ -16458,6 +16458,62 @@ byte-identical to `dea7ea5`.
 **No certification PASS is issued.** The CEO's consolidated checkpoint decides PASS, HOLD or FAIL. The owner decides
 any merge.
 
+### 4. Execution record, v2.1.0 delta: the CEO's HOLD residuals H1 and H2 (PR #81 comment `7452162163`; not a PASS)
+
+The CEO held `0ccefda` on two closure defects inside the existing D7 and D4 criteria and directed their narrow
+correction under this entry's authority. No new authority, work package or gate change is involved. s1 to s3 are
+unchanged. Detail: `REMEDIATION_RECORD.md` v2.1.0 s10. Criteria: `EXIT_CRITERIA.md` v2.1.0 s10, frozen with its tests at
+`2726d05` before any code. On the `0ccefda` code the frozen defect tests failed (35) and the controls passed (27).
+
+**Reproduced against the actual code first:**
+- **H1 (D7).** Mercury, `L = 30 + 0.01 (t - T)^2`, `T = 2460927.5`, window `[T, T + 0.8]`: `find_crossings` returned
+  `()`.
+- **H2 (D4).** `_instant(nextafter(2461041.5, -inf))` returned `2026-01-01 00:00:00` UTC, so the instant was dated
+  `2026-01-01`.
+
+**Corrections (commit `521c9ca`):**
+1. **H1.** `engine/transits/crossing.py`: a zero-speed exact sample root goes to the tangent rule instead of being
+   dropped. That rule's existing dedup keeps any bisected station, so there is no duplicate. The nonstationary
+   exact-root repair is unchanged.
+   - The CEO's case now gives one `tangent`, direction 0, at `T`.
+   - Touching stations at the start, the end and an internal sample (curvature +/-) each give exactly one tangent.
+   - The sign and nakshatra wrappers give `entered_division` None.
+2. **H2.** `engine/astrology/trikalam.py` `_instant`: the JD's exact binary value, floored to the microsecond,
+   replaces nearest-millisecond rounding. Local midnights lie on whole seconds, so no instant is moved across one.
+   The weekday, offset and daylight policy are unchanged.
+   - The CEO's case is now `2025-12-31 23:59:59.999959` UTC, dated `2025-12-31`.
+   - Coverage: UTC, Tokyo and Azores-summer (DST control) midnights, which are exactly representable; New York EDT,
+     Kolkata and London BST, which are not; the exact midnight; the neighbours either side; and representable walks.
+     All are checked against exact Fraction arithmetic.
+3. **Re-pin.** Only `engine/transits/crossing.py`, in SOLAR_RETURN_V1 gate J and VARSHA_RECORD_V1 R8:
+   - historic `4c041c9b` (kept in `ADR_0152_REPINS`);
+   - superseded `bccb817c` (the `0ccefda` pin, recorded in `ADR_0152_SUPERSEDED`);
+   - current `b166b7ac`.
+
+   `trikalam.py` is not pinned.
+4. **Mutations.** M-T5 (zero-speed roots dropped) and M-D4-7 (millisecond rounding) were added. M-T2 was re-anchored
+   to the corrected lines.
+
+**Runs (at `521c9ca`):**
+- **Certifiers.** All 27 CI certifiers and the Tier-0 pytest pair PASS in WSL Ubuntu 24.04.
+- **Artifacts.** Drift PASS: 85 of 85 evidence files are identical outside volatile fields. No artifact changes
+  substantively, so none is re-committed.
+- **Gates.** ADR numbering, retired identifiers, identifier families, reachability (388 / 148 / 1), scope coverage and
+  capability state all PASS.
+- **Mutations.** Baseline 517 passed. All 35 required mutations were killed; M-D4-4a was recorded as equivalent.
+- **Full pytest (Windows).** 3067 passed, 0 failed, 0 skipped, 0 xfailed.
+- **CI.** The CI run ID for the pushed head is in the PR #81 delta checkpoint and the handoff.
+
+**Delegation screen (`ADR-0145`):** all work is Claude's; no Codex task.
+
+**Not done:**
+- No merge, force-push or scratch deletion.
+- No real data, no protected-holdout exposure, no prediction or confidence.
+- PR #80 and P2 are untouched. O1 to O3 stay pending.
+
+**No certification PASS is issued.** The CEO decides PASS, HOLD or FAIL on the delta checkpoint. The owner decides
+any merge.
+
 ---
 
 ## ADR template (copy, do not edit above the line)

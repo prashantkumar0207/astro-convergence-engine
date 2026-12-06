@@ -3,8 +3,8 @@ Document status header - keep current on every edit.
 -->
 | Field | Value |
 |---|---|
-| Status | PROPOSED - execution record of the owner-ratified remediation bundle (`ADR-0152`; PR #80 comments 7437908101 and 7437928539) for the CEO's consolidated certification checkpoint; certifies nothing. v1.0.0 (decision requests) is retained in Appendix A |
-| Version | 2.0.0 |
+| Status | PROPOSED - execution record of the owner-ratified remediation bundle (`ADR-0152`; PR #80 comments 7437908101 and 7437928539) for the CEO's consolidated certification checkpoint, and (s10) the v2.1.0 delta for the CEO's HOLD H1/H2 (PR #81 comment 7452162163); certifies nothing. v1.0.0 (decision requests) is retained in Appendix A |
+| Version | 2.1.0 |
 | Owner | Project Owner (`ADR-0051` D4) |
 | Last updated | 2026-12-06 |
 | Review cadence | Until the CEO's consolidated checkpoint and the owner's decision on the remediation PR |
@@ -329,6 +329,78 @@ M-D4-4a (equivalent, s7) and M-S5.
 - No merge, no force-push, no scratch deletion, no real data, no protected-holdout exposure, no prediction or
   confidence, no Codex task, no P2 work.
 - CI run IDs for the pushed head are reported in the PR #80 checkpoint and the handoff, not here.
+
+## 10. v2.1.0 delta: the CEO's HOLD residuals H1 and H2 (PR #81 comment 7452162163)
+
+The CEO audited `0ccefda` and held on two closure defects inside the existing D7 and D4 criteria. Under `ADR-0152`
+(no new authority) only these two were corrected. Every other v2.0.0 implementation, result and pin above is
+preserved. `EXIT_CRITERIA.md` s10 (v2.1.0) and its two test files were committed at `2726d05`, before the code.
+
+**Reproduced against the actual code first** (`0ccefda` tree, Windows, Python 3.12.10):
+- **H1:** the CEO's synthetic Mercury trajectory, `L = 30 + 0.01 (t - T)^2`, `T = 2460927.5`, window `[T, T + 0.8]`,
+  returned `()` from `find_crossings`. Of the eight touching-station cases (start in the CEO's window and in a long window, end, internal sample; curvature +/-), only the start with positive curvature was lost. The other seven already gave one tangent through a bisected station.
+- **H2:** `_instant(nextafter(2461041.5, -inf))` returned `2026-01-01 00:00:00+00:00`, so `local_daylight` dated the
+  instant `2026-01-01` in UTC.
+- **Frozen tests on the `0ccefda` code:** 35 failed (the defect cases) and 27 passed (the controls).
+
+**Fixes (commit `521c9ca`):**
+- **H1, `engine/transits/crossing.py`:** a zero-speed exact sample root is appended to the station list for the
+  tangent rule instead of being dropped. The tangent rule's existing dedup (2 x `TIME_TOLERANCE_DAYS` against events
+  already emitted) keeps a bisected station where one exists, so no duplicate is possible and the other seven cases
+  are unchanged. The nonstationary exact-root repair is untouched (controlled at both ends, speed +/-1.5).
+- **H2, `engine/astrology/trikalam.py` `_instant`:** the JD's exact binary value (`Fraction`) is converted to seconds
+  and floored to the microsecond, instead of rounded to the nearest millisecond. Local midnights lie on whole seconds
+  (zone offsets are whole seconds), so flooring never moves an instant across one. The weekday, offset and daylight
+  policy are unchanged (`_OFFSETS` and `PERIOD_FRACTION` are still checked by WP-E5 AC13).
+- **After the fix:** the CEO's H1 case gives exactly one `tangent`, direction 0, at `julian_day == T`. The H2 case
+  gives `2025-12-31 23:59:59.999959+00:00`, dated `2025-12-31`. Both test files pass (62).
+
+**Tests (frozen at `2726d05`):**
+- `engine/tests/test_transit_stationary_sample_roots.py`:
+  - touching stations at the start (two windows), the end and an internal sample, curvature +/-;
+  - the sign and nakshatra wrappers at the start, with `entered_division` None;
+  - stationary near-miss controls at both ends (no event);
+  - nonstationary exact-root controls at both ends;
+  - a start tangent followed by a genuine crossing (both reported).
+- `engine/tests/test_trikalam_midnight_boundary.py`:
+  - expectations from exact integer/Fraction boundary arithmetic, independent of `trikalam.py`;
+  - UTC, Asia/Tokyo and Atlantic/Azores in summer (a DST-derived zero offset): midnights exactly representable as a JD;
+  - America/New_York EDT, Asia/Kolkata, Europe/London BST: not representable;
+  - the CEO's case;
+  - the exact midnight;
+  - the last JD before and the first at or after each boundary;
+  - full `trikalam_period` equality with the same local day one hour away (all three elements);
+  - a nine-step representable walk across four boundaries.
+
+**Mutations (runner extended, committed):**
+- Added: M-T5 (zero-speed exact roots dropped, the `0ccefda` behaviour) and M-D4-7 (millisecond rounding before
+  dating, the `0ccefda` behaviour).
+- M-T2 is re-anchored to the corrected lines. It still deletes the whole zero-speed branch.
+- A nearest-microsecond rounding mutant was considered and not added. Rounding could only cross a boundary lying
+  within 0.5 us after a representable JD. Near these dates a whole day is exactly 2^31 JD ULPs, so the gap is
+  fixed by the zone offset alone, and every civil offset that is a multiple of 15 minutes gives a gap of 0, 1/3 or 2/3 of a JD ULP (40.23 us). Searches
+  over modern and historical (LMT) offsets in five zones found no case, so that mutant is equivalent on real zone data.
+  Flooring is correct by construction for any whole-second boundary.
+- Result: the unmutated baseline passed every named test (517 passed). All 35 required mutations were killed, including M-T5,
+  M-D4-7 and the re-anchored M-T2. M-D4-4a again survived as the proved equivalent (`all_required_killed: true`,
+  `required: 35`, `mutations_v2.json`).
+
+**Re-pin (only the enumerated changed blob):**
+
+| Gate | File | Historic | Superseded (`0ccefda`) | Current |
+|---|---|---|---|---|
+| SOLAR_RETURN_V1 gate J (SR10) | `engine/transits/crossing.py` | `4c041c9b` | `bccb817c` | `b166b7ac` |
+| VARSHA_RECORD_V1 R8 | `engine/transits/crossing.py` | `4c041c9b` | `bccb817c` | `b166b7ac` |
+
+`ADR_0152_REPINS` keeps (historic, current). A new `ADR_0152_SUPERSEDED` map records `bccb817c`. Every other pin
+is unchanged. `engine/astrology/trikalam.py` is not pinned.
+
+**Certifiers, artifacts and gates:**
+- **Certifiers.** All 27 CI certifiers and the Tier-0 pytest pair PASS. They ran in WSL Ubuntu 24.04 on the native clone, overlaid with this tree's changed files and with the committed artifacts restored first.
+- **Artifacts.** `check_artifact_drift.py` PASS: 85 of 85 evidence files are identical to the committed versions outside volatile fields. No artifact changes substantively, so none is re-committed.
+- **Governance and coverage gates.** All PASS: ADR numbering, retired identifiers, identifier families, reachability (388 / 148 / 1, unchanged), scope coverage, capability state.
+- **Full pytest (Windows):** 3067 passed, 0 failed, 0 skipped, 0 xfailed (`python -m pytest -q -rsxX`, Python 3.12.10,
+  at `521c9ca`): the v2.0.0 count of 3005 plus the 62 new tests.
 
 ## Appendix A. v1.0.0 text (history; decision requests now decided by `ADR-0152`)
 

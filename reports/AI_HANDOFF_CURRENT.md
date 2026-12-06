@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | INDEX ONLY - navigation aid, not evidence. See "What this file is" below. |
-| Version | 10.7.0 |
+| Version | 10.8.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-06 (`ADR-0152`: forensic remediation bundle executed; draft remediation PR and the consolidated CEO checkpoint on PR #80; no merge.) |
+| Last updated | 2026-12-06 (`ADR-0152` s4: the CEO's HOLD residuals H1/H2 corrected; delta certification checkpoint on PR #81; no merge.) |
 | Review cadence | Regenerate at the start of a session if stale; not load-bearing if it isn't. |
 
 # AI handoff: current state index
@@ -69,6 +69,29 @@ python scripts/check_adr_numbering.py             # highest issued ADR number
 - `CLAUDE.md` and `.claude/rules/*.md` - operating rules for an AI collaborator in this repository.
 
 ## Task handoff log (Claude -> ChatGPT, most recent first)
+
+### 2026-12-06 - `ADR-0152` s4: the CEO's HOLD residuals H1/H2 corrected (PR #81 comment `7452162163`); delta checkpoint on PR #81
+
+- **Authority:** the CEO's HOLD at `0ccefda` (PR #81 comment `7452162163`), which directed a narrow correction under `ADR-0152`. No new authority, work package or gate change.
+- **Re-verified:** `main` `dea7ea5`; P2 `7607e3f` untouched, its sealed hashes unchanged; PR #80 untouched.
+- **Criteria first:** `EXIT_CRITERIA.md` v2.1.0 s10 and two test files were frozen at `2726d05` before the code. On the `0ccefda` code: 35 defect tests fail, 27 controls pass.
+- **Reproduced:**
+  - H1: the CEO's Mercury window `[T, T + 0.8]` returned `()`;
+  - H2: `nextafter(2461041.5, -inf)` was dated `2026-01-01` in UTC.
+- **Fixed (`521c9ca`):**
+  - H1: a zero-speed exact sample root goes to the tangent rule (existing dedup keeps a bisected station; no duplicate). The CEO's case now gives one tangent, direction 0, at `T`.
+  - H2: `_instant` floors the JD's exact value to the microsecond instead of rounding to the millisecond. The CEO's case is now dated `2025-12-31`.
+  - The weekday, offset and daylight policy are unchanged, and so is the nonstationary exact-root repair.
+- **Re-pin:** only `engine/transits/crossing.py` (SR10 gate J, VARSHA R8): historic `4c041c9b` kept, superseded `bccb817c` recorded, current `b166b7ac`. `trikalam.py` is not pinned.
+- **Local evidence:**
+  - all 27 CI certifiers and the Tier-0 pair PASS (WSL);
+  - drift 85/85 volatile-only, so no artifact is re-committed;
+  - mutations: M-T5 and M-D4-7 added and M-T2 re-anchored; 35 required killed, 1 equivalent;
+  - full pytest 3067 passed, 0 skipped;
+  - gates PASS.
+- **Records:** `REMEDIATION_RECORD.md` 2.1.0 s10, `ADR-0152` s4 (appended), `docs/ACE_EXECUTION_STATE.md` 8.8.0.
+- **Not done:** no merge, force-push, scratch deletion, real data, protected-holdout exposure, prediction or confidence, Codex task, or PR #80/P2 change; O1 to O3 pending. The stale dasha docstring stays nonblocking backlog (the CEO). **No certification PASS is claimed.**
+- **Next:** the CEO's PASS, HOLD or FAIL on the PR #81 delta checkpoint; any merge is the owner's.
 
 ### 2026-12-06 - `ADR-0152` forensic remediation bundle (F11, D1 to D7) executed; draft remediation PR; consolidated CEO checkpoint on PR #80
 
