@@ -7,7 +7,8 @@ Evaluated from each artifact's own declarations, never by parsing `scope` prose:
   S3  every gate declares an `exercises` array (an empty one must state why);
   S4  `exercises` names only capabilities the artifact enumerates;
   S5  a capability in no gate's `exercises` and not in `scope_not_gated` is a SCOPE
-      OVERCLAIM. It fails unless an OPEN backlog entry tracks that exact capability;
+      OVERCLAIM. It fails unless an OPEN backlog entry tracks that exact capability, or every
+      member is INHERITED_NEUTRALITY_PROVEN (ADR-0099 s5, ADR-0152 D6), each then checked by S9;
   S6  a member's disposition must agree with the gates: naming a parent capability
       never verifies a member, and a GATED member needs a gate that lists its capability;
   S7  a member's path must exist in the source;
@@ -179,9 +180,14 @@ def check_artifact(artifact_name: str, payload: dict, overclaims: dict[str, dict
                           f"its members; naming a parent does not verify a member")
         # S5, ADR-0101 s5 item 3.
         if identifier not in exercised_by_gate and identifier not in not_gated_ids:
+            # ADR-0099 s5: a pure delegator inherits certification only through a committed neutrality test,
+            # which S9 verifies member by member. A capability is covered that way only if EVERY member is so
+            # claimed; one ungated non-inherited member keeps it an overclaim (ADR-0152 D6 correction).
+            inherited = all(isinstance(member, dict) and member.get("disposition") == INHERITED for member in members)
             tracked = all(isinstance(member, dict) and member.get("disposition") in (
                 OPEN_SCOPE_OVERCLAIM, SCOPE_NOT_GATED) for member in members)
-            if not tracked or not any(member.get("disposition") == OPEN_SCOPE_OVERCLAIM for member in members):
+            if not inherited and (not tracked or not any(member.get("disposition") == OPEN_SCOPE_OVERCLAIM
+                                                          for member in members)):
                 errors.append(f"S5 SCOPE OVERCLAIM: {artifact_name} capability {identifier} is exercised by no "
                               f"gate, is not in scope_not_gated, and no OPEN backlog entry tracks it")
 

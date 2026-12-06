@@ -1,0 +1,351 @@
+{
+ "baseline": {
+  "passed": true,
+  "summary": "517 passed in 38.66s"
+ },
+ "all_required_killed": true,
+ "required": 35,
+ "equivalent_mutants": [
+  {
+   "mutation": "M-D4-4a positivity check alone removed (equivalent: start < end enforces it)",
+   "survived": true,
+   "proof": "daylight <= 0 implies end = start + PERIOD_FRACTION * daylight <= start, so the retained containment check `rise <= start < end <= ...` refuses the same inputs with the same result"
+  }
+ ],
+ "count": 36,
+ "results": [
+  {
+   "mutation": "M-T0-1 drop the carry",
+   "file": "engine/services/time_service.py",
+   "tests": [
+    "engine/tests/test_time_carry.py"
+   ],
+   "killed": true,
+   "summary": "1 failed in 0.36s"
+  },
+  {
+   "mutation": "M-T0-2 carry in wall-clock time",
+   "file": "engine/services/time_service.py",
+   "tests": [
+    "engine/tests/test_time_carry.py"
+   ],
+   "killed": true,
+   "summary": "1 failed, 8 passed in 4.96s"
+  },
+  {
+   "mutation": "M-T0-3 ignore fold when resolving",
+   "file": "engine/services/time_service.py",
+   "tests": [
+    "engine/tests/test_time_carry.py"
+   ],
+   "killed": true,
+   "summary": "1 failed, 9 passed in 3.50s"
+  },
+  {
+   "mutation": "M-T0-4 truncate instead of round",
+   "file": "engine/services/time_service.py",
+   "tests": [
+    "engine/tests/test_time_carry.py"
+   ],
+   "killed": true,
+   "summary": "1 failed in 0.29s"
+  },
+  {
+   "mutation": "M-K1 drop house-system comparison",
+   "file": "engine/kp/chart.py",
+   "tests": [
+    "engine/tests/test_kp_full_profile_guard.py"
+   ],
+   "killed": true,
+   "summary": "1 failed, 15 passed in 0.76s"
+  },
+  {
+   "mutation": "M-K2 drop ephemeris-mode comparison",
+   "file": "engine/kp/chart.py",
+   "tests": [
+    "engine/tests/test_kp_full_profile_guard.py"
+   ],
+   "killed": true,
+   "summary": "1 failed, 35 passed in 0.69s"
+  },
+  {
+   "mutation": "M-K3 condition guard name-only",
+   "file": "engine/kp_interpretation/conditions.py",
+   "tests": [
+    "engine/tests/test_kp_full_profile_guard.py"
+   ],
+   "killed": true,
+   "summary": "1 failed, 41 passed in 0.75s"
+  },
+  {
+   "mutation": "M-K4 judgment guard removed",
+   "file": "engine/kp/significators.py",
+   "tests": [
+    "engine/tests/test_kp_full_profile_guard.py"
+   ],
+   "killed": true,
+   "summary": "1 failed, 43 passed in 0.76s"
+  },
+  {
+   "mutation": "M-K5 judgment guard accepts None",
+   "file": "engine/kp/significators.py",
+   "tests": [
+    "engine/tests/test_kp_full_profile_guard.py"
+   ],
+   "killed": true,
+   "summary": "1 failed, 43 passed in 0.76s"
+  },
+  {
+   "mutation": "M-P1 omit sign distance from the minimum",
+   "file": "engine/kp/chain.py",
+   "tests": [
+    "engine/tests/test_kp_chain_sign_boundary.py"
+   ],
+   "killed": true,
+   "summary": "1 failed in 0.25s"
+  },
+  {
+   "mutation": "M-P2 measure only the lower sign edge",
+   "file": "engine/kp/chain.py",
+   "tests": [
+    "engine/tests/test_kp_chain_sign_boundary.py"
+   ],
+   "killed": true,
+   "summary": "1 failed in 0.23s"
+  },
+  {
+   "mutation": "M-E1 ignore direction",
+   "file": "engine/transits/events.py",
+   "tests": [
+    "engine/tests/test_transit_entered_division.py"
+   ],
+   "killed": true,
+   "summary": "1 failed, 1 passed in 0.31s"
+  },
+  {
+   "mutation": "M-E2 no wrap",
+   "file": "engine/transits/events.py",
+   "tests": [
+    "engine/tests/test_transit_entered_division.py"
+   ],
+   "killed": true,
+   "summary": "1 failed, 1 passed in 0.35s"
+  },
+  {
+   "mutation": "M-E3 tangent given a division",
+   "file": "engine/transits/events.py",
+   "tests": [
+    "engine/tests/test_transit_entered_division.py"
+   ],
+   "killed": true,
+   "summary": "1 failed, 79 passed in 0.47s"
+  },
+  {
+   "mutation": "M-D4-1 UT-midnight pairing",
+   "file": "engine/astrology/trikalam.py",
+   "tests": [
+    "engine/tests/test_trikalam_local_day.py",
+    "engine/tests/test_trikalam.py"
+   ],
+   "killed": true,
+   "summary": "1 failed in 0.42s"
+  },
+  {
+   "mutation": "M-D4-2 sunset searched from the local midnight",
+   "file": "engine/astrology/trikalam.py",
+   "tests": [
+    "engine/tests/test_trikalam_local_day.py",
+    "engine/tests/test_trikalam.py"
+   ],
+   "killed": true,
+   "summary": "1 failed in 0.42s"
+  },
+  {
+   "mutation": "M-D4-3 no weekday rollback",
+   "file": "engine/astrology/trikalam.py",
+   "tests": [
+    "engine/tests/test_trikalam_local_day.py",
+    "engine/tests/test_trikalam.py"
+   ],
+   "killed": true,
+   "summary": "1 failed, 27 passed in 0.74s"
+  },
+  {
+   "mutation": "M-D4-4 no positivity check (both enforcement sites removed)",
+   "file": "engine/astrology/trikalam.py",
+   "tests": [
+    "engine/tests/test_trikalam_local_day.py",
+    "engine/tests/test_trikalam.py"
+   ],
+   "killed": true,
+   "summary": "1 failed, 38 passed in 6.23s"
+  },
+  {
+   "mutation": "M-D4-4a positivity check alone removed (equivalent: start < end enforces it)",
+   "file": "engine/astrology/trikalam.py",
+   "tests": [
+    "engine/tests/test_trikalam_local_day.py",
+    "engine/tests/test_trikalam.py"
+   ],
+   "killed": false,
+   "summary": "86 passed in 9.72s"
+  },
+  {
+   "mutation": "M-D4-6 no containment check",
+   "file": "engine/astrology/trikalam.py",
+   "tests": [
+    "engine/tests/test_trikalam_local_day.py",
+    "engine/tests/test_trikalam.py"
+   ],
+   "killed": true,
+   "summary": "1 failed, 37 passed in 6.79s"
+  },
+  {
+   "mutation": "M-D4-5 no rounding cap (strict containment)",
+   "file": "engine/astrology/trikalam.py",
+   "tests": [
+    "engine/tests/test_trikalam_local_day.py",
+    "engine/tests/test_trikalam.py"
+   ],
+   "killed": true,
+   "summary": "1 failed, 36 passed in 0.92s"
+  },
+  {
+   "mutation": "M-H1 no eligibility check",
+   "file": "engine/evidence/ledger.py",
+   "tests": [
+    "engine/tests/test_h2_pre_selection_exposure.py"
+   ],
+   "killed": true,
+   "summary": "1 failed in 0.70s"
+  },
+  {
+   "mutation": "M-H2 count refused reads",
+   "file": "engine/evidence/ledger.py",
+   "tests": [
+    "engine/tests/test_h2_pre_selection_exposure.py"
+   ],
+   "killed": true,
+   "summary": "1 failed, 6 passed in 1.85s"
+  },
+  {
+   "mutation": "M-H3 per-revision exposure",
+   "file": "engine/evidence/ledger.py",
+   "tests": [
+    "engine/tests/test_h2_pre_selection_exposure.py"
+   ],
+   "killed": true,
+   "summary": "1 failed in 0.75s"
+  },
+  {
+   "mutation": "M-H4 no disqualification",
+   "file": "engine/evidence/ledger.py",
+   "tests": [
+    "engine/tests/test_h2_pre_selection_exposure.py"
+   ],
+   "killed": true,
+   "summary": "1 failed, 8 passed in 1.96s"
+  },
+  {
+   "mutation": "M-R1 neutrality broken",
+   "file": "engine/transits/events.py",
+   "tests": [
+    "engine/tests/test_transit_scope_dispositions.py"
+   ],
+   "killed": true,
+   "summary": "1 failed in 0.53s"
+  },
+  {
+   "mutation": "M-R2 unstable tie order",
+   "file": "engine/transits/events.py",
+   "tests": [
+    "engine/tests/test_transit_scope_dispositions.py"
+   ],
+   "killed": true,
+   "summary": "1 failed, 2 passed in 0.73s"
+  },
+  {
+   "mutation": "M-R3 name-only view guard",
+   "file": "engine/transits/view.py",
+   "tests": [
+    "engine/tests/test_transit_scope_dispositions.py"
+   ],
+   "killed": true,
+   "summary": "1 failed, 6 passed in 0.99s"
+  },
+  {
+   "mutation": "M-R4 separation not folded",
+   "file": "engine/transits/view.py",
+   "tests": [
+    "engine/tests/test_transit_scope_dispositions.py"
+   ],
+   "killed": true,
+   "summary": "1 failed, 3 passed in 0.87s"
+  },
+  {
+   "mutation": "M-T1 drop exact sample roots",
+   "file": "engine/transits/crossing.py",
+   "tests": [
+    "engine/tests/test_transit_exact_roots.py",
+    "engine/tests/test_solar_return.py"
+   ],
+   "killed": true,
+   "summary": "1 failed, 2 passed in 0.51s"
+  },
+  {
+   "mutation": "M-T2 exact root at a station reported as crossing",
+   "file": "engine/transits/crossing.py",
+   "tests": [
+    "engine/tests/test_transit_exact_roots.py"
+   ],
+   "killed": true,
+   "summary": "1 failed, 13 passed in 0.34s"
+  },
+  {
+   "mutation": "M-T3 shared-sample root reported from both pieces",
+   "file": "engine/transits/crossing.py",
+   "tests": [
+    "engine/tests/test_transit_exact_roots.py"
+   ],
+   "killed": true,
+   "summary": "1 failed, 6 passed in 0.33s"
+  },
+  {
+   "mutation": "M-T4 inverted exact-root direction",
+   "file": "engine/transits/crossing.py",
+   "tests": [
+    "engine/tests/test_transit_exact_roots.py",
+    "engine/tests/test_solar_return.py"
+   ],
+   "killed": true,
+   "summary": "1 failed, 2 passed in 0.52s"
+  },
+  {
+   "mutation": "M-T5 zero-speed exact roots dropped",
+   "file": "engine/transits/crossing.py",
+   "tests": [
+    "engine/tests/test_transit_stationary_sample_roots.py"
+   ],
+   "killed": true,
+   "summary": "1 failed in 0.37s"
+  },
+  {
+   "mutation": "M-D4-7 millisecond rounding before dating",
+   "file": "engine/astrology/trikalam.py",
+   "tests": [
+    "engine/tests/test_trikalam_midnight_boundary.py"
+   ],
+   "killed": true,
+   "summary": "1 failed, 7 passed in 0.28s"
+  },
+  {
+   "mutation": "M-S5 any inherited member covers the capability",
+   "file": "scripts/check_scope_coverage.py",
+   "tests": [
+    "engine/tests/test_stage_b_coverage_gates.py::test_s5_still_rejects_a_capability_mixing_an_inherited_and_an_untracked_member"
+   ],
+   "killed": true,
+   "summary": "1 failed in 8.06s"
+  }
+ ]
+}

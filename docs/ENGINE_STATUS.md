@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | CURRENT - regenerate on every certified change. Reconciled against live repository evidence 2026-09-05 per `ADR-0093`. Section 6's machine-readable capability block is now mechanically enforced against live sources by `scripts/check_capability_state.py` (`ADR-0094`); **the prose in sections 1-5 is not machine-checked and remains a manual discipline.** |
-| Version | 3.6.2 |
+| Version | 3.6.4 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-05 (PR #79 merged at `dea7ea5` (`ADR-0150` s14): `VARSHA_RECORD_V1` ratified certified support in force on `main`.) |
+| Last updated | 2026-12-06 (P2 branch integrated with `main` at `b375376`: on `main`, the `ADR-0152` remediation (PR #81) and `VARSHA_RECORD_V1` (PR #79) are in force. Effective on `main` when this branch merges, which is not authorized.) |
 | Review cadence | TBD (see docs/OPEN_QUESTIONS.md Q1) |
 
 # Consolidated engine status
@@ -33,17 +33,17 @@ The KP layer (`engine/kp/`) provides exact-rational lordship chains (sign lord, 
 
 The dasha layer (`engine/dasha/`) provides Vimshottari timelines to three levels with exact rational period arithmetic, school-explicit seeding, and the year-length convention as an explicit profile field rather than a hidden default. Certified against the external oracle by injecting the oracle's own Moon into this engine's timeline, isolating timeline mathematics from oracle astronomy: 1,782 comparisons, zero lord mismatches.
 
-The transit layer (`engine/transits/`) finds longitude-crossing events by station-aware bisection on the certified position pipeline, so event instants inherit the Tier-0 certification. It covers sign and nakshatra ingresses, returns, and natal conjunctions, handles retrograde multiplicity with direction flags, and provides a profile-guarded natal-relative view.
+The transit layer (`engine/transits/`) finds longitude-crossing events by station-aware bisection on the certified position pipeline, so event instants inherit the Tier-0 certification. It covers sign and nakshatra ingresses, returns, and natal conjunctions, handles retrograde multiplicity with direction flags, and provides a profile-guarded natal-relative view. Under `ADR-0152` (in force on `main` since the PR #81 merge, `b375376`): an exact hit on a window end or grid sample is reported once (D7); ingress events carry an additive `entered_division` (D3); `returns()` is inherited with proven neutrality over `find_crossings`, and `natal_conjunctions()` and `transit_view()` are gated in `TRANSIT_V1` (D6).
 
 The Parashari school layer (`engine/parashari/`) provides full graha drishti facts (`PARASHARI_DRISHTI_V1`, `ADR-0012`), the first module of the school-separated aspect architecture, and **Panch Mahapurusha yoga facts (`PARASHARI_YOGA_V1`, `ADR-0081`, `engine/parashari/mahapurusha_yoga.py`)** - the five named yogas only (Ruchaka, Bhadra, Hamsa, Malavya, Sasa), with their own certification artifact. `ADR-0086` records a certification-integrity qualification on that artifact's composition layer; any citation of `PARASHARI_YOGA_V1`'s certification must be read subject to it.
 
 **KP significators are certified (`KP_SIGNIFICATOR_V1`, `ADR-0078`, with the certification-integrity repair recorded in `ADR-0079`).** This supersedes the earlier repository-wide non-claim on significators; four-step, ruling planets and horary remain unclaimed and unimplemented.
 
-FOUNDATION capabilities are certified: rise and set with declared conventions (`RISE_SET_V1`, `ADR-0054`); panchanga classification - tithi, vara, nakshatra as a panchanga element, yoga, karana (`PANCHANGA_V1`, `ADR-0055`); and Rahu Kalam, Yamaganda and Gulika under the named seed variant `PYJHORA_TRIKALAM_V1` (`TRIKALAM_V1`, `ADR-0060`). FOUNDATION was formally exited 2026-08-22 (`ADR-0068`).
+FOUNDATION capabilities are certified: rise and set with declared conventions (`RISE_SET_V1`, `ADR-0054`); panchanga classification - tithi, vara, nakshatra as a panchanga element, yoga, karana (`PANCHANGA_V1`, `ADR-0055`); and Rahu Kalam, Yamaganda and Gulika under the named seed variant `PYJHORA_TRIKALAM_V1` (`TRIKALAM_V1`, `ADR-0060`; under `ADR-0152` D4 the daylight is paired by the local day in an explicit IANA timezone). FOUNDATION was formally exited 2026-08-22 (`ADR-0068`).
 
 **House lordship and whole-sign placement are certified support, not a production analytical input (`PARASHARI_HOUSE_LORD_V1`, `ADR-0133` D5, PROPOSED, `engine/parashari/house_lord.py`).** For a D1 chart under `parashari_lahiri` it gives each house's sign, its classical lord and the lord's sign and house, and each graha's sign and house, checked against an independent validator and PyJHora's house-owner table. Only INTERPRETATION's synthetic condition evaluation reads it, and it makes no interpretive claim.
 
-**The sidereal solar return is certified support, not a production analytical input (`SOLAR_RETURN_V1`, `ADR-0148`, ratified in s13, `engine/transits/solar_return.py`).** For a verified `parashari_lahiri` natal parent it gives the return after 1 to 120 completed years, 1900 to 2100, with the interval the stated birth-time half-width allows, checked against an independent finder, the Indian Astronomical Ephemeris 2027 and Meeus (VSOP87). It is not the legacy `returns()`, whose scope overclaim stays open, and it is no part of a Varshaphal chart.
+**The sidereal solar return is certified support, not a production analytical input (`SOLAR_RETURN_V1`, `ADR-0148`, ratified in s13, `engine/transits/solar_return.py`).** For a verified `parashari_lahiri` natal parent it gives the return after 1 to 120 completed years, 1900 to 2100, with the interval the stated birth-time half-width allows, checked against an independent finder, the Indian Astronomical Ephemeris 2027 and Meeus (VSOP87). It is not the legacy `returns()` (whose scope overclaim `ADR-0152` D6 disposes of as inherited with proven neutrality), and it is no part of a Varshaphal chart.
 
 **The VARSHAPHAL annual base record is certified support, not a production analytical input (`VARSHA_RECORD_V1`, `ADR-0150`, ratified in s13, `engine/varshaphal/`).** For a root natal chart held in H0 it binds the chart's exact reference, then gives for 1 to 119 completed years both solar returns, the signs of the seven planets and of the Varsha Lagna at the birthplace, day or night (DN1, an ACE convention) and the Muntha, each proved stable or unstable across the birth-time interval, or unknown. It interprets nothing, admits no annual evidence and is not Varshaphal reading.
 
@@ -149,6 +149,9 @@ gates its capability and cites an ACCEPTED decision entry.
 
 | Version | Date | Change |
 |---|---|---|
+| 3.6.4 | 2026-12-06 | P2 branch integrated with `main` at `b375376` (owner authorization, 2026-12-06; `ADR-0151` s9). Header reconciled. Section 2 prose: `ADR-0152`'s "effective on the remediation merge" now reads in force on `main` (PR #81 merged). Both lineages issued a 3.6.2 row; both are kept as written. No list or count changes. Effective on `main` when this branch merges, which is not authorized. |
+| 3.6.3 | 2026-12-06 | `ADR-0152` s5: the CEO's PASS (PR #81 comment `7453245739`) and the owner's ratification and merge authorization (comment `7453440312`). No list or count changes. Effective on the PR #81 merge. |
+| 3.6.2 | 2026-12-05 | Sections 1 and 2 prose: `ADR-0152` (F11, D1 to D7) recorded for transits, trikalam and the `returns()` disposition. No list or count changes. Effective on the remediation merge, which is not authorized. |
 | 3.6.2 | 2026-12-05 | PR #79 merged at `dea7ea5` (`ADR-0150` s14): `VARSHA_RECORD_V1`, ratified in `ADR-0150` s13, is in force on `main`. No list, count or prose changes. |
 | 3.6.1 | 2026-12-05 | Section 2: `VARSHA_RECORD_V1` ratified (`ADR-0150` s13). No list or count changes. Effective on the PR #79 merge, which is not authorized. |
 | 3.6.0 | 2026-12-04 | Section 6: `VARSHA_RECORD_V1` joins `certified_support_not_declared` (`ADR-0150` s8): the VARSHAPHAL annual base record, not a production analytical input. Counts 26/24 -> 27/25. Section 2 gains one paragraph. **Effective only on the CEO's PASS, the owner's ratification and the merge.** |

@@ -833,6 +833,30 @@ def gate_h_ledger_refusals():
             fail("a refused ledger read was not logged as refused, with its declared purpose and protocol")
         if leakage_findings(path) != []:
             fail("refused reads were reported as leakage")
+        # ADR-0152 D5: pre-selection exposure. Served for an excluded purpose before a freeze = ineligible, across a
+        # correction; a refused (attempted) read and an audit read do not expose; a refused freeze writes nothing.
+        viewed, corrected, attempted, audited = (_answered(events, owner, day) for day in range(12, 16))
+        for identifier in (viewed, corrected, attempted, audited):
+            ledger.admit(identifier, Elicitation.VOLUNTEERED, PROVENANCE)
+        rows_before = [ledger._db.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0]
+                       for table in ("eligible_sets", "eligible_members", "holdouts", "protected_events")]
+        for purpose in sorted(EXCLUDED_FROM_PROTECTED, key=lambda item: item.value):
+            ledger.read(purpose, event_id=viewed)
+        refuses("freezing an event served for development, selection, tuning or rectification",
+                lambda: ledger.freeze_and_select("exposed", (viewed, audited), 1), reason=viewed.value)
+        ledger.read(Purpose.DEVELOPMENT, event_id=corrected)
+        ledger.correct(corrected, Elicitation.PROMPTED_FOR_NULL_PERIOD, PROVENANCE, "synthetic correction")
+        refuses("freezing a corrected event served for development before its correction",
+                lambda: ledger.freeze_and_select("corrected", (corrected,), 1), reason=corrected.value)
+        if rows_before != [ledger._db.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0]
+                           for table in ("eligible_sets", "eligible_members", "holdouts", "protected_events")]:
+            fail("a freeze refused for pre-selection exposure wrote a row")
+        refuses("a development read naming a protocol (an attempted, refused read)",
+                lambda: ledger.read(Purpose.DEVELOPMENT, short, attempted), reason="names no protocol")
+        ledger.read(Purpose.AUDIT, event_id=audited)
+        clean = ledger.freeze_and_select("attempted and audited", (attempted, audited), 2)
+        if set(ledger.holdout(clean).selected) != {attempted, audited}:
+            fail("an attempted (refused) read or an audit read made an event ineligible")
         # Last, because it plants a raw row: one entry can be superseded only once, so history cannot fork.
         first_entry = ledger.history(Purpose.AUDIT, members[0])[0][0]
         ledger._db.execute("INSERT INTO ledger_entries (event_id, supersedes, payload, reason) VALUES (?, ?, '{}', 'x')",
@@ -896,13 +920,43 @@ def gate_i_holdout_leakage():
         members = [_answered(events, owner, day) for day in range(1, 11)]
         for identifier in members:
             ledger.admit(identifier, Elicitation.PROMPTED_FOR_NULL_PERIOD, PROVENANCE)
-        ledger.read(Purpose.DEVELOPMENT)
+        # ADR-0152 D5: a development read before the freeze would expose every member and make it ineligible, so
+        # the clean path freezes first; the development read after the freeze must exclude the protected entries.
         number = ledger.freeze_and_select("ten", members, 4)
         holdout = ledger.holdout(number)
+        developed = {entry.event for entry in ledger.read(Purpose.DEVELOPMENT)}
+        if developed & set(holdout.selected) or developed != set(members) - set(holdout.selected):
+            fail("a development read after the freeze served a protected entry, or withheld an unprotected one")
         protocol_number = ledger.register_protocol(_protocol(number, 4))
         ledger.read(Purpose.PROTECTED_VALIDATION, protocol_number)
         if not ledger.reproduces(number) or not record_reproduces(holdout) or leakage_findings(path) != []:
             fail("a clean holdout did not reproduce, or a clean log reported leakage")
+        # ADR-0152 D5, L5: an older store froze an event served for tuning before the freeze. Emulated by disabling
+        # the freeze-time eligibility check for one freeze; the audit must flag it and disqualify the holdout.
+        exposed = _answered(events, owner, 11)
+        ledger.admit(exposed, Elicitation.PROMPTED_FOR_NULL_PERIOD, PROVENANCE)
+        ledger.read(Purpose.TUNING, event_id=exposed)
+        eligibility = HistoricalLedger.__dict__["_refuse_exposed"]
+        HistoricalLedger._refuse_exposed = lambda self, members, before: None
+        try:
+            legacy = ledger.freeze_and_select("legacy", (exposed,), 1)
+        finally:
+            HistoricalLedger._refuse_exposed = eligibility
+        legacy_findings = leakage_findings(path)
+        if not any(finding.startswith(f"L5 holdout {legacy}:") and exposed.value in finding and "tuning" in finding
+                   for finding in legacy_findings) or any(f"holdout {number}:" in finding for finding in legacy_findings):
+            fail("the leakage check missed the pre-freeze exposure (L5), or flagged the clean holdout")
+        controls["planted leak flagged: a holdout member served for tuning before its freeze (L5)"] = True
+        try:
+            ledger.register_protocol(_protocol(legacy, 1))
+        except LedgerError as exc:
+            if "disqualified" not in str(exc):
+                fail(f"a protocol on the exposed holdout was refused for another reason: {exc}")
+        else:
+            fail("a protocol was registered against a holdout disqualified by pre-freeze exposure")
+        if not ledger.reproduces(legacy):
+            fail("disqualification erased or altered the exposed holdout's record")
+        controls["protocol registration on a pre-freeze-exposed holdout refused, its record kept"] = True
         for label, planted in planted_selections(holdout):
             if record_reproduces(planted):
                 fail(f"the reproduction check accepted a selection from {label}")
@@ -5581,13 +5635,21 @@ def gate_ad_kp_second_system():
             return
         fail(f"Gate AD: not refused: {label}")
 
-    def weakened(label, owner, name, replacement, action):
+    def weakened(label, owner, name, replacement, action, handed_to=None):
+        """Weaken one check. The violation is then admitted, or, with `handed_to` (ADR-0152 F11, the Gates Y/Z
+        semantics), refused only by that named later check, so the weakened check is still shown to refuse first."""
+
         original = owner.__dict__[name] if isinstance(owner, type) and name in owner.__dict__ else getattr(owner, name)
         setattr(owner, name, replacement)
         try:
             outcome = action()
         except Refusal as exc:
-            fail(f"Gate AD control {label!r} still refused, so the weakened check is not the one that refuses: {exc}")
+            if handed_to is None or handed_to not in str(exc):
+                fail(f"Gate AD control {label!r} still refused, so the weakened check is not the one that refuses: {exc}")
+            outcome = True
+        else:
+            if handed_to is not None:
+                fail(f"Gate AD control {label!r}: expected the later check {handed_to!r} to refuse, but nothing did")
         finally:
             setattr(owner, name, original)
         if not outcome:
@@ -5914,9 +5976,12 @@ def gate_ad_kp_second_system():
                 "names chapter, verse and page")
 
         # ---- controls: each refusing check, weakened alone
+        # ADR-0152 F11: judge_marriage now guards the full profile itself, so with require_kp_chart weakened the
+        # judgment's own guard is the later check that refuses; neither leaves an unguarded path.
         weakened("a KP chart under another profile is answered without require_kp_chart", kp_conditions,
                  "require_kp_chart", lambda chart: None,
-                 lambda: bool(kp_conditions.evaluate(promise_condition, other_profile)))
+                 lambda: bool(kp_conditions.evaluate(promise_condition, other_profile)),
+                 handed_to="KP requires the complete kp_krishnamurti profile")
         weakened("the tenth cusp is answered without require_certified_condition", kp_conditions,
                  "require_certified_condition", lambda condition: dict(condition.parameters)["houses"],
                  lambda: bool(kp_conditions.evaluate(tenth, kp_facts)))

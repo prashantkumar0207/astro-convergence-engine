@@ -123,13 +123,14 @@ def test_gate_i_passes_when_the_store_draws_a_defeating_seed(monkeypatch, seed):
 
     monkeypatch.setattr(model.secrets, "token_hex", lambda _nbytes: seed)
     result = certifier.gate_i_holdout_leakage()
-    assert result["controls_rejected"] == 10
+    assert result["controls_rejected"] == 12  # 10 + the two ADR-0152 D5 pre-freeze exposure (L5) controls
 
 
 def test_gate_i_is_reproducible_across_draws():
     results = [certifier.gate_i_holdout_leakage() for _ in range(25)]
     assert all(result == results[0] for result in results)
-    assert results[0]["controls_rejected"] == 10
+    assert results[0]["controls_rejected"] == 12  # 10 + the two ADR-0152 D5 pre-freeze exposure (L5) controls
+    assert "planted leak flagged: a holdout member served for tuning before its freeze (L5)" in results[0]["controls"]
     assert "selection from a fixed identifier order instead of the hash order rejected" in results[0]["controls"]
     assert "selection from another seed rejected" in results[0]["controls"]
 

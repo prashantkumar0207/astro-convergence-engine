@@ -278,11 +278,11 @@
    "capability": "transits.returns",
    "callable": "engine.transits.events.returns",
    "deficiency": "Named in TRANSIT_V1's scope and exercised by no gate: an ADR-0099 s4 SCOPE OVERCLAIM.",
-   "required_remediation": "Dispose of it under DP-040 by owner decision. No DP-040 option is selected here.",
-   "status": "OPEN",
-   "disposition": "OPEN_SCOPE_OVERCLAIM",
+   "required_remediation": "Disposed of under DP-040 by owner decision ADR-0152 D6.",
+   "status": "CLOSED",
+   "disposition": "RESOLVED_INHERITED_NEUTRALITY_PROVEN",
    "owner": "Project Owner (ADR-0051 D4; ADR-0107 Q-C)",
-   "evidence": "ADR-0099 s4, ADR-0102 s7, ADR-0107. Does not gate JATAKA exit (ADR-0099 s4)."
+   "evidence": "ADR-0152 D6 (DP-040 1-B): declared INHERITED_NEUTRALITY_PROVEN, delegate engine.transits.crossing.find_crossings, committed neutrality test engine/tests/test_transit_scope_dispositions.py::test_returns_is_neutral_over_find_crossings (tangent included); scripts/check_scope_coverage.py S9 verifies the test exists on every CI run."
   },
   {
    "id": "OVERCLAIM-TRANSIT-NATAL-CONJUNCTIONS",
@@ -290,11 +290,11 @@
    "capability": "transits.natal_conjunctions",
    "callable": "engine.transits.events.natal_conjunctions",
    "deficiency": "Named in TRANSIT_V1's scope and exercised by no gate: an ADR-0099 s4 SCOPE OVERCLAIM.",
-   "required_remediation": "Dispose of it under DP-040 by owner decision. No DP-040 option is selected here.",
-   "status": "OPEN",
-   "disposition": "OPEN_SCOPE_OVERCLAIM",
+   "required_remediation": "Disposed of under DP-040 by owner decision ADR-0152 D6.",
+   "status": "CLOSED",
+   "disposition": "RESOLVED_CERTIFIED",
    "owner": "Project Owner (ADR-0051 D4; ADR-0107 Q-C)",
-   "evidence": "ADR-0099 s4, ADR-0102 s7, ADR-0107. Does not gate JATAKA exit (ADR-0099 s4)."
+   "evidence": "ADR-0152 D6 (DP-040 2-A): exercised by TRANSIT_V1 gate G_natal_conjunctions (labels, pairs, time order, stable caller order for ties, negative control)."
   },
   {
    "id": "OVERCLAIM-TRANSIT-NATAL-VIEW",
@@ -302,11 +302,11 @@
    "capability": "transits.natal_view",
    "callable": "engine.transits.view.transit_view",
    "deficiency": "Named in TRANSIT_V1's scope and exercised by no gate: an ADR-0099 s4 SCOPE OVERCLAIM.",
-   "required_remediation": "Dispose of it under DP-040 by owner decision. No DP-040 option is selected here.",
-   "status": "OPEN",
-   "disposition": "OPEN_SCOPE_OVERCLAIM",
+   "required_remediation": "Disposed of under DP-040 by owner decision ADR-0152 D6.",
+   "status": "CLOSED",
+   "disposition": "RESOLVED_CERTIFIED",
    "owner": "Project Owner (ADR-0051 D4; ADR-0107 Q-C)",
-   "evidence": "ADR-0099 s4, ADR-0102 s7, ADR-0107. Does not gate JATAKA exit (ADR-0099 s4)."
+   "evidence": "ADR-0152 D6 (DP-040 3-A): exercised by TRANSIT_V1 gate H_natal_view (full-profile guard naming each differing field, 9 x 10 contact set, separation against engine.astronomy.aspects; negative controls)."
   },
   {
    "id": "REACHABILITY-astrology-house-equal_house_from_ascendant",

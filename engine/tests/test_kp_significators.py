@@ -19,7 +19,7 @@ import inspect
 import pytest
 
 from engine.kp.chain import kp_chain
-from engine.kp.chart import kp_chart
+from engine.kp.chart import KP_SYNTHETIC_FIXTURE_PROVENANCE, kp_chart
 from engine.kp.significators import (
     DENY_HOUSES,
     KP_GRAHAS,
@@ -66,7 +66,8 @@ def _make_chart(cusp_longitudes, body_longitudes, retrograde_names=frozenset()) 
                retrograde=name in retrograde_names, chain=kp_chain(lon))
         for name, lon in body_longitudes.items()
     )
-    return KpChart(julian_day=0.0, bodies=bodies, cusps=cusps, ascendant=bodies[0], provenance=None)
+    return KpChart(julian_day=0.0, bodies=bodies, cusps=cusps, ascendant=bodies[0],
+                   provenance=KP_SYNTHETIC_FIXTURE_PROVENANCE)
 
 
 def _find_longitude_with_sub_lord(target_lord: str, start: float = 0.0, step: float = 0.01) -> float:

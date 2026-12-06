@@ -241,34 +241,73 @@ def test_c3_rejects_an_untracked_scope_overclaim(corpus, graph):
     _expect(_c3_errors(corpus, graph), "S5", "vargas.phantom")
 
 
-@pytest.mark.parametrize("entry", ["OVERCLAIM-TRANSIT-RETURNS", "OVERCLAIM-TRANSIT-NATAL-CONJUNCTIONS",
-                                   "OVERCLAIM-TRANSIT-NATAL-VIEW"])
-def test_c3_rejects_a_transit_overclaim_the_backlog_stops_tracking(entry, corpus, graph):
+PLANTED = "OVERCLAIM-PLANTED-TRANSIT-RETURNS"
+
+
+def _plant_open_overclaim(corpus):
+    """Re-create the pre-ADR-0152 shape on the temporary copies: transits.returns an open overclaim tracked by an
+    OPEN backlog entry. The real artifact and backlog are untouched (ADR-0152 D6 closed the real entries)."""
+
     directory, backlog = corpus
+
+    def change(payload):
+        for capability in payload["capabilities"]:
+            if capability["id"] == "transits.returns":
+                capability["members"] = [{"callable": "engine.transits.events.returns", "kind": "callable",
+                                          "disposition": "OPEN_SCOPE_OVERCLAIM", "exercised_by": [],
+                                          "backlog_entry": PLANTED}]
+    _edit(directory, TRANSIT, change)
     payload = json.loads(backlog.read_text(encoding="utf-8"))
-    payload["entries"] = [item for item in payload["entries"] if item["id"] != entry]
+    payload["entries"].append({"id": PLANTED, "artifact": TRANSIT, "capability": "transits.returns",
+                               "callable": "engine.transits.events.returns", "status": "OPEN",
+                               "disposition": "OPEN_SCOPE_OVERCLAIM"})
     backlog.write_text(json.dumps(payload), encoding="utf-8")
-    _expect(_c3_errors(corpus, graph), "S5", entry)
+    return payload
+
+
+def test_c3_accepts_a_planted_overclaim_the_backlog_tracks(corpus, graph):
+    _plant_open_overclaim(corpus)
+    assert not [error for error in _c3_errors(corpus, graph) if PLANTED in error]
+
+
+def test_c3_rejects_a_transit_overclaim_the_backlog_stops_tracking(corpus, graph):
+    directory, backlog = corpus
+    payload = _plant_open_overclaim(corpus)
+    payload["entries"] = [item for item in payload["entries"] if item["id"] != PLANTED]
+    backlog.write_text(json.dumps(payload), encoding="utf-8")
+    _expect(_c3_errors(corpus, graph), "S5", PLANTED)
 
 
 def test_c3_rejects_closing_a_transit_overclaim_without_a_decision(corpus, graph):
     directory, backlog = corpus
-    payload = json.loads(backlog.read_text(encoding="utf-8"))
+    payload = _plant_open_overclaim(corpus)
     for item in payload["entries"]:
-        if item["id"] == "OVERCLAIM-TRANSIT-RETURNS":
+        if item["id"] == PLANTED:
             item["status"] = "CLOSED"
     backlog.write_text(json.dumps(payload), encoding="utf-8")
-    _expect(_c3_errors(corpus, graph), "S5", "OVERCLAIM-TRANSIT-RETURNS")
+    _expect(_c3_errors(corpus, graph), "S5", PLANTED)
 
 
-def test_c3_transit_overclaims_are_open_and_not_scope_not_gated():
-    """Listing them in scope_not_gated would silently select a DP-040 option (ADR-0107)."""
+def test_c3_rejects_an_inherited_claim_whose_neutrality_test_is_missing(corpus, graph):
+    def change(payload):
+        for capability in payload["capabilities"]:
+            if capability["id"] == "transits.returns":
+                capability["members"][0]["neutrality_test"] = (
+                    "engine/tests/test_transit_scope_dispositions.py::test_that_does_not_exist")
+    _edit(corpus[0], TRANSIT, change)
+    _expect(_c3_errors(corpus, graph), "S9", "does not exist")
+
+
+def test_c3_transit_dispositions_follow_adr_0152_and_none_is_scope_not_gated():
+    """ADR-0152 D6: DP-040 1-B, 2-A, 3-A. Listing any in scope_not_gated would silently select another option."""
 
     payload = json.loads((ROOT / "certification" / TRANSIT).read_text(encoding="utf-8"))
     assert payload["scope_not_gated"] == []
-    states = {capability["id"]: capability["members"][0]["disposition"] for capability in payload["capabilities"]}
-    for capability in ("transits.returns", "transits.natal_conjunctions", "transits.natal_view"):
-        assert states[capability] == "OPEN_SCOPE_OVERCLAIM"
+    members = {capability["id"]: capability["members"][0] for capability in payload["capabilities"]}
+    assert members["transits.returns"]["disposition"] == "INHERITED_NEUTRALITY_PROVEN"
+    assert members["transits.returns"]["delegate"] == "engine.transits.crossing.find_crossings"
+    assert members["transits.natal_conjunctions"]["exercised_by"] == ["G_natal_conjunctions"]
+    assert members["transits.natal_view"]["exercised_by"] == ["H_natal_view"]
 
 
 def test_c3_rejects_a_gated_member_with_no_gate(corpus, graph):
@@ -331,6 +370,9 @@ def test_c3_independent_evidence_rejects_an_unsupported_claim(name, gate, member
 
 
 def test_c3_command_line_fails_when_the_backlog_is_stripped(corpus, tmp_path):
+    # ADR-0152 D6 closed every real open overclaim, so stripping the real backlog alone would prove nothing: plant the
+    # pre-ADR-0152 open overclaim on the copies first, then strip the backlog that tracked it.
+    _plant_open_overclaim(corpus)
     directory, backlog = corpus
     payload = json.loads(backlog.read_text(encoding="utf-8"))
     payload["entries"] = []
@@ -708,17 +750,59 @@ def _all_members():
                 yield name, capability["id"], member
 
 
-def test_c5_no_inherited_certification_is_claimed_today():
-    """ADR-0107: C5 tests are added only where inheritance is claimed. None is."""
+def test_c5_the_only_inherited_certification_is_returns_under_adr_0152():
+    """ADR-0107: C5 applies only where inheritance is claimed. ADR-0152 D6 (DP-040 1-B) claims it for returns() alone,
+    with its committed neutrality test."""
 
-    assert [member["callable"] for _n, _c, member in _all_members() if member["disposition"] == c3.INHERITED] == []
+    inherited = [(name, capability, member["callable"]) for name, capability, member in _all_members()
+                 if member["disposition"] == c3.INHERITED]
+    assert inherited == [(TRANSIT, "transits.returns", "engine.transits.events.returns")]
 
 
-@pytest.mark.parametrize("callable_path", ["engine.transits.events.returns", "engine.transits.events.natal_conjunctions",
-                                           "engine.transits.view.transit_view"])
-def test_c5_transit_delegators_claim_no_inherited_certification(callable_path):
+@pytest.mark.parametrize("callable_path, disposition", [
+    ("engine.transits.events.returns", "INHERITED_NEUTRALITY_PROVEN"),
+    ("engine.transits.events.natal_conjunctions", "GATED"),
+    ("engine.transits.view.transit_view", "GATED"),
+])
+def test_c5_transit_delegators_follow_adr_0152(callable_path, disposition):
     states = {member["disposition"] for _n, _c, member in _all_members() if member["callable"] == callable_path}
-    assert states == {"OPEN_SCOPE_OVERCLAIM"}
+    assert states == {disposition}
+
+
+def test_s5_accepts_a_capability_whose_every_member_is_inherited(corpus, graph):
+    """ADR-0099 s5: the committed neutrality test, checked by S9, is what covers an ungated inherited capability."""
+
+    errors = _c3_errors(corpus, graph)
+    assert not [error for error in errors if "transits.returns" in error], errors[:8]
+
+
+def test_s5_still_rejects_a_capability_mixing_an_inherited_and_an_untracked_member(corpus, graph):
+    """Negative control for the ADR-0152 D6 S5 correction: one non-inherited, ungated member keeps it an overclaim."""
+
+    def change(payload):
+        for capability in payload["capabilities"]:
+            if capability["id"] == "transits.returns":
+                capability["members"].append({"callable": "engine.transits.crossing.find_crossings",
+                                              "kind": "callable", "disposition": "SCOPE_NOT_GATED",
+                                              "exercised_by": []})
+        payload["scope_not_gated"].append({"id": "engine.transits.crossing.find_crossings",
+                                           "capability": "transits.returns", "reason": "planted control"})
+    _edit(corpus[0], TRANSIT, change)
+    _expect(_c3_errors(corpus, graph), "S5 SCOPE OVERCLAIM", "transits.returns")
+
+
+def test_s5_rejects_the_inherited_capability_once_its_disposition_is_dropped(corpus, graph):
+    """Negative control: the same capability with the inheritance claim removed (no gate, no backlog) is an overclaim."""
+
+    def change(payload):
+        for capability in payload["capabilities"]:
+            if capability["id"] == "transits.returns":
+                member = capability["members"][0]
+                member["disposition"] = "GATED"
+                member.pop("delegate"), member.pop("neutrality_test")
+    _edit(corpus[0], TRANSIT, change)
+    errors = _c3_errors(corpus, graph)
+    _expect(errors, "S5 SCOPE OVERCLAIM", "transits.returns")
 
 
 def _plant_inherited(payload, **fields):

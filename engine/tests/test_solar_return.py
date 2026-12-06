@@ -193,12 +193,15 @@ def test_a_snapshot_changed_in_place_after_issue_is_refused():
 
 @pytest.mark.parametrize("sign", [-1, 1])
 def test_an_exact_hit_on_a_window_end_is_refused_not_lost(sign):
-    """The kernel loses it (M-11); V1 never asks for it."""
+    """ADR-0152 D7 replaces the M-11 loss premise: the kernel now reports an exact hit on a window end, once, at
+    that end; SOLAR_RETURN_V1 still refuses such a window as not strictly bracketed."""
 
     centre = BIRTH + 5 * module.SIDEREAL_YEAR_DAYS
     window = (centre - module.WINDOW_HALF_DAYS, centre + module.WINDOW_HALF_DAYS)
-    exact = sidereal_planet_position(window[0] if sign < 0 else window[1], swe.SUN, swe.SIDM_LAHIRI).longitude
-    assert find_crossings("Sun", exact, *window, PARASHARI_LAHIRI, kind="return") == ()
+    edge = window[0] if sign < 0 else window[1]
+    exact = sidereal_planet_position(edge, swe.SUN, swe.SIDM_LAHIRI).longitude
+    events = find_crossings("Sun", exact, *window, PARASHARI_LAHIRI, kind="return")
+    assert [(event.julian_day, event.direction, event.residual_arcsec) for event in events] == [(edge, 1, 0.0)]
     with pytest.raises(SolarReturnError, match="not strictly bracketed"):
         module._solve(BIRTH, exact, 5)
 

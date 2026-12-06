@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | INDEX ONLY - navigation aid, not evidence. See "What this file is" below. |
-| Version | 10.9.0 |
+| Version | 10.10.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-05 (`ADR-0151` s8: P2 reconciled; pre-freeze checkpoint on PR #80; waiting on O1 to O3.) |
+| Last updated | 2026-12-06 (P2 integrated with `main` at `b375376` (owner authorization); canonical records reconciled; O1 ratified; integration checkpoint on PR #80.) |
 | Review cadence | Regenerate at the start of a session if stale; not load-bearing if it isn't. |
 
 # AI handoff: current state index
@@ -69,6 +69,108 @@ python scripts/check_adr_numbering.py             # highest issued ADR number
 - `CLAUDE.md` and `.claude/rules/*.md` - operating rules for an AI collaborator in this repository.
 
 ## Task handoff log (Claude -> ChatGPT, most recent first)
+
+### 2026-12-06 - P2 integrated with `main` at `b375376` (owner authorization); canonical records reconciled across both lineages
+
+- **Authority:** the owner's instruction of 2026-12-06, recorded in `ADR-0151` s9 (the records commit after this merge):
+  - integrate P2 with the repaired `main` at `b375376`;
+  - reconcile the canonical records;
+  - ratify O1 as recorded in `ADR-0151` s7;
+  - preserve the sealed evidence.
+
+  No merge and no additional milestone are authorized.
+- **Merge:** a normal two-parent merge of `origin/main` (`b37537637119400529d9806efd5b812c2e44a5b3`) into `tajika-dignity-v1`
+  (`7607e3f`). No rebase and no force-push.
+  - `docs/DECISION_LOG.md` merged automatically; `ADR-0151` precedes `ADR-0152` in identifier order.
+  - Three records conflicted and were reconciled by hand: `docs/ACE_EXECUTION_STATE.md` 8.10.0, `docs/ENGINE_STATUS.md` 3.6.4 and this
+    file 10.10.0.
+  - Every other file equals one parent: P2's worksheet and form equal `7607e3f`; all code, tests, scripts, certification artifacts and
+    other records equal `b375376`.
+- **Version collisions, kept as written:** both lineages issued state 8.7.0 to 8.9.0, handoff 10.7.0 to 10.9.0 and ENGINE_STATUS 3.6.2.
+  Every history row and log entry from both is kept unchanged, and this integration takes the next free versions.
+- **Reconciled:**
+  - the fields that named `main` as `dea7ea5` now name `b375376` (PR #81 merge, post-merge CI `47623236409`, 4/4);
+  - ENGINE_STATUS s2's "effective on the remediation merge" now reads in force on `main`.
+
+  The text of `ADR-0151` and `ADR-0152` is unchanged.
+- **Sealed evidence:** both hashes rechecked and unchanged (`52aaae03...76f2`, `c57e2bf6...9e62`). The files stay outside Git.
+- **Not done:** freeze, P2 code, publication of the sealed files, any merge, P3 to P6, real data, genuine claims, prediction,
+  confidence, roadmap change, scratch deletion, Codex task.
+
+### 2026-12-06 - `ADR-0152` s5: CEO PASS and owner ratification; normal two-parent merge of PR #81 authorized
+
+- **Decisions:**
+  - the CEO's PASS at `e8e0312` (PR #81 comment `7453245739`: F11, D1 to D7, H1/H2 closed; CI `47615759440` 4/4);
+  - the owner's ratification and merge authorization (comment `7453440312`);
+  - both recorded in `ADR-0152` s5, appended.
+- **Records-only commit:**
+  - it touches only `docs/DECISION_LOG.md`, `docs/ACE_EXECUTION_STATE.md` 8.9.0, `reports/AI_HANDOFF_CURRENT.md` 10.9.0 and `docs/ENGINE_STATUS.md` 3.6.3;
+  - every other file is identical to `e8e0312`;
+  - it must be green on four-job CI before the merge.
+- **Merge (after this commit's CI):** a normal two-parent merge into `main`. The merge SHA, the tree checks (the merge tree equals this records-only head, whose non-record files equal the reviewed `e8e0312`), the ancestry checks and the post-merge CI run are in the PR #81 merge checkpoint.
+- **Not done on `main`:** no direct commit. As for PR #79, the next branch reconciles the state fields that name `main`.
+- **Kept:** the branch `forensic-remediation-2026-12-05` is kept (no deletion).
+- **P2 integration need (reported, not acted on):** `tajika-dignity-v1` (PR #80, `7607e3f`) is based on `dea7ea5`. It must integrate the new `main`:
+  - reconcile `docs/DECISION_LOG.md`, placing `ADR-0151` before `ADR-0152` in identifier order;
+  - reconcile the state and the handoff;
+  - keep `ADR-0151` and its sealed evidence.
+
+  P2 is unchanged. O1 to O3 are pending.
+- **Not done:** no squash or rebase, force-push, branch or scratch deletion, real data, protected-holdout exposure, prediction or confidence, or Codex task.
+- **Next:** the owner decides the next package and the P2 integration.
+
+### 2026-12-06 - `ADR-0152` s4: the CEO's HOLD residuals H1/H2 corrected (PR #81 comment `7452162163`); delta checkpoint on PR #81
+
+- **Authority:** the CEO's HOLD at `0ccefda` (PR #81 comment `7452162163`), which directed a narrow correction under `ADR-0152`. No new authority, work package or gate change.
+- **Re-verified:** `main` `dea7ea5`; P2 `7607e3f` untouched, its sealed hashes unchanged; PR #80 untouched.
+- **Criteria first:** `EXIT_CRITERIA.md` v2.1.0 s10 and two test files were frozen at `2726d05` before the code. On the `0ccefda` code: 35 defect tests fail, 27 controls pass.
+- **Reproduced:**
+  - H1: the CEO's Mercury window `[T, T + 0.8]` returned `()`;
+  - H2: `nextafter(2461041.5, -inf)` was dated `2026-01-01` in UTC.
+- **Fixed (`521c9ca`):**
+  - H1: a zero-speed exact sample root goes to the tangent rule (existing dedup keeps a bisected station; no duplicate). The CEO's case now gives one tangent, direction 0, at `T`.
+  - H2: `_instant` floors the JD's exact value to the microsecond instead of rounding to the millisecond. The CEO's case is now dated `2025-12-31`.
+  - The weekday, offset and daylight policy are unchanged, and so is the nonstationary exact-root repair.
+- **Re-pin:** only `engine/transits/crossing.py` (SR10 gate J, VARSHA R8): historic `4c041c9b` kept, superseded `bccb817c` recorded, current `b166b7ac`. `trikalam.py` is not pinned.
+- **Local evidence:**
+  - all 27 CI certifiers and the Tier-0 pair PASS (WSL);
+  - drift 85/85 volatile-only, so no artifact is re-committed;
+  - mutations: M-T5 and M-D4-7 added and M-T2 re-anchored; 35 required killed, 1 equivalent;
+  - full pytest 3067 passed, 0 skipped;
+  - gates PASS.
+- **Records:** `REMEDIATION_RECORD.md` 2.1.0 s10, `ADR-0152` s4 (appended), `docs/ACE_EXECUTION_STATE.md` 8.8.0.
+- **Not done:** no merge, force-push, scratch deletion, real data, protected-holdout exposure, prediction or confidence, Codex task, or PR #80/P2 change; O1 to O3 pending. The stale dasha docstring stays nonblocking backlog (the CEO). **No certification PASS is claimed.**
+- **Next:** the CEO's PASS, HOLD or FAIL on the PR #81 delta checkpoint; any merge is the owner's.
+
+### 2026-12-06 - `ADR-0152` forensic remediation bundle (F11, D1 to D7) executed; draft remediation PR; consolidated CEO checkpoint on PR #80
+
+- **Authority:** the CEO's disposition (PR #80 comment `7437908101`), ratified by the owner (comment `7437928539`), recorded as `ADR-0152` (`ADR-0151` stays reserved for P2).
+- **Re-verified:** `main` `dea7ea5` (PR #79 merged); P2 `7607e3f` untouched, sealed hashes unchanged; branch `forensic-remediation-2026-12-05` based on `dea7ea5`.
+- **Criteria first:** `EXIT_CRITERIA.md` v2.0.0 and its tests frozen at `79369da` before any code.
+- **Implemented:**
+  - F11: `judge_marriage` full-profile guard and the synthetic-fixture marker;
+  - D1: Tier-0 carry at 1,000,000 us;
+  - D2: KP `sign_boundary_arcsec` and `nearest_any_boundary_arcsec`;
+  - D3: `entered_division` and TRANSIT_V1 gate F;
+  - D4: TRIKALAM local-day contract with an explicit IANA zone, and Gate F against live PyJHora at the true offset;
+  - D5: H2 pre-selection exposure, L5 and disqualification;
+  - D6: `returns()` inherited, gates G and H, three overclaims closed;
+  - D7: exact crossing roots, SR gate F completeness, enumerated re-pins with historic lineage.
+- **Local evidence:**
+  - all 27 CI certifiers PASS (WSL);
+  - only TRANSIT_V1, TRIKALAM_V1, EVIDENCE_FOUNDATIONS_V1, SOLAR_RETURN_V1 and SIGN_CONVENTION_V1 change by decision;
+  - 33 required mutations killed, 1 equivalent recorded (`mutations_v2.json`);
+  - governance and coverage gates PASS;
+  - full pytest is in `REMEDIATION_RECORD.md` v2.0.0 s8;
+  - CI run IDs are in the PR #80 checkpoint.
+- **Disclosed for audit:**
+  - post-freeze test corrections (PEP 495 fold comparison; a no-op "P" row; three TRIKALAM tests);
+  - the `check_scope_coverage.py` S5 correction for a fully inherited capability (`ADR-0099` s5), with controls and M-S5;
+  - an extended mutation set;
+  - the CI C3 negative-control probe, made vacuous by D6 and failed on run `47567636766`, repaired to plant its own violation (verified against a disabled gate).
+- **Records:** `docs/ACE_EXECUTION_STATE.md` 8.7.0 (stale `main` and PR #79 fields reconciled), `docs/ENGINE_STATUS.md` 3.6.2, `docs/KP_CHAIN_SPEC.md` 1.1.0, `docs/PROJECT_BACKLOG.md` (M-11 resolved).
+- **Not done:** no merge, force-push, scratch deletion, real data, protected-holdout exposure, prediction or confidence, Codex task or P2 work; O1 to O3 pending. **No certification PASS is claimed.**
+- **Next:** the CEO's PASS, HOLD or FAIL on the consolidated checkpoint; any merge is the owner's.
 
 ### 2026-12-05 - P2 reconciled; pre-freeze checkpoint (`ADR-0151` s8; CEO comment `7436049343`)
 
