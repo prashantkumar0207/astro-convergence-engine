@@ -1,0 +1,8116 @@
+{
+ "schema": "tajika_dignity_v1_freeze",
+ "source_sha256": "07e7bed50650a893ad64630fdef4a03f955a74c5051619c362a135c104b63657",
+ "tables": {
+  "domicile": [
+   "Mars",
+   "Venus",
+   "Mercury",
+   "Moon",
+   "Sun",
+   "Mercury",
+   "Venus",
+   "Mars",
+   "Jupiter",
+   "Saturn",
+   "Saturn",
+   "Jupiter"
+  ],
+  "exaltation": {
+   "Sun": [
+    "Aries",
+    10
+   ],
+   "Moon": [
+    "Taurus",
+    3
+   ],
+   "Mars": [
+    "Capricorn",
+    28
+   ],
+   "Mercury": [
+    "Virgo",
+    15
+   ],
+   "Jupiter": [
+    "Cancer",
+    5
+   ],
+   "Venus": [
+    "Pisces",
+    27
+   ],
+   "Saturn": [
+    "Libra",
+    20
+   ]
+  },
+  "hadda": {
+   "Aries": [
+    [
+     "Jupiter",
+     6
+    ],
+    [
+     "Venus",
+     6
+    ],
+    [
+     "Mercury",
+     8
+    ],
+    [
+     "Mars",
+     5
+    ],
+    [
+     "Saturn",
+     5
+    ]
+   ],
+   "Taurus": [
+    [
+     "Venus",
+     8
+    ],
+    [
+     "Mercury",
+     6
+    ],
+    [
+     "Jupiter",
+     8
+    ],
+    [
+     "Saturn",
+     5
+    ],
+    [
+     "Mars",
+     3
+    ]
+   ],
+   "Gemini": [
+    [
+     "Mercury",
+     6
+    ],
+    [
+     "Venus",
+     6
+    ],
+    [
+     "Jupiter",
+     5
+    ],
+    [
+     "Mars",
+     7
+    ],
+    [
+     "Saturn",
+     6
+    ]
+   ],
+   "Cancer": [
+    [
+     "Mars",
+     7
+    ],
+    [
+     "Venus",
+     6
+    ],
+    [
+     "Mercury",
+     6
+    ],
+    [
+     "Jupiter",
+     7
+    ],
+    [
+     "Saturn",
+     4
+    ]
+   ],
+   "Leo": [
+    [
+     "Jupiter",
+     6
+    ],
+    [
+     "Venus",
+     5
+    ],
+    [
+     "Saturn",
+     7
+    ],
+    [
+     "Mercury",
+     6
+    ],
+    [
+     "Mars",
+     6
+    ]
+   ],
+   "Virgo": [
+    [
+     "Mercury",
+     7
+    ],
+    [
+     "Venus",
+     10
+    ],
+    [
+     "Jupiter",
+     4
+    ],
+    [
+     "Mars",
+     7
+    ],
+    [
+     "Saturn",
+     2
+    ]
+   ],
+   "Libra": [
+    [
+     "Saturn",
+     6
+    ],
+    [
+     "Mercury",
+     8
+    ],
+    [
+     "Jupiter",
+     7
+    ],
+    [
+     "Venus",
+     7
+    ],
+    [
+     "Mars",
+     2
+    ]
+   ],
+   "Scorpio": [
+    [
+     "Mars",
+     7
+    ],
+    [
+     "Venus",
+     4
+    ],
+    [
+     "Mercury",
+     8
+    ],
+    [
+     "Jupiter",
+     5
+    ],
+    [
+     "Saturn",
+     6
+    ]
+   ],
+   "Sagittarius": [
+    [
+     "Jupiter",
+     12
+    ],
+    [
+     "Venus",
+     5
+    ],
+    [
+     "Mercury",
+     4
+    ],
+    [
+     "Mars",
+     5
+    ],
+    [
+     "Saturn",
+     4
+    ]
+   ],
+   "Capricorn": [
+    [
+     "Mercury",
+     7
+    ],
+    [
+     "Jupiter",
+     7
+    ],
+    [
+     "Venus",
+     8
+    ],
+    [
+     "Saturn",
+     4
+    ],
+    [
+     "Mars",
+     4
+    ]
+   ],
+   "Aquarius": [
+    [
+     "Mercury",
+     7
+    ],
+    [
+     "Venus",
+     6
+    ],
+    [
+     "Jupiter",
+     7
+    ],
+    [
+     "Mars",
+     5
+    ],
+    [
+     "Saturn",
+     5
+    ]
+   ],
+   "Pisces": [
+    [
+     "Venus",
+     12
+    ],
+    [
+     "Jupiter",
+     4
+    ],
+    [
+     "Mercury",
+     3
+    ],
+    [
+     "Mars",
+     9
+    ],
+    [
+     "Saturn",
+     2
+    ]
+   ]
+  },
+  "decans": {
+   "Aries": [
+    "Mars",
+    "Sun",
+    "Venus"
+   ],
+   "Taurus": [
+    "Mercury",
+    "Moon",
+    "Saturn"
+   ],
+   "Gemini": [
+    "Jupiter",
+    "Mars",
+    "Sun"
+   ],
+   "Cancer": [
+    "Venus",
+    "Mercury",
+    "Moon"
+   ],
+   "Leo": [
+    "Saturn",
+    "Jupiter",
+    "Mars"
+   ],
+   "Virgo": [
+    "Sun",
+    "Venus",
+    "Mercury"
+   ],
+   "Libra": [
+    "Moon",
+    "Saturn",
+    "Jupiter"
+   ],
+   "Scorpio": [
+    "Mars",
+    "Sun",
+    "Venus"
+   ],
+   "Sagittarius": [
+    "Mercury",
+    "Moon",
+    "Saturn"
+   ],
+   "Capricorn": [
+    "Jupiter",
+    "Mars",
+    "Sun"
+   ],
+   "Aquarius": [
+    "Venus",
+    "Mercury",
+    "Moon"
+   ],
+   "Pisces": [
+    "Saturn",
+    "Jupiter",
+    "Mars"
+   ]
+  },
+  "ninth_part_start": {
+   "Aries": "Aries",
+   "Taurus": "Capricorn",
+   "Gemini": "Libra",
+   "Cancer": "Cancer",
+   "Leo": "Aries",
+   "Virgo": "Capricorn",
+   "Libra": "Libra",
+   "Scorpio": "Cancer",
+   "Sagittarius": "Aries",
+   "Capricorn": "Capricorn",
+   "Aquarius": "Libra",
+   "Pisces": "Cancer"
+  },
+  "friends_F4": {
+   "Sun": [
+    "Jupiter",
+    "Mars",
+    "Moon"
+   ],
+   "Moon": [
+    "Jupiter",
+    "Mars",
+    "Sun"
+   ],
+   "Mars": [
+    "Jupiter",
+    "Moon",
+    "Sun"
+   ],
+   "Mercury": [
+    "Saturn",
+    "Venus"
+   ],
+   "Jupiter": [
+    "Mars",
+    "Moon",
+    "Sun"
+   ],
+   "Venus": [
+    "Mercury",
+    "Saturn"
+   ],
+   "Saturn": [
+    "Mercury",
+    "Venus"
+   ]
+  },
+  "twofold": {
+   "domicile": [
+    "30",
+    "15",
+    "15/2"
+   ],
+   "hadda": [
+    "15",
+    "15/2",
+    "15/4"
+   ],
+   "decan": [
+    "10",
+    "5",
+    "5/2"
+   ],
+   "ninth_part": [
+    "5",
+    "5/2",
+    "5/4"
+   ]
+  },
+  "divisor": 4,
+  "exaltation_divisor": 9,
+  "triplicity_T1": {
+   "Aries": [
+    "Sun",
+    "Jupiter"
+   ],
+   "Taurus": [
+    "Venus",
+    "Moon"
+   ],
+   "Gemini": [
+    "Saturn",
+    "Mercury"
+   ],
+   "Cancer": [
+    "Venus",
+    "Mars"
+   ],
+   "Leo": [
+    "Jupiter",
+    "Sun"
+   ],
+   "Virgo": [
+    "Moon",
+    "Venus"
+   ],
+   "Libra": [
+    "Mercury",
+    "Saturn"
+   ],
+   "Scorpio": [
+    "Mars",
+    "Venus"
+   ],
+   "Sagittarius": [
+    "Saturn",
+    "Saturn"
+   ],
+   "Capricorn": [
+    "Mars",
+    "Mars"
+   ],
+   "Aquarius": [
+    "Jupiter",
+    "Jupiter"
+   ],
+   "Pisces": [
+    "Moon",
+    "Moon"
+   ]
+  }
+ },
+ "witness_discrepancies": [
+  {
+   "id": "R1",
+   "raw": {
+    "twofold_table_english_p203": [
+     [
+      "Domicile",
+      30,
+      15,
+      "7;30"
+     ],
+     [
+      "Decan",
+      15,
+      "7;30",
+      "3;45"
+     ],
+     [
+      "Hadd\u0101",
+      10,
+      5,
+      "2;30"
+     ],
+     [
+      "Ninth-part",
+      5,
+      "2;30",
+      "1;15"
+     ]
+    ],
+    "twofold_table_sanskrit_p202": [
+     [
+      "g\u1e5bham",
+      30,
+      15,
+      "7;30"
+     ],
+     [
+      "dre\u1e63k\u0101\u1e47a\u1e25",
+      15,
+      "7;30",
+      "3;45"
+     ],
+     [
+      "hadd\u0101",
+      10,
+      5,
+      "2;30"
+     ],
+     [
+      "nav\u0101\u1e43\u015ba\u1e25",
+      5,
+      "2;30",
+      "1;15"
+     ]
+    ],
+    "twofold_verse_Tajikasara_74_75": {
+     "Domicile": [
+      30,
+      15,
+      "7;30"
+     ],
+     "Hadda": [
+      15,
+      "7;30",
+      "3;45"
+     ],
+     "Decan": [
+      10,
+      5,
+      "2;30"
+     ],
+     "Ninth-part": [
+      5,
+      "2;30",
+      "1;15"
+     ]
+    },
+    "twofold_verse_Paddhatibhusana_30": {
+     "Domicile": [
+      30,
+      15,
+      "7;30"
+     ],
+     "Hadda": "1/2 of each domicile value",
+     "Decan": "1/3 of each domicile value",
+     "Ninth-part": "1/6 of each domicile value"
+    },
+    "full_values_Grahajnabharana": {
+     "Domicile": 30,
+     "Exaltation": 20,
+     "Hadda": 15,
+     "Decan": 10,
+     "Ninth-part": 5,
+     "total": 80,
+     "divisor": 4,
+     "normalized": 20
+    }
+   },
+   "resolution": "the verses govern: hadda 15, 7;30, 3;45 and decan 10, 5, 2;30; the p202/p203 twofold row labels are reversed"
+  },
+  {
+   "id": "R2",
+   "raw": {
+    "hadda_Virgo_verse": [
+     "Mercury",
+     7
+    ],
+    "hadda_Virgo_table_english": [
+     "Mercury",
+     7
+    ],
+    "hadda_Virgo_table_sanskrit": [
+     "Mercury",
+     7
+    ],
+    "printed_205": "first six degrees (W1 note 35 contrasts the seven of the table)"
+   },
+   "resolution": "7 degrees; six is kept as a documented contrary reading"
+  },
+  {
+   "id": "R3",
+   "raw": {
+    "fivefold_great_enemy_row": [
+     "Great enemy",
+     "1;45",
+     "0;56",
+     "0;37",
+     "0;18"
+    ],
+    "verse_rule": "30/16 = 1;52;30"
+   },
+   "resolution": "recorded only: the fivefold scheme is not used"
+  },
+  {
+   "id": "R4",
+   "raw": {
+    "F4_table_rows_with_Rahu_as_friend": {
+     "Mercury": [
+      "Rahu",
+      "Venus",
+      "Saturn"
+     ],
+     "Venus": [
+      "Rahu",
+      "Mercury",
+      "Saturn"
+     ],
+     "Saturn": [
+      "Rahu",
+      "Mercury",
+      "Venus"
+     ]
+    },
+    "F4_verse": {
+     "Sun": [
+      "Mars",
+      "Moon",
+      "Jupiter"
+     ],
+     "Moon": [
+      "Mars",
+      "Sun",
+      "Jupiter"
+     ],
+     "Mars": [
+      "Jupiter",
+      "Sun",
+      "Moon"
+     ],
+     "Mercury": [
+      "Saturn",
+      "Venus"
+     ],
+     "Jupiter": [
+      "Moon",
+      "Sun",
+      "Mars"
+     ],
+     "Venus": [
+      "Mercury",
+      "Saturn"
+     ],
+     "Saturn": [
+      "Mercury",
+      "Venus"
+     ],
+     "Rahu": [
+      "Saturn",
+      "Mercury",
+      "Venus"
+     ]
+    }
+   },
+   "resolution": "the seven planets only; Rahu is retained as a discrepancy and no node is introduced"
+  },
+  {
+   "id": "R5",
+   "raw": {
+    "name_in_five_dignities": "Triplicity (trairasika) in the quoted Samarasimha list, p187; this section calls the decan rulers triplicity rulers, p191\u2013195; see editorial note 27."
+   },
+   "resolution": "the fifth dignity is the decan; the D19 T1 triplicity is a separate table, not a pancavargi component"
+  },
+  {
+   "id": "R6",
+   "raw": {
+    "ninth_part_start_Virgo": "Capricorn",
+    "note_35": "places one of Mercury's ninth-parts in Virgo at 13;20 to 16;40"
+   },
+   "resolution": "the rule: 13;20-16;40 Taurus (Venus), 16;40-20 Gemini (Mercury), 26;40-30 Virgo (Mercury); note 35 not followed"
+  },
+  {
+   "id": "R7",
+   "raw": {
+    "note_36": "Mercury in Virgo's last ninth-part said to be in Saturn's terms"
+   },
+   "resolution": "by the hadda table 26;40-28 is Mars's and 28-30 Saturn's; note 36 is not a new rule"
+  },
+  {
+   "id": "R8",
+   "raw": {
+    "rule_Haribhatta": {
+     "add_to_current_sign_number": [
+      2,
+      0,
+      5
+     ],
+     "modulus": 7,
+     "count_from": "Sun",
+     "note": "p195 explanation; do not silently substitute a zero-based sign number"
+    },
+    "rule_ST_1_30": {
+     "first": "Mars",
+     "middle": "Sun",
+     "third": "Venus",
+     "sign_order": "Aries onward",
+     "planet_order": "weekday order, as clarified in note 28"
+    }
+   },
+   "resolution": "the decan table, derived independently from the ST 1.30 weekday-order rule; Haribhatta's formula is not implemented"
+  },
+  {
+   "id": "R9",
+   "raw": {
+    "exaltation_rule_Vamana": {
+     "subtract": "planet longitude from fall longitude",
+     "if_greater_than_six_signs": "subtract result from full circle",
+     "divisor_degrees": 9
+    },
+    "exaltation_rule_Balabhadra": {
+     "distance": "shorter arc between planet and fall, expressed as less than six signs",
+     "divisor_degrees": 9,
+     "note": "source wording is less than six signs; exact equality is not separately specified"
+    }
+   },
+   "resolution": "arc = min(d, 360 - d), d the distance from the fall; strength arc / 9; exactly 180 gives 20"
+  },
+  {
+   "id": "R10",
+   "raw": {
+    "grading_Hillaja_periods": [
+     [
+      "less than 5",
+      "powerless"
+     ],
+     [
+      "exactly 5",
+      "little strength"
+     ],
+     [
+      "greater than 5",
+      "middling"
+     ],
+     [
+      "greater than 10",
+      "full strength"
+     ]
+    ],
+    "grading_Hillaja_year_ruler": [
+     [
+      "exactly 6",
+      "little strength"
+     ],
+     [
+      "greater than 6",
+      "middling"
+     ],
+     [
+      "greater than 12",
+      "full strength"
+     ],
+     [
+      "division",
+      "threefold; numerical thresholds in Balabhadra's preceding explanation, not explicit in the quoted verse"
+     ]
+    ],
+    "grading_Paddhatibhusana_31": {
+     "strong": "greater than 10",
+     "weak": "less than 5"
+    },
+    "grading_Tajikasara_76": [
+     [
+      "up to 5",
+      "powerless"
+     ],
+     [
+      "up to 10",
+      "middling"
+     ],
+     [
+      "up to 15",
+      "excellent"
+     ],
+     [
+      "20",
+      "producing happiness and wealth"
+     ]
+    ]
+   },
+   "resolution": "gradings retained as source context only; no P4 decision or interpretation"
+  },
+  {
+   "id": "T9",
+   "raw": [
+    {
+     "planet": "Sun",
+     "position": "Aries; no exact longitude given",
+     "figure": "2;30",
+     "meaning": "stated unavoidable deficiency from 20; discussion of not being in own domicile",
+     "page": 205
+    },
+    {
+     "planet": "Sun",
+     "position": "Aries; no exact longitude given",
+     "figure": "17;30",
+     "meaning": "stated strength in objection",
+     "page": 205
+    },
+    {
+     "planet": "Sun",
+     "position": "Leo; no exact longitude given",
+     "figure": 16,
+     "meaning": "stated strength in objection, not 20",
+     "page": 205
+    },
+    {
+     "planet": "Mercury",
+     "position": "Virgo 15 degrees",
+     "figure": "No total stated",
+     "meaning": "full domicile and exaltation strengths, but not all remaining dignity strengths; no total stated",
+     "page": 205
+    },
+    {
+     "planet": "Mercury",
+     "position": "last ninth-part of Virgo",
+     "figure": "No total stated",
+     "meaning": "full domicile, decan and ninth-part strengths; exaltation and hadd\u0101 strengths reduced; no total stated",
+     "page": 205
+    },
+    {
+     "planet": "Mercury",
+     "position": "not specified precisely",
+     "figure": 18,
+     "meaning": "asserted maximum by any calculation",
+     "page": 207
+    },
+    {
+     "planet": "Other planets",
+     "position": "not specified",
+     "figure": 20,
+     "meaning": "strict upper bound asserted, owing to different domicile and exaltation signs",
+     "page": 207
+    },
+    {
+     "planet": "Any planet",
+     "position": "not specified",
+     "figure": 20,
+     "meaning": "objection asserts unattainability in five-dignity scheme; alternative full-strength criterion averages five-dignity, twelve-dignity and joy strengths",
+     "page": 205
+    }
+   ],
+   "resolution": "statements recorded; G3 per O2 (G3a, G3b, G3c); no expected value uses 17;30 or 16"
+  }
+ ],
+ "reachability": {
+  "Sun.domicile.own": {
+   "reachable": true
+  },
+  "Sun.domicile.friend": {
+   "reachable": true
+  },
+  "Sun.domicile.enemy": {
+   "reachable": true
+  },
+  "Sun.hadda.own": {
+   "reachable": false,
+   "why": "Sun rules no hadda: the hadda rulers are Jupiter, Mars, Mercury, Saturn, Venus only"
+  },
+  "Sun.hadda.friend": {
+   "reachable": true
+  },
+  "Sun.hadda.enemy": {
+   "reachable": true
+  },
+  "Sun.decan.own": {
+   "reachable": true
+  },
+  "Sun.decan.friend": {
+   "reachable": true
+  },
+  "Sun.decan.enemy": {
+   "reachable": true
+  },
+  "Sun.ninth_part.own": {
+   "reachable": true
+  },
+  "Sun.ninth_part.friend": {
+   "reachable": true
+  },
+  "Sun.ninth_part.enemy": {
+   "reachable": true
+  },
+  "Moon.domicile.own": {
+   "reachable": true
+  },
+  "Moon.domicile.friend": {
+   "reachable": true
+  },
+  "Moon.domicile.enemy": {
+   "reachable": true
+  },
+  "Moon.hadda.own": {
+   "reachable": false,
+   "why": "Moon rules no hadda: the hadda rulers are Jupiter, Mars, Mercury, Saturn, Venus only"
+  },
+  "Moon.hadda.friend": {
+   "reachable": true
+  },
+  "Moon.hadda.enemy": {
+   "reachable": true
+  },
+  "Moon.decan.own": {
+   "reachable": true
+  },
+  "Moon.decan.friend": {
+   "reachable": true
+  },
+  "Moon.decan.enemy": {
+   "reachable": true
+  },
+  "Moon.ninth_part.own": {
+   "reachable": true
+  },
+  "Moon.ninth_part.friend": {
+   "reachable": true
+  },
+  "Moon.ninth_part.enemy": {
+   "reachable": true
+  },
+  "Mars.domicile.own": {
+   "reachable": true
+  },
+  "Mars.domicile.friend": {
+   "reachable": true
+  },
+  "Mars.domicile.enemy": {
+   "reachable": true
+  },
+  "Mars.hadda.own": {
+   "reachable": true
+  },
+  "Mars.hadda.friend": {
+   "reachable": true
+  },
+  "Mars.hadda.enemy": {
+   "reachable": true
+  },
+  "Mars.decan.own": {
+   "reachable": true
+  },
+  "Mars.decan.friend": {
+   "reachable": true
+  },
+  "Mars.decan.enemy": {
+   "reachable": true
+  },
+  "Mars.ninth_part.own": {
+   "reachable": true
+  },
+  "Mars.ninth_part.friend": {
+   "reachable": true
+  },
+  "Mars.ninth_part.enemy": {
+   "reachable": true
+  },
+  "Mercury.domicile.own": {
+   "reachable": true
+  },
+  "Mercury.domicile.friend": {
+   "reachable": true
+  },
+  "Mercury.domicile.enemy": {
+   "reachable": true
+  },
+  "Mercury.hadda.own": {
+   "reachable": true
+  },
+  "Mercury.hadda.friend": {
+   "reachable": true
+  },
+  "Mercury.hadda.enemy": {
+   "reachable": true
+  },
+  "Mercury.decan.own": {
+   "reachable": true
+  },
+  "Mercury.decan.friend": {
+   "reachable": true
+  },
+  "Mercury.decan.enemy": {
+   "reachable": true
+  },
+  "Mercury.ninth_part.own": {
+   "reachable": true
+  },
+  "Mercury.ninth_part.friend": {
+   "reachable": true
+  },
+  "Mercury.ninth_part.enemy": {
+   "reachable": true
+  },
+  "Jupiter.domicile.own": {
+   "reachable": true
+  },
+  "Jupiter.domicile.friend": {
+   "reachable": true
+  },
+  "Jupiter.domicile.enemy": {
+   "reachable": true
+  },
+  "Jupiter.hadda.own": {
+   "reachable": true
+  },
+  "Jupiter.hadda.friend": {
+   "reachable": true
+  },
+  "Jupiter.hadda.enemy": {
+   "reachable": true
+  },
+  "Jupiter.decan.own": {
+   "reachable": true
+  },
+  "Jupiter.decan.friend": {
+   "reachable": true
+  },
+  "Jupiter.decan.enemy": {
+   "reachable": true
+  },
+  "Jupiter.ninth_part.own": {
+   "reachable": true
+  },
+  "Jupiter.ninth_part.friend": {
+   "reachable": true
+  },
+  "Jupiter.ninth_part.enemy": {
+   "reachable": true
+  },
+  "Venus.domicile.own": {
+   "reachable": true
+  },
+  "Venus.domicile.friend": {
+   "reachable": true
+  },
+  "Venus.domicile.enemy": {
+   "reachable": true
+  },
+  "Venus.hadda.own": {
+   "reachable": true
+  },
+  "Venus.hadda.friend": {
+   "reachable": true
+  },
+  "Venus.hadda.enemy": {
+   "reachable": true
+  },
+  "Venus.decan.own": {
+   "reachable": true
+  },
+  "Venus.decan.friend": {
+   "reachable": true
+  },
+  "Venus.decan.enemy": {
+   "reachable": true
+  },
+  "Venus.ninth_part.own": {
+   "reachable": true
+  },
+  "Venus.ninth_part.friend": {
+   "reachable": true
+  },
+  "Venus.ninth_part.enemy": {
+   "reachable": true
+  },
+  "Saturn.domicile.own": {
+   "reachable": true
+  },
+  "Saturn.domicile.friend": {
+   "reachable": true
+  },
+  "Saturn.domicile.enemy": {
+   "reachable": true
+  },
+  "Saturn.hadda.own": {
+   "reachable": true
+  },
+  "Saturn.hadda.friend": {
+   "reachable": true
+  },
+  "Saturn.hadda.enemy": {
+   "reachable": true
+  },
+  "Saturn.decan.own": {
+   "reachable": true
+  },
+  "Saturn.decan.friend": {
+   "reachable": true
+  },
+  "Saturn.decan.enemy": {
+   "reachable": true
+  },
+  "Saturn.ninth_part.own": {
+   "reachable": true
+  },
+  "Saturn.ninth_part.friend": {
+   "reachable": true
+  },
+  "Saturn.ninth_part.enemy": {
+   "reachable": true
+  }
+ },
+ "g3a_cases": [
+  {
+   "label": "state Sun.domicile.own",
+   "planet": "Sun",
+   "longitude": "365/3",
+   "longitude_input": "exact rational: the first such piece's midpoint",
+   "sign": "Leo",
+   "ninth_sign": "Aries",
+   "components": {
+    "domicile": {
+     "ruler": "Sun",
+     "relation": "own",
+     "value": "30"
+    },
+    "hadda": {
+     "ruler": "Jupiter",
+     "relation": "friend",
+     "value": "15/2"
+    },
+    "decan": {
+     "ruler": "Saturn",
+     "relation": "enemy",
+     "value": "5/2"
+    },
+    "ninth_part": {
+     "ruler": "Mars",
+     "relation": "friend",
+     "value": "5/2"
+    }
+   },
+   "exaltation_arc": "205/3",
+   "exaltation": "205/27",
+   "raw": "2705/54",
+   "vimshopaka": "2705/216"
+  },
+  {
+   "label": "state Sun.domicile.friend",
+   "planet": "Sun",
+   "longitude": "5/3",
+   "longitude_input": "exact rational: the first such piece's midpoint",
+   "sign": "Aries",
+   "ninth_sign": "Aries",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "friend",
+     "value": "15"
+    },
+    "hadda": {
+     "ruler": "Jupiter",
+     "relation": "friend",
+     "value": "15/2"
+    },
+    "decan": {
+     "ruler": "Mars",
+     "relation": "friend",
+     "value": "5"
+    },
+    "ninth_part": {
+     "ruler": "Mars",
+     "relation": "friend",
+     "value": "5/2"
+    }
+   },
+   "exaltation_arc": "515/3",
+   "exaltation": "515/27",
+   "raw": "1325/27",
+   "vimshopaka": "1325/108"
+  },
+  {
+   "label": "state Sun.domicile.enemy",
+   "planet": "Sun",
+   "longitude": "95/3",
+   "longitude_input": "exact rational: the first such piece's midpoint",
+   "sign": "Taurus",
+   "ninth_sign": "Capricorn",
+   "components": {
+    "domicile": {
+     "ruler": "Venus",
+     "relation": "enemy",
+     "value": "15/2"
+    },
+    "hadda": {
+     "ruler": "Venus",
+     "relation": "enemy",
+     "value": "15/4"
+    },
+    "decan": {
+     "ruler": "Mercury",
+     "relation": "enemy",
+     "value": "5/2"
+    },
+    "ninth_part": {
+     "ruler": "Saturn",
+     "relation": "enemy",
+     "value": "5/4"
+    }
+   },
+   "exaltation_arc": "475/3",
+   "exaltation": "475/27",
+   "raw": "880/27",
+   "vimshopaka": "220/27"
+  },
+  {
+   "label": "state Sun.hadda.friend",
+   "planet": "Sun",
+   "longitude": "5/3",
+   "longitude_input": "exact rational: the first such piece's midpoint",
+   "sign": "Aries",
+   "ninth_sign": "Aries",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "friend",
+     "value": "15"
+    },
+    "hadda": {
+     "ruler": "Jupiter",
+     "relation": "friend",
+     "value": "15/2"
+    },
+    "decan": {
+     "ruler": "Mars",
+     "relation": "friend",
+     "value": "5"
+    },
+    "ninth_part": {
+     "ruler": "Mars",
+     "relation": "friend",
+     "value": "5/2"
+    }
+   },
+   "exaltation_arc": "515/3",
+   "exaltation": "515/27",
+   "raw": "1325/27",
+   "vimshopaka": "1325/108"
+  },
+  {
+   "label": "state Sun.hadda.enemy",
+   "planet": "Sun",
+   "longitude": "19/3",
+   "longitude_input": "exact rational: the first such piece's midpoint",
+   "sign": "Aries",
+   "ninth_sign": "Taurus",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "friend",
+     "value": "15"
+    },
+    "hadda": {
+     "ruler": "Venus",
+     "relation": "enemy",
+     "value": "15/4"
+    },
+    "decan": {
+     "ruler": "Mars",
+     "relation": "friend",
+     "value": "5"
+    },
+    "ninth_part": {
+     "ruler": "Venus",
+     "relation": "enemy",
+     "value": "5/4"
+    }
+   },
+   "exaltation_arc": "529/3",
+   "exaltation": "529/27",
+   "raw": "1204/27",
+   "vimshopaka": "301/27"
+  },
+  {
+   "label": "state Sun.decan.own",
+   "planet": "Sun",
+   "longitude": "11",
+   "longitude_input": "exact rational: the first such piece's midpoint",
+   "sign": "Aries",
+   "ninth_sign": "Cancer",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "friend",
+     "value": "15"
+    },
+    "hadda": {
+     "ruler": "Venus",
+     "relation": "enemy",
+     "value": "15/4"
+    },
+    "decan": {
+     "ruler": "Sun",
+     "relation": "own",
+     "value": "10"
+    },
+    "ninth_part": {
+     "ruler": "Moon",
+     "relation": "friend",
+     "value": "5/2"
+    }
+   },
+   "exaltation_arc": "179",
+   "exaltation": "179/9",
+   "raw": "1841/36",
+   "vimshopaka": "1841/144"
+  },
+  {
+   "label": "state Sun.decan.friend",
+   "planet": "Sun",
+   "longitude": "5/3",
+   "longitude_input": "exact rational: the first such piece's midpoint",
+   "sign": "Aries",
+   "ninth_sign": "Aries",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "friend",
+     "value": "15"
+    },
+    "hadda": {
+     "ruler": "Jupiter",
+     "relation": "friend",
+     "value": "15/2"
+    },
+    "decan": {
+     "ruler": "Mars",
+     "relation": "friend",
+     "value": "5"
+    },
+    "ninth_part": {
+     "ruler": "Mars",
+     "relation": "friend",
+     "value": "5/2"
+    }
+   },
+   "exaltation_arc": "515/3",
+   "exaltation": "515/27",
+   "raw": "1325/27",
+   "vimshopaka": "1325/108"
+  },
+  {
+   "label": "state Sun.decan.enemy",
+   "planet": "Sun",
+   "longitude": "65/3",
+   "longitude_input": "exact rational: the first such piece's midpoint",
+   "sign": "Aries",
+   "ninth_sign": "Libra",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "friend",
+     "value": "15"
+    },
+    "hadda": {
+     "ruler": "Mars",
+     "relation": "friend",
+     "value": "15/2"
+    },
+    "decan": {
+     "ruler": "Venus",
+     "relation": "enemy",
+     "value": "5/2"
+    },
+    "ninth_part": {
+     "ruler": "Venus",
+     "relation": "enemy",
+     "value": "5/4"
+    }
+   },
+   "exaltation_arc": "505/3",
+   "exaltation": "505/27",
+   "raw": "4855/108",
+   "vimshopaka": "4855/432"
+  },
+  {
+   "label": "state Sun.ninth_part.own",
+   "planet": "Sun",
+   "longitude": "15",
+   "longitude_input": "exact rational: the first such piece's midpoint",
+   "sign": "Aries",
+   "ninth_sign": "Leo",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "friend",
+     "value": "15"
+    },
+    "hadda": {
+     "ruler": "Mercury",
+     "relation": "enemy",
+     "value": "15/4"
+    },
+    "decan": {
+     "ruler": "Sun",
+     "relation": "own",
+     "value": "10"
+    },
+    "ninth_part": {
+     "ruler": "Sun",
+     "relation": "own",
+     "value": "5"
+    }
+   },
+   "exaltation_arc": "175",
+   "exaltation": "175/9",
+   "raw": "1915/36",
+   "vimshopaka": "1915/144"
+  },
+  {
+   "label": "state Sun.ninth_part.friend",
+   "planet": "Sun",
+   "longitude": "5/3",
+   "longitude_input": "exact rational: the first such piece's midpoint",
+   "sign": "Aries",
+   "ninth_sign": "Aries",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "friend",
+     "value": "15"
+    },
+    "hadda": {
+     "ruler": "Jupiter",
+     "relation": "friend",
+     "value": "15/2"
+    },
+    "decan": {
+     "ruler": "Mars",
+     "relation": "friend",
+     "value": "5"
+    },
+    "ninth_part": {
+     "ruler": "Mars",
+     "relation": "friend",
+     "value": "5/2"
+    }
+   },
+   "exaltation_arc": "515/3",
+   "exaltation": "515/27",
+   "raw": "1325/27",
+   "vimshopaka": "1325/108"
+  },
+  {
+   "label": "state Sun.ninth_part.enemy",
+   "planet": "Sun",
+   "longitude": "14/3",
+   "longitude_input": "exact rational: the first such piece's midpoint",
+   "sign": "Aries",
+   "ninth_sign": "Taurus",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "friend",
+     "value": "15"
+    },
+    "hadda": {
+     "ruler": "Jupiter",
+     "relation": "friend",
+     "value": "15/2"
+    },
+    "decan": {
+     "ruler": "Mars",
+     "relation": "friend",
+     "value": "5"
+    },
+    "ninth_part": {
+     "ruler": "Venus",
+     "relation": "enemy",
+     "value": "5/4"
+    }
+   },
+   "exaltation_arc": "524/3",
+   "exaltation": "524/27",
+   "raw": "5201/108",
+   "vimshopaka": "5201/432"
+  },
+  {
+   "label": "state Moon.domicile.own",
+   "planet": "Moon",
+   "longitude": "275/3",
+   "longitude_input": "exact rational: the first such piece's midpoint",
+   "sign": "Cancer",
+   "ninth_sign": "Cancer",
+   "components": {
+    "domicile": {
+     "ruler": "Moon",
+     "relation": "own",
+     "value": "30"
+    },
+    "hadda": {
+     "ruler": "Mars",
+     "relation": "friend",
+     "value": "15/2"
+    },
+    "decan": {
+     "ruler": "Venus",
+     "relation": "enemy",
+     "value": "5/2"
+    },
+    "ninth_part": {
+     "ruler": "Moon",
+     "relation": "own",
+     "value": "5"
+    }
+   },
+   "exaltation_arc": "364/3",
+   "exaltation": "364/27",
+   "raw": "1579/27",
+   "vimshopaka": "1579/108"
+  },
+  {
+   "label": "state Moon.domicile.friend",
+   "planet": "Moon",
+   "longitude": "5/3",
+   "longitude_input": "exact rational: the first such piece's midpoint",
+   "sign": "Aries",
+   "ninth_sign": "Aries",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "friend",
+     "value": "15"
+    },
+    "hadda": {
+     "ruler": "Jupiter",
+     "relation": "friend",
+     "value": "15/2"
+    },
+    "decan": {
+     "ruler": "Mars",
+     "relation": "friend",
+     "value": "5"
+    },
+    "ninth_part": {
+     "ruler": "Mars",
+     "relation": "friend",
+     "value": "5/2"
+    }
+   },
+   "exaltation_arc": "446/3",
+   "exaltation": "446/27",
+   "raw": "1256/27",
+   "vimshopaka": "314/27"
+  },
+  {
+   "label": "state Moon.domicile.enemy",
+   "planet": "Moon",
+   "longitude": "63/2",
+   "longitude_input": "exact rational: the first such piece's midpoint",
+   "sign": "Taurus",
+   "ninth_sign": "Capricorn",
+   "components": {
+    "domicile": {
+     "ruler": "Venus",
+     "relation": "enemy",
+     "value": "15/2"
+    },
+    "hadda": {
+     "ruler": "Venus",
+     "relation": "enemy",
+     "value": "15/4"
+    },
+    "decan": {
+     "ruler": "Mercury",
+     "relation": "enemy",
+     "value": "5/2"
+    },
+    "ninth_part": {
+     "ruler": "Saturn",
+     "relation": "enemy",
+     "value": "5/4"
+    }
+   },
+   "exaltation_arc": "357/2",
+   "exaltation": "119/6",
+   "raw": "209/6",
+   "vimshopaka": "209/24"
+  },
+  {
+   "label": "state Moon.hadda.friend",
+   "planet": "Moon",
+   "longitude": "5/3",
+   "longitude_input": "exact rational: the first such piece's midpoint",
+   "sign": "Aries",
+   "ninth_sign": "Aries",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "friend",
+     "value": "15"
+    },
+    "hadda": {
+     "ruler": "Jupiter",
+     "relation": "friend",
+     "value": "15/2"
+    },
+    "decan": {
+     "ruler": "Mars",
+     "relation": "friend",
+     "value": "5"
+    },
+    "ninth_part": {
+     "ruler": "Mars",
+     "relation": "friend",
+     "value": "5/2"
+    }
+   },
+   "exaltation_arc": "446/3",
+   "exaltation": "446/27",
+   "raw": "1256/27",
+   "vimshopaka": "314/27"
+  },
+  {
+   "label": "state Moon.hadda.enemy",
+   "planet": "Moon",
+   "longitude": "19/3",
+   "longitude_input": "exact rational: the first such piece's midpoint",
+   "sign": "Aries",
+   "ninth_sign": "Taurus",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "friend",
+     "value": "15"
+    },
+    "hadda": {
+     "ruler": "Venus",
+     "relation": "enemy",
+     "value": "15/4"
+    },
+    "decan": {
+     "ruler": "Mars",
+     "relation": "friend",
+     "value": "5"
+    },
+    "ninth_part": {
+     "ruler": "Venus",
+     "relation": "enemy",
+     "value": "5/4"
+    }
+   },
+   "exaltation_arc": "460/3",
+   "exaltation": "460/27",
+   "raw": "1135/27",
+   "vimshopaka": "1135/108"
+  },
+  {
+   "label": "state Moon.decan.own",
+   "planet": "Moon",
+   "longitude": "125/3",
+   "longitude_input": "exact rational: the first such piece's midpoint",
+   "sign": "Taurus",
+   "ninth_sign": "Aries",
+   "components": {
+    "domicile": {
+     "ruler": "Venus",
+     "relation": "enemy",
+     "value": "15/2"
+    },
+    "hadda": {
+     "ruler": "Mercury",
+     "relation": "enemy",
+     "value": "15/4"
+    },
+    "decan": {
+     "ruler": "Moon",
+     "relation": "own",
+     "value": "10"
+    },
+    "ninth_part": {
+     "ruler": "Mars",
+     "relation": "friend",
+     "value": "5/2"
+    }
+   },
+   "exaltation_arc": "514/3",
+   "exaltation": "514/27",
+   "raw": "4621/108",
+   "vimshopaka": "4621/432"
+  },
+  {
+   "label": "state Moon.decan.friend",
+   "planet": "Moon",
+   "longitude": "5/3",
+   "longitude_input": "exact rational: the first such piece's midpoint",
+   "sign": "Aries",
+   "ninth_sign": "Aries",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "friend",
+     "value": "15"
+    },
+    "hadda": {
+     "ruler": "Jupiter",
+     "relation": "friend",
+     "value": "15/2"
+    },
+    "decan": {
+     "ruler": "Mars",
+     "relation": "friend",
+     "value": "5"
+    },
+    "ninth_part": {
+     "ruler": "Mars",
+     "relation": "friend",
+     "value": "5/2"
+    }
+   },
+   "exaltation_arc": "446/3",
+   "exaltation": "446/27",
+   "raw": "1256/27",
+   "vimshopaka": "314/27"
+  },
+  {
+   "label": "state Moon.decan.enemy",
+   "planet": "Moon",
+   "longitude": "65/3",
+   "longitude_input": "exact rational: the first such piece's midpoint",
+   "sign": "Aries",
+   "ninth_sign": "Libra",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "friend",
+     "value": "15"
+    },
+    "hadda": {
+     "ruler": "Mars",
+     "relation": "friend",
+     "value": "15/2"
+    },
+    "decan": {
+     "ruler": "Venus",
+     "relation": "enemy",
+     "value": "5/2"
+    },
+    "ninth_part": {
+     "ruler": "Venus",
+     "relation": "enemy",
+     "value": "5/4"
+    }
+   },
+   "exaltation_arc": "506/3",
+   "exaltation": "506/27",
+   "raw": "4859/108",
+   "vimshopaka": "4859/432"
+  },
+  {
+   "label": "state Moon.ninth_part.own",
+   "planet": "Moon",
+   "longitude": "11",
+   "longitude_input": "exact rational: the first such piece's midpoint",
+   "sign": "Aries",
+   "ninth_sign": "Cancer",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "friend",
+     "value": "15"
+    },
+    "hadda": {
+     "ruler": "Venus",
+     "relation": "enemy",
+     "value": "15/4"
+    },
+    "decan": {
+     "ruler": "Sun",
+     "relation": "friend",
+     "value": "5"
+    },
+    "ninth_part": {
+     "ruler": "Moon",
+     "relation": "own",
+     "value": "5"
+    }
+   },
+   "exaltation_arc": "158",
+   "exaltation": "158/9",
+   "raw": "1667/36",
+   "vimshopaka": "1667/144"
+  },
+  {
+   "label": "state Moon.ninth_part.friend",
+   "planet": "Moon",
+   "longitude": "5/3",
+   "longitude_input": "exact rational: the first such piece's midpoint",
+   "sign": "Aries",
+   "ninth_sign": "Aries",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "friend",
+     "value": "15"
+    },
+    "hadda": {
+     "ruler": "Jupiter",
+     "relation": "friend",
+     "value": "15/2"
+    },
+    "decan": {
+     "ruler": "Mars",
+     "relation": "friend",
+     "value": "5"
+    },
+    "ninth_part": {
+     "ruler": "Mars",
+     "relation": "friend",
+     "value": "5/2"
+    }
+   },
+   "exaltation_arc": "446/3",
+   "exaltation": "446/27",
+   "raw": "1256/27",
+   "vimshopaka": "314/27"
+  },
+  {
+   "label": "state Moon.ninth_part.enemy",
+   "planet": "Moon",
+   "longitude": "14/3",
+   "longitude_input": "exact rational: the first such piece's midpoint",
+   "sign": "Aries",
+   "ninth_sign": "Taurus",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "friend",
+     "value": "15"
+    },
+    "hadda": {
+     "ruler": "Jupiter",
+     "relation": "friend",
+     "value": "15/2"
+    },
+    "decan": {
+     "ruler": "Mars",
+     "relation": "friend",
+     "value": "5"
+    },
+    "ninth_part": {
+     "ruler": "Venus",
+     "relation": "enemy",
+     "value": "5/4"
+    }
+   },
+   "exaltation_arc": "455/3",
+   "exaltation": "455/27",
+   "raw": "4925/108",
+   "vimshopaka": "4925/432"
+  },
+  {
+   "label": "state Mars.domicile.own",
+   "planet": "Mars",
+   "longitude": "5/3",
+   "longitude_input": "exact rational: the first such piece's midpoint",
+   "sign": "Aries",
+   "ninth_sign": "Aries",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "own",
+     "value": "30"
+    },
+    "hadda": {
+     "ruler": "Jupiter",
+     "relation": "friend",
+     "value": "15/2"
+    },
+    "decan": {
+     "ruler": "Mars",
+     "relation": "own",
+     "value": "10"
+    },
+    "ninth_part": {
+     "ruler": "Mars",
+     "relation": "own",
+     "value": "5"
+    }
+   },
+   "exaltation_arc": "349/3",
+   "exaltation": "349/27",
+   "raw": "3533/54",
+   "vimshopaka": "3533/216"
+  },
+  {
+   "label": "state Mars.domicile.friend",
+   "planet": "Mars",
+   "longitude": "275/3",
+   "longitude_input": "exact rational: the first such piece's midpoint",
+   "sign": "Cancer",
+   "ninth_sign": "Cancer",
+   "components": {
+    "domicile": {
+     "ruler": "Moon",
+     "relation": "friend",
+     "value": "15"
+    },
+    "hadda": {
+     "ruler": "Mars",
+     "relation": "own",
+     "value": "15"
+    },
+    "decan": {
+     "ruler": "Venus",
+     "relation": "enemy",
+     "value": "5/2"
+    },
+    "ninth_part": {
+     "ruler": "Moon",
+     "relation": "friend",
+     "value": "5/2"
+    }
+   },
+   "exaltation_arc": "79/3",
+   "exaltation": "79/27",
+   "raw": "1024/27",
+   "vimshopaka": "256/27"
+  },
+  {
+   "label": "state Mars.domicile.enemy",
+   "planet": "Mars",
+   "longitude": "95/3",
+   "longitude_input": "exact rational: the first such piece's midpoint",
+   "sign": "Taurus",
+   "ninth_sign": "Capricorn",
+   "components": {
+    "domicile": {
+     "ruler": "Venus",
+     "relation": "enemy",
+     "value": "15/2"
+    },
+    "hadda": {
+     "ruler": "Venus",
+     "relation": "enemy",
+     "value": "15/4"
+    },
+    "decan": {
+     "ruler": "Mercury",
+     "relation": "enemy",
+     "value": "5/2"
+    },
+    "ninth_part": {
+     "ruler": "Saturn",
+     "relation": "enemy",
+     "value": "5/4"
+    }
+   },
+   "exaltation_arc": "259/3",
+   "exaltation": "259/27",
+   "raw": "664/27",
+   "vimshopaka": "166/27"
+  },
+  {
+   "label": "state Mars.hadda.own",
+   "planet": "Mars",
+   "longitude": "65/3",
+   "longitude_input": "exact rational: the first such piece's midpoint",
+   "sign": "Aries",
+   "ninth_sign": "Libra",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "own",
+     "value": "30"
+    },
+    "hadda": {
+     "ruler": "Mars",
+     "relation": "own",
+     "value": "15"
+    },
+    "decan": {
+     "ruler": "Venus",
+     "relation": "enemy",
+     "value": "5/2"
+    },
+    "ninth_part": {
+     "ruler": "Venus",
+     "relation": "enemy",
+     "value": "5/4"
+    }
+   },
+   "exaltation_arc": "289/3",
+   "exaltation": "289/27",
+   "raw": "6421/108",
+   "vimshopaka": "6421/432"
+  },
+  {
+   "label": "state Mars.hadda.friend",
+   "planet": "Mars",
+   "longitude": "5/3",
+   "longitude_input": "exact rational: the first such piece's midpoint",
+   "sign": "Aries",
+   "ninth_sign": "Aries",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "own",
+     "value": "30"
+    },
+    "hadda": {
+     "ruler": "Jupiter",
+     "relation": "friend",
+     "value": "15/2"
+    },
+    "decan": {
+     "ruler": "Mars",
+     "relation": "own",
+     "value": "10"
+    },
+    "ninth_part": {
+     "ruler": "Mars",
+     "relation": "own",
+     "value": "5"
+    }
+   },
+   "exaltation_arc": "349/3",
+   "exaltation": "349/27",
+   "raw": "3533/54",
+   "vimshopaka": "3533/216"
+  },
+  {
+   "label": "state Mars.hadda.enemy",
+   "planet": "Mars",
+   "longitude": "19/3",
+   "longitude_input": "exact rational: the first such piece's midpoint",
+   "sign": "Aries",
+   "ninth_sign": "Taurus",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "own",
+     "value": "30"
+    },
+    "hadda": {
+     "ruler": "Venus",
+     "relation": "enemy",
+     "value": "15/4"
+    },
+    "decan": {
+     "ruler": "Mars",
+     "relation": "own",
+     "value": "10"
+    },
+    "ninth_part": {
+     "ruler": "Venus",
+     "relation": "enemy",
+     "value": "5/4"
+    }
+   },
+   "exaltation_arc": "335/3",
+   "exaltation": "335/27",
+   "raw": "1550/27",
+   "vimshopaka": "775/54"
+  },
+  {
+   "label": "state Mars.decan.own",
+   "planet": "Mars",
+   "longitude": "5/3",
+   "longitude_input": "exact rational: the first such piece's midpoint",
+   "sign": "Aries",
+   "ninth_sign": "Aries",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "own",
+     "value": "30"
+    },
+    "hadda": {
+     "ruler": "Jupiter",
+     "relation": "friend",
+     "value": "15/2"
+    },
+    "decan": {
+     "ruler": "Mars",
+     "relation": "own",
+     "value": "10"
+    },
+    "ninth_part": {
+     "ruler": "Mars",
+     "relation": "own",
+     "value": "5"
+    }
+   },
+   "exaltation_arc": "349/3",
+   "exaltation": "349/27",
+   "raw": "3533/54",
+   "vimshopaka": "3533/216"
+  },
+  {
+   "label": "state Mars.decan.friend",
+   "planet": "Mars",
+   "longitude": "11",
+   "longitude_input": "exact rational: the first such piece's midpoint",
+   "sign": "Aries",
+   "ninth_sign": "Cancer",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "own",
+     "value": "30"
+    },
+    "hadda": {
+     "ruler": "Venus",
+     "relation": "enemy",
+     "value": "15/4"
+    },
+    "decan": {
+     "ruler": "Sun",
+     "relation": "friend",
+     "value": "5"
+    },
+    "ninth_part": {
+     "ruler": "Moon",
+     "relation": "friend",
+     "value": "5/2"
+    }
+   },
+   "exaltation_arc": "107",
+   "exaltation": "107/9",
+   "raw": "1913/36",
+   "vimshopaka": "1913/144"
+  },
+  {
+   "label": "state Mars.decan.enemy",
+   "planet": "Mars",
+   "longitude": "65/3",
+   "longitude_input": "exact rational: the first such piece's midpoint",
+   "sign": "Aries",
+   "ninth_sign": "Libra",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "own",
+     "value": "30"
+    },
+    "hadda": {
+     "ruler": "Mars",
+     "relation": "own",
+     "value": "15"
+    },
+    "decan": {
+     "ruler": "Venus",
+     "relation": "enemy",
+     "value": "5/2"
+    },
+    "ninth_part": {
+     "ruler": "Venus",
+     "relation": "enemy",
+     "value": "5/4"
+    }
+   },
+   "exaltation_arc": "289/3",
+   "exaltation": "289/27",
+   "raw": "6421/108",
+   "vimshopaka": "6421/432"
+  },
+  {
+   "label": "state Mars.ninth_part.own",
+   "planet": "Mars",
+   "longitude": "5/3",
+   "longitude_input": "exact rational: the first such piece's midpoint",
+   "sign": "Aries",
+   "ninth_sign": "Aries",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "own",
+     "value": "30"
+    },
+    "hadda": {
+     "ruler": "Jupiter",
+     "relation": "friend",
+     "value": "15/2"
+    },
+    "decan": {
+     "ruler": "Mars",
+     "relation": "own",
+     "value": "10"
+    },
+    "ninth_part": {
+     "ruler": "Mars",
+     "relation": "own",
+     "value": "5"
+    }
+   },
+   "exaltation_arc": "349/3",
+   "exaltation": "349/27",
+   "raw": "3533/54",
+   "vimshopaka": "3533/216"
+  },
+  {
+   "label": "state Mars.ninth_part.friend",
+   "planet": "Mars",
+   "longitude": "11",
+   "longitude_input": "exact rational: the first such piece's midpoint",
+   "sign": "Aries",
+   "ninth_sign": "Cancer",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "own",
+     "value": "30"
+    },
+    "hadda": {
+     "ruler": "Venus",
+     "relation": "enemy",
+     "value": "15/4"
+    },
+    "decan": {
+     "ruler": "Sun",
+     "relation": "friend",
+     "value": "5"
+    },
+    "ninth_part": {
+     "ruler": "Moon",
+     "relation": "friend",
+     "value": "5/2"
+    }
+   },
+   "exaltation_arc": "107",
+   "exaltation": "107/9",
+   "raw": "1913/36",
+   "vimshopaka": "1913/144"
+  },
+  {
+   "label": "state Mars.ninth_part.enemy",
+   "planet": "Mars",
+   "longitude": "14/3",
+   "longitude_input": "exact rational: the first such piece's midpoint",
+   "sign": "Aries",
+   "ninth_sign": "Taurus",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "own",
+     "value": "30"
+    },
+    "hadda": {
+     "ruler": "Jupiter",
+     "relation": "friend",
+     "value": "15/2"
+    },
+    "decan": {
+     "ruler": "Mars",
+     "relation": "own",
+     "value": "10"
+    },
+    "ninth_part": {
+     "ruler": "Venus",
+     "relation": "enemy",
+     "value": "5/4"
+    }
+   },
+   "exaltation_arc": "340/3",
+   "exaltation": "340/27",
+   "raw": "6625/108",
+   "vimshopaka": "6625/432"
+  },
+  {
+   "label": "state Mercury.domicile.own",
+   "planet": "Mercury",
+   "longitude": "185/3",
+   "longitude_input": "exact rational: the first such piece's midpoint",
+   "sign": "Gemini",
+   "ninth_sign": "Libra",
+   "components": {
+    "domicile": {
+     "ruler": "Mercury",
+     "relation": "own",
+     "value": "30"
+    },
+    "hadda": {
+     "ruler": "Mercury",
+     "relation": "own",
+     "value": "15"
+    },
+    "decan": {
+     "ruler": "Jupiter",
+     "relation": "enemy",
+     "value": "5/2"
+    },
+    "ninth_part": {
+     "ruler": "Venus",
+     "relation": "friend",
+     "value": "5/2"
+    }
+   },
+   "exaltation_arc": "230/3",
+   "exaltation": "230/27",
+   "raw": "1580/27",
+   "vimshopaka": "395/27"
+  },
+  {
+   "label": "state Mercury.domicile.friend",
+   "planet": "Mercury",
+   "longitude": "95/3",
+   "longitude_input": "exact rational: the first such piece's midpoint",
+   "sign": "Taurus",
+   "ninth_sign": "Capricorn",
+   "components": {
+    "domicile": {
+     "ruler": "Venus",
+     "relation": "friend",
+     "value": "15"
+    },
+    "hadda": {
+     "ruler": "Venus",
+     "relation": "friend",
+     "value": "15/2"
+    },
+    "decan": {
+     "ruler": "Mercury",
+     "relation": "own",
+     "value": "10"
+    },
+    "ninth_part": {
+     "ruler": "Saturn",
+     "relation": "friend",
+     "value": "5/2"
+    }
+   },
+   "exaltation_arc": "140/3",
+   "exaltation": "140/27",
+   "raw": "1085/27",
+   "vimshopaka": "1085/108"
+  },
+  {
+   "label": "state Mercury.domicile.enemy",
+   "planet": "Mercury",
+   "longitude": "5/3",
+   "longitude_input": "exact rational: the first such piece's midpoint",
+   "sign": "Aries",
+   "ninth_sign": "Aries",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "enemy",
+     "value": "15/2"
+    },
+    "hadda": {
+     "ruler": "Jupiter",
+     "relation": "enemy",
+     "value": "15/4"
+    },
+    "decan": {
+     "ruler": "Mars",
+     "relation": "enemy",
+     "value": "5/2"
+    },
+    "ninth_part": {
+     "ruler": "Mars",
+     "relation": "enemy",
+     "value": "5/4"
+    }
+   },
+   "exaltation_arc": "50/3",
+   "exaltation": "50/27",
+   "raw": "455/27",
+   "vimshopaka": "455/108"
+  },
+  {
+   "label": "state Mercury.hadda.own",
+   "planet": "Mercury",
+   "longitude": "38/3",
+   "longitude_input": "exact rational: the first such piece's midpoint",
+   "sign": "Aries",
+   "ninth_sign": "Cancer",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "enemy",
+     "value": "15/2"
+    },
+    "hadda": {
+     "ruler": "Mercury",
+     "relation": "own",
+     "value": "15"
+    },
+    "decan": {
+     "ruler": "Sun",
+     "relation": "enemy",
+     "value": "5/2"
+    },
+    "ninth_part": {
+     "ruler": "Moon",
+     "relation": "enemy",
+     "value": "5/4"
+    }
+   },
+   "exaltation_arc": "83/3",
+   "exaltation": "83/27",
+   "raw": "3167/108",
+   "vimshopaka": "3167/432"
+  },
+  {
+   "label": "state Mercury.hadda.friend",
+   "planet": "Mercury",
+   "longitude": "19/3",
+   "longitude_input": "exact rational: the first such piece's midpoint",
+   "sign": "Aries",
+   "ninth_sign": "Taurus",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "enemy",
+     "value": "15/2"
+    },
+    "hadda": {
+     "ruler": "Venus",
+     "relation": "friend",
+     "value": "15/2"
+    },
+    "decan": {
+     "ruler": "Mars",
+     "relation": "enemy",
+     "value": "5/2"
+    },
+    "ninth_part": {
+     "ruler": "Venus",
+     "relation": "friend",
+     "value": "5/2"
+    }
+   },
+   "exaltation_arc": "64/3",
+   "exaltation": "64/27",
+   "raw": "604/27",
+   "vimshopaka": "151/27"
+  },
+  {
+   "label": "state Mercury.hadda.enemy",
+   "planet": "Mercury",
+   "longitude": "5/3",
+   "longitude_input": "exact rational: the first such piece's midpoint",
+   "sign": "Aries",
+   "ninth_sign": "Aries",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "enemy",
+     "value": "15/2"
+    },
+    "hadda": {
+     "ruler": "Jupiter",
+     "relation": "enemy",
+     "value": "15/4"
+    },
+    "decan": {
+     "ruler": "Mars",
+     "relation": "enemy",
+     "value": "5/2"
+    },
+    "ninth_part": {
+     "ruler": "Mars",
+     "relation": "enemy",
+     "value": "5/4"
+    }
+   },
+   "exaltation_arc": "50/3",
+   "exaltation": "50/27",
+   "raw": "455/27",
+   "vimshopaka": "455/108"
+  },
+  {
+   "label": "state Mercury.decan.own",
+   "planet": "Mercury",
+   "longitude": "95/3",
+   "longitude_input": "exact rational: the first such piece's midpoint",
+   "sign": "Taurus",
+   "ninth_sign": "Capricorn",
+   "components": {
+    "domicile": {
+     "ruler": "Venus",
+     "relation": "friend",
+     "value": "15"
+    },
+    "hadda": {
+     "ruler": "Venus",
+     "relation": "friend",
+     "value": "15/2"
+    },
+    "decan": {
+     "ruler": "Mercury",
+     "relation": "own",
+     "value": "10"
+    },
+    "ninth_part": {
+     "ruler": "Saturn",
+     "relation": "friend",
+     "value": "5/2"
+    }
+   },
+   "exaltation_arc": "140/3",
+   "exaltation": "140/27",
+   "raw": "1085/27",
+   "vimshopaka": "1085/108"
+  },
+  {
+   "label": "state Mercury.decan.friend",
+   "planet": "Mercury",
+   "longitude": "65/3",
+   "longitude_input": "exact rational: the first such piece's midpoint",
+   "sign": "Aries",
+   "ninth_sign": "Libra",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "enemy",
+     "value": "15/2"
+    },
+    "hadda": {
+     "ruler": "Mars",
+     "relation": "enemy",
+     "value": "15/4"
+    },
+    "decan": {
+     "ruler": "Venus",
+     "relation": "friend",
+     "value": "5"
+    },
+    "ninth_part": {
+     "ruler": "Venus",
+     "relation": "friend",
+     "value": "5/2"
+    }
+   },
+   "exaltation_arc": "110/3",
+   "exaltation": "110/27",
+   "raw": "2465/108",
+   "vimshopaka": "2465/432"
+  },
+  {
+   "label": "state Mercury.decan.enemy",
+   "planet": "Mercury",
+   "longitude": "5/3",
+   "longitude_input": "exact rational: the first such piece's midpoint",
+   "sign": "Aries",
+   "ninth_sign": "Aries",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "enemy",
+     "value": "15/2"
+    },
+    "hadda": {
+     "ruler": "Jupiter",
+     "relation": "enemy",
+     "value": "15/4"
+    },
+    "decan": {
+     "ruler": "Mars",
+     "relation": "enemy",
+     "value": "5/2"
+    },
+    "ninth_part": {
+     "ruler": "Mars",
+     "relation": "enemy",
+     "value": "5/4"
+    }
+   },
+   "exaltation_arc": "50/3",
+   "exaltation": "50/27",
+   "raw": "455/27",
+   "vimshopaka": "455/108"
+  },
+  {
+   "label": "state Mercury.ninth_part.own",
+   "planet": "Mercury",
+   "longitude": "25/3",
+   "longitude_input": "exact rational: the first such piece's midpoint",
+   "sign": "Aries",
+   "ninth_sign": "Gemini",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "enemy",
+     "value": "15/2"
+    },
+    "hadda": {
+     "ruler": "Venus",
+     "relation": "friend",
+     "value": "15/2"
+    },
+    "decan": {
+     "ruler": "Mars",
+     "relation": "enemy",
+     "value": "5/2"
+    },
+    "ninth_part": {
+     "ruler": "Mercury",
+     "relation": "own",
+     "value": "5"
+    }
+   },
+   "exaltation_arc": "70/3",
+   "exaltation": "70/27",
+   "raw": "1355/54",
+   "vimshopaka": "1355/216"
+  },
+  {
+   "label": "state Mercury.ninth_part.friend",
+   "planet": "Mercury",
+   "longitude": "14/3",
+   "longitude_input": "exact rational: the first such piece's midpoint",
+   "sign": "Aries",
+   "ninth_sign": "Taurus",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "enemy",
+     "value": "15/2"
+    },
+    "hadda": {
+     "ruler": "Jupiter",
+     "relation": "enemy",
+     "value": "15/4"
+    },
+    "decan": {
+     "ruler": "Mars",
+     "relation": "enemy",
+     "value": "5/2"
+    },
+    "ninth_part": {
+     "ruler": "Venus",
+     "relation": "friend",
+     "value": "5/2"
+    }
+   },
+   "exaltation_arc": "59/3",
+   "exaltation": "59/27",
+   "raw": "1991/108",
+   "vimshopaka": "1991/432"
+  },
+  {
+   "label": "state Mercury.ninth_part.enemy",
+   "planet": "Mercury",
+   "longitude": "5/3",
+   "longitude_input": "exact rational: the first such piece's midpoint",
+   "sign": "Aries",
+   "ninth_sign": "Aries",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "enemy",
+     "value": "15/2"
+    },
+    "hadda": {
+     "ruler": "Jupiter",
+     "relation": "enemy",
+     "value": "15/4"
+    },
+    "decan": {
+     "ruler": "Mars",
+     "relation": "enemy",
+     "value": "5/2"
+    },
+    "ninth_part": {
+     "ruler": "Mars",
+     "relation": "enemy",
+     "value": "5/4"
+    }
+   },
+   "exaltation_arc": "50/3",
+   "exaltation": "50/27",
+   "raw": "455/27",
+   "vimshopaka": "455/108"
+  },
+  {
+   "label": "state Jupiter.domicile.own",
+   "planet": "Jupiter",
+   "longitude": "725/3",
+   "longitude_input": "exact rational: the first such piece's midpoint",
+   "sign": "Sagittarius",
+   "ninth_sign": "Aries",
+   "components": {
+    "domicile": {
+     "ruler": "Jupiter",
+     "relation": "own",
+     "value": "30"
+    },
+    "hadda": {
+     "ruler": "Jupiter",
+     "relation": "own",
+     "value": "15"
+    },
+    "decan": {
+     "ruler": "Mercury",
+     "relation": "enemy",
+     "value": "5/2"
+    },
+    "ninth_part": {
+     "ruler": "Mars",
+     "relation": "friend",
+     "value": "5/2"
+    }
+   },
+   "exaltation_arc": "100/3",
+   "exaltation": "100/27",
+   "raw": "1450/27",
+   "vimshopaka": "725/54"
+  },
+  {
+   "label": "state Jupiter.domicile.friend",
+   "planet": "Jupiter",
+   "longitude": "5/3",
+   "longitude_input": "exact rational: the first such piece's midpoint",
+   "sign": "Aries",
+   "ninth_sign": "Aries",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "friend",
+     "value": "15"
+    },
+    "hadda": {
+     "ruler": "Jupiter",
+     "relation": "own",
+     "value": "15"
+    },
+    "decan": {
+     "ruler": "Mars",
+     "relation": "friend",
+     "value": "5"
+    },
+    "ninth_part": {
+     "ruler": "Mars",
+     "relation": "friend",
+     "value": "5/2"
+    }
+   },
+   "exaltation_arc": "260/3",
+   "exaltation": "260/27",
+   "raw": "2545/54",
+   "vimshopaka": "2545/216"
+  },
+  {
+   "label": "state Jupiter.domicile.enemy",
+   "planet": "Jupiter",
+   "longitude": "95/3",
+   "longitude_input": "exact rational: the first such piece's midpoint",
+   "sign": "Taurus",
+   "ninth_sign": "Capricorn",
+   "components": {
+    "domicile": {
+     "ruler": "Venus",
+     "relation": "enemy",
+     "value": "15/2"
+    },
+    "hadda": {
+     "ruler": "Venus",
+     "relation": "enemy",
+     "value": "15/4"
+    },
+    "decan": {
+     "ruler": "Mercury",
+     "relation": "enemy",
+     "value": "5/2"
+    },
+    "ninth_part": {
+     "ruler": "Saturn",
+     "relation": "enemy",
+     "value": "5/4"
+    }
+   },
+   "exaltation_arc": "350/3",
+   "exaltation": "350/27",
+   "raw": "755/27",
+   "vimshopaka": "755/108"
+  },
+  {
+   "label": "state Jupiter.hadda.own",
+   "planet": "Jupiter",
+   "longitude": "5/3",
+   "longitude_input": "exact rational: the first such piece's midpoint",
+   "sign": "Aries",
+   "ninth_sign": "Aries",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "friend",
+     "value": "15"
+    },
+    "hadda": {
+     "ruler": "Jupiter",
+     "relation": "own",
+     "value": "15"
+    },
+    "decan": {
+     "ruler": "Mars",
+     "relation": "friend",
+     "value": "5"
+    },
+    "ninth_part": {
+     "ruler": "Mars",
+     "relation": "friend",
+     "value": "5/2"
+    }
+   },
+   "exaltation_arc": "260/3",
+   "exaltation": "260/27",
+   "raw": "2545/54",
+   "vimshopaka": "2545/216"
+  },
+  {
+   "label": "state Jupiter.hadda.friend",
+   "planet": "Jupiter",
+   "longitude": "65/3",
+   "longitude_input": "exact rational: the first such piece's midpoint",
+   "sign": "Aries",
+   "ninth_sign": "Libra",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "friend",
+     "value": "15"
+    },
+    "hadda": {
+     "ruler": "Mars",
+     "relation": "friend",
+     "value": "15/2"
+    },
+    "decan": {
+     "ruler": "Venus",
+     "relation": "enemy",
+     "value": "5/2"
+    },
+    "ninth_part": {
+     "ruler": "Venus",
+     "relation": "enemy",
+     "value": "5/4"
+    }
+   },
+   "exaltation_arc": "320/3",
+   "exaltation": "320/27",
+   "raw": "4115/108",
+   "vimshopaka": "4115/432"
+  },
+  {
+   "label": "state Jupiter.hadda.enemy",
+   "planet": "Jupiter",
+   "longitude": "19/3",
+   "longitude_input": "exact rational: the first such piece's midpoint",
+   "sign": "Aries",
+   "ninth_sign": "Taurus",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "friend",
+     "value": "15"
+    },
+    "hadda": {
+     "ruler": "Venus",
+     "relation": "enemy",
+     "value": "15/4"
+    },
+    "decan": {
+     "ruler": "Mars",
+     "relation": "friend",
+     "value": "5"
+    },
+    "ninth_part": {
+     "ruler": "Venus",
+     "relation": "enemy",
+     "value": "5/4"
+    }
+   },
+   "exaltation_arc": "274/3",
+   "exaltation": "274/27",
+   "raw": "949/27",
+   "vimshopaka": "949/108"
+  },
+  {
+   "label": "state Jupiter.decan.own",
+   "planet": "Jupiter",
+   "longitude": "185/3",
+   "longitude_input": "exact rational: the first such piece's midpoint",
+   "sign": "Gemini",
+   "ninth_sign": "Libra",
+   "components": {
+    "domicile": {
+     "ruler": "Mercury",
+     "relation": "enemy",
+     "value": "15/2"
+    },
+    "hadda": {
+     "ruler": "Mercury",
+     "relation": "enemy",
+     "value": "15/4"
+    },
+    "decan": {
+     "ruler": "Jupiter",
+     "relation": "own",
+     "value": "10"
+    },
+    "ninth_part": {
+     "ruler": "Venus",
+     "relation": "enemy",
+     "value": "5/4"
+    }
+   },
+   "exaltation_arc": "440/3",
+   "exaltation": "440/27",
+   "raw": "2095/54",
+   "vimshopaka": "2095/216"
+  },
+  {
+   "label": "state Jupiter.decan.friend",
+   "planet": "Jupiter",
+   "longitude": "5/3",
+   "longitude_input": "exact rational: the first such piece's midpoint",
+   "sign": "Aries",
+   "ninth_sign": "Aries",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "friend",
+     "value": "15"
+    },
+    "hadda": {
+     "ruler": "Jupiter",
+     "relation": "own",
+     "value": "15"
+    },
+    "decan": {
+     "ruler": "Mars",
+     "relation": "friend",
+     "value": "5"
+    },
+    "ninth_part": {
+     "ruler": "Mars",
+     "relation": "friend",
+     "value": "5/2"
+    }
+   },
+   "exaltation_arc": "260/3",
+   "exaltation": "260/27",
+   "raw": "2545/54",
+   "vimshopaka": "2545/216"
+  },
+  {
+   "label": "state Jupiter.decan.enemy",
+   "planet": "Jupiter",
+   "longitude": "65/3",
+   "longitude_input": "exact rational: the first such piece's midpoint",
+   "sign": "Aries",
+   "ninth_sign": "Libra",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "friend",
+     "value": "15"
+    },
+    "hadda": {
+     "ruler": "Mars",
+     "relation": "friend",
+     "value": "15/2"
+    },
+    "decan": {
+     "ruler": "Venus",
+     "relation": "enemy",
+     "value": "5/2"
+    },
+    "ninth_part": {
+     "ruler": "Venus",
+     "relation": "enemy",
+     "value": "5/4"
+    }
+   },
+   "exaltation_arc": "320/3",
+   "exaltation": "320/27",
+   "raw": "4115/108",
+   "vimshopaka": "4115/432"
+  },
+  {
+   "label": "state Jupiter.ninth_part.own",
+   "planet": "Jupiter",
+   "longitude": "85/3",
+   "longitude_input": "exact rational: the first such piece's midpoint",
+   "sign": "Aries",
+   "ninth_sign": "Sagittarius",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "friend",
+     "value": "15"
+    },
+    "hadda": {
+     "ruler": "Saturn",
+     "relation": "enemy",
+     "value": "15/4"
+    },
+    "decan": {
+     "ruler": "Venus",
+     "relation": "enemy",
+     "value": "5/2"
+    },
+    "ninth_part": {
+     "ruler": "Jupiter",
+     "relation": "own",
+     "value": "5"
+    }
+   },
+   "exaltation_arc": "340/3",
+   "exaltation": "340/27",
+   "raw": "4195/108",
+   "vimshopaka": "4195/432"
+  },
+  {
+   "label": "state Jupiter.ninth_part.friend",
+   "planet": "Jupiter",
+   "longitude": "5/3",
+   "longitude_input": "exact rational: the first such piece's midpoint",
+   "sign": "Aries",
+   "ninth_sign": "Aries",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "friend",
+     "value": "15"
+    },
+    "hadda": {
+     "ruler": "Jupiter",
+     "relation": "own",
+     "value": "15"
+    },
+    "decan": {
+     "ruler": "Mars",
+     "relation": "friend",
+     "value": "5"
+    },
+    "ninth_part": {
+     "ruler": "Mars",
+     "relation": "friend",
+     "value": "5/2"
+    }
+   },
+   "exaltation_arc": "260/3",
+   "exaltation": "260/27",
+   "raw": "2545/54",
+   "vimshopaka": "2545/216"
+  },
+  {
+   "label": "state Jupiter.ninth_part.enemy",
+   "planet": "Jupiter",
+   "longitude": "14/3",
+   "longitude_input": "exact rational: the first such piece's midpoint",
+   "sign": "Aries",
+   "ninth_sign": "Taurus",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "friend",
+     "value": "15"
+    },
+    "hadda": {
+     "ruler": "Jupiter",
+     "relation": "own",
+     "value": "15"
+    },
+    "decan": {
+     "ruler": "Mars",
+     "relation": "friend",
+     "value": "5"
+    },
+    "ninth_part": {
+     "ruler": "Venus",
+     "relation": "enemy",
+     "value": "5/4"
+    }
+   },
+   "exaltation_arc": "269/3",
+   "exaltation": "269/27",
+   "raw": "4991/108",
+   "vimshopaka": "4991/432"
+  },
+  {
+   "label": "state Venus.domicile.own",
+   "planet": "Venus",
+   "longitude": "95/3",
+   "longitude_input": "exact rational: the first such piece's midpoint",
+   "sign": "Taurus",
+   "ninth_sign": "Capricorn",
+   "components": {
+    "domicile": {
+     "ruler": "Venus",
+     "relation": "own",
+     "value": "30"
+    },
+    "hadda": {
+     "ruler": "Venus",
+     "relation": "own",
+     "value": "15"
+    },
+    "decan": {
+     "ruler": "Mercury",
+     "relation": "friend",
+     "value": "5"
+    },
+    "ninth_part": {
+     "ruler": "Saturn",
+     "relation": "friend",
+     "value": "5/2"
+    }
+   },
+   "exaltation_arc": "436/3",
+   "exaltation": "436/27",
+   "raw": "3707/54",
+   "vimshopaka": "3707/216"
+  },
+  {
+   "label": "state Venus.domicile.friend",
+   "planet": "Venus",
+   "longitude": "185/3",
+   "longitude_input": "exact rational: the first such piece's midpoint",
+   "sign": "Gemini",
+   "ninth_sign": "Libra",
+   "components": {
+    "domicile": {
+     "ruler": "Mercury",
+     "relation": "friend",
+     "value": "15"
+    },
+    "hadda": {
+     "ruler": "Mercury",
+     "relation": "friend",
+     "value": "15/2"
+    },
+    "decan": {
+     "ruler": "Jupiter",
+     "relation": "enemy",
+     "value": "5/2"
+    },
+    "ninth_part": {
+     "ruler": "Venus",
+     "relation": "own",
+     "value": "5"
+    }
+   },
+   "exaltation_arc": "346/3",
+   "exaltation": "346/27",
+   "raw": "1156/27",
+   "vimshopaka": "289/27"
+  },
+  {
+   "label": "state Venus.domicile.enemy",
+   "planet": "Venus",
+   "longitude": "5/3",
+   "longitude_input": "exact rational: the first such piece's midpoint",
+   "sign": "Aries",
+   "ninth_sign": "Aries",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "enemy",
+     "value": "15/2"
+    },
+    "hadda": {
+     "ruler": "Jupiter",
+     "relation": "enemy",
+     "value": "15/4"
+    },
+    "decan": {
+     "ruler": "Mars",
+     "relation": "enemy",
+     "value": "5/2"
+    },
+    "ninth_part": {
+     "ruler": "Mars",
+     "relation": "enemy",
+     "value": "5/4"
+    }
+   },
+   "exaltation_arc": "526/3",
+   "exaltation": "526/27",
+   "raw": "931/27",
+   "vimshopaka": "931/108"
+  },
+  {
+   "label": "state Venus.hadda.own",
+   "planet": "Venus",
+   "longitude": "19/3",
+   "longitude_input": "exact rational: the first such piece's midpoint",
+   "sign": "Aries",
+   "ninth_sign": "Taurus",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "enemy",
+     "value": "15/2"
+    },
+    "hadda": {
+     "ruler": "Venus",
+     "relation": "own",
+     "value": "15"
+    },
+    "decan": {
+     "ruler": "Mars",
+     "relation": "enemy",
+     "value": "5/2"
+    },
+    "ninth_part": {
+     "ruler": "Venus",
+     "relation": "own",
+     "value": "5"
+    }
+   },
+   "exaltation_arc": "512/3",
+   "exaltation": "512/27",
+   "raw": "1322/27",
+   "vimshopaka": "661/54"
+  },
+  {
+   "label": "state Venus.hadda.friend",
+   "planet": "Venus",
+   "longitude": "38/3",
+   "longitude_input": "exact rational: the first such piece's midpoint",
+   "sign": "Aries",
+   "ninth_sign": "Cancer",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "enemy",
+     "value": "15/2"
+    },
+    "hadda": {
+     "ruler": "Mercury",
+     "relation": "friend",
+     "value": "15/2"
+    },
+    "decan": {
+     "ruler": "Sun",
+     "relation": "enemy",
+     "value": "5/2"
+    },
+    "ninth_part": {
+     "ruler": "Moon",
+     "relation": "enemy",
+     "value": "5/4"
+    }
+   },
+   "exaltation_arc": "493/3",
+   "exaltation": "493/27",
+   "raw": "3997/108",
+   "vimshopaka": "3997/432"
+  },
+  {
+   "label": "state Venus.hadda.enemy",
+   "planet": "Venus",
+   "longitude": "5/3",
+   "longitude_input": "exact rational: the first such piece's midpoint",
+   "sign": "Aries",
+   "ninth_sign": "Aries",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "enemy",
+     "value": "15/2"
+    },
+    "hadda": {
+     "ruler": "Jupiter",
+     "relation": "enemy",
+     "value": "15/4"
+    },
+    "decan": {
+     "ruler": "Mars",
+     "relation": "enemy",
+     "value": "5/2"
+    },
+    "ninth_part": {
+     "ruler": "Mars",
+     "relation": "enemy",
+     "value": "5/4"
+    }
+   },
+   "exaltation_arc": "526/3",
+   "exaltation": "526/27",
+   "raw": "931/27",
+   "vimshopaka": "931/108"
+  },
+  {
+   "label": "state Venus.decan.own",
+   "planet": "Venus",
+   "longitude": "65/3",
+   "longitude_input": "exact rational: the first such piece's midpoint",
+   "sign": "Aries",
+   "ninth_sign": "Libra",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "enemy",
+     "value": "15/2"
+    },
+    "hadda": {
+     "ruler": "Mars",
+     "relation": "enemy",
+     "value": "15/4"
+    },
+    "decan": {
+     "ruler": "Venus",
+     "relation": "own",
+     "value": "10"
+    },
+    "ninth_part": {
+     "ruler": "Venus",
+     "relation": "own",
+     "value": "5"
+    }
+   },
+   "exaltation_arc": "466/3",
+   "exaltation": "466/27",
+   "raw": "4699/108",
+   "vimshopaka": "4699/432"
+  },
+  {
+   "label": "state Venus.decan.friend",
+   "planet": "Venus",
+   "longitude": "95/3",
+   "longitude_input": "exact rational: the first such piece's midpoint",
+   "sign": "Taurus",
+   "ninth_sign": "Capricorn",
+   "components": {
+    "domicile": {
+     "ruler": "Venus",
+     "relation": "own",
+     "value": "30"
+    },
+    "hadda": {
+     "ruler": "Venus",
+     "relation": "own",
+     "value": "15"
+    },
+    "decan": {
+     "ruler": "Mercury",
+     "relation": "friend",
+     "value": "5"
+    },
+    "ninth_part": {
+     "ruler": "Saturn",
+     "relation": "friend",
+     "value": "5/2"
+    }
+   },
+   "exaltation_arc": "436/3",
+   "exaltation": "436/27",
+   "raw": "3707/54",
+   "vimshopaka": "3707/216"
+  },
+  {
+   "label": "state Venus.decan.enemy",
+   "planet": "Venus",
+   "longitude": "5/3",
+   "longitude_input": "exact rational: the first such piece's midpoint",
+   "sign": "Aries",
+   "ninth_sign": "Aries",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "enemy",
+     "value": "15/2"
+    },
+    "hadda": {
+     "ruler": "Jupiter",
+     "relation": "enemy",
+     "value": "15/4"
+    },
+    "decan": {
+     "ruler": "Mars",
+     "relation": "enemy",
+     "value": "5/2"
+    },
+    "ninth_part": {
+     "ruler": "Mars",
+     "relation": "enemy",
+     "value": "5/4"
+    }
+   },
+   "exaltation_arc": "526/3",
+   "exaltation": "526/27",
+   "raw": "931/27",
+   "vimshopaka": "931/108"
+  },
+  {
+   "label": "state Venus.ninth_part.own",
+   "planet": "Venus",
+   "longitude": "14/3",
+   "longitude_input": "exact rational: the first such piece's midpoint",
+   "sign": "Aries",
+   "ninth_sign": "Taurus",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "enemy",
+     "value": "15/2"
+    },
+    "hadda": {
+     "ruler": "Jupiter",
+     "relation": "enemy",
+     "value": "15/4"
+    },
+    "decan": {
+     "ruler": "Mars",
+     "relation": "enemy",
+     "value": "5/2"
+    },
+    "ninth_part": {
+     "ruler": "Venus",
+     "relation": "own",
+     "value": "5"
+    }
+   },
+   "exaltation_arc": "517/3",
+   "exaltation": "517/27",
+   "raw": "4093/108",
+   "vimshopaka": "4093/432"
+  },
+  {
+   "label": "state Venus.ninth_part.friend",
+   "planet": "Venus",
+   "longitude": "25/3",
+   "longitude_input": "exact rational: the first such piece's midpoint",
+   "sign": "Aries",
+   "ninth_sign": "Gemini",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "enemy",
+     "value": "15/2"
+    },
+    "hadda": {
+     "ruler": "Venus",
+     "relation": "own",
+     "value": "15"
+    },
+    "decan": {
+     "ruler": "Mars",
+     "relation": "enemy",
+     "value": "5/2"
+    },
+    "ninth_part": {
+     "ruler": "Mercury",
+     "relation": "friend",
+     "value": "5/2"
+    }
+   },
+   "exaltation_arc": "506/3",
+   "exaltation": "506/27",
+   "raw": "2497/54",
+   "vimshopaka": "2497/216"
+  },
+  {
+   "label": "state Venus.ninth_part.enemy",
+   "planet": "Venus",
+   "longitude": "5/3",
+   "longitude_input": "exact rational: the first such piece's midpoint",
+   "sign": "Aries",
+   "ninth_sign": "Aries",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "enemy",
+     "value": "15/2"
+    },
+    "hadda": {
+     "ruler": "Jupiter",
+     "relation": "enemy",
+     "value": "15/4"
+    },
+    "decan": {
+     "ruler": "Mars",
+     "relation": "enemy",
+     "value": "5/2"
+    },
+    "ninth_part": {
+     "ruler": "Mars",
+     "relation": "enemy",
+     "value": "5/4"
+    }
+   },
+   "exaltation_arc": "526/3",
+   "exaltation": "526/27",
+   "raw": "931/27",
+   "vimshopaka": "931/108"
+  },
+  {
+   "label": "state Saturn.domicile.own",
+   "planet": "Saturn",
+   "longitude": "815/3",
+   "longitude_input": "exact rational: the first such piece's midpoint",
+   "sign": "Capricorn",
+   "ninth_sign": "Capricorn",
+   "components": {
+    "domicile": {
+     "ruler": "Saturn",
+     "relation": "own",
+     "value": "30"
+    },
+    "hadda": {
+     "ruler": "Mercury",
+     "relation": "friend",
+     "value": "15/2"
+    },
+    "decan": {
+     "ruler": "Jupiter",
+     "relation": "enemy",
+     "value": "5/2"
+    },
+    "ninth_part": {
+     "ruler": "Saturn",
+     "relation": "own",
+     "value": "5"
+    }
+   },
+   "exaltation_arc": "325/3",
+   "exaltation": "325/27",
+   "raw": "1540/27",
+   "vimshopaka": "385/27"
+  },
+  {
+   "label": "state Saturn.domicile.friend",
+   "planet": "Saturn",
+   "longitude": "95/3",
+   "longitude_input": "exact rational: the first such piece's midpoint",
+   "sign": "Taurus",
+   "ninth_sign": "Capricorn",
+   "components": {
+    "domicile": {
+     "ruler": "Venus",
+     "relation": "friend",
+     "value": "15"
+    },
+    "hadda": {
+     "ruler": "Venus",
+     "relation": "friend",
+     "value": "15/2"
+    },
+    "decan": {
+     "ruler": "Mercury",
+     "relation": "friend",
+     "value": "5"
+    },
+    "ninth_part": {
+     "ruler": "Saturn",
+     "relation": "own",
+     "value": "5"
+    }
+   },
+   "exaltation_arc": "35/3",
+   "exaltation": "35/27",
+   "raw": "1825/54",
+   "vimshopaka": "1825/216"
+  },
+  {
+   "label": "state Saturn.domicile.enemy",
+   "planet": "Saturn",
+   "longitude": "5/3",
+   "longitude_input": "exact rational: the first such piece's midpoint",
+   "sign": "Aries",
+   "ninth_sign": "Aries",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "enemy",
+     "value": "15/2"
+    },
+    "hadda": {
+     "ruler": "Jupiter",
+     "relation": "enemy",
+     "value": "15/4"
+    },
+    "decan": {
+     "ruler": "Mars",
+     "relation": "enemy",
+     "value": "5/2"
+    },
+    "ninth_part": {
+     "ruler": "Mars",
+     "relation": "enemy",
+     "value": "5/4"
+    }
+   },
+   "exaltation_arc": "55/3",
+   "exaltation": "55/27",
+   "raw": "460/27",
+   "vimshopaka": "115/27"
+  },
+  {
+   "label": "state Saturn.hadda.own",
+   "planet": "Saturn",
+   "longitude": "155/6",
+   "longitude_input": "exact rational: the first such piece's midpoint",
+   "sign": "Aries",
+   "ninth_sign": "Scorpio",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "enemy",
+     "value": "15/2"
+    },
+    "hadda": {
+     "ruler": "Saturn",
+     "relation": "own",
+     "value": "15"
+    },
+    "decan": {
+     "ruler": "Venus",
+     "relation": "friend",
+     "value": "5"
+    },
+    "ninth_part": {
+     "ruler": "Mars",
+     "relation": "enemy",
+     "value": "5/4"
+    }
+   },
+   "exaltation_arc": "35/6",
+   "exaltation": "35/54",
+   "raw": "3175/108",
+   "vimshopaka": "3175/432"
+  },
+  {
+   "label": "state Saturn.hadda.friend",
+   "planet": "Saturn",
+   "longitude": "19/3",
+   "longitude_input": "exact rational: the first such piece's midpoint",
+   "sign": "Aries",
+   "ninth_sign": "Taurus",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "enemy",
+     "value": "15/2"
+    },
+    "hadda": {
+     "ruler": "Venus",
+     "relation": "friend",
+     "value": "15/2"
+    },
+    "decan": {
+     "ruler": "Mars",
+     "relation": "enemy",
+     "value": "5/2"
+    },
+    "ninth_part": {
+     "ruler": "Venus",
+     "relation": "friend",
+     "value": "5/2"
+    }
+   },
+   "exaltation_arc": "41/3",
+   "exaltation": "41/27",
+   "raw": "581/27",
+   "vimshopaka": "581/108"
+  },
+  {
+   "label": "state Saturn.hadda.enemy",
+   "planet": "Saturn",
+   "longitude": "5/3",
+   "longitude_input": "exact rational: the first such piece's midpoint",
+   "sign": "Aries",
+   "ninth_sign": "Aries",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "enemy",
+     "value": "15/2"
+    },
+    "hadda": {
+     "ruler": "Jupiter",
+     "relation": "enemy",
+     "value": "15/4"
+    },
+    "decan": {
+     "ruler": "Mars",
+     "relation": "enemy",
+     "value": "5/2"
+    },
+    "ninth_part": {
+     "ruler": "Mars",
+     "relation": "enemy",
+     "value": "5/4"
+    }
+   },
+   "exaltation_arc": "55/3",
+   "exaltation": "55/27",
+   "raw": "460/27",
+   "vimshopaka": "115/27"
+  },
+  {
+   "label": "state Saturn.decan.own",
+   "planet": "Saturn",
+   "longitude": "51",
+   "longitude_input": "exact rational: the first such piece's midpoint",
+   "sign": "Taurus",
+   "ninth_sign": "Cancer",
+   "components": {
+    "domicile": {
+     "ruler": "Venus",
+     "relation": "friend",
+     "value": "15"
+    },
+    "hadda": {
+     "ruler": "Jupiter",
+     "relation": "enemy",
+     "value": "15/4"
+    },
+    "decan": {
+     "ruler": "Saturn",
+     "relation": "own",
+     "value": "10"
+    },
+    "ninth_part": {
+     "ruler": "Moon",
+     "relation": "enemy",
+     "value": "5/4"
+    }
+   },
+   "exaltation_arc": "31",
+   "exaltation": "31/9",
+   "raw": "301/9",
+   "vimshopaka": "301/36"
+  },
+  {
+   "label": "state Saturn.decan.friend",
+   "planet": "Saturn",
+   "longitude": "65/3",
+   "longitude_input": "exact rational: the first such piece's midpoint",
+   "sign": "Aries",
+   "ninth_sign": "Libra",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "enemy",
+     "value": "15/2"
+    },
+    "hadda": {
+     "ruler": "Mars",
+     "relation": "enemy",
+     "value": "15/4"
+    },
+    "decan": {
+     "ruler": "Venus",
+     "relation": "friend",
+     "value": "5"
+    },
+    "ninth_part": {
+     "ruler": "Venus",
+     "relation": "friend",
+     "value": "5/2"
+    }
+   },
+   "exaltation_arc": "5/3",
+   "exaltation": "5/27",
+   "raw": "2045/108",
+   "vimshopaka": "2045/432"
+  },
+  {
+   "label": "state Saturn.decan.enemy",
+   "planet": "Saturn",
+   "longitude": "5/3",
+   "longitude_input": "exact rational: the first such piece's midpoint",
+   "sign": "Aries",
+   "ninth_sign": "Aries",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "enemy",
+     "value": "15/2"
+    },
+    "hadda": {
+     "ruler": "Jupiter",
+     "relation": "enemy",
+     "value": "15/4"
+    },
+    "decan": {
+     "ruler": "Mars",
+     "relation": "enemy",
+     "value": "5/2"
+    },
+    "ninth_part": {
+     "ruler": "Mars",
+     "relation": "enemy",
+     "value": "5/4"
+    }
+   },
+   "exaltation_arc": "55/3",
+   "exaltation": "55/27",
+   "raw": "460/27",
+   "vimshopaka": "115/27"
+  },
+  {
+   "label": "state Saturn.ninth_part.own",
+   "planet": "Saturn",
+   "longitude": "95/3",
+   "longitude_input": "exact rational: the first such piece's midpoint",
+   "sign": "Taurus",
+   "ninth_sign": "Capricorn",
+   "components": {
+    "domicile": {
+     "ruler": "Venus",
+     "relation": "friend",
+     "value": "15"
+    },
+    "hadda": {
+     "ruler": "Venus",
+     "relation": "friend",
+     "value": "15/2"
+    },
+    "decan": {
+     "ruler": "Mercury",
+     "relation": "friend",
+     "value": "5"
+    },
+    "ninth_part": {
+     "ruler": "Saturn",
+     "relation": "own",
+     "value": "5"
+    }
+   },
+   "exaltation_arc": "35/3",
+   "exaltation": "35/27",
+   "raw": "1825/54",
+   "vimshopaka": "1825/216"
+  },
+  {
+   "label": "state Saturn.ninth_part.friend",
+   "planet": "Saturn",
+   "longitude": "14/3",
+   "longitude_input": "exact rational: the first such piece's midpoint",
+   "sign": "Aries",
+   "ninth_sign": "Taurus",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "enemy",
+     "value": "15/2"
+    },
+    "hadda": {
+     "ruler": "Jupiter",
+     "relation": "enemy",
+     "value": "15/4"
+    },
+    "decan": {
+     "ruler": "Mars",
+     "relation": "enemy",
+     "value": "5/2"
+    },
+    "ninth_part": {
+     "ruler": "Venus",
+     "relation": "friend",
+     "value": "5/2"
+    }
+   },
+   "exaltation_arc": "46/3",
+   "exaltation": "46/27",
+   "raw": "1939/108",
+   "vimshopaka": "1939/432"
+  },
+  {
+   "label": "state Saturn.ninth_part.enemy",
+   "planet": "Saturn",
+   "longitude": "5/3",
+   "longitude_input": "exact rational: the first such piece's midpoint",
+   "sign": "Aries",
+   "ninth_sign": "Aries",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "enemy",
+     "value": "15/2"
+    },
+    "hadda": {
+     "ruler": "Jupiter",
+     "relation": "enemy",
+     "value": "15/4"
+    },
+    "decan": {
+     "ruler": "Mars",
+     "relation": "enemy",
+     "value": "5/2"
+    },
+    "ninth_part": {
+     "ruler": "Mars",
+     "relation": "enemy",
+     "value": "5/4"
+    }
+   },
+   "exaltation_arc": "55/3",
+   "exaltation": "55/27",
+   "raw": "460/27",
+   "vimshopaka": "115/27"
+  },
+  {
+   "label": "exaltation Sun at its exaltation degree (arc 180)",
+   "planet": "Sun",
+   "longitude": "10",
+   "longitude_input": "exact",
+   "sign": "Aries",
+   "ninth_sign": "Cancer",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "friend",
+     "value": "15"
+    },
+    "hadda": {
+     "ruler": "Venus",
+     "relation": "enemy",
+     "value": "15/4"
+    },
+    "decan": {
+     "ruler": "Sun",
+     "relation": "own",
+     "value": "10"
+    },
+    "ninth_part": {
+     "ruler": "Moon",
+     "relation": "friend",
+     "value": "5/2"
+    }
+   },
+   "exaltation_arc": "180",
+   "exaltation": "20",
+   "raw": "205/4",
+   "vimshopaka": "205/16"
+  },
+  {
+   "label": "exaltation Sun at its fall (arc 0)",
+   "planet": "Sun",
+   "longitude": "190",
+   "longitude_input": "exact",
+   "sign": "Libra",
+   "ninth_sign": "Capricorn",
+   "components": {
+    "domicile": {
+     "ruler": "Venus",
+     "relation": "enemy",
+     "value": "15/2"
+    },
+    "hadda": {
+     "ruler": "Mercury",
+     "relation": "enemy",
+     "value": "15/4"
+    },
+    "decan": {
+     "ruler": "Saturn",
+     "relation": "enemy",
+     "value": "5/2"
+    },
+    "ninth_part": {
+     "ruler": "Saturn",
+     "relation": "enemy",
+     "value": "5/4"
+    }
+   },
+   "exaltation_arc": "0",
+   "exaltation": "0",
+   "raw": "15",
+   "vimshopaka": "15/4"
+  },
+  {
+   "label": "exaltation Sun one ULP below its exaltation degree",
+   "planet": "Sun",
+   "longitude": "5629499534213119/562949953421312",
+   "longitude_input": "float 0x1.3ffffffffffffp+3",
+   "sign": "Aries",
+   "ninth_sign": "Gemini",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "friend",
+     "value": "15"
+    },
+    "hadda": {
+     "ruler": "Venus",
+     "relation": "enemy",
+     "value": "15/4"
+    },
+    "decan": {
+     "ruler": "Mars",
+     "relation": "friend",
+     "value": "5"
+    },
+    "ninth_part": {
+     "ruler": "Mercury",
+     "relation": "enemy",
+     "value": "5/4"
+    }
+   },
+   "exaltation_arc": "101330991615836159/562949953421312",
+   "exaltation": "101330991615836159/5066549580791808",
+   "raw": "227994731135631359/5066549580791808",
+   "vimshopaka": "227994731135631359/20266198323167232"
+  },
+  {
+   "label": "exaltation Sun one ULP above its exaltation degree",
+   "planet": "Sun",
+   "longitude": "5629499534213121/562949953421312",
+   "longitude_input": "float 0x1.4000000000001p+3",
+   "sign": "Aries",
+   "ninth_sign": "Cancer",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "friend",
+     "value": "15"
+    },
+    "hadda": {
+     "ruler": "Venus",
+     "relation": "enemy",
+     "value": "15/4"
+    },
+    "decan": {
+     "ruler": "Sun",
+     "relation": "own",
+     "value": "10"
+    },
+    "ninth_part": {
+     "ruler": "Moon",
+     "relation": "friend",
+     "value": "5/2"
+    }
+   },
+   "exaltation_arc": "101330991615836159/562949953421312",
+   "exaltation": "101330991615836159/5066549580791808",
+   "raw": "259660666015580159/5066549580791808",
+   "vimshopaka": "259660666015580159/20266198323167232"
+  },
+  {
+   "label": "exaltation Moon at its exaltation degree (arc 180)",
+   "planet": "Moon",
+   "longitude": "33",
+   "longitude_input": "exact",
+   "sign": "Taurus",
+   "ninth_sign": "Capricorn",
+   "components": {
+    "domicile": {
+     "ruler": "Venus",
+     "relation": "enemy",
+     "value": "15/2"
+    },
+    "hadda": {
+     "ruler": "Venus",
+     "relation": "enemy",
+     "value": "15/4"
+    },
+    "decan": {
+     "ruler": "Mercury",
+     "relation": "enemy",
+     "value": "5/2"
+    },
+    "ninth_part": {
+     "ruler": "Saturn",
+     "relation": "enemy",
+     "value": "5/4"
+    }
+   },
+   "exaltation_arc": "180",
+   "exaltation": "20",
+   "raw": "35",
+   "vimshopaka": "35/4"
+  },
+  {
+   "label": "exaltation Moon at its fall (arc 0)",
+   "planet": "Moon",
+   "longitude": "213",
+   "longitude_input": "exact",
+   "sign": "Scorpio",
+   "ninth_sign": "Cancer",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "friend",
+     "value": "15"
+    },
+    "hadda": {
+     "ruler": "Mars",
+     "relation": "friend",
+     "value": "15/2"
+    },
+    "decan": {
+     "ruler": "Mars",
+     "relation": "friend",
+     "value": "5"
+    },
+    "ninth_part": {
+     "ruler": "Moon",
+     "relation": "own",
+     "value": "5"
+    }
+   },
+   "exaltation_arc": "0",
+   "exaltation": "0",
+   "raw": "65/2",
+   "vimshopaka": "65/8"
+  },
+  {
+   "label": "exaltation Moon one ULP below its exaltation degree",
+   "planet": "Moon",
+   "longitude": "4644337115725823/140737488355328",
+   "longitude_input": "float 0x1.07fffffffffffp+5",
+   "sign": "Taurus",
+   "ninth_sign": "Capricorn",
+   "components": {
+    "domicile": {
+     "ruler": "Venus",
+     "relation": "enemy",
+     "value": "15/2"
+    },
+    "hadda": {
+     "ruler": "Venus",
+     "relation": "enemy",
+     "value": "15/4"
+    },
+    "decan": {
+     "ruler": "Mercury",
+     "relation": "enemy",
+     "value": "5/2"
+    },
+    "ninth_part": {
+     "ruler": "Saturn",
+     "relation": "enemy",
+     "value": "5/4"
+    }
+   },
+   "exaltation_arc": "25332747903959039/140737488355328",
+   "exaltation": "25332747903959039/1266637395197952",
+   "raw": "44332308831928319/1266637395197952",
+   "vimshopaka": "44332308831928319/5066549580791808"
+  },
+  {
+   "label": "exaltation Moon one ULP above its exaltation degree",
+   "planet": "Moon",
+   "longitude": "4644337115725825/140737488355328",
+   "longitude_input": "float 0x1.0800000000001p+5",
+   "sign": "Taurus",
+   "ninth_sign": "Capricorn",
+   "components": {
+    "domicile": {
+     "ruler": "Venus",
+     "relation": "enemy",
+     "value": "15/2"
+    },
+    "hadda": {
+     "ruler": "Venus",
+     "relation": "enemy",
+     "value": "15/4"
+    },
+    "decan": {
+     "ruler": "Mercury",
+     "relation": "enemy",
+     "value": "5/2"
+    },
+    "ninth_part": {
+     "ruler": "Saturn",
+     "relation": "enemy",
+     "value": "5/4"
+    }
+   },
+   "exaltation_arc": "25332747903959039/140737488355328",
+   "exaltation": "25332747903959039/1266637395197952",
+   "raw": "44332308831928319/1266637395197952",
+   "vimshopaka": "44332308831928319/5066549580791808"
+  },
+  {
+   "label": "exaltation Mars at its exaltation degree (arc 180)",
+   "planet": "Mars",
+   "longitude": "298",
+   "longitude_input": "exact",
+   "sign": "Capricorn",
+   "ninth_sign": "Virgo",
+   "components": {
+    "domicile": {
+     "ruler": "Saturn",
+     "relation": "enemy",
+     "value": "15/2"
+    },
+    "hadda": {
+     "ruler": "Mars",
+     "relation": "own",
+     "value": "15"
+    },
+    "decan": {
+     "ruler": "Sun",
+     "relation": "friend",
+     "value": "5"
+    },
+    "ninth_part": {
+     "ruler": "Mercury",
+     "relation": "enemy",
+     "value": "5/4"
+    }
+   },
+   "exaltation_arc": "180",
+   "exaltation": "20",
+   "raw": "195/4",
+   "vimshopaka": "195/16"
+  },
+  {
+   "label": "exaltation Mars at its fall (arc 0)",
+   "planet": "Mars",
+   "longitude": "118",
+   "longitude_input": "exact",
+   "sign": "Cancer",
+   "ninth_sign": "Pisces",
+   "components": {
+    "domicile": {
+     "ruler": "Moon",
+     "relation": "friend",
+     "value": "15"
+    },
+    "hadda": {
+     "ruler": "Saturn",
+     "relation": "enemy",
+     "value": "15/4"
+    },
+    "decan": {
+     "ruler": "Moon",
+     "relation": "friend",
+     "value": "5"
+    },
+    "ninth_part": {
+     "ruler": "Jupiter",
+     "relation": "friend",
+     "value": "5/2"
+    }
+   },
+   "exaltation_arc": "0",
+   "exaltation": "0",
+   "raw": "105/4",
+   "vimshopaka": "105/16"
+  },
+  {
+   "label": "exaltation Mars one ULP below its exaltation degree",
+   "planet": "Mars",
+   "longitude": "5242471441235967/17592186044416",
+   "longitude_input": "float 0x1.29fffffffffffp+8",
+   "sign": "Capricorn",
+   "ninth_sign": "Virgo",
+   "components": {
+    "domicile": {
+     "ruler": "Saturn",
+     "relation": "enemy",
+     "value": "15/2"
+    },
+    "hadda": {
+     "ruler": "Mars",
+     "relation": "own",
+     "value": "15"
+    },
+    "decan": {
+     "ruler": "Sun",
+     "relation": "friend",
+     "value": "5"
+    },
+    "ninth_part": {
+     "ruler": "Mercury",
+     "relation": "enemy",
+     "value": "5/4"
+    }
+   },
+   "exaltation_arc": "3166593487994879/17592186044416",
+   "exaltation": "3166593487994879/158329674399744",
+   "raw": "7718571626987519/158329674399744",
+   "vimshopaka": "7718571626987519/633318697598976"
+  },
+  {
+   "label": "exaltation Mars one ULP above its exaltation degree",
+   "planet": "Mars",
+   "longitude": "5242471441235969/17592186044416",
+   "longitude_input": "float 0x1.2a00000000001p+8",
+   "sign": "Capricorn",
+   "ninth_sign": "Virgo",
+   "components": {
+    "domicile": {
+     "ruler": "Saturn",
+     "relation": "enemy",
+     "value": "15/2"
+    },
+    "hadda": {
+     "ruler": "Mars",
+     "relation": "own",
+     "value": "15"
+    },
+    "decan": {
+     "ruler": "Sun",
+     "relation": "friend",
+     "value": "5"
+    },
+    "ninth_part": {
+     "ruler": "Mercury",
+     "relation": "enemy",
+     "value": "5/4"
+    }
+   },
+   "exaltation_arc": "3166593487994879/17592186044416",
+   "exaltation": "3166593487994879/158329674399744",
+   "raw": "7718571626987519/158329674399744",
+   "vimshopaka": "7718571626987519/633318697598976"
+  },
+  {
+   "label": "exaltation Mercury at its exaltation degree (arc 180)",
+   "planet": "Mercury",
+   "longitude": "165",
+   "longitude_input": "exact",
+   "sign": "Virgo",
+   "ninth_sign": "Taurus",
+   "components": {
+    "domicile": {
+     "ruler": "Mercury",
+     "relation": "own",
+     "value": "30"
+    },
+    "hadda": {
+     "ruler": "Venus",
+     "relation": "friend",
+     "value": "15/2"
+    },
+    "decan": {
+     "ruler": "Venus",
+     "relation": "friend",
+     "value": "5"
+    },
+    "ninth_part": {
+     "ruler": "Venus",
+     "relation": "friend",
+     "value": "5/2"
+    }
+   },
+   "exaltation_arc": "180",
+   "exaltation": "20",
+   "raw": "65",
+   "vimshopaka": "65/4"
+  },
+  {
+   "label": "exaltation Mercury at its fall (arc 0)",
+   "planet": "Mercury",
+   "longitude": "345",
+   "longitude_input": "exact",
+   "sign": "Pisces",
+   "ninth_sign": "Scorpio",
+   "components": {
+    "domicile": {
+     "ruler": "Jupiter",
+     "relation": "enemy",
+     "value": "15/2"
+    },
+    "hadda": {
+     "ruler": "Jupiter",
+     "relation": "enemy",
+     "value": "15/4"
+    },
+    "decan": {
+     "ruler": "Jupiter",
+     "relation": "enemy",
+     "value": "5/2"
+    },
+    "ninth_part": {
+     "ruler": "Mars",
+     "relation": "enemy",
+     "value": "5/4"
+    }
+   },
+   "exaltation_arc": "0",
+   "exaltation": "0",
+   "raw": "15",
+   "vimshopaka": "15/4"
+  },
+  {
+   "label": "exaltation Mercury one ULP below its exaltation degree",
+   "planet": "Mercury",
+   "longitude": "5805421394657279/35184372088832",
+   "longitude_input": "float 0x1.49fffffffffffp+7",
+   "sign": "Virgo",
+   "ninth_sign": "Taurus",
+   "components": {
+    "domicile": {
+     "ruler": "Mercury",
+     "relation": "own",
+     "value": "30"
+    },
+    "hadda": {
+     "ruler": "Venus",
+     "relation": "friend",
+     "value": "15/2"
+    },
+    "decan": {
+     "ruler": "Venus",
+     "relation": "friend",
+     "value": "5"
+    },
+    "ninth_part": {
+     "ruler": "Venus",
+     "relation": "friend",
+     "value": "5/2"
+    }
+   },
+   "exaltation_arc": "6333186975989759/35184372088832",
+   "exaltation": "6333186975989759/316659348799488",
+   "raw": "20582857671966719/316659348799488",
+   "vimshopaka": "20582857671966719/1266637395197952"
+  },
+  {
+   "label": "exaltation Mercury one ULP above its exaltation degree",
+   "planet": "Mercury",
+   "longitude": "5805421394657281/35184372088832",
+   "longitude_input": "float 0x1.4a00000000001p+7",
+   "sign": "Virgo",
+   "ninth_sign": "Taurus",
+   "components": {
+    "domicile": {
+     "ruler": "Mercury",
+     "relation": "own",
+     "value": "30"
+    },
+    "hadda": {
+     "ruler": "Venus",
+     "relation": "friend",
+     "value": "15/2"
+    },
+    "decan": {
+     "ruler": "Venus",
+     "relation": "friend",
+     "value": "5"
+    },
+    "ninth_part": {
+     "ruler": "Venus",
+     "relation": "friend",
+     "value": "5/2"
+    }
+   },
+   "exaltation_arc": "6333186975989759/35184372088832",
+   "exaltation": "6333186975989759/316659348799488",
+   "raw": "20582857671966719/316659348799488",
+   "vimshopaka": "20582857671966719/1266637395197952"
+  },
+  {
+   "label": "exaltation Jupiter at its exaltation degree (arc 180)",
+   "planet": "Jupiter",
+   "longitude": "95",
+   "longitude_input": "exact",
+   "sign": "Cancer",
+   "ninth_sign": "Leo",
+   "components": {
+    "domicile": {
+     "ruler": "Moon",
+     "relation": "friend",
+     "value": "15"
+    },
+    "hadda": {
+     "ruler": "Mars",
+     "relation": "friend",
+     "value": "15/2"
+    },
+    "decan": {
+     "ruler": "Venus",
+     "relation": "enemy",
+     "value": "5/2"
+    },
+    "ninth_part": {
+     "ruler": "Sun",
+     "relation": "friend",
+     "value": "5/2"
+    }
+   },
+   "exaltation_arc": "180",
+   "exaltation": "20",
+   "raw": "95/2",
+   "vimshopaka": "95/8"
+  },
+  {
+   "label": "exaltation Jupiter at its fall (arc 0)",
+   "planet": "Jupiter",
+   "longitude": "275",
+   "longitude_input": "exact",
+   "sign": "Capricorn",
+   "ninth_sign": "Aquarius",
+   "components": {
+    "domicile": {
+     "ruler": "Saturn",
+     "relation": "enemy",
+     "value": "15/2"
+    },
+    "hadda": {
+     "ruler": "Mercury",
+     "relation": "enemy",
+     "value": "15/4"
+    },
+    "decan": {
+     "ruler": "Jupiter",
+     "relation": "own",
+     "value": "10"
+    },
+    "ninth_part": {
+     "ruler": "Saturn",
+     "relation": "enemy",
+     "value": "5/4"
+    }
+   },
+   "exaltation_arc": "0",
+   "exaltation": "0",
+   "raw": "45/2",
+   "vimshopaka": "45/8"
+  },
+  {
+   "label": "exaltation Jupiter one ULP below its exaltation degree",
+   "planet": "Jupiter",
+   "longitude": "6685030696878079/70368744177664",
+   "longitude_input": "float 0x1.7bfffffffffffp+6",
+   "sign": "Cancer",
+   "ninth_sign": "Leo",
+   "components": {
+    "domicile": {
+     "ruler": "Moon",
+     "relation": "friend",
+     "value": "15"
+    },
+    "hadda": {
+     "ruler": "Mars",
+     "relation": "friend",
+     "value": "15/2"
+    },
+    "decan": {
+     "ruler": "Venus",
+     "relation": "enemy",
+     "value": "5/2"
+    },
+    "ninth_part": {
+     "ruler": "Sun",
+     "relation": "friend",
+     "value": "5/2"
+    }
+   },
+   "exaltation_arc": "12666373951979519/70368744177664",
+   "exaltation": "12666373951979519/633318697598976",
+   "raw": "30082638135951359/633318697598976",
+   "vimshopaka": "30082638135951359/2533274790395904"
+  },
+  {
+   "label": "exaltation Jupiter one ULP above its exaltation degree",
+   "planet": "Jupiter",
+   "longitude": "6685030696878081/70368744177664",
+   "longitude_input": "float 0x1.7c00000000001p+6",
+   "sign": "Cancer",
+   "ninth_sign": "Leo",
+   "components": {
+    "domicile": {
+     "ruler": "Moon",
+     "relation": "friend",
+     "value": "15"
+    },
+    "hadda": {
+     "ruler": "Mars",
+     "relation": "friend",
+     "value": "15/2"
+    },
+    "decan": {
+     "ruler": "Venus",
+     "relation": "enemy",
+     "value": "5/2"
+    },
+    "ninth_part": {
+     "ruler": "Sun",
+     "relation": "friend",
+     "value": "5/2"
+    }
+   },
+   "exaltation_arc": "12666373951979519/70368744177664",
+   "exaltation": "12666373951979519/633318697598976",
+   "raw": "30082638135951359/633318697598976",
+   "vimshopaka": "30082638135951359/2533274790395904"
+  },
+  {
+   "label": "exaltation Venus at its exaltation degree (arc 180)",
+   "planet": "Venus",
+   "longitude": "357",
+   "longitude_input": "exact",
+   "sign": "Pisces",
+   "ninth_sign": "Pisces",
+   "components": {
+    "domicile": {
+     "ruler": "Jupiter",
+     "relation": "enemy",
+     "value": "15/2"
+    },
+    "hadda": {
+     "ruler": "Mars",
+     "relation": "enemy",
+     "value": "15/4"
+    },
+    "decan": {
+     "ruler": "Mars",
+     "relation": "enemy",
+     "value": "5/2"
+    },
+    "ninth_part": {
+     "ruler": "Jupiter",
+     "relation": "enemy",
+     "value": "5/4"
+    }
+   },
+   "exaltation_arc": "180",
+   "exaltation": "20",
+   "raw": "35",
+   "vimshopaka": "35/4"
+  },
+  {
+   "label": "exaltation Venus at its fall (arc 0)",
+   "planet": "Venus",
+   "longitude": "177",
+   "longitude_input": "exact",
+   "sign": "Virgo",
+   "ninth_sign": "Virgo",
+   "components": {
+    "domicile": {
+     "ruler": "Mercury",
+     "relation": "friend",
+     "value": "15"
+    },
+    "hadda": {
+     "ruler": "Mars",
+     "relation": "enemy",
+     "value": "15/4"
+    },
+    "decan": {
+     "ruler": "Mercury",
+     "relation": "friend",
+     "value": "5"
+    },
+    "ninth_part": {
+     "ruler": "Mercury",
+     "relation": "friend",
+     "value": "5/2"
+    }
+   },
+   "exaltation_arc": "0",
+   "exaltation": "0",
+   "raw": "105/4",
+   "vimshopaka": "105/16"
+  },
+  {
+   "label": "exaltation Venus one ULP below its exaltation degree",
+   "planet": "Venus",
+   "longitude": "6280410417856511/17592186044416",
+   "longitude_input": "float 0x1.64fffffffffffp+8",
+   "sign": "Pisces",
+   "ninth_sign": "Pisces",
+   "components": {
+    "domicile": {
+     "ruler": "Jupiter",
+     "relation": "enemy",
+     "value": "15/2"
+    },
+    "hadda": {
+     "ruler": "Mars",
+     "relation": "enemy",
+     "value": "15/4"
+    },
+    "decan": {
+     "ruler": "Mars",
+     "relation": "enemy",
+     "value": "5/2"
+    },
+    "ninth_part": {
+     "ruler": "Jupiter",
+     "relation": "enemy",
+     "value": "5/4"
+    }
+   },
+   "exaltation_arc": "3166593487994879/17592186044416",
+   "exaltation": "3166593487994879/158329674399744",
+   "raw": "5541538603991039/158329674399744",
+   "vimshopaka": "5541538603991039/633318697598976"
+  },
+  {
+   "label": "exaltation Venus one ULP above its exaltation degree",
+   "planet": "Venus",
+   "longitude": "6280410417856513/17592186044416",
+   "longitude_input": "float 0x1.6500000000001p+8",
+   "sign": "Pisces",
+   "ninth_sign": "Pisces",
+   "components": {
+    "domicile": {
+     "ruler": "Jupiter",
+     "relation": "enemy",
+     "value": "15/2"
+    },
+    "hadda": {
+     "ruler": "Mars",
+     "relation": "enemy",
+     "value": "15/4"
+    },
+    "decan": {
+     "ruler": "Mars",
+     "relation": "enemy",
+     "value": "5/2"
+    },
+    "ninth_part": {
+     "ruler": "Jupiter",
+     "relation": "enemy",
+     "value": "5/4"
+    }
+   },
+   "exaltation_arc": "3166593487994879/17592186044416",
+   "exaltation": "3166593487994879/158329674399744",
+   "raw": "5541538603991039/158329674399744",
+   "vimshopaka": "5541538603991039/633318697598976"
+  },
+  {
+   "label": "exaltation Saturn at its exaltation degree (arc 180)",
+   "planet": "Saturn",
+   "longitude": "200",
+   "longitude_input": "exact",
+   "sign": "Libra",
+   "ninth_sign": "Aries",
+   "components": {
+    "domicile": {
+     "ruler": "Venus",
+     "relation": "friend",
+     "value": "15"
+    },
+    "hadda": {
+     "ruler": "Jupiter",
+     "relation": "enemy",
+     "value": "15/4"
+    },
+    "decan": {
+     "ruler": "Jupiter",
+     "relation": "enemy",
+     "value": "5/2"
+    },
+    "ninth_part": {
+     "ruler": "Mars",
+     "relation": "enemy",
+     "value": "5/4"
+    }
+   },
+   "exaltation_arc": "180",
+   "exaltation": "20",
+   "raw": "85/2",
+   "vimshopaka": "85/8"
+  },
+  {
+   "label": "exaltation Saturn at its fall (arc 0)",
+   "planet": "Saturn",
+   "longitude": "20",
+   "longitude_input": "exact",
+   "sign": "Aries",
+   "ninth_sign": "Libra",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "enemy",
+     "value": "15/2"
+    },
+    "hadda": {
+     "ruler": "Mars",
+     "relation": "enemy",
+     "value": "15/4"
+    },
+    "decan": {
+     "ruler": "Venus",
+     "relation": "friend",
+     "value": "5"
+    },
+    "ninth_part": {
+     "ruler": "Venus",
+     "relation": "friend",
+     "value": "5/2"
+    }
+   },
+   "exaltation_arc": "0",
+   "exaltation": "0",
+   "raw": "75/4",
+   "vimshopaka": "75/16"
+  },
+  {
+   "label": "exaltation Saturn one ULP below its exaltation degree",
+   "planet": "Saturn",
+   "longitude": "7036874417766399/35184372088832",
+   "longitude_input": "float 0x1.8ffffffffffffp+7",
+   "sign": "Libra",
+   "ninth_sign": "Pisces",
+   "components": {
+    "domicile": {
+     "ruler": "Venus",
+     "relation": "friend",
+     "value": "15"
+    },
+    "hadda": {
+     "ruler": "Jupiter",
+     "relation": "enemy",
+     "value": "15/4"
+    },
+    "decan": {
+     "ruler": "Saturn",
+     "relation": "own",
+     "value": "10"
+    },
+    "ninth_part": {
+     "ruler": "Jupiter",
+     "relation": "enemy",
+     "value": "5/4"
+    }
+   },
+   "exaltation_arc": "6333186975989759/35184372088832",
+   "exaltation": "6333186975989759/316659348799488",
+   "raw": "15832967439974399/316659348799488",
+   "vimshopaka": "15832967439974399/1266637395197952"
+  },
+  {
+   "label": "exaltation Saturn one ULP above its exaltation degree",
+   "planet": "Saturn",
+   "longitude": "7036874417766401/35184372088832",
+   "longitude_input": "float 0x1.9000000000001p+7",
+   "sign": "Libra",
+   "ninth_sign": "Aries",
+   "components": {
+    "domicile": {
+     "ruler": "Venus",
+     "relation": "friend",
+     "value": "15"
+    },
+    "hadda": {
+     "ruler": "Jupiter",
+     "relation": "enemy",
+     "value": "15/4"
+    },
+    "decan": {
+     "ruler": "Jupiter",
+     "relation": "enemy",
+     "value": "5/2"
+    },
+    "ninth_part": {
+     "ruler": "Mars",
+     "relation": "enemy",
+     "value": "5/4"
+    }
+   },
+   "exaltation_arc": "6333186975989759/35184372088832",
+   "exaltation": "6333186975989759/316659348799488",
+   "raw": "13458022323978239/316659348799488",
+   "vimshopaka": "13458022323978239/1266637395197952"
+  },
+  {
+   "label": "boundary Aries 0 for Mars",
+   "planet": "Mars",
+   "longitude": "6333186975989759/17592186044416",
+   "longitude_input": "float 0x1.67fffffffffffp+8",
+   "sign": "Pisces",
+   "ninth_sign": "Pisces",
+   "components": {
+    "domicile": {
+     "ruler": "Jupiter",
+     "relation": "friend",
+     "value": "15"
+    },
+    "hadda": {
+     "ruler": "Saturn",
+     "relation": "enemy",
+     "value": "15/4"
+    },
+    "decan": {
+     "ruler": "Mars",
+     "relation": "own",
+     "value": "10"
+    },
+    "ninth_part": {
+     "ruler": "Jupiter",
+     "relation": "friend",
+     "value": "5/2"
+    }
+   },
+   "exaltation_arc": "2075877953241089/17592186044416",
+   "exaltation": "2075877953241089/158329674399744",
+   "raw": "7023680278233089/158329674399744",
+   "vimshopaka": "7023680278233089/633318697598976"
+  },
+  {
+   "label": "boundary Aries 0 for Mars",
+   "planet": "Mars",
+   "longitude": "0",
+   "longitude_input": "exact",
+   "sign": "Aries",
+   "ninth_sign": "Aries",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "own",
+     "value": "30"
+    },
+    "hadda": {
+     "ruler": "Jupiter",
+     "relation": "friend",
+     "value": "15/2"
+    },
+    "decan": {
+     "ruler": "Mars",
+     "relation": "own",
+     "value": "10"
+    },
+    "ninth_part": {
+     "ruler": "Mars",
+     "relation": "own",
+     "value": "5"
+    }
+   },
+   "exaltation_arc": "118",
+   "exaltation": "118/9",
+   "raw": "1181/18",
+   "vimshopaka": "1181/72"
+  },
+  {
+   "label": "boundary Aries 0 for Mars",
+   "planet": "Mars",
+   "longitude": "1/202402253307310618352495346718917307049556649764142118356901358027430339567995346891960383701437124495187077864316811911389808737385793476867013399940738509921517424276566361364466907742093216341239767678472745068562007483424692698618103355649159556340810056512358769552333414615230502532186327508646006263307707741093494784",
+   "longitude_input": "float 0x0.0000000000001p-1022",
+   "sign": "Aries",
+   "ninth_sign": "Aries",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "own",
+     "value": "30"
+    },
+    "hadda": {
+     "ruler": "Jupiter",
+     "relation": "friend",
+     "value": "15/2"
+    },
+    "decan": {
+     "ruler": "Mars",
+     "relation": "own",
+     "value": "10"
+    },
+    "ninth_part": {
+     "ruler": "Mars",
+     "relation": "own",
+     "value": "5"
+    }
+   },
+   "exaltation_arc": "23883465890262652965594450912832242231847684672168769966114360247236780069023450933251325276769580690432075187989383805543997431011523630270307581193007144170739056064634830641007095113566999528266292586059783918090316883044113738436936195966600827648215586668458334807175342924597199298797986646020228739070309513449032384511/202402253307310618352495346718917307049556649764142118356901358027430339567995346891960383701437124495187077864316811911389808737385793476867013399940738509921517424276566361364466907742093216341239767678472745068562007483424692698618103355649159556340810056512358769552333414615230502532186327508646006263307707741093494784",
+   "exaltation": "2653718432251405885066050101425804692427520519129863329568262249692975563224827881472369475196620076714675020887709311727110825667947070030034175688111904907859895118292758960111899457062999947585143620673309324232257431449345970937437355107400091960912842963162037200797260324955244366533109627335580971007812168161003598279/202402253307310618352495346718917307049556649764142118356901358027430339567995346891960383701437124495187077864316811911389808737385793476867013399940738509921517424276566361364466907742093216341239767678472745068562007483424692698618103355649159556340810056512358769552333414615230502532186327508646006263307707741093494784",
+   "raw": "13279836730885213348572055804168963312529244631747324543305583546133068390544583593300289619522069112711996608764341937075075784380701227565552379185000676678739559892812492931746412113522893805500231423793128440331762824329142337614887781278980968668805370930060872602294764592254845749472891821539496299831466824568412074439/202402253307310618352495346718917307049556649764142118356901358027430339567995346891960383701437124495187077864316811911389808737385793476867013399940738509921517424276566361364466907742093216341239767678472745068562007483424692698618103355649159556340810056512358769552333414615230502532186327508646006263307707741093494784",
+   "vimshopaka": "13279836730885213348572055804168963312529244631747324543305583546133068390544583593300289619522069112711996608764341937075075784380701227565552379185000676678739559892812492931746412113522893805500231423793128440331762824329142337614887781278980968668805370930060872602294764592254845749472891821539496299831466824568412074439/809609013229242473409981386875669228198226599056568473427605432109721358271981387567841534805748497980748311457267247645559234949543173907468053599762954039686069697106265445457867630968372865364959070713890980274248029933698770794472413422596638225363240226049435078209333658460922010128745310034584025053230830964373979136"
+  },
+  {
+   "label": "boundary Aries 10/3 for Mars",
+   "planet": "Mars",
+   "longitude": "3752999689475413/1125899906842624",
+   "longitude_input": "float 0x1.aaaaaaaaaaaaap+1",
+   "sign": "Aries",
+   "ninth_sign": "Aries",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "own",
+     "value": "30"
+    },
+    "hadda": {
+     "ruler": "Jupiter",
+     "relation": "friend",
+     "value": "15/2"
+    },
+    "decan": {
+     "ruler": "Mars",
+     "relation": "own",
+     "value": "10"
+    },
+    "ninth_part": {
+     "ruler": "Mars",
+     "relation": "own",
+     "value": "5"
+    }
+   },
+   "exaltation_arc": "129103189317954219/1125899906842624",
+   "exaltation": "43034396439318073/3377699720527872",
+   "raw": "220363631767031353/3377699720527872",
+   "vimshopaka": "220363631767031353/13510798882111488"
+  },
+  {
+   "label": "boundary Aries 10/3 for Mars",
+   "planet": "Mars",
+   "longitude": "10/3",
+   "longitude_input": "exact",
+   "sign": "Aries",
+   "ninth_sign": "Taurus",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "own",
+     "value": "30"
+    },
+    "hadda": {
+     "ruler": "Jupiter",
+     "relation": "friend",
+     "value": "15/2"
+    },
+    "decan": {
+     "ruler": "Mars",
+     "relation": "own",
+     "value": "10"
+    },
+    "ninth_part": {
+     "ruler": "Venus",
+     "relation": "enemy",
+     "value": "5/4"
+    }
+   },
+   "exaltation_arc": "344/3",
+   "exaltation": "344/27",
+   "raw": "6641/108",
+   "vimshopaka": "6641/432"
+  },
+  {
+   "label": "boundary Aries 10/3 for Mars",
+   "planet": "Mars",
+   "longitude": "7505999378950827/2251799813685248",
+   "longitude_input": "float 0x1.aaaaaaaaaaaabp+1",
+   "sign": "Aries",
+   "ninth_sign": "Taurus",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "own",
+     "value": "30"
+    },
+    "hadda": {
+     "ruler": "Jupiter",
+     "relation": "friend",
+     "value": "15/2"
+    },
+    "decan": {
+     "ruler": "Mars",
+     "relation": "own",
+     "value": "10"
+    },
+    "ninth_part": {
+     "ruler": "Venus",
+     "relation": "enemy",
+     "value": "5/4"
+    }
+   },
+   "exaltation_arc": "258206378635908437/2251799813685248",
+   "exaltation": "258206378635908437/20266198323167232",
+   "raw": "1246183546890310997/20266198323167232",
+   "vimshopaka": "1246183546890310997/81064793292668928"
+  },
+  {
+   "label": "boundary Aries 6 for Mars",
+   "planet": "Mars",
+   "longitude": "6755399441055743/1125899906842624",
+   "longitude_input": "float 0x1.7ffffffffffffp+2",
+   "sign": "Aries",
+   "ninth_sign": "Taurus",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "own",
+     "value": "30"
+    },
+    "hadda": {
+     "ruler": "Jupiter",
+     "relation": "friend",
+     "value": "15/2"
+    },
+    "decan": {
+     "ruler": "Mars",
+     "relation": "own",
+     "value": "10"
+    },
+    "ninth_part": {
+     "ruler": "Venus",
+     "relation": "enemy",
+     "value": "5/4"
+    }
+   },
+   "exaltation_arc": "126100789566373889/1125899906842624",
+   "exaltation": "126100789566373889/10133099161583616",
+   "raw": "620089373693575169/10133099161583616",
+   "vimshopaka": "620089373693575169/40532396646334464"
+  },
+  {
+   "label": "boundary Aries 6 for Mars",
+   "planet": "Mars",
+   "longitude": "6",
+   "longitude_input": "exact",
+   "sign": "Aries",
+   "ninth_sign": "Taurus",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "own",
+     "value": "30"
+    },
+    "hadda": {
+     "ruler": "Venus",
+     "relation": "enemy",
+     "value": "15/4"
+    },
+    "decan": {
+     "ruler": "Mars",
+     "relation": "own",
+     "value": "10"
+    },
+    "ninth_part": {
+     "ruler": "Venus",
+     "relation": "enemy",
+     "value": "5/4"
+    }
+   },
+   "exaltation_arc": "112",
+   "exaltation": "112/9",
+   "raw": "517/9",
+   "vimshopaka": "517/36"
+  },
+  {
+   "label": "boundary Aries 6 for Mars",
+   "planet": "Mars",
+   "longitude": "6755399441055745/1125899906842624",
+   "longitude_input": "float 0x1.8000000000001p+2",
+   "sign": "Aries",
+   "ninth_sign": "Taurus",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "own",
+     "value": "30"
+    },
+    "hadda": {
+     "ruler": "Venus",
+     "relation": "enemy",
+     "value": "15/4"
+    },
+    "decan": {
+     "ruler": "Mars",
+     "relation": "own",
+     "value": "10"
+    },
+    "ninth_part": {
+     "ruler": "Venus",
+     "relation": "enemy",
+     "value": "5/4"
+    }
+   },
+   "exaltation_arc": "126100789566373887/1125899906842624",
+   "exaltation": "42033596522124629/3377699720527872",
+   "raw": "194030083945878869/3377699720527872",
+   "vimshopaka": "194030083945878869/13510798882111488"
+  },
+  {
+   "label": "boundary Aries 20/3 for Mars",
+   "planet": "Mars",
+   "longitude": "3752999689475413/562949953421312",
+   "longitude_input": "float 0x1.aaaaaaaaaaaaap+2",
+   "sign": "Aries",
+   "ninth_sign": "Taurus",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "own",
+     "value": "30"
+    },
+    "hadda": {
+     "ruler": "Venus",
+     "relation": "enemy",
+     "value": "15/4"
+    },
+    "decan": {
+     "ruler": "Mars",
+     "relation": "own",
+     "value": "10"
+    },
+    "ninth_part": {
+     "ruler": "Venus",
+     "relation": "enemy",
+     "value": "5/4"
+    }
+   },
+   "exaltation_arc": "62675094814239403/562949953421312",
+   "exaltation": "62675094814239403/5066549580791808",
+   "raw": "290669825949870763/5066549580791808",
+   "vimshopaka": "290669825949870763/20266198323167232"
+  },
+  {
+   "label": "boundary Aries 20/3 for Mars",
+   "planet": "Mars",
+   "longitude": "20/3",
+   "longitude_input": "exact",
+   "sign": "Aries",
+   "ninth_sign": "Gemini",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "own",
+     "value": "30"
+    },
+    "hadda": {
+     "ruler": "Venus",
+     "relation": "enemy",
+     "value": "15/4"
+    },
+    "decan": {
+     "ruler": "Mars",
+     "relation": "own",
+     "value": "10"
+    },
+    "ninth_part": {
+     "ruler": "Mercury",
+     "relation": "enemy",
+     "value": "5/4"
+    }
+   },
+   "exaltation_arc": "334/3",
+   "exaltation": "334/27",
+   "raw": "1549/27",
+   "vimshopaka": "1549/108"
+  },
+  {
+   "label": "boundary Aries 20/3 for Mars",
+   "planet": "Mars",
+   "longitude": "7505999378950827/1125899906842624",
+   "longitude_input": "float 0x1.aaaaaaaaaaaabp+2",
+   "sign": "Aries",
+   "ninth_sign": "Gemini",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "own",
+     "value": "30"
+    },
+    "hadda": {
+     "ruler": "Venus",
+     "relation": "enemy",
+     "value": "15/4"
+    },
+    "decan": {
+     "ruler": "Mars",
+     "relation": "own",
+     "value": "10"
+    },
+    "ninth_part": {
+     "ruler": "Mercury",
+     "relation": "enemy",
+     "value": "5/4"
+    }
+   },
+   "exaltation_arc": "125350189628478805/1125899906842624",
+   "exaltation": "125350189628478805/10133099161583616",
+   "raw": "581339651899741525/10133099161583616",
+   "vimshopaka": "581339651899741525/40532396646334464"
+  },
+  {
+   "label": "boundary Aries 10 for Mars",
+   "planet": "Mars",
+   "longitude": "5629499534213119/562949953421312",
+   "longitude_input": "float 0x1.3ffffffffffffp+3",
+   "sign": "Aries",
+   "ninth_sign": "Gemini",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "own",
+     "value": "30"
+    },
+    "hadda": {
+     "ruler": "Venus",
+     "relation": "enemy",
+     "value": "15/4"
+    },
+    "decan": {
+     "ruler": "Mars",
+     "relation": "own",
+     "value": "10"
+    },
+    "ninth_part": {
+     "ruler": "Mercury",
+     "relation": "enemy",
+     "value": "5/4"
+    }
+   },
+   "exaltation_arc": "60798594969501697/562949953421312",
+   "exaltation": "60798594969501697/5066549580791808",
+   "raw": "288793326105133057/5066549580791808",
+   "vimshopaka": "288793326105133057/20266198323167232"
+  },
+  {
+   "label": "boundary Aries 10 for Mars",
+   "planet": "Mars",
+   "longitude": "10",
+   "longitude_input": "exact",
+   "sign": "Aries",
+   "ninth_sign": "Cancer",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "own",
+     "value": "30"
+    },
+    "hadda": {
+     "ruler": "Venus",
+     "relation": "enemy",
+     "value": "15/4"
+    },
+    "decan": {
+     "ruler": "Sun",
+     "relation": "friend",
+     "value": "5"
+    },
+    "ninth_part": {
+     "ruler": "Moon",
+     "relation": "friend",
+     "value": "5/2"
+    }
+   },
+   "exaltation_arc": "108",
+   "exaltation": "12",
+   "raw": "213/4",
+   "vimshopaka": "213/16"
+  },
+  {
+   "label": "boundary Aries 10 for Mars",
+   "planet": "Mars",
+   "longitude": "5629499534213121/562949953421312",
+   "longitude_input": "float 0x1.4000000000001p+3",
+   "sign": "Aries",
+   "ninth_sign": "Cancer",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "own",
+     "value": "30"
+    },
+    "hadda": {
+     "ruler": "Venus",
+     "relation": "enemy",
+     "value": "15/4"
+    },
+    "decan": {
+     "ruler": "Sun",
+     "relation": "friend",
+     "value": "5"
+    },
+    "ninth_part": {
+     "ruler": "Moon",
+     "relation": "friend",
+     "value": "5/2"
+    }
+   },
+   "exaltation_arc": "60798594969501695/562949953421312",
+   "exaltation": "60798594969501695/5066549580791808",
+   "raw": "269793765177163775/5066549580791808",
+   "vimshopaka": "269793765177163775/20266198323167232"
+  },
+  {
+   "label": "boundary Aries 12 for Mars",
+   "planet": "Mars",
+   "longitude": "6755399441055743/562949953421312",
+   "longitude_input": "float 0x1.7ffffffffffffp+3",
+   "sign": "Aries",
+   "ninth_sign": "Cancer",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "own",
+     "value": "30"
+    },
+    "hadda": {
+     "ruler": "Venus",
+     "relation": "enemy",
+     "value": "15/4"
+    },
+    "decan": {
+     "ruler": "Sun",
+     "relation": "friend",
+     "value": "5"
+    },
+    "ninth_part": {
+     "ruler": "Moon",
+     "relation": "friend",
+     "value": "5/2"
+    }
+   },
+   "exaltation_arc": "59672695062659073/562949953421312",
+   "exaltation": "19890898354219691/1688849860263936",
+   "raw": "89555955090107051/1688849860263936",
+   "vimshopaka": "89555955090107051/6755399441055744"
+  },
+  {
+   "label": "boundary Aries 12 for Mars",
+   "planet": "Mars",
+   "longitude": "12",
+   "longitude_input": "exact",
+   "sign": "Aries",
+   "ninth_sign": "Cancer",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "own",
+     "value": "30"
+    },
+    "hadda": {
+     "ruler": "Mercury",
+     "relation": "enemy",
+     "value": "15/4"
+    },
+    "decan": {
+     "ruler": "Sun",
+     "relation": "friend",
+     "value": "5"
+    },
+    "ninth_part": {
+     "ruler": "Moon",
+     "relation": "friend",
+     "value": "5/2"
+    }
+   },
+   "exaltation_arc": "106",
+   "exaltation": "106/9",
+   "raw": "1909/36",
+   "vimshopaka": "1909/144"
+  },
+  {
+   "label": "boundary Aries 12 for Mars",
+   "planet": "Mars",
+   "longitude": "6755399441055745/562949953421312",
+   "longitude_input": "float 0x1.8000000000001p+3",
+   "sign": "Aries",
+   "ninth_sign": "Cancer",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "own",
+     "value": "30"
+    },
+    "hadda": {
+     "ruler": "Mercury",
+     "relation": "enemy",
+     "value": "15/4"
+    },
+    "decan": {
+     "ruler": "Sun",
+     "relation": "friend",
+     "value": "5"
+    },
+    "ninth_part": {
+     "ruler": "Moon",
+     "relation": "friend",
+     "value": "5/2"
+    }
+   },
+   "exaltation_arc": "59672695062659071/562949953421312",
+   "exaltation": "59672695062659071/5066549580791808",
+   "raw": "268667865270321151/5066549580791808",
+   "vimshopaka": "268667865270321151/20266198323167232"
+  },
+  {
+   "label": "boundary Aries 40/3 for Mars",
+   "planet": "Mars",
+   "longitude": "3752999689475413/281474976710656",
+   "longitude_input": "float 0x1.aaaaaaaaaaaaap+3",
+   "sign": "Aries",
+   "ninth_sign": "Cancer",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "own",
+     "value": "30"
+    },
+    "hadda": {
+     "ruler": "Mercury",
+     "relation": "enemy",
+     "value": "15/4"
+    },
+    "decan": {
+     "ruler": "Sun",
+     "relation": "friend",
+     "value": "5"
+    },
+    "ninth_part": {
+     "ruler": "Moon",
+     "relation": "friend",
+     "value": "5/2"
+    }
+   },
+   "exaltation_arc": "29461047562381995/281474976710656",
+   "exaltation": "3273449729153555/281474976710656",
+   "raw": "14884292518468115/281474976710656",
+   "vimshopaka": "14884292518468115/1125899906842624"
+  },
+  {
+   "label": "boundary Aries 40/3 for Mars",
+   "planet": "Mars",
+   "longitude": "40/3",
+   "longitude_input": "exact",
+   "sign": "Aries",
+   "ninth_sign": "Leo",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "own",
+     "value": "30"
+    },
+    "hadda": {
+     "ruler": "Mercury",
+     "relation": "enemy",
+     "value": "15/4"
+    },
+    "decan": {
+     "ruler": "Sun",
+     "relation": "friend",
+     "value": "5"
+    },
+    "ninth_part": {
+     "ruler": "Sun",
+     "relation": "friend",
+     "value": "5/2"
+    }
+   },
+   "exaltation_arc": "314/3",
+   "exaltation": "314/27",
+   "raw": "5711/108",
+   "vimshopaka": "5711/432"
+  },
+  {
+   "label": "boundary Aries 40/3 for Mars",
+   "planet": "Mars",
+   "longitude": "7505999378950827/562949953421312",
+   "longitude_input": "float 0x1.aaaaaaaaaaaabp+3",
+   "sign": "Aries",
+   "ninth_sign": "Leo",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "own",
+     "value": "30"
+    },
+    "hadda": {
+     "ruler": "Mercury",
+     "relation": "enemy",
+     "value": "15/4"
+    },
+    "decan": {
+     "ruler": "Sun",
+     "relation": "friend",
+     "value": "5"
+    },
+    "ninth_part": {
+     "ruler": "Sun",
+     "relation": "friend",
+     "value": "5/2"
+    }
+   },
+   "exaltation_arc": "58922095124763989/562949953421312",
+   "exaltation": "58922095124763989/5066549580791808",
+   "raw": "267917265332426069/5066549580791808",
+   "vimshopaka": "267917265332426069/20266198323167232"
+  },
+  {
+   "label": "boundary Aries 50/3 for Mars",
+   "planet": "Mars",
+   "longitude": "2345624805922133/140737488355328",
+   "longitude_input": "float 0x1.0aaaaaaaaaaaap+4",
+   "sign": "Aries",
+   "ninth_sign": "Leo",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "own",
+     "value": "30"
+    },
+    "hadda": {
+     "ruler": "Mercury",
+     "relation": "enemy",
+     "value": "15/4"
+    },
+    "decan": {
+     "ruler": "Sun",
+     "relation": "friend",
+     "value": "5"
+    },
+    "ninth_part": {
+     "ruler": "Sun",
+     "relation": "friend",
+     "value": "5/2"
+    }
+   },
+   "exaltation_arc": "14261398820006571/140737488355328",
+   "exaltation": "1584599868889619/140737488355328",
+   "raw": "7390021263546899/140737488355328",
+   "vimshopaka": "7390021263546899/562949953421312"
+  },
+  {
+   "label": "boundary Aries 50/3 for Mars",
+   "planet": "Mars",
+   "longitude": "50/3",
+   "longitude_input": "exact",
+   "sign": "Aries",
+   "ninth_sign": "Virgo",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "own",
+     "value": "30"
+    },
+    "hadda": {
+     "ruler": "Mercury",
+     "relation": "enemy",
+     "value": "15/4"
+    },
+    "decan": {
+     "ruler": "Sun",
+     "relation": "friend",
+     "value": "5"
+    },
+    "ninth_part": {
+     "ruler": "Mercury",
+     "relation": "enemy",
+     "value": "5/4"
+    }
+   },
+   "exaltation_arc": "304/3",
+   "exaltation": "304/27",
+   "raw": "1384/27",
+   "vimshopaka": "346/27"
+  },
+  {
+   "label": "boundary Aries 50/3 for Mars",
+   "planet": "Mars",
+   "longitude": "4691249611844267/281474976710656",
+   "longitude_input": "float 0x1.0aaaaaaaaaaabp+4",
+   "sign": "Aries",
+   "ninth_sign": "Virgo",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "own",
+     "value": "30"
+    },
+    "hadda": {
+     "ruler": "Mercury",
+     "relation": "enemy",
+     "value": "15/4"
+    },
+    "decan": {
+     "ruler": "Sun",
+     "relation": "friend",
+     "value": "5"
+    },
+    "ninth_part": {
+     "ruler": "Mercury",
+     "relation": "enemy",
+     "value": "5/4"
+    }
+   },
+   "exaltation_arc": "28522797640013141/281474976710656",
+   "exaltation": "28522797640013141/2533274790395904",
+   "raw": "129853789255849301/2533274790395904",
+   "vimshopaka": "129853789255849301/10133099161583616"
+  },
+  {
+   "label": "boundary Aries 20 for Mars",
+   "planet": "Mars",
+   "longitude": "5629499534213119/281474976710656",
+   "longitude_input": "float 0x1.3ffffffffffffp+4",
+   "sign": "Aries",
+   "ninth_sign": "Virgo",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "own",
+     "value": "30"
+    },
+    "hadda": {
+     "ruler": "Mercury",
+     "relation": "enemy",
+     "value": "15/4"
+    },
+    "decan": {
+     "ruler": "Sun",
+     "relation": "friend",
+     "value": "5"
+    },
+    "ninth_part": {
+     "ruler": "Mercury",
+     "relation": "enemy",
+     "value": "5/4"
+    }
+   },
+   "exaltation_arc": "27584547717644289/281474976710656",
+   "exaltation": "3064949746404921/281474976710656",
+   "raw": "14323948814831161/281474976710656",
+   "vimshopaka": "14323948814831161/1125899906842624"
+  },
+  {
+   "label": "boundary Aries 20 for Mars",
+   "planet": "Mars",
+   "longitude": "20",
+   "longitude_input": "exact",
+   "sign": "Aries",
+   "ninth_sign": "Libra",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "own",
+     "value": "30"
+    },
+    "hadda": {
+     "ruler": "Mars",
+     "relation": "own",
+     "value": "15"
+    },
+    "decan": {
+     "ruler": "Venus",
+     "relation": "enemy",
+     "value": "5/2"
+    },
+    "ninth_part": {
+     "ruler": "Venus",
+     "relation": "enemy",
+     "value": "5/4"
+    }
+   },
+   "exaltation_arc": "98",
+   "exaltation": "98/9",
+   "raw": "2147/36",
+   "vimshopaka": "2147/144"
+  },
+  {
+   "label": "boundary Aries 20 for Mars",
+   "planet": "Mars",
+   "longitude": "5629499534213121/281474976710656",
+   "longitude_input": "float 0x1.4000000000001p+4",
+   "sign": "Aries",
+   "ninth_sign": "Libra",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "own",
+     "value": "30"
+    },
+    "hadda": {
+     "ruler": "Mars",
+     "relation": "own",
+     "value": "15"
+    },
+    "decan": {
+     "ruler": "Venus",
+     "relation": "enemy",
+     "value": "5/2"
+    },
+    "ninth_part": {
+     "ruler": "Venus",
+     "relation": "enemy",
+     "value": "5/4"
+    }
+   },
+   "exaltation_arc": "27584547717644287/281474976710656",
+   "exaltation": "27584547717644287/2533274790395904",
+   "raw": "151081693749444607/2533274790395904",
+   "vimshopaka": "151081693749444607/10133099161583616"
+  },
+  {
+   "label": "boundary Aries 70/3 for Mars",
+   "planet": "Mars",
+   "longitude": "6567749456581973/281474976710656",
+   "longitude_input": "float 0x1.7555555555555p+4",
+   "sign": "Aries",
+   "ninth_sign": "Libra",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "own",
+     "value": "30"
+    },
+    "hadda": {
+     "ruler": "Mars",
+     "relation": "own",
+     "value": "15"
+    },
+    "decan": {
+     "ruler": "Venus",
+     "relation": "enemy",
+     "value": "5/2"
+    },
+    "ninth_part": {
+     "ruler": "Venus",
+     "relation": "enemy",
+     "value": "5/4"
+    }
+   },
+   "exaltation_arc": "26646297795275435/281474976710656",
+   "exaltation": "26646297795275435/2533274790395904",
+   "raw": "150143443827075755/2533274790395904",
+   "vimshopaka": "150143443827075755/10133099161583616"
+  },
+  {
+   "label": "boundary Aries 70/3 for Mars",
+   "planet": "Mars",
+   "longitude": "70/3",
+   "longitude_input": "exact",
+   "sign": "Aries",
+   "ninth_sign": "Scorpio",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "own",
+     "value": "30"
+    },
+    "hadda": {
+     "ruler": "Mars",
+     "relation": "own",
+     "value": "15"
+    },
+    "decan": {
+     "ruler": "Venus",
+     "relation": "enemy",
+     "value": "5/2"
+    },
+    "ninth_part": {
+     "ruler": "Mars",
+     "relation": "own",
+     "value": "5"
+    }
+   },
+   "exaltation_arc": "284/3",
+   "exaltation": "284/27",
+   "raw": "3403/54",
+   "vimshopaka": "3403/216"
+  },
+  {
+   "label": "boundary Aries 70/3 for Mars",
+   "planet": "Mars",
+   "longitude": "3283874728290987/140737488355328",
+   "longitude_input": "float 0x1.7555555555556p+4",
+   "sign": "Aries",
+   "ninth_sign": "Scorpio",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "own",
+     "value": "30"
+    },
+    "hadda": {
+     "ruler": "Mars",
+     "relation": "own",
+     "value": "15"
+    },
+    "decan": {
+     "ruler": "Venus",
+     "relation": "enemy",
+     "value": "5/2"
+    },
+    "ninth_part": {
+     "ruler": "Mars",
+     "relation": "own",
+     "value": "5"
+    }
+   },
+   "exaltation_arc": "13323148897637717/140737488355328",
+   "exaltation": "13323148897637717/1266637395197952",
+   "raw": "79821612145530197/1266637395197952",
+   "vimshopaka": "79821612145530197/5066549580791808"
+  },
+  {
+   "label": "boundary Aries 25 for Mars",
+   "planet": "Mars",
+   "longitude": "7036874417766399/281474976710656",
+   "longitude_input": "float 0x1.8ffffffffffffp+4",
+   "sign": "Aries",
+   "ninth_sign": "Scorpio",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "own",
+     "value": "30"
+    },
+    "hadda": {
+     "ruler": "Mars",
+     "relation": "own",
+     "value": "15"
+    },
+    "decan": {
+     "ruler": "Venus",
+     "relation": "enemy",
+     "value": "5/2"
+    },
+    "ninth_part": {
+     "ruler": "Mars",
+     "relation": "own",
+     "value": "5"
+    }
+   },
+   "exaltation_arc": "26177172834091009/281474976710656",
+   "exaltation": "26177172834091009/2533274790395904",
+   "raw": "159174099329875969/2533274790395904",
+   "vimshopaka": "159174099329875969/10133099161583616"
+  },
+  {
+   "label": "boundary Aries 25 for Mars",
+   "planet": "Mars",
+   "longitude": "25",
+   "longitude_input": "exact",
+   "sign": "Aries",
+   "ninth_sign": "Scorpio",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "own",
+     "value": "30"
+    },
+    "hadda": {
+     "ruler": "Saturn",
+     "relation": "enemy",
+     "value": "15/4"
+    },
+    "decan": {
+     "ruler": "Venus",
+     "relation": "enemy",
+     "value": "5/2"
+    },
+    "ninth_part": {
+     "ruler": "Mars",
+     "relation": "own",
+     "value": "5"
+    }
+   },
+   "exaltation_arc": "93",
+   "exaltation": "31/3",
+   "raw": "619/12",
+   "vimshopaka": "619/48"
+  },
+  {
+   "label": "boundary Aries 25 for Mars",
+   "planet": "Mars",
+   "longitude": "7036874417766401/281474976710656",
+   "longitude_input": "float 0x1.9000000000001p+4",
+   "sign": "Aries",
+   "ninth_sign": "Scorpio",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "own",
+     "value": "30"
+    },
+    "hadda": {
+     "ruler": "Saturn",
+     "relation": "enemy",
+     "value": "15/4"
+    },
+    "decan": {
+     "ruler": "Venus",
+     "relation": "enemy",
+     "value": "5/2"
+    },
+    "ninth_part": {
+     "ruler": "Mars",
+     "relation": "own",
+     "value": "5"
+    }
+   },
+   "exaltation_arc": "26177172834091007/281474976710656",
+   "exaltation": "26177172834091007/2533274790395904",
+   "raw": "130674757937922047/2533274790395904",
+   "vimshopaka": "130674757937922047/10133099161583616"
+  },
+  {
+   "label": "boundary Aries 80/3 for Mars",
+   "planet": "Mars",
+   "longitude": "3752999689475413/140737488355328",
+   "longitude_input": "float 0x1.aaaaaaaaaaaaap+4",
+   "sign": "Aries",
+   "ninth_sign": "Scorpio",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "own",
+     "value": "30"
+    },
+    "hadda": {
+     "ruler": "Saturn",
+     "relation": "enemy",
+     "value": "15/4"
+    },
+    "decan": {
+     "ruler": "Venus",
+     "relation": "enemy",
+     "value": "5/2"
+    },
+    "ninth_part": {
+     "ruler": "Mars",
+     "relation": "own",
+     "value": "5"
+    }
+   },
+   "exaltation_arc": "12854023936453291/140737488355328",
+   "exaltation": "12854023936453291/1266637395197952",
+   "raw": "65102816488368811/1266637395197952",
+   "vimshopaka": "65102816488368811/5066549580791808"
+  },
+  {
+   "label": "boundary Aries 80/3 for Mars",
+   "planet": "Mars",
+   "longitude": "80/3",
+   "longitude_input": "exact",
+   "sign": "Aries",
+   "ninth_sign": "Sagittarius",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "own",
+     "value": "30"
+    },
+    "hadda": {
+     "ruler": "Saturn",
+     "relation": "enemy",
+     "value": "15/4"
+    },
+    "decan": {
+     "ruler": "Venus",
+     "relation": "enemy",
+     "value": "5/2"
+    },
+    "ninth_part": {
+     "ruler": "Jupiter",
+     "relation": "friend",
+     "value": "5/2"
+    }
+   },
+   "exaltation_arc": "274/3",
+   "exaltation": "274/27",
+   "raw": "5281/108",
+   "vimshopaka": "5281/432"
+  },
+  {
+   "label": "boundary Aries 80/3 for Mars",
+   "planet": "Mars",
+   "longitude": "7505999378950827/281474976710656",
+   "longitude_input": "float 0x1.aaaaaaaaaaaabp+4",
+   "sign": "Aries",
+   "ninth_sign": "Sagittarius",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "own",
+     "value": "30"
+    },
+    "hadda": {
+     "ruler": "Saturn",
+     "relation": "enemy",
+     "value": "15/4"
+    },
+    "decan": {
+     "ruler": "Venus",
+     "relation": "enemy",
+     "value": "5/2"
+    },
+    "ninth_part": {
+     "ruler": "Jupiter",
+     "relation": "friend",
+     "value": "5/2"
+    }
+   },
+   "exaltation_arc": "25708047872906581/281474976710656",
+   "exaltation": "25708047872906581/2533274790395904",
+   "raw": "123872446000747861/2533274790395904",
+   "vimshopaka": "123872446000747861/10133099161583616"
+  },
+  {
+   "label": "boundary Aries 30 for Mars",
+   "planet": "Mars",
+   "longitude": "8444249301319679/281474976710656",
+   "longitude_input": "float 0x1.dffffffffffffp+4",
+   "sign": "Aries",
+   "ninth_sign": "Sagittarius",
+   "components": {
+    "domicile": {
+     "ruler": "Mars",
+     "relation": "own",
+     "value": "30"
+    },
+    "hadda": {
+     "ruler": "Saturn",
+     "relation": "enemy",
+     "value": "15/4"
+    },
+    "decan": {
+     "ruler": "Venus",
+     "relation": "enemy",
+     "value": "5/2"
+    },
+    "ninth_part": {
+     "ruler": "Jupiter",
+     "relation": "friend",
+     "value": "5/2"
+    }
+   },
+   "exaltation_arc": "24769797950537729/281474976710656",
+   "exaltation": "24769797950537729/2533274790395904",
+   "raw": "122934196078379009/2533274790395904",
+   "vimshopaka": "122934196078379009/10133099161583616"
+  },
+  {
+   "label": "boundary Aries 30 for Mars",
+   "planet": "Mars",
+   "longitude": "30",
+   "longitude_input": "exact",
+   "sign": "Taurus",
+   "ninth_sign": "Capricorn",
+   "components": {
+    "domicile": {
+     "ruler": "Venus",
+     "relation": "enemy",
+     "value": "15/2"
+    },
+    "hadda": {
+     "ruler": "Venus",
+     "relation": "enemy",
+     "value": "15/4"
+    },
+    "decan": {
+     "ruler": "Mercury",
+     "relation": "enemy",
+     "value": "5/2"
+    },
+    "ninth_part": {
+     "ruler": "Saturn",
+     "relation": "enemy",
+     "value": "5/4"
+    }
+   },
+   "exaltation_arc": "88",
+   "exaltation": "88/9",
+   "raw": "223/9",
+   "vimshopaka": "223/36"
+  },
+  {
+   "label": "boundary Aries 30 for Mars",
+   "planet": "Mars",
+   "longitude": "8444249301319681/281474976710656",
+   "longitude_input": "float 0x1.e000000000001p+4",
+   "sign": "Taurus",
+   "ninth_sign": "Capricorn",
+   "components": {
+    "domicile": {
+     "ruler": "Venus",
+     "relation": "enemy",
+     "value": "15/2"
+    },
+    "hadda": {
+     "ruler": "Venus",
+     "relation": "enemy",
+     "value": "15/4"
+    },
+    "decan": {
+     "ruler": "Mercury",
+     "relation": "enemy",
+     "value": "5/2"
+    },
+    "ninth_part": {
+     "ruler": "Saturn",
+     "relation": "enemy",
+     "value": "5/4"
+    }
+   },
+   "exaltation_arc": "24769797950537727/281474976710656",
+   "exaltation": "8256599316845909/844424930131968",
+   "raw": "20922973268825429/844424930131968",
+   "vimshopaka": "20922973268825429/3377699720527872"
+  },
+  {
+   "label": "boundary Virgo 0 for Mercury",
+   "planet": "Mercury",
+   "longitude": "5277655813324799/35184372088832",
+   "longitude_input": "float 0x1.2bfffffffffffp+7",
+   "sign": "Leo",
+   "ninth_sign": "Sagittarius",
+   "components": {
+    "domicile": {
+     "ruler": "Sun",
+     "relation": "enemy",
+     "value": "15/2"
+    },
+    "hadda": {
+     "ruler": "Mars",
+     "relation": "enemy",
+     "value": "15/4"
+    },
+    "decan": {
+     "ruler": "Mars",
+     "relation": "enemy",
+     "value": "5/2"
+    },
+    "ninth_part": {
+     "ruler": "Jupiter",
+     "relation": "enemy",
+     "value": "5/4"
+    }
+   },
+   "exaltation_arc": "5805421394657279/35184372088832",
+   "exaltation": "5805421394657279/316659348799488",
+   "raw": "10555311626649599/316659348799488",
+   "vimshopaka": "10555311626649599/1266637395197952"
+  },
+  {
+   "label": "boundary Virgo 0 for Mercury",
+   "planet": "Mercury",
+   "longitude": "150",
+   "longitude_input": "exact",
+   "sign": "Virgo",
+   "ninth_sign": "Capricorn",
+   "components": {
+    "domicile": {
+     "ruler": "Mercury",
+     "relation": "own",
+     "value": "30"
+    },
+    "hadda": {
+     "ruler": "Mercury",
+     "relation": "own",
+     "value": "15"
+    },
+    "decan": {
+     "ruler": "Sun",
+     "relation": "enemy",
+     "value": "5/2"
+    },
+    "ninth_part": {
+     "ruler": "Saturn",
+     "relation": "friend",
+     "value": "5/2"
+    }
+   },
+   "exaltation_arc": "165",
+   "exaltation": "55/3",
+   "raw": "205/3",
+   "vimshopaka": "205/12"
+  },
+  {
+   "label": "boundary Virgo 0 for Mercury",
+   "planet": "Mercury",
+   "longitude": "5277655813324801/35184372088832",
+   "longitude_input": "float 0x1.2c00000000001p+7",
+   "sign": "Virgo",
+   "ninth_sign": "Capricorn",
+   "components": {
+    "domicile": {
+     "ruler": "Mercury",
+     "relation": "own",
+     "value": "30"
+    },
+    "hadda": {
+     "ruler": "Mercury",
+     "relation": "own",
+     "value": "15"
+    },
+    "decan": {
+     "ruler": "Sun",
+     "relation": "enemy",
+     "value": "5/2"
+    },
+    "ninth_part": {
+     "ruler": "Saturn",
+     "relation": "friend",
+     "value": "5/2"
+    }
+   },
+   "exaltation_arc": "5805421394657281/35184372088832",
+   "exaltation": "5805421394657281/316659348799488",
+   "raw": "21638388834631681/316659348799488",
+   "vimshopaka": "21638388834631681/1266637395197952"
+  },
+  {
+   "label": "boundary Virgo 10/3 for Mercury",
+   "planet": "Mercury",
+   "longitude": "2697468526810453/17592186044416",
+   "longitude_input": "float 0x1.32aaaaaaaaaaap+7",
+   "sign": "Virgo",
+   "ninth_sign": "Capricorn",
+   "components": {
+    "domicile": {
+     "ruler": "Mercury",
+     "relation": "own",
+     "value": "30"
+    },
+    "hadda": {
+     "ruler": "Mercury",
+     "relation": "own",
+     "value": "15"
+    },
+    "decan": {
+     "ruler": "Sun",
+     "relation": "enemy",
+     "value": "5/2"
+    },
+    "ninth_part": {
+     "ruler": "Saturn",
+     "relation": "friend",
+     "value": "5/2"
+    }
+   },
+   "exaltation_arc": "2961351317476693/17592186044416",
+   "exaltation": "2961351317476693/158329674399744",
+   "raw": "10877835037463893/158329674399744",
+   "vimshopaka": "10877835037463893/633318697598976"
+  },
+  {
+   "label": "boundary Virgo 10/3 for Mercury",
+   "planet": "Mercury",
+   "longitude": "460/3",
+   "longitude_input": "exact",
+   "sign": "Virgo",
+   "ninth_sign": "Aquarius",
+   "components": {
+    "domicile": {
+     "ruler": "Mercury",
+     "relation": "own",
+     "value": "30"
+    },
+    "hadda": {
+     "ruler": "Mercury",
+     "relation": "own",
+     "value": "15"
+    },
+    "decan": {
+     "ruler": "Sun",
+     "relation": "enemy",
+     "value": "5/2"
+    },
+    "ninth_part": {
+     "ruler": "Saturn",
+     "relation": "friend",
+     "value": "5/2"
+    }
+   },
+   "exaltation_arc": "505/3",
+   "exaltation": "505/27",
+   "raw": "1855/27",
+   "vimshopaka": "1855/108"
+  },
+  {
+   "label": "boundary Virgo 10/3 for Mercury",
+   "planet": "Mercury",
+   "longitude": "5394937053620907/35184372088832",
+   "longitude_input": "float 0x1.32aaaaaaaaaabp+7",
+   "sign": "Virgo",
+   "ninth_sign": "Aquarius",
+   "components": {
+    "domicile": {
+     "ruler": "Mercury",
+     "relation": "own",
+     "value": "30"
+    },
+    "hadda": {
+     "ruler": "Mercury",
+     "relation": "own",
+     "value": "15"
+    },
+    "decan": {
+     "ruler": "Sun",
+     "relation": "enemy",
+     "value": "5/2"
+    },
+    "ninth_part": {
+     "ruler": "Saturn",
+     "relation": "friend",
+     "value": "5/2"
+    }
+   },
+   "exaltation_arc": "5922702634953387/35184372088832",
+   "exaltation": "1974234211651129/105553116266496",
+   "raw": "7251890024975929/105553116266496",
+   "vimshopaka": "7251890024975929/422212465065984"
+  },
+  {
+   "label": "boundary Virgo 20/3 for Mercury",
+   "planet": "Mercury",
+   "longitude": "5512218293917013/35184372088832",
+   "longitude_input": "float 0x1.3955555555555p+7",
+   "sign": "Virgo",
+   "ninth_sign": "Aquarius",
+   "components": {
+    "domicile": {
+     "ruler": "Mercury",
+     "relation": "own",
+     "value": "30"
+    },
+    "hadda": {
+     "ruler": "Mercury",
+     "relation": "own",
+     "value": "15"
+    },
+    "decan": {
+     "ruler": "Sun",
+     "relation": "enemy",
+     "value": "5/2"
+    },
+    "ninth_part": {
+     "ruler": "Saturn",
+     "relation": "friend",
+     "value": "5/2"
+    }
+   },
+   "exaltation_arc": "6039983875249493/35184372088832",
+   "exaltation": "6039983875249493/316659348799488",
+   "raw": "21872951315223893/316659348799488",
+   "vimshopaka": "21872951315223893/1266637395197952"
+  },
+  {
+   "label": "boundary Virgo 20/3 for Mercury",
+   "planet": "Mercury",
+   "longitude": "470/3",
+   "longitude_input": "exact",
+   "sign": "Virgo",
+   "ninth_sign": "Pisces",
+   "components": {
+    "domicile": {
+     "ruler": "Mercury",
+     "relation": "own",
+     "value": "30"
+    },
+    "hadda": {
+     "ruler": "Mercury",
+     "relation": "own",
+     "value": "15"
+    },
+    "decan": {
+     "ruler": "Sun",
+     "relation": "enemy",
+     "value": "5/2"
+    },
+    "ninth_part": {
+     "ruler": "Jupiter",
+     "relation": "enemy",
+     "value": "5/4"
+    }
+   },
+   "exaltation_arc": "515/3",
+   "exaltation": "515/27",
+   "raw": "7325/108",
+   "vimshopaka": "7325/432"
+  },
+  {
+   "label": "boundary Virgo 20/3 for Mercury",
+   "planet": "Mercury",
+   "longitude": "2756109146958507/17592186044416",
+   "longitude_input": "float 0x1.3955555555556p+7",
+   "sign": "Virgo",
+   "ninth_sign": "Pisces",
+   "components": {
+    "domicile": {
+     "ruler": "Mercury",
+     "relation": "own",
+     "value": "30"
+    },
+    "hadda": {
+     "ruler": "Mercury",
+     "relation": "own",
+     "value": "15"
+    },
+    "decan": {
+     "ruler": "Sun",
+     "relation": "enemy",
+     "value": "5/2"
+    },
+    "ninth_part": {
+     "ruler": "Jupiter",
+     "relation": "enemy",
+     "value": "5/4"
+    }
+   },
+   "exaltation_arc": "3019991937624747/17592186044416",
+   "exaltation": "335554659736083/17592186044416",
+   "raw": "1193173729401363/17592186044416",
+   "vimshopaka": "1193173729401363/70368744177664"
+  },
+  {
+   "label": "boundary Virgo 7 for Mercury",
+   "planet": "Mercury",
+   "longitude": "5523946417946623/35184372088832",
+   "longitude_input": "float 0x1.39fffffffffffp+7",
+   "sign": "Virgo",
+   "ninth_sign": "Pisces",
+   "components": {
+    "domicile": {
+     "ruler": "Mercury",
+     "relation": "own",
+     "value": "30"
+    },
+    "hadda": {
+     "ruler": "Mercury",
+     "relation": "own",
+     "value": "15"
+    },
+    "decan": {
+     "ruler": "Sun",
+     "relation": "enemy",
+     "value": "5/2"
+    },
+    "ninth_part": {
+     "ruler": "Jupiter",
+     "relation": "enemy",
+     "value": "5/4"
+    }
+   },
+   "exaltation_arc": "6051711999279103/35184372088832",
+   "exaltation": "6051711999279103/316659348799488",
+   "raw": "21488855253254143/316659348799488",
+   "vimshopaka": "21488855253254143/1266637395197952"
+  },
+  {
+   "label": "boundary Virgo 7 for Mercury",
+   "planet": "Mercury",
+   "longitude": "157",
+   "longitude_input": "exact",
+   "sign": "Virgo",
+   "ninth_sign": "Pisces",
+   "components": {
+    "domicile": {
+     "ruler": "Mercury",
+     "relation": "own",
+     "value": "30"
+    },
+    "hadda": {
+     "ruler": "Venus",
+     "relation": "friend",
+     "value": "15/2"
+    },
+    "decan": {
+     "ruler": "Sun",
+     "relation": "enemy",
+     "value": "5/2"
+    },
+    "ninth_part": {
+     "ruler": "Jupiter",
+     "relation": "enemy",
+     "value": "5/4"
+    }
+   },
+   "exaltation_arc": "172",
+   "exaltation": "172/9",
+   "raw": "2173/36",
+   "vimshopaka": "2173/144"
+  },
+  {
+   "label": "boundary Virgo 7 for Mercury",
+   "planet": "Mercury",
+   "longitude": "5523946417946625/35184372088832",
+   "longitude_input": "float 0x1.3a00000000001p+7",
+   "sign": "Virgo",
+   "ninth_sign": "Pisces",
+   "components": {
+    "domicile": {
+     "ruler": "Mercury",
+     "relation": "own",
+     "value": "30"
+    },
+    "hadda": {
+     "ruler": "Venus",
+     "relation": "friend",
+     "value": "15/2"
+    },
+    "decan": {
+     "ruler": "Sun",
+     "relation": "enemy",
+     "value": "5/2"
+    },
+    "ninth_part": {
+     "ruler": "Jupiter",
+     "relation": "enemy",
+     "value": "5/4"
+    }
+   },
+   "exaltation_arc": "6051711999279105/35184372088832",
+   "exaltation": "672412444364345/35184372088832",
+   "raw": "2123767793028665/35184372088832",
+   "vimshopaka": "2123767793028665/140737488355328"
+  },
+  {
+   "label": "boundary Virgo 10 for Mercury",
+   "planet": "Mercury",
+   "longitude": "5629499534213119/35184372088832",
+   "longitude_input": "float 0x1.3ffffffffffffp+7",
+   "sign": "Virgo",
+   "ninth_sign": "Pisces",
+   "components": {
+    "domicile": {
+     "ruler": "Mercury",
+     "relation": "own",
+     "value": "30"
+    },
+    "hadda": {
+     "ruler": "Venus",
+     "relation": "friend",
+     "value": "15/2"
+    },
+    "decan": {
+     "ruler": "Sun",
+     "relation": "enemy",
+     "value": "5/2"
+    },
+    "ninth_part": {
+     "ruler": "Jupiter",
+     "relation": "enemy",
+     "value": "5/4"
+    }
+   },
+   "exaltation_arc": "6157265115545599/35184372088832",
+   "exaltation": "6157265115545599/316659348799488",
+   "raw": "19219463253524479/316659348799488",
+   "vimshopaka": "19219463253524479/1266637395197952"
+  },
+  {
+   "label": "boundary Virgo 10 for Mercury",
+   "planet": "Mercury",
+   "longitude": "160",
+   "longitude_input": "exact",
+   "sign": "Virgo",
+   "ninth_sign": "Aries",
+   "components": {
+    "domicile": {
+     "ruler": "Mercury",
+     "relation": "own",
+     "value": "30"
+    },
+    "hadda": {
+     "ruler": "Venus",
+     "relation": "friend",
+     "value": "15/2"
+    },
+    "decan": {
+     "ruler": "Venus",
+     "relation": "friend",
+     "value": "5"
+    },
+    "ninth_part": {
+     "ruler": "Mars",
+     "relation": "enemy",
+     "value": "5/4"
+    }
+   },
+   "exaltation_arc": "175",
+   "exaltation": "175/9",
+   "raw": "2275/36",
+   "vimshopaka": "2275/144"
+  },
+  {
+   "label": "boundary Virgo 10 for Mercury",
+   "planet": "Mercury",
+   "longitude": "5629499534213121/35184372088832",
+   "longitude_input": "float 0x1.4000000000001p+7",
+   "sign": "Virgo",
+   "ninth_sign": "Aries",
+   "components": {
+    "domicile": {
+     "ruler": "Mercury",
+     "relation": "own",
+     "value": "30"
+    },
+    "hadda": {
+     "ruler": "Venus",
+     "relation": "friend",
+     "value": "15/2"
+    },
+    "decan": {
+     "ruler": "Venus",
+     "relation": "friend",
+     "value": "5"
+    },
+    "ninth_part": {
+     "ruler": "Mars",
+     "relation": "enemy",
+     "value": "5/4"
+    }
+   },
+   "exaltation_arc": "6157265115545601/35184372088832",
+   "exaltation": "2052421705181867/105553116266496",
+   "raw": "6670370541841067/105553116266496",
+   "vimshopaka": "6670370541841067/422212465065984"
+  },
+  {
+   "label": "boundary Virgo 40/3 for Mercury",
+   "planet": "Mercury",
+   "longitude": "2873390387254613/17592186044416",
+   "longitude_input": "float 0x1.46aaaaaaaaaaap+7",
+   "sign": "Virgo",
+   "ninth_sign": "Aries",
+   "components": {
+    "domicile": {
+     "ruler": "Mercury",
+     "relation": "own",
+     "value": "30"
+    },
+    "hadda": {
+     "ruler": "Venus",
+     "relation": "friend",
+     "value": "15/2"
+    },
+    "decan": {
+     "ruler": "Venus",
+     "relation": "friend",
+     "value": "5"
+    },
+    "ninth_part": {
+     "ruler": "Mars",
+     "relation": "enemy",
+     "value": "5/4"
+    }
+   },
+   "exaltation_arc": "3137273177920853/17592186044416",
+   "exaltation": "3137273177920853/158329674399744",
+   "raw": "10064196432909653/158329674399744",
+   "vimshopaka": "10064196432909653/633318697598976"
+  },
+  {
+   "label": "boundary Virgo 40/3 for Mercury",
+   "planet": "Mercury",
+   "longitude": "490/3",
+   "longitude_input": "exact",
+   "sign": "Virgo",
+   "ninth_sign": "Taurus",
+   "components": {
+    "domicile": {
+     "ruler": "Mercury",
+     "relation": "own",
+     "value": "30"
+    },
+    "hadda": {
+     "ruler": "Venus",
+     "relation": "friend",
+     "value": "15/2"
+    },
+    "decan": {
+     "ruler": "Venus",
+     "relation": "friend",
+     "value": "5"
+    },
+    "ninth_part": {
+     "ruler": "Venus",
+     "relation": "friend",
+     "value": "5/2"
+    }
+   },
+   "exaltation_arc": "535/3",
+   "exaltation": "535/27",
+   "raw": "1750/27",
+   "vimshopaka": "875/54"
+  },
+  {
+   "label": "boundary Virgo 40/3 for Mercury",
+   "planet": "Mercury",
+   "longitude": "5746780774509227/35184372088832",
+   "longitude_input": "float 0x1.46aaaaaaaaaabp+7",
+   "sign": "Virgo",
+   "ninth_sign": "Taurus",
+   "components": {
+    "domicile": {
+     "ruler": "Mercury",
+     "relation": "own",
+     "value": "30"
+    },
+    "hadda": {
+     "ruler": "Venus",
+     "relation": "friend",
+     "value": "15/2"
+    },
+    "decan": {
+     "ruler": "Venus",
+     "relation": "friend",
+     "value": "5"
+    },
+    "ninth_part": {
+     "ruler": "Venus",
+     "relation": "friend",
+     "value": "5/2"
+    }
+   },
+   "exaltation_arc": "6274546355841707/35184372088832",
+   "exaltation": "6274546355841707/316659348799488",
+   "raw": "20524217051818667/316659348799488",
+   "vimshopaka": "20524217051818667/1266637395197952"
+  },
+  {
+   "label": "boundary Virgo 50/3 for Mercury",
+   "planet": "Mercury",
+   "longitude": "5864062014805333/35184372088832",
+   "longitude_input": "float 0x1.4d55555555555p+7",
+   "sign": "Virgo",
+   "ninth_sign": "Taurus",
+   "components": {
+    "domicile": {
+     "ruler": "Mercury",
+     "relation": "own",
+     "value": "30"
+    },
+    "hadda": {
+     "ruler": "Venus",
+     "relation": "friend",
+     "value": "15/2"
+    },
+    "decan": {
+     "ruler": "Venus",
+     "relation": "friend",
+     "value": "5"
+    },
+    "ninth_part": {
+     "ruler": "Venus",
+     "relation": "friend",
+     "value": "5/2"
+    }
+   },
+   "exaltation_arc": "6274546355841707/35184372088832",
+   "exaltation": "6274546355841707/316659348799488",
+   "raw": "20524217051818667/316659348799488",
+   "vimshopaka": "20524217051818667/1266637395197952"
+  },
+  {
+   "label": "boundary Virgo 50/3 for Mercury",
+   "planet": "Mercury",
+   "longitude": "500/3",
+   "longitude_input": "exact",
+   "sign": "Virgo",
+   "ninth_sign": "Gemini",
+   "components": {
+    "domicile": {
+     "ruler": "Mercury",
+     "relation": "own",
+     "value": "30"
+    },
+    "hadda": {
+     "ruler": "Venus",
+     "relation": "friend",
+     "value": "15/2"
+    },
+    "decan": {
+     "ruler": "Venus",
+     "relation": "friend",
+     "value": "5"
+    },
+    "ninth_part": {
+     "ruler": "Mercury",
+     "relation": "own",
+     "value": "5"
+    }
+   },
+   "exaltation_arc": "535/3",
+   "exaltation": "535/27",
+   "raw": "3635/54",
+   "vimshopaka": "3635/216"
+  },
+  {
+   "label": "boundary Virgo 50/3 for Mercury",
+   "planet": "Mercury",
+   "longitude": "2932031007402667/17592186044416",
+   "longitude_input": "float 0x1.4d55555555556p+7",
+   "sign": "Virgo",
+   "ninth_sign": "Gemini",
+   "components": {
+    "domicile": {
+     "ruler": "Mercury",
+     "relation": "own",
+     "value": "30"
+    },
+    "hadda": {
+     "ruler": "Venus",
+     "relation": "friend",
+     "value": "15/2"
+    },
+    "decan": {
+     "ruler": "Venus",
+     "relation": "friend",
+     "value": "5"
+    },
+    "ninth_part": {
+     "ruler": "Mercury",
+     "relation": "own",
+     "value": "5"
+    }
+   },
+   "exaltation_arc": "3137273177920853/17592186044416",
+   "exaltation": "3137273177920853/158329674399744",
+   "raw": "10657932711908693/158329674399744",
+   "vimshopaka": "10657932711908693/633318697598976"
+  },
+  {
+   "label": "boundary Virgo 17 for Mercury",
+   "planet": "Mercury",
+   "longitude": "5875790138834943/35184372088832",
+   "longitude_input": "float 0x1.4dfffffffffffp+7",
+   "sign": "Virgo",
+   "ninth_sign": "Gemini",
+   "components": {
+    "domicile": {
+     "ruler": "Mercury",
+     "relation": "own",
+     "value": "30"
+    },
+    "hadda": {
+     "ruler": "Venus",
+     "relation": "friend",
+     "value": "15/2"
+    },
+    "decan": {
+     "ruler": "Venus",
+     "relation": "friend",
+     "value": "5"
+    },
+    "ninth_part": {
+     "ruler": "Mercury",
+     "relation": "own",
+     "value": "5"
+    }
+   },
+   "exaltation_arc": "6262818231812097/35184372088832",
+   "exaltation": "2087606077270699/105553116266496",
+   "raw": "7101379099929259/105553116266496",
+   "vimshopaka": "7101379099929259/422212465065984"
+  },
+  {
+   "label": "boundary Virgo 17 for Mercury",
+   "planet": "Mercury",
+   "longitude": "167",
+   "longitude_input": "exact",
+   "sign": "Virgo",
+   "ninth_sign": "Gemini",
+   "components": {
+    "domicile": {
+     "ruler": "Mercury",
+     "relation": "own",
+     "value": "30"
+    },
+    "hadda": {
+     "ruler": "Jupiter",
+     "relation": "enemy",
+     "value": "15/4"
+    },
+    "decan": {
+     "ruler": "Venus",
+     "relation": "friend",
+     "value": "5"
+    },
+    "ninth_part": {
+     "ruler": "Mercury",
+     "relation": "own",
+     "value": "5"
+    }
+   },
+   "exaltation_arc": "178",
+   "exaltation": "178/9",
+   "raw": "2287/36",
+   "vimshopaka": "2287/144"
+  },
+  {
+   "label": "boundary Virgo 17 for Mercury",
+   "planet": "Mercury",
+   "longitude": "5875790138834945/35184372088832",
+   "longitude_input": "float 0x1.4e00000000001p+7",
+   "sign": "Virgo",
+   "ninth_sign": "Gemini",
+   "components": {
+    "domicile": {
+     "ruler": "Mercury",
+     "relation": "own",
+     "value": "30"
+    },
+    "hadda": {
+     "ruler": "Jupiter",
+     "relation": "enemy",
+     "value": "15/4"
+    },
+    "decan": {
+     "ruler": "Venus",
+     "relation": "friend",
+     "value": "5"
+    },
+    "ninth_part": {
+     "ruler": "Mercury",
+     "relation": "own",
+     "value": "5"
+    }
+   },
+   "exaltation_arc": "6262818231812095/35184372088832",
+   "exaltation": "6262818231812095/316659348799488",
+   "raw": "20116664741789695/316659348799488",
+   "vimshopaka": "20116664741789695/1266637395197952"
+  },
+  {
+   "label": "boundary Virgo 20 for Mercury",
+   "planet": "Mercury",
+   "longitude": "5981343255101439/35184372088832",
+   "longitude_input": "float 0x1.53fffffffffffp+7",
+   "sign": "Virgo",
+   "ninth_sign": "Gemini",
+   "components": {
+    "domicile": {
+     "ruler": "Mercury",
+     "relation": "own",
+     "value": "30"
+    },
+    "hadda": {
+     "ruler": "Jupiter",
+     "relation": "enemy",
+     "value": "15/4"
+    },
+    "decan": {
+     "ruler": "Venus",
+     "relation": "friend",
+     "value": "5"
+    },
+    "ninth_part": {
+     "ruler": "Mercury",
+     "relation": "own",
+     "value": "5"
+    }
+   },
+   "exaltation_arc": "6157265115545601/35184372088832",
+   "exaltation": "2052421705181867/105553116266496",
+   "raw": "6670370541841067/105553116266496",
+   "vimshopaka": "6670370541841067/422212465065984"
+  },
+  {
+   "label": "boundary Virgo 20 for Mercury",
+   "planet": "Mercury",
+   "longitude": "170",
+   "longitude_input": "exact",
+   "sign": "Virgo",
+   "ninth_sign": "Cancer",
+   "components": {
+    "domicile": {
+     "ruler": "Mercury",
+     "relation": "own",
+     "value": "30"
+    },
+    "hadda": {
+     "ruler": "Jupiter",
+     "relation": "enemy",
+     "value": "15/4"
+    },
+    "decan": {
+     "ruler": "Mercury",
+     "relation": "own",
+     "value": "10"
+    },
+    "ninth_part": {
+     "ruler": "Moon",
+     "relation": "enemy",
+     "value": "5/4"
+    }
+   },
+   "exaltation_arc": "175",
+   "exaltation": "175/9",
+   "raw": "580/9",
+   "vimshopaka": "145/9"
+  },
+  {
+   "label": "boundary Virgo 20 for Mercury",
+   "planet": "Mercury",
+   "longitude": "5981343255101441/35184372088832",
+   "longitude_input": "float 0x1.5400000000001p+7",
+   "sign": "Virgo",
+   "ninth_sign": "Cancer",
+   "components": {
+    "domicile": {
+     "ruler": "Mercury",
+     "relation": "own",
+     "value": "30"
+    },
+    "hadda": {
+     "ruler": "Jupiter",
+     "relation": "enemy",
+     "value": "15/4"
+    },
+    "decan": {
+     "ruler": "Mercury",
+     "relation": "own",
+     "value": "10"
+    },
+    "ninth_part": {
+     "ruler": "Moon",
+     "relation": "enemy",
+     "value": "5/4"
+    }
+   },
+   "exaltation_arc": "6157265115545599/35184372088832",
+   "exaltation": "6157265115545599/316659348799488",
+   "raw": "20406935811522559/316659348799488",
+   "vimshopaka": "20406935811522559/1266637395197952"
+  },
+  {
+   "label": "boundary Virgo 21 for Mercury",
+   "planet": "Mercury",
+   "longitude": "6016527627190271/35184372088832",
+   "longitude_input": "float 0x1.55fffffffffffp+7",
+   "sign": "Virgo",
+   "ninth_sign": "Cancer",
+   "components": {
+    "domicile": {
+     "ruler": "Mercury",
+     "relation": "own",
+     "value": "30"
+    },
+    "hadda": {
+     "ruler": "Jupiter",
+     "relation": "enemy",
+     "value": "15/4"
+    },
+    "decan": {
+     "ruler": "Mercury",
+     "relation": "own",
+     "value": "10"
+    },
+    "ninth_part": {
+     "ruler": "Moon",
+     "relation": "enemy",
+     "value": "5/4"
+    }
+   },
+   "exaltation_arc": "6122080743456769/35184372088832",
+   "exaltation": "6122080743456769/316659348799488",
+   "raw": "20371751439433729/316659348799488",
+   "vimshopaka": "20371751439433729/1266637395197952"
+  },
+  {
+   "label": "boundary Virgo 21 for Mercury",
+   "planet": "Mercury",
+   "longitude": "171",
+   "longitude_input": "exact",
+   "sign": "Virgo",
+   "ninth_sign": "Cancer",
+   "components": {
+    "domicile": {
+     "ruler": "Mercury",
+     "relation": "own",
+     "value": "30"
+    },
+    "hadda": {
+     "ruler": "Mars",
+     "relation": "enemy",
+     "value": "15/4"
+    },
+    "decan": {
+     "ruler": "Mercury",
+     "relation": "own",
+     "value": "10"
+    },
+    "ninth_part": {
+     "ruler": "Moon",
+     "relation": "enemy",
+     "value": "5/4"
+    }
+   },
+   "exaltation_arc": "174",
+   "exaltation": "58/3",
+   "raw": "193/3",
+   "vimshopaka": "193/12"
+  },
+  {
+   "label": "boundary Virgo 21 for Mercury",
+   "planet": "Mercury",
+   "longitude": "6016527627190273/35184372088832",
+   "longitude_input": "float 0x1.5600000000001p+7",
+   "sign": "Virgo",
+   "ninth_sign": "Cancer",
+   "components": {
+    "domicile": {
+     "ruler": "Mercury",
+     "relation": "own",
+     "value": "30"
+    },
+    "hadda": {
+     "ruler": "Mars",
+     "relation": "enemy",
+     "value": "15/4"
+    },
+    "decan": {
+     "ruler": "Mercury",
+     "relation": "own",
+     "value": "10"
+    },
+    "ninth_part": {
+     "ruler": "Moon",
+     "relation": "enemy",
+     "value": "5/4"
+    }
+   },
+   "exaltation_arc": "6122080743456767/35184372088832",
+   "exaltation": "6122080743456767/316659348799488",
+   "raw": "20371751439433727/316659348799488",
+   "vimshopaka": "20371751439433727/1266637395197952"
+  },
+  {
+   "label": "boundary Virgo 70/3 for Mercury",
+   "planet": "Mercury",
+   "longitude": "3049312247698773/17592186044416",
+   "longitude_input": "float 0x1.5aaaaaaaaaaaap+7",
+   "sign": "Virgo",
+   "ninth_sign": "Cancer",
+   "components": {
+    "domicile": {
+     "ruler": "Mercury",
+     "relation": "own",
+     "value": "30"
+    },
+    "hadda": {
+     "ruler": "Mars",
+     "relation": "enemy",
+     "value": "15/4"
+    },
+    "decan": {
+     "ruler": "Mercury",
+     "relation": "own",
+     "value": "10"
+    },
+    "ninth_part": {
+     "ruler": "Moon",
+     "relation": "enemy",
+     "value": "5/4"
+    }
+   },
+   "exaltation_arc": "3019991937624747/17592186044416",
+   "exaltation": "335554659736083/17592186044416",
+   "raw": "1127203031734803/17592186044416",
+   "vimshopaka": "1127203031734803/70368744177664"
+  },
+  {
+   "label": "boundary Virgo 70/3 for Mercury",
+   "planet": "Mercury",
+   "longitude": "520/3",
+   "longitude_input": "exact",
+   "sign": "Virgo",
+   "ninth_sign": "Leo",
+   "components": {
+    "domicile": {
+     "ruler": "Mercury",
+     "relation": "own",
+     "value": "30"
+    },
+    "hadda": {
+     "ruler": "Mars",
+     "relation": "enemy",
+     "value": "15/4"
+    },
+    "decan": {
+     "ruler": "Mercury",
+     "relation": "own",
+     "value": "10"
+    },
+    "ninth_part": {
+     "ruler": "Sun",
+     "relation": "enemy",
+     "value": "5/4"
+    }
+   },
+   "exaltation_arc": "515/3",
+   "exaltation": "515/27",
+   "raw": "1730/27",
+   "vimshopaka": "865/54"
+  },
+  {
+   "label": "boundary Virgo 70/3 for Mercury",
+   "planet": "Mercury",
+   "longitude": "6098624495397547/35184372088832",
+   "longitude_input": "float 0x1.5aaaaaaaaaaabp+7",
+   "sign": "Virgo",
+   "ninth_sign": "Leo",
+   "components": {
+    "domicile": {
+     "ruler": "Mercury",
+     "relation": "own",
+     "value": "30"
+    },
+    "hadda": {
+     "ruler": "Mars",
+     "relation": "enemy",
+     "value": "15/4"
+    },
+    "decan": {
+     "ruler": "Mercury",
+     "relation": "own",
+     "value": "10"
+    },
+    "ninth_part": {
+     "ruler": "Sun",
+     "relation": "enemy",
+     "value": "5/4"
+    }
+   },
+   "exaltation_arc": "6039983875249493/35184372088832",
+   "exaltation": "6039983875249493/316659348799488",
+   "raw": "20289654571226453/316659348799488",
+   "vimshopaka": "20289654571226453/1266637395197952"
+  },
+  {
+   "label": "boundary Virgo 80/3 for Mercury",
+   "planet": "Mercury",
+   "longitude": "6215905735693653/35184372088832",
+   "longitude_input": "float 0x1.6155555555555p+7",
+   "sign": "Virgo",
+   "ninth_sign": "Leo",
+   "components": {
+    "domicile": {
+     "ruler": "Mercury",
+     "relation": "own",
+     "value": "30"
+    },
+    "hadda": {
+     "ruler": "Mars",
+     "relation": "enemy",
+     "value": "15/4"
+    },
+    "decan": {
+     "ruler": "Mercury",
+     "relation": "own",
+     "value": "10"
+    },
+    "ninth_part": {
+     "ruler": "Sun",
+     "relation": "enemy",
+     "value": "5/4"
+    }
+   },
+   "exaltation_arc": "5922702634953387/35184372088832",
+   "exaltation": "1974234211651129/105553116266496",
+   "raw": "6724124443643449/105553116266496",
+   "vimshopaka": "6724124443643449/422212465065984"
+  },
+  {
+   "label": "boundary Virgo 80/3 for Mercury",
+   "planet": "Mercury",
+   "longitude": "530/3",
+   "longitude_input": "exact",
+   "sign": "Virgo",
+   "ninth_sign": "Virgo",
+   "components": {
+    "domicile": {
+     "ruler": "Mercury",
+     "relation": "own",
+     "value": "30"
+    },
+    "hadda": {
+     "ruler": "Mars",
+     "relation": "enemy",
+     "value": "15/4"
+    },
+    "decan": {
+     "ruler": "Mercury",
+     "relation": "own",
+     "value": "10"
+    },
+    "ninth_part": {
+     "ruler": "Mercury",
+     "relation": "own",
+     "value": "5"
+    }
+   },
+   "exaltation_arc": "505/3",
+   "exaltation": "505/27",
+   "raw": "7285/108",
+   "vimshopaka": "7285/432"
+  },
+  {
+   "label": "boundary Virgo 80/3 for Mercury",
+   "planet": "Mercury",
+   "longitude": "3107952867846827/17592186044416",
+   "longitude_input": "float 0x1.6155555555556p+7",
+   "sign": "Virgo",
+   "ninth_sign": "Virgo",
+   "components": {
+    "domicile": {
+     "ruler": "Mercury",
+     "relation": "own",
+     "value": "30"
+    },
+    "hadda": {
+     "ruler": "Mars",
+     "relation": "enemy",
+     "value": "15/4"
+    },
+    "decan": {
+     "ruler": "Mercury",
+     "relation": "own",
+     "value": "10"
+    },
+    "ninth_part": {
+     "ruler": "Mercury",
+     "relation": "own",
+     "value": "5"
+    }
+   },
+   "exaltation_arc": "2961351317476693/17592186044416",
+   "exaltation": "2961351317476693/158329674399744",
+   "raw": "10679922944464213/158329674399744",
+   "vimshopaka": "10679922944464213/633318697598976"
+  },
+  {
+   "label": "boundary Virgo 28 for Mercury",
+   "planet": "Mercury",
+   "longitude": "6262818231812095/35184372088832",
+   "longitude_input": "float 0x1.63fffffffffffp+7",
+   "sign": "Virgo",
+   "ninth_sign": "Virgo",
+   "components": {
+    "domicile": {
+     "ruler": "Mercury",
+     "relation": "own",
+     "value": "30"
+    },
+    "hadda": {
+     "ruler": "Mars",
+     "relation": "enemy",
+     "value": "15/4"
+    },
+    "decan": {
+     "ruler": "Mercury",
+     "relation": "own",
+     "value": "10"
+    },
+    "ninth_part": {
+     "ruler": "Mercury",
+     "relation": "own",
+     "value": "5"
+    }
+   },
+   "exaltation_arc": "5875790138834945/35184372088832",
+   "exaltation": "5875790138834945/316659348799488",
+   "raw": "21312933392809985/316659348799488",
+   "vimshopaka": "21312933392809985/1266637395197952"
+  },
+  {
+   "label": "boundary Virgo 28 for Mercury",
+   "planet": "Mercury",
+   "longitude": "178",
+   "longitude_input": "exact",
+   "sign": "Virgo",
+   "ninth_sign": "Virgo",
+   "components": {
+    "domicile": {
+     "ruler": "Mercury",
+     "relation": "own",
+     "value": "30"
+    },
+    "hadda": {
+     "ruler": "Saturn",
+     "relation": "friend",
+     "value": "15/2"
+    },
+    "decan": {
+     "ruler": "Mercury",
+     "relation": "own",
+     "value": "10"
+    },
+    "ninth_part": {
+     "ruler": "Mercury",
+     "relation": "own",
+     "value": "5"
+    }
+   },
+   "exaltation_arc": "167",
+   "exaltation": "167/9",
+   "raw": "1279/18",
+   "vimshopaka": "1279/72"
+  },
+  {
+   "label": "boundary Virgo 28 for Mercury",
+   "planet": "Mercury",
+   "longitude": "6262818231812097/35184372088832",
+   "longitude_input": "float 0x1.6400000000001p+7",
+   "sign": "Virgo",
+   "ninth_sign": "Virgo",
+   "components": {
+    "domicile": {
+     "ruler": "Mercury",
+     "relation": "own",
+     "value": "30"
+    },
+    "hadda": {
+     "ruler": "Saturn",
+     "relation": "friend",
+     "value": "15/2"
+    },
+    "decan": {
+     "ruler": "Mercury",
+     "relation": "own",
+     "value": "10"
+    },
+    "ninth_part": {
+     "ruler": "Mercury",
+     "relation": "own",
+     "value": "5"
+    }
+   },
+   "exaltation_arc": "5875790138834943/35184372088832",
+   "exaltation": "1958596712944981/105553116266496",
+   "raw": "7500135316936021/105553116266496",
+   "vimshopaka": "7500135316936021/422212465065984"
+  },
+  {
+   "label": "boundary Virgo 30 for Mercury",
+   "planet": "Mercury",
+   "longitude": "6333186975989759/35184372088832",
+   "longitude_input": "float 0x1.67fffffffffffp+7",
+   "sign": "Virgo",
+   "ninth_sign": "Virgo",
+   "components": {
+    "domicile": {
+     "ruler": "Mercury",
+     "relation": "own",
+     "value": "30"
+    },
+    "hadda": {
+     "ruler": "Saturn",
+     "relation": "friend",
+     "value": "15/2"
+    },
+    "decan": {
+     "ruler": "Mercury",
+     "relation": "own",
+     "value": "10"
+    },
+    "ninth_part": {
+     "ruler": "Mercury",
+     "relation": "own",
+     "value": "5"
+    }
+   },
+   "exaltation_arc": "5805421394657281/35184372088832",
+   "exaltation": "5805421394657281/316659348799488",
+   "raw": "22430037206630401/316659348799488",
+   "vimshopaka": "22430037206630401/1266637395197952"
+  },
+  {
+   "label": "boundary Virgo 30 for Mercury",
+   "planet": "Mercury",
+   "longitude": "180",
+   "longitude_input": "exact",
+   "sign": "Libra",
+   "ninth_sign": "Libra",
+   "components": {
+    "domicile": {
+     "ruler": "Venus",
+     "relation": "friend",
+     "value": "15"
+    },
+    "hadda": {
+     "ruler": "Saturn",
+     "relation": "friend",
+     "value": "15/2"
+    },
+    "decan": {
+     "ruler": "Moon",
+     "relation": "enemy",
+     "value": "5/2"
+    },
+    "ninth_part": {
+     "ruler": "Venus",
+     "relation": "friend",
+     "value": "5/2"
+    }
+   },
+   "exaltation_arc": "165",
+   "exaltation": "55/3",
+   "raw": "275/6",
+   "vimshopaka": "275/24"
+  },
+  {
+   "label": "boundary Virgo 30 for Mercury",
+   "planet": "Mercury",
+   "longitude": "6333186975989761/35184372088832",
+   "longitude_input": "float 0x1.6800000000001p+7",
+   "sign": "Libra",
+   "ninth_sign": "Libra",
+   "components": {
+    "domicile": {
+     "ruler": "Venus",
+     "relation": "friend",
+     "value": "15"
+    },
+    "hadda": {
+     "ruler": "Saturn",
+     "relation": "friend",
+     "value": "15/2"
+    },
+    "decan": {
+     "ruler": "Moon",
+     "relation": "enemy",
+     "value": "5/2"
+    },
+    "ninth_part": {
+     "ruler": "Venus",
+     "relation": "friend",
+     "value": "5/2"
+    }
+   },
+   "exaltation_arc": "5805421394657279/35184372088832",
+   "exaltation": "5805421394657279/316659348799488",
+   "raw": "14513553486643199/316659348799488",
+   "vimshopaka": "14513553486643199/1266637395197952"
+  },
+  {
+   "label": "resolution Mercury Virgo 3 (R1, R2, R6)",
+   "planet": "Mercury",
+   "longitude": "153",
+   "longitude_input": "exact",
+   "sign": "Virgo",
+   "ninth_sign": "Capricorn",
+   "components": {
+    "domicile": {
+     "ruler": "Mercury",
+     "relation": "own",
+     "value": "30"
+    },
+    "hadda": {
+     "ruler": "Mercury",
+     "relation": "own",
+     "value": "15"
+    },
+    "decan": {
+     "ruler": "Sun",
+     "relation": "enemy",
+     "value": "5/2"
+    },
+    "ninth_part": {
+     "ruler": "Saturn",
+     "relation": "friend",
+     "value": "5/2"
+    }
+   },
+   "exaltation_arc": "168",
+   "exaltation": "56/3",
+   "raw": "206/3",
+   "vimshopaka": "103/6"
+  },
+  {
+   "label": "resolution Mercury Virgo 13/2 (R1, R2, R6)",
+   "planet": "Mercury",
+   "longitude": "313/2",
+   "longitude_input": "exact",
+   "sign": "Virgo",
+   "ninth_sign": "Aquarius",
+   "components": {
+    "domicile": {
+     "ruler": "Mercury",
+     "relation": "own",
+     "value": "30"
+    },
+    "hadda": {
+     "ruler": "Mercury",
+     "relation": "own",
+     "value": "15"
+    },
+    "decan": {
+     "ruler": "Sun",
+     "relation": "enemy",
+     "value": "5/2"
+    },
+    "ninth_part": {
+     "ruler": "Saturn",
+     "relation": "friend",
+     "value": "5/2"
+    }
+   },
+   "exaltation_arc": "343/2",
+   "exaltation": "343/18",
+   "raw": "1243/18",
+   "vimshopaka": "1243/72"
+  },
+  {
+   "label": "resolution Mercury Virgo 15 (R1, R2, R6)",
+   "planet": "Mercury",
+   "longitude": "165",
+   "longitude_input": "exact",
+   "sign": "Virgo",
+   "ninth_sign": "Taurus",
+   "components": {
+    "domicile": {
+     "ruler": "Mercury",
+     "relation": "own",
+     "value": "30"
+    },
+    "hadda": {
+     "ruler": "Venus",
+     "relation": "friend",
+     "value": "15/2"
+    },
+    "decan": {
+     "ruler": "Venus",
+     "relation": "friend",
+     "value": "5"
+    },
+    "ninth_part": {
+     "ruler": "Venus",
+     "relation": "friend",
+     "value": "5/2"
+    }
+   },
+   "exaltation_arc": "180",
+   "exaltation": "20",
+   "raw": "65",
+   "vimshopaka": "65/4"
+  }
+ ],
+ "g3b_suprema": {
+  "Sun": {
+   "supremum": "5765/432",
+   "decimal": 13.344907407407407,
+   "where": [
+    [
+     "40/3",
+     "attained"
+    ]
+   ],
+   "attained": true
+  },
+  "Moon": {
+   "supremum": "2167/144",
+   "decimal": 15.04861111111111,
+   "where": [
+    [
+     "110",
+     "attained"
+    ]
+   ],
+   "attained": true
+  },
+  "Mars": {
+   "supremum": "3697/216",
+   "decimal": 17.11574074074074,
+   "where": [
+    [
+     "650/3",
+     "left_limit"
+    ]
+   ],
+   "attained": false
+  },
+  "Mercury": {
+   "supremum": "1279/72",
+   "decimal": 17.76388888888889,
+   "where": [
+    [
+     "178",
+     "attained"
+    ]
+   ],
+   "attained": true
+  },
+  "Jupiter": {
+   "supremum": "1177/72",
+   "decimal": 16.34722222222222,
+   "where": [
+    [
+     "346",
+     "left_limit"
+    ]
+   ],
+   "attained": false
+  },
+  "Venus": {
+   "supremum": "413/24",
+   "decimal": 17.208333333333332,
+   "where": [
+    [
+     "30",
+     "attained"
+    ]
+   ],
+   "attained": true
+  },
+  "Saturn": {
+   "supremum": "2107/144",
+   "decimal": 14.631944444444445,
+   "where": [
+    [
+     "292",
+     "attained"
+    ]
+   ],
+   "attained": true
+  }
+ },
+ "g3c_per_sign_suprema": {
+  "Sun in Aries": {
+   "supremum": "5765/432",
+   "decimal": 13.344907407407407,
+   "where": [
+    [
+     "40/3",
+     "attained"
+    ]
+   ],
+   "attained": true
+  },
+  "Sun in Leo": {
+   "supremum": "905/72",
+   "decimal": 12.569444444444445,
+   "where": [
+    [
+     "120",
+     "attained"
+    ]
+   ],
+   "attained": true
+  },
+  "Mercury in Virgo": {
+   "supremum": "1279/72",
+   "decimal": 17.76388888888889,
+   "where": [
+    [
+     "178",
+     "attained"
+    ]
+   ],
+   "attained": true
+  }
+ },
+ "g2_decans": [
+  {
+   "sign": "Aries",
+   "decan": 1,
+   "tajika": "Mars",
+   "parashari_drekkana_lord": "Mars",
+   "differ": false
+  },
+  {
+   "sign": "Aries",
+   "decan": 2,
+   "tajika": "Sun",
+   "parashari_drekkana_lord": "Sun",
+   "differ": false
+  },
+  {
+   "sign": "Aries",
+   "decan": 3,
+   "tajika": "Venus",
+   "parashari_drekkana_lord": "Jupiter",
+   "differ": true
+  },
+  {
+   "sign": "Taurus",
+   "decan": 1,
+   "tajika": "Mercury",
+   "parashari_drekkana_lord": "Venus",
+   "differ": true
+  },
+  {
+   "sign": "Taurus",
+   "decan": 2,
+   "tajika": "Moon",
+   "parashari_drekkana_lord": "Mercury",
+   "differ": true
+  },
+  {
+   "sign": "Taurus",
+   "decan": 3,
+   "tajika": "Saturn",
+   "parashari_drekkana_lord": "Saturn",
+   "differ": false
+  },
+  {
+   "sign": "Gemini",
+   "decan": 1,
+   "tajika": "Jupiter",
+   "parashari_drekkana_lord": "Mercury",
+   "differ": true
+  },
+  {
+   "sign": "Gemini",
+   "decan": 2,
+   "tajika": "Mars",
+   "parashari_drekkana_lord": "Venus",
+   "differ": true
+  },
+  {
+   "sign": "Gemini",
+   "decan": 3,
+   "tajika": "Sun",
+   "parashari_drekkana_lord": "Saturn",
+   "differ": true
+  },
+  {
+   "sign": "Cancer",
+   "decan": 1,
+   "tajika": "Venus",
+   "parashari_drekkana_lord": "Moon",
+   "differ": true
+  },
+  {
+   "sign": "Cancer",
+   "decan": 2,
+   "tajika": "Mercury",
+   "parashari_drekkana_lord": "Mars",
+   "differ": true
+  },
+  {
+   "sign": "Cancer",
+   "decan": 3,
+   "tajika": "Moon",
+   "parashari_drekkana_lord": "Jupiter",
+   "differ": true
+  },
+  {
+   "sign": "Leo",
+   "decan": 1,
+   "tajika": "Saturn",
+   "parashari_drekkana_lord": "Sun",
+   "differ": true
+  },
+  {
+   "sign": "Leo",
+   "decan": 2,
+   "tajika": "Jupiter",
+   "parashari_drekkana_lord": "Jupiter",
+   "differ": false
+  },
+  {
+   "sign": "Leo",
+   "decan": 3,
+   "tajika": "Mars",
+   "parashari_drekkana_lord": "Mars",
+   "differ": false
+  },
+  {
+   "sign": "Virgo",
+   "decan": 1,
+   "tajika": "Sun",
+   "parashari_drekkana_lord": "Mercury",
+   "differ": true
+  },
+  {
+   "sign": "Virgo",
+   "decan": 2,
+   "tajika": "Venus",
+   "parashari_drekkana_lord": "Saturn",
+   "differ": true
+  },
+  {
+   "sign": "Virgo",
+   "decan": 3,
+   "tajika": "Mercury",
+   "parashari_drekkana_lord": "Venus",
+   "differ": true
+  },
+  {
+   "sign": "Libra",
+   "decan": 1,
+   "tajika": "Moon",
+   "parashari_drekkana_lord": "Venus",
+   "differ": true
+  },
+  {
+   "sign": "Libra",
+   "decan": 2,
+   "tajika": "Saturn",
+   "parashari_drekkana_lord": "Saturn",
+   "differ": false
+  },
+  {
+   "sign": "Libra",
+   "decan": 3,
+   "tajika": "Jupiter",
+   "parashari_drekkana_lord": "Mercury",
+   "differ": true
+  },
+  {
+   "sign": "Scorpio",
+   "decan": 1,
+   "tajika": "Mars",
+   "parashari_drekkana_lord": "Mars",
+   "differ": false
+  },
+  {
+   "sign": "Scorpio",
+   "decan": 2,
+   "tajika": "Sun",
+   "parashari_drekkana_lord": "Jupiter",
+   "differ": true
+  },
+  {
+   "sign": "Scorpio",
+   "decan": 3,
+   "tajika": "Venus",
+   "parashari_drekkana_lord": "Moon",
+   "differ": true
+  },
+  {
+   "sign": "Sagittarius",
+   "decan": 1,
+   "tajika": "Mercury",
+   "parashari_drekkana_lord": "Jupiter",
+   "differ": true
+  },
+  {
+   "sign": "Sagittarius",
+   "decan": 2,
+   "tajika": "Moon",
+   "parashari_drekkana_lord": "Mars",
+   "differ": true
+  },
+  {
+   "sign": "Sagittarius",
+   "decan": 3,
+   "tajika": "Saturn",
+   "parashari_drekkana_lord": "Sun",
+   "differ": true
+  },
+  {
+   "sign": "Capricorn",
+   "decan": 1,
+   "tajika": "Jupiter",
+   "parashari_drekkana_lord": "Saturn",
+   "differ": true
+  },
+  {
+   "sign": "Capricorn",
+   "decan": 2,
+   "tajika": "Mars",
+   "parashari_drekkana_lord": "Venus",
+   "differ": true
+  },
+  {
+   "sign": "Capricorn",
+   "decan": 3,
+   "tajika": "Sun",
+   "parashari_drekkana_lord": "Mercury",
+   "differ": true
+  },
+  {
+   "sign": "Aquarius",
+   "decan": 1,
+   "tajika": "Venus",
+   "parashari_drekkana_lord": "Saturn",
+   "differ": true
+  },
+  {
+   "sign": "Aquarius",
+   "decan": 2,
+   "tajika": "Mercury",
+   "parashari_drekkana_lord": "Mercury",
+   "differ": false
+  },
+  {
+   "sign": "Aquarius",
+   "decan": 3,
+   "tajika": "Moon",
+   "parashari_drekkana_lord": "Venus",
+   "differ": true
+  },
+  {
+   "sign": "Pisces",
+   "decan": 1,
+   "tajika": "Saturn",
+   "parashari_drekkana_lord": "Jupiter",
+   "differ": true
+  },
+  {
+   "sign": "Pisces",
+   "decan": 2,
+   "tajika": "Jupiter",
+   "parashari_drekkana_lord": "Moon",
+   "differ": true
+  },
+  {
+   "sign": "Pisces",
+   "decan": 3,
+   "tajika": "Mars",
+   "parashari_drekkana_lord": "Mars",
+   "differ": false
+  }
+ ],
+ "counts": {
+  "g3a_cases": 194,
+  "reachable_states": 82,
+  "unreachable_states": [
+   "Moon.hadda.own",
+   "Sun.hadda.own"
+  ],
+  "g2_cells_differ": 27,
+  "g2_cells_agree": 9
+ }
+}

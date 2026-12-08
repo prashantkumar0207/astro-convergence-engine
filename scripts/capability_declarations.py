@@ -138,6 +138,7 @@ _PANCHANGA = "engine.astrology.panchanga"
 _RISE_SET = "engine.astronomy.rise_set"
 _SOLAR_RETURN = "engine.transits.solar_return"
 _VARSHA = "engine.varshaphal.record"
+_TAJIKA = "engine.varshaphal.tajika_dignity"
 _EVENTS = "engine.transits.events"
 _NAVAMSA = "engine.astrology.navamsa_chart"
 _DASHAMSA = "engine.astrology.dashamsa_chart"
@@ -374,6 +375,30 @@ ARTIFACT_DECLARATIONS = {
             _data(f"{_VARSHA}.RATE_BOUNDS", "R5_stability"),
             _data(f"{_VARSHA}.LATITUDE_LIMIT", "R1_parent_binding"),
         )],
+    },
+    # ADR-0151 s10, s12: certified support pending the CEO's checkpoint and the owner's ratification; not a production input.
+    "TAJIKA_DIGNITY_V1_certification.json": {
+        "capabilities": [_cap(
+            "varshaphal.tajika_dignity",
+            _fn(f"{_TAJIKA}.relation", "G1_witness_and_tables", "G3_known_answers_and_bounds"),
+            _fn(f"{_TAJIKA}.dignity", "G2_isolation", "G3_known_answers_and_bounds", "G4_protected_holdout"),
+            _fn(f"{_TAJIKA}.interval_dignity", "G3_known_answers_and_bounds", "G4_protected_holdout"),
+            _fn(f"{_TAJIKA}.supremum", "G3_known_answers_and_bounds"),
+            _fn(f"{_TAJIKA}.triplicity_ruler", "G4_protected_holdout"),
+            _fn(f"{_TAJIKA}.issue_component", "G5_component_and_stability"),
+            _fn(f"{_TAJIKA}.component_payload", "G5_component_and_stability"),
+            *(_data(f"{_TAJIKA}.{name}", "G1_witness_and_tables") for name in (
+                "DOMICILE", "EXALTATION", "HADDA", "DECANS", "NINTH_PART_START", "F4_GROUPS", "TWOFOLD", "DIVISOR",
+                "EXALTATION_DIVISOR", "TRIPLICITY_T1")),
+            # ADR-0151 s12.2: the D9 provenance every friendship-dependent output carries.
+            _data(f"{_TAJIKA}.SOURCE_SELECTION", "G5_component_and_stability"),
+        )],
+        "empty_exercises": {
+            "G6_negative_controls": "runs the other gates' checks against substituted copies of the module, so no "
+                                    "production callable is the thing under test",
+            "G7_non_invasiveness_and_mutation": "checks pinned blobs and the committed mutation audit; it calls no "
+                                                "production callable",
+        },
     },
     "TRIKALAM_V1_certification.json": {
         "capabilities": [_cap(

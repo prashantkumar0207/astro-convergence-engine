@@ -1,0 +1,1702 @@
+{
+ "T1_domicile": {
+  "locator": "printed 186-187 (Vamana)",
+  "table_english": {
+   "Jupiter": [
+    9,
+    12
+   ],
+   "Mars": [
+    1,
+    8
+   ],
+   "Mercury": [
+    3,
+    6
+   ],
+   "Moon": [
+    4
+   ],
+   "Saturn": [
+    10,
+    11
+   ],
+   "Sun": [
+    5
+   ],
+   "Venus": [
+    2,
+    7
+   ]
+  },
+  "verse": {
+   "Aquarius": "Saturn",
+   "Aries": "Mars",
+   "Cancer": "Moon",
+   "Capricorn": "Saturn",
+   "Gemini": "Mercury",
+   "Leo": "Sun",
+   "Libra": "Venus",
+   "Pisces": "Jupiter",
+   "Sagittarius": "Jupiter",
+   "Scorpio": "Mars",
+   "Taurus": "Venus",
+   "Virgo": "Mercury"
+  }
+ },
+ "T2_exaltation": {
+  "fall_rule": "the seventh sign from the exaltation",
+  "locator": "printed 188-189 (TYS 4.16)",
+  "table_english": {
+   "Jupiter": {
+    "exaltation": [
+     "3",
+     "5"
+    ],
+    "fall": [
+     "9",
+     "5"
+    ]
+   },
+   "Mars": {
+    "exaltation": [
+     "9",
+     "28"
+    ],
+    "fall": [
+     "3",
+     "28"
+    ]
+   },
+   "Mercury": {
+    "exaltation": [
+     "5",
+     "15"
+    ],
+    "fall": [
+     "11",
+     "15"
+    ]
+   },
+   "Moon": {
+    "exaltation": [
+     "1",
+     "3"
+    ],
+    "fall": [
+     "7",
+     "3"
+    ]
+   },
+   "Saturn": {
+    "exaltation": [
+     "6",
+     "20"
+    ],
+    "fall": [
+     "0",
+     "20"
+    ]
+   },
+   "Sun": {
+    "exaltation": [
+     "0",
+     "10"
+    ],
+    "fall": [
+     "6",
+     "10"
+    ]
+   },
+   "Venus": {
+    "exaltation": [
+     "11",
+     "27"
+    ],
+    "fall": [
+     "5",
+     "27"
+    ]
+   }
+  },
+  "verse": {
+   "Jupiter": [
+    "Cancer",
+    "5"
+   ],
+   "Mars": [
+    "Capricorn",
+    "28"
+   ],
+   "Mercury": [
+    "Virgo",
+    "15"
+   ],
+   "Moon": [
+    "Taurus",
+    "3"
+   ],
+   "Saturn": [
+    "Libra",
+    "20"
+   ],
+   "Sun": [
+    "Aries",
+    "10"
+   ],
+   "Venus": [
+    "Pisces",
+    "27"
+   ]
+  }
+ },
+ "T3_hadda": {
+  "locator": "printed 188-191 (ST 1.33-38)",
+  "table_english": {
+   "Aquarius": [
+    [
+     "Mercury",
+     "7"
+    ],
+    [
+     "Venus",
+     "6"
+    ],
+    [
+     "Jupiter",
+     "7"
+    ],
+    [
+     "Mars",
+     "5"
+    ],
+    [
+     "Saturn",
+     "5"
+    ]
+   ],
+   "Aries": [
+    [
+     "Jupiter",
+     "6"
+    ],
+    [
+     "Venus",
+     "6"
+    ],
+    [
+     "Mercury",
+     "8"
+    ],
+    [
+     "Mars",
+     "5"
+    ],
+    [
+     "Saturn",
+     "5"
+    ]
+   ],
+   "Cancer": [
+    [
+     "Mars",
+     "7"
+    ],
+    [
+     "Venus",
+     "6"
+    ],
+    [
+     "Mercury",
+     "6"
+    ],
+    [
+     "Jupiter",
+     "7"
+    ],
+    [
+     "Saturn",
+     "4"
+    ]
+   ],
+   "Capricorn": [
+    [
+     "Mercury",
+     "7"
+    ],
+    [
+     "Jupiter",
+     "7"
+    ],
+    [
+     "Venus",
+     "8"
+    ],
+    [
+     "Saturn",
+     "4"
+    ],
+    [
+     "Mars",
+     "4"
+    ]
+   ],
+   "Gemini": [
+    [
+     "Mercury",
+     "6"
+    ],
+    [
+     "Venus",
+     "6"
+    ],
+    [
+     "Jupiter",
+     "5"
+    ],
+    [
+     "Mars",
+     "7"
+    ],
+    [
+     "Saturn",
+     "6"
+    ]
+   ],
+   "Leo": [
+    [
+     "Jupiter",
+     "6"
+    ],
+    [
+     "Venus",
+     "5"
+    ],
+    [
+     "Saturn",
+     "7"
+    ],
+    [
+     "Mercury",
+     "6"
+    ],
+    [
+     "Mars",
+     "6"
+    ]
+   ],
+   "Libra": [
+    [
+     "Saturn",
+     "6"
+    ],
+    [
+     "Mercury",
+     "8"
+    ],
+    [
+     "Jupiter",
+     "7"
+    ],
+    [
+     "Venus",
+     "7"
+    ],
+    [
+     "Mars",
+     "2"
+    ]
+   ],
+   "Pisces": [
+    [
+     "Venus",
+     "12"
+    ],
+    [
+     "Jupiter",
+     "4"
+    ],
+    [
+     "Mercury",
+     "3"
+    ],
+    [
+     "Mars",
+     "9"
+    ],
+    [
+     "Saturn",
+     "2"
+    ]
+   ],
+   "Sagittarius": [
+    [
+     "Jupiter",
+     "12"
+    ],
+    [
+     "Venus",
+     "5"
+    ],
+    [
+     "Mercury",
+     "4"
+    ],
+    [
+     "Mars",
+     "5"
+    ],
+    [
+     "Saturn",
+     "4"
+    ]
+   ],
+   "Scorpio": [
+    [
+     "Mars",
+     "7"
+    ],
+    [
+     "Venus",
+     "4"
+    ],
+    [
+     "Mercury",
+     "8"
+    ],
+    [
+     "Jupiter",
+     "5"
+    ],
+    [
+     "Saturn",
+     "6"
+    ]
+   ],
+   "Taurus": [
+    [
+     "Venus",
+     "8"
+    ],
+    [
+     "Mercury",
+     "6"
+    ],
+    [
+     "Jupiter",
+     "8"
+    ],
+    [
+     "Saturn",
+     "5"
+    ],
+    [
+     "Mars",
+     "3"
+    ]
+   ],
+   "Virgo": [
+    [
+     "Mercury",
+     "7"
+    ],
+    [
+     "Venus",
+     "10"
+    ],
+    [
+     "Jupiter",
+     "4"
+    ],
+    [
+     "Mars",
+     "7"
+    ],
+    [
+     "Saturn",
+     "2"
+    ]
+   ]
+  },
+  "table_sanskrit": {
+   "Aquarius": [
+    [
+     "Mercury",
+     "7"
+    ],
+    [
+     "Venus",
+     "6"
+    ],
+    [
+     "Jupiter",
+     "7"
+    ],
+    [
+     "Mars",
+     "5"
+    ],
+    [
+     "Saturn",
+     "5"
+    ]
+   ],
+   "Aries": [
+    [
+     "Jupiter",
+     "6"
+    ],
+    [
+     "Venus",
+     "6"
+    ],
+    [
+     "Mercury",
+     "8"
+    ],
+    [
+     "Mars",
+     "5"
+    ],
+    [
+     "Saturn",
+     "5"
+    ]
+   ],
+   "Cancer": [
+    [
+     "Mars",
+     "7"
+    ],
+    [
+     "Venus",
+     "6"
+    ],
+    [
+     "Mercury",
+     "6"
+    ],
+    [
+     "Jupiter",
+     "7"
+    ],
+    [
+     "Saturn",
+     "4"
+    ]
+   ],
+   "Capricorn": [
+    [
+     "Mercury",
+     "7"
+    ],
+    [
+     "Jupiter",
+     "7"
+    ],
+    [
+     "Venus",
+     "8"
+    ],
+    [
+     "Saturn",
+     "4"
+    ],
+    [
+     "Mars",
+     "4"
+    ]
+   ],
+   "Gemini": [
+    [
+     "Mercury",
+     "6"
+    ],
+    [
+     "Venus",
+     "6"
+    ],
+    [
+     "Jupiter",
+     "5"
+    ],
+    [
+     "Mars",
+     "7"
+    ],
+    [
+     "Saturn",
+     "6"
+    ]
+   ],
+   "Leo": [
+    [
+     "Jupiter",
+     "6"
+    ],
+    [
+     "Venus",
+     "5"
+    ],
+    [
+     "Saturn",
+     "7"
+    ],
+    [
+     "Mercury",
+     "6"
+    ],
+    [
+     "Mars",
+     "6"
+    ]
+   ],
+   "Libra": [
+    [
+     "Saturn",
+     "6"
+    ],
+    [
+     "Mercury",
+     "8"
+    ],
+    [
+     "Jupiter",
+     "7"
+    ],
+    [
+     "Venus",
+     "7"
+    ],
+    [
+     "Mars",
+     "2"
+    ]
+   ],
+   "Pisces": [
+    [
+     "Venus",
+     "12"
+    ],
+    [
+     "Jupiter",
+     "4"
+    ],
+    [
+     "Mercury",
+     "3"
+    ],
+    [
+     "Mars",
+     "9"
+    ],
+    [
+     "Saturn",
+     "2"
+    ]
+   ],
+   "Sagittarius": [
+    [
+     "Jupiter",
+     "12"
+    ],
+    [
+     "Venus",
+     "5"
+    ],
+    [
+     "Mercury",
+     "4"
+    ],
+    [
+     "Mars",
+     "5"
+    ],
+    [
+     "Saturn",
+     "4"
+    ]
+   ],
+   "Scorpio": [
+    [
+     "Mars",
+     "7"
+    ],
+    [
+     "Venus",
+     "4"
+    ],
+    [
+     "Mercury",
+     "8"
+    ],
+    [
+     "Jupiter",
+     "5"
+    ],
+    [
+     "Saturn",
+     "6"
+    ]
+   ],
+   "Taurus": [
+    [
+     "Venus",
+     "8"
+    ],
+    [
+     "Mercury",
+     "6"
+    ],
+    [
+     "Jupiter",
+     "8"
+    ],
+    [
+     "Saturn",
+     "5"
+    ],
+    [
+     "Mars",
+     "3"
+    ]
+   ],
+   "Virgo": [
+    [
+     "Mercury",
+     "7"
+    ],
+    [
+     "Venus",
+     "10"
+    ],
+    [
+     "Jupiter",
+     "4"
+    ],
+    [
+     "Mars",
+     "7"
+    ],
+    [
+     "Saturn",
+     "2"
+    ]
+   ]
+  },
+  "verse": {
+   "Aquarius": [
+    [
+     "Mercury",
+     "7"
+    ],
+    [
+     "Venus",
+     "6"
+    ],
+    [
+     "Jupiter",
+     "7"
+    ],
+    [
+     "Mars",
+     "5"
+    ],
+    [
+     "Saturn",
+     "5"
+    ]
+   ],
+   "Aries": [
+    [
+     "Jupiter",
+     "6"
+    ],
+    [
+     "Venus",
+     "6"
+    ],
+    [
+     "Mercury",
+     "8"
+    ],
+    [
+     "Mars",
+     "5"
+    ],
+    [
+     "Saturn",
+     "5"
+    ]
+   ],
+   "Cancer": [
+    [
+     "Mars",
+     "7"
+    ],
+    [
+     "Venus",
+     "6"
+    ],
+    [
+     "Mercury",
+     "6"
+    ],
+    [
+     "Jupiter",
+     "7"
+    ],
+    [
+     "Saturn",
+     "4"
+    ]
+   ],
+   "Capricorn": [
+    [
+     "Mercury",
+     "7"
+    ],
+    [
+     "Jupiter",
+     "7"
+    ],
+    [
+     "Venus",
+     "8"
+    ],
+    [
+     "Saturn",
+     "4"
+    ],
+    [
+     "Mars",
+     "4"
+    ]
+   ],
+   "Gemini": [
+    [
+     "Mercury",
+     "6"
+    ],
+    [
+     "Venus",
+     "6"
+    ],
+    [
+     "Jupiter",
+     "5"
+    ],
+    [
+     "Mars",
+     "7"
+    ],
+    [
+     "Saturn",
+     "6"
+    ]
+   ],
+   "Leo": [
+    [
+     "Jupiter",
+     "6"
+    ],
+    [
+     "Venus",
+     "5"
+    ],
+    [
+     "Saturn",
+     "7"
+    ],
+    [
+     "Mercury",
+     "6"
+    ],
+    [
+     "Mars",
+     "6"
+    ]
+   ],
+   "Libra": [
+    [
+     "Saturn",
+     "6"
+    ],
+    [
+     "Mercury",
+     "8"
+    ],
+    [
+     "Jupiter",
+     "7"
+    ],
+    [
+     "Venus",
+     "7"
+    ],
+    [
+     "Mars",
+     "2"
+    ]
+   ],
+   "Pisces": [
+    [
+     "Venus",
+     "12"
+    ],
+    [
+     "Jupiter",
+     "4"
+    ],
+    [
+     "Mercury",
+     "3"
+    ],
+    [
+     "Mars",
+     "9"
+    ],
+    [
+     "Saturn",
+     "2"
+    ]
+   ],
+   "Sagittarius": [
+    [
+     "Jupiter",
+     "12"
+    ],
+    [
+     "Venus",
+     "5"
+    ],
+    [
+     "Mercury",
+     "4"
+    ],
+    [
+     "Mars",
+     "5"
+    ],
+    [
+     "Saturn",
+     "4"
+    ]
+   ],
+   "Scorpio": [
+    [
+     "Mars",
+     "7"
+    ],
+    [
+     "Venus",
+     "4"
+    ],
+    [
+     "Mercury",
+     "8"
+    ],
+    [
+     "Jupiter",
+     "5"
+    ],
+    [
+     "Saturn",
+     "6"
+    ]
+   ],
+   "Taurus": [
+    [
+     "Venus",
+     "8"
+    ],
+    [
+     "Mercury",
+     "6"
+    ],
+    [
+     "Jupiter",
+     "8"
+    ],
+    [
+     "Saturn",
+     "5"
+    ],
+    [
+     "Mars",
+     "3"
+    ]
+   ],
+   "Virgo": [
+    [
+     "Mercury",
+     "7"
+    ],
+    [
+     "Venus",
+     "10"
+    ],
+    [
+     "Jupiter",
+     "4"
+    ],
+    [
+     "Mars",
+     "7"
+    ],
+    [
+     "Saturn",
+     "2"
+    ]
+   ]
+  }
+ },
+ "T4_decan": {
+  "locator": "printed 190-193, 195 (Tajikalamkara; ST 1.30; Haribhatta)",
+  "name_in_five_dignities": "trairasika (triplicity), used for these decan lords in Samarasimha's list (printed 186-187, 190-193; n. 27)",
+  "rule_Haribhatta": {
+   "add_first": 2,
+   "add_second": 0,
+   "add_third": 5,
+   "count_from": "Sun",
+   "order": "weekday (n. 30)",
+   "reduce_by": 7
+  },
+  "rule_ST_1_30": {
+   "first_decans_from": "Mars",
+   "middle_decans_from": "Sun",
+   "order": "weekday (n. 28)",
+   "third_decans_from": "Venus"
+  },
+  "table_english": {
+   "Aquarius": [
+    "Venus",
+    "Mercury",
+    "Moon"
+   ],
+   "Aries": [
+    "Mars",
+    "Sun",
+    "Venus"
+   ],
+   "Cancer": [
+    "Venus",
+    "Mercury",
+    "Moon"
+   ],
+   "Capricorn": [
+    "Jupiter",
+    "Mars",
+    "Sun"
+   ],
+   "Gemini": [
+    "Jupiter",
+    "Mars",
+    "Sun"
+   ],
+   "Leo": [
+    "Saturn",
+    "Jupiter",
+    "Mars"
+   ],
+   "Libra": [
+    "Moon",
+    "Saturn",
+    "Jupiter"
+   ],
+   "Pisces": [
+    "Saturn",
+    "Jupiter",
+    "Mars"
+   ],
+   "Sagittarius": [
+    "Mercury",
+    "Moon",
+    "Saturn"
+   ],
+   "Scorpio": [
+    "Mars",
+    "Sun",
+    "Venus"
+   ],
+   "Taurus": [
+    "Mercury",
+    "Moon",
+    "Saturn"
+   ],
+   "Virgo": [
+    "Sun",
+    "Venus",
+    "Mercury"
+   ]
+  },
+  "table_sanskrit": {
+   "Aquarius": [
+    "Venus",
+    "Mercury",
+    "Moon"
+   ],
+   "Aries": [
+    "Mars",
+    "Sun",
+    "Venus"
+   ],
+   "Cancer": [
+    "Venus",
+    "Mercury",
+    "Moon"
+   ],
+   "Capricorn": [
+    "Jupiter",
+    "Mars",
+    "Sun"
+   ],
+   "Gemini": [
+    "Jupiter",
+    "Mars",
+    "Sun"
+   ],
+   "Leo": [
+    "Saturn",
+    "Jupiter",
+    "Mars"
+   ],
+   "Libra": [
+    "Moon",
+    "Saturn",
+    "Jupiter"
+   ],
+   "Pisces": [
+    "Saturn",
+    "Jupiter",
+    "Mars"
+   ],
+   "Sagittarius": [
+    "Mercury",
+    "Moon",
+    "Saturn"
+   ],
+   "Scorpio": [
+    "Mars",
+    "Sun",
+    "Venus"
+   ],
+   "Taurus": [
+    "Mercury",
+    "Moon",
+    "Saturn"
+   ],
+   "Virgo": [
+    "Sun",
+    "Venus",
+    "Mercury"
+   ]
+  },
+  "verse": {
+   "Aquarius": [
+    "Venus",
+    "Mercury",
+    "Moon"
+   ],
+   "Aries": [
+    "Mars",
+    "Sun",
+    "Venus"
+   ],
+   "Cancer": [
+    "Venus",
+    "Mercury",
+    "Moon"
+   ],
+   "Capricorn": [
+    "Jupiter",
+    "Mars",
+    "Sun"
+   ],
+   "Gemini": [
+    "Jupiter",
+    "Mars",
+    "Sun"
+   ],
+   "Leo": [
+    "Saturn",
+    "Jupiter",
+    "Mars"
+   ],
+   "Libra": [
+    "Moon",
+    "Saturn",
+    "Jupiter"
+   ],
+   "Pisces": [
+    "Saturn",
+    "Jupiter",
+    "Mars"
+   ],
+   "Sagittarius": [
+    "Mercury",
+    "Moon",
+    "Saturn"
+   ],
+   "Scorpio": [
+    "Mars",
+    "Sun",
+    "Venus"
+   ],
+   "Taurus": [
+    "Mercury",
+    "Moon",
+    "Saturn"
+   ],
+   "Virgo": [
+    "Sun",
+    "Venus",
+    "Mercury"
+   ]
+  }
+ },
+ "T5_ninth_part": {
+  "locator": "printed 194-197 (Tajikaratnamala; TYS 4.6; ST 1.61; TYS 4.25)",
+  "musallaha_rulers": "the rulers of the ninth-parts (printed 197); the Tajikabhusana day/night/constant lords are rejected as musallaha rulers",
+  "start_sign": {
+   "Aquarius": "Libra",
+   "Aries": "Aries",
+   "Cancer": "Cancer",
+   "Capricorn": "Capricorn",
+   "Gemini": "Libra",
+   "Leo": "Aries",
+   "Libra": "Libra",
+   "Pisces": "Cancer",
+   "Sagittarius": "Aries",
+   "Scorpio": "Cancer",
+   "Taurus": "Capricorn",
+   "Virgo": "Capricorn"
+  }
+ },
+ "T6_friendship_F4": {
+  "choice": "W1 leaves the choice of table to one's own tradition (printed 185)",
+  "locator": "printed 185 (Tajikasara 73)",
+  "others": "enemies",
+  "table_english": {
+   "Jupiter": {
+    "enemies": [
+     "Mercury",
+     "Rahu",
+     "Venus",
+     "Saturn"
+    ],
+    "friends": [
+     "Sun",
+     "Moon",
+     "Mars"
+    ]
+   },
+   "Mars": {
+    "enemies": [
+     "Mercury",
+     "Rahu",
+     "Venus",
+     "Saturn"
+    ],
+    "friends": [
+     "Sun",
+     "Moon",
+     "Jupiter"
+    ]
+   },
+   "Mercury": {
+    "enemies": [
+     "Sun",
+     "Moon",
+     "Mars",
+     "Jupiter"
+    ],
+    "friends": [
+     "Rahu",
+     "Venus",
+     "Saturn"
+    ]
+   },
+   "Moon": {
+    "enemies": [
+     "Mercury",
+     "Rahu",
+     "Venus",
+     "Saturn"
+    ],
+    "friends": [
+     "Mars",
+     "Jupiter",
+     "Sun"
+    ]
+   },
+   "Saturn": {
+    "enemies": [
+     "Sun",
+     "Moon",
+     "Mars",
+     "Jupiter"
+    ],
+    "friends": [
+     "Rahu",
+     "Mercury",
+     "Venus"
+    ]
+   },
+   "Sun": {
+    "enemies": [
+     "Mercury",
+     "Rahu",
+     "Venus",
+     "Saturn"
+    ],
+    "friends": [
+     "Moon",
+     "Mars",
+     "Jupiter"
+    ]
+   },
+   "Venus": {
+    "enemies": [
+     "Sun",
+     "Moon",
+     "Mars",
+     "Jupiter"
+    ],
+    "friends": [
+     "Rahu",
+     "Mercury",
+     "Saturn"
+    ]
+   }
+  },
+  "verse": {
+   "Jupiter": [
+    "Moon",
+    "Sun",
+    "Mars"
+   ],
+   "Mars": [
+    "Jupiter",
+    "Sun",
+    "Moon"
+   ],
+   "Mercury": [
+    "Saturn",
+    "Venus"
+   ],
+   "Moon": [
+    "Mars",
+    "Sun",
+    "Jupiter"
+   ],
+   "Rahu": [
+    "Saturn",
+    "Mercury",
+    "Venus"
+   ],
+   "Saturn": [
+    "Mercury",
+    "Venus"
+   ],
+   "Sun": [
+    "Mars",
+    "Moon",
+    "Jupiter"
+   ],
+   "Venus": [
+    "Mercury",
+    "Saturn"
+   ]
+  }
+ },
+ "T7_pancavargi": {
+  "ST_1_40_verse": {
+   "enemy": "a quarter",
+   "friend": "less by a quarter",
+   "neutral": "half",
+   "weak": "less than five after division by four"
+  },
+  "dignities_Samarasimha": [
+   "domicile",
+   "exaltation",
+   "hadda",
+   "triplicity (trairasika)",
+   "musallaha"
+  ],
+  "divisor_Paddhatibhusana_31": "one fourth of the sum",
+  "exaltation_rule_Balabhadra": "the distance between fall and planet, taken less than six signs; a ninth of its degrees",
+  "exaltation_rule_Vamana": "subtract the planet from its fall degree; if more than six signs, subtract from the circle; the degrees divided by nine",
+  "fivefold_table_english_p203": {
+   "columns": [
+    "Domicile",
+    "Hadda",
+    "Decan",
+    "Ninth-part"
+   ],
+   "rows": [
+    [
+     "Own",
+     "30",
+     "15",
+     "10",
+     "5"
+    ],
+    [
+     "Great friend",
+     "22;30",
+     "11;15",
+     "7;30",
+     "3;45"
+    ],
+    [
+     "Friend",
+     "15",
+     "7;30",
+     "5",
+     "2;30"
+    ],
+    [
+     "Neutral",
+     "7;30",
+     "3;45",
+     "2;30",
+     "1;15"
+    ],
+    [
+     "Enemy",
+     "3;45",
+     "1;52",
+     "1;15",
+     "0;37"
+    ],
+    [
+     "Great enemy",
+     "1;45",
+     "0;56",
+     "0;37",
+     "0;18"
+    ]
+   ]
+  },
+  "fivefold_verse_Tajikatilaka": {
+   "enemy": "one eighth",
+   "friend": "less by half",
+   "great_enemy": "one sixteenth",
+   "great_friend": "less by one quarter",
+   "neutral": "less by three quarters"
+  },
+  "fourfold_table_english_p203": [
+   [
+    "Domicile strength",
+    "30",
+    "22;30",
+    "15",
+    "7;30"
+   ],
+   [
+    "Hadda strength",
+    "15",
+    "11;15",
+    "7;30",
+    "3;45"
+   ],
+   [
+    "Decan strength",
+    "10",
+    "7;30",
+    "5",
+    "2;30"
+   ],
+   [
+    "Musallaha strength",
+    "5",
+    "3;45",
+    "2;30",
+    "1;15"
+   ]
+  ],
+  "full_values_Grahajnabharana": {
+   "decan": "10",
+   "divisor": "4",
+   "domicile": "30",
+   "exaltation": "20",
+   "hadda": "15",
+   "ninth_part": "5",
+   "total": "80"
+  },
+  "grading_Hillaja_periods": {
+   "full": "more than 10",
+   "little": "5",
+   "middling": "more than 5",
+   "no_strength": "less than 5"
+  },
+  "grading_Hillaja_year_ruler": {
+   "full": "more than 12",
+   "little": "6",
+   "middling": "more than 6"
+  },
+  "grading_Paddhatibhusana_31": {
+   "strong": "more than 10",
+   "weak": "less than 5"
+  },
+  "grading_Tajikasara_76": {
+   "excellent": "up to 15",
+   "happiness_and_wealth": "20",
+   "middling": "up to 10",
+   "powerless": "up to 5"
+  },
+  "locator": "printed 186-187, 198-207",
+  "twofold_table_english_p203": [
+   [
+    "Domicile",
+    "30",
+    "15",
+    "7;30"
+   ],
+   [
+    "Decan",
+    "15",
+    "7;30",
+    "3;45"
+   ],
+   [
+    "Hadda",
+    "10",
+    "5",
+    "2;30"
+   ],
+   [
+    "Ninth-part",
+    "5",
+    "2;30",
+    "1;15"
+   ]
+  ],
+  "twofold_table_sanskrit_p202": [
+   [
+    "grham",
+    "30",
+    "15",
+    "7 30"
+   ],
+   [
+    "dreskanah",
+    "15",
+    "7 30",
+    "3 45"
+   ],
+   [
+    "hadda",
+    "10",
+    "5",
+    "2 30"
+   ],
+   [
+    "navamsah",
+    "5",
+    "2 30",
+    "1 15"
+   ]
+  ],
+  "twofold_verse_Paddhatibhusana_30": {
+   "decan": "a third",
+   "domicile": [
+    "30",
+    "15",
+    "7;30"
+   ],
+   "hadda": "half of each",
+   "ninth_part": "a sixth"
+  },
+  "twofold_verse_Tajikasara_74_75": {
+   "decan_third": [
+    "10",
+    "5",
+    "2;30"
+   ],
+   "domicile": [
+    "30",
+    "15",
+    "7;30"
+   ],
+   "hadda_thirtieth_part": [
+    "15",
+    "7;30",
+    "four less by a quarter"
+   ],
+   "ninth_part": [
+    "5",
+    "2;30",
+    "half of that"
+   ]
+  }
+ },
+ "T8_triplicity_T1": {
+  "locator": "printed 451-453 (Tejahsimha, DA 5.1; Manittha)",
+  "table_english": {
+   "Aquarius": [
+    "Jupiter",
+    "Jupiter"
+   ],
+   "Aries": [
+    "Sun",
+    "Jupiter"
+   ],
+   "Cancer": [
+    "Venus",
+    "Mars"
+   ],
+   "Capricorn": [
+    "Mars",
+    "Mars"
+   ],
+   "Gemini": [
+    "Saturn",
+    "Mercury"
+   ],
+   "Leo": [
+    "Jupiter",
+    "Sun"
+   ],
+   "Libra": [
+    "Mercury",
+    "Saturn"
+   ],
+   "Pisces": [
+    "Moon",
+    "Moon"
+   ],
+   "Sagittarius": [
+    "Saturn",
+    "Saturn"
+   ],
+   "Scorpio": [
+    "Mars",
+    "Venus"
+   ],
+   "Taurus": [
+    "Venus",
+    "Moon"
+   ],
+   "Virgo": [
+    "Moon",
+    "Venus"
+   ]
+  },
+  "table_sanskrit": {
+   "Aquarius": [
+    "Jupiter",
+    "Jupiter"
+   ],
+   "Aries": [
+    "Sun",
+    "Jupiter"
+   ],
+   "Cancer": [
+    "Venus",
+    "Mars"
+   ],
+   "Capricorn": [
+    "Mars",
+    "Mars"
+   ],
+   "Gemini": [
+    "Saturn",
+    "Mercury"
+   ],
+   "Leo": [
+    "Jupiter",
+    "Sun"
+   ],
+   "Libra": [
+    "Mercury",
+    "Saturn"
+   ],
+   "Pisces": [
+    "Moon",
+    "Moon"
+   ],
+   "Sagittarius": [
+    "Saturn",
+    "Saturn"
+   ],
+   "Scorpio": [
+    "Mars",
+    "Venus"
+   ],
+   "Taurus": [
+    "Venus",
+    "Moon"
+   ],
+   "Virgo": [
+    "Moon",
+    "Venus"
+   ]
+  },
+  "verse_Manittha": {
+   "day": [
+    "Sun",
+    "Venus",
+    "Saturn",
+    "Venus",
+    "Jupiter",
+    "Moon",
+    "Mercury",
+    "Mars",
+    "Saturn",
+    "Mars",
+    "Jupiter",
+    "Moon"
+   ],
+   "night": [
+    "Jupiter",
+    "Moon",
+    "Mercury",
+    "Mars",
+    "Sun",
+    "Venus",
+    "Saturn",
+    "Venus",
+    "Saturn",
+    "Mars",
+    "Jupiter",
+    "Moon"
+   ]
+  },
+  "verse_Tejahsimha": {
+   "from_Aries_day": [
+    "Sun",
+    "Venus",
+    "Saturn",
+    "Venus"
+   ],
+   "from_Aries_night": [
+    "Jupiter",
+    "Moon",
+    "Mercury",
+    "Mars"
+   ],
+   "from_Leo": "reversed (day and night exchanged)",
+   "from_Sagittarius_constant": [
+    "Saturn",
+    "Mars",
+    "Jupiter",
+    "Moon"
+   ]
+  }
+ },
+ "T9_stated_strengths": {
+  "Mercury_hadda_in_Virgo_per_this_passage": "the first six degrees (n. 35: the table above gives 7)",
+  "Mercury_in_Virgo_maximum": "18",
+  "Sun_in_Aries": "17;30 (a deficiency of 2;30 from absence from its domicile)",
+  "Sun_in_Leo": "16 (a deficiency in exaltation strength)",
+  "locator": "printed 204-207",
+  "no_planet_reaches": "20"
+ },
+ "conventions": "Signs and planets in English. Degrees as printed, sexagesimal as 'd;mm' strings. Zero-based sign numbers only where W1 prints them so. Each form W1 prints (verse in translation, English table, Sanskrit table) is recorded separately, exactly as printed, without correction.",
+ "printed_tables_read_from": "the witness's text layer, parsed table by table; the verses read in translation by hand",
+ "transcriber": "Claude (first transcription)",
+ "witness": "W1",
+ "witness_sha256": "d2c4eff162a9db71273e872e2e9dc7868095727d50679ea78b89e7f9367f4215"
+}

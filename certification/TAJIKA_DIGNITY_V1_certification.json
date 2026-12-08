@@ -1,0 +1,626 @@
+{
+ "schema": "tajika_dignity_v1_certification",
+ "adr": "ADR-0151",
+ "date": "2026-12-06",
+ "scope": "TAJIKA_DIGNITY_V1 (engine/varshaphal/tajika_dignity.py; ADR-0151 s10 as amended by s12): the Tajika dignities of the seven planets (domicile, hadda, decan, ninth-part) under F4 and the twofold values, the exaltation strength and the pancavargi (vimshopaka) strength with divisor 4, exactly, at a longitude and over an interval; the zodiac suprema; the T1 triplicity; and an unpersisted component record of a verified VARSHA_RECORD_V1 annual base, each output proved STABLE or UNSTABLE across the birth-time interval, or UNKNOWN, with strength enclosures.",
+ "holdout_seed": "eb03f978654edf718bc5a2966eecbe0e1039b2b4",
+ "gates": {
+  "G1_witness_and_tables": {
+   "witness_sha256": {
+    "witness/transcription_claude.json": "52aaae0300521a6a4d923afd3f6a0d7cf5f2ef86ed62894ab2ce2dc7863476f2",
+    "witness/notes_claude.md": "c57e2bf684af0ceb1f9dacf7e764809ccc95a8286cde637c661aef6bb2eb9e62",
+    "witness/transcription_ceo.json": "07e7bed50650a893ad64630fdef4a03f955a74c5051619c362a135c104b63657"
+   },
+   "reconcile": "815 compared, 815 agree, 0 raw disagreements (rerun; equal as parsed JSON)",
+   "derive_freeze": "freeze.json reproduced exactly",
+   "tables_cells": {
+    "domicile": 12,
+    "exaltation": 7,
+    "hadda_pairs": 60,
+    "decans": 36,
+    "ninth_part_starts": 12,
+    "relations": 49,
+    "values": 12,
+    "divisors": 2,
+    "triplicity_cells": 24
+   },
+   "reconcile_perturbations_detected": [
+    "a hadda ruler swapped",
+    "Mercury's Virgo hadda set to 6",
+    "the Parashari drekkana in Aries",
+    "Rahu dropped",
+    "the 1;45 cell corrected to 1;52",
+    "the twofold row label corrected",
+    "a T2-style ruler for Sagittarius",
+    "a wrong ninth-part start",
+    "a wrong exaltation degree"
+   ],
+   "engine_perturbations_rejected": [
+    "DOMICILE",
+    "EXALTATION",
+    "HADDA",
+    "DECANS",
+    "NINTH_PART_START",
+    "F4_GROUPS",
+    "TWOFOLD",
+    "DIVISOR",
+    "EXALTATION_DIVISOR",
+    "TRIPLICITY_T1"
+   ],
+   "exercises": [
+    "varshaphal.tajika_dignity"
+   ]
+  },
+  "G2_isolation": {
+   "cells_differ": 27,
+   "cells_agree": 9,
+   "decans_equal_validator_st_1_30": true,
+   "imports": [
+    "engine.varshaphal",
+    "engine.varshaphal.record"
+   ],
+   "public_api": [
+    "DignityInterval",
+    "DignityPoint",
+    "DignityState",
+    "PlanetStrength",
+    "TajikaDignityComponent",
+    "TajikaDignityError",
+    "component_payload",
+    "dignity",
+    "interval_dignity",
+    "issue_component",
+    "relation",
+    "supremum",
+    "triplicity_ruler"
+   ],
+   "drekkana_substitution": {
+    "G2": 55,
+    "G3a": 107
+   },
+   "exercises": [
+    "varshaphal.tajika_dignity"
+   ]
+  },
+  "G3_known_answers_and_bounds": {
+   "G3a_cases": 194,
+   "reachable_states": 82,
+   "structural_impossibilities": [
+    "Moon.hadda.own",
+    "Sun.hadda.own"
+   ],
+   "G3b_suprema": {
+    "Sun": {
+     "supremum": "5765/432",
+     "where": [
+      [
+       "40/3",
+       "attained"
+      ]
+     ],
+     "attained": true
+    },
+    "Moon": {
+     "supremum": "2167/144",
+     "where": [
+      [
+       "110",
+       "attained"
+      ]
+     ],
+     "attained": true
+    },
+    "Mars": {
+     "supremum": "3697/216",
+     "where": [
+      [
+       "650/3",
+       "left_limit"
+      ]
+     ],
+     "attained": false
+    },
+    "Mercury": {
+     "supremum": "1279/72",
+     "where": [
+      [
+       "178",
+       "attained"
+      ]
+     ],
+     "attained": true
+    },
+    "Jupiter": {
+     "supremum": "1177/72",
+     "where": [
+      [
+       "346",
+       "left_limit"
+      ]
+     ],
+     "attained": false
+    },
+    "Venus": {
+     "supremum": "413/24",
+     "where": [
+      [
+       "30",
+       "attained"
+      ]
+     ],
+     "attained": true
+    },
+    "Saturn": {
+     "supremum": "2107/144",
+     "where": [
+      [
+       "292",
+       "attained"
+      ]
+     ],
+     "attained": true
+    }
+   },
+   "G3c": {
+    "Sun in Aries": "5765/432",
+    "Sun in Leo": "905/72",
+    "Mercury in Virgo": "1279/72"
+   },
+   "G3c_stated_values_compared_not_expected": {
+    "Sun in Aries": "35/2",
+    "Sun in Leo": "16"
+   },
+   "G3b_kind": "exposed consistency evidence, not a blind holdout (s10.11)",
+   "exercises": [
+    "varshaphal.tajika_dignity"
+   ]
+  },
+  "G4_protected_holdout": {
+   "points": 240,
+   "intervals": 60,
+   "triplicity_cells": 24,
+   "seed": "eb03f978654edf718bc5a2966eecbe0e1039b2b4",
+   "exercises": [
+    "varshaphal.tajika_dignity"
+   ]
+  },
+  "G5_component_and_stability": {
+   "births": 24,
+   "holdout": "fresh (ADR-0151 s12.4): seed 958f3d04073e7706c1c962f276875b07f855273e, label tajika-component-a1",
+   "states": {
+    "STABLE": 682,
+    "UNSTABLE": 8,
+    "UNKNOWN": 6
+   },
+   "outputs": 696,
+   "min_stable": 500,
+   "exposed_regression": {
+    "seed": "eb03f978654edf718bc5a2966eecbe0e1039b2b4",
+    "births": 24,
+    "states": {
+     "STABLE": 673,
+     "UNSTABLE": 9,
+     "UNKNOWN": 14
+    }
+   },
+   "enclosure": "R = B max(t* - r0, r1 - t*) + ETA (s12.1): each ENCLOSED strength's ends equal the validator's statement of it from the base's stored values, and hold every scanned longitude",
+   "a1_constructed": {
+    "c7": {
+     "covers": "retrograde, longer before t*: a hadda boundary above L",
+     "enclosure": [
+      "28191047440839403295347/4722366482869645213696",
+      "28382903023938948377997/4722366482869645213696"
+     ],
+     "expected": {
+      "hadda": "UNKNOWN",
+      "decan": "STABLE",
+      "ninth_part": "STABLE"
+     }
+    },
+    "c8": {
+     "covers": "retrograde, longer after t*: a sign cusp below L",
+     "enclosure": [
+      "141622290359368287703667/4722366482869645213696",
+      "141814145942467832786317/4722366482869645213696"
+     ],
+     "expected": {
+      "hadda": "UNKNOWN",
+      "decan": "UNKNOWN",
+      "ninth_part": "UNKNOWN"
+     }
+    },
+    "c9": {
+     "covers": "direct, longer before t*: a hadda boundary below L",
+     "enclosure": [
+      "28285494770496794186355/4722366482869645213696",
+      "28477350353596339269005/4722366482869645213696"
+     ],
+     "expected": {
+      "hadda": "UNKNOWN",
+      "decan": "STABLE",
+      "ninth_part": "STABLE"
+     }
+    },
+    "c10": {
+     "covers": "direct, longer after t*: a hadda boundary above L",
+     "enclosure": [
+      "28191047440839403295347/4722366482869645213696",
+      "28382903023938948377997/4722366482869645213696"
+     ],
+     "expected": {
+      "hadda": "UNKNOWN",
+      "decan": "STABLE",
+      "ninth_part": "STABLE"
+     }
+    },
+    "c11": {
+     "covers": "retrograde, longer after t*: wraps below 0",
+     "enclosure": [
+      "-48704126721076088205/4722366482869645213696",
+      "143151456378468994445/4722366482869645213696"
+     ],
+     "expected": {
+      "hadda": "UNKNOWN",
+      "decan": "STABLE",
+      "ninth_part": "UNKNOWN"
+     }
+    },
+    "c12": {
+     "covers": "retrograde, longer before t*: wraps above 360",
+     "enclosure": [
+      "1699908782376693850886771/4722366482869645213696",
+      "1700100637959793395969421/4722366482869645213696"
+     ],
+     "expected": {
+      "hadda": "UNKNOWN",
+      "decan": "STABLE",
+      "ninth_part": "UNKNOWN"
+     }
+    }
+   },
+   "source_selection": {
+    "sha256": "b231b5df34bf0137b2121240f8c6176e89f6945b26aca992b44e4a9b0aca2e89",
+    "carried_by": [
+     "DignityPoint",
+     "DignityInterval",
+     "28 dignity states per component (the triplicity carries None)",
+     "PlanetStrength",
+     "TajikaDignityComponent"
+    ],
+    "primitives_named_in_docstrings": [
+     "relation",
+     "supremum"
+    ]
+   },
+   "constructed": {
+    "c1_crossing_outputs": [
+     "hadda.Moon",
+     "ninth_part.Moon"
+    ],
+    "c1_birth": "1971-08-13T17:00:00",
+    "c3_birth": "2014-07-04T22:20:00",
+    "c3_scan": [
+     "Mercury",
+     "Saturn"
+    ],
+    "additional": [
+     "c4: the return outside its interval",
+     "c5: Saturn within ETA of a surface",
+     "c6: the triplicity over two cells, two combinations unattained"
+    ]
+   },
+   "refused": [
+    "a hand-built base: an identity with no stored record (L-d)",
+    "a relabelled coherent base (L-e)",
+    "a tampered stored base",
+    "a superseded base",
+    "a malformed identity",
+    "a wrong store",
+    "an AnnualBase object in place of an identity (hand-built)"
+   ],
+   "exercises": [
+    "varshaphal.tajika_dignity"
+   ]
+  },
+  "G6_negative_controls": {
+   "controls": 22,
+   "rejected_by": {
+    "NC1 hadda and decan values swapped (R1)": {
+     "G1d": 1,
+     "G3a": 194
+    },
+    "NC2 Mercury's Virgo hadda at 6 (R2)": {
+     "G1d": 1,
+     "G3a": 5
+    },
+    "NC3 note 35's ninth-part (R6)": {
+     "G3a": 7
+    },
+    "NC4a fourfold values in place of the twofold": {
+     "G1d": 1,
+     "G3a": 128
+    },
+    "NC4b fivefold values in place of the twofold": {
+     "G1d": 1,
+     "G3a": 155
+    },
+    "NC5 Mercury moved into the Sun's group": {
+     "G1d": 20,
+     "G3a": 101
+    },
+    "NC6 the exaltation arc not folded at 180": {
+     "G3a": 109
+    },
+    "NC7a a divisor of 5": {
+     "G1d": 1,
+     "G3a": 194
+    },
+    "NC7b exaltation omitted": {
+     "G3a": 187
+    },
+    "NC8 the Parashari drekkana in place of the Tajika decans": {
+     "G2": 55,
+     "G3a": 107
+    },
+    "NC9 20 whenever domicile and exaltation are both the planet's own": {
+     "G3a": 45
+    },
+    "NC10 a T2-style triplicity": {
+     "G1d": 1,
+     "G4c": 16
+    },
+    "NC11 T1 with day and night exchanged": {
+     "G1d": 1,
+     "G4c": 16
+    },
+    "NC12 each sign given the next sign's hadda row": {
+     "G1d": 1,
+     "G3a": 152
+    },
+    "NC13 stability from the recorded point only (no enclosure)": {
+     "G5c": 39
+    },
+    "NC14 sub-sign surfaces ignored (STABLE whenever the sign is)": {
+     "G5c": 14
+    },
+    "NC15 the base's failed rate proof ignored": {
+     "G5c": 4
+    },
+    "NC16 interval values judged at the interval ends only": {
+     "G4b": 50
+    },
+    "NC17 a hand-built or relabelled annual base accepted": {
+     "G5d": 3
+    },
+    "NC18 s10.6's old enclosure (s12.1)": {
+     "G5b": 231,
+     "G5c": 26
+    },
+    "NC19 the provenance removed from every output (s12.2)": {
+     "G5a": 24,
+     "G5e": 1
+    },
+    "NC20 the provenance's confidence relabelled high (s12.2)": {
+     "G5e": 1165
+    }
+   },
+   "exercises": [],
+   "exercises_note": "runs the other gates' checks against substituted copies of the module, so no production callable is the thing under test"
+  },
+  "G7_non_invasiveness_and_mutation": {
+   "pinned_files": 65,
+   "pins_commit": "b37537637119400529d9806efd5b812c2e44a5b3",
+   "mutants": 48,
+   "killed": 48,
+   "equivalent": [],
+   "regression": "every certifier, validator and pytest: the CI run and the local regression record (ADR-0151 s11)",
+   "exercises": [],
+   "exercises_note": "checks pinned blobs and the committed mutation audit; it calls no production callable"
+  }
+ },
+ "explicit_non_claims": [
+  "certified support pending the CEO's checkpoint and the owner's ratification; no P2 certification PASS is claimed by the builder",
+  "not a reading: no interpretation, prediction or confidence; no grading is applied; no year lord is chosen",
+  "F4's source selection stays low-confidence (D9); every friendship-dependent output carries it",
+  "R1 to R10 are ACE's source resolutions, not universal claims about W1",
+  "two transcriptions of one edition guard against misreading, not against an error in the edition",
+  "G3b is exposed consistency evidence, not a blind test",
+  "UNKNOWN is not UNSTABLE; rate bounds are inherited from P1, verified over a dense scan, not proved analytically",
+  "the enclosure assumes no direction of motion (s12.1); s10.6's directional formula is withdrawn",
+  "SOURCE_SELECTION is fixed provenance of the source choice (D9), not a computed, empirical or predictive confidence",
+  "the first G5 holdout (s10.9) is exposed regression evidence; the fresh holdout (s12.4) is the G5 acceptance",
+  "the component record is not persisted",
+  "Q8 s9's exit is not met; P3 to P6 are not authorized",
+  "synthetic births only; no real record"
+ ],
+ "environment": {
+  "python": "3.11.17"
+ },
+ "preconditions": {
+  "data_assets": {
+   "assets_verified": 3,
+   "sha256": {
+    "seas_18.se1": "a2cd8fc33807c78ca9a700c91c2e042258b12fc4796519e00781440b5ad8b2e2",
+    "semo_18.se1": "1ca07bd67c24374d77226180c20a4f9996cba013697894810518e7eb582ca4f7",
+    "sepl_18.se1": "ca1393ceab3a44fbc895887cf789c68819ae6a1cbc9b22225872dbe4ccd99a66"
+   }
+  },
+  "trust_records": {
+   "reference_binary": "swetest",
+   "reference_binary_sha256_verified": "f53943bb6ede1575974270e0a01aff9affdabe58315c1cf69ed4d4738346dac5",
+   "reference_binary_bytes": 712872,
+   "manifest_sha256_verified": "74de363ec1d335ecce26e891634ca9358a4ac198c56c226f22c3d6b4c3401ad1",
+   "manifest_blob_id_verified": "0885f0446ba4306c7afa78eef06a0be2e7b6c5a7",
+   "manifest_anchor_commit": "a62a2c8f9e021575deeac7dee61f53aaae1bc265",
+   "cross_record_assets_agreed": 3,
+   "residual_limitation": "coordinated edits to every repository-held trust record cannot be cryptographically prevented by an in-repository trust anchor; only upstream provenance would anchor this, and it is out of M1 scope"
+  },
+  "anti_fitting": {
+   "modules_scanned": 253,
+   "findings": [],
+   "justified_exceptions": [
+    "Frozen holdout declarations and oracle imports are permitted only outside engine/; all scanned sources remain subject to suspicious-identifier detection."
+   ]
+  }
+ },
+ "result": "PASS",
+ "capability_schema": "ace-capability-enumeration-v1",
+ "capabilities": [
+  {
+   "id": "varshaphal.tajika_dignity",
+   "members": [
+    {
+     "callable": "engine.varshaphal.tajika_dignity.relation",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "G1_witness_and_tables",
+      "G3_known_answers_and_bounds"
+     ]
+    },
+    {
+     "callable": "engine.varshaphal.tajika_dignity.dignity",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "G2_isolation",
+      "G3_known_answers_and_bounds",
+      "G4_protected_holdout"
+     ]
+    },
+    {
+     "callable": "engine.varshaphal.tajika_dignity.interval_dignity",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "G3_known_answers_and_bounds",
+      "G4_protected_holdout"
+     ]
+    },
+    {
+     "callable": "engine.varshaphal.tajika_dignity.supremum",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "G3_known_answers_and_bounds"
+     ]
+    },
+    {
+     "callable": "engine.varshaphal.tajika_dignity.triplicity_ruler",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "G4_protected_holdout"
+     ]
+    },
+    {
+     "callable": "engine.varshaphal.tajika_dignity.issue_component",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "G5_component_and_stability"
+     ]
+    },
+    {
+     "callable": "engine.varshaphal.tajika_dignity.component_payload",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "G5_component_and_stability"
+     ]
+    },
+    {
+     "callable": "engine.varshaphal.tajika_dignity.DOMICILE",
+     "kind": "data",
+     "disposition": "GATED",
+     "exercised_by": [
+      "G1_witness_and_tables"
+     ]
+    },
+    {
+     "callable": "engine.varshaphal.tajika_dignity.EXALTATION",
+     "kind": "data",
+     "disposition": "GATED",
+     "exercised_by": [
+      "G1_witness_and_tables"
+     ]
+    },
+    {
+     "callable": "engine.varshaphal.tajika_dignity.HADDA",
+     "kind": "data",
+     "disposition": "GATED",
+     "exercised_by": [
+      "G1_witness_and_tables"
+     ]
+    },
+    {
+     "callable": "engine.varshaphal.tajika_dignity.DECANS",
+     "kind": "data",
+     "disposition": "GATED",
+     "exercised_by": [
+      "G1_witness_and_tables"
+     ]
+    },
+    {
+     "callable": "engine.varshaphal.tajika_dignity.NINTH_PART_START",
+     "kind": "data",
+     "disposition": "GATED",
+     "exercised_by": [
+      "G1_witness_and_tables"
+     ]
+    },
+    {
+     "callable": "engine.varshaphal.tajika_dignity.F4_GROUPS",
+     "kind": "data",
+     "disposition": "GATED",
+     "exercised_by": [
+      "G1_witness_and_tables"
+     ]
+    },
+    {
+     "callable": "engine.varshaphal.tajika_dignity.TWOFOLD",
+     "kind": "data",
+     "disposition": "GATED",
+     "exercised_by": [
+      "G1_witness_and_tables"
+     ]
+    },
+    {
+     "callable": "engine.varshaphal.tajika_dignity.DIVISOR",
+     "kind": "data",
+     "disposition": "GATED",
+     "exercised_by": [
+      "G1_witness_and_tables"
+     ]
+    },
+    {
+     "callable": "engine.varshaphal.tajika_dignity.EXALTATION_DIVISOR",
+     "kind": "data",
+     "disposition": "GATED",
+     "exercised_by": [
+      "G1_witness_and_tables"
+     ]
+    },
+    {
+     "callable": "engine.varshaphal.tajika_dignity.TRIPLICITY_T1",
+     "kind": "data",
+     "disposition": "GATED",
+     "exercised_by": [
+      "G1_witness_and_tables"
+     ]
+    },
+    {
+     "callable": "engine.varshaphal.tajika_dignity.SOURCE_SELECTION",
+     "kind": "data",
+     "disposition": "GATED",
+     "exercised_by": [
+      "G5_component_and_stability"
+     ]
+    }
+   ]
+  }
+ ],
+ "scope_not_gated": [],
+ "_artifact_name": "TAJIKA_DIGNITY_V1_certification.json",
+ "_slug": "tajika_dignity"
+}

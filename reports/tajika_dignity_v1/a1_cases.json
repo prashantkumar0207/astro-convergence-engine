@@ -1,0 +1,466 @@
+{
+ "c7": {
+  "covers": "retrograde, longer before t*: a hadda boundary above L",
+  "planet": "Mercury",
+  "longitude": 5.99,
+  "speed": -2.0,
+  "t_star_minus_r0": "1/128",
+  "r1_minus_t_star": "1/1024",
+  "enclosure": [
+   "28191047440839403295347/4722366482869645213696",
+   "28382903023938948377997/4722366482869645213696"
+  ],
+  "old_enclosure": [
+   "28191047440839403295347/4722366482869645213696",
+   "28298970338403569915277/4722366482869645213696"
+  ],
+  "linear_ends": [
+   "3370970709365883/562949953421312",
+   "3380866314015867/562949953421312"
+  ],
+  "admissible_hull": [
+   "1720645273633171763/288230376151711744",
+   "1732354632664335053/288230376151711744"
+  ],
+  "expected": {
+   "hadda": {
+    "state": "UNKNOWN",
+    "possible": [
+     "Jupiter:enemy",
+     "Venus:friend"
+    ]
+   },
+   "decan": {
+    "state": "STABLE",
+    "possible": [
+     "Mars:enemy"
+    ]
+   },
+   "ninth_part": {
+    "state": "STABLE",
+    "possible": [
+     "Venus:friend"
+    ]
+   }
+  },
+  "expected_strength": [
+   "789672642803569694003827/170005193383307227693056",
+   "316414789061173255016239/56668397794435742564352"
+  ],
+  "old_formula": {
+   "hadda": {
+    "state": "STABLE",
+    "possible": [
+     "Jupiter:enemy"
+    ]
+   },
+   "decan": {
+    "state": "STABLE",
+    "possible": [
+     "Mars:enemy"
+    ]
+   },
+   "ninth_part": {
+    "state": "STABLE",
+    "possible": [
+     "Venus:friend"
+    ]
+   }
+  },
+  "old_formula_fails": [
+   "misses the linear trajectory",
+   "misses an admissible extreme",
+   "hadda: an admissible value is not possible",
+   "hadda: STABLE while the linear trajectory crosses",
+   "the strength enclosure misses an admissible strength"
+  ]
+ },
+ "c8": {
+  "covers": "retrograde, longer after t*: a sign cusp below L",
+  "planet": "Mercury",
+  "longitude": 30.01,
+  "speed": -2.0,
+  "t_star_minus_r0": "1/1024",
+  "r1_minus_t_star": "1/128",
+  "enclosure": [
+   "141622290359368287703667/4722366482869645213696",
+   "141814145942467832786317/4722366482869645213696"
+  ],
+  "old_enclosure": [
+   "141706223044903666166387/4722366482869645213696",
+   "141814145942467832786317/4722366482869645213696"
+  ],
+  "linear_ends": [
+   "8442666004575683/281474976710656",
+   "8447613806900675/281474976710656"
+  ],
+  "admissible_hull": [
+   "8643938908797288243/288230376151711744",
+   "8655648267828451533/288230376151711744"
+  ],
+  "expected": {
+   "hadda": {
+    "state": "UNKNOWN",
+    "possible": [
+     "Saturn:friend",
+     "Venus:friend"
+    ]
+   },
+   "decan": {
+    "state": "UNKNOWN",
+    "possible": [
+     "Mercury:own",
+     "Venus:friend"
+    ]
+   },
+   "ninth_part": {
+    "state": "UNKNOWN",
+    "possible": [
+     "Jupiter:enemy",
+     "Saturn:friend"
+    ]
+   }
+  },
+  "expected_strength": [
+   "1115610377451232613028467/170005193383307227693056",
+   "1700195085289450753305997/170005193383307227693056"
+  ],
+  "old_formula": {
+   "hadda": {
+    "state": "STABLE",
+    "possible": [
+     "Venus:friend"
+    ]
+   },
+   "decan": {
+    "state": "STABLE",
+    "possible": [
+     "Mercury:own"
+    ]
+   },
+   "ninth_part": {
+    "state": "STABLE",
+    "possible": [
+     "Saturn:friend"
+    ]
+   }
+  },
+  "old_formula_fails": [
+   "misses the linear trajectory",
+   "misses an admissible extreme",
+   "hadda: an admissible value is not possible",
+   "hadda: STABLE while the linear trajectory crosses",
+   "decan: an admissible value is not possible",
+   "decan: STABLE while the linear trajectory crosses",
+   "ninth_part: an admissible value is not possible",
+   "ninth_part: STABLE while the linear trajectory crosses",
+   "the strength enclosure misses an admissible strength"
+  ]
+ },
+ "c9": {
+  "covers": "direct, longer before t*: a hadda boundary below L",
+  "planet": "Mercury",
+  "longitude": 6.01,
+  "speed": 2.0,
+  "t_star_minus_r0": "1/128",
+  "r1_minus_t_star": "1/1024",
+  "enclosure": [
+   "28285494770496794186355/4722366482869645213696",
+   "28477350353596339269005/4722366482869645213696"
+  ],
+  "old_enclosure": [
+   "28285494770496794186355/4722366482869645213696",
+   "28393417668060960806285/4722366482869645213696"
+  ],
+  "linear_ends": [
+   "3374533127039877/562949953421312",
+   "3384428731689861/562949953421312"
+  ],
+  "admissible_hull": [
+   "1726409881156205875/288230376151711744",
+   "1738119240187369165/288230376151711744"
+  ],
+  "expected": {
+   "hadda": {
+    "state": "UNKNOWN",
+    "possible": [
+     "Jupiter:enemy",
+     "Venus:friend"
+    ]
+   },
+   "decan": {
+    "state": "STABLE",
+    "possible": [
+     "Mars:enemy"
+    ]
+   },
+   "ninth_part": {
+    "state": "STABLE",
+    "possible": [
+     "Venus:friend"
+    ]
+   }
+  },
+  "expected_strength": [
+   "263255696711075694964945/56668397794435742564352",
+   "949338814513177155939725/170005193383307227693056"
+  ],
+  "old_formula": {
+   "hadda": {
+    "state": "UNKNOWN",
+    "possible": [
+     "Jupiter:enemy",
+     "Venus:friend"
+    ]
+   },
+   "decan": {
+    "state": "STABLE",
+    "possible": [
+     "Mars:enemy"
+    ]
+   },
+   "ninth_part": {
+    "state": "STABLE",
+    "possible": [
+     "Venus:friend"
+    ]
+   }
+  },
+  "old_formula_fails": [
+   "misses an admissible extreme",
+   "the strength enclosure misses an admissible strength"
+  ]
+ },
+ "c10": {
+  "covers": "direct, longer after t*: a hadda boundary above L",
+  "planet": "Mercury",
+  "longitude": 5.99,
+  "speed": 2.0,
+  "t_star_minus_r0": "1/1024",
+  "r1_minus_t_star": "1/128",
+  "enclosure": [
+   "28191047440839403295347/4722366482869645213696",
+   "28382903023938948377997/4722366482869645213696"
+  ],
+  "old_enclosure": [
+   "28274980126374781758067/4722366482869645213696",
+   "28382903023938948377997/4722366482869645213696"
+  ],
+  "linear_ends": [
+   "3370970709365883/562949953421312",
+   "3380866314015867/562949953421312"
+  ],
+  "admissible_hull": [
+   "1720645273633171763/288230376151711744",
+   "1732354632664335053/288230376151711744"
+  ],
+  "expected": {
+   "hadda": {
+    "state": "UNKNOWN",
+    "possible": [
+     "Jupiter:enemy",
+     "Venus:friend"
+    ]
+   },
+   "decan": {
+    "state": "STABLE",
+    "possible": [
+     "Mars:enemy"
+    ]
+   },
+   "ninth_part": {
+    "state": "STABLE",
+    "possible": [
+     "Venus:friend"
+    ]
+   }
+  },
+  "expected_strength": [
+   "789672642803569694003827/170005193383307227693056",
+   "316414789061173255016239/56668397794435742564352"
+  ],
+  "old_formula": {
+   "hadda": {
+    "state": "UNKNOWN",
+    "possible": [
+     "Jupiter:enemy",
+     "Venus:friend"
+    ]
+   },
+   "decan": {
+    "state": "STABLE",
+    "possible": [
+     "Mars:enemy"
+    ]
+   },
+   "ninth_part": {
+    "state": "STABLE",
+    "possible": [
+     "Venus:friend"
+    ]
+   }
+  },
+  "old_formula_fails": [
+   "misses an admissible extreme",
+   "the strength enclosure misses an admissible strength"
+  ]
+ },
+ "c11": {
+  "covers": "retrograde, longer after t*: wraps below 0",
+  "planet": "Mercury",
+  "longitude": 0.01,
+  "speed": -2.0,
+  "t_star_minus_r0": "1/1024",
+  "r1_minus_t_star": "1/128",
+  "enclosure": [
+   "-48704126721076088205/4722366482869645213696",
+   "143151456378468994445/4722366482869645213696"
+  ],
+  "old_enclosure": [
+   "35228558814302374515/4722366482869645213696",
+   "143151456378468994445/4722366482869645213696"
+  ],
+  "linear_ends": [
+   "-3242591731706757/576460752303423488",
+   "6890507429876859/576460752303423488"
+  ],
+  "admissible_hull": [
+   "-5944751508129055/576460752303423488",
+   "17473966554197525/576460752303423488"
+  ],
+  "expected": {
+   "hadda": {
+    "state": "UNKNOWN",
+    "possible": [
+     "Jupiter:enemy",
+     "Saturn:friend"
+    ]
+   },
+   "decan": {
+    "state": "STABLE",
+    "possible": [
+     "Mars:enemy"
+    ]
+   },
+   "ninth_part": {
+    "state": "UNKNOWN",
+    "possible": [
+     "Jupiter:enemy",
+     "Mars:enemy"
+    ]
+   }
+  },
+  "expected_strength": [
+   "25/6",
+   "245/48"
+  ],
+  "old_formula": {
+   "hadda": {
+    "state": "STABLE",
+    "possible": [
+     "Jupiter:enemy"
+    ]
+   },
+   "decan": {
+    "state": "STABLE",
+    "possible": [
+     "Mars:enemy"
+    ]
+   },
+   "ninth_part": {
+    "state": "STABLE",
+    "possible": [
+     "Mars:enemy"
+    ]
+   }
+  },
+  "old_formula_fails": [
+   "misses the linear trajectory",
+   "misses an admissible extreme",
+   "hadda: an admissible value is not possible",
+   "hadda: STABLE while the linear trajectory crosses",
+   "ninth_part: an admissible value is not possible",
+   "ninth_part: STABLE while the linear trajectory crosses",
+   "the strength enclosure misses an admissible strength"
+  ]
+ },
+ "c12": {
+  "covers": "retrograde, longer before t*: wraps above 360",
+  "planet": "Mercury",
+  "longitude": 359.99,
+  "speed": -2.0,
+  "t_star_minus_r0": "1/128",
+  "r1_minus_t_star": "1/1024",
+  "enclosure": [
+   "1699908782376693850886771/4722366482869645213696",
+   "1700100637959793395969421/4722366482869645213696"
+  ],
+  "old_enclosure": [
+   "1699908782376693850886771/4722366482869645213696",
+   "1700016705274258017506701/4722366482869645213696"
+  ],
+  "linear_ends": [
+   "1583244173597737/4398046511104",
+   "1583321483009065/4398046511104"
+  ],
+  "admissible_hull": [
+   "103754198431339131699/288230376151711744",
+   "103765907790370294989/288230376151711744"
+  ],
+  "expected": {
+   "hadda": {
+    "state": "UNKNOWN",
+    "possible": [
+     "Jupiter:enemy",
+     "Saturn:friend"
+    ]
+   },
+   "decan": {
+    "state": "STABLE",
+    "possible": [
+     "Mars:enemy"
+    ]
+   },
+   "ninth_part": {
+    "state": "UNKNOWN",
+    "possible": [
+     "Jupiter:enemy",
+     "Mars:enemy"
+    ]
+   }
+  },
+  "expected_strength": [
+   "25/6",
+   "245/48"
+  ],
+  "old_formula": {
+   "hadda": {
+    "state": "STABLE",
+    "possible": [
+     "Saturn:friend"
+    ]
+   },
+   "decan": {
+    "state": "STABLE",
+    "possible": [
+     "Mars:enemy"
+    ]
+   },
+   "ninth_part": {
+    "state": "STABLE",
+    "possible": [
+     "Jupiter:enemy"
+    ]
+   }
+  },
+  "old_formula_fails": [
+   "misses the linear trajectory",
+   "misses an admissible extreme",
+   "hadda: an admissible value is not possible",
+   "hadda: STABLE while the linear trajectory crosses",
+   "ninth_part: an admissible value is not possible",
+   "ninth_part: STABLE while the linear trajectory crosses",
+   "the strength enclosure misses an admissible strength"
+  ]
+ }
+}

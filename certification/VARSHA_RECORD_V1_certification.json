@@ -1,7 +1,7 @@
 {
  "schema": "varsha_record_v1_certification",
  "adr": "ADR-0150",
- "date": "2026-12-05",
+ "date": "2026-12-06",
  "scope": "VARSHA_RECORD_V1 (engine/varshaphal/): for a root natal chart held in H0 with a whole-second local time, a stated precision and a latitude within 60 degrees, an append-only ParentBinding, then for 1 to 119 completed years an append-only annual base record: SOLAR_RETURN_V1's SR(n) and SR(n + 1) with their intervals, the seven planets' signs and the Varsha Lagna at SR(n) at the birthplace, day or night (DN1) and the Muntha (M1), each proved STABLE or UNSTABLE across the birth-time interval, or UNKNOWN, with joint cells; its lineage, validity membership and supersession.",
  "holdout_seed": "04c94be4afa070d316c73d9feaec2cb6e04e8d1d",
  "gates": {
@@ -718,7 +718,10 @@
     "engine.models.birth_data",
     "engine.services.time_service",
     "engine.transits.solar_return",
+    "engine.varshaphal",
+    "engine.varshaphal.record",
     "engine.varshaphal.store",
+    "fractions",
     "hashlib",
     "json",
     "math",
@@ -783,7 +786,7 @@
    "residual_limitation": "coordinated edits to every repository-held trust record cannot be cryptographically prevented by an in-repository trust anchor; only upstream provenance would anchor this, and it is out of M1 scope"
   },
   "anti_fitting": {
-   "modules_scanned": 250,
+   "modules_scanned": 253,
    "findings": [],
    "justified_exceptions": [
     "Frozen holdout declarations and oracle imports are permitted only outside engine/; all scanned sources remain subject to suspicious-identifier detection."
