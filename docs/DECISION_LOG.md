@@ -17554,6 +17554,65 @@ G1 to G4 were rerun inside the same certifier run and gave s11.3's results.
 It does not claim a P2 certification PASS, merge anything, start P3 to P6, use real data, predict, compute confidence, change the
 tables, F4, T1, P1 or the witness, delete scratch material, or start a Codex task.
 
+### 14. CEO PASS and owner ratification; normal merge of PR #80 authorized (PR #80 comments `7509822315` and `7509928567`)
+
+**CEO certification checkpoint (comment `7509822315`): PASS.**
+- **Scope:** `TAJIKA_DIGNITY_V1` (P2), A1 included: the bounded F4/T1 computational component and its declared uncertainty and
+  lineage contract. Not empirical prediction or confidence.
+- **Exact approved head:** `979f93ca90bf4734b673b7e913408d40a43faeb6`.
+- **Base:** `main` `b37537637119400529d9806efd5b812c2e44a5b3`.
+- **CI:** run `47675782766`, 4/4.
+
+It supersedes the HOLD in comment `7459282242`. B1 and B2 are closed:
+- **B1:** the CEO independently reproduced c7 to c12 in exact rational arithmetic, including the old formula's failures.
+  The proof is conditional on P1's inherited absolute rate bounds, with their dense-scan, not-analytic disclosure kept.
+- **B2:** the CEO recomputed the provenance hash `b231b5df...2e89`, and accepted the primitive convention:
+  - `relation` and `supremum` are bare computational primitives that document `SOURCE_SELECTION`;
+  - the official result records carry it;
+  - a future consumer exposing a primitive-derived result must carry this fixed metadata, which is not a computed
+    confidence.
+
+The CEO's stated limits:
+- the repository suite, the mutation battery and the fresh protected holdout were not independently rerun (the CI logs and
+  committed evidence were read);
+- the local order of the first draw and the scratch stash remain Claude-reported, consistent with the committed chronology.
+
+The PASS was not itself a ratification or a merge authorization.
+
+**Owner ratification and merge authorization (comment `7509928567`, ASCII transcription):**
+
+> The owner explicitly replied "Ratify P2 and authorize merge" to CEO PASS comment 7509822315. P2 TAJIKA_DIGNITY_V1,
+> including A1/B1/B2, is owner-ratified. Normal two-parent merge of PR #80 is authorized at approved head
+> 979f93ca90bf4734b673b7e913408d40a43faeb6, base/main b37537637119400529d9806efd5b812c2e44a5b3, CI 47675782766 4/4; these refs and successful CI
+> were reverified before this comment.
+>
+> Claude: append the CEO PASS and owner ratification to ADR-0151, reconcile canonical execution/handoff/status records.
+> Prove any records-only commit preserves all non-record files byte-for-byte against the approved head and passes
+> four-job CI. Recheck clean working tree, base/head, mergeability and CI; ready PR #80 and merge normally with
+> exact-head protection. Verify merge SHA, two parents, approved implementation/tree integrity, and post-merge main CI
+> 4/4; return one concise closure checkpoint on #80. Preserve branch, frozen evidence and scratch material. Stop on
+> actual scope drift, unexpected conflict or failed verification. No squash, rebase, force-push, branch/scratch
+> deletion, unrelated redaction, P3-P6 work, real data, prediction/confidence or Codex task authorized. The historical
+> machine-path issue remains separate; do not reproduce or alter it under this merge authorization.
+
+**Effect:**
+- `TAJIKA_DIGNITY_V1` (P2, `ADR-0151` s10 to s13) is owner-ratified as certified support, not a declared production
+  analytical input.
+- It takes effect with the PR #80 merge, recorded in `docs/ENGINE_STATUS.md` (3.7.1) and `docs/ACE_EXECUTION_STATE.md`.
+- F4 stays low-confidence (D9), carried as fixed provenance. P2 applies no grading, chooses no year lord and interprets
+  nothing.
+
+**Records-only commit.** This entry, the state, the handoff and `ENGINE_STATUS.md` are recorded in one commit on top of
+the approved head. Its diff from `979f93c` touches only these four record files; the PR #80 merge checkpoint proves it. It
+must be green on four-job CI before the merge.
+
+**Closure (established workflow, as for PR #81).**
+- The merge SHA, two parents, tree integrity and the post-merge CI run are reported in the PR #80 merge checkpoint.
+- `main` itself is not committed to directly. The next branch reconciles the state and handoff fields that name the merge.
+
+**Not done:** no squash or rebase, force-push, branch deletion, scratch deletion, P3 to P6, real data, prediction or
+confidence, or Codex task. The historical machine-path issue is separate and untouched.
+
 ---
 
 ## ADR-0152 - Forensic remediation bundle (F11, D1 to D7) ratified: Tier-0 fractional-second carry, KP full-profile judgment guard and sign-boundary proximity, transit `entered_division`, TRIKALAM local-day contract, H2 pre-selection exposure, DP-040 1-B/2-A/3-A, exact crossing roots and enumerated re-pins (owner decision)

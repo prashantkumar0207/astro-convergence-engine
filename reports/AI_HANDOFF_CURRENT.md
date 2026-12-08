@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | INDEX ONLY - navigation aid, not evidence. See "What this file is" below. |
-| Version | 10.15.0 |
+| Version | 10.16.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-06 (`ADR-0151` s13: A1 implemented and certified by the builder's run; the P2 delta checkpoint.) |
+| Last updated | 2026-12-08 (`ADR-0151` s14: P2 CEO PASS and owner ratification; PR #80 merge authorized.) |
 | Review cadence | Regenerate at the start of a session if stale; not load-bearing if it isn't. |
 
 # AI handoff: current state index
@@ -69,6 +69,21 @@ python scripts/check_adr_numbering.py             # highest issued ADR number
 - `CLAUDE.md` and `.claude/rules/*.md` - operating rules for an AI collaborator in this repository.
 
 ## Task handoff log (Claude -> ChatGPT, most recent first)
+
+### 2026-12-08 - `ADR-0151` s14: P2 CEO PASS and owner ratification; normal merge of PR #80 authorized (records only)
+
+- **CEO PASS:** PR #80 comment `7509822315`.
+  - Covers `TAJIKA_DIGNITY_V1` with A1; B1 and B2 are closed.
+  - Exact head `979f93c`, base `b375376`, CI `47675782766` 4/4.
+  - Supersedes the HOLD `7459282242`.
+- **Owner ratification and merge authorization:** comment `7509928567`.
+- **This commit:** records only.
+  - `ADR-0151` s14, state 8.16.0, this handoff 10.16.0, and `ENGINE_STATUS.md` 3.7.1, where `TAJIKA_DIGNITY_V1` is certified
+    support, not declared, effective on the merge.
+  - Every non-record file is byte-identical to `979f93c`.
+- **Next:** CI 4/4 on this commit, the normal two-parent merge, post-merge verification and the closure checkpoint on PR #80.
+- **Not done:** no squash, rebase, force-push, deletion, P3 to P6, real data, prediction or confidence, or Codex task. The
+  historical machine-path issue is separate and untouched.
 
 ### 2026-12-06 - `ADR-0151` s13: A1 (B1, B2) implemented and certified by the builder's run (P2 delta checkpoint)
 

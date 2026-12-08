@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | **ACCEPTED (`ADR-0062`) - canonical, machine-checkable current-state record.** Regenerate/refresh on every meaningful implementation task, same discipline as `reports/AI_HANDOFF_CURRENT.md`. |
-| Version | 8.15.0 |
+| Version | 8.16.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-06 (**`ADR-0151` s13: A1 (B1, B2) implemented, certified by the builder's run and self-audited; the P2 delta checkpoint is posted on PR #80. No P2 certification PASS is claimed.**) |
+| Last updated | 2026-12-08 (**`ADR-0151` s14: the CEO's P2 PASS (PR #80 comment `7509822315`) and the owner's ratification and merge authorization (comment `7509928567`); effective on the PR #80 merge.**) |
 | Review cadence | Refresh at the start of a session if stale; not load-bearing if it isn't. |
 
 # ACE execution state
@@ -43,22 +43,22 @@ independently is in these fields plus the pointers they name.
 | Field | Value |
 |---|---|
 | `CURRENT_PHASE` | **VARSHAPHAL entered** (`ADR-0150` s1). CONVERGENCE V1 exited (`ADR-0147`); INTERPRETATION exited (`ADR-0138`). The `ADR-0152` forensic remediation is in force on `main` (PR #81 merged, `b375376`); no phase change. |
-| `CURRENT_MILESTONE` | P2 `TAJIKA_DIGNITY_V1` (`ADR-0151`; D9 F4, D19 T1): **A1 implemented and at the CEO's delta checkpoint** (s13). A1 frozen at `958f3d0` (the fresh G5 seed); the engine unchanged since `e733a08`, committed before the fresh draw. On `main`: P1 and the `ADR-0152` remediation. Q8 s9's exit is not met. |
-| `CURRENT_AUTHORIZED_TASK` | P2 B1/B2 only (`ADR-0151` s12; CEO comment `7459282242`): the corrected enclosure and the provenance, the amended validator and certifier, the fresh G5 holdout, the mutation audit, regression, CI and one delta checkpoint. Not authorized: any merge, P3 to P6, real data, prediction, confidence, changes to the tables, F4, T1, P1 or the witness, a P2 PASS by Claude, Codex. |
-| `TASK_OWNER` | CHATGPT (CEO: the P2 delta checkpoint), then the owner. |
-| `STATUS` | Two certified analytical systems (Parashari; KP, `ADR-0139`). Certified support, not declared: `PARASHARI_HOUSE_LORD_V1`, `SOLAR_RETURN_V1`, `SUPPORT_PATHS_V1`, `VARSHA_RECORD_V1`. In force on `main` since the PR #81 merge (`b375376`; `ADR-0152` s5): `TRANSIT_V1` gates F to H and the three overclaims disposed; `TRIKALAM_V1` local-day contract; `EVIDENCE_FOUNDATIONS_V1` H2 exposure rule; Tier-0 fractional-second carry; KP judgment guard and sign-boundary fields. P2 (PR #80, unmerged) proposes `TAJIKA_DIGNITY_V1` as certified support, not declared, effective only on the CEO's checkpoint, the owner's ratification and the merge. |
-| `LAST_COMPLETED_ACTION` | `ADR-0151` s13: the corrected enclosure and the D9 provenance; 255 tests; the fresh G5 holdout (682 of 696 `STABLE`); c7 to c12; G5(e); 22 control runs rejected; 48 of 48 mutants killed; the regenerated evidence; the self-audit. The artifact records an executed run; it is not a P2 certification PASS. |
+| `CURRENT_MILESTONE` | P2 `TAJIKA_DIGNITY_V1` (`ADR-0151`; D9 F4, D19 T1): **CEO PASS and owner-ratified** (s14), A1 included. The normal two-parent merge of PR #80 is authorized at approved head `979f93c` plus this records-only commit. Q8 s9's exit is not met. |
+| `CURRENT_AUTHORIZED_TASK` | The P2 merge only (`ADR-0151` s14; comment `7509928567`): the records-only commit, the four-job CI, the normal merge with exact-head protection, the post-merge verification and one closure checkpoint. Not authorized: squash, rebase, force-push, branch or scratch deletion, unrelated redaction, P3 to P6, real data, prediction, confidence, Codex. |
+| `TASK_OWNER` | CLAUDE (the P2 merge and its closure checkpoint). |
+| `STATUS` | Two certified analytical systems (Parashari; KP, `ADR-0139`). Certified support, not declared: `PARASHARI_HOUSE_LORD_V1`, `SOLAR_RETURN_V1`, `SUPPORT_PATHS_V1`, `TAJIKA_DIGNITY_V1` (owner-ratified, `ADR-0151` s14; effective on the PR #80 merge), `VARSHA_RECORD_V1`. In force on `main` since the PR #81 merge (`b375376`; `ADR-0152` s5): `TRANSIT_V1` gates F to H and the three overclaims disposed; `TRIKALAM_V1` local-day contract; `EVIDENCE_FOUNDATIONS_V1` H2 exposure rule; Tier-0 fractional-second carry; KP judgment guard and sign-boundary fields. |
+| `LAST_COMPLETED_ACTION` | `ADR-0151` s14: the CEO's PASS and the owner's ratification recorded; state, handoff and `ENGINE_STATUS.md` (3.7.1) reconciled in one records-only commit on the approved head. |
 | `LAST_COMMIT` (main) | `b37537637119400529d9806efd5b812c2e44a5b3` (PR #81 merge, `ADR-0152` s5; parents `dea7ea5` and `d5acfe3`; post-merge CI `47623236409`, 4/4). |
-| `LAST_COMMIT` (branches) | `tajika-dignity-v1` (P2, PR #80, draft): `7607e3f` plus the integration merge with `main` at `b375376`; live Git gives its tip. `forensic-remediation-2026-12-05` merged at `d5acfe3` and kept. `varshaphal-specification` merged at `f10ad7c` and kept. |
-| `LAST_CI_RUN` | On `main`: `47623236409` at `b375376`, 4/4. On P2 before the integration: `47507938488` at `7607e3f`, 4/4. Runs for the integrated P2 head are read live (`gh run list --branch tajika-dignity-v1`). |
-| `LAST_CEO_DECISION` | PR #80 comment `7459282242`: HOLD on B1 (G5 enclosure proof) and B2 (D9 disclosure) only; no objection to the containment-test additions, the G1 F4 coverage, raw-byte G7, the unit-test-only kills or the R8 change; bounded corrective path; no P2 PASS yet. |
-| `NEXT_AUTHORIZED_ACTION` | CHATGPT: audit the P2 delta checkpoint on PR #80 (PASS / HOLD / FAIL). Claude: nothing further until then. |
-| `WAITING_FOR` | The CEO's audit of the P2 delta checkpoint (PR #80). |
+| `LAST_COMMIT` (branches) | `tajika-dignity-v1` (P2, PR #80): approved head `979f93c` plus this records-only commit; live Git gives its tip. `forensic-remediation-2026-12-05` merged at `d5acfe3` and kept. `varshaphal-specification` merged at `f10ad7c` and kept. |
+| `LAST_CI_RUN` | On `main`: `47623236409` at `b375376`, 4/4. On P2: `47675782766` at the approved head `979f93c`, 4/4. The run for the records-only commit and the post-merge run are read live and given in the PR #80 merge checkpoint. |
+| `LAST_CEO_DECISION` | PR #80 comment `7509822315`: **P2 PASS** (`TAJIKA_DIGNITY_V1`, A1 included; B1 and B2 closed), at exact head `979f93c`, base `b375376`, CI `47675782766`; supersedes the HOLD `7459282242`. Owner ratification and merge authorization: comment `7509928567`. |
+| `NEXT_AUTHORIZED_ACTION` | Claude: CI on the records-only commit, then the normal two-parent merge of PR #80, the post-merge verification and the closure checkpoint. Nothing beyond the merge is authorized. |
+| `WAITING_FOR` | Nothing: Claude is executing the authorized merge. |
 | `BLOCKER` | None. |
-| `CEO_APPROVAL_REQUIRED` | The P2 delta checkpoint (`ADR-0151` s12). |
-| `CLAUDE_ACTION_REQUIRED` | None until the CEO's audit. |
-| `CHATGPT_ACTION_REQUIRED` | Audit the P2 delta checkpoint on PR #80. |
-| `USER_ACTION_REQUIRED` | None now (O1 ratified 2026-12-06). Later: P2 ratification after the CEO checkpoint; any P2 merge; Q8 s9 exit sufficiency stays separate. |
+| `CEO_APPROVAL_REQUIRED` | None for the merge (PASS given). Any P3 to P6 work needs its own authorization. |
+| `CLAUDE_ACTION_REQUIRED` | Merge PR #80 as authorized, verify it and post the closure checkpoint. |
+| `CHATGPT_ACTION_REQUIRED` | None until the closure checkpoint. |
+| `USER_ACTION_REQUIRED` | None for the merge (authorized in comment `7509928567`). The historical machine-path issue stays a separate owner decision. Q8 s9 exit sufficiency stays separate. |
 | `HANDOFF_REQUIRED` | None beyond this file and the latest entry in `reports/AI_HANDOFF_CURRENT.md`. |
 ## How to independently verify every field above
 
@@ -95,6 +95,7 @@ exactly as `reports/AI_HANDOFF_CURRENT.md` already requires of itself.
 | 8.13.0 | 2026-12-06 | **`ADR-0151` s11: P2 implemented, validated, certified by the builder's run and self-audited; the consolidated CEO checkpoint.** Current-status fields reconciled. |
 | 8.14.0 | 2026-12-06 | **`ADR-0151` s12: CEO HOLD B1/B2; amendment A1 frozen before code.** Current-status fields reconciled. |
 | 8.15.0 | 2026-12-06 | **`ADR-0151` s13: A1 implemented, certified by the builder's run and self-audited; the P2 delta checkpoint.** Current-status fields reconciled. |
+| 8.16.0 | 2026-12-08 | **`ADR-0151` s14: the CEO's P2 PASS and the owner's ratification and merge authorization.** Current-status fields reconciled. |
 | 8.1.0 | 2026-12-04 | **`DP-045` 1.1.0: CEO HOLD H1 to H3.** Current-status fields reconciled. |
 | 8.0.0 | 2026-12-04 | **`ADR-0149`, `DP-045`: the VARSHAPHAL specification.** Current-status fields reconciled. |
 | 7.99.0 | 2026-12-04 | **`ADR-0148` s13: SOLAR_RETURN_V1 ratified.** Current-status fields reconciled. |

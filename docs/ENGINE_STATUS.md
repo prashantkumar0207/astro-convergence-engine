@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | CURRENT - regenerate on every certified change. Reconciled against live repository evidence 2026-09-05 per `ADR-0093`. Section 6's machine-readable capability block is now mechanically enforced against live sources by `scripts/check_capability_state.py` (`ADR-0094`); **the prose in sections 1-5 is not machine-checked and remains a manual discipline.** |
-| Version | 3.7.0 |
+| Version | 3.7.1 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-06 (`ADR-0151` s11: `TAJIKA_DIGNITY_V1` joins `certified_support_not_declared`, pending the CEO's checkpoint and the owner's ratification; effective only then and on the merge, neither of which is authorized.) |
+| Last updated | 2026-12-08 (`ADR-0151` s14: `TAJIKA_DIGNITY_V1` CEO PASS and owner ratification; effective on the PR #80 merge, which the owner authorized.) |
 | Review cadence | TBD (see docs/OPEN_QUESTIONS.md Q1) |
 
 # Consolidated engine status
@@ -47,7 +47,7 @@ FOUNDATION capabilities are certified: rise and set with declared conventions (`
 
 **The VARSHAPHAL annual base record is certified support, not a production analytical input (`VARSHA_RECORD_V1`, `ADR-0150`, ratified in s13, `engine/varshaphal/`).** For a root natal chart held in H0 it binds the chart's exact reference, then gives for 1 to 119 completed years both solar returns, the signs of the seven planets and of the Varsha Lagna at the birthplace, day or night (DN1, an ACE convention) and the Muntha, each proved stable or unstable across the birth-time interval, or unknown. It interprets nothing, admits no annual evidence and is not Varshaphal reading.
 
-**The Tajika dignities and the pancavargi strength are certified support, not a production analytical input (`TAJIKA_DIGNITY_V1`, `ADR-0151` s10 and s11, `engine/varshaphal/tajika_dignity.py`; pending the CEO's checkpoint and the owner's ratification).** For each of the seven planets it gives the domicile, hadda, decan and ninth-part rulers and their F4 relations, the exaltation strength and the vimshopaka exactly, from W1's tables as two independent transcriptions reconciled them, and the T1 triplicity ruler; on a verified `VARSHA_RECORD_V1` base it states whether each is proved stable across the birth-time interval, or unknown, with strength enclosures. F4's source selection is low-confidence (D9). It applies no grading, chooses no year lord and interprets nothing.
+**The Tajika dignities and the pancavargi strength are certified support, not a production analytical input (`TAJIKA_DIGNITY_V1`, `ADR-0151` s10 to s14, `engine/varshaphal/tajika_dignity.py`; CEO PASS and owner-ratified, s14).** For each of the seven planets it gives the domicile, hadda, decan and ninth-part rulers and their F4 relations, the exaltation strength and the vimshopaka exactly, from W1's tables as two independent transcriptions reconciled them, and the T1 triplicity ruler; on a verified `VARSHA_RECORD_V1` base it states whether each is proved stable across the birth-time interval, or unknown, with strength enclosures. F4's source selection is low-confidence (D9), carried on every friendship-dependent output as fixed provenance, not a computed confidence. It applies no grading, chooses no year lord and interprets nothing.
 
 Sign conventions are explicit and enforced (`engine/astrology/sign.py` and `sign_conventions.py`). See the open-items section for what this did and deliberately did not change.
 
@@ -151,6 +151,7 @@ gates its capability and cites an ACCEPTED decision entry.
 
 | Version | Date | Change |
 |---|---|---|
+| 3.7.1 | 2026-12-08 | `ADR-0151` s14: the CEO's PASS (PR #80 comment `7509822315`) and the owner's ratification and merge authorization (comment `7509928567`). Section 2's paragraph names s14 and the D9 provenance. No list or count changes. Effective on the PR #80 merge. |
 | 3.7.0 | 2026-12-06 | Section 6: `TAJIKA_DIGNITY_V1` joins `certified_support_not_declared` (`ADR-0151` s10.8, s11): the Tajika dignities, the pancavargi strength and the T1 triplicity, not a production analytical input. Counts 27/25 -> 28/26. Section 2 gains one paragraph. **Effective only on the CEO's checkpoint, the owner's ratification and the merge.** |
 | 3.6.4 | 2026-12-06 | P2 branch integrated with `main` at `b375376` (owner authorization, 2026-12-06; `ADR-0151` s9). Header reconciled. Section 2 prose: `ADR-0152`'s "effective on the remediation merge" now reads in force on `main` (PR #81 merged). Both lineages issued a 3.6.2 row; both are kept as written. No list or count changes. Effective on `main` when this branch merges, which is not authorized. |
 | 3.6.3 | 2026-12-06 | `ADR-0152` s5: the CEO's PASS (PR #81 comment `7453245739`) and the owner's ratification and merge authorization (comment `7453440312`). No list or count changes. Effective on the PR #81 merge. |
