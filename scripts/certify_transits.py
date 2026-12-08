@@ -40,7 +40,10 @@ independently-computed field a consumer can trust instead of
 re-classifying the event's own instant.
 """
 
+import contextlib
+import io
 import json
+import math
 import subprocess
 import sys
 from datetime import date
@@ -60,13 +63,29 @@ from engine.transits.crossing import RESIDUAL_BOUND_ARCSEC, find_crossings  # no
 from engine.transits.events import nakshatra_ingresses, natal_conjunctions, sign_ingresses  # noqa: E402
 from engine.transits.view import TransitProfileError, transit_view  # noqa: E402
 
-try:
-    from jhora.panchanga import drik
-    import importlib.metadata
-    PYJHORA_VERSION = importlib.metadata.version("PyJHora")
-except Exception as error:  # pragma: no cover
-    print("TRANSIT CERTIFICATION FAIL: PyJHora oracle unavailable:", error)
-    sys.exit(3)
+#: Set by _load_oracle() (ADR-0153 B, under ADR-0085's import structure, as in certify_d45.py). A certification run
+#: loads the oracle first, before any gate, exactly where the module-level import used to run, and fails with the
+#: identical message and exit code without it; Gate C also requires it. Only importing this module no longer needs
+#: PyJHora, so Gate A and the other gate functions can be imported and tested where PyJHora is absent.
+PYJHORA_VERSION = None
+drik = None
+
+
+def _load_oracle():
+    global PYJHORA_VERSION, drik
+    if drik is not None:
+        return
+    try:
+        # PyJHora prints its sys.path on import; keep that banner out of the console transcript (ADR-0104 Option B),
+        # exactly as it stayed out when this import ran before the transcript started.
+        with contextlib.redirect_stdout(io.StringIO()):
+            from jhora.panchanga import drik as oracle
+        import importlib.metadata
+        PYJHORA_VERSION = importlib.metadata.version("PyJHora")
+        drik = oracle
+    except Exception as error:  # pragma: no cover
+        print("TRANSIT CERTIFICATION FAIL: PyJHora oracle unavailable:", error)
+        sys.exit(3)
 
 #: Oracle search slop: pyjhora's ingress search at its stable default
 #: precision stops within ~0.001 deg of the boundary (measured), and
@@ -144,6 +163,29 @@ def fail(message):
     sys.exit(3)
 
 
+def residual_failures(residuals, bound=RESIDUAL_BOUND_ARCSEC) -> list:
+    """ADR-0153 B (AS-03): every residual is judged on its own - finite, non-negative and within the bound - before
+    any aggregation. A battery with no events is refused. The bound is TR-C's, unchanged."""
+
+    if not residuals:
+        return ["the residual battery is empty"]
+    return [f"event {index}: residual {value!r} arcsec is not finite, non-negative and within {bound}"
+            for index, value in enumerate(residuals) if not (math.isfinite(value) and 0.0 <= value <= bound)]
+
+
+#: Gate A's self-check (ADR-0153 B): batteries its residual check must refuse, and must accept.
+RESIDUAL_FAULTS = {
+    "NaN after a valid residual": [0.0, float("nan")],
+    "NaN before a valid residual": [float("nan"), 0.0],
+    "+inf": [0.0, float("inf")],
+    "-inf": [0.0, float("-inf")],
+    "a negative residual": [-1e-9, 0.0],
+    "a finite residual over the bound": [0.0, 2 * RESIDUAL_BOUND_ARCSEC],
+    "an empty battery": [],
+}
+RESIDUAL_VALID = {"zero": [0.0], "zero and at the bound": [0.0, RESIDUAL_BOUND_ARCSEC]}
+
+
 def gate_a_residuals():
     jd0 = swe.julday(2024, 1, 1, 0.0, swe.GREG_CAL)
     events = []
@@ -153,14 +195,27 @@ def gate_a_residuals():
                              swe.julday(2024, 3, 1, 0.0, swe.GREG_CAL),
                              swe.julday(2024, 6, 15, 0.0, swe.GREG_CAL),
                              PARASHARI_LAHIRI)
-    worst = max(event.residual_arcsec for event in events)
-    if worst > RESIDUAL_BOUND_ARCSEC:
-        fail(f"residual {worst} arcsec > {RESIDUAL_BOUND_ARCSEC}")
+    residuals = [event.residual_arcsec for event in events]
+    failures = residual_failures(residuals)
+    if failures:
+        fail(f"residual battery: {len(failures)} failures, first {failures[:3]}")
+    for label, battery in RESIDUAL_FAULTS.items():
+        if not residual_failures(battery):
+            fail(f"Gate A's residual check accepted {label}")
+    for label, battery in RESIDUAL_VALID.items():
+        if residual_failures(battery):
+            fail(f"Gate A's residual check refused a valid battery: {label}")
+    worst = max(residuals)
     return {"events": len(events), "max_residual_arcsec": worst,
-            "bound_arcsec": RESIDUAL_BOUND_ARCSEC}
+            "bound_arcsec": RESIDUAL_BOUND_ARCSEC,
+            "per_event_check": "every residual finite, non-negative and within the bound, before aggregation; an "
+                               "empty battery refused (ADR-0153 B)",
+            "faults_rejected": sorted(RESIDUAL_FAULTS), "valid_accepted": sorted(RESIDUAL_VALID),
+            "negative_control_verified": True}
 
 
 def gate_c_oracle_anchors():
+    _load_oracle()
     anchors = []
     worst_ratio = 0.0
     worst_residual = 0.0
@@ -517,8 +572,20 @@ def gate_h_natal_view():
 
 
 def main():
+    _load_oracle()
     tee = support.start_transcript()
     preconditions = support.preflight()
+    # The gates run first, in their original order, so Gate C has loaded the oracle (and its version) before the report
+    # records it; the report's keys keep their order.
+    gates = {
+        "A_residual_battery": gate_a_residuals(),
+        "C_oracle_anchors": gate_c_oracle_anchors(),
+        "D_independent_validator": gate_d_validator(),
+        "E_declared_division": gate_e_declared_division(),
+        "F_entered_division": gate_f_entered_division(),
+        "G_natal_conjunctions": gate_g_natal_conjunctions(),
+        "H_natal_view": gate_h_natal_view(),
+    }
     report = {
         "schema": "transit_v1_certification",
         "adr": "ADR-0008",
@@ -541,15 +608,7 @@ def main():
                       "search carries ~1 min slop at stable precision. Tolerances "
                       "are derived per event from measured deltas, never assumed."),
         },
-        "gates": {
-            "A_residual_battery": gate_a_residuals(),
-            "C_oracle_anchors": gate_c_oracle_anchors(),
-            "D_independent_validator": gate_d_validator(),
-            "E_declared_division": gate_e_declared_division(),
-            "F_entered_division": gate_f_entered_division(),
-            "G_natal_conjunctions": gate_g_natal_conjunctions(),
-            "H_natal_view": gate_h_natal_view(),
-        },
+        "gates": gates,
         "explicit_non_claims": [
             "aspect-system events (Parashari/Western; aspect-systems phase)",
             "dasha-transit convergence (convergence layer)",

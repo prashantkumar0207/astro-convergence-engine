@@ -103,13 +103,14 @@ PINS = {
     "engine/astronomy/sidereal_planets.py": "a9c4af0de1c21076629bbd9c4c70be14da275257",
     "engine/models/astronomy_snapshot.py": "52887a1032a4ca94f1b35fcd266beda6ff38a45c",
     "engine/models/provenance.py": "8b7fc0331e7c4e73359b8f2306b828c112eafbde",
-    "engine/transits/crossing.py": "b166b7ac63d55d4477e33289fa142c55fa6b0728",
+    "engine/transits/crossing.py": "96435aeacf3b475dc2732d64042662d46748aa9b",
     "engine/transits/solar_return.py": "dc348cefad56968d0186417d08ad5a7a2bfc71aa",
     "engine/varshaphal/__init__.py": "08c240cadeb78f5d40b171dbe23eb3ffa61096aa",
     "engine/varshaphal/record.py": "5b098d1431951661b0adceda0e3c936cebde5c8c",
     "engine/varshaphal/store.py": "17ffed5ed66fa1ff1c9b0da9a5ba3c16c44079c0",
 }
-#: Every file of these folders, pinned at b375376 (the blobs equal P1's FROZEN_BLOBS); a file added or removed fails too.
+#: Every file of these folders, pinned at b375376 (the blobs equal P1's FROZEN_BLOBS), with the ADR-0153 re-pin; a file
+#: added or removed fails too.
 PINNED_FOLDERS = ("engine/evidence", "engine/convergence")
 FOLDER_PINS = {
     "engine/convergence/__init__.py": "fa2353e37298eadfc67cb85fcfa3a38556c5dc51",
@@ -133,7 +134,7 @@ FOLDER_PINS = {
     "engine/evidence/factor_vocabulary.json": "6bb84ddceccb72ca98d50148fbc033ca65284194",
     "engine/evidence/factors.py": "91bfed4df3a3c98e4122c0200f69f313da747d3a",
     "engine/evidence/identifiers.py": "65e05f597726d85b5ee0444fe557b22fa9eeda9b",
-    "engine/evidence/ledger.py": "99d3b2107c3e12c865757bfe7a8efb047fd40ffd",
+    "engine/evidence/ledger.py": "f306288dd9562deec1e8c780f5536e9d2a95615c",
     "engine/evidence/provenance_graph.py": "31ac80ef9b9db4ddff80178745e894ddf13adb45",
     "engine/evidence/rule_registry.py": "4121af1796715eb1dfda2a58c601248373279c12",
     "engine/evidence/rule_registry_data/KP_FIXTURE_MANIFEST.json": "b276469acd4be0e62f82a2e9372e6f893acda79f",
@@ -160,6 +161,14 @@ FOLDER_PINS = {
     "engine/evidence/store.py": "b6da5c83d24461daeee80d946097423bcff8266b",
 }
 PINS_COMMIT = "b37537637119400529d9806efd5b812c2e44a5b3"
+
+#: ADR-0153 s5 (AS-02 to AS-05): the enumerated re-pins, made after regression; the pins at b375376 they
+#: replace are the prior pins here. P2's module, witness and validator are not among them.
+#: (prior pin, current pin); only these files changed, every other pin above is unchanged.
+ADR_0153_REPINS = {
+    "engine/evidence/ledger.py": ("99d3b2107c3e12c865757bfe7a8efb047fd40ffd", "f306288dd9562deec1e8c780f5536e9d2a95615c"),
+    "engine/transits/crossing.py": ("b166b7ac63d55d4477e33289fa142c55fa6b0728", "96435aeacf3b475dc2732d64042662d46748aa9b"),
+}
 
 PROVENANCE = RecordProvenance(source="synthetic certifier fixture", method="constructed", schema_version="h1-v2")
 
@@ -1223,7 +1232,10 @@ def gate_g7():
     found = {}
     for path, blob in PINS.items():
         if support._git_blob_id((ROOT / path).read_bytes()) != blob:
-            fail(f"G7: {path} differs from its pin at main b375376 (raw bytes)")
+            fail(f"G7: {path} differs from its pin (main b375376, ADR-0153 re-pins; raw bytes)")
+    for path, (_prior, current) in ADR_0153_REPINS.items():
+        if {**PINS, **FOLDER_PINS}[path] != current:
+            fail(f"G7: {path}'s pin disagrees with its ADR-0153 re-pin")
     pinned = FOLDER_PINS
     for folder in PINNED_FOLDERS:
         present = {path.relative_to(ROOT).as_posix() for path in (ROOT / folder).rglob("*")
@@ -1232,7 +1244,7 @@ def gate_g7():
             fail(f"G7: {folder} differs in its files from b375376")
     for path, blob in pinned.items():
         if support._git_blob_id((ROOT / path).read_bytes()) != blob:
-            fail(f"G7: {path} differs from its pin at main b375376 (raw bytes)")
+            fail(f"G7: {path} differs from its pin (main b375376, ADR-0153 re-pins; raw bytes)")
     data = json.loads(MUTATIONS.read_text(encoding="utf-8"))
     module_digest = hashlib.sha256(MODULE.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
     if data["module_sha256"] != module_digest or data["runner_sha256"] != sha256(MUTATION_RUNNER):
@@ -1241,6 +1253,7 @@ def gate_g7():
     if data["count"] < MIN_MUTANTS or len(data["results"]) != data["count"] or unresolved or not data["baseline_passed"]:
         fail(f"G7: the mutation audit is incomplete: {data['count']} mutants, unresolved {unresolved}")
     found.update({"pinned_files": len(PINS) + len(pinned), "pins_commit": PINS_COMMIT,
+                  "adr_0153_repins": sorted(ADR_0153_REPINS),
                   "mutants": data["count"], "killed": sum(1 for r in data["results"] if r["killed"]),
                   "equivalent": [r["id"] for r in data["results"] if not r["killed"]],
                   "regression": "every certifier, validator and pytest: the CI run and the local regression record "

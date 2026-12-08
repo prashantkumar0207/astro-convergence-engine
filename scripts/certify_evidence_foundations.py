@@ -67,6 +67,7 @@ import json
 import re
 import shutil
 import sqlite3
+import subprocess
 import sys
 import tempfile
 from datetime import date
@@ -991,8 +992,101 @@ def gate_i_holdout_leakage():
         ledger.close()
         events.close()
         entities.close()
+    paths = leakage_path_controls()
     return {"classification": "negative_control", "controls_rejected": len(controls), "controls": sorted(controls),
-            "holdout_members": len(members), "holdout_selected": 4}
+            "holdout_members": len(members), "holdout_selected": 4, "path_controls": paths}
+
+
+#: ADR-0153 C (AS-05): directory names legal on this platform and reserved, or significant, in URI syntax.
+LEAKAGE_PATH_NAMES = ["plain", "with space", "hash#dir", "pct%20dir", "pct%dir", "amp&dir", "semi;dir", "eq=dir",
+                      "at@dir", "plus+dir", "bang!dir", "dollar$dir", "quote'dir", "paren(dir)", "comma,dir",
+                      "brackets[1]", "tilde~dir", "accent\u00e4dir"]
+if sys.platform != "win32":
+    LEAKAGE_PATH_NAMES += ["q?dir", "star*dir", "colon:dir"]
+#: Where an unencoded URI would resolve instead, relative to the name's parent folder.
+LEAKAGE_DECOYS = {"hash#dir": "hash", "pct%20dir": "pct dir/evidence.sqlite", "q?dir": "q"}
+
+
+def _marked_ledger(path, planted):
+    """A synthetic, otherwise empty ledger whose audit marker is `planted` granted reads with no declared purpose."""
+
+    path.parent.mkdir(parents=True, exist_ok=True)
+    store = HistoricalLedger(path)
+    for _ in range(planted):
+        store._db.execute("INSERT INTO access_log (purpose, protocol_number, granted, served, note) "
+                          "VALUES ('undeclared', NULL, 1, '[]', 'synthetic marker')")
+    store.close()
+
+
+def leakage_path_controls():
+    """ADR-0153 C (AS-05): the leakage audit reads the intended database, read-only, on every legal path name, against a
+    decoy holding the opposite marker wherever an unencoded URI would resolve; a missing file is refused and not
+    created. Synthetic markers only."""
+
+    import engine.evidence.ledger as ledger_module
+
+    checked = []
+    with tempfile.TemporaryDirectory() as folder:
+        root = Path(folder)
+        for index, name in enumerate(LEAKAGE_PATH_NAMES):
+            for intended, decoy in ((1, 0), (0, 1)):
+                base = root / f"{index}-{intended}"
+                path = base / name / "evidence.sqlite"
+                _marked_ledger(path, intended)
+                if name in LEAKAGE_DECOYS:
+                    _marked_ledger(base / LEAKAGE_DECOYS[name], decoy)
+                found = [finding for finding in leakage_findings(path) if finding.startswith("L4 ")]
+                if len(found) != intended:
+                    fail(f"AS-05: the leakage audit of {name!r} read another database (L4 findings {found})")
+            checked.append(name)
+        for name in ("missing", "missing#dir", "missing%20dir"):
+            base = root / "absent" / name
+            base.mkdir(parents=True)
+            before = sorted(root.rglob("*"))
+            try:
+                leakage_findings(base / "evidence.sqlite")
+            except sqlite3.OperationalError:
+                pass
+            else:
+                fail(f"AS-05: the leakage audit opened a missing database at {name!r}")
+            if sorted(root.rglob("*")) != before:
+                fail(f"AS-05: the leakage audit of a missing database at {name!r} created a file")
+        path = root / "ro" / "hash#dir" / "evidence.sqlite"
+        _marked_ledger(path, 1)
+        opened = []
+        real = sqlite3.connect
+
+        class _Recorder:
+            def __getattr__(self, attribute):
+                return getattr(sqlite3, attribute)
+
+            @staticmethod
+            def connect(*args, **kwargs):
+                opened.append((args, kwargs))
+                return real(*args, **kwargs)
+
+        ledger_module.sqlite3 = _Recorder()
+        try:
+            leakage_findings(path)
+        finally:
+            ledger_module.sqlite3 = sqlite3
+        uri = opened[0][0][0]
+        if not (opened[0][1].get("uri") is True and uri.startswith("file:") and uri.endswith("?mode=ro")):
+            fail(f"AS-05: the leakage audit did not open a read-only file URI: {uri!r}")
+        connection = real(uri, uri=True)
+        try:
+            if Path(connection.execute("PRAGMA database_list").fetchone()[2]).resolve() != path.resolve():
+                fail("AS-05: the audit URI names another file")
+            connection.execute("INSERT INTO access_log (purpose, protocol_number, granted, served, note) "
+                               "VALUES ('undeclared', NULL, 1, '[]', 'write attempt')")
+        except sqlite3.OperationalError:
+            pass
+        else:
+            fail("AS-05: the audit URI accepted a write")
+        finally:
+            connection.close()
+    return {"names": checked, "decoys": sorted(LEAKAGE_DECOYS.keys() & set(checked)),
+            "missing_refused_not_created": 3, "read_only": True, "negative_control_verified": True}
 
 
 # ------------------------------------------------------------------ H4 (ADR-0119)
@@ -1800,7 +1894,146 @@ def gate_o_snapshot_fails_closed():
         fail(f"the registry reaches top-level knowledge, an LLM client or dynamic evaluation: "
              f"{reaches + evaluates + paths}")
     controls["no uncontrolled knowledge dependency, LLM client or evaluation in the registry"] = True
-    return {"classification": "negative_control", "controls_rejected": len(controls), "controls": sorted(controls)}
+    checkout = publication_checkout()
+    return {"classification": "negative_control", "controls_rejected": len(controls), "controls": sorted(controls),
+            "checkout_portability": {key: value for key, value in checkout.items() if key != "claims"}}
+
+
+_CHECKOUT = []
+
+
+def _git(*args, cwd):
+    return subprocess.run(["git", *args], cwd=cwd, capture_output=True, check=True).stdout
+
+
+def publication_checkout():
+    """ADR-0153 A (AS-01): the nine raw-byte-pinned publications survive a real Git checkout under core.autocrlf=true
+    and =false: every pin matches and every loader loads. With the nine attribute lines removed, =true rewrites them
+    and every loader refuses, which shows the filter is active. One changed byte and a wrong pin are refused. Computed
+    once; Gate O reports the registry part and Gate AH the claim publication."""
+
+    if _CHECKOUT:
+        return _CHECKOUT[0]
+    import engine.convergence.claims as claims_module
+
+    data = "engine/evidence/rule_registry_data"
+    claims_path = "engine/convergence/claim_publication.json"
+    r = rule_registry
+    loads = [("pinned", "snapshot.json", r.PINNED_SNAPSHOT_SHA256, r.MANIFEST_NAME, None, None),
+             ("sourced", "sourced_snapshot.json", r.SOURCED_PINNED_SNAPSHOT_SHA256, r.SOURCED_MANIFEST_NAME, None, None),
+             ("verified", "verified_snapshot.json", r.VERIFIED_PINNED_SNAPSHOT_SHA256, r.VERIFIED_MANIFEST_NAME,
+              (r.ATTESTATIONS_NAME, r.ATTESTATIONS_SHA256), r.ATTESTATION_DECISION),
+             ("kp_fixtures", "kp_fixture_snapshot.json", r.KP_FIXTURE_PINNED_SNAPSHOT_SHA256,
+              r.KP_FIXTURE_MANIFEST_NAME, None, None),
+             ("kp_sourced", "kp_sourced_snapshot.json", r.KP_SOURCED_PINNED_SNAPSHOT_SHA256,
+              r.KP_SOURCED_MANIFEST_NAME, None, None),
+             ("kp_verified", "kp_verified_snapshot.json", r.KP_VERIFIED_PINNED_SNAPSHOT_SHA256,
+              r.KP_VERIFIED_MANIFEST_NAME, (r.KP_ATTESTATIONS_NAME, r.KP_ATTESTATIONS_SHA256),
+              r.KP_ATTESTATION_DECISION)]
+    pins = {f"{data}/{snapshot}": pin for _label, snapshot, pin, *_rest in loads}
+    pins.update({f"{data}/{r.ATTESTATIONS_NAME}": r.ATTESTATIONS_SHA256,
+                 f"{data}/{r.KP_ATTESTATIONS_NAME}": r.KP_ATTESTATIONS_SHA256,
+                 claims_path: claims_module.CLAIM_PUBLICATION_SHA256})
+    for path in pins:
+        if _git("check-attr", "text", "--", path, cwd=ROOT).decode().strip() != f"{path}: text: unset":
+            fail(f"AS-01: {path} is not marked -text")
+    attributes = (ROOT / ".gitattributes").read_text(encoding="utf-8")
+    stripped = "".join(line for line in attributes.splitlines(keepends=True)
+                       if not any(line.startswith(path + " ") for path in pins))
+    tracked = _git("ls-files", "--", data, cwd=ROOT).decode().split()
+
+    def load(clone):
+        counts = {}
+        for label, _snapshot, pin, manifest, attestation, decision in loads:
+            attested = ()
+            if attestation is not None:
+                attested = r.load_attestations(clone / data / attestation[0], attestation[1], decision)
+            counts[label] = len(r.load_registry(clone / data, pin, manifest, attested).rules())
+        return counts, len(claims_module.load_claims(clone / claims_path, claims_module.CLAIM_PUBLICATION_SHA256))
+
+    def refused(action, error):
+        try:
+            action()
+        except error:
+            return True
+        return False
+
+    with tempfile.TemporaryDirectory() as folder:
+        def checkout(name, text, policy):
+            source = Path(folder) / f"{name}-source"
+            if not source.exists():
+                source.mkdir()
+                _git("init", "-q", cwd=source)
+                (source / ".gitattributes").write_bytes(text.encode("utf-8"))
+                for path in [*tracked, claims_path]:
+                    (source / path).parent.mkdir(parents=True, exist_ok=True)
+                    (source / path).write_bytes(_git("cat-file", "blob", f"HEAD:{path}", cwd=ROOT))
+                _git("-c", "core.autocrlf=false", "add", "-A", cwd=source)
+                _git("-c", "core.autocrlf=false", "-c", "user.name=ace-certifier", "-c",
+                     "user.email=ace-certifier@example.invalid", "commit", "-q", "-m", "publications", cwd=source)
+            clone = Path(folder) / f"{name}-{policy}"
+            _git("-c", f"core.autocrlf={policy}", "clone", "-q", "--no-hardlinks", str(source), str(clone), cwd=folder)
+            return clone
+
+        counts = {}
+        for policy in ("true", "false"):
+            clone = checkout("attributed", attributes, policy)
+            changed = [path for path, pin in pins.items() if hashlib.sha256((clone / path).read_bytes()).hexdigest() != pin]
+            if changed:
+                fail(f"AS-01: a core.autocrlf={policy} checkout changed pinned bytes: {changed}")
+            counts[policy] = load(clone)
+        if counts["true"] != counts["false"]:
+            fail(f"AS-01: the loaders loaded different records under the two policies: {counts}")
+        bare = checkout("unattributed", stripped, "true")
+        kept = [path for path, pin in pins.items() if hashlib.sha256((bare / path).read_bytes()).hexdigest() == pin]
+        if kept:
+            fail(f"AS-01: without the attributes the checkout still kept {kept}; the filter control is not active")
+        for label, _snapshot, pin, manifest, attestation, decision in loads:
+            if not refused(lambda: r.load_registry(bare / data, pin, manifest), r.RegistryError):
+                fail(f"AS-01: {label} loaded rewritten bytes")
+            if attestation is not None and not refused(
+                    lambda: r.load_attestations(bare / data / attestation[0], attestation[1], decision), r.RegistryError):
+                fail(f"AS-01: {label}'s attestations loaded rewritten bytes")
+        if not refused(lambda: claims_module.load_claims(bare / claims_path, claims_module.CLAIM_PUBLICATION_SHA256),
+                       claims_module.ClaimError):
+            fail("AS-01: the claim publication loaded rewritten bytes")
+        clone = Path(folder) / "attributed-true"
+        for path in (f"{data}/snapshot.json", f"{data}/{r.ATTESTATIONS_NAME}", claims_path):
+            raw = bytearray((clone / path).read_bytes())
+            raw[len(raw) // 2] ^= 0x01
+            (clone / path).write_bytes(bytes(raw))
+        wrong = "0" * 64
+        controls = {
+            "one changed byte in a snapshot": refused(
+                lambda: r.load_registry(clone / data, r.PINNED_SNAPSHOT_SHA256), r.RegistryError),
+            "one changed byte in an attestation file": refused(
+                lambda: r.load_attestations(clone / data / r.ATTESTATIONS_NAME, r.ATTESTATIONS_SHA256), r.RegistryError),
+            "a wrong snapshot pin": refused(
+                lambda: r.load_registry(clone / data, wrong, r.SOURCED_MANIFEST_NAME), r.RegistryError),
+            "a wrong attestation pin": refused(
+                lambda: r.load_attestations(clone / data / r.KP_ATTESTATIONS_NAME, wrong, r.KP_ATTESTATION_DECISION),
+                r.RegistryError),
+        }
+        claim_controls = {
+            "one changed byte in the claim publication": refused(
+                lambda: claims_module.load_claims(clone / claims_path, claims_module.CLAIM_PUBLICATION_SHA256),
+                claims_module.ClaimError),
+            "a wrong claim pin": refused(lambda: claims_module.load_claims(clone / claims_path, wrong),
+                                         claims_module.ClaimError),
+        }
+        missed = [label for label, ok in {**controls, **claim_controls}.items() if not ok]
+        if missed:
+            fail(f"AS-01: accepted {missed}")
+    registry_counts, claim_count = counts["true"]
+    _CHECKOUT.append({
+        "policies": ["false", "true"], "pinned_files": 8, "rules_loaded": registry_counts,
+        "filter_control": "without the nine attribute lines, core.autocrlf=true rewrote every pinned file and every "
+                          "loader refused",
+        "controls_rejected": sorted(controls), "negative_control_verified": True,
+        "claims": {"policies": ["false", "true"], "pinned_files": 1, "claims_loaded": claim_count,
+                   "controls_rejected": sorted(claim_controls), "negative_control_verified": True},
+    })
+    return _CHECKOUT[0]
 
 
 # ------------------------------------------------------------------ H4 provenance graph (ADR-0122, WP-E6)
@@ -7878,7 +8111,8 @@ def gate_ah_convergence_result():
         store.close()
     return {"classification": "negative_control", "refusals_verified": len(refused),
             "legitimate_reads_preserved": len(preserved), "controls_rejected": len(controls),
-            "refused": sorted(refused), "preserved": sorted(preserved), "controls": sorted(controls)}
+            "refused": sorted(refused), "preserved": sorted(preserved), "controls": sorted(controls),
+            "claim_publication_checkout": publication_checkout()["claims"]}
 
 
 def main():

@@ -764,9 +764,13 @@ def leakage_findings(path: Path | str) -> list:
     that protocol's holdout; and (L5, ADR-0152 D5) a holdout member served to an excluded purpose
     before its holdout was frozen, which disqualifies that holdout for blind validation. It inspects ledger reads only: reads outside the ledger are not logged,
     so they cannot be detected here.
+
+    The database is opened read-only through an encoded absolute `file:` URI (ADR-0153 C, AS-05), so a legal path
+    holding '#', '?', '%' or another URI-reserved character names the intended file, and a missing file is refused, not
+    created.
     """
 
-    db = sqlite3.connect(f"file:{Path(path).as_posix()}?mode=ro", uri=True)
+    db = sqlite3.connect(Path(path).resolve().as_uri() + "?mode=ro", uri=True)
     try:
         locked = {value: (holdout, after) for value, holdout, after in db.execute(
             "SELECT p.event_id, p.holdout_number, h.after_access FROM protected_events AS p "
