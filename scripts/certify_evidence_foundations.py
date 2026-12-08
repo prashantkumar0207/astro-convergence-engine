@@ -1907,17 +1907,21 @@ def _git(*args, cwd):
 
 
 def publication_checkout():
-    """ADR-0153 A (AS-01): the nine raw-byte-pinned publications survive a real Git checkout under core.autocrlf=true
-    and =false: every pin matches and every loader loads. With the nine attribute lines removed, =true rewrites them
-    and every loader refuses, which shows the filter is active. One changed byte and a wrong pin are refused. Computed
-    once; Gate O reports the registry part and Gate AH the claim publication."""
+    """ADR-0153 A (AS-01, with the s7 amendment): the ten raw-byte-pinned publications survive a real Git checkout
+    under core.autocrlf=true and =false: every pin matches and every loader loads. With the ten attribute lines
+    removed, =true rewrites them and every loader refuses, which shows the filter is active. One changed byte and a
+    wrong pin are refused. Computed once; Gate O reports the registry part and Gate AH the claim publication and the
+    factor vocabulary."""
 
     if _CHECKOUT:
         return _CHECKOUT[0]
     import engine.convergence.claims as claims_module
+    import engine.evidence.factors as vocabulary_module
 
     data = "engine/evidence/rule_registry_data"
     claims_path = "engine/convergence/claim_publication.json"
+    vocabulary_path = "engine/evidence/factor_vocabulary.json"
+    vocabulary_pin = vocabulary_module.FACTOR_VOCABULARY_SHA256
     r = rule_registry
     loads = [("pinned", "snapshot.json", r.PINNED_SNAPSHOT_SHA256, r.MANIFEST_NAME, None, None),
              ("sourced", "sourced_snapshot.json", r.SOURCED_PINNED_SNAPSHOT_SHA256, r.SOURCED_MANIFEST_NAME, None, None),
@@ -1933,7 +1937,7 @@ def publication_checkout():
     pins = {f"{data}/{snapshot}": pin for _label, snapshot, pin, *_rest in loads}
     pins.update({f"{data}/{r.ATTESTATIONS_NAME}": r.ATTESTATIONS_SHA256,
                  f"{data}/{r.KP_ATTESTATIONS_NAME}": r.KP_ATTESTATIONS_SHA256,
-                 claims_path: claims_module.CLAIM_PUBLICATION_SHA256})
+                 claims_path: claims_module.CLAIM_PUBLICATION_SHA256, vocabulary_path: vocabulary_pin})
     for path in pins:
         if _git("check-attr", "text", "--", path, cwd=ROOT).decode().strip() != f"{path}: text: unset":
             fail(f"AS-01: {path} is not marked -text")
@@ -1949,7 +1953,8 @@ def publication_checkout():
             if attestation is not None:
                 attested = r.load_attestations(clone / data / attestation[0], attestation[1], decision)
             counts[label] = len(r.load_registry(clone / data, pin, manifest, attested).rules())
-        return counts, len(claims_module.load_claims(clone / claims_path, claims_module.CLAIM_PUBLICATION_SHA256))
+        return (counts, len(claims_module.load_claims(clone / claims_path, claims_module.CLAIM_PUBLICATION_SHA256)),
+                len(vocabulary_module.load_vocabulary(clone / vocabulary_path, vocabulary_pin)["underlying"]))
 
     def refused(action, error):
         try:
@@ -1965,7 +1970,7 @@ def publication_checkout():
                 source.mkdir()
                 _git("init", "-q", cwd=source)
                 (source / ".gitattributes").write_bytes(text.encode("utf-8"))
-                for path in [*tracked, claims_path]:
+                for path in [*tracked, claims_path, vocabulary_path]:
                     (source / path).parent.mkdir(parents=True, exist_ok=True)
                     (source / path).write_bytes(_git("cat-file", "blob", f"HEAD:{path}", cwd=ROOT))
                 _git("-c", "core.autocrlf=false", "add", "-A", cwd=source)
@@ -1997,8 +2002,11 @@ def publication_checkout():
         if not refused(lambda: claims_module.load_claims(bare / claims_path, claims_module.CLAIM_PUBLICATION_SHA256),
                        claims_module.ClaimError):
             fail("AS-01: the claim publication loaded rewritten bytes")
+        if not refused(lambda: vocabulary_module.load_vocabulary(bare / vocabulary_path, vocabulary_pin),
+                       vocabulary_module.FactorError):
+            fail("AS-01: the factor vocabulary loaded rewritten bytes")
         clone = Path(folder) / "attributed-true"
-        for path in (f"{data}/snapshot.json", f"{data}/{r.ATTESTATIONS_NAME}", claims_path):
+        for path in (f"{data}/snapshot.json", f"{data}/{r.ATTESTATIONS_NAME}", claims_path, vocabulary_path):
             raw = bytearray((clone / path).read_bytes())
             raw[len(raw) // 2] ^= 0x01
             (clone / path).write_bytes(bytes(raw))
@@ -2020,17 +2028,23 @@ def publication_checkout():
                 claims_module.ClaimError),
             "a wrong claim pin": refused(lambda: claims_module.load_claims(clone / claims_path, wrong),
                                          claims_module.ClaimError),
+            "one changed byte in the factor vocabulary": refused(
+                lambda: vocabulary_module.load_vocabulary(clone / vocabulary_path, vocabulary_pin),
+                vocabulary_module.FactorError),
+            "a wrong factor vocabulary pin": refused(
+                lambda: vocabulary_module.load_vocabulary(clone / vocabulary_path, wrong), vocabulary_module.FactorError),
         }
         missed = [label for label, ok in {**controls, **claim_controls}.items() if not ok]
         if missed:
             fail(f"AS-01: accepted {missed}")
-    registry_counts, claim_count = counts["true"]
+    registry_counts, claim_count, vocabulary_count = counts["true"]
     _CHECKOUT.append({
         "policies": ["false", "true"], "pinned_files": 8, "rules_loaded": registry_counts,
-        "filter_control": "without the nine attribute lines, core.autocrlf=true rewrote every pinned file and every "
+        "filter_control": "without the ten attribute lines, core.autocrlf=true rewrote every pinned file and every "
                           "loader refused",
         "controls_rejected": sorted(controls), "negative_control_verified": True,
-        "claims": {"policies": ["false", "true"], "pinned_files": 1, "claims_loaded": claim_count,
+        "claims": {"policies": ["false", "true"], "pinned_files": 2, "claims_loaded": claim_count,
+                   "factor_vocabulary_underlying_loaded": vocabulary_count,
                    "controls_rejected": sorted(claim_controls), "negative_control_verified": True},
     })
     return _CHECKOUT[0]

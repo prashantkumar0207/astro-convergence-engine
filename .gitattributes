@@ -23,3 +23,5 @@ engine/evidence/rule_registry_data/kp_verified_snapshot.json -text
 engine/evidence/rule_registry_data/attestations.json -text
 engine/evidence/rule_registry_data/kp_attestations.json -text
 engine/convergence/claim_publication.json -text
+# ADR-0153 s7 (scope amendment): the factor vocabulary, loaded only if its raw bytes hash to its pin (ADR-0142 W1).
+engine/evidence/factor_vocabulary.json -text
