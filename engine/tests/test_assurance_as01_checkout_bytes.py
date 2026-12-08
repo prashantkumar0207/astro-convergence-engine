@@ -1,13 +1,14 @@
 """
-ADR-0153 A (AS-01): the nine raw-byte-pinned publications keep their bytes in any checkout. Frozen before the fix.
+ADR-0153 A (AS-01): the ten raw-byte-pinned publications keep their bytes in any checkout. Frozen before the fix; the
+tenth, the factor vocabulary, by the s7 scope amendment (PR #81 comments 7515806227, 7515916277), before its edit.
 
-Six rule-registry snapshots, two attestation files and the claim publication are loaded only if their bytes hash to a
-pin in the code. Without a narrow `-text` attribute, a checkout with `core.autocrlf=true` rewrites their line endings and
+Six rule-registry snapshots, two attestation files, the claim publication and the factor vocabulary are loaded only if
+their bytes hash to a pin in the code. Without a narrow `-text` attribute, a checkout with `core.autocrlf=true` rewrites their line endings and
 every loader correctly refuses. The fix is the attributes alone: no blob, pin, hash or loader changes.
 
 The checks use real Git checkouts. A scratch repository holds the publications and the manifests the loaders read, with
 this repository's `.gitattributes`, and is cloned under `core.autocrlf=true` and `=false`. A control repository with the
-nine attribute lines removed must lose the bytes under `true`, which shows the filter is active here, so this test can
+ten attribute lines removed must lose the bytes under `true`, which shows the filter is active here, so this test can
 fail. One changed byte and a wrong pin must still be refused.
 """
 
@@ -18,11 +19,13 @@ from pathlib import Path
 import pytest
 
 from engine.convergence import claims
+from engine.evidence import factors
 from engine.evidence import rule_registry as registry
 
 ROOT = Path(__file__).resolve().parents[2]
 DATA = "engine/evidence/rule_registry_data"
 CLAIMS = "engine/convergence/claim_publication.json"
+VOCABULARY = "engine/evidence/factor_vocabulary.json"
 
 #: path: (pin in the code, git blob at main a6e437b; unchanged by the fix)
 PINNED = {
@@ -40,6 +43,7 @@ PINNED = {
     f"{DATA}/attestations.json": (registry.ATTESTATIONS_SHA256, "3d8e52b334bd1c30caa84079ed20e8c51b033b77"),
     f"{DATA}/kp_attestations.json": (registry.KP_ATTESTATIONS_SHA256, "4cbde718d3a4fe11fc3824390aa3b920e563e318"),
     CLAIMS: (claims.CLAIM_PUBLICATION_SHA256, "bfff87a6ad764e45fe6b5b301cfa8f691e31e6a3"),
+    VOCABULARY: (factors.FACTOR_VOCABULARY_SHA256, "6bb84ddceccb72ca98d50148fbc033ca65284194"),
 }
 MANIFESTS = [f"{DATA}/{name}" for name in (registry.MANIFEST_NAME, registry.SOURCED_MANIFEST_NAME,
                                           registry.VERIFIED_MANIFEST_NAME, registry.KP_FIXTURE_MANIFEST_NAME,
@@ -56,6 +60,8 @@ REGISTRY_LOADS = [
      (registry.KP_ATTESTATIONS_NAME, registry.KP_ATTESTATIONS_SHA256), registry.KP_ATTESTATION_DECISION, 2),
 ]
 CLAIM_COUNT = 5
+#: The vocabulary's underlying factors (ADR-0142 W1).
+VOCABULARY_COUNT = 10
 
 
 def git(*args, cwd=None, data=None):
@@ -80,7 +86,7 @@ def scratch_repository(folder, attributes_text):
     (folder / ".gitattributes").write_bytes(attributes_text.encode("utf-8"))
     tracked = git("ls-files", "--", DATA, cwd=ROOT).decode().split()
     assert set(MANIFESTS) <= set(tracked)
-    for path in [*tracked, CLAIMS]:
+    for path in [*tracked, CLAIMS, VOCABULARY]:
         target = folder / path
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(committed(path))
@@ -109,10 +115,13 @@ def load_all(clone):
             attested = registry.load_attestations(clone / DATA / attestation[0], attestation[1], decision)
         counts[label] = len(registry.load_registry(clone / DATA, pin, manifest, attested).rules())
     counts["claims"] = len(claims.load_claims(clone / CLAIMS, claims.CLAIM_PUBLICATION_SHA256))
+    counts["factor_vocabulary"] = len(factors.load_vocabulary(clone / VOCABULARY,
+                                                              factors.FACTOR_VOCABULARY_SHA256)["underlying"])
     return counts
 
 
-EXPECTED_COUNTS = {**{label: count for label, *_rest, count in REGISTRY_LOADS}, "claims": CLAIM_COUNT}
+EXPECTED_COUNTS = {**{label: count for label, *_rest, count in REGISTRY_LOADS}, "claims": CLAIM_COUNT,
+                   "factor_vocabulary": VOCABULARY_COUNT}
 
 
 def test_each_pinned_publication_is_marked_minus_text():
@@ -145,11 +154,13 @@ def test_without_the_attributes_the_filter_rewrites_the_bytes_and_every_loader_r
             registry.load_registry(clone / DATA, pin, manifest)
     with pytest.raises(claims.ClaimError):
         claims.load_claims(clone / CLAIMS, claims.CLAIM_PUBLICATION_SHA256)
+    with pytest.raises(factors.FactorError):
+        factors.load_vocabulary(clone / VOCABULARY, factors.FACTOR_VOCABULARY_SHA256)
 
 
 def test_one_changed_byte_and_a_wrong_pin_are_still_refused(tmp_path):
     clone = checkout(scratch_repository(tmp_path / "source", attributes()), tmp_path / "clone", "true")
-    for path in (f"{DATA}/snapshot.json", f"{DATA}/attestations.json", CLAIMS):
+    for path in (f"{DATA}/snapshot.json", f"{DATA}/attestations.json", CLAIMS, VOCABULARY):
         raw = bytearray((clone / path).read_bytes())
         raw[len(raw) // 2] ^= 0x01
         (clone / path).write_bytes(bytes(raw))
@@ -159,6 +170,8 @@ def test_one_changed_byte_and_a_wrong_pin_are_still_refused(tmp_path):
         registry.load_attestations(clone / DATA / registry.ATTESTATIONS_NAME, registry.ATTESTATIONS_SHA256)
     with pytest.raises(claims.ClaimError):
         claims.load_claims(clone / CLAIMS, claims.CLAIM_PUBLICATION_SHA256)
+    with pytest.raises(factors.FactorError):
+        factors.load_vocabulary(clone / VOCABULARY, factors.FACTOR_VOCABULARY_SHA256)
     wrong = "0" * 64
     with pytest.raises(registry.RegistryError):
         registry.load_registry(clone / DATA, wrong, registry.SOURCED_MANIFEST_NAME)
@@ -166,3 +179,5 @@ def test_one_changed_byte_and_a_wrong_pin_are_still_refused(tmp_path):
         registry.load_attestations(clone / DATA / registry.KP_ATTESTATIONS_NAME, wrong, registry.KP_ATTESTATION_DECISION)
     with pytest.raises(claims.ClaimError):
         claims.load_claims(clone / CLAIMS, wrong)
+    with pytest.raises(factors.FactorError):
+        factors.load_vocabulary(clone / VOCABULARY, wrong)

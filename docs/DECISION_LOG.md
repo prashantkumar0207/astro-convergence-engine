@@ -18053,6 +18053,81 @@ the existing `ADR_0152_REPINS`, and the re-pin follows regression, as `ADR-0152`
   confidence, no history rewrite, no unrelated hygiene or redaction, and no P3 to P6.
 - **The historical machine-path issue is separate and untouched.**
 
+### 7. Scope amendment: the factor vocabulary as the tenth publication of A (frozen before its edit)
+
+- **Status:** **ACCEPTED** (owner decision). The CEO proposed this narrow amendment in PR #81 comment `7515806227`. The
+  owner replied "Authorized Option 1" and recorded it in PR #81 comment `7515916277`, against `main`
+  `a6e437b867fcef9e6d3729c181906676c92a80ee`. This subsection is appended to the entry. Subsections 1 to 6 are
+  unchanged and still govern, except where this subsection extends A.
+- **Finding, from executing A at `261211d`:** a clean clone of `261211d` under `core.autocrlf=true` matched all nine pins
+  and all seven loaders loaded. However, 3 of the 188 interpretation and convergence smoke tests failed:
+  - `test_convergence_wp_c3.py::test_gate_ah_passes_with_its_refusals_and_controls`;
+  - `test_interpretation_wp_i5.py::test_a_verified_item_renders_from_its_own_publication_and_a_substitute_is_refused`;
+  - `test_interpretation_wp_i5.py::test_gate_ac_passes_with_its_refusals_and_controls`.
+
+  Under `core.autocrlf=false`, all 188 passed.
+- **Cause:** `engine/evidence/factor_vocabulary.json` (1822 bytes, blob `6bb84ddceccb72ca98d50148fbc033ca65284194`) is
+  loaded by `engine/evidence/factors.py` only if its raw bytes hash to `FACTOR_VOCABULARY_SHA256`
+  `af1d19148eda9de9b2c51b93faa5db3f0402512c821ea185bde5809c7a8fd0fd` (`ADR-0142` W1). `core.autocrlf=true` rewrites it;
+  the CEO computed the rewritten SHA-256 as `93260af4590f9df72fa6417286145f385b885167ab0404ce6487a101918a31b4`. This is
+  the AS-01 mechanism, not a new defect. The reused assurance diagnostic exercised only the registry and claims
+  loaders, so s2 named nine publications.
+- **Owner instruction (PR #81 comment `7515916277`, ASCII transcription):**
+
+> Authorize only the specified tenth -text attribute for engine/evidence/factor_vocabulary.json and associated frozen
+> A/checkout controls. Claude: record the append-only ADR-0153 amendment before editing; execute 7515806227 under
+> existing authorization 7513798068. Reconcile identical smoke-test selection (188 versus 182), preserve all existing
+> publication bytes, hashes, loaders and unaffected pins. Reuse unaffected evidence; complete final required
+> regeneration, regression, CI and one consolidated checkpoint on the new PR. No repeated research, other checkout
+> changes, merge, cleanup or additional milestone authorized.
+
+**A, as amended.** A has ten pinned publications: s2's nine plus `engine/evidence/factor_vocabulary.json`, and the
+attributes change by exactly one line, `engine/evidence/factor_vocabulary.json -text`. Clean checkouts under
+`core.autocrlf=true` and `=false` must meet all of the following:
+- all 10 pins match;
+- the seven prior loaders and the vocabulary loader succeed;
+- one changed byte and a wrong pin are refused for the vocabulary too;
+- the same interpretation and convergence smoke selection passes in both modes, compared by collected node IDs.
+
+The attributes-stripped control must lose all ten.
+
+**Controls, amended before the edit.** `engine/tests/test_assurance_as01_checkout_bytes.py` adds the vocabulary to its
+pins, to the scratch repository, to the loaders (10 underlying factors expected), and to the stripped, changed-byte
+and wrong-pin controls. This change is committed with this subsection. Against the nine-line attributes of `261211d` it
+fails in 2 of its 6 tests: the vocabulary is not `-text`, and its pin breaks under `true`.
+
+The Evidence Foundations checkout control (Gates O and AH, `publication_checkout`) is extended the same way in the
+implementation commit. Its negative control is the same nine-line attribute file.
+
+**Smoke-test selection (188 versus 182), reconciled by collected node IDs.** The two 188-test runs used the same five
+modules in both checkout modes:
+- `test_convergence_wp_c3.py`
+- `test_interpretation_wp_i5.py`
+- `test_interpretation_stage1.py`
+- `test_evidence_wp_e4.py`
+- `test_assurance_as01_checkout_bytes.py`
+
+The collected node-ID lists are identical (188 each). The 182-test diagnostic run, made with the tenth line applied in
+a scratch clone only, used the first four modules. Its node IDs are exactly the 188 minus the six nodes of
+`test_assurance_as01_checkout_bytes.py`. No test was dropped or deselected to obtain a pass.
+
+**Inventory (extends s5).**
+- `.gitattributes` gains one line, ten in all.
+- The vocabulary's blob, bytes, pin and loader are unchanged.
+- The vocabulary's existing blob pins stay as they are: `VARSHA_RECORD_V1` R8 (`scripts/certify_varsha_record.py`) and
+  `TAJIKA_DIGNITY_V1` G7 (`scripts/certify_tajika_dignity.py`). They are not re-pinned. No re-pin is added beyond s5.
+
+**Limits.** Other raw-byte pins are also exposed under `core.autocrlf=true`, but they sit in certifiers and records,
+not in a runtime loader:
+- `engine/astrology/varga_rules.py` (D4);
+- `engine/knowledge/data/*.json` (support paths);
+- the P2 module and records under `reports/tajika_dignity_v1/`;
+- `requirements-oracle.lock` and `certification/ORACLE_ENVIRONMENT.json`;
+- the owner-rules text.
+
+They remain documented limitations outside this runtime repair. They are not re-pinned or normalized, and no other
+checkout change is made.
+
 ---
 
 ## ADR template (copy, do not edit above the line)
