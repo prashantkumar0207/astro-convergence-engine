@@ -17858,6 +17858,203 @@ exposure, prediction or confidence, or Codex task. No P2 change.
 
 ---
 
+## ADR-0153 - Consolidated assurance remediation AS-01 to AS-06 authorized: publication checkout bytes, TRANSIT_V1 non-finite input, residual gate and station tangent, H2 leakage-audit URI, D45 Gate F internal cases (owner decision)
+
+- **Date:** 2026-12-08
+- **Status:** **ACCEPTED** (owner decision) for the bounded corrective package A to D below. The owner replied
+  "authorised" to the CEO's proposal in PR #81 comment `7513381050` and recorded it in PR #81 comment `7513798068`.
+  **No certification PASS is issued here.** The execution record that follows this freeze is Claude's report for the
+  CEO's audit; the CEO keeps the final certification verdict, and a merge needs a separate owner authorization.
+- **Baseline:** `main` `a6e437b867fcef9e6d3729c181906676c92a80ee` (the P2 merge, PR #80).
+
+### 1. Owner instruction (PR #81 comment `7513798068`, ASCII transcription)
+
+> The owner explicitly replied "authorised" to the proposed authorization of consolidated ACE assurance remediation
+> AS-01-AS-06 in CEO checkpoint 7513381050, including its specified gate corrections, dependency re-pins, canonical record
+> reconciliation and official recertification. Main reverified at a6e437b867fcef9e6d3729c181906676c92a80ee.
+>
+> Claude: execute that exact bounded corrective package A-D in a dedicated branch/PR, with the append-only ADR freeze and
+> measurable controls before implementation. Reuse Codex's existing assurance evidence; no repeated discovery/source
+> research. Perform official certification, self-audit and all prescribed regression/CI/lineage checks; reconcile
+> canonical state/handoff/status including P2 merge closure. Return one concise evidence-backed checkpoint on the new PR,
+> linked here. Preserve protected evidence, unaffected certified lineage and scratch materials. Stop for material scope
+> deviation or indispensable evidence/authorization blocker. No merge, additional milestone, unrelated redaction, cleanup,
+> real data or predictive confidence authorized. CEO retains final certification verdict; subsequent merge requires
+> separate owner authorization.
+
+### 2. The CEO's frozen exit criteria (PR #81 comment `7513381050`, ASCII transcription of A to D)
+
+The CEO's checkpoint accepted the assurance evidence as bounded, not as fresh certification or proof of full source
+fidelity; found no demonstrated P1 or P2 implementation defect; and left prior forensic fixes standing.
+
+> A. AS-01 (IA-F1): preserve existing raw bytes for six snapshots, two attestation files and claim publication via
+> narrowly scoped -text attributes; no blob/hash/loader changes. Clean isolated checkouts autocrlf=true/false: all 9 pins
+> match, all 7 loaders succeed, interpretation/convergence smoke tests pass, tamper and wrong-pin controls refuse. Test
+> actual Git checkout filters, not just transformed bytes.
+>
+> B. AS-02/03/04 (one TRANSIT_V1 repair): refuse nonfinite target and window endpoints before modulo/search; never emit
+> nonfinite events. Gate A checks every residual finite, nonnegative, <= existing bound before aggregation; nonempty
+> battery. NaN both orders, +-inf, negative, finite over-bound reject; zero/at-bound valid. Station tangent
+> classification must exclude a genuine transversal crossing on the station's incident pieces, not merely use
+> time-proximity suppression; preserve genuine crossings, exact sample/endpoints, existing documented within-tolerance
+> noncrossing contact semantics and numerical tolerances. Freeze analytic min/max controls: exact tangent, noncontact
+> outside tolerance, two close genuine roots (including original analytic and Mercury examples), wider pair, one root in
+> truncated window, seam/wrap, exact endpoint and retrograde regressions; demonstrate no extra or lost events and reject
+> old station logic. Exercise returns/natal_conjunctions delegates and applicable ingress classification. Preserve old
+> exact-root H1 and D3 corrections. No universal station-spacing proof claimed from speed bounds; retain existing
+> unsupported-node restrictions and record coverage limits.
+>
+> C. AS-05: build encoded absolute SQLite read-only URI, preserve audit queries and L1-L5 semantics. Test normal,
+> spaces, #, literal %20, legal platform reserved characters; distinguish intended DB from decoy with different synthetic
+> audit markers; missing file refuses without creation, writes refused, L4 positive and no-finding controls. No
+> real/protected data. No schema or leakage eligibility redesign.
+>
+> D. AS-06: enforce all 36 exact D45 internal cases' index=k and d_sign=(4*(sign%3)+k)%12 (zero-based) from frozen
+> convention independent of classifier/table imports for expectations. Separate single-point index-only and
+> destination-only negative controls must fail the real gate; retain all 36 sign-edge checks, 72 total, all pre-existing
+> gates and composition. No production varga changes.
+
+The CEO's integration constraints also bind:
+- every original failure reproduces on the pinned baseline and is rejected or corrected on the candidate;
+- positive controls are retained;
+- controls and the affected-file and pin inventory are frozen before implementation (s4, s5);
+- re-pins are narrow, with prior lineage kept;
+- only the H5/WP-C3, H2, TRANSIT_V1 and D45 gates named here reopen;
+- the affected certifiers and validators, the negative controls, the full suite, all 28 certifiers, drift, C2 to C4,
+  governance and four-job CI run at the exact candidate;
+- locked Tier-0 and the unaffected P1 and P2 implementations and witnesses stay unchanged;
+- the P2 `main` and CI pointers are reconciled in the canonical records;
+- the bounded assurance findings, limits and hashes are recorded here, not as a competing state.
+
+### 3. Assurance evidence reused (`ADR-0145` delegation screen), and the baseline reproduction
+
+Codex performed the eligible discovery and diagnostics under `ADR-0145`, and the CEO screened all six findings. Its
+files are reused as **diagnostic input, not authority**. They are identified by SHA-256 only. Two files the CEO already
+recorded in comment `7512561489` match:
+
+| File | SHA-256 |
+|---|---|
+| `assurance_register.md` | `3bdc225239727ca07b15da1150570d8cbe4271a3261b5c0e2db29791d7a3c636` (as recorded by the CEO) |
+| `assurance_results.json` | `e5284d79a926127c070570e05b3a95d46bf6de1cf18ab1e73ffee6e2a1e59195` (as recorded by the CEO) |
+| `assurance_delta_register.md` | `1b032a0877b03c86fd45f14652b4e15ac97243f3caf03aec1ae3e5afe29f7d64` |
+| `assurance_delta_results.json` | `cce4ce78f213600a9d2a0f7e583e61162d7e6a28d892c69752800b474af7aa20` |
+| `assurance.py` | `11090cc435f981a00de4782337b92b15cdf0c85898c863383f692cf9f73bd52c` |
+| `diagnostics.py` | `c51c65a86920b64b3210d847ae218ccc02163e52145aa8e5429f97a5dc76d48e` |
+| `delta.py` | `734a004b421fa6d071d51d3528cc7527c846c649ddad227145d601029eb3d9f1` |
+| `delta_probes.py` | `1bb0dad101556ceea1a7b5335a882d3f5f62fb577856a4bb7e24bcc8f5f8a549` |
+
+The files' preserved limits and per-field LIMITED ASSURANCE register are the CEO's follow-up register; they are not
+repeated or extended here. No discovery or source research was repeated.
+
+**Baseline reproduction (Claude, at `a6e437b`, before any change).** Every finding reproduced on the pinned baseline.
+
+- **AS-01.**
+  - Clean clones of `a6e437b` with `core.autocrlf=true`: 0 of the 9 pinned files match their pins, and all seven
+    loaders refuse: `sourced`, `pinned`, `verified`, `kp_fixtures`, `kp_sourced`, `kp_verified` and `claims`.
+  - With `false`: 9 of 9 match, and the loaders load 12, 6, 24, 2, 1 and 2 rules and 5 claims.
+- **AS-02.** `find_crossings("Sun", target, 2460551.5, 2460553.5, PARASHARI_LAHIRI)` with NaN, +inf or -inf each returns
+  one event at JD `2460553.4999999995` with a NaN target and residual.
+- **AS-03.** The original Gate A body with synthetic event doubles (WSL, the oracle environment):
+  - accepted: `[0, NaN]` (max 0), `[NaN, 0]` (max NaN), `[0, -inf]`, `[-1, 0]` and `[0, 1e-4]`;
+  - rejected: `[0, +inf]` and `[0, 0.5]`;
+  - an empty battery raised `ValueError` rather than a refusal.
+- **AS-04.** The Mercury window JD `[2462512.590106328, 2462512.890106328]`, target `247.15556047528463`, gives:
+  - crossings at `2462512.739730952` (-1) and `2462512.740472293` (+1);
+  - a direction-0 tangent at `2462512.7401063275`, residual `3.5999926e-05` arcsec.
+
+  The independent finder's roots are `2462512.7397309523` and `2462512.740472293`.
+- **AS-05.** On ledgers built by `HistoricalLedger`:
+  - `leakage_findings` returns `[]` for directories named `plain`, `with space` and `amp&dir`;
+  - `hash#dir` gives `no such table: protected_events`;
+  - `pct%20dir` gives `unable to open database file`.
+- **AS-06.** The production classifier gives index `k` and destination `(4 (sign % 3) + k) % 12` at all 36 internal
+  cases. With Aries k = 13 given index 12 and the preceding destination, the original Gate F returns 72 cases and
+  0 mismatches.
+
+### 4. Frozen controls (committed with this entry, before any implementation)
+
+Five test modules are committed in the same commit as this entry. **They are not edited after it.** The implementation
+must make them pass.
+
+| Module | Item | What it requires |
+|---|---|---|
+| `engine/tests/test_assurance_as01_checkout_bytes.py` | A | Each of the nine files has `text: unset`. Their blobs and pins are unchanged. A scratch repository with this repository's `.gitattributes`, cloned for real under `core.autocrlf=true` and `false`, keeps all 9 pins, and the loaders load 6, 12, 24, 2, 1 and 2 rules and 5 claims. With the nine attribute lines removed, `true` rewrites all nine and every loader refuses (the control showing the filter is active). One changed byte and a wrong pin are refused |
+| `engine/tests/test_assurance_as02_as04_crossing.py` | B | **AS-04, closed-form min/max controls:** exact tangent (one tangent); contact within tolerance that does not cross (one tangent, the documented semantics); no contact outside tolerance (none); two close roots, the CEO's analytic example and its mirror (two crossings, no tangent); wider pairs (two); one root in a truncated window, both sides (one); both seam cases (two); the real Mercury window (two, at the independent roots); the `returns` and `natal_conjunctions` delegates and sign-ingress classification at close roots (no tangent; declared 2, entered 1 and 2). **AS-02:** NaN, +inf and -inf as target, `jd_start` or `jd_end` raise `ValueError` before the search starts, through the primitive and the three delegates; a non-finite position never becomes an event; finite targets still normalize; an empty window is still refused |
+| `engine/tests/test_assurance_as03_gate_a.py` | B | The real Gate A, with its event sources replaced, rejects NaN in both orders, +inf, -inf, a negative residual, a finite over-bound residual and an empty battery. It accepts zero and at-bound batteries and reports `negative_control_verified`. The bound stays `1e-4` |
+| `engine/tests/test_assurance_as05_leakage_uri.py` | C | Eighteen directory names on Windows (normal, space, `#`, literal `%20`, `%`, and URI-reserved characters), plus `?`, `*` and `:` on POSIX. Each runs with an L4 marker and with none, against decoys holding the opposite marker where an unencoded URI would resolve. A missing file is refused and nothing is created. The audit connection is `file:...?mode=ro`, names the intended file and refuses a write. A relative path resolves |
+| `engine/tests/test_assurance_as06_d45_gate_f.py` | D | The unmodified Gate F passes 72 cases. Index-only and destination-only single-point corruptions fail the real gate at three cases each. The reported fault fails. A consistently shifted rule table, read by the real classifier, fails, so the expectations are not taken from the table |
+
+**Results at the freeze, against the unchanged baseline code:**
+- **A:** 2 failed (the attribute check and the `true` clone), 4 passed.
+- **B, crossing:** 21 failed, 8 passed. Exact tangent, within-tolerance contact, no contact, the wider pairs and
+  `jd_start=+inf` / `jd_end=-inf` already passed, the last through the empty-window refusal.
+- **B, Gate A:** the certifier cannot be imported without PyJHora, so nothing collects. In the oracle environment,
+  8 failed and 3 passed: the +inf and over-bound rejections and the bound.
+- **C:** 8 failed (`#` and `%20` in each role), 35 passed.
+- **D:** 8 failed, 1 passed (the unmodified gate).
+
+The existing exact-root (D7, H1), entered-division (D3), stationary-sample and tangent tests stay, unchanged, as
+regression.
+
+**Gate controls added in the certifiers** (the gates that reopen):
+- **TRANSIT_V1 Gate A:** a per-event residual check before aggregation. The gate verifies its own check rejects the seven
+  faulty batteries and accepts the valid ones (`negative_control_verified`).
+- **VARGA_D45_V1 Gate F:** the 36 internal cases are asserted, with expectations from the frozen convention. The gate
+  verifies that index-only and destination-only single-point corruptions are each detected.
+- **EVIDENCE_FOUNDATIONS_V1 Gate I (H2):** the synthetic path controls of C, intended against decoy.
+- **Gates O (H5) and AH (WP-C3):** the real-checkout control of A, run on the registry publications and on the claim
+  publication.
+
+### 5. Affected files and pins (inventory frozen before implementation)
+
+**Changed:**
+- `.gitattributes`: nine `-text` lines.
+- `engine/transits/crossing.py`: AS-02 refusals and the non-finite emission guard; AS-04 incident-piece rule.
+- `engine/evidence/ledger.py`: AS-05 URI, in `leakage_findings` only.
+- `scripts/certify_transits.py`: Gate A. The PyJHora import moves into Gate C, under `ADR-0085`'s import structure as in
+  `certify_d45.py`. Gate C's behaviour and failure message are unchanged.
+- `scripts/certify_d45.py`: Gate F.
+- `scripts/certify_evidence_foundations.py`: Gates I, O and AH.
+- The three re-pinning certifiers below.
+- The five test modules.
+- The records: this entry, `docs/ACE_EXECUTION_STATE.md`, `reports/AI_HANDOFF_CURRENT.md` and `docs/ENGINE_STATUS.md`.
+- The regenerated evidence.
+
+**Unchanged and verified so:**
+- `engine/transits/events.py`, `engine/evidence/rule_registry.py` and `engine/convergence/claims.py`;
+- the nine publication blobs and every pin;
+- the D45 rule and every production varga;
+- locked Tier-0;
+- P1's `engine/varshaphal/record.py` and `store.py`, `engine/transits/solar_return.py`, and P2's
+  `engine/varshaphal/tajika_dignity.py`, its witness and its validator;
+- the validators, including `validate_transits_holdout.py` and `validate_d45_holdout.py`.
+
+**Pins that move.** Each changes only in its current pin. The prior pin is kept in a new `ADR_0153_REPINS` lineage beside
+the existing `ADR_0152_REPINS`, and the re-pin follows regression, as `ADR-0152` D7 did:
+
+| Certifier | Gate | Paths re-pinned |
+|---|---|---|
+| `scripts/certify_solar_return.py` (`SOLAR_RETURN_V1`) | J (`FROZEN_BLOBS`) | `engine/transits/crossing.py` (`b166b7a`), `scripts/certify_transits.py` (`e26372e`) |
+| `scripts/certify_varsha_record.py` (`VARSHA_RECORD_V1`, P1) | R8 (`FROZEN_BLOBS`) | `engine/transits/crossing.py` (`b166b7a`), `engine/evidence/ledger.py` (`99d3b21`) |
+| `scripts/certify_tajika_dignity.py` (`TAJIKA_DIGNITY_V1`, P2) | G7 (`PINS`, `FOLDER_PINS`) | `engine/transits/crossing.py` (`b166b7a`), `engine/evidence/ledger.py` (`99d3b21`) |
+
+- No other tracked file pins a changed blob. This was searched by blob and SHA-256 at `a6e437b`.
+- P2's G7 checks its committed mutation results by module and runner hash, both unchanged. The historic 48-mutant
+  battery is not replayed.
+
+### 6. Non-claims and coverage limits
+
+- **No universal station-spacing proof.** Speed bounds do not supply one. The `UnsupportedNodePolicyError` refusal for
+  the true node stays. The AS-04 rule decides a station's label from the two monotone pieces beside it, as isolated by
+  the existing grid. It claims nothing about stations the grid does not isolate.
+- **Shared Swiss checks are integration agreement,** not independent astronomical validation. The Mercury control uses
+  the production ephemeris.
+- **No P1 or P2 implementation change,** no protected-holdout exposure to Codex, no real data, prediction or
+  confidence, no history rewrite, no unrelated hygiene or redaction, and no P3 to P6.
+- **The historical machine-path issue is separate and untouched.**
+
+---
+
 ## ADR template (copy, do not edit above the line)
 
 ## ADR-XXXX - <title>
