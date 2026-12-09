@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | **ACCEPTED (`ADR-0062`) - canonical, machine-checkable current-state record.** Regenerate/refresh on every meaningful implementation task, same discipline as `reports/AI_HANDOFF_CURRENT.md`. |
-| Version | 8.17.0 |
+| Version | 8.18.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-09 (**`ADR-0153`: consolidated assurance remediation AS-01 to AS-06, with the s7 scope amendment, executed and self-audited; the PR #80 merge reconciled (`a6e437b`).**) |
+| Last updated | 2026-12-09 (**`ADR-0153` s9: the CEO's PASS (PR #82 comment `7546516665`) and the owner's ratification; the normal merge of PR #82 authorized.**) |
 | Review cadence | Refresh at the start of a session if stale; not load-bearing if it isn't. |
 
 # ACE execution state
@@ -43,22 +43,22 @@ independently is in these fields plus the pointers they name.
 | Field | Value |
 |---|---|
 | `CURRENT_PHASE` | **VARSHAPHAL entered** (`ADR-0150` s1). CONVERGENCE V1 exited (`ADR-0147`); INTERPRETATION exited (`ADR-0138`). P2 `TAJIKA_DIGNITY_V1` is in force on `main` since the PR #80 merge (`a6e437b`). No phase change. |
-| `CURRENT_MILESTONE` | No new milestone. `ADR-0153`: the consolidated assurance remediation AS-01 to AS-06 (PR #81 comments `7513381050`, `7513798068`), with the s7 scope amendment (comments `7515806227`, `7515916277`), executed on branch `assurance-remediation-as01-06`. Q8 s9's exit is not met. |
-| `CURRENT_AUTHORIZED_TASK` | `ADR-0153` A to D and s7 only: the frozen controls, the implementation, the enumerated re-pins, official recertification, regression, CI and lineage checks, the record reconciliation and one consolidated checkpoint on the new PR, linked from PR #81. Not authorized: merge, an additional milestone, unrelated redaction, cleanup, other checkout changes, P3 to P6, real data, prediction, confidence. |
-| `TASK_OWNER` | CLAUDE (the `ADR-0153` checkpoint); then the CEO (the certification verdict). |
-| `STATUS` | Two certified analytical systems (Parashari; KP, `ADR-0139`). Certified support, not declared: `PARASHARI_HOUSE_LORD_V1`, `SOLAR_RETURN_V1`, `SUPPORT_PATHS_V1`, `TAJIKA_DIGNITY_V1` (in force on `main` since `a6e437b`), `VARSHA_RECORD_V1`. `ADR-0152` in force on `main` since `b375376`. `ADR-0153` (TRANSIT_V1 Gate A and crossing refusals, VARGA_D45_V1 Gate F, EVIDENCE_FOUNDATIONS_V1 Gates I, O and AH, ten `-text` publications) is on the branch only: effective on its merge, which is not authorized. |
-| `LAST_COMPLETED_ACTION` | `ADR-0153` s8: A to D and s7 implemented (`261211d`, `ed45122`), all 28 certifiers regenerated at `ed45122` (`d4ddba8`), full pytest 3420 passed, 0 skipped; execution record, this file, the handoff and `ENGINE_STATUS.md` 3.7.2 reconciled in one records-only commit. |
+| `CURRENT_MILESTONE` | No new milestone. `ADR-0153` AS-01 to AS-06 (with s7): **CEO PASS and owner-ratified** (s9), closed on the PR #82 merge. Next in `DP-045` s13's dependency order (`PROPOSED` paper): P3 `TAJIKA_ASPECT_V1`, which needs its own authorization and the D7 and D8 (orbs) decisions; not authorized. Q8 s9's exit is not met. |
+| `CURRENT_AUTHORIZED_TASK` | The PR #82 merge only (`ADR-0153` s9): this records-only commit, the four-job CI, the normal merge with exact-head protection, the post-merge verification and one closure checkpoint. Not authorized: P3 or further remediation, squash, rebase, force-push, branch or scratch deletion, unrelated redaction, cleanup, real data, prediction, confidence. |
+| `TASK_OWNER` | CLAUDE (the PR #82 merge and its closure checkpoint). |
+| `STATUS` | Two certified analytical systems (Parashari; KP, `ADR-0139`). Certified support, not declared: `PARASHARI_HOUSE_LORD_V1`, `SOLAR_RETURN_V1`, `SUPPORT_PATHS_V1`, `TAJIKA_DIGNITY_V1` (in force on `main` since `a6e437b`), `VARSHA_RECORD_V1`. `ADR-0152` in force on `main` since `b375376`. `ADR-0153` (TRANSIT_V1 Gate A and crossing refusals, VARGA_D45_V1 Gate F, EVIDENCE_FOUNDATIONS_V1 Gates I, O and AH, ten `-text` publications): CEO PASS and owner-ratified; in force on `main` on the PR #82 merge. |
+| `LAST_COMPLETED_ACTION` | `ADR-0153` s9: the CEO's PASS and the owner's ratification recorded, with the CEO's disclosed audit limits; state, handoff and `ENGINE_STATUS.md` (3.7.3) reconciled in one records-only commit on the approved head `d47185c`. |
 | `LAST_COMMIT` (main) | `a6e437b867fcef9e6d3729c181906676c92a80ee` (PR #80 merge, `ADR-0151` s14; parents `b375376` and `d13bf6f`; post-merge CI `48017725743`, 4/4; closure checkpoint PR #80 comment `7511361238`). |
-| `LAST_COMMIT` (branches) | `assurance-remediation-as01-06` (`ADR-0153`, from `a6e437b`): `c6e2b3b`, `261211d`, `8c9f6c5`, `ed45122`, `d4ddba8`, plus this records-only commit; live Git gives its tip. `tajika-dignity-v1` merged at `d13bf6f` and kept. |
-| `LAST_CI_RUN` | On `main`: `48017725743` at `a6e437b`, 4/4 (post-merge). On `assurance-remediation-as01-06`: read live; given in the `ADR-0153` checkpoint. |
-| `LAST_CEO_DECISION` | PR #81 comment `7515806227`: the s7 scope amendment proposed (option 1), ratified by the owner in comment `7515916277`. Before it: comment `7513381050` (the A to D exit criteria) and PR #80 comment `7509822315` (P2 PASS). |
-| `NEXT_AUTHORIZED_ACTION` | Claude: four-job CI at the exact candidate, then one consolidated checkpoint on the new PR, linked from PR #81. Nothing beyond the checkpoint is authorized. |
-| `WAITING_FOR` | The CEO's certification verdict on the `ADR-0153` checkpoint. |
+| `LAST_COMMIT` (branches) | `assurance-remediation-as01-06` (`ADR-0153`, PR #82, from `a6e437b`): approved head `d47185c` plus this records-only commit; live Git gives its tip. `tajika-dignity-v1` merged at `d13bf6f` and kept. |
+| `LAST_CI_RUN` | On `main`: `48017725743` at `a6e437b`, 4/4 (post-merge). On PR #82: `48265015605` at the approved head `d47185c`, 4/4. The run for the records-only commit and the post-merge run are read live and given in the PR #82 closure checkpoint. |
+| `LAST_CEO_DECISION` | PR #82 comment `7546516665`: **PASS**, `ADR-0153` AS-01 to AS-06 including s7, at exact head `d47185c`, base `a6e437b`, CI `48265015605`. Owner ratification and merge authorization: given to Claude on 2026-12-09, transcribed in `ADR-0153` s9. |
+| `NEXT_AUTHORIZED_ACTION` | Claude: CI on the records-only commit, then the normal two-parent merge of PR #82, the post-merge verification and the closure checkpoint. Nothing beyond the merge is authorized. |
+| `WAITING_FOR` | Nothing: Claude is executing the authorized merge. |
 | `BLOCKER` | None. |
-| `CEO_APPROVAL_REQUIRED` | The `ADR-0153` certification verdict. A merge then needs a separate owner authorization. |
-| `CLAUDE_ACTION_REQUIRED` | Post the `ADR-0153` checkpoint after CI; then stop. |
-| `CHATGPT_ACTION_REQUIRED` | Audit the `ADR-0153` checkpoint and give PASS, HOLD or FAIL. |
-| `USER_ACTION_REQUIRED` | None until the CEO's verdict; a merge needs the owner's separate authorization. The historical machine-path issue stays a separate owner decision. Q8 s9 exit sufficiency stays separate. |
+| `CEO_APPROVAL_REQUIRED` | None for the merge (PASS given). P3 or any later package needs its own authorization. |
+| `CLAUDE_ACTION_REQUIRED` | Merge PR #82 as authorized, verify it and post the closure checkpoint. |
+| `CHATGPT_ACTION_REQUIRED` | None until the closure checkpoint. |
+| `USER_ACTION_REQUIRED` | None for the merge (authorized). P3 needs the owner's authorization and the D7 and D8 decisions. The historical machine-path issue stays a separate owner decision. Q8 s9 exit sufficiency stays separate. |
 | `HANDOFF_REQUIRED` | None beyond this file and the latest entry in `reports/AI_HANDOFF_CURRENT.md`. |
 ## How to independently verify every field above
 
@@ -95,6 +95,7 @@ exactly as `reports/AI_HANDOFF_CURRENT.md` already requires of itself.
 | 8.13.0 | 2026-12-06 | **`ADR-0151` s11: P2 implemented, validated, certified by the builder's run and self-audited; the consolidated CEO checkpoint.** Current-status fields reconciled. |
 | 8.14.0 | 2026-12-06 | **`ADR-0151` s12: CEO HOLD B1/B2; amendment A1 frozen before code.** Current-status fields reconciled. |
 | 8.15.0 | 2026-12-06 | **`ADR-0151` s13: A1 implemented, certified by the builder's run and self-audited; the P2 delta checkpoint.** Current-status fields reconciled. |
+| 8.18.0 | 2026-12-09 | **`ADR-0153` s9: the CEO's PASS and the owner's ratification; the PR #82 merge authorized.** Current-status fields reconciled. |
 | 8.17.0 | 2026-12-09 | **`ADR-0153`: assurance remediation AS-01 to AS-06 with the s7 amendment executed; the PR #80 merge (`a6e437b`, CI `48017725743`) reconciled.** Current-status fields reconciled, including the stale `main` fields. |
 | 8.16.0 | 2026-12-08 | **`ADR-0151` s14: the CEO's P2 PASS and the owner's ratification and merge authorization.** Current-status fields reconciled. |
 | 8.1.0 | 2026-12-04 | **`DP-045` 1.1.0: CEO HOLD H1 to H3.** Current-status fields reconciled. |

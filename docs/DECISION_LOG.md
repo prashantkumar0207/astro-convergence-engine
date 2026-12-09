@@ -18255,6 +18255,69 @@ The four-job CI at the exact candidate is read live in the checkpoint.
   - the historical machine-path issue is untouched.
 - **No certification PASS is issued here.** The CEO keeps the verdict, and a merge needs a separate owner authorization.
 
+### 9. CEO PASS and owner ratification; normal merge of PR #82 authorized (records only)
+
+- **Owner ratification (conditional).** The owner gave this instruction to Claude directly on 2026-12-09, not as a PR
+  comment. ASCII transcription:
+
+> Owner conditionally ratifies AS-01-AS-06 at candidate d47185c and authorizes merge of PRs #81 and #82 upon independent
+> ChatGPT CEO PASS. Apply the existing acceptance criteria without scope expansion. No further remediation unless a
+> material violation is demonstrated. Do not interpret this owner ratification as CEO PASS. Do not merge until the
+> independent CEO verdict is explicitly communicated. Upon PASS, merge in verified dependency order, confirm post-merge
+> CI, reconcile canonical repository records and close the milestone. No further owner approval is required for the
+> unchanged certified candidate.
+
+- **CEO PASS:** PR #82 comment `7546516665`, at the exact head `d47185c082125d02a6304f40a8a16b464cc4b7a1`, base `main`
+  `a6e437b867fcef9e6d3729c181906676c92a80ee`, CI `48265015605` 4/4.
+  - All six findings, including s7, are closed within the owner-authorized bounded scope.
+  - No blanket full-repository or predictive validation is claimed.
+- **The condition, communicated to Claude on 2026-12-09 (ASCII transcription):**
+
+> CEO PASS at d47185c. Owner's conditional merge authorization is satisfied. PR #81 is already merged. Record
+> ratification, PASS and disclosed audit limits. Verify exact-head integrity and green CI for any records-only delta.
+> Merge #82 normally. Verify post-merge SHA, tree, ancestry, protected scope and all four CI jobs. Reconcile canonical
+> records and close AS-01-AS-06.
+
+- **PR #81** (`forensic-remediation-2026-12-05`) was already merged at `b375376` on 2026-12-06. It carries this entry's
+  authorization threads only, so the merge is PR #82's alone.
+- **What the CEO verified independently** (comment `7546516665`):
+  - the commit chain `c6e2b3b` -> `261211d` -> `8c9f6c5` -> `ed45122` -> `d4ddba8` -> `d47185c` from the approved
+    `main`;
+  - the four B to D modules unchanged since the freeze, and the A amendment frozen before the tenth attribute;
+  - production changes only in `crossing.py` and `ledger.py`;
+  - all 139 pin entries (SR J 17, P1 R8 57, P2 G7 65) matching the candidate, with six authorized pin occurrences
+    across three changed blobs, each with prior lineage;
+  - only authorized evidence added in TRANSIT A, D45 F, EF I/O/AH and P2 G7;
+  - isolated analytic station diagnostics (10/10; the old rule adds false tangents in six);
+  - the residual batteries (7 rejected, 2 accepted);
+  - SQLite URI checks on eight paths, eight write refusals and a missing-file refusal without creation;
+  - all 36 D45 internal expectations;
+  - the exact-head CI job logs.
+
+  The CEO accepted the lazy PyJHora import, the 188-node smoke runs and the 3420 Windows count with six POSIX-only cases.
+  The scratch stash and timing disclosures are nonblocking. The historic P2 mutation record is preserved as historical
+  evidence, not a new mutation run.
+- **Audit limits disclosed by the CEO, carried forward:**
+  - **Not rerun independently by the CEO:** the full repository, the Windows clones, the real Mercury ephemeris case, the
+    protected holdouts and the historic mutation battery.
+  - **Claude-reported:** the local checkout and stash chronology, and the smoke node-ID comparison.
+  - **Limits that remain explicit:**
+    - the existing shared-reference, source-locator, gate-effectiveness and other checkout limits;
+    - no universal station-spacing proof;
+    - no predictive validity or confidence claim.
+- **Effect.** AS-01 to AS-06 are closed, effective on the PR #82 merge. On that merge, the following come into force on
+  `main`:
+  - the ten `-text` publications;
+  - the TRANSIT_V1 crossing refusals, the tangent rule and Gate A;
+  - the encoded read-only leakage-audit URI with Gate I;
+  - VARGA_D45_V1 Gate F;
+  - the Evidence Foundations checkout controls;
+  - the enumerated re-pins.
+
+  No list, count or capability changes.
+- **Not authorized by this PASS:** P3 or any further remediation, unrelated redaction, cleanup, history rewrite or
+  real-data work. The branch and the scratch material are kept.
+
 ---
 
 ## ADR template (copy, do not edit above the line)

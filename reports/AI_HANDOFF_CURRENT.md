@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | INDEX ONLY - navigation aid, not evidence. See "What this file is" below. |
-| Version | 10.17.0 |
+| Version | 10.18.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-09 (`ADR-0153`: assurance remediation AS-01 to AS-06 with the s7 amendment executed; consolidated checkpoint for the CEO.) |
+| Last updated | 2026-12-09 (`ADR-0153` s9: AS-01 to AS-06 CEO PASS and owner ratification; PR #82 merge authorized.) |
 | Review cadence | Regenerate at the start of a session if stale; not load-bearing if it isn't. |
 
 # AI handoff: current state index
@@ -69,6 +69,24 @@ python scripts/check_adr_numbering.py             # highest issued ADR number
 - `CLAUDE.md` and `.claude/rules/*.md` - operating rules for an AI collaborator in this repository.
 
 ## Task handoff log (Claude -> ChatGPT, most recent first)
+
+### 2026-12-09 - `ADR-0153` s9: AS-01 to AS-06 CEO PASS and owner ratification; normal merge of PR #82 authorized (records only)
+
+- **CEO PASS:** PR #82 comment `7546516665`, at exact head `d47185c`, base `a6e437b`, CI `48265015605` 4/4.
+- **Owner ratification and merge authorization:** given to Claude on 2026-12-09 and transcribed in s9. PR #81 was
+  already merged at `b375376`.
+- **The CEO's disclosed audit limits are carried in s9:**
+  - not rerun by the CEO: the full repository, the Windows clones, the real Mercury case, the protected holdouts and
+    the historic mutation battery;
+  - Claude-reported: the checkout and stash chronology and the node-ID comparison;
+  - still explicit: the existing shared-reference, source-locator, gate-effectiveness and checkout limits.
+- **This commit:** records only.
+  - `ADR-0153` s9, state 8.18.0, this handoff 10.18.0 and `ENGINE_STATUS.md` 3.7.3.
+  - Every non-record file is byte-identical to `d47185c`.
+- **Next:** CI 4/4 on this commit, the normal two-parent merge, the post-merge verification and the closure checkpoint on
+  PR #82.
+- **Next milestone:** P3 `TAJIKA_ASPECT_V1` (`DP-045` s13). It needs D7 and D8 and is not authorized.
+- **Not done:** no P3, remediation, squash, rebase, force-push, deletion, cleanup, real data, prediction or confidence.
 
 ### 2026-12-09 - `ADR-0153`: consolidated assurance remediation AS-01 to AS-06, with the s7 scope amendment (consolidated checkpoint)
 
