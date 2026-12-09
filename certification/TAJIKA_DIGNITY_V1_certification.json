@@ -1,7 +1,7 @@
 {
  "schema": "tajika_dignity_v1_certification",
  "adr": "ADR-0151",
- "date": "2026-12-06",
+ "date": "2026-12-08",
  "scope": "TAJIKA_DIGNITY_V1 (engine/varshaphal/tajika_dignity.py; ADR-0151 s10 as amended by s12): the Tajika dignities of the seven planets (domicile, hadda, decan, ninth-part) under F4 and the twofold values, the exaltation strength and the pancavargi (vimshopaka) strength with divisor 4, exactly, at a longitude and over an interval; the zodiac suprema; the T1 triplicity; and an unpersisted component record of a verified VARSHA_RECORD_V1 annual base, each output proved STABLE or UNSTABLE across the birth-time interval, or UNKNOWN, with strength enclosures.",
  "holdout_seed": "eb03f978654edf718bc5a2966eecbe0e1039b2b4",
  "gates": {
@@ -410,6 +410,10 @@
   "G7_non_invasiveness_and_mutation": {
    "pinned_files": 65,
    "pins_commit": "b37537637119400529d9806efd5b812c2e44a5b3",
+   "adr_0153_repins": [
+    "engine/evidence/ledger.py",
+    "engine/transits/crossing.py"
+   ],
    "mutants": 48,
    "killed": 48,
    "equivalent": [],

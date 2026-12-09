@@ -1,7 +1,7 @@
 {
  "schema": "varsha_record_v1_certification",
  "adr": "ADR-0150",
- "date": "2026-12-06",
+ "date": "2026-12-08",
  "scope": "VARSHA_RECORD_V1 (engine/varshaphal/): for a root natal chart held in H0 with a whole-second local time, a stated precision and a latitude within 60 degrees, an append-only ParentBinding, then for 1 to 119 completed years an append-only annual base record: SOLAR_RETURN_V1's SR(n) and SR(n + 1) with their intervals, the seven planets' signs and the Varsha Lagna at SR(n) at the birthplace, day or night (DN1) and the Muntha (M1), each proved STABLE or UNSTABLE across the birth-time interval, or UNKNOWN, with joint cells; its lineage, validity membership and supersession.",
  "holdout_seed": "04c94be4afa070d316c73d9feaec2cb6e04e8d1d",
  "gates": {
