@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | CURRENT - regenerate on every certified change. Reconciled against live repository evidence 2026-09-05 per `ADR-0093`. Section 6's machine-readable capability block is now mechanically enforced against live sources by `scripts/check_capability_state.py` (`ADR-0094`); **the prose in sections 1-5 is not machine-checked and remains a manual discipline.** |
-| Version | 3.7.3 |
+| Version | 3.7.4 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-09 (`ADR-0153` s9: AS-01 to AS-06 CEO PASS (PR #82 comment `7546516665`) and owner-ratified; in force on `main` on the PR #82 merge, which the owner authorized.) |
+| Last updated | 2026-12-09 (`ADR-0153` s10: AS-01 to AS-06 in force on `main` since the PR #82 merge, `ac0b989`; post-merge CI `48279033730`, 4/4.) |
 | Review cadence | TBD (see docs/OPEN_QUESTIONS.md Q1) |
 
 # Consolidated engine status
@@ -33,7 +33,7 @@ The KP layer (`engine/kp/`) provides exact-rational lordship chains (sign lord, 
 
 The dasha layer (`engine/dasha/`) provides Vimshottari timelines to three levels with exact rational period arithmetic, school-explicit seeding, and the year-length convention as an explicit profile field rather than a hidden default. Certified against the external oracle by injecting the oracle's own Moon into this engine's timeline, isolating timeline mathematics from oracle astronomy: 1,782 comparisons, zero lord mismatches.
 
-The transit layer (`engine/transits/`) finds longitude-crossing events by station-aware bisection on the certified position pipeline, so event instants inherit the Tier-0 certification. It covers sign and nakshatra ingresses, returns, and natal conjunctions, handles retrograde multiplicity with direction flags, and provides a profile-guarded natal-relative view. Under `ADR-0152` (in force on `main` since the PR #81 merge, `b375376`): an exact hit on a window end or grid sample is reported once (D7); ingress events carry an additive `entered_division` (D3); `returns()` is inherited with proven neutrality over `find_crossings`, and `natal_conjunctions()` and `transit_view()` are gated in `TRANSIT_V1` (D6). Under `ADR-0153` (CEO PASS and owner-ratified, s9; in force on `main` on the PR #82 merge): a non-finite target or window end is refused before any search and no non-finite event is emitted (AS-02); a station is reported as a tangent only when neither monotone piece beside it crosses the target (AS-04); and Gate A checks every residual before aggregation (AS-03).
+The transit layer (`engine/transits/`) finds longitude-crossing events by station-aware bisection on the certified position pipeline, so event instants inherit the Tier-0 certification. It covers sign and nakshatra ingresses, returns, and natal conjunctions, handles retrograde multiplicity with direction flags, and provides a profile-guarded natal-relative view. Under `ADR-0152` (in force on `main` since the PR #81 merge, `b375376`): an exact hit on a window end or grid sample is reported once (D7); ingress events carry an additive `entered_division` (D3); `returns()` is inherited with proven neutrality over `find_crossings`, and `natal_conjunctions()` and `transit_view()` are gated in `TRANSIT_V1` (D6). Under `ADR-0153` (CEO PASS and owner-ratified, s9; in force on `main` since the PR #82 merge, `ac0b989`): a non-finite target or window end is refused before any search and no non-finite event is emitted (AS-02); a station is reported as a tangent only when neither monotone piece beside it crosses the target (AS-04); and Gate A checks every residual before aggregation (AS-03).
 
 The Parashari school layer (`engine/parashari/`) provides full graha drishti facts (`PARASHARI_DRISHTI_V1`, `ADR-0012`), the first module of the school-separated aspect architecture, and **Panch Mahapurusha yoga facts (`PARASHARI_YOGA_V1`, `ADR-0081`, `engine/parashari/mahapurusha_yoga.py`)** - the five named yogas only (Ruchaka, Bhadra, Hamsa, Malavya, Sasa), with their own certification artifact. `ADR-0086` records a certification-integrity qualification on that artifact's composition layer; any citation of `PARASHARI_YOGA_V1`'s certification must be read subject to it.
 
@@ -153,6 +153,7 @@ gates its capability and cites an ACCEPTED decision entry.
 
 | Version | Date | Change |
 |---|---|---|
+| 3.7.4 | 2026-12-09 | `ADR-0153` s10: the PR #82 merge (`ac0b989`, post-merge CI `48279033730`) reconciled; `ADR-0153` now reads in force on `main`. No list or count changes. |
 | 3.7.3 | 2026-12-09 | `ADR-0153` s9: the CEO's PASS (PR #82 comment `7546516665`) and the owner's ratification and merge authorization. No list or count changes. Effective on the PR #82 merge. |
 | 3.7.2 | 2026-12-08 | The PR #80 merge reconciled: `TAJIKA_DIGNITY_V1` in force on `main` since `a6e437b`. `ADR-0153` (AS-01 to AS-06, with the s7 amendment) recorded in section 2's transit paragraph and section 4's checkout note; effective on its merge, which is not authorized. No list or count changes. |
 | 3.7.1 | 2026-12-08 | `ADR-0151` s14: the CEO's PASS (PR #80 comment `7509822315`) and the owner's ratification and merge authorization (comment `7509928567`). Section 2's paragraph names s14 and the D9 provenance. No list or count changes. Effective on the PR #80 merge. |
