@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | INDEX ONLY - navigation aid, not evidence. See "What this file is" below. |
-| Version | 10.18.0 |
+| Version | 10.20.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-09 (`ADR-0153` s9: AS-01 to AS-06 CEO PASS and owner ratification; PR #82 merge authorized.) |
+| Last updated | 2026-12-09 (`ADR-0154` owner-ratified with workflow 1.7.0, effective upon merge; draft PR.) |
 | Review cadence | Regenerate at the start of a session if stale; not load-bearing if it isn't. |
 
 # AI handoff: current state index
@@ -69,6 +69,28 @@ python scripts/check_adr_numbering.py             # highest issued ADR number
 - `CLAUDE.md` and `.claude/rules/*.md` - operating rules for an AI collaborator in this repository.
 
 ## Task handoff log (Claude -> ChatGPT, most recent first)
+
+### 2026-12-09 - `ADR-0154` owner-ratified with `specs/CLAUDE_WORKFLOW.md` 1.7.0, effective upon merge (records only)
+
+- **Owner ratification:** given to Claude on 2026-12-09 and transcribed in `ADR-0154`'s ratification subsection. It takes
+  effect when the PR merges, and that merge is separately authorized.
+- **Change:** the new section's heading drops "(proposed)". No other text of the patch changes, and the version stays
+  1.7.0.
+- **Records:** state 8.20.0, this handoff 10.20.0. The branch is pushed and a draft PR is opened.
+- **Not done:** no merge, P3, D7 or D8.
+
+### 2026-12-09 - `ADR-0154`: CEO preflight integrated into `specs/CLAUDE_WORKFLOW.md`; `ADR-0153` s10 merge closure (records only)
+
+- **Authority:** the owner's instruction of 2026-12-09, transcribed in `ADR-0154`. The CEO's approval of the patch is as
+  the owner communicated it; no GitHub comment records it.
+- **Integrated:** `CEO_PREFLIGHT_PROPOSED.patch` (SHA-256 `d580c60d...`), applied verbatim to `specs/CLAUDE_WORKFLOW.md`,
+  which goes from 1.6.0 to 1.7.0. It adds one section, one history row and new Version and Last updated values.
+- **Not integrated:** the ChatGPT project-instructions amendment, which is outside the repository, and a stale
+  `proposed/` copy that differs from the patch.
+- **Reconciled:** `main` `ac0b989` (PR #82 merge), post-merge CI `48279033730` 4/4, and CEO closure verification
+  `7549118812`, in `ADR-0153` s10, state 8.19.0, this handoff 10.19.0 and `ENGINE_STATUS.md` 3.7.4.
+- **Branch:** `records-ceo-preflight`, from `ac0b989`. It is local and not pushed.
+- **Not done:** no P3, D7 or D8, implementation, certification change, push or merge.
 
 ### 2026-12-09 - `ADR-0153` s9: AS-01 to AS-06 CEO PASS and owner ratification; normal merge of PR #82 authorized (records only)
 

@@ -1,9 +1,9 @@
 | Field | Value |
 |---|---|
 | Status | **ACCEPTED - ratified as the ACE agent-workflow specification, `ADR-0016`/`ADR-0051` (owner-ratified 2026-08-17).** Subordinate to the `ADR-0042` authority hierarchy (`PROJECT CONSTITUTION` -> `ENGINEERING CONSTITUTION` -> `DECISION LOG / ADR` -> ... -> `SPECIFICATIONS`); MUST NOT be read as an independent source of authority capable of overriding the Constitution or an accepted ADR. Original substantive content (the six-step per-tier workflow) is unedited by ratification; `ADR-0057` added the interaction-mode/session-start-audit sections; `ADR-0058` added "Execution continuity" below it; `ADR-0062` added "Execution-state recovery" below that - all narrow, additive remediations, see their own notes. |
-| Version | 1.6.0 |
+| Version | 1.7.0 |
 | Owner | TBD (docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-08-20 |
+| Last updated | 2026-12-09 |
 | Review cadence | TBD |
 
 # Claude Implementation Workflow
@@ -138,9 +138,39 @@ The owner's directive in `ADR-0145` governs this, and this section only points t
 - **Claude:** integrates only accepted material, and keeps implementation, official certification, branch commits and pushes,
   PRs, and any expressly approved merge.
 
+## CEO preflight and pre-response verification
+
+At session start, resumption, and milestone transition, ChatGPT applies the existing session-start
+audit, execution-state recovery and ADR-0144/0145 screens above; reconcile their pointers with live
+Git, PR and CI evidence when relevant. Identify the last ratified decision, current authorization,
+open blockers and next permitted step. A stale or inaccessible source is not proof: state the gap
+and do not issue an unsupported approval or direction.
+
+Before each substantive ACE response or directive, check the request and its authorized scope,
+relevant current evidence and exact SHA where applicable; distinguish facts, inference, proposal,
+approval and execution. Verify that the response answers the request, preserves prior decisions and
+states material uncertainty, blockers and the next authorized action. Reuse checks while inputs
+remain current; refresh changed or time-sensitive facts. Routine conversation needs no full audit.
+
+Before issuing any directive to Claude, check token efficiency. Reuse current evidence, point to
+sources without restating them, and request only the authorized work and evidence needed for the
+next step. Avoid redundant research, reviews, prompts and reruns. Preserve independent review,
+certification, protected-data controls and approval gates.
+
+For substantial assignments, also apply ADR-0145's mandatory delegation screen. Prefer Codex for
+eligible isolated non-core work when available and efficient. Keep core implementation and official
+certification with Claude, and specify the bounded objective, acceptance evidence and stop conditions.
+If Codex is unavailable or inefficient, use the shortest safe path and disclose any material limitation.
+
+Use the existing execution-state snapshot, canonical handoff and decision log for cross-session
+continuity; they are pointers and records, not substitutes for live evidence. Persist material
+decisions through the existing Claude integration process when authorized. No new state file, report,
+approval cycle, role, roadmap change or merge authorization is created by this workflow.
+
 ## Change history
 | Version | Date | Change |
 |---|---|---|
+| 1.7.0 | 2026-12-09 | CEO preflight, pre-response verification and token-efficiency checks for all Claude directives. |
 | 1.6.0 | 2026-12-02 | `ADR-0145`: added "Bounded Codex support and GitHub responsibilities", by reference. |
 | 1.5.0 | 2026-12-02 | `ADR-0144`: added "Strategic continuity and decision discipline", by reference to the owner's directive. |
 | 1.4.0 | 2026-08-20 | `ADR-0062` (permanent execution-state mechanism): added "Execution-state recovery" - `docs/ACE_EXECUTION_STATE.md` as the canonical current-state snapshot, `reports/AI_HANDOFF_CURRENT.md`'s role unchanged, ADRs/DPs remain normative, git/CI remain evidential, and an explicit permanent prohibition on the user relaying reports between Claude and ChatGPT (sharpens `docs/PROJECT_CONSTITUTION.md` s11 point 3, already ratified `ADR-0056` - not reopened). No approval checkpoint weakened; role model unchanged; Codex not authorized. |

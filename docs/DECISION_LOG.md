@@ -18318,6 +18318,78 @@ The four-job CI at the exact candidate is read live in the checkpoint.
 - **Not authorized by this PASS:** P3 or any further remediation, unrelated redaction, cleanup, history rewrite or
   real-data work. The branch and the scratch material are kept.
 
+### 10. Merge closure (records only)
+
+- **Merge:** PR #82, a normal two-parent merge with exact-head protection, at `main`
+  `ac0b989161985733598d4c396c2de18fcf626855`.
+  - Parents: `a6e437b` and `f81b8bc`.
+  - Tree `35d54993651672a263e0769bda5518060108d60f`, identical to the approved head's tree.
+- **Post-merge CI:** `48279033730`, 4/4 at `ac0b989`. The records-only head's CI was `48275451918`, 4/4.
+- **CEO closure verification:** PASS, PR #82 comment `7549118812`. The CEO independently confirmed:
+  - the merge SHA, parents and identical tree;
+  - the identical 75-path delta;
+  - the four records-only paths between `d47185c` and `f81b8bc`;
+  - both CI runs.
+
+  Prior audit limitations are retained, and no new full-suite execution is claimed.
+- **AS-01 to AS-06 are closed.** P3, D7 and D8 remain unapproved.
+
+---
+
+## ADR-0154 - CEO preflight and pre-response verification integrated into specs/CLAUDE_WORKFLOW.md under ADR-0144 and ADR-0145 (owner decision)
+
+- **Date:** 2026-12-09
+- **Status:** **ACCEPTED** (owner decision), records only.
+- **Owner instruction.** Given to Claude directly on 2026-12-09, not as a PR comment. ASCII transcription:
+
+> Integrate the CEO-approved CEO_PREFLIGHT_PROPOSED.patch under ADR-0144/0145. Record owner authority, reconcile ac0b989
+> and CI 48279033730, and verify governance checks. Records only. Return concise diff evidence. No P3 implementation or
+> merge.
+
+- **Material.** `CEO_PREFLIGHT_PROPOSED.patch`, SHA-256 `d580c60d1c26008aec6976149a3886ddf395472e5f52c2e94111014030ae6f42`, 4559 bytes.
+  - A Codex-prepared proposal under `ADR-0145`, against `specs/CLAUDE_WORKFLOW.md` 1.6.0 (blob `049d879`, unchanged
+    on `main` `ac0b989`).
+  - The CEO's approval is as the owner communicated it. No CEO comment identifier for it exists on GitHub, so none is
+    cited.
+  - Per `ADR-0145`, Claude integrates only accepted material: the patch is applied verbatim, with no edits.
+- **Change.** `specs/CLAUDE_WORKFLOW.md` goes from 1.6.0 to 1.7.0, with one new section: "CEO preflight and pre-response
+  verification (proposed)". It covers:
+  - the session-start and milestone-transition preflight;
+  - pre-response verification;
+  - a token-efficiency check before any directive to Claude;
+  - `ADR-0145`'s delegation screen;
+  - continuity through the existing records.
+
+  It adds one change-history row and changes the Version and Last updated fields. Nothing else changes.
+- **What it does not change.** By its own text, it creates no new state file, report, approval cycle, role, roadmap
+  change or merge authorization. `ADR-0056`, `ADR-0144` and `ADR-0145` are not edited, and the role model, gates and
+  certification authority are unchanged.
+- **Not integrated:**
+  - the companion `PROJECT_INSTRUCTIONS_AMENDMENT.md` (SHA-256
+    `d2f94c16d19158c66af36495dd84bf8760a424441c55109bb357d862f56c707c`), which amends ChatGPT's project instructions
+    outside this repository;
+  - an earlier `proposed/specs/CLAUDE_WORKFLOW.md` copy in the same folder. It predates the patch, differs from it in
+    the token-efficiency paragraph and the history row, and was not used.
+- **Disclosure.** The new section's heading keeps the patch's word "(proposed)". In this accepted specification, that
+  wording is the CEO's to change in a later approved patch.
+- **Also recorded in this commit:** `ADR-0153` s10, the PR #82 merge closure (`ac0b989`, post-merge CI `48279033730`,
+  CEO closure verification `7549118812`).
+- **Not authorized:** P3 or its decisions D7 and D8, any implementation, certification change or merge.
+
+### Owner ratification (records only; effective upon merge)
+
+- **Owner instruction.** Given to Claude directly on 2026-12-09, not as a PR comment. ASCII transcription:
+
+> Owner ratifies ADR-0154 and the CEO-approved workflow v1.7.0. Remove the (proposed) label, record authority effective
+> upon merge, verify the records-only delta, push and open a draft PR. Return PR, HEAD and CI results. No merge or P3
+> work.
+
+- **Effect.** This entry and `specs/CLAUDE_WORKFLOW.md` 1.7.0 are owner-ratified, and they take effect when the PR that
+  carries them is merged. Merging needs the owner's separate authorization.
+- **Change.** The new section's heading drops the word "(proposed)", so it now reads "CEO preflight and pre-response
+  verification". This settles the disclosure above. No other text of the patch changes, and the version stays 1.7.0.
+- **Not authorized:** a merge, P3, D7 or D8.
+
 ---
 
 ## ADR template (copy, do not edit above the line)
