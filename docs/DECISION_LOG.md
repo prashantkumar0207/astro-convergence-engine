@@ -18376,6 +18376,20 @@ The four-job CI at the exact candidate is read live in the checkpoint.
   CEO closure verification `7549118812`).
 - **Not authorized:** P3 or its decisions D7 and D8, any implementation, certification change or merge.
 
+### Owner ratification (records only; effective upon merge)
+
+- **Owner instruction.** Given to Claude directly on 2026-12-09, not as a PR comment. ASCII transcription:
+
+> Owner ratifies ADR-0154 and the CEO-approved workflow v1.7.0. Remove the (proposed) label, record authority effective
+> upon merge, verify the records-only delta, push and open a draft PR. Return PR, HEAD and CI results. No merge or P3
+> work.
+
+- **Effect.** This entry and `specs/CLAUDE_WORKFLOW.md` 1.7.0 are owner-ratified, and they take effect when the PR that
+  carries them is merged. Merging needs the owner's separate authorization.
+- **Change.** The new section's heading drops the word "(proposed)", so it now reads "CEO preflight and pre-response
+  verification". This settles the disclosure above. No other text of the patch changes, and the version stays 1.7.0.
+- **Not authorized:** a merge, P3, D7 or D8.
+
 ---
 
 ## ADR template (copy, do not edit above the line)

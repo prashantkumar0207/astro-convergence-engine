@@ -138,7 +138,7 @@ The owner's directive in `ADR-0145` governs this, and this section only points t
 - **Claude:** integrates only accepted material, and keeps implementation, official certification, branch commits and pushes,
   PRs, and any expressly approved merge.
 
-## CEO preflight and pre-response verification (proposed)
+## CEO preflight and pre-response verification
 
 At session start, resumption, and milestone transition, ChatGPT applies the existing session-start
 audit, execution-state recovery and ADR-0144/0145 screens above; reconcile their pointers with live
