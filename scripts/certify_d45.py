@@ -242,24 +242,46 @@ def gate_e_validator():
     return {"result": "PASS"}
 
 
-def gate_f_boundary_cases():
-    cases_checked = 0
-    mismatches = 0
-    convention_notes = []
+def internal_case_expectation(sign, k):
+    """ADR-0153 D (ADR-0077 s4 and s5): at the exact internal boundary k * (30/45) the engine-wide promoted-up
+    convention gives division k, and forward counting from the movable/fixed/dual start (+0/+4/+8) gives destination
+    sign (4 * (sign % 3) + k) % 12, zero-based. Derived from the frozen convention alone: no classifier or table."""
+
+    return k, (4 * (sign % 3) + k) % 12
+
+
+def _internal_case_failures(classifier):
+    """The 36 internal cases, each judged against the frozen convention: (cases, failures)."""
+
+    cases, failures = 0, []
     for sign in range(12):
         for k in BOUNDARY_K_VALUES:
-            exact_boundary = k * (30.0 / 45.0)
-            result = classify(sign * 30.0 + exact_boundary, D45_PARASHARA)
-            cases_checked += 1
-            # The engine-wide 1e-10 tolerance-promoted boundary convention governs
-            # this exactly as it governs every other certified varga (ADR-0077
-            # section 3/4) - this gate records what the convention actually does at
-            # each identified case, it does not require a specific segment index,
-            # since "which side of the boundary" is a convention choice, not a bug.
-            convention_notes.append(
-                {"sign": sign, "k": k, "longitude": sign * 30.0 + exact_boundary,
-                 "resolved_division_index": result.division_index}
-            )
+            result = classifier(sign * 30.0 + k * (30.0 / 45.0), D45_PARASHARA)
+            cases += 1
+            if (result.division_index, result.d_sign) != internal_case_expectation(sign, k):
+                failures.append((sign, k, result.division_index, result.d_sign))
+    return cases, failures
+
+
+def _single_point_fault(index_only):
+    """Gate F's self-check (ADR-0153 D): the classifier with one internal case corrupted, index or destination only."""
+
+    point = 0 * 30.0 + 13 * (30.0 / 45.0)
+
+    def corrupted(longitude, rule):
+        result = classify(longitude, rule)
+        if longitude != point:
+            return result
+        if index_only:
+            return replace(result, division_index=result.division_index - 1)
+        return replace(result, d_sign=(result.d_sign - 1) % 12)
+    return corrupted
+
+
+def gate_f_boundary_cases():
+    # ADR-0153 D: the 36 internal cases are asserted (the original gate only recorded them).
+    cases_checked, internal_failures = _internal_case_failures(classify)
+    mismatches = len(internal_failures)
     # Sign-transition edges: last division of one sign vs first of the next.
     for sign in range(12):
         near_end = classify(sign * 30.0 + 29.9999999999, D45_PARASHARA)
@@ -280,9 +302,17 @@ def gate_f_boundary_cases():
         if start.division_index != 0:
             mismatches += 1
     if mismatches:
-        fail(f"boundary case failures: {mismatches}")
+        fail(f"boundary case failures: {mismatches}; internal {internal_failures[:5]}")
+    for label, index_only in (("index-only", True), ("destination-only", False)):
+        if len(_internal_case_failures(_single_point_fault(index_only))[1]) != 1:
+            fail(f"Gate F did not detect a {label} single-point corruption of Aries k = 13")
     return {"cases_checked": cases_checked, "mismatches": 0,
             "boundary_k_values": list(BOUNDARY_K_VALUES),
+            "internal_cases_asserted": 36,
+            "internal_expectation": "division index k and destination sign (4 * (sign % 3) + k) % 12, zero-based, "
+                                    "from the frozen convention (ADR-0077 s4-s5; ADR-0153 D)",
+            "single_point_faults_detected": ["destination-only", "index-only"],
+            "negative_control_verified": True,
             "convention": "engine-wide 1e-10 tolerance-promoted boundary convention "
                            "(longitude_utils.py), with the parent sign promoted as D1's is (ADR-0112 s3); "
                            "no D45-specific exception"}

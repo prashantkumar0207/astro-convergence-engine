@@ -1,7 +1,7 @@
 {
  "schema": "transit_v1_certification",
  "adr": "ADR-0008",
- "date": "2026-12-06",
+ "date": "2026-12-08",
  "scope": "longitude-crossing primitive; sign/nakshatra ingresses (with declared_division, H-02 fix Option 1, ADR-0065, and the direction-aware entered_division, ADR-0152 D3); returns (inherited from find_crossings through a committed neutrality test, ADR-0152 D6 / DP-040 1-B); natal conjunctions (gate G, DP-040 2-A); natal-relative view (gate H, DP-040 3-A)",
  "decisions": {
   "TR-A": "event-time guarantee 1e-6 day; bisection bracket 1e-9 day",
@@ -18,6 +18,21 @@
    "events": 74,
    "max_residual_arcsec": 2.1067717170808464e-05,
    "bound_arcsec": 0.0001,
+   "per_event_check": "every residual finite, non-negative and within the bound, before aggregation; an empty battery refused (ADR-0153 B)",
+   "faults_rejected": [
+    "+inf",
+    "-inf",
+    "NaN after a valid residual",
+    "NaN before a valid residual",
+    "a finite residual over the bound",
+    "a negative residual",
+    "an empty battery"
+   ],
+   "valid_accepted": [
+    "zero",
+    "zero and at the bound"
+   ],
+   "negative_control_verified": true,
    "exercises": [
     "transits.crossing",
     "transits.nakshatra_ingress",

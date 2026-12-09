@@ -150,7 +150,8 @@ PUBLIC_FUNCTIONS = {"bind": ("store", "entities", "entity", "revision", "chart_l
 SUBSTITUTABLE = ("parent", "place", "latitude", "longitude", "half_width", "half_width_seconds", "certainty",
                  "origin_certainty", "natal_parent")
 
-#: Git blobs at main 9ab7a52 (ADR-0150 s3.1), with the enumerated ADR-0152 re-pins (see ADR_0152_REPINS): H0, every file in engine/evidence/ and engine/convergence/, SOLAR_RETURN_V1, its
+#: Git blobs at main 9ab7a52 (ADR-0150 s3.1), with the enumerated ADR-0152 and ADR-0153 re-pins (see ADR_0152_REPINS
+#: and ADR_0153_REPINS): H0, every file in engine/evidence/ and engine/convergence/, SOLAR_RETURN_V1, its
 #: crossing kernel, and the Tier-0 astronomy files SOLAR_RETURN_V1 freezes.
 FROZEN_BLOBS = {
     "engine/convergence/__init__.py": "fa2353e37298eadfc67cb85fcfa3a38556c5dc51",
@@ -174,7 +175,7 @@ FROZEN_BLOBS = {
     "engine/evidence/factor_vocabulary.json": "6bb84ddceccb72ca98d50148fbc033ca65284194",
     "engine/evidence/factors.py": "91bfed4df3a3c98e4122c0200f69f313da747d3a",
     "engine/evidence/identifiers.py": "65e05f597726d85b5ee0444fe557b22fa9eeda9b",
-    "engine/evidence/ledger.py": "99d3b2107c3e12c865757bfe7a8efb047fd40ffd",
+    "engine/evidence/ledger.py": "f306288dd9562deec1e8c780f5536e9d2a95615c",
     "engine/evidence/provenance_graph.py": "31ac80ef9b9db4ddff80178745e894ddf13adb45",
     "engine/evidence/rule_registry.py": "4121af1796715eb1dfda2a58c601248373279c12",
     "engine/evidence/rule_registry_data/KP_FIXTURE_MANIFEST.json": "b276469acd4be0e62f82a2e9372e6f893acda79f",
@@ -199,7 +200,7 @@ FROZEN_BLOBS = {
     "engine/evidence/rule_registry_data/verified_snapshot.json": "22fb98b46c2dca83b38046dbd098803337187f41",
     "engine/evidence/rule_registry_data/verified_source.json": "bbd41d6a19bcbd0821bba8a36b807046b3cc97dc",
     "engine/evidence/store.py": "b6da5c83d24461daeee80d946097423bcff8266b",
-    "engine/transits/crossing.py": "b166b7ac63d55d4477e33289fa142c55fa6b0728",
+    "engine/transits/crossing.py": "96435aeacf3b475dc2732d64042662d46748aa9b",
     "engine/transits/solar_return.py": "dc348cefad56968d0186417d08ad5a7a2bfc71aa",
     "engine/astronomy/astronomy_snapshot.py": "5c597ec15a26de334e292ecac667c7ee4fb257b4",
     "engine/astronomy/ayanamsa.py": "7880f5ebd9bd605545d8984eb89ea3430ce5c22b",
@@ -223,6 +224,14 @@ ADR_0152_REPINS = {
 #: by the CEO HOLD H1 correction (PR #81 comment 7452162163: a touching station exactly on the window start).
 ADR_0152_SUPERSEDED = {
     "engine/transits/crossing.py": ("bccb817cab8e2c3c73c8e805cc7ffe9db56c4b51",),
+}
+
+#: ADR-0153 s5 (AS-02 to AS-05): the enumerated re-pins, made after regression; the ADR-0152 pins they replace are the
+#: prior pins here.
+#: (prior pin, current pin); only these files changed, every other pin above is unchanged.
+ADR_0153_REPINS = {
+    "engine/evidence/ledger.py": ("99d3b2107c3e12c865757bfe7a8efb047fd40ffd", "f306288dd9562deec1e8c780f5536e9d2a95615c"),
+    "engine/transits/crossing.py": ("b166b7ac63d55d4477e33289fa142c55fa6b0728", "96435aeacf3b475dc2732d64042662d46748aa9b"),
 }
 
 
@@ -1362,6 +1371,9 @@ def imported(path):
 
 
 def gate_r8_non_invasiveness():
+    for path, (_prior, current) in ADR_0153_REPINS.items():
+        if FROZEN_BLOBS[path] != current:
+            fail(f"R8: {path}'s pin disagrees with its ADR-0153 re-pin")
     for path, blob in FROZEN_BLOBS.items():
         data = (ROOT / path).read_bytes().replace(b"\r\n", b"\n")
         if support._git_blob_id(data) != blob:

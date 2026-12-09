@@ -50,10 +50,11 @@ EXAMPLE_25B = (2448908.5, -43.63484796, 1e-8)
 PLACE = (28.6, 77.2)
 DAY = 86400.0
 
-#: Git blobs at main 87da426 (SR10), with the enumerated ADR-0152 re-pins (see ADR_0152_REPINS): the kernel,
+#: Git blobs at main 87da426 (SR10), with the enumerated ADR-0152 and ADR-0153 re-pins (see ADR_0152_REPINS and
+#: ADR_0153_REPINS): the kernel,
 #: its models, and TRANSIT_V1's certifier and validator.
 FROZEN_BLOBS = {
-    "engine/transits/crossing.py": "b166b7ac63d55d4477e33289fa142c55fa6b0728",
+    "engine/transits/crossing.py": "96435aeacf3b475dc2732d64042662d46748aa9b",
     "engine/transits/events.py": "71d178295812b4ca65793dc92f04291696579bf3",
     "engine/transits/speeds.py": "8f32729aa92bf726dec37e2d427ba2e465055b3f",
     "engine/transits/view.py": "6d105d774d81426c3e8a88796e9e75268a1975f8",
@@ -68,7 +69,7 @@ FROZEN_BLOBS = {
     "engine/astronomy/ayanamsa.py": "7880f5ebd9bd605545d8984eb89ea3430ce5c22b",
     "engine/astronomy/planet_collection.py": "1fd911171fb6b28130267f7aca599578dba99be5",
     "engine/astronomy/house_positions.py": "ffaf70974f5ab7d18914b0d1dd99d44d885c20f8",
-    "scripts/certify_transits.py": "e26372e3220ca86d7c8417f4c9a1e476681c7595",
+    "scripts/certify_transits.py": "db70b65fb7b5ae170a2ed915b032392cec5bf18d",
     "validate_transits_holdout.py": "a734986a40f37d813fd2d5bd0e3e23b84c7d3730",
 }
 
@@ -86,6 +87,14 @@ ADR_0152_REPINS = {
 #: by the CEO HOLD H1 correction (PR #81 comment 7452162163: a touching station exactly on the window start).
 ADR_0152_SUPERSEDED = {
     "engine/transits/crossing.py": ("bccb817cab8e2c3c73c8e805cc7ffe9db56c4b51",),
+}
+
+#: ADR-0153 s5 (AS-02 to AS-05): the enumerated re-pins, made after regression; the ADR-0152 pins they replace are the
+#: prior pins here.
+#: (prior pin, current pin); only these files changed, every other pin above is unchanged.
+ADR_0153_REPINS = {
+    "engine/transits/crossing.py": ("b166b7ac63d55d4477e33289fa142c55fa6b0728", "96435aeacf3b475dc2732d64042662d46748aa9b"),
+    "scripts/certify_transits.py": ("e26372e3220ca86d7c8417f4c9a1e476681c7595", "db70b65fb7b5ae170a2ed915b032392cec5bf18d"),
 }
 
 
@@ -805,6 +814,9 @@ def gate_i_refusals_and_controls():
 
 
 def gate_j_non_invasiveness():
+    for path, (_prior, current) in ADR_0153_REPINS.items():
+        if FROZEN_BLOBS[path] != current:
+            fail(f"J: {path}'s pin disagrees with its ADR-0153 re-pin")
     for path, blob in FROZEN_BLOBS.items():
         data = (ROOT / path).read_bytes().replace(b"\r\n", b"\n")
         if support._git_blob_id(data) != blob:

@@ -16,11 +16,20 @@ convergent, and every evaluation is the certified pipeline, so event
 times inherit the Tier-0 certification. At each station the tangent
 rule applies: if the extremum longitude touches the target within
 the residual tolerance without a sign change, a direction-0
-"tangent" event is reported (documented rule from the plan).
+"tangent" event is reported (documented rule from the plan). A
+station is a touch only when neither monotone piece beside it
+crosses the target; where one does, the crossings are the events
+(ADR-0153 B, AS-04).
+
+A non-finite target or window endpoint is refused before any
+normalization or search, and a non-finite event is never emitted
+(ADR-0153 B, AS-02).
 
 Retrograde loops therefore yield all crossings, each flagged with
 the motion direction at the event.
 """
+
+import math
 
 import swisseph as swe
 
@@ -87,6 +96,14 @@ def _wrap(delta: float) -> float:
     return -((-delta + 180.0) % 360.0 - 180.0)
 
 
+def _finite_residual(julian_day: float, residual: float) -> float:
+    """ADR-0153 B (AS-02): an event is emitted only with a finite instant and residual."""
+
+    if not (math.isfinite(julian_day) and math.isfinite(residual)):
+        raise ValueError(f"the search produced a non-finite event (jd {julian_day!r}, residual {residual!r}); refused")
+    return residual
+
+
 def find_crossings(
     body: str,
     target_longitude: float,
@@ -98,7 +115,12 @@ def find_crossings(
     """
     All events at which ``body`` crosses ``target_longitude`` in
     [jd_start, jd_end] under ``profile``, ordered by time.
+
+    Raises ValueError for a non-finite target or window endpoint, before any search (ADR-0153 B).
     """
+    for name, value in (("target_longitude", target_longitude), ("jd_start", jd_start), ("jd_end", jd_end)):
+        if not math.isfinite(value):
+            raise ValueError(f"{name} must be finite, got {value!r}")
     provenance = profile_provenance(profile)
 
     if jd_end <= jd_start:
@@ -157,15 +179,21 @@ def find_crossings(
     #    grid pass bracketed none (a touch exactly on the window start,
     #    whose zero speed the grid pass nudges to +1e-12): it is handed to
     #    the tangent rule, which keeps any bracketed station already there.
+    #    ADR-0153 B (AS-04): every piece that holds a transversal root (a
+    #    bisected sign change, or an exact sample root emitted as a crossing)
+    #    is recorded, so the tangent rule can tell a touch from a crossing.
     events = []
     station_instants = {station_jd for station_jd, _ in stations}
     exact_roots = set()
+    exact_root_pieces = {}
+    crossed_pieces = []
     for t0, lon0, t1, lon1 in pieces:
         d0, d1 = diff(lon0), diff(lon1)
         if d0 == 0.0 or d1 == 0.0:
             for instant, difference in ((t0, d0), (t1, d1)):
                 if difference == 0.0 and instant not in station_instants:
                     exact_roots.add(instant)
+                    exact_root_pieces.setdefault(instant, []).append((t0, t1))
             continue
         if d0 * d1 > 0:
             continue
@@ -182,12 +210,14 @@ def find_crossings(
                 a, da = mid, dm
         event_jd = 0.5 * (a + b)
         lon_event, speed_event = state(event_jd)
+        residual = _finite_residual(event_jd, abs(diff(lon_event)) * 3600.0)
+        crossed_pieces.append((t0, t1))
         events.append(TransitEvent(
             body=body,
             target_longitude=target,
             julian_day=event_jd,
             direction=1 if speed_event >= 0 else -1,
-            residual_arcsec=abs(diff(lon_event)) * 3600.0,
+            residual_arcsec=residual,
             kind=kind,
             profile_name=profile.name,
             provenance=provenance,
@@ -198,22 +228,28 @@ def find_crossings(
         if speed_event == 0.0:
             stations.append((event_jd, lon_event))  # a stationary exact contact is the tangent rule's
             continue
+        residual = _finite_residual(event_jd, abs(diff(lon_event)) * 3600.0)
+        crossed_pieces.extend(exact_root_pieces[event_jd])
         events.append(TransitEvent(
             body=body,
             target_longitude=target,
             julian_day=event_jd,
             direction=1 if speed_event > 0 else -1,
-            residual_arcsec=abs(diff(lon_event)) * 3600.0,
+            residual_arcsec=residual,
             kind=kind,
             profile_name=profile.name,
             provenance=provenance,
         ))
 
     # 3. Tangent rule: a station whose extremum touches the target
-    #    without crossing (documented direction-0 event).
+    #    without crossing (documented direction-0 event). ADR-0153 B
+    #    (AS-04): a station with a transversal root on either monotone
+    #    piece beside it is not a touch - the body crosses the target
+    #    there, and those crossings are the events.
     for station_jd, station_lon in stations:
         residual = abs(diff(station_lon)) * 3600.0
-        if residual <= RESIDUAL_BOUND_ARCSEC and not any(
+        crossed_beside = any(station_jd in (t0, t1) for t0, t1 in crossed_pieces)
+        if residual <= RESIDUAL_BOUND_ARCSEC and not crossed_beside and not any(
             abs(event.julian_day - station_jd) <= 2 * TIME_TOLERANCE_DAYS
             for event in events
         ):

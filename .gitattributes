@@ -10,3 +10,18 @@ swetest binary
 # line-ending mangled, so a checkout on any platform still hashes to the recorded values.
 reports/tajika_dignity_v1/witness/* -text
 reports/tajika_dignity_v1/reconcile.py -text
+
+# ADR-0153 A (AS-01): the six rule-registry snapshots, the two attestation files and the claim publication are loaded
+# only if their raw bytes hash to a pin in the code (ADR-0120 AC5, ADR-0146 Y1). Never line-ending mangled, so a checkout
+# under any core.autocrlf setting still hashes to the pins. Their blobs and pins are unchanged.
+engine/evidence/rule_registry_data/snapshot.json -text
+engine/evidence/rule_registry_data/sourced_snapshot.json -text
+engine/evidence/rule_registry_data/verified_snapshot.json -text
+engine/evidence/rule_registry_data/kp_fixture_snapshot.json -text
+engine/evidence/rule_registry_data/kp_sourced_snapshot.json -text
+engine/evidence/rule_registry_data/kp_verified_snapshot.json -text
+engine/evidence/rule_registry_data/attestations.json -text
+engine/evidence/rule_registry_data/kp_attestations.json -text
+engine/convergence/claim_publication.json -text
+# ADR-0153 s7 (scope amendment): the factor vocabulary, loaded only if its raw bytes hash to its pin (ADR-0142 W1).
+engine/evidence/factor_vocabulary.json -text

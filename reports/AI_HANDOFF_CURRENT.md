@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | INDEX ONLY - navigation aid, not evidence. See "What this file is" below. |
-| Version | 10.16.0 |
+| Version | 10.18.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-08 (`ADR-0151` s14: P2 CEO PASS and owner ratification; PR #80 merge authorized.) |
+| Last updated | 2026-12-09 (`ADR-0153` s9: AS-01 to AS-06 CEO PASS and owner ratification; PR #82 merge authorized.) |
 | Review cadence | Regenerate at the start of a session if stale; not load-bearing if it isn't. |
 
 # AI handoff: current state index
@@ -69,6 +69,62 @@ python scripts/check_adr_numbering.py             # highest issued ADR number
 - `CLAUDE.md` and `.claude/rules/*.md` - operating rules for an AI collaborator in this repository.
 
 ## Task handoff log (Claude -> ChatGPT, most recent first)
+
+### 2026-12-09 - `ADR-0153` s9: AS-01 to AS-06 CEO PASS and owner ratification; normal merge of PR #82 authorized (records only)
+
+- **CEO PASS:** PR #82 comment `7546516665`, at exact head `d47185c`, base `a6e437b`, CI `48265015605` 4/4.
+- **Owner ratification and merge authorization:** given to Claude on 2026-12-09 and transcribed in s9. PR #81 was
+  already merged at `b375376`.
+- **The CEO's disclosed audit limits are carried in s9:**
+  - not rerun by the CEO: the full repository, the Windows clones, the real Mercury case, the protected holdouts and
+    the historic mutation battery;
+  - Claude-reported: the checkout and stash chronology and the node-ID comparison;
+  - still explicit: the existing shared-reference, source-locator, gate-effectiveness and checkout limits.
+- **This commit:** records only.
+  - `ADR-0153` s9, state 8.18.0, this handoff 10.18.0 and `ENGINE_STATUS.md` 3.7.3.
+  - Every non-record file is byte-identical to `d47185c`.
+- **Next:** CI 4/4 on this commit, the normal two-parent merge, the post-merge verification and the closure checkpoint on
+  PR #82.
+- **Next milestone:** P3 `TAJIKA_ASPECT_V1` (`DP-045` s13). It needs D7 and D8 and is not authorized.
+- **Not done:** no P3, remediation, squash, rebase, force-push, deletion, cleanup, real data, prediction or confidence.
+
+### 2026-12-09 - `ADR-0153`: consolidated assurance remediation AS-01 to AS-06, with the s7 scope amendment (consolidated checkpoint)
+
+- **Authority:**
+  - PR #81 comments `7513381050` (the CEO's criteria A to D) and `7513798068` (owner);
+  - s7: comments `7515806227` (CEO) and `7515916277` (owner, "Authorized Option 1").
+- **Branch `assurance-remediation-as01-06`, from `main` `a6e437b`:**
+
+  | Commit | Content |
+  |---|---|
+  | `c6e2b3b` | Freeze and the five control modules |
+  | `261211d` | A to D, and the re-pins of SR J, P1 R8 and P2 G7 |
+  | `8c9f6c5` | s7 frozen; A extended to ten |
+  | `ed45122` | The tenth `-text` line; checkout gate extended to ten |
+  | `d4ddba8` | Evidence |
+  | this commit | Records only |
+
+- **s7:** a clean `core.autocrlf=true` clone of `261211d` failed 3 of 188 smoke tests, because
+  `engine/evidence/factor_vocabulary.json` is also raw-byte-pinned (`ADR-0142` W1). The fix is one `-text` line. The
+  188 vs 182 counts reconcile by node ID: 182 = 188 minus the 6 nodes of the AS-01 module.
+- **Results at `ed45122`:**
+  - clean clones under both settings: 10/10 pins, all 8 loaders load, 188/188 smoke tests on identical node IDs;
+  - all 98 frozen tests pass, and each original failure reproduced on the baseline first;
+  - 28 certifiers PASS on Linux, and tier-0 has 5 passed;
+  - full pytest: 3420 passed, 0 skipped;
+  - drift, C2 to C4, the rule registry and the governance gates: PASS.
+- **Unchanged:**
+  - Tier-0, P1/P2 implementations and witnesses, validators, the publications, convergence, astrology;
+  - 0 files changed against `a6e437b`;
+  - every pin outside the s5 re-pins.
+- **Records:**
+  - `ADR-0153` s8, the execution record and self-audit;
+  - state 8.17.0, which reconciles the P2 merge `a6e437b` and its CI `48017725743`;
+  - `ENGINE_STATUS.md` 3.7.2.
+- **Next:** four-job CI at the exact head, then one checkpoint on the new PR, linked from PR #81. The verdict is the
+  CEO's, and a merge needs separate owner authorization.
+- **Not done:** no merge, milestone, cleanup, other checkout change, P3 to P6, real data, prediction or confidence. The
+  historical machine-path issue is untouched.
 
 ### 2026-12-08 - `ADR-0151` s14: P2 CEO PASS and owner ratification; normal merge of PR #80 authorized (records only)
 

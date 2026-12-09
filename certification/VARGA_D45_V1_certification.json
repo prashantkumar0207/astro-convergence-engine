@@ -2,7 +2,7 @@
  "schema": "varga_d45_v1_certification",
  "adr": "ADR-0077",
  "supersedes_provisional_id": "NOTHING_AUTHORISED",
- "date": "2026-12-06",
+ "date": "2026-12-08",
  "scope": "D45 Akshavedamsa (Parashara variant, Traditional Parasara method / PyJHora chart_method=1). Registered in production through the generic registry (engine.astrology.varga_d45, VARGA_D45_V1), discoverable via engine.astrology.divisional_chart.divisional_chart(snapshot, 45).",
  "rule": {
   "kind": "CyclicVargaRule",
@@ -109,6 +109,13 @@
     26,
     29
    ],
+   "internal_cases_asserted": 36,
+   "internal_expectation": "division index k and destination sign (4 * (sign % 3) + k) % 12, zero-based, from the frozen convention (ADR-0077 s4-s5; ADR-0153 D)",
+   "single_point_faults_detected": [
+    "destination-only",
+    "index-only"
+   ],
+   "negative_control_verified": true,
    "convention": "engine-wide 1e-10 tolerance-promoted boundary convention (longitude_utils.py), with the parent sign promoted as D1's is (ADR-0112 s3); no D45-specific exception",
    "exercises": [
     "vargas.d45"
