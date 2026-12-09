@@ -18128,6 +18128,133 @@ not in a runtime loader:
 They remain documented limitations outside this runtime repair. They are not re-pinned or normalized, and no other
 checkout change is made.
 
+### 8. Execution record and self-audit (Claude; for the CEO's audit, no PASS claimed)
+
+**Commits on `assurance-remediation-as01-06`, from `a6e437b`, in order:**
+
+| Commit | Content |
+|---|---|
+| `c6e2b3b` | This entry's s1 to s6, with the five frozen test modules, before any implementation. |
+| `261211d` | A to D implemented; the enumerated s5 re-pins, made after regression. |
+| `8c9f6c5` | s7, the scope amendment, with the A controls extended to ten, before the attribute edit. |
+| `ed45122` | The tenth `-text` line; the Evidence Foundations checkout control extended to ten. |
+| `d4ddba8` | The regenerated certification evidence at `ed45122`. |
+| this commit | This record and the state, handoff and status reconciliation (records only). |
+
+**Baseline failures reproduced, then fixed:**
+- **At the freeze, against the unchanged baseline code (s4):**
+  - A: 2 failed;
+  - B crossing: 21 failed;
+  - B Gate A: 8 failed, in the oracle environment;
+  - C: 8 failed;
+  - D: 8 failed.
+- **s7's amended A at `261211d`:** 2 of 6 failed. Under `true` the vocabulary hashed to
+  `93260af4590f9df72fa6417286145f385b885167ab0404ce6487a101918a31b4`, the CEO's computed value.
+- **At `ed45122`:**
+  - all 98 frozen tests pass;
+  - the four B to D modules are byte-identical to `c6e2b3b`;
+  - the A module differs only by s7.
+- **The new certifier controls reject the baseline:**
+  - Gate I's path controls, run with the baseline `ledger.py`, exit 3;
+  - the checkout control exits 3 with the baseline attributes, and again with `261211d`'s nine-line attributes
+    (`factor_vocabulary.json is not marked -text`).
+
+**A (AS-01, with s7).** Clean clones of `ed45122` were made under `core.autocrlf=true` and `=false`. Under each:
+- all 10 pins match;
+- the loaders give 12, 6, 24, 2, 1 and 2 rules, 5 claims and 10 underlying factors;
+- the five-module interpretation and convergence smoke selection passes, 188 of 188.
+
+The collected node IDs are identical in both modes and identical to the 188 of s7.
+- Under `true`, an ordinary text file is CRLF, which shows the filter is active.
+- The stripped-attributes, changed-byte and wrong-pin controls refuse, in the tests and in Gates O and AH.
+- No publication blob, pin, hash or loader changed.
+
+**B (AS-02, AS-03, AS-04).**
+- **AS-02:** `find_crossings` refuses a non-finite target or window end before `profile_provenance`, the modulo or the
+  grid. A non-finite position or residual raises instead of becoming an event.
+- **AS-04:** a station is a tangent only when no monotone piece incident to it holds a crossing. The Mercury window gives
+  two crossings at the independent roots, and no tangent.
+- **AS-03:** TRANSIT_V1 Gate A checks each residual before aggregation (`residual_failures`). It refuses the seven faulty
+  batteries, accepts the two valid ones, and records `negative_control_verified`.
+- **Preserved:**
+  - the H1 exact-root tests, the D3 entered-division tests and the stationary-sample and tangent tests pass unchanged;
+  - the TRANSIT_V1 artifact's event counts and residuals are unchanged, and only Gate A's new fields are added;
+  - the true-node `UnsupportedNodePolicyError` refusal stays, and no station-spacing proof is claimed.
+
+**C (AS-05).** `leakage_findings` opens `Path(path).resolve().as_uri() + "?mode=ro"`. Gate I's `path_controls` checks:
+- 21 directory names;
+- the decoys `hash#dir`, `pct%20dir` and `q?dir`;
+- 3 missing files refused and not created;
+- writes refused;
+- the L4 positive and no-finding controls.
+
+**D (AS-06).** Gate F asserts all 36 internal cases against `(k, (4 * (sign % 3) + k) % 12)`, a convention computed
+independently of the classifier and the table, and keeps its 72 cases. Index-only and destination-only single-point
+faults are each detected (`negative_control_verified`).
+
+**Re-pins and lineage.** These are the s5 re-pins only, after regression, each with an `ADR_0153_REPINS` lineage record
+beside `ADR_0152_REPINS`:
+
+| File | Prior blob | Current blob |
+|---|---|---|
+| `crossing.py` | `b166b7a` | `96435ae` |
+| `ledger.py` | `99d3b21` | `f306288` |
+| `certify_transits.py` | `e26372e` | `db70b65` |
+
+SR J, R8 and G7 each also check their current pin against its lineage record. The vocabulary's R8 and G7 blob pins
+(`6bb84dd`) are unchanged.
+
+**Regeneration at `ed45122`.** This ran from a fresh native Linux clone at `status 0`:
+- all 28 certifiers: PASS (10 base, 18 oracle);
+- tier-0: 5 passed.
+
+Substantive artifact changes:
+
+| Artifact | Gate | New fields |
+|---|---|---|
+| `TRANSIT_V1` | A | `per_event_check`, `faults_rejected`, `valid_accepted`, `negative_control_verified` |
+| `VARGA_D45_V1` | F | `internal_cases_asserted: 36`, `internal_expectation`, `single_point_faults_detected`, `negative_control_verified` |
+| `EVIDENCE_FOUNDATIONS_V1` | I, O, AH | `path_controls`, `checkout_portability`, `claim_publication_checkout` |
+| `TAJIKA_DIGNITY_V1` | G7 | `adr_0153_repins` |
+
+Every other artifact and report changes only in `VOLATILE` run metadata.
+
+**Regression and gates:**
+- full pytest at `ed45122` (Windows): 3420 passed, 0 skipped;
+- `check_artifact_drift.py`: PASS;
+- C2: PASS;
+- C3: PASS;
+- C4: PASS;
+- the four governance gates: PASS.
+
+The four-job CI at the exact candidate is read live in the checkpoint.
+
+**Unchanged and verified so (0 files changed against `a6e437b`):**
+- Tier-0, `engine/astronomy`, `engine/astrology`, `engine/models` and `engine/convergence`;
+- `engine/varshaphal` and `reports/tajika_dignity_v1` (P1 and P2, the witness and the records);
+- `engine/transits/solar_return.py`, `events.py`, `speeds.py` and `view.py`;
+- `engine/evidence/rule_registry.py`, its data, `factors.py` and `factor_vocabulary.json`;
+- the validators.
+
+**Self-audit and disclosures:**
+- `certify_transits.py` now imports PyJHora lazily (`_load_oracle`), under `ADR-0085`'s structure. It loads first in
+  `main()`, before the transcript, so the global Swiss state and Gate C's failure message are unchanged. The frozen
+  Gate A tests could then collect on Windows.
+- P2's committed `reports/tajika_dignity_v1/mutations.json` records a `certifier_sha256` naming the certifier before
+  the G7 re-pin. G7 checks that file through the module and runner hashes, both unchanged. The historic 48-mutant
+  battery was not replayed, and the record is not rewritten.
+- The reused assurance delta register contains external document links. They are not reproduced here; the files are
+  cited by SHA-256 only (s3).
+- The s7 finding came from executing A, not from new research. The other certifier and record checkout exposures in s7
+  are documented and not repaired.
+- The CEO's limits hold:
+  - no universal station-spacing proof;
+  - shared Swiss checks are integration agreement, not independent validation;
+  - no P3 to P6, no real data, prediction or confidence;
+  - no history rewrite or cleanup;
+  - the historical machine-path issue is untouched.
+- **No certification PASS is issued here.** The CEO keeps the verdict, and a merge needs a separate owner authorization.
+
 ---
 
 ## ADR template (copy, do not edit above the line)
