@@ -18465,6 +18465,332 @@ post-merge CI `48303776963`, 4/4.
     pending, never as passed (s5).
   - Both transcribers read the same edition. A shared misreading of W1's English is not guarded.
 
+### 5. Design freeze, before code (2026-12-10)
+
+Frozen in this commit, before any P3 code exists. The witness file `reports/tajika_aspect_v1/witness/transcription_claude.json` is published
+here byte-identical to the file sealed in s4. `reports/tajika_aspect_v1/derive_freeze.py` derives `freeze.json` from it, and the certifier
+checks both hashes. The holdout seed is the full SHA of this commit (s5.9).
+
+**Frozen files (SHA-256):**
+
+| File | SHA-256 |
+|---|---|
+| `reports/tajika_aspect_v1/witness/transcription_claude.json` | `5e97ded61fc489c203fdcef0614202ad9c4aa919941d21800973e1f45cf5d696` (equal to s4's) |
+| `reports/tajika_aspect_v1/derive_freeze.py` | `3bc12870a8a4f235b722b4bd9a6f97a9cd1a5fdd68a1c8aaeec69034f3702f22` |
+| `reports/tajika_aspect_v1/freeze.json` | `715f4dd74bca916b511520650d9bb7015d26b6aeaddddfad34bac982cffcc55e` |
+| `reports/tajika_aspect_v1/reconcile.py` | `704509cd7f2d23eda8459c4f1d3ef4911efe255304ece1f832b62be5f09bb27e` |
+| `reports/tajika_aspect_v1/acceleration_scan.py` | `bf4e8b857e1e367a5c9e7721d67df6826a1e8bb9ee774d3ae5eb1143d2f81d4d` |
+| `reports/tajika_aspect_v1/acceleration_scan.json` | `b7de0375f9cca3ab23656ca0c2252f2e7e275609bfd396c27b3b5ccf3603001c` |
+
+`derive_freeze.py` checks, before it writes:
+- that the table-built N3 rules equal T6's verse rules at every half degree of `f`;
+- that the points at `f = 0` equal Samarasimha's place values wherever Tuka keeps them (every remainder but the squares).
+
+#### 5.1 Geometry, resolved (`DP-045` s13, P3 item 1)
+
+**Longitudes.** Sidereal (Lahiri), as the base record stores them. Each is read as the exact `Fraction` of the stored float and taken
+mod 360. The sign is `s(L) = floor(L / 30)`, and each sign owns `[30s, 30s + 30)`. The degree within the sign is `w(L) = L - 30 s(L)`.
+
+**Place.** For an aspecting planet `A` and an aspected planet `B`, `place(A, B) = ((s(B) - s(A)) mod 12) + 1`, counted inclusively (W1
+printed 161 n. 2). Aspect places are 1, 3, 4, 5, 7, 9, 10 and 11; places 2, 6, 8 and 12 have none.
+
+| Place | 1 | 3 | 4 | 5 | 7 | 9 | 10 | 11 |
+|---|---|---|---|---|---|---|---|---|
+| Kind (W1 printed 161 to 163) | same sign, full | secret friendship | secret enmity | open friendship | open enmity | open friendship | secret enmity | secret friendship |
+| Samarasimha's value (printed 161 to 165) | 60 | 40 | 15 | 45 | 60 | 45 | 15 | 10 |
+
+**The numeric value (D7, N3 with Samarasimha's sextile ratios).** `d = (L(B) - L(A)) mod 360` (aspected minus aspecting), `r = floor(d / 30)`,
+`f = d - 30r`, so `0 <= f < 30`. The value is `points - multiplier * f / divisor`:
+
+| `r` | 0 | 2 | 3 | 4 | 6 | 8 | 9 | 10 | 1, 5, 7, 11 |
+|---|---|---|---|---|---|---|---|---|---|
+| Rule | `60 - 2f` | `40 - 4f/3` | `30 - f` | `45 - 3f/2` | `60 - 2f` | `45 - 3f/2` | `30 - f` | `10 - f/3` | 0 (no aspect value) |
+
+These are W1 printed 175's table rows with Samarasimha's two rows in place of the sextiles, as D7 ratifies, and printed 179's verse.
+
+**Remainder or place: resolved by the printed rule.** The value follows the remainder `r` of the longitude difference, as printed 178 to 179
+and the table at printed 174 to 175 state it ("the aspecting subtracted from the aspected equals ten or two signs ..."). The place is
+reported beside it, never merged:
+- `r = place - 1` when `w(B) >= w(A)`, and `r = place - 2` (mod 12) when `w(B) < w(A)`. The output states which (`same` or `differs`).
+- Every branch of the rule is at its maximum at `f = 0` and reaches 0 as `f` approaches 30. That is how this freeze reads printed 179's
+  "the aspects begin at the beginning of the sign and end at its end": within each 30-degree remainder band, with no change to the
+  printed rule.
+- **Not selected:**
+  - gating the value by the sign-count place, which would give 0 at an aspect place whenever `w(B) < w(A)`;
+  - measuring `f` from the aspected planet's sign.
+
+  Each changes the printed rule. This is the main interpretive choice of the freeze, and it is put to the CEO at the checkpoint.
+
+**The configuration geometry.** For a pair, the swifter `S` and the slower `T` come from s5.3. `k = (s(T) - s(S)) mod 12` and
+`x = w(T) - w(S)`, with `-30 < x < 30`.
+- When `k + 1` is an aspect place (`k` in {0, 2, 3, 4, 6, 8, 9, 10}), the planets are in aspect by place, and `x` is exactly the angular
+  deviation of `delta = (L(T) - L(S)) mod 360` from the aspect angle `30k`: `delta = 30k + x`.
+  - `x > 0`: the swifter is behind the slower ("fewer degrees", W1 printed 257).
+  - `x < 0`: the swifter is ahead.
+
+  W1's own measure is the same: the worked distance is `16 - 2 = 14` within the signs (printed 271).
+- When `k` is in {1, 5, 7, 11}, the pair is not in aspect by place. `y = 30 + x = delta - 30(k - 1)` is the distance short of the next
+  place's aspect angle (Vamana's case, printed 261).
+
+**Configuration labels (for a pair with a result):**
+
+| Condition | Label |
+|---|---|
+| By place, `x > 0`, and the swifter retrograde | `NONE` (reason: retrograde swifter behind, W1 printed 263) |
+| By place, `0 <= x <= 1/120` (half an arcminute; equality included) | `ITTHASALA_PERFECTED` |
+| By place, `1/120 < x <= orb(S)` | `ITTHASALA_ONGOING` |
+| By place, `x > orb(S)` | `ITTHASALA_FUTURE` (Samarasimha's future, printed 263 n. 10) |
+| By place, `-1 < x < 0` | `ITTHASALA_PASSING` (passed by less than a degree: still itthasala, printed 275) |
+| By place, `-orb(S) <= x <= -1` | `ISARAPHA` |
+| By place, `x < -orb(S)` | `NONE` |
+| Not by place, `0 < y <= orb(S)`, and the swifter direct | `ITTHASALA_CROSS_SIGN` (Vamana's impending, which Samarasimha counts as ongoing, printed 261; reported separately, never merged with `ONGOING`) |
+| Not by place, `0 < y <= orb(S)`, and the swifter retrograde | `NONE` (reason: retrograde swifter behind) |
+| Otherwise | `NONE` |
+
+- **The output value** is `LABEL;S` (the swifter named), or `NO_RESULT`.
+- **Variety flag.** Every `ITTHASALA_*` label carries `;slower_retrograde` when the slower planet is retrograde (W1 printed 263's
+  "variety of itthasala").
+- **At `x = 0` with a retrograde swifter,** the label is `ITTHASALA_PERFECTED`: the swifter is not behind.
+- **The twenty-point strength** (W1 printed 271, 275), exact, at the recorded birth:
+  - `PERFECTED` and `ONGOING`: `20 (orb(S) - x) / orb(S)`;
+  - `ISARAPHA`: `20 |x| / orb(S)`;
+  - every other label: none, because no source formula applies (`PASSING`, `FUTURE`, `CROSS_SIGN`).
+
+**O1, for an ordered pair `A` to `B`.** In aspect by place:
+- `FULL` when `|w(B) - w(A)| <= orb(A)`, the aspecting planet's own orb, before or behind (W1 printed 167, Samjnatantra 2.14);
+- `MIDDLING` otherwise.
+
+Not in aspect by place: `NONE`. O3's twelve degrees and any aspect outside the places are not produced.
+
+#### 5.2 Orb membership at equality (`DP-045` s13, P3 item 2)
+
+- **Inclusive:** a distance equal to the orb is within it (W1 printed 181, Tajikayogasudhanidhi 5.16: "equal to or less than"). This
+  covers `ONGOING`'s upper end, `ISARAPHA`'s lower end, `CROSS_SIGN` and O1.
+- **`PERFECTED`** includes 0 and `1/120` ("or equal"; "half a minute", printed 261).
+- **`ISARAPHA`** includes exactly one degree ("by one degree", printed 273 to 275). `PASSING` is the open interval `(-1, 0)`.
+
+#### 5.3 Swiftness and `NO_RESULT` (`DP-045` s13, P3 item 3)
+
+- **Swiftness** is the absolute true daily motion `|v|`, from the base record's stored speed (W1 printed 257). The swifter has the larger
+  `|v|`. A planet is retrograde when `v < 0`.
+- **`NO_RESULT`** when any of these holds, strictly (each applicable reason is recorded, in this order):
+  - `equal_speeds`: `| |v(A)| - |v(B)| | < RELATIVE_SPEED`;
+  - `station:<planet>`: `|v| < STATION_SPEED` for either planet.
+
+  Applying or separating is never guessed.
+- **`RELATIVE_SPEED = STATION_SPEED = 1/60` degree a day** (one arcminute a day). They are ACE conventions, not source values, set by
+  this freeze before any case was computed.
+
+#### 5.4 Decision surfaces (`DP-045` s13, P3 item 4)
+
+| Output | Surfaces |
+|---|---|
+| `place.<A>.<B>` | Either planet's sign cusps |
+| `remainder.<A>.<B>` and the value | `d` at every multiple of 30 (the value is continuous and decreasing within a band, and jumps at its edges) |
+| `o1.<A>.<B>` | Sign cusps; `|w(B) - w(A)| = orb(A)` |
+| `configuration.<P>.<Q>` | Sign cusps; `x` at 0, `1/120`, `orb(S)`, -1 and `-orb(S)`; `y = orb(S)`; `|v(P)| = |v(Q)|`; `| |v(P)| - |v(Q)| | = RELATIVE_SPEED`; `|v| = STATION_SPEED` and `v = 0` for each planet |
+
+#### 5.5 The component record and stability
+
+**Issuance.** `issue_component(store, entities, base)` reads the base through P1's checked loader, as P2 does (`ADR-0151` s10.6). It
+refuses:
+- an unknown, malformed, tampered, hand-built or relabelled base;
+- a superseded base;
+- any store that is not a `VarshaphalStore`;
+- an `AnnualBase` object in place of an identity.
+
+The component holds:
+- its identity (SHA-256 of the canonical typed content of every other field) and the base's identity;
+- the capability `TAJIKA_ASPECT_V1`, version `P3`, the profile and the choices (D7, D8 orbs, the geometry, the thresholds);
+- the states, the aspect values, the configurations at the recorded birth, and the at-recorded values.
+
+The base never names it, so issuance leaves the base's identity and bytes unchanged. A reissue is byte-identical. It is not persisted, and
+P1's store is unchanged.
+
+**Outputs: 147 per base.**
+- 42 ordered pairs, each with `place.<A>.<B>`, `remainder.<A>.<B>` and `o1.<A>.<B>`.
+- 21 unordered pairs, each with `configuration.<P>.<Q>` (`P` before `Q` in P1's planet order).
+
+**Enclosures** (P2's corrected form, `ADR-0151` s12.1, with no direction of motion assumed). `Delta = max(t* - r0, r1 - t*)`, exact.
+- Longitude: `L +- R`, with `R = B * Delta + ETA` (P1's `RATE_BOUNDS` and `ETA`).
+- Speed: `v +- V`, with `V = A * Delta + 2J + ETA` (s5.7's `ACCELERATION_BOUNDS` `A` and `SPEED_DEPARTURE_BOUNDS` `J`).
+
+**Possible values** are every value the output takes over the box of all planets' longitude and speed enclosures. That set is a sound
+superset, computed exactly over the surfaces of s5.4 with their closedness. The **attained** value is the value over the box with
+`Delta = 0` (the `ETA` box), when that box holds only one.
+
+**States:**
+- `place.<A>.<B>` follows P1's rule over the base's joint cells. Possible values come from the base's possible signs; attained values
+  from the cells. `STABLE`, `UNSTABLE` or `UNKNOWN`.
+- Every other output: one possible value gives `STABLE`; otherwise `UNKNOWN`, with the possible and attained values. There is no
+  `UNSTABLE`: no instant but `t*` is evaluated.
+- **`UNKNOWN` for every output of a planet** when:
+  - the base's `sign.<p>` is `UNKNOWN` with no possible value;
+  - `|v| > B`;
+  - or `t*` lies outside `[r0, r1]`.
+
+**Aspect values.** For each ordered pair:
+- the N3 value at the recorded longitudes, exactly, with `r`, `f`, the place and `same` or `differs`;
+- the infimum and supremum over the enclosure of `d` (radius `R(A) + R(B)`), each marked attained or a limit, with state `ENCLOSED`, or
+  `UNKNOWN` (with no bounds) on a planet failure;
+- `ENCLOSED` with `2R >= 360` covers the whole circle.
+
+**Configurations.** At the recorded birth, for each unordered pair: the value, the swifter, `x` or `y`, and the strength.
+
+#### 5.6 Module, API and isolation
+
+**One new module,** `engine/varshaphal/tajika_aspect.py`. The tables are written into it as constants, a third path beside the derivation
+and the validator.
+
+**Public API, exactly:**
+
+| Name | What |
+|---|---|
+| `TajikaAspectError` | Every refusal |
+| `place(aspecting, aspected)` | The inclusive place from two longitudes |
+| `aspect_value(aspecting, aspected)` -> `AspectPoint` | `d`, `r`, `f`, the N3 value, the place, its kind and Samarasimha's place value, and `same` or `differs` |
+| `value_interval(low, high)` -> `ValueInterval` | Over `d` in `[low, high]` (`low <= high < low + 360`): the remainders met, and the value's infimum and supremum, each attained or a limit |
+| `o1_class(planet, aspecting, aspected)` | `FULL`, `MIDDLING` or `NONE`, with `planet`'s orb |
+| `configuration(planet_a, longitude_a, speed_a, planet_b, longitude_b, speed_b)` -> `Configuration` | s5.1 and s5.3 at one point |
+| `issue_component(store, entities, base)` -> `TajikaAspectComponent` | s5.5 |
+| `component_payload(component)` | Its canonical bytes |
+
+`AspectPoint`, `ValueInterval`, `Configuration`, `AspectValue`, `AspectState` and `TajikaAspectComponent` are frozen dataclasses.
+
+**Refused:**
+- a planet outside the seven;
+- a longitude or speed that is a bool, not a real number, NaN or infinite;
+- an interval with `low > high` or a width of 360 or more;
+- a pair of one planet with itself.
+
+**Isolation (A5):**
+- The module imports only the standard library and `engine.varshaphal.record`. That is inside `ADR-0150` s3.1's rule.
+- It imports nothing from `engine.parashari` (`PARASHARI_DRISHTI_V1` is `engine.parashari.drishti`), `engine.astrology`, KP,
+  interpretation, convergence or `engine.varshaphal.tajika_dignity`. P3 depends on P1 only (`DP-045` s13).
+- No other engine module imports it.
+- P1's and P2's files stay byte-identical.
+
+#### 5.7 Constants: inherited, and new
+
+- **Inherited from P1** (`ADR-0150` s3.4, s3.6), read from `engine.varshaphal.record`: `ETA = 1e-6` degree, and `RATE_BOUNDS`.
+- **New: `ACCELERATION_BOUNDS` (`A`, degrees a day per day) and `SPEED_DEPARTURE_BOUNDS` (`J`, degrees a day), for the speed
+  enclosure.**
+  - **Why two constants.** The stored speed is Swiss Ephemeris's reported sidereal speed (FLG_SWIEPH | FLG_SPEED | FLG_SIDEREAL,
+    Lahiri). Measured before this freeze, it is not smooth:
+    - it carries a ripple of a few hours' period, from the apparent place (present in both ephemerides, absent with TRUEPOS, NOABERR
+      and NONUT);
+    - it has isolated spikes narrower than 0.0025 day. For example, Mercury at JD 2434871.46 reads 2.238 against about 2.185 either
+      side.
+
+    So no acceleration bound on the reported speed alone can hold.
+  - **The model.** `v(t) = c(t) + n(t)`, where `c` is the positional rate and `n` the reported speed's departure from it. Then
+    `|v(t) - v(t*)| <= A |t - t*| + 2J`.
+  - **How the values were found.** `reports/tajika_aspect_v1/acceleration_scan.py`, committed here, steps every 0.005 day over P1's
+    domain plus five days either side.
+    - `A` is twice the largest positional second difference.
+    - `J` is twice the largest departure of the reported speed from the central-difference positional rate.
+
+    Each is rounded up to two significant figures. The scan's output, `acceleration_scan.json`, is committed here.
+  - **Disclosure.** Like P1's rate bounds, these are verified over a dense scan, not proved: a spike between samples is not seen. The
+    base holds one speed per planet, so no run-time check of them is possible. A6(b) checks every scanned speed against its enclosure on
+    the holdout.
+
+  | Planet | Largest positional second difference | `A` frozen | Largest speed departure | `J` frozen |
+  |---|---|---|---|---|
+  | Sun | 0.03181 | 0.064 | 4.96357e-05 | 0.0001 |
+  | Moon | 3.89597 | 7.8 | 0.00491464 | 0.0099 |
+  | Mars | 0.0522959 | 0.11 | 0.000129099 | 0.00026 |
+  | Mercury | 1.39856 | 2.8 | 0.0554574 | 0.12 |
+  | Jupiter | 0.776727 | 1.6 | 0.00312348 | 0.0063 |
+  | Venus | 0.158194 | 0.32 | 0.000652349 | 0.0014 |
+  | Saturn | 0.517333 | 1.1 | 0.000294212 | 0.00059 |
+
+  The positional second differences at a 0.005-day step are inflated by position noise of about 1e-7 degree. For example, the
+  Sun's 0.032 exceeds its physical 0.0007 degree a day per day. So `A` is larger than physics needs, and that errs only toward
+  `UNKNOWN`.
+
+- **New conventions:** `STATION_SPEED` and `RELATIVE_SPEED` (s5.3).
+- **Source values:** `PERFECTED_LIMIT = 1/120` degree and `ISARAPHA_LIMIT = 1` degree (s5.2). The orbs are D8's.
+- **Not tuned:** no value above was chosen against a case.
+
+#### 5.8 Acceptance criteria
+
+| # | Gate | Passes when |
+|---|---|---|
+| A0 | Witness and transcription | (a) The witness file's SHA-256 equals s4's. `derive_freeze.py` reproduces `freeze.json` byte-identically. The engine's constants equal `freeze.json`'s tables cell by cell. (b) `reconcile.py` reports 0 disagreements for the witness against itself (consistency, not independence). Its 85 compared cells (values, positions, kinds and rules; descriptions are listed for review, not compared) include cells in 10 of the 12 sections. For a copy with one planted disagreement in each of those 10 sections, it reports exactly those 10. A rule written in another but equal form agrees. (c) The second transcription: when the CEO's filled form is committed, `reconcile.py` against it reports 0 disagreements. Until then the artifact records `second_transcription: "pending_ceo_check"`, and A0 does not claim it |
+| A1 | Numeric method | The engine's `aspect_value` equals the validator's independent N3, exactly. The grid: `d = j/64` for `j` in 0 to 23039; `30k` and its two neighbouring floats for each `k` in 0 to 11; and the largest float below 360. The validator builds its rule from the transcription's table rows (`points - multiplier * f / divisor`), not the engine's constants |
+| A2 | Known answers | (a) Every printed 175 row and Samarasimha's two, at `f` = 0 to 29 and `30 - 2^-40`, equal the table's arithmetic. (b) Printed 177's example (Moon 5, Mars 165): N3 = 0, and the validator's N2 = 20, W1's stated value. (c) `DP-045` s7.4's examples: 92/3 and 69/2. (d) E1 (Sun 4s2, Mars 7s16; Sun swifter): `ITTHASALA_ONGOING;Sun`, strength 4/3 (1;20), place 4. E1's variant (Sun 4s16): `ITTHASALA_PERFECTED;Sun`, strength 20. (e) E2 (Moon 1s2;18, Saturn 7s2;19): `ITTHASALA_ONGOING;Moon` at `x = 1/60`. W1 calls it perfected; the frozen `1/120` limit (Tajikayogasudhanidhi 6.7) does not. This is disclosed and not tuned. (f) E3 (Venus 10s29;30, Jupiter 11s4): `ITTHASALA_CROSS_SIGN;Venus`, `y = 9/2`. (g) E4 (Venus 3s5, Mars 11s17): `ITTHASALA_FUTURE;Venus`. (h) E5 (Mercury 2s17, Jupiter 8s16): `ISARAPHA;Mercury`, strength 20/7. Its variant (Mercury 2s28): `NONE;Mercury`. The examples' speeds are synthetic and stated in `freeze.json`; W1 gives none |
+| A3 | Orb membership | For every planet as swifter: `x = orb` is `ONGOING` and the next float above is `FUTURE`; `x = -orb` is `ISARAPHA` and the next below is `NONE`; `y = orb` is `CROSS_SIGN` and the next above is `NONE`. O1: `|w(B) - w(A)| = orb(A)` is `FULL`, and the next above is `MIDDLING`. Also `x` at `1/120`, -1 and 0, each with its neighbouring floats |
+| A4 | Retrograde and station | A retrograde swifter behind gives `NONE`, by place and across signs. A retrograde slower ahead gives the variety flag. Equal speeds, and relative speed 0, give `NO_RESULT` (`equal_speeds`). `|v| = STATION_SPEED` gives a result, and the next float below gives `NO_RESULT` (`station:<p>`). `| |v(A)| - |v(B)| | = RELATIVE_SPEED` gives a result, and just below gives `NO_RESULT`. Two planets at equal longitude give `PERFECTED` |
+| A5 | Isolation | The import rule of s5.6, by AST. No engine module imports `tajika_aspect`. P1's and P2's files equal `fbdf6c4` by blob. NC1 (Parashari drishti in place of the places) is rejected |
+| A6 | Component and stability | (a) On the 24 holdout births (s5.9): each component names its base; the base's identity and bytes are unchanged; a reissue is byte-identical; the payload has exactly s5.5's fields. (b) Against the validator's dense scan over `[r0, r1]` (the Moon at most 0.05 degree a sample): `STABLE` means the scan's one value; `UNSTABLE` (places) means the scan's set exactly; `UNKNOWN` means attained is a subset of the scan, which is a subset of possible. Every scanned longitude and speed lies within its enclosure, and every scanned N3 value within its value enclosure. (c) Where the validator's quantities are more than 0.01 degree from every longitude surface of an output, and more than 1e-4 degree a day from every speed surface, the at-recorded value equals the validator's. (d) At least 2400 of the 3528 outputs (24 x 147) are `STABLE`. (e) Constructed: c1, an `hour` birth searched from the seed whose Moon crosses a configuration surface, gives `UNKNOWN` with two or more possible values, equal to or containing the scan's; c2, a lowered Moon rate bound gives every Moon output `UNKNOWN`; c3, function-level boxes, exact: a box across `|v(A)| = |v(B)|` admits both swifters; t* at either end of an asymmetric window, direct and retrograde, the enclosure contains the true endpoints, and the one-sided formula of `ADR-0151` s12's B1 does not. (f) Refusals, each with its own message: hand-built, relabelled, tampered, superseded, malformed identity, wrong store, `AnnualBase` object |
+| A7 | Negative controls | Every control of s5.10 is rejected by the gate named there |
+| A8 | Non-invasiveness and mutation | The pinned files equal `fbdf6c4` by raw bytes: `SOLAR_RETURN_V1`, the kernel, the CONVERGENCE files, P1, P2, and P2's own pin set. At least 40 named mutants (s5.10), all killed, any equivalent proved. pytest with no skip. Every prior certifier and validator passes, and every other artifact differs only in volatile fields and the anti-fitting module count. CI 4/4 |
+
+**Expected consequence, declared now.** A new module, certifier and validator raise the anti-fitting module count in every artifact. C4's
+reachability counts change by the new public functions. The certification lists go from 28 and 26 to 29 and 27.
+
+#### 5.9 Holdout and cases
+
+- **Seed:** the full SHA of the commit that introduces this section.
+- **Holdout:** 24 synthetic births drawn from `SHA-256(seed:tajika-aspect:i)` by `ADR-0150` s4's rules, as P2 draws them
+  (`validate_tajika_dignity_holdout.births`).
+  - Precision cycles through `second`, `minute` and `hour`, and certainty through `documented`, `reported` and `uncertain`.
+  - Expected values come only from the independent validator, after this freeze. The holdout is used once.
+- **Order:** the module, its tests and the validator are committed before the holdout is drawn, as in P2.
+- **Development:** hand-made synthetic longitudes and speeds only. No real or book chart. W1's examples are bare positions, not charts.
+
+#### 5.10 Negative controls and the mutation plan, named before code
+
+**Negative controls (A7):**
+
+| NC | Substitution | Rejected by |
+|---|---|---|
+| NC1 | Parashari drishti in place of the places (7th full; Mars 4th and 8th, Jupiter 5th and 9th, Saturn 3rd and 10th) | A2, A5 |
+| NC2 | N1 (printed 173) in place of N3 | A1, A2 |
+| NC3 | N2 (printed 175 to 177) in place of N3 | A1, A2 |
+| NC4 | N3 with Vamana's sextile ratios (`15 - f/2`) | A1, A2 |
+| NC5 | O4: half the sum of the two orbs | A3 |
+| NC6 | O3: twelve degrees for every pair | A3 |
+| NC7 | O1 with the aspected planet's orb | A3 |
+| NC8 | O2 with the slower planet's orb | A2, A3 |
+| NC9 | The value gated by the sign-count place (the reading s5.1 does not select) | A1 |
+| NC10 | Stability judged at the enclosure's ends only | A6(e) |
+| NC11 | The one-sided enclosure of `ADR-0151` s12's B1 | A6(e) |
+| NC12 | Speeds taken as constant over the interval (no speed enclosure) | A6(e) |
+| NC13 | A hand-built base | A6(f) |
+| NC14 | An import of `engine.parashari.drishti` planted in the module | A5 |
+| NC15 | A tampered witness file | A0 |
+
+**Mutation plan (A8), M1 to M44:**
+
+| Range | Mutants |
+|---|---|
+| M1 to M10 (N3) | each of the ten rule constants or slopes changed (r = 0, 2, 3, 4, 6, 8, 9, 10; a nonzero value at r = 1; `f / 30` in place of `f` for r = 3) |
+| M11 to M14 (geometry) | the remainder rounded, not floored; `d` reversed (aspecting minus aspected); the bands right-closed; the place counted from 0 |
+| M15 to M17 (places) | the 3rd and 11th values swapped; the squares at 30; place 2 treated as an aspect place |
+| M18 to M21 (orbs) | Mars's orb 7; the slower's orb in a configuration; the aspected's orb in O1; orb membership exclusive at equality |
+| M22 to M27 (labels) | the perfected limit 1/60; perfected excluding 0; `PASSING` dropped (to `ISARAPHA`); `ISARAPHA` at exactly 1 degree excluded; `ISARAPHA` beyond the orb allowed; `FUTURE` merged into `ONGOING` |
+| M28 to M31 (retrograde) | the retrograde-swifter rule dropped; the variety flag dropped; `CROSS_SIGN` allowed for a retrograde swifter; `CROSS_SIGN` dropped |
+| M32 to M35 (speeds) | swiftness by signed speed; `NO_RESULT` at equality (`<=`); the station test dropped; the relative-speed test dropped |
+| M36 to M37 (strength) | the slower's orb in the strength; the isarapha strength as `20 (orb - |x|) / orb` |
+| M38 to M42 (stability) | ends-only possible sets; the one-sided enclosure; `ETA` dropped; no speed enclosure; the speed departure `2J` dropped |
+| M43 to M44 (record) | the superseded check dropped; places from per-planet possible sets only (no cells, so never `UNSTABLE`) |
+
+#### 5.11 Non-claims
+
+- **Not a reading.** The component makes no interpretation, prediction, timing or confidence statement. Yadava's days remaining (printed
+  273) and twelve-degree rule (printed 275) are not produced, and nor are good or evil results.
+- **No year lord, no "greater aspect" choice.** That is P4 (D8's chain).
+- **V1 configurations are itthasala and isarapha only** (`DP-045` s7.6). No aspect is produced outside the places, and none by O3.
+- **The thresholds of s5.3 are ACE conventions.** The geometry of s5.1 is this freeze's reading of the printed rules, disclosed in s5.1.
+- **The speed bounds `A` and `J` are verified over a dense scan,** not proved analytically.
+- **The second transcription is pending** until the CEO's check (s4).
+
+#### 5.12 Delegation screen (`ADR-0145`)
+
+Core design, implementation and certification, so Claude's. No Codex interface is available in this session, and no task is assigned.
+
 ---
 
 ## ADR template (copy, do not edit above the line)

@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | INDEX ONLY - navigation aid, not evidence. See "What this file is" below. |
-| Version | 10.21.0 |
+| Version | 10.22.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-10 (P3 `TAJIKA_ASPECT_V1` authorized, `ADR-0155`; transcription stage; `ADR-0154` closed.) |
+| Last updated | 2026-12-10 (`ADR-0155` s5: P3 design frozen before code.) |
 | Review cadence | Regenerate at the start of a session if stale; not load-bearing if it isn't. |
 
 # AI handoff: current state index
@@ -69,6 +69,18 @@ python scripts/check_adr_numbering.py             # highest issued ADR number
 - `CLAUDE.md` and `.claude/rules/*.md` - operating rules for an AI collaborator in this repository.
 
 ## Task handoff log (Claude -> ChatGPT, most recent first)
+
+### 2026-12-10 - `ADR-0155` s5: P3 `TAJIKA_ASPECT_V1` design frozen before code
+
+- **Geometry:** N3's value follows the remainder of (aspected - aspecting), exactly as printed; the sign-count place is reported
+  beside it with `same` or `differs`, never merged (s5.1). Configurations by the within-sign difference `x` (in aspect by
+  place) or `y` (across a sign); `CROSS_SIGN` and `FUTURE` reported separately from `ONGOING`.
+- **s13 items:** orb equality inclusive (W1 printed 181); `NO_RESULT` below 1/60 degree a day relative or at a station (ACE
+  conventions); decision surfaces listed (s5.4).
+- **Speed enclosure:** the reported speed ripples and spikes, so `V = A Delta + 2J + ETA` with dense-scan bounds (s5.7).
+- **Gates A0 to A8, NC1 to NC15, M1 to M44** named; holdout seed = this commit's SHA.
+- **Witness:** `reports/tajika_aspect_v1/witness/transcription_claude.json`, byte-identical to `ADR-0155` s4's hash.
+- **Records:** state 8.22.0, this handoff 10.22.0.
 
 ### 2026-12-10 - P3 `TAJIKA_ASPECT_V1` authorized (`ADR-0155`); transcription stage; `ADR-0154` closed (records only)
 

@@ -1,0 +1,65 @@
+{
+ "step_days": 0.005,
+ "first": 2415016.5,
+ "last": 2488439.5,
+ "flags": "SWIEPH|SPEED|SIDEREAL",
+ "sidereal_mode": "LAHIRI",
+ "planets": {
+  "Sun": {
+   "positional_acceleration": 0.031810013751965016,
+   "at_julian_day_a": 2450086.47,
+   "speed_departure": 4.9635736160569266e-05,
+   "at_julian_day_j": 2477846.205,
+   "largest_speed": 1.0197722529135698,
+   "samples": 14684601
+  },
+  "Moon": {
+   "positional_acceleration": 3.895972882901333,
+   "at_julian_day_a": 2467253.67,
+   "speed_departure": 0.004914642702228633,
+   "at_julian_day_j": 2467253.675,
+   "largest_speed": 15.39566042148174,
+   "samples": 14684601
+  },
+  "Mars": {
+   "positional_acceleration": 0.052295936256996356,
+   "at_julian_day_a": 2441203.095,
+   "speed_departure": 0.00012909861291909852,
+   "at_julian_day_j": 2422088.33,
+   "largest_speed": 0.7913272953146211,
+   "samples": 14684601
+  },
+  "Mercury": {
+   "positional_acceleration": 1.3985575935748784,
+   "at_julian_day_a": 2434871.46,
+   "speed_departure": 0.0554573810192438,
+   "at_julian_day_j": 2434871.46,
+   "largest_speed": 2.2379899127927616,
+   "samples": 14684601
+  },
+  "Jupiter": {
+   "positional_acceleration": 0.7767267834424274,
+   "at_julian_day_a": 2463232.8,
+   "speed_departure": 0.0031234801438415616,
+   "at_julian_day_j": 2463232.805,
+   "largest_speed": 0.24237747039654273,
+   "samples": 14684601
+  },
+  "Venus": {
+   "positional_acceleration": 0.15819423538232513,
+   "at_julian_day_a": 2457546.44,
+   "speed_departure": 0.0006523493302938999,
+   "at_julian_day_j": 2457546.445,
+   "largest_speed": 1.2588164477746173,
+   "samples": 14684601
+  },
+  "Saturn": {
+   "positional_acceleration": 0.517332712206553,
+   "at_julian_day_a": 2480413.485,
+   "speed_departure": 0.00029421243446345335,
+   "at_julian_day_j": 2458862.21,
+   "largest_speed": 0.1330543650937755,
+   "samples": 14684601
+  }
+ }
+}

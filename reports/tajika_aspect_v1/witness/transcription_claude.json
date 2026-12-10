@@ -1,0 +1,105 @@
+{
+  "form": "TAJIKA_ASPECT_V1_TRANSCRIPTION",
+  "form_version": "1.0.0",
+  "transcriber": "Claude",
+  "witness": {
+    "id": "W1",
+    "work": "Balabhadra, Hayanaratna: The Jewel of Annual Astrology, ed. and tr. Martin Gansten, Brill 2020",
+    "licence": "CC BY 4.0",
+    "pdf_sha256": "d2c4eff162a9db71273e872e2e9dc7868095727d50679ea78b89e7f9367f4215",
+    "page_rule": "printed page = PDF page - 15"
+  },
+  "notation": "Values are exact: integers, or rationals written n/d. Degrees of arc unless stated. A place is counted inclusively from the aspecting planet's sign (that sign is place 1). r is the whole signs and f the remaining degrees of (aspected - aspecting) mod 360.",
+  "T1_places": {
+    "locator": "printed 161 (n. 2), 163, 165",
+    "counting": "inclusive; the aspecting planet's sign is the first",
+    "samarasimha_value": {"1": "60", "3": "40", "4": "15", "5": "45", "7": "60", "9": "45", "10": "15", "11": "10"},
+    "vamana_haribhatta_value": {"1": "60", "3": "15", "4": "30", "5": "45", "7": "60", "9": "45", "10": "30", "11": "15"},
+    "no_aspect_places": [2, 6, 8, 12],
+    "kind": {"1": "same_sign_full", "3": "secret_friendship", "4": "secret_enmity", "5": "open_friendship",
+             "7": "open_enmity", "9": "open_friendship", "10": "secret_enmity", "11": "secret_friendship"},
+    "note": "The 3rd place's 40 (full less a third) belongs to the planet aspecting its third; the 11th's 10 (one sixth) to the planet aspecting its eleventh (printed 161, 163). Same-sign aspect is full; good or evil by the planets' dignity (printed 165), not a value."
+  },
+  "T2_n1_constants": {
+    "locator": "printed 173 (Samjnatantra 2.11 to 12, tabulated)",
+    "by_remainder": ["60", "0", "40", "15", "45", "0", "60", "0", "45", "15", "10", "0"],
+    "difference_column": ["-60", "+40", "-25", "+30", "-45", "+60", "-60", "+45", "-30", "-5", "-10", "+60"],
+    "rule": "C[r] + (C[r+1] - C[r]) f / 30, with C[12] = C[0]"
+  },
+  "T3_tuka_table": {
+    "locator": "printed 174 (Sanskrit table), 175 (English table)",
+    "columns": ["remainder", "multiplier", "divisor", "points"],
+    "rule": "value = points - multiplier * f / divisor",
+    "rows": [["10", "1", "2", "15"], ["2", "1", "2", "15"], ["3", "1", "1", "30"], ["9", "1", "1", "30"],
+             ["4", "3", "2", "45"], ["8", "3", "2", "45"], ["0", "2", "1", "60"], ["6", "2", "1", "60"]],
+    "samarasimha_rows": [["2", "4", "3", "40"], ["10", "2", "6", "10"]],
+    "remainders_without_row": ["1", "5", "7", "11"]
+  },
+  "T4_n2_easy_method": {
+    "locator": "printed 175 to 177 (Balabhadra's own method)",
+    "by_remainder": {"0": "2(30 - f)", "1": "f/2", "2": "f/2 + 15", "3": "f/2 + 30", "4": "(30 - f) + (30 - f)/2",
+                     "5": "2f", "6": "2(30 - f)", "7": "f + f/2", "8": "(330 - d)/2", "9": "(330 - d)/2",
+                     "10": "(330 - d)/2", "11": "2f"},
+    "note": "d is the whole difference in degrees; remainders 8, 9 and 10 are subtracted from 11 signs, converted to degrees and halved."
+  },
+  "T5_example_177": {
+    "locator": "printed 177 (n. 19)",
+    "aspected": {"planet": "Mars", "longitude": "165"},
+    "aspecting": {"planet": "Moon", "longitude": "5"},
+    "places": "6th and 8th from each other: no aspect by place",
+    "stated_value_easy_method": "20"
+  },
+  "T6_n3_tuka": {
+    "locator": "printed 178 (Tajikamuktavali 40 to 41), 179",
+    "by_remainder_vamana_ratios": {"2": "15 - f/2", "10": "15 - f/2", "3": "30 - f", "9": "30 - f", "4": "45 - 3f/2",
+                                   "8": "45 - 3f/2", "0": "60 - 2f", "6": "60 - 2f"},
+    "by_remainder_samarasimha_ratios": {"2": "40 - 4f/3", "10": "10 - f/3"},
+    "other_remainders": "no aspect value: the calculation is given only for the stated places of aspect",
+    "extent": "the aspects begin at the beginning of the sign and end at its end",
+    "preference": "Balabhadra regards Tuka's calculation as the most proper",
+    "editor_note": "printed 178 n. 20: Tuka adjusts the two sextiles to Samarasimha's values, not the squares"
+  },
+  "T7_orbs": {
+    "locator": "printed 251 (Daivajnalankrti 8.9; Tajikasara 88)",
+    "degrees": {"Sun": "15", "Moon": "12", "Mars": "8", "Mercury": "7", "Jupiter": "9", "Venus": "7", "Saturn": "9"},
+    "excluded": "printed 253: one text gives Rahu 12; V1 has no nodes"
+  },
+  "T8_orb_rules": {
+    "O1": {"locator": "printed 167 (Samjnatantra 2.14)", "rule": "a planet gives its aspect's particular results within its own orb, in front and behind; beyond it, middling"},
+    "O2": {"locator": "printed 271, 275", "rule": "the itthashala and isarapha strengths divide by the orb of the swifter planet"},
+    "O3": {"locator": "printed 165 to 167, 261", "rule": "within twelve degrees (Samarasimha, Vamana; Tajikatilaka: own orbs or twelve degrees)", "status": "recorded, not selected"},
+    "equality": {"locator": "printed 181 (Tajikayogasudhanidhi 5.16)", "rule": "a distance equal to or less than the orb counts as within it"}
+  },
+  "T9_itthashala": {
+    "locator": "printed 257 to 263",
+    "swiftness": "from the planets' true motions",
+    "ongoing": "in an aspect within the orb, the swifter planet has fewer degrees than the slower one",
+    "perfected": "the swifter is less than the slower by a second of arc or half a minute, or equal (Tajikayogasudhanidhi 6.7)",
+    "perfected_limit_degrees": "1/120",
+    "future_vamana": "the swifter, at the end of a sign, is about to enter the orb of the slower one in the next sign; called impending, future results. Samarasimha calls this ongoing",
+    "future_samarasimha": "the swifter is behind the slower by more than the orb (n. 10)",
+    "different_signs": "itthashala may take place between planets in different signs (Daivajnalankrti 9.10)",
+    "ahead_or_behind": "which planet is ahead depends on the circumstances; the swifter may be behind (printed 259 to 261)",
+    "retrograde_swifter_behind": "no itthashala results",
+    "retrograde_slower_ahead": "a variety of itthashala"
+  },
+  "T10_examples": {
+    "E1": {"locator": "printed 263 (Tajikayogasudhanidhi 6.10)", "planets": {"Mars": "7s16", "Sun": "4s2"}, "stated": "ongoing", "variant": "Sun with the same degrees as Mars"},
+    "E2": {"locator": "printed 265 (Jirnatajika)", "planets": {"Moon": "1s2;18", "Saturn": "7s2;19"}, "stated": "perfected"},
+    "E3": {"locator": "printed 267", "planets": {"Venus": "Aquarius, last degree", "Jupiter": "Pisces 4"}, "stated": "mutthashila (end of one sign, beginning of the next)"},
+    "E4": {"locator": "printed 267 (Tajikayogasudhanidhi 6.11)", "planets": {"Venus": "3s5", "Mars": "11s17"}, "stated": "future"},
+    "E5": {"locator": "printed 275 (Tajikayogasudhanidhi 6.13)", "planets": {"Jupiter": "8s16", "Mercury": "2s17"}, "stated": "isarapha", "variant": "Mercury at 2s28: good (Yadava's twelve degrees)"}
+  },
+  "T11_strength": {
+    "itthashala": {"locator": "printed 271", "rule": "20 (orb_swifter - (slower - swifter)) / orb_swifter, the swifter behind"},
+    "worked": {"locator": "printed 271", "slower": "Mars 7s16", "swifter": "Sun 4s2", "distance": "14", "orb": "15", "points": "4/3"},
+    "isarapha": {"locator": "printed 275", "rule": "20 (swifter - slower) / orb_swifter, the swifter ahead"},
+    "days_remaining": {"locator": "printed 273", "rule": "distance x 12 (Yadava)", "status": "a timing technique; out of V1"}
+  },
+  "T12_isarapha": {
+    "locator": "printed 273 to 275 (Tajikabhusana 4.10)",
+    "rule": "the swifter moves ahead of the slower by one degree",
+    "under_one_degree": "passing by minutes only, without a full degree, is still itthashala",
+    "twelve_degrees": "Yadava: a musaripha reaching twelve degrees is good (a result rule; out of V1)"
+  }
+}
