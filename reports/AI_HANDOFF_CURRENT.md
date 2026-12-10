@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | INDEX ONLY - navigation aid, not evidence. See "What this file is" below. |
-| Version | 10.22.0 |
+| Version | 10.23.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-10 (`ADR-0155` s5: P3 design frozen before code.) |
+| Last updated | 2026-12-10 (`ADR-0155` s6: P3 built, certified by the builder's run, self-audited; CEO checkpoint on draft PR #84.) |
 | Review cadence | Regenerate at the start of a session if stale; not load-bearing if it isn't. |
 
 # AI handoff: current state index
@@ -69,6 +69,18 @@ python scripts/check_adr_numbering.py             # highest issued ADR number
 - `CLAUDE.md` and `.claude/rules/*.md` - operating rules for an AI collaborator in this repository.
 
 ## Task handoff log (Claude -> ChatGPT, most recent first)
+
+### 2026-12-10 - `ADR-0155` s6: P3 `TAJIKA_ASPECT_V1` built and certified by the builder's run; consolidated CEO checkpoint (draft PR #84)
+
+- **Built:** `engine/varshaphal/tajika_aspect.py` (s5.6's API), 47 tests, the independent validator
+  `validate_tajika_aspect_holdout.py`, the certifier `scripts/certify_tajika_aspect.py`, the mutation audit.
+- **Order:** module, tests and validator committed at `483ae0f` before the holdout was drawn; the s5.5 place fix at `01403c1`
+  (found by reading the spec while building control c2; the holdout has no planet failure); engine unchanged since.
+- **Results:** A0 to A8 PASS in the builder's run; holdout 24 births, 3528 outputs (3409 `STABLE`, 12 `UNSTABLE`, 107
+  `UNKNOWN`); NC1 to NC15 rejected; 44 of 44 mutants killed; all 29 certifiers regenerated on Linux (`e9d6e89`).
+- **For the CEO:** the geometry (value by remainder, place beside it); E2 (`ITTHASALA_ONGOING` under the frozen 1/120); the
+  second transcription (A0(c) `pending_ceo_check`). Not a PASS claim; no merge, P4 to P6, real data or prediction.
+- **Records:** `ADR-0155` s6, state 8.23.0, this handoff 10.23.0, ENGINE_STATUS 3.8.0.
 
 ### 2026-12-10 - `ADR-0155` s5: P3 `TAJIKA_ASPECT_V1` design frozen before code
 
