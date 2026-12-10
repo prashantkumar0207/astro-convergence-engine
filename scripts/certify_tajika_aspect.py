@@ -334,6 +334,18 @@ C3_CASES = (
     ("c3e O1 by the aspecting planet's orb", {"Sun": (10.0, 1.0), "Mars": (144.0, 0.5)}, 0.0, 0.0, ()),
 )
 
+#: A6(e) c4 (ADR-0155 s7, the CEO's B1): forged bases with Delta = 0, so each speed box is v +- (2J + ETA): Mercury about
+#: [v - 0.240001, v + 0.240001], Venus about [v - 0.002801, v + 0.002801]. Mercury can be retrograde (c4a) or direct (c4b)
+#: only at magnitudes below Venus's, so in that direction it can never be the swifter. s5.5's possible set is exact: the
+#: configuration's whole set must equal the set derived by hand below, and the validator's values over both boxes.
+#: (name, changes, output, the exact possible set)
+C4_CASES = (
+    ("c4a Mercury 5 at +0.08, Venus 10 at +0.22 (the CEO's case)", {"Mercury": (5.0, 0.08), "Venus": (10.0, 0.22)},
+     "configuration.Mercury.Venus", {"NO_RESULT", "ISARAPHA;Venus", "ITTHASALA_ONGOING;Mercury"}),
+    ("c4b its mirror: Mercury 5 at -0.08, Venus 10 at -0.22", {"Mercury": (5.0, -0.08), "Venus": (10.0, -0.22)},
+     "configuration.Mercury.Venus", {"NO_RESULT", "ISARAPHA;Venus", "NONE;Mercury"}),
+)
+
 
 class Context:
     """The references, the issued holdout bases, the constructed cases and the refusal fixture: built once, before any engine
@@ -363,6 +375,12 @@ class Context:
             forged = forge(self.fx.store, self.fx.entities, first_id, next(years), planets=planets, return_julian_day=t_star,
                            return_interval=window)
             self.c3.append({"name": name, "base": forged, "probe": probe})
+        self.c4 = []
+        for name, changes, output, expected in C4_CASES:
+            planets = tuple((p, *changes[p]) if p in changes else (p, lon, speed) for p, lon, speed in held.planets)
+            forged = forge(self.fx.store, self.fx.entities, first_id, next(years), planets=planets, return_julian_day=t_star,
+                           return_interval=(t_star, t_star))
+            self.c4.append({"name": name, "base": forged, "output": output, "expected": expected})
         self.refusals = refusal_fixture(first)
 
     def close(self):
@@ -526,6 +544,31 @@ def check_a2(ctx):
         la, lb = F(item["longitude_a"]), F(item["longitude_b"])
         if ta.place(la, lb) != item["place_a_to_b"] or ta.aspect_value(la, lb).place != item["place_a_to_b"]:
             found.append(f"A2 {item['label']}: place")
+    found += check_e3_diagram(ctx)
+    return found
+
+
+#: A2 (ADR-0155 s7, the CEO's E3 finding): W1 printed 267's diagram gives Venus 29 Aquarius and Jupiter 4 Pisces exactly
+#: (329 and 334 degrees), so y = 5. The frozen E3 (Venus 329.5, y = 9/2) is a synthetic representative of the prose "last
+#: degree" and stays as frozen; this is the diagram's own case. The speeds are freeze.json's synthetic example speeds.
+E3_DIAGRAM = {"example": "E3-diagram", "locator": "printed 267, the diagram (Ve 29, Ju 4)", "a": "Venus", "longitude_a": "329",
+              "b": "Jupiter", "longitude_b": "334", "place_a_to_b": 2,
+              "expected": {"value": "ITTHASALA_CROSS_SIGN;Venus", "label": "ITTHASALA_CROSS_SIGN", "swifter": "Venus",
+                           "slower": "Jupiter", "reasons": [], "x": None, "y": "5", "strength": None}}
+
+
+def check_e3_diagram(ctx):
+    """The diagram's E3: the engine equals the validator's configuration and the stated answer, and the place is 2."""
+
+    item, speeds = E3_DIAGRAM, ctx.freeze["example_speeds"]
+    la, lb, va, vb = F(item["longitude_a"]), F(item["longitude_b"]), F(speeds[item["a"]]), F(speeds[item["b"]])
+    got = engine_config(ta.configuration(item["a"], la, va, item["b"], lb, vb))
+    mine = independent.config_record(independent.configuration(item["a"], la, va, item["b"], lb, vb))
+    found = []
+    if got != mine or got != item["expected"]:
+        found.append(f"A2 {item['example']}: engine {got}, validator {mine}, stated {item['expected']}")
+    if ta.place(la, lb) != item["place_a_to_b"] or ta.aspect_value(la, lb).place != item["place_a_to_b"]:
+        found.append(f"A2 {item['example']}: place")
     return found
 
 
@@ -702,6 +745,31 @@ def probe(component, base, planet):
     return found
 
 
+def box_values(base, output):
+    """A6(e) c4: the validator's values of one configuration over both planets' frozen boxes (its statement of s5.5), jointly:
+    each longitude at its ends and centre, each speed on a 9-point grid with 0, +-1/60, and every speed at which its magnitude
+    is the other box's end magnitude, or that plus or minus 1/60."""
+
+    _kind, p, q = output.split(".")
+    r0, r1 = base.return_interval
+    boxes = independent.enclosures(base.planets, base.return_julian_day, r0, r1)
+
+    def points(planet, other):
+        box, far = boxes[planet], boxes[other]
+        lons = [box["longitude"] + box["radius"] * j for j in (-1, 0, 1)]
+        lo, hi = box["speed"] - box["spread"], box["speed"] + box["spread"]
+        speeds = {lo + (hi - lo) * j / 8 for j in range(9)}
+        speeds |= {x for x in (F(0), independent.STATION, -independent.STATION) if lo <= x <= hi}
+        for end in (far["speed"] - far["spread"], far["speed"] + far["spread"]):
+            for s in (abs(end), abs(end) + independent.RELATIVE, abs(end) - independent.RELATIVE):
+                speeds |= {x for x in (s, -s) if lo <= x <= hi}
+        return lons, sorted(speeds)
+
+    (p_lons, p_speeds), (q_lons, q_speeds) = points(p, q), points(q, p)
+    return {independent.configuration(p, la, va, q, lb, vb)["value"]
+            for la in p_lons for va in p_speeds for lb in q_lons for vb in q_speeds}
+
+
 def one_sided(longitude, bound, t_star, r0, r1):
     """ADR-0151 s12's B1: the withdrawn one-sided enclosure, for comparison only."""
 
@@ -720,7 +788,8 @@ def endpoints(base, planet):
 
 def check_a6e(ctx, log=None):
     """A6(e): c1 (a searched hour birth across a configuration surface), c2 (a lowered Moon bound), c3 (function-level boxes:
-    speeds, asymmetric windows, ETA, interior labels, O1)."""
+    speeds, asymmetric windows, ETA, interior labels, O1), c4 (exact whole possible sets where a direction of motion cannot
+    make the swifter; ADR-0155 s7)."""
 
     found = []
     c1 = ta.issue_component(ctx.fx.store, ctx.fx.entities, ctx.c1_base.identity)
@@ -759,10 +828,23 @@ def check_a6e(ctx, log=None):
                 "c3b t* = r1, direct": True}
     if contained != expected:
         found.append(f"c3b: the one-sided formula's containment of the true endpoints is not as constructed: {contained}")
+    exact = {}
+    for case in ctx.c4:
+        component = ta.issue_component(ctx.fx.store, ctx.fx.entities, case["base"].identity)
+        state = state_of(component, case["output"])
+        sampled = box_values(case["base"], case["output"])
+        if sampled != case["expected"]:
+            found.append(f"{case['name']}: the validator's values over the boxes {sorted(sampled)} are not the set derived "
+                         f"{sorted(case['expected'])}")
+        if set(state.possible) != case["expected"]:
+            found.append(f"{case['name']}: {case['output']} possible {list(state.possible)}, exactly "
+                         f"{sorted(case['expected'])} expected")
+        exact[case["name"]] = sorted(state.possible)
     if log is not None:
         log.update({"c1_birth": ctx.c1["local"], "c1_crossing": ctx.c1["crossing"],
                     "c3b_one_sided_contains_true_endpoint": contained,
-                    "c3_cases": [case["name"] for case in ctx.c3]})
+                    "c3_cases": [case["name"] for case in ctx.c3],
+                    "c4_exact_possible_sets": exact})
     return found
 
 
@@ -935,7 +1017,11 @@ def gate_a2(ctx):
                              for v in a2["values"]},
             "examples": {c["example"]: {"value": c["value"], "x": c["x"], "y": c["y"], "strength": c["strength"]}
                          for c in a2["configurations"]},
-            "E2_disclosed": "W1 states perfected at x = 1/60; the frozen 1/120 limit gives ONGOING (not tuned)"}
+            "E2_disclosed": "W1 states perfected at x = 1/60; the frozen 1/120 limit gives ONGOING (not tuned)",
+            "E3_provenance": "E3 (Venus 329.5, y = 9/2) is a synthetic representative of the prose 'last degree', kept as "
+                             "frozen; W1 printed 267's diagram (Ve 29, Ju 4) is checked as E3-diagram",
+            "E3_diagram": {"value": E3_DIAGRAM["expected"]["value"], "y": E3_DIAGRAM["expected"]["y"],
+                           "place": E3_DIAGRAM["place_a_to_b"], "locator": E3_DIAGRAM["locator"]}}
 
 
 def gate_a3(ctx):
@@ -1040,6 +1126,19 @@ NEGATIVE_CONTROLS = (
     ("NC14 an import of engine.parashari.drishti planted in the module", ["A5"], dict(replacements=[(
         "from engine.varshaphal import record\n",
         "from engine.varshaphal import record\nimport engine.parashari.drishti  # noqa: F401\n")])),
+    # ADR-0155 s7: the branch the CEO's B1 found, as it stood at 3a9599b (the global absolute-speed margin, then every
+    # direction of motion clear of a station, without its own magnitudes).
+    ("NC16 the swifter's directions of motion admitted by the global speed margin (B1, as at 3a9599b)", ["A6e"],
+     dict(replacements=[(
+         "            motions = [(s_retro, t_retro) for s_retro, _s_low, s_high in _motions(*self.speed[swifter])\n"
+         "                       for t_retro, t_low, _t_high in _motions(*self.speed[slower]) if s_high - t_low >= RELATIVE_SPEED]\n",
+         "            (s_lo, s_hi), (t_lo, t_hi) = self.speed[swifter], self.speed[slower]\n"
+         "            _sa, _sb = _abs_range(s_lo, s_hi)\n"
+         "            _ta, _tb = _abs_range(t_lo, t_hi)\n"
+         "            if _sb - _ta < RELATIVE_SPEED or bp < STATION_SPEED or bq < STATION_SPEED:\n"
+         "                continue\n"
+         "            motions = [(s_retro, t_retro) for s_retro, _a, _b in _motions(s_lo, s_hi)\n"
+         "                       for t_retro, _c, _d in _motions(t_lo, t_hi)]\n")])),
 )
 
 

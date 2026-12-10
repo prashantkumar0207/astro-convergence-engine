@@ -376,6 +376,17 @@ def _abs_range(low: Fraction, high: Fraction) -> tuple:
     return Fraction(0), max(-low, high)
 
 
+def _motions(low: Fraction, high: Fraction) -> list:
+    """[(retrograde, smallest magnitude, largest magnitude)] for each direction of motion clear of a station in [low, high]."""
+
+    found = []
+    if low <= -STATION_SPEED:
+        found.append((True, max(STATION_SPEED, -high), -low))
+    if high >= STATION_SPEED:
+        found.append((False, max(STATION_SPEED, low), high))
+    return found
+
+
 def _labels_over(k: int, low: Fraction, high: Fraction, swifter_retrograde: bool, orb: Fraction) -> set:
     """Every label of _classify for x in the closed [low, high]: at each surface inside, and between consecutive ones."""
 
@@ -440,22 +451,18 @@ class _Box:
         found = set()
         if (ap - bq < RELATIVE_SPEED and bp - aq > -RELATIVE_SPEED) or ap < STATION_SPEED or aq < STATION_SPEED:
             found.add("NO_RESULT")
-        for swifter, slower, (s_lo, s_hi), (t_lo, t_hi), margin in (
-                (p, q, (vp_lo, vp_hi), (vq_lo, vq_hi), bp - aq), (q, p, (vq_lo, vq_hi), (vp_lo, vp_hi), bq - ap)):
-            if margin < RELATIVE_SPEED or bp < STATION_SPEED or bq < STATION_SPEED:
-                continue
-            swifter_retrograde = [flag for flag, possible in ((True, s_lo <= -STATION_SPEED), (False, s_hi >= STATION_SPEED))
-                                  if possible]
-            slower_retrograde = [flag for flag, possible in ((True, t_lo <= -STATION_SPEED), (False, t_hi >= STATION_SPEED))
-                                 if possible]
+        for swifter, slower in ((p, q), (q, p)):
+            # A pair of directions is possible only if, with both, the swifter's magnitude can exceed the slower's by
+            # RELATIVE_SPEED: its largest magnitude in that direction against the slower's smallest in its own.
+            motions = [(s_retro, t_retro) for s_retro, _s_low, s_high in _motions(*self.speed[swifter])
+                       for t_retro, t_low, _t_high in _motions(*self.speed[slower]) if s_high - t_low >= RELATIVE_SPEED]
             orb = ORBS[swifter]
             for ss, ws_lo, ws_hi in self.signs(swifter):
                 for st, wt_lo, wt_hi in self.signs(slower):
                     k = (st - ss) % 12
-                    for s_retro in swifter_retrograde:
+                    for s_retro, t_retro in motions:
                         for label in _labels_over(k, wt_lo - ws_hi, wt_hi - ws_lo, s_retro, orb):
-                            for t_retro in slower_retrograde:
-                                found.add(_value(label, swifter, t_retro))
+                            found.add(_value(label, swifter, t_retro))
         return found
 
 

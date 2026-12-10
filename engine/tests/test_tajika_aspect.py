@@ -345,6 +345,25 @@ def test_an_interior_surface_is_seen_where_the_ends_agree():
     assert {"ITTHASALA_PASSING;Moon", "ITTHASALA_PERFECTED;Moon", "ISARAPHA;Moon", "ITTHASALA_ONGOING;Moon"} <= found
 
 
+@pytest.mark.parametrize("sign, expected", [
+    (1, {"NO_RESULT", "ISARAPHA;Venus", "ITTHASALA_ONGOING;Mercury"}),
+    (-1, {"NO_RESULT", "ISARAPHA;Venus", "NONE;Mercury"}),
+])
+def test_a_direction_of_motion_that_cannot_make_the_swifter_is_not_possible(sign, expected):
+    # ADR-0155 s7 (the CEO's B1): Mercury's box reaches past Venus's speeds in one direction only. In the other, Mercury's
+    # largest magnitude is below Venus's smallest, so Mercury cannot be the swifter there. The set is exact, not a superset.
+    positions = {"Mercury": (Fraction(5), sign * Fraction(8, 100)), "Venus": (Fraction(10), sign * Fraction(22, 100))}
+    box = ta._Box(positions, Fraction(0), record.RATE_BOUNDS)
+    assert box.configuration("Mercury", "Venus") == expected
+
+
+def test_the_e3_diagram_gives_y_5():
+    # W1 printed 267's diagram: Venus 29 Aquarius, Jupiter 4 Pisces (ADR-0155 s7). The frozen E3 (329.5) is a representative.
+    c = ta.configuration("Venus", 329, Fraction(5, 4), "Jupiter", 334, Fraction(1, 8))
+    assert (c.value, c.x, c.y, c.strength) == ("ITTHASALA_CROSS_SIGN;Venus", None, 5, None)
+    assert ta.place(329, 334) == 2
+
+
 # ---------------------------------------------------------------------------------------------------------- isolation
 
 
