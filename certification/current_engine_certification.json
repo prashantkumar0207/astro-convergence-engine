@@ -34,10 +34,10 @@
   }
  },
  "run": {
-  "source_revision": "7f08cf51acbe18912cdf1f7e8ed2d7ab2c33f68a",
+  "source_revision": "2ea7912679ef7aa0a3c63b843f8244a583beb6b7",
   "working_tree_dirty": false,
   "engine_version": "0.3.0",
-  "executed_utc": "2026-12-10T10:26:05Z",
+  "executed_utc": "2026-12-10T18:33:51Z",
   "python": "3.11.17",
   "holdout_cases": "H1_london_1823, H2_newyork_1900, H3_sydney_1946, H4_delhi_1979, H5_reykjavik_1992, H6_quito_2010, H7_tokyo_2033, H8_mumbai_2077, H9_paris_2350, H10_boundary_moon_a, H11_boundary_moon_b",
   "reference_binary": "swetest 2.10.03 (bundled, version-verified at runtime)"
