@@ -1,14 +1,14 @@
 ============================================================
 TAJIKA_ASPECT_V1 CERTIFICATION
 ============================================================
-A0 witness         : 85 compared, 0 disagreements; 10 planted reported; second transcription pending_ceo_check
+A0 witness         : 85 compared, 0 disagreements; 10 planted reported; second transcription reconciled
 A1 numeric method  : d = j/64, j = 0 to 23039 (23040 points); 288 pairs; 276 intervals
 A2 known answers   : 248 rows; 7 examples
 A3 orb membership  : 58 + 28 O1
 A4 retrograde      : 15 cases
 A5 isolation       : imports ['engine.varshaphal', 'engine.varshaphal.record']
 A6 component       : {'STABLE': 3409, 'UNSTABLE': 12, 'UNKNOWN': 107}; 7 refusals
-A7 controls        : 15 rejected
+A7 controls        : 16 rejected
 A8 non-invasiveness: 81 files pinned; 44 mutants, 44 killed
 archived           : certification/TAJIKA_ASPECT_V1_certification.json
 RESULT             : PASS (the builder's run; the verdict is the CEO's)

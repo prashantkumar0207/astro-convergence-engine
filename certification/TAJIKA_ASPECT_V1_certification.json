@@ -23,7 +23,12 @@
     "T6 r = 2 as (120 - 4f)/3",
     "T4 r = 4 as 45 - 3f/2"
    ],
-   "second_transcription": "pending_ceo_check",
+   "second_transcription": {
+    "file": "reports/tajika_aspect_v1/witness/transcription_ceo.json",
+    "sha256": "65598d10914282adc80771b7e513d818a42691980039df3d135151aeaa3d8028",
+    "compared": 85,
+    "disagreements": 0
+   },
    "exercises": [
     "varshaphal.tajika_aspect"
    ]
@@ -97,6 +102,13 @@
     }
    },
    "E2_disclosed": "W1 states perfected at x = 1/60; the frozen 1/120 limit gives ONGOING (not tuned)",
+   "E3_provenance": "E3 (Venus 329.5, y = 9/2) is a synthetic representative of the prose 'last degree', kept as frozen; W1 printed 267's diagram (Ve 29, Ju 4) is checked as E3-diagram",
+   "E3_diagram": {
+    "value": "ITTHASALA_CROSS_SIGN;Venus",
+    "y": "5",
+    "place": 2,
+    "locator": "printed 267, the diagram (Ve 29, Ju 4)"
+   },
    "exercises": [
     "varshaphal.tajika_aspect"
    ]
@@ -196,7 +208,19 @@
      "c3c ETA alone across a band edge",
      "c3d the Moon's box across five configuration labels",
      "c3e O1 by the aspecting planet's orb"
-    ]
+    ],
+    "c4_exact_possible_sets": {
+     "c4a Mercury 5 at +0.08, Venus 10 at +0.22 (the CEO's case)": [
+      "ISARAPHA;Venus",
+      "ITTHASALA_ONGOING;Mercury",
+      "NO_RESULT"
+     ],
+     "c4b its mirror: Mercury 5 at -0.08, Venus 10 at -0.22": [
+      "ISARAPHA;Venus",
+      "NONE;Mercury",
+      "NO_RESULT"
+     ]
+    }
    },
    "refused": [
     "a hand-built base: an identity with no stored record",
@@ -212,7 +236,7 @@
    ]
   },
   "A7_negative_controls": {
-   "controls": 15,
+   "controls": 16,
    "rejected_by": {
     "NC1 Parashari drishti in place of the places": {
      "A2": 2,
@@ -253,13 +277,16 @@
      "A6e": 44
     },
     "NC12 speeds taken as constant over the interval": {
-     "A6e": 61
+     "A6e": 63
     },
     "NC13 a hand-built base accepted": {
      "A6f": 1
     },
     "NC14 an import of engine.parashari.drishti planted in the module": {
      "A5": 1
+    },
+    "NC16 the swifter's directions of motion admitted by the global speed margin (B1, as at 3a9599b)": {
+     "A6e": 2
     },
     "NC15 a tampered witness file": {
      "A0": 1
@@ -293,7 +320,7 @@
   "P4 to P6 are not authorized; synthetic births only; no real record"
  ],
  "environment": {
-  "python": "3.11.17"
+  "python": "3.12.10"
  },
  "preconditions": {
   "data_assets": {

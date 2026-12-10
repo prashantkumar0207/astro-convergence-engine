@@ -15,14 +15,14 @@ docs/VALIDATION_STANDARD.md s1. Do not edit: regenerate.
 
 ## Gates
 
-- **A0_witness_and_transcription**: derive_freeze=freeze.json reproduced exactly, reconcile_self=85 compared, 0 disagreements (consistency, not independence), sections_with_compared_cells=10, planted_disagreements_reported=10, second_transcription=pending_ceo_check
+- **A0_witness_and_transcription**: derive_freeze=freeze.json reproduced exactly, reconcile_self=85 compared, 0 disagreements (consistency, not independence), sections_with_compared_cells=10, planted_disagreements_reported=10
 - **A1_numeric_method**: grid=d = j/64, j = 0 to 23039 (23040 points), band_edges=37, pairs=288, value_intervals=276, rule_source=the validator's N3 from the transcription's T3 rows with Samarasimha's two rows
 - **A2_known_answers**: rows=248
 - **A3_orb_membership**: configuration_cases=58, o1_cases=28, component_o1=o1.Sun.Mars FULL and o1.Mars.Sun MIDDLING at |w(B) - w(A)| = 14 (c3e)
 - **A4_retrograde_and_station**: see machine-readable results
 - **A5_isolation**: no_engine_module_reaches_it=True
 - **A6_component_and_stability**: births=24, holdout=seed 030e8e7e7d7c480d82689e413f8705bf354601a5, label tajika-aspect, outputs=3528, min_stable=2400
-- **A7_negative_controls**: controls=15
+- **A7_negative_controls**: controls=16
 - **A8_non_invasiveness_and_mutation**: pinned_files=81, pins_commit=fbdf6c4c4200cc9c30201c550208f325b7a9d661, mutants=44, killed=44
 
 ## Capabilities (ADR-0101 s2)
