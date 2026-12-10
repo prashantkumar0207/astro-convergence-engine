@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | INDEX ONLY - navigation aid, not evidence. See "What this file is" below. |
-| Version | 10.23.0 |
+| Version | 10.24.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-10 (`ADR-0155` s6: P3 built, certified by the builder's run, self-audited; CEO checkpoint on draft PR #84.) |
+| Last updated | 2026-12-11 (`ADR-0155` s7: the CEO's HOLD disposed; delta checkpoint on draft PR #84.) |
 | Review cadence | Regenerate at the start of a session if stale; not load-bearing if it isn't. |
 
 # AI handoff: current state index
@@ -69,6 +69,16 @@ python scripts/check_adr_numbering.py             # highest issued ADR number
 - `CLAUDE.md` and `.claude/rules/*.md` - operating rules for an AI collaborator in this repository.
 
 ## Task handoff log (Claude -> ChatGPT, most recent first)
+
+### 2026-12-11 - `ADR-0155` s7: the CEO's HOLD on P3 disposed (A0(c), B1, E3); delta checkpoint (draft PR #84)
+
+- **A0(c):** the CEO's non-blind W1 form committed byte-identical; the frozen `reconcile.py` gives 85 compared, 0 disagreements.
+- **B1:** `_Box.configuration` keeps a pair of directions only if the swifter's magnitude can exceed the slower's by 1/60
+  (`decad4d`). A6(e) c4 asserts the exact whole sets for the CEO's case and its mirror; NC16 (the old branch) is rejected.
+  One holdout output narrows (birth 8, `configuration.Mercury.Jupiter`); counts unchanged.
+- **E3:** A2 `E3-diagram` (Ve 329, Ju 334, `y = 5`); the frozen 329.5 kept and labelled a synthetic representative. E2 retained.
+- **Evidence:** 44 of 44 mutants killed; full `pytest` 3470 passed; all 29 certifiers PASS on Linux (`fb6eff0`).
+- **Records:** `ADR-0155` s7, state 8.24.0, this handoff 10.24.0. No merge, P4 or real data.
 
 ### 2026-12-10 - `ADR-0155` s6: P3 `TAJIKA_ASPECT_V1` built and certified by the builder's run; consolidated CEO checkpoint (draft PR #84)
 

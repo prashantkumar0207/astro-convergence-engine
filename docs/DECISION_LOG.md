@@ -19109,6 +19109,46 @@ D7, D8, the selected method and the existing acceptance criteria are unchanged. 
    - Regenerate every certifier on Linux.
    - Run the full `pytest`, the governance gates and CI.
 
+#### 7.5 Execution record (for the CEO's delta checkpoint; not a PASS)
+
+| Commit | What |
+|---|---|
+| `da4cf35` | s7.1 to s7.4, and the CEO's form as `witness/transcription_ceo.json` (records) |
+| `decad4d` | The B1 correction, two unit tests, the E3 test, and the certifier's A6(e) c4, NC16 and A2 `E3-diagram` |
+| `2ea7912` | The mutation audit rerun on `decad4d`, and the regenerated `TAJIKA_ASPECT_V1` artifact (Windows) |
+| `fb6eff0` | Linux evidence: every certifier regenerated natively at `2ea7912` |
+
+| Item | Result |
+|---|---|
+| A0(c) | `reconcile.py` (frozen, unchanged) against Claude's sealed form: **85 compared, 0 disagreements**. The 36 review cells are listed side by side and not counted. The certifier records the file and its SHA-256. This is a non-blind second reading, as the CEO states |
+| B1 | Reproduced on `3a9599b`. The CEO's case gave `{ISARAPHA;Venus, ITTHASALA_ONGOING;Mercury, NONE;Mercury, NO_RESULT}`; its mirror gave `ITTHASALA_ONGOING;Mercury;slower_retrograde`, also impossible. Now c4a is exactly `{ISARAPHA;Venus, ITTHASALA_ONGOING;Mercury, NO_RESULT}` and c4b exactly `{ISARAPHA;Venus, NONE;Mercury, NO_RESULT}`, equal to the validator's values over both boxes. NC16 (the branch as at `3a9599b`) is rejected by A6(e) with 2 failures. Both unit tests fail on the previous module |
+| B1 in the holdout | **One holdout output changes:** birth 8, `configuration.Mercury.Jupiter`, loses the impossible `NONE;Mercury` from its possible set. It stays `UNKNOWN`, so the counts are unchanged (3409, 12, 107). The validator, committed before the holdout was drawn, is unchanged; the CEO's point that its subset test cannot reject an extra label stands, and c4 is the exactness check |
+| E3 | A2 `E3-diagram` (Venus 329, Jupiter 334): `ITTHASALA_CROSS_SIGN;Venus`, `y = 5`, place 2, equal to the validator's. The frozen E3 (329.5, `y = 9/2`) is kept and labelled in the artifact as a synthetic representative |
+| E2 | Unchanged: the frozen 1/120 limit gives `ITTHASALA_ONGOING`; W1's example says perfected at 1/60 (disclosed, s6.7) |
+| Mutation audit | 44 of 44 killed on `decad4d`, none equivalent. One change from s6.4: M28 is now also killed by A6(e). Killed by the checks only: M10, M20, M39, M44, as before |
+| Certifier | All gates pass in the builder's run. A7: 16 controls rejected. NC12's A6(e) failures rise from 61 to 63 because it also fails c4 |
+| Regression | Full `pytest` at `decad4d`: 3470 passed, 0 failed, 0 skipped (3467 plus the three new tests). All 29 certifiers PASS natively on Linux at `2ea7912`, with only volatile fields differing; tier-0 `pytest` passed. The seven governance gates pass. CI: read live, on draft PR #84 |
+
+#### 7.6 Self-audit
+
+1. **c4 is exact for its two boxes, not a proof for every box.** The validator's sampled values are witnesses (each is attained).
+   Their equality with the set derived by hand, and with the engine's, is the check.
+   - A scratch fuzz is development evidence only and is not committed. It compared the engine with the validator's point rule over
+     1000 random boxes, sampling each longitude at every surface and each speed at every critical value.
+   - Result: 0 labels missing and 0 extra. The same fuzz found 9 extra labels in 200 boxes on the previous module.
+2. **The correction is s5.3's point rule, taken jointly over the box.** A pair of directions is kept when the swifter's largest
+   magnitude, less the slower's smallest, is at least 1/60. Equality is a result: `NO_RESULT` is strict (`< 1/60`) at a point.
+   Station clearance is part of each direction's magnitudes. `NO_RESULT`'s own test, the longitude side and every other output
+   are unchanged.
+3. **The CEO's form is committed byte-identical**, including its three en dashes and one soft hyphen, as the comment's JSON block.
+   `reconcile.py`, its compared cells and its count are unchanged.
+4. **Nothing frozen changed.** The frozen files keep their hashes, A0 checks them, and the holdout seed and validator are
+   unchanged. NC16, c4 and `E3-diagram` are additions.
+
+#### 7.7 Not done
+
+No merge; no P4 to P6; no real data, prediction or confidence. The verdict is the CEO's, and the owner ratifies.
+
 ---
 
 ## ADR template (copy, do not edit above the line)
