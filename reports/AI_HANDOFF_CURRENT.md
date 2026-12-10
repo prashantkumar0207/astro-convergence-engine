@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | INDEX ONLY - navigation aid, not evidence. See "What this file is" below. |
-| Version | 10.24.0 |
+| Version | 10.25.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-11 (`ADR-0155` s7: the CEO's HOLD disposed; delta checkpoint on draft PR #84.) |
+| Last updated | 2026-12-11 (`ADR-0155` s8: P3 ratified; merge of PR #84 authorized; schedule and forecast log started.) |
 | Review cadence | Regenerate at the start of a session if stale; not load-bearing if it isn't. |
 
 # AI handoff: current state index
@@ -68,7 +68,59 @@ python scripts/check_adr_numbering.py             # highest issued ADR number
   are certified and under which ADR).
 - `CLAUDE.md` and `.claude/rules/*.md` - operating rules for an AI collaborator in this repository.
 
+## Schedule and forecast log (append-only; owner directives PR #84 comments `7586975836` and `7587023998`)
+
+Every estimate here is judgment-based, not measured effort and not a deadline. Earlier entries are never edited. An actual that
+Git or a dated comment does not evidence is recorded as unknown. Working time is never inferred from calendar time. Calendar
+times are UTC; Git's author times are +05:30.
+
+| # | Dated | Recorded | Scope | Estimate or actual | Source and status |
+|---|---|---|---|---|---|
+| S1 | 2026-09-05 | 2026-12-11 | Whole project | First useful production platform 4 to 6 months; full defined architecture with serious historical validation and certification 6 to 9 months; mature broad coverage 9 to 12+ months. Assumptions: parallel work, Claude implementation, independent CEO audits. Windows reconstructed from that date: 2027-01-05 to 2027-03-05, 2027-03-05 to 2027-06-05, 2027-06-05 to 2027-09-05 or later | A historical conversation estimate recovered by the owner (comment `7587023998`); not Git-verified. The windows are reconstructions, not ratified deadlines or updated forecasts |
+| S2 | 2026-10-06 | 2026-12-11 | Whole project | Overall completion 25 to 35 percent; no date given | Historical, judgment-based (comment `7587023998`) |
+| S3 | 2026-12-10 | 2026-12-11 | Varshaphal V1, remaining | 7 to 10 working days: P3 closure 0.5 to 1, P4 1 to 2, P5 2 to 3, P6 2 to 3, integrated exit 1 (items sum to 6.5 to 10, rounded). Assumptions: consistent builder availability, timely owner decisions, no major new defects. At `main` `fbdf6c4`, P3 at `3a9599b` (HOLD); 2 of 6 packages certified | The CEO planning baseline (comment `7586975836`). The original Varshaphal estimate was not recovered and is not invented |
+| S4 | 2026-12-10 | 2026-12-11 | Whole project | Revised ETA: TBD, pending a scope, effort and dependency assessment of the remaining ratified product contract (`ADR-0144`, `PROJECT_ROADMAP` s3, the Q8 closure matrix; not the stale roadmap status rows). Scope to distinguish: Varshaphal, Muhurta, Prashna, Mundane, orthogonal BTR, historical validation and learning, API, UI and production, and additional unresolved product scope. Domain calculation certification is not product release or predictive validity | Comment `7587023998` |
+| S5 | 2026-12-11 | 2026-12-11 | P3 `TAJIKA_ASPECT_V1` closure | See "P3 closure record" below | `ADR-0155`; Git and PR #84 comment times |
+
+**P3 closure record (S5).**
+- **Scope:** P3 `TAJIKA_ASPECT_V1` (`ADR-0155`): geometry and freeze, implementation, certification, one HOLD cycle.
+- **Estimate in force:** S3's "P3 closure 0.5 to 1 working day", made at the HOLD. No estimate for P3 as a whole was recorded
+  before it started.
+- **Actual, calendar:**
+  - first P3 commit `46b6085` at 2026-12-10T08:54:04Z;
+  - first checkpoint (comment `7583707776`) at 10:58:22Z;
+  - CEO HOLD (`7584551708`) at 11:32:09Z;
+  - delta checkpoint (`7597652388`) at 19:20:59Z;
+  - CEO PASS (`7597834089`) at 19:27:57Z;
+  - owner ratification (`7597857673`) at 19:28:50Z, which is 2026-12-11 at +05:30;
+  - the merge time is in the closure checkpoint.
+- **Elapsed, calendar:** first commit to PASS 10 h 34 min; HOLD to PASS 7 h 56 min.
+- **Actual, working days:** unknown. Not measured, and not inferred from the calendar.
+- **Variance against S3's 0.5 to 1 working day:** not computable in working days. In calendar time the HOLD was cleared on
+  the day it was raised.
+- **Assumptions:** held. One material defect (B1) was found by the CEO and corrected within the span; the owner's decisions
+  came the same day.
+- **Varshaphal after P3:** 3 of 6 packages certified. S3's remaining items: P4 1 to 2, P5 2 to 3, P6 2 to 3, integrated exit 1
+  working days (6 to 9 summed). These are not re-estimated, and P4 is not authorized.
+- **Critical path:** P4 (the D8 chain and the year lord), then P5, then P6, then the integrated exit.
+- **Blockers:** none; P4 awaits the owner's authorization.
+- **Whole project:**
+  - baseline: S1's reconstructed windows;
+  - revised target: TBD (S4);
+  - elapsed since S1's date: 97 calendar days;
+  - variance: not computable while the target is TBD;
+  - unestimated scope: as listed in S4.
+
 ## Task handoff log (Claude -> ChatGPT, most recent first)
+
+### 2026-12-11 - `ADR-0155` s8: P3 CEO PASS and owner ratification; normal merge of PR #84 authorized; schedule logging started
+
+- **CEO PASS** (PR #84 comment `7597834089`) at `32a1b99`, CI `48620080097` 4/4; the HOLD of `7584551708` cleared.
+- **Owner ratification** (comment `7597857673`): P3 `TAJIKA_ASPECT_V1` ratified at `32a1b99`; normal merge of PR #84
+  authorized after a records-only delta, unchanged base `fbdf6c4` and exact-head CI 4/4.
+- **Schedule logging** (comments `7586975836`, `7587023998`): the "Schedule and forecast log" above starts here, append-only;
+  the current forecast is in `docs/ACE_EXECUTION_STATE.md` `CURRENT_MILESTONE`.
+- **Records:** `ADR-0155` s8, ENGINE_STATUS 3.8.1, state 8.25.0, this handoff 10.25.0. No P4, real data or roadmap change.
 
 ### 2026-12-11 - `ADR-0155` s7: the CEO's HOLD on P3 disposed (A0(c), B1, E3); delta checkpoint (draft PR #84)
 

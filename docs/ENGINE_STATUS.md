@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | CURRENT - regenerate on every certified change. Reconciled against live repository evidence 2026-09-05 per `ADR-0093`. Section 6's machine-readable capability block is now mechanically enforced against live sources by `scripts/check_capability_state.py` (`ADR-0094`); **the prose in sections 1-5 is not machine-checked and remains a manual discipline.** |
-| Version | 3.8.0 |
+| Version | 3.8.1 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-10 (`ADR-0155` s6: `TAJIKA_ASPECT_V1` joins `certified_support_not_declared`, pending the CEO's checkpoint and the owner's ratification; effective only then and on the merge, neither of which is authorized.) |
+| Last updated | 2026-12-11 (`ADR-0155` s8: `TAJIKA_ASPECT_V1` CEO PASS (PR #84 comment `7597834089`) and owner-ratified at `32a1b99` (comment `7597857673`); in force on `main` with the merge of PR #84.) |
 | Review cadence | TBD (see docs/OPEN_QUESTIONS.md Q1) |
 
 # Consolidated engine status
@@ -49,7 +49,7 @@ FOUNDATION capabilities are certified: rise and set with declared conventions (`
 
 **The Tajika dignities and the pancavargi strength are certified support, not a production analytical input (`TAJIKA_DIGNITY_V1`, `ADR-0151` s10 to s14, `engine/varshaphal/tajika_dignity.py`; CEO PASS and owner-ratified, s14; in force on `main` since the PR #80 merge, `a6e437b`).** For each of the seven planets it gives the domicile, hadda, decan and ninth-part rulers and their F4 relations, the exaltation strength and the vimshopaka exactly, from W1's tables as two independent transcriptions reconciled them, and the T1 triplicity ruler; on a verified `VARSHA_RECORD_V1` base it states whether each is proved stable across the birth-time interval, or unknown, with strength enclosures. F4's source selection is low-confidence (D9), carried on every friendship-dependent output as fixed provenance, not a computed confidence. It applies no grading, chooses no year lord and interprets nothing.
 
-**The Tajika aspects are certified support, not a production analytical input (`TAJIKA_ASPECT_V1`, `ADR-0155` s5 and s6, `engine/varshaphal/tajika_aspect.py`; pending the CEO's checkpoint and the owner's ratification; nothing of it is in force).** For two planets it gives the aspect place counted inclusively with Samarasimha's value and kind, and the numeric aspect value exactly by D7 (N3 with Samarasimha's sextile ratios) from the remainder of their longitude difference, with the place reported beside it; O1 by the aspecting planet's orb; and itthasala (perfected, ongoing, passing, future, cross-sign), isarapha or no result for a pair, by the swifter planet's orb (O2), with the twenty-point strengths. On a verified `VARSHA_RECORD_V1` base it states whether each of 147 outputs is proved stable across the birth-time interval, or unknown, with value enclosures. It chooses no year lord and no greater aspect (the chain is P4) and interprets nothing.
+**The Tajika aspects are certified support, not a production analytical input (`TAJIKA_ASPECT_V1`, `ADR-0155` s5 and s6, `engine/varshaphal/tajika_aspect.py`; CEO PASS and owner-ratified, s8; in force on `main` with the merge of PR #84).** For two planets it gives the aspect place counted inclusively with Samarasimha's value and kind, and the numeric aspect value exactly by D7 (N3 with Samarasimha's sextile ratios) from the remainder of their longitude difference, with the place reported beside it; O1 by the aspecting planet's orb; and itthasala (perfected, ongoing, passing, future, cross-sign), isarapha or no result for a pair, by the swifter planet's orb (O2), with the twenty-point strengths. On a verified `VARSHA_RECORD_V1` base it states whether each of 147 outputs is proved stable across the birth-time interval, or unknown, with value enclosures. It chooses no year lord and no greater aspect (the chain is P4) and interprets nothing.
 
 Sign conventions are explicit and enforced (`engine/astrology/sign.py` and `sign_conventions.py`). See the open-items section for what this did and deliberately did not change.
 
@@ -155,6 +155,7 @@ gates its capability and cites an ACCEPTED decision entry.
 
 | Version | Date | Change |
 |---|---|---|
+| 3.8.1 | 2026-12-11 | `TAJIKA_ASPECT_V1`: CEO PASS and owner ratification recorded (`ADR-0155` s8); in force on `main` with the merge of PR #84. No list or count changes. |
 | 3.8.0 | 2026-12-10 | Section 6: `TAJIKA_ASPECT_V1` joins `certified_support_not_declared` (`ADR-0155` s5.8, s6): the Tajika aspect places, the N3 value, O1 and the itthasala and isarapha configurations, not a production analytical input. Counts 28/26 -> 29/27. Section 2's P3 paragraph rewritten. **Effective only on the CEO's checkpoint, the owner's ratification and the merge.** |
 | 3.7.5 | 2026-12-10 | `ADR-0154` closed (PR #83 merge `fbdf6c4`, post-merge CI `48303776963`). P3 `TAJIKA_ASPECT_V1` authorized under `ADR-0155`; not certified, no list or count changes. |
 | 3.7.4 | 2026-12-09 | `ADR-0153` s10: the PR #82 merge (`ac0b989`, post-merge CI `48279033730`) reconciled; `ADR-0153` now reads in force on `main`. No list or count changes. |

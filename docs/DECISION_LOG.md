@@ -19149,6 +19149,54 @@ D7, D8, the selected method and the existing acceptance criteria are unchanged. 
 
 No merge; no P4 to P6; no real data, prediction or confidence. The verdict is the CEO's, and the owner ratifies.
 
+### 8. CEO PASS and owner ratification; normal merge of PR #84 authorized (PR #84 comments `7597834089` and `7597857673`)
+
+**CEO certification checkpoint (comment `7597834089`, 2026-12-10T19:27:57Z): PASS.**
+- **Scope:** the bounded P3 certification checkpoint of `TAJIKA_ASPECT_V1`. The HOLD of comment `7584551708` is cleared.
+- **Exact candidate:** `32a1b997239b7180674b5823bcab73a0d03ae49d`.
+- **Base:** `main` `fbdf6c4c4200cc9c30201c550208f325b7a9d661`; 12 ahead, 0 behind.
+- **CI:** run `48620080097`, 4/4. Each job's tests, independent validators, certifiers and network-guard steps were verified.
+- **What the CEO checked independently:**
+  - **B1:** the sign-specific, station-clear magnitude intervals are closed. A feasible ordered speed pair exists exactly when
+    `max(swifter magnitude) - min(slower magnitude) >= RELATIVE_SPEED` for each pair of directions. The counterexample and its
+    mirror are corrected, with exact-set assertions and a negative control restoring the old logic.
+  - **E3:** the exact 329/334 diagram case and the 329.5 synthetic disclosure are present; E2 is retained.
+  - **A0(c):** 85 compared, 0 disagreements, non-blind as disclosed.
+  - **A6:** 3409/12/107 of 3528 outputs; the seed and the validator are unchanged.
+  - **Controls:** 16 of 16 negative controls rejected; 44 of 44 mutants killed.
+  - **The one narrowed holdout output:** disclosed, not a selection or tuning exercise.
+  - **The frozen files:** the frozen files, the mutation runner and the holdout validator keep their Git blobs. All 86
+    pre-existing files in the checked engine folders match `main`.
+- **The CEO's stated limits:**
+  - the local full `pytest` (3470, 0 skipped), the Windows mutation execution and the Linux rerun of all 29 certifiers are
+    builder-reported (their artifacts were inspected, not rerun);
+  - the scratch fuzz is not committed evidence;
+  - no claim of global mathematical proof, empirical predictive validity or phase exit.
+- **What the PASS is not:** a ratification or a merge authorization.
+
+**Owner ratification and merge authorization (comment `7597857673`, ASCII transcription):**
+
+> Owner approval received in ACE Master Control, 2026-12-11, in direct response to CEO PASS 7597834089 and the proposed
+> ratification/merge directive: P3 at 32a1b997239b7180674b5823bcab73a0d03ae49d ratified; PR #84 normal merge authorized
+> subject to ratification being recorded, a verified records-only delta, unchanged base
+> fbdf6c4c4200cc9c30201c550208f325b7a9d661, and final exact-head CI 4/4. Claude to integrate schedule-tracking directives
+> 7586975836 and 7587023998 in existing canonical records, verify post-merge ancestry/tree/CI and reconcile state; report
+> one closure checkpoint. No P4, real data, prediction, confidence, roadmap change or branch deletion authorized. No merge
+> performed by CEO.
+
+**P3 `TAJIKA_ASPECT_V1` is owner-ratified at `32a1b99`.** It takes effect on `main` with the merge of PR #84.
+
+**Schedule-tracking directives integrated (comments `7586975836` and `7587023998`, 2026-12-10).**
+- **Where:** in the existing records, with no new file and no new state field (`ADR-0062`'s field set is unchanged).
+- **History:** `reports/AI_HANDOFF_CURRENT.md` gains an append-only "Schedule and forecast log". It holds every dated estimate
+  given, the historical ones marked as recovered and not Git-verified, and P3's closure record.
+- **Current forecast:** `docs/ACE_EXECUTION_STATE.md` carries it, with a pointer to the log, inside `CURRENT_MILESTONE` and
+  `STATUS`.
+- **Not done:** no estimate invented, no working time inferred, no deadline set, no roadmap changed.
+
+**This records-only delta** (ADR-0155 s8, ENGINE_STATUS 3.8.1, state 8.25.0, handoff 10.25.0) changes no other file against
+`32a1b99`.
+
 ---
 
 ## ADR template (copy, do not edit above the line)
