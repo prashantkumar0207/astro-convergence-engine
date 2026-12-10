@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | **ACCEPTED (`ADR-0062`) - canonical, machine-checkable current-state record.** Regenerate/refresh on every meaningful implementation task, same discipline as `reports/AI_HANDOFF_CURRENT.md`. |
-| Version | 8.20.0 |
+| Version | 8.21.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-09 (**`ADR-0154` owner-ratified with `specs/CLAUDE_WORKFLOW.md` 1.7.0, effective upon merge; the "(proposed)" label removed.**) |
+| Last updated | 2026-12-10 (**P3 `TAJIKA_ASPECT_V1` authorized (`ADR-0155`): D7 N3 with Samarasimha's sextile ratios, D8 O1 with O2; transcription stage. `ADR-0154` closed at the PR #83 merge `fbdf6c4`.**) |
 | Review cadence | Refresh at the start of a session if stale; not load-bearing if it isn't. |
 
 # ACE execution state
@@ -42,23 +42,23 @@ independently is in these fields plus the pointers they name.
 
 | Field | Value |
 |---|---|
-| `CURRENT_PHASE` | **VARSHAPHAL entered** (`ADR-0150` s1). CONVERGENCE V1 exited (`ADR-0147`); INTERPRETATION exited (`ADR-0138`). P2 `TAJIKA_DIGNITY_V1` in force on `main` since `a6e437b`; `ADR-0153` (AS-01 to AS-06) in force since `ac0b989`. No phase change. |
-| `CURRENT_MILESTONE` | None active. `ADR-0153` AS-01 to AS-06 closed (PR #82 merged at `ac0b989`; CEO closure verification PR #82 comment `7549118812`). Next in `DP-045` s13's dependency order (`PROPOSED` paper): P3 `TAJIKA_ASPECT_V1`, which needs its own authorization and the D7 and D8 (orbs) decisions; not authorized. Q8 s9's exit is not met. |
-| `CURRENT_AUTHORIZED_TASK` | `ADR-0154` records only: the owner's ratification recorded, the "(proposed)" label removed, the records-only delta verified, the branch pushed and a draft PR opened. Not authorized: merge, P3, D7, D8, any implementation or certification change. |
-| `TASK_OWNER` | CLAUDE (the `ADR-0154` records-only update). |
+| `CURRENT_PHASE` | **VARSHAPHAL entered** (`ADR-0150` s1). CONVERGENCE V1 exited (`ADR-0147`); INTERPRETATION exited (`ADR-0138`). P2 `TAJIKA_DIGNITY_V1` in force on `main` since `a6e437b`; `ADR-0153` since `ac0b989`; `ADR-0154` and `specs/CLAUDE_WORKFLOW.md` 1.7.0 since `fbdf6c4`. No phase change. |
+| `CURRENT_MILESTONE` | P3 `TAJIKA_ASPECT_V1` (`ADR-0155`, owner-authorized 2026-12-10): transcription stage, then the design freeze before code, then implementation and certification, then one consolidated CEO checkpoint. |
+| `CURRENT_AUTHORIZED_TASK` | P3 only, per `ADR-0155` s1 and s2: resolve the sign-place and angular geometry and `DP-045` s13's P3 freeze items before code; execute `DP-045` s12's certification with an independent transcription (the CEO's check, s4), an independent validator and negative controls; one consolidated CEO checkpoint. Not authorized: merge, P4 to P6, real or book data, interpretation or prediction. |
+| `TASK_OWNER` | CLAUDE (P3 build and certification); the CEO (the second transcription, at the checkpoint). |
 | `STATUS` | Two certified analytical systems (Parashari; KP, `ADR-0139`). Certified support, not declared: `PARASHARI_HOUSE_LORD_V1`, `SOLAR_RETURN_V1`, `SUPPORT_PATHS_V1`, `TAJIKA_DIGNITY_V1` (in force on `main` since `a6e437b`), `VARSHA_RECORD_V1`. `ADR-0152` in force since `b375376`. `ADR-0153` (TRANSIT_V1 Gate A and crossing refusals, VARGA_D45_V1 Gate F, EVIDENCE_FOUNDATIONS_V1 Gates I, O and AH, ten `-text` publications) in force since `ac0b989`. |
-| `LAST_COMPLETED_ACTION` | `ADR-0154` owner-ratified (records only; effective upon merge): the preflight section's "(proposed)" label removed from `specs/CLAUDE_WORKFLOW.md` 1.7.0; state and handoff reconciled. |
-| `LAST_COMMIT` (main) | `ac0b989161985733598d4c396c2de18fcf626855` (PR #82 merge, `ADR-0153` s10; parents `a6e437b` and `f81b8bc`; tree identical to the approved head; post-merge CI `48279033730`, 4/4; closure checkpoint PR #82 comment `7548448402`; CEO closure verification `7549118812`). |
-| `LAST_COMMIT` (branches) | `records-ceo-preflight` (`ADR-0154`, from `ac0b989`): records-only commits, pushed with a draft PR; live Git gives its tip. `assurance-remediation-as01-06` merged at `f81b8bc` and kept. |
-| `LAST_CI_RUN` | On `main`: `48279033730` at `ac0b989`, 4/4 (post-merge). On `records-ceo-preflight`: read live; given in the PR report. |
-| `LAST_CEO_DECISION` | PR #82 comment `7549118812`: closure verification PASS for `ADR-0153` at `ac0b989`; P3, D7 and D8 remain unapproved. The preflight patch: CEO-approved as the owner communicated it, then owner-ratified (`ADR-0154`). |
-| `NEXT_AUTHORIZED_ACTION` | None beyond the draft PR. A merge of the `ADR-0154` PR needs the owner's separate authorization. |
-| `WAITING_FOR` | The owner's merge authorization for the `ADR-0154` PR; the owner's authorization and the D7 and D8 decisions for P3. |
+| `LAST_COMPLETED_ACTION` | `ADR-0155` s1 to s4 recorded (authorization, D7 and D8 as ratified, the transcription stage with Claude's sealed first transcription hashed); `ADR-0154`'s merge closure recorded; the P3 worksheet and blank form committed. |
+| `LAST_COMMIT` (main) | `fbdf6c4c4200cc9c30201c550208f325b7a9d661` (PR #83 merge, `ADR-0154`; parents `ac0b989` and `ba58b90`; tree `6c4cd9b`, equal to the approved head's; post-merge CI `48303776963`, 4/4; CEO PASS PR #83 comment `7551223557`; closure report comment `7579478183`). |
+| `LAST_COMMIT` (branches) | `tajika-aspect-v1` (`ADR-0155`, from `fbdf6c4`): live Git gives its tip. `records-ceo-preflight` merged at `ba58b90` and kept. |
+| `LAST_CI_RUN` | On `main`: `48303776963` at `fbdf6c4`, 4/4 (post-merge). On `tajika-aspect-v1`: read live; given in the checkpoint. |
+| `LAST_CEO_DECISION` | PR #83 comment `7551223557`: PASS for `ADR-0154` at `ba58b90`. P3's D7 and D8 were ratified by the owner directly (`ADR-0155` s1). |
+| `NEXT_AUTHORIZED_ACTION` | P3's design freeze (`ADR-0155`, before code), then implementation, certification and the consolidated checkpoint on a draft PR. |
+| `WAITING_FOR` | Nothing to proceed. At the checkpoint: the CEO's second transcription (the filled form) and verdict. |
 | `BLOCKER` | None. |
-| `CEO_APPROVAL_REQUIRED` | None for the `ADR-0154` records (CEO-approved, owner-ratified). P3 authorization. |
-| `CLAUDE_ACTION_REQUIRED` | None until instructed. |
-| `CHATGPT_ACTION_REQUIRED` | Optionally audit the `ADR-0154` draft PR; recommend P3's D7 and D8 when the owner asks. |
-| `USER_ACTION_REQUIRED` | Authorize the `ADR-0154` PR merge when ready; authorize P3 with D7 and D8 when ready. The historical machine-path issue stays a separate owner decision. Q8 s9 exit sufficiency stays separate. |
+| `CEO_APPROVAL_REQUIRED` | The P3 consolidated checkpoint, including the second transcription (`ADR-0155` s4). |
+| `CLAUDE_ACTION_REQUIRED` | Build and certify P3 under `ADR-0155`. |
+| `CHATGPT_ACTION_REQUIRED` | At the checkpoint: fill `docs/TAJIKA_ASPECT_V1_TRANSCRIPTION_FORM.json` from W1 (blind if done first) and audit P3. |
+| `USER_ACTION_REQUIRED` | None until the checkpoint; then ratification and any merge authorization, each separate. The historical machine-path issue stays a separate owner decision. |
 | `HANDOFF_REQUIRED` | None beyond this file and the latest entry in `reports/AI_HANDOFF_CURRENT.md`. |
 ## How to independently verify every field above
 
@@ -95,6 +95,7 @@ exactly as `reports/AI_HANDOFF_CURRENT.md` already requires of itself.
 | 8.13.0 | 2026-12-06 | **`ADR-0151` s11: P2 implemented, validated, certified by the builder's run and self-audited; the consolidated CEO checkpoint.** Current-status fields reconciled. |
 | 8.14.0 | 2026-12-06 | **`ADR-0151` s12: CEO HOLD B1/B2; amendment A1 frozen before code.** Current-status fields reconciled. |
 | 8.15.0 | 2026-12-06 | **`ADR-0151` s13: A1 implemented, certified by the builder's run and self-audited; the P2 delta checkpoint.** Current-status fields reconciled. |
+| 8.21.0 | 2026-12-10 | **`ADR-0155`: P3 `TAJIKA_ASPECT_V1` authorized (D7 N3 with Samarasimha's sextile ratios, D8 O1 with O2; chain deferred to P4); transcription stage; `ADR-0154` closed at `fbdf6c4`.** Current-status fields reconciled. |
 | 8.20.0 | 2026-12-09 | **`ADR-0154` owner-ratified with `specs/CLAUDE_WORKFLOW.md` 1.7.0 (effective upon merge); "(proposed)" label removed.** Current-status fields reconciled. |
 | 8.19.0 | 2026-12-09 | **`ADR-0154`: CEO preflight integrated into `specs/CLAUDE_WORKFLOW.md` 1.7.0; `ADR-0153` s10: PR #82 merge `ac0b989` and CI `48279033730` reconciled.** Current-status fields reconciled, including the `main` fields. |
 | 8.18.0 | 2026-12-09 | **`ADR-0153` s9: the CEO's PASS and the owner's ratification; the PR #82 merge authorized.** Current-status fields reconciled. |

@@ -1,0 +1,235 @@
+{
+  "form": "TAJIKA_ASPECT_V1_TRANSCRIPTION",
+  "form_version": "1.0.0",
+  "transcriber": null,
+  "witness": {
+    "id": "W1",
+    "work": "Balabhadra, Hayanaratna: The Jewel of Annual Astrology, ed. and tr. Martin Gansten, Brill 2020",
+    "licence": "CC BY 4.0",
+    "pdf_sha256": "d2c4eff162a9db71273e872e2e9dc7868095727d50679ea78b89e7f9367f4215",
+    "page_rule": "printed page = PDF page - 15"
+  },
+  "notation": "Values are exact: integers, or rationals written n/d. Degrees of arc unless stated. A place is counted inclusively from the aspecting planet's sign (that sign is place 1). r is the whole signs and f the remaining degrees of (aspected - aspecting) mod 360.",
+  "T1_places": {
+    "locator": "printed 161 (n. 2), 163, 165",
+    "counting": null,
+    "samarasimha_value": {
+      "1": null,
+      "3": null,
+      "4": null,
+      "5": null,
+      "7": null,
+      "9": null,
+      "10": null,
+      "11": null
+    },
+    "vamana_haribhatta_value": {
+      "1": null,
+      "3": null,
+      "4": null,
+      "5": null,
+      "7": null,
+      "9": null,
+      "10": null,
+      "11": null
+    },
+    "no_aspect_places": null,
+    "kind": {
+      "1": null,
+      "3": null,
+      "4": null,
+      "5": null,
+      "7": null,
+      "9": null,
+      "10": null,
+      "11": null
+    },
+    "note": null
+  },
+  "T2_n1_constants": {
+    "locator": "printed 173 (Samjnatantra 2.11 to 12, tabulated)",
+    "by_remainder": null,
+    "difference_column": null,
+    "rule": null
+  },
+  "T3_tuka_table": {
+    "locator": "printed 174 (Sanskrit table), 175 (English table)",
+    "columns": null,
+    "rule": null,
+    "rows": null,
+    "samarasimha_rows": null,
+    "remainders_without_row": null
+  },
+  "T4_n2_easy_method": {
+    "locator": "printed 175 to 177 (Balabhadra's own method)",
+    "by_remainder": {
+      "0": null,
+      "1": null,
+      "2": null,
+      "3": null,
+      "4": null,
+      "5": null,
+      "6": null,
+      "7": null,
+      "8": null,
+      "9": null,
+      "10": null,
+      "11": null
+    },
+    "note": null
+  },
+  "T5_example_177": {
+    "locator": "printed 177 (n. 19)",
+    "aspected": {
+      "planet": null,
+      "longitude": null
+    },
+    "aspecting": {
+      "planet": null,
+      "longitude": null
+    },
+    "places": null,
+    "stated_value_easy_method": null
+  },
+  "T6_n3_tuka": {
+    "locator": "printed 178 (Tajikamuktavali 40 to 41), 179",
+    "by_remainder_vamana_ratios": {
+      "2": null,
+      "10": null,
+      "3": null,
+      "9": null,
+      "4": null,
+      "8": null,
+      "0": null,
+      "6": null
+    },
+    "by_remainder_samarasimha_ratios": {
+      "2": null,
+      "10": null
+    },
+    "other_remainders": null,
+    "extent": null,
+    "preference": null,
+    "editor_note": null
+  },
+  "T7_orbs": {
+    "locator": "printed 251 (Daivajnalankrti 8.9; Tajikasara 88)",
+    "degrees": {
+      "Sun": null,
+      "Moon": null,
+      "Mars": null,
+      "Mercury": null,
+      "Jupiter": null,
+      "Venus": null,
+      "Saturn": null
+    },
+    "excluded": null
+  },
+  "T8_orb_rules": {
+    "O1": {
+      "locator": "printed 167 (Samjnatantra 2.14)",
+      "rule": null
+    },
+    "O2": {
+      "locator": "printed 271, 275",
+      "rule": null
+    },
+    "O3": {
+      "locator": "printed 165 to 167, 261",
+      "rule": null,
+      "status": null
+    },
+    "equality": {
+      "locator": "printed 181 (Tajikayogasudhanidhi 5.16)",
+      "rule": null
+    }
+  },
+  "T9_itthashala": {
+    "locator": "printed 257 to 263",
+    "swiftness": null,
+    "ongoing": null,
+    "perfected": null,
+    "perfected_limit_degrees": null,
+    "future_vamana": null,
+    "future_samarasimha": null,
+    "different_signs": null,
+    "ahead_or_behind": null,
+    "retrograde_swifter_behind": null,
+    "retrograde_slower_ahead": null
+  },
+  "T10_examples": {
+    "E1": {
+      "locator": "printed 263 (Tajikayogasudhanidhi 6.10)",
+      "planets": {
+        "Mars": null,
+        "Sun": null
+      },
+      "stated": null,
+      "variant": null
+    },
+    "E2": {
+      "locator": "printed 265 (Jirnatajika)",
+      "planets": {
+        "Moon": null,
+        "Saturn": null
+      },
+      "stated": null
+    },
+    "E3": {
+      "locator": "printed 267",
+      "planets": {
+        "Venus": null,
+        "Jupiter": null
+      },
+      "stated": null
+    },
+    "E4": {
+      "locator": "printed 267 (Tajikayogasudhanidhi 6.11)",
+      "planets": {
+        "Venus": null,
+        "Mars": null
+      },
+      "stated": null
+    },
+    "E5": {
+      "locator": "printed 275 (Tajikayogasudhanidhi 6.13)",
+      "planets": {
+        "Jupiter": null,
+        "Mercury": null
+      },
+      "stated": null,
+      "variant": null
+    }
+  },
+  "T11_strength": {
+    "itthashala": {
+      "locator": "printed 271",
+      "rule": null
+    },
+    "worked": {
+      "locator": "printed 271",
+      "slower": null,
+      "swifter": null,
+      "distance": null,
+      "orb": null,
+      "points": null
+    },
+    "isarapha": {
+      "locator": "printed 275",
+      "rule": null
+    },
+    "days_remaining": {
+      "locator": "printed 273",
+      "rule": null,
+      "status": null
+    }
+  },
+  "T12_isarapha": {
+    "locator": "printed 273 to 275 (Tajikabhusana 4.10)",
+    "rule": null,
+    "under_one_degree": null,
+    "twelve_degrees": null
+  },
+  "instructions": "Fill every null from W1 at the locator given, before reading reports/tajika_aspect_v1/witness/ or engine/varshaphal/tajika_aspect.py. Use exact integers or n/d rationals; a rule may be given as a formula in f (the remaining degrees) or d. Leave a cell null if W1 does not settle it, and say why in notes.",
+  "notes": null
+}

@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | INDEX ONLY - navigation aid, not evidence. See "What this file is" below. |
-| Version | 10.20.0 |
+| Version | 10.21.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-09 (`ADR-0154` owner-ratified with workflow 1.7.0, effective upon merge; draft PR.) |
+| Last updated | 2026-12-10 (P3 `TAJIKA_ASPECT_V1` authorized, `ADR-0155`; transcription stage; `ADR-0154` closed.) |
 | Review cadence | Regenerate at the start of a session if stale; not load-bearing if it isn't. |
 
 # AI handoff: current state index
@@ -69,6 +69,17 @@ python scripts/check_adr_numbering.py             # highest issued ADR number
 - `CLAUDE.md` and `.claude/rules/*.md` - operating rules for an AI collaborator in this repository.
 
 ## Task handoff log (Claude -> ChatGPT, most recent first)
+
+### 2026-12-10 - P3 `TAJIKA_ASPECT_V1` authorized (`ADR-0155`); transcription stage; `ADR-0154` closed (records only)
+
+- **Owner decision:** D7 = N3 with Samarasimha's sextile ratios; D8 = O1 with O2; the D8 chain deferred to P4; P3 only
+  (`ADR-0155` s1, s2). No merge, later package, real data or prediction.
+- **`ADR-0154` closure:** PR #83 merged at `fbdf6c4` (tree `6c4cd9b`); post-merge CI `48303776963`, 4/4.
+- **Transcription:** Claude's first transcription sealed outside Git (SHA-256 in `ADR-0155` s4); the CEO's check at the
+  checkpoint is the second (`DP-045` s12.2). Worksheet `docs/TAJIKA_ASPECT_V1_TRANSCRIPTION_WORKSHEET.md`, blank form
+  `docs/TAJIKA_ASPECT_V1_TRANSCRIPTION_FORM.json`.
+- **Next:** the design freeze before code, then the build, certification and one consolidated CEO checkpoint.
+- **Records:** state 8.21.0, this handoff 10.21.0, ENGINE_STATUS 3.7.5.
 
 ### 2026-12-09 - `ADR-0154` owner-ratified with `specs/CLAUDE_WORKFLOW.md` 1.7.0, effective upon merge (records only)
 

@@ -18390,6 +18390,81 @@ The four-job CI at the exact candidate is read live in the checkpoint.
   verification". This settles the disclosure above. No other text of the patch changes, and the version stays 1.7.0.
 - **Not authorized:** a merge, P3, D7 or D8.
 
+### Merge closure (PR #83)
+
+- **Owner instruction.** Given to Claude directly on 2026-12-09, not as a PR comment. ASCII transcription:
+
+> Owner authorizes normal exact-head merge of #83 at ba58b901, per CEO PASS comment 7551223557. Verify post-merge tree, SHA
+> and 4/4 CI. Close ADR-0154. No P3 work.
+
+- **Merge.** PR #83 merged normally on 2026-12-09 at `ba58b901564577914198e52cdd15c84fe1ca0f43`, the approved head.
+  - Merge commit `fbdf6c4c4200cc9c30201c550208f325b7a9d661`, parents `ac0b989` (first) and `ba58b90`.
+  - Tree `6c4cd9b5b9640acb38c724a46074c79f0d6f1139`, equal to the approved head's tree.
+- **Post-merge CI.** Run `48303776963` on `main` at `fbdf6c4` (push): oracle, governance, and no-oracle 3.11 and 3.12, all four
+  success.
+- **Closure.** Claude's closure report: PR #83 comment `7579478183`. CEO PASS: PR #83 comment `7551223557`.
+- **Effect.** `ADR-0154` and `specs/CLAUDE_WORKFLOW.md` 1.7.0 are in force on `main` from `fbdf6c4`. `ADR-0154` is closed.
+- **Recorded in:** the first commit of `ADR-0155`'s branch, as its instruction asks ("Reconcile ADR-0154 closure").
+
+## ADR-0155 - VARSHAPHAL P3 (TAJIKA_ASPECT_V1) authorized; D7 N3 with Samarasimha's sextile ratios and D8 O1 with O2 ratified; the D8 chain deferred to P4 (owner decision)
+
+- **Date:** 2026-12-10
+- **Status:** **ACCEPTED** (owner decision) for s1 and s2. Every later section is Claude's record for the CEO's checkpoint, not a
+  ratification.
+
+### 1. Owner instruction
+
+Given to Claude directly on 2026-12-10, not as a PR comment. ASCII transcription; the section sign is written "s":
+
+> Owner ratifies D7=N3 with Samarasimha sextile ratios and D8=O1+O2 under DP-045. Defer D8 chain to P4. Authorize P3 only.
+> Resolve sign-place/angular geometry and s13 freeze items before code; execute s12 certification with independent
+> transcription, validator and controls. Reconcile ADR-0154 closure. One consolidated CEO checkpoint. No merge, later
+> packages, real data or prediction.
+
+### 2. The decisions, as ratified
+
+| # | Decision | As ratified | `DP-045` |
+|---|---|---|---|
+| D7 | Numeric aspect method | **N3**, Tuka's method (Tajikamuktavali 40 to 41, W1 printed 178 to 179), with **Samarasimha's ratios for the two sextiles**: a remainder of 2 signs gives `40 - 4f/3`, and 10 signs gives `10 - f/3`. The other remainders keep Tuka's rules, so the squares stay at `30 - f` (W1 printed 178, n. 20) | s7.4 |
+| D8 (orbs) | Orbs | **O1 with O2**: an aspect is full within the aspecting planet's own orb, before or behind, and middling beyond it (O1); itthasala and isarapha are measured within the swifter planet's orb (O2). Orbs: Sun 15, Moon 12, Mars 8, Mercury 7, Jupiter 9, Venus 7, Saturn 9 degrees (W1 printed 251) | s7.5 |
+| D8 (chain) | The year-lord chain | **Deferred to P4** (`VARSHESH_V1`). Nothing in P3 chooses a year lord | s8 |
+
+- **Authorized:** P3, `TAJIKA_ASPECT_V1`, only (`DP-045` s13). The instruction requires, in this order:
+  - the sign-place and angular geometry and `DP-045` s13's P3 freeze items resolved before code;
+  - `DP-045` s12's certification, with an independent transcription, an independent validator and negative controls;
+  - one consolidated CEO checkpoint.
+- **Not authorized:** a merge; P4 to P6 or any other package; real or book data (synthetic only, `DP-045` s12.3); interpretation or
+  prediction. `DP-045` stays `PROPOSED`. Only D7 and D8 (orbs) are taken from it, as above.
+
+### 3. ADR-0154 closure
+
+Recorded in `ADR-0154`'s "Merge closure (PR #83)" subsection, added in the same commit as this entry: merge `fbdf6c4`, tree `6c4cd9b`,
+post-merge CI `48303776963`, 4/4.
+
+### 4. The transcription stage, and the second transcription
+
+- **Witness:** W1 only (`DP-045` s2.1). It was rechecked on 2026-12-10: SHA-256
+  `d2c4eff162a9db71273e872e2e9dc7868095727d50679ea78b89e7f9367f4215`; printed page = PDF page - 15. Read at printed 159 to 181 and
+  249 to 277.
+- **Claude's first transcription:** the keys of `docs/TAJIKA_ASPECT_V1_TRANSCRIPTION_WORKSHEET.md` s3.
+  - It was made before this entry was committed, and is held outside Git until the design freeze.
+  - `transcription_claude.json`: SHA-256 `5e97ded61fc489c203fdcef0614202ad9c4aa919941d21800973e1f45cf5d696`, 7685 bytes, LF line
+    endings.
+  - The freeze commit publishes it byte-identical under `reports/tajika_aspect_v1/witness/`.
+- **The second transcription is the CEO's own check at the checkpoint** (`DP-045` s12.2, the second route).
+  - The CEO fills the blank form `docs/TAJIKA_ASPECT_V1_TRANSCRIPTION_FORM.json` (153 cells, 122 to fill) from W1.
+  - `reconcile.py` (committed at the freeze) compares the filled form with Claude's transcription.
+  - The worksheet's s4 gives the protocol. A disagreement is settled by the CEO's reading of W1 at the locator, never by changing a
+    frozen value to pass a gate.
+- **Delegation screen (`ADR-0145`).** The transcription, design, implementation and certification are core work, so Claude's. No Codex
+  interface is available in this session, and no task is assigned to Codex.
+- **Independence, disclosed:**
+  - The checkpoint comes after the code. The engine and witness files are in the PR, so the check is blind only if the CEO fills the form
+    before reading them (worksheet s4 item 2); the CEO states which.
+  - Until the CEO's form is reconciled, the transcription's agreement across two transcribers is **pending**. The certifier reports it as
+    pending, never as passed (s5).
+  - Both transcribers read the same edition. A shared misreading of W1's English is not guarded.
+
 ---
 
 ## ADR template (copy, do not edit above the line)
