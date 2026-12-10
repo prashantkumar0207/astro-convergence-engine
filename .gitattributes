@@ -11,6 +11,12 @@ swetest binary
 reports/tajika_dignity_v1/witness/* -text
 reports/tajika_dignity_v1/reconcile.py -text
 
+# ADR-0155 s5: P3's witness file, its freeze derivation and output, and its comparison script are pinned by SHA-256.
+reports/tajika_aspect_v1/witness/* -text
+reports/tajika_aspect_v1/reconcile.py -text
+reports/tajika_aspect_v1/derive_freeze.py -text
+reports/tajika_aspect_v1/freeze.json -text
+
 # ADR-0153 A (AS-01): the six rule-registry snapshots, the two attestation files and the claim publication are loaded
 # only if their raw bytes hash to a pin in the code (ADR-0120 AC5, ADR-0146 Y1). Never line-ending mangled, so a checkout
 # under any core.autocrlf setting still hashes to the pins. Their blobs and pins are unchanged.

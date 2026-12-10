@@ -113,25 +113,28 @@ def test_no_dynamic_route_names_these_classes_or_modules():
 def test_the_engine_getattr_dispatch_targets_only_the_repository():
     """The engine's dynamic dispatch in production code cannot reach the five.
 
-    Two sites, each pinned exactly; any other site fails. The second (ADR-0151 s11) reads a dataclass's own fields to serialize
-    the Tajika component payload: its attribute name comes only from `dataclasses.fields`, which never names a method, and its
-    module imports nothing from `engine.knowledge`, so it cannot hold one of the five (IMPORTERS pins who can).
+    Three sites, each pinned exactly; any other site fails. The second (ADR-0151 s11) and the third (ADR-0155 s5) each read a
+    dataclass's own fields to serialize a Tajika component payload: the attribute name comes only from `dataclasses.fields`,
+    which never names a method, and neither module imports anything from `engine.knowledge`, so neither can hold one of the
+    five (IMPORTERS pins who can).
     """
 
     sites = [(relative, ast.unparse(node)) for relative, tree in _outside().items() if relative.startswith("engine/")
              for node in ast.walk(tree)
              if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == "getattr"]
     assert sorted(sites) == [("engine/knowledge/registry.py", "getattr(KnowledgeRepository, name)"),
+                             ("engine/varshaphal/tajika_aspect.py", "getattr(value, field.name)"),
                              ("engine/varshaphal/tajika_dignity.py", "getattr(value, field.name)")]
-    tree = _outside()["engine/varshaphal/tajika_dignity.py"]
-    comprehension = next(node for node in ast.walk(tree) if isinstance(node, ast.DictComp)
-                         and "getattr(value, field.name)" in ast.unparse(node))
-    assert [ast.unparse(generator.iter) for generator in comprehension.generators] == ["fields(value)"]
-    assert any(isinstance(node, ast.ImportFrom) and node.module == "dataclasses" and "fields" in [a.name for a in node.names]
-               for node in tree.body)
-    imported = {node.module for node in ast.walk(tree) if isinstance(node, ast.ImportFrom)} | \
-               {alias.name for node in ast.walk(tree) if isinstance(node, ast.Import) for alias in node.names}
-    assert not any(name.startswith("engine.knowledge") for name in imported)
+    for module in ("engine/varshaphal/tajika_dignity.py", "engine/varshaphal/tajika_aspect.py"):
+        tree = _outside()[module]
+        comprehension = next(node for node in ast.walk(tree) if isinstance(node, ast.DictComp)
+                             and "getattr(value, field.name)" in ast.unparse(node))
+        assert [ast.unparse(generator.iter) for generator in comprehension.generators] == ["fields(value)"]
+        assert any(isinstance(node, ast.ImportFrom) and node.module == "dataclasses" and "fields" in [a.name for a in node.names]
+                   for node in tree.body)
+        imported = {node.module for node in ast.walk(tree) if isinstance(node, ast.ImportFrom)} | \
+                   {alias.name for node in ast.walk(tree) if isinstance(node, ast.Import) for alias in node.names}
+        assert not any(name.startswith("engine.knowledge") for name in imported)
 
 
 # ------------------------------------------------------------------ receivers, method by method

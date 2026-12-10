@@ -99,7 +99,7 @@ CERTIFIER_SOURCES = (
     "scripts/certify_rise_set.py", "scripts/certify_sign_convention.py",
     "scripts/certify_solar_return.py",
     "scripts/certify_support_paths.py", "scripts/certify_transits.py",
-    "scripts/certify_tajika_dignity.py",
+    "scripts/certify_tajika_aspect.py", "scripts/certify_tajika_dignity.py",
     "scripts/certify_trikalam.py", "scripts/certify_varsha_record.py", "scripts/certify_vimshottari.py",
 )
 VALIDATOR_SOURCES = (
@@ -113,7 +113,7 @@ VALIDATOR_SOURCES = (
     "validate_panchanga_holdout.py", "validate_parashari_drishti_holdout.py",
     "validate_parashari_house_lord_holdout.py", "validate_parashari_yoga_holdout.py",
     "validate_rise_set_holdout.py", "validate_solar_return_holdout.py", "validate_transits_holdout.py",
-    "validate_tajika_dignity_holdout.py",
+    "validate_tajika_aspect_holdout.py", "validate_tajika_dignity_holdout.py",
     "validate_trikalam_holdout.py", "validate_varsha_record_holdout.py", "validate_vimshottari_holdout.py",
 )
 FIXTURE_SOURCES = ("brihat_fixtures.py", "solar_return_references.py")

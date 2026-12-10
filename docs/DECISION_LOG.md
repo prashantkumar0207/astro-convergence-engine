@@ -18390,6 +18390,813 @@ The four-job CI at the exact candidate is read live in the checkpoint.
   verification". This settles the disclosure above. No other text of the patch changes, and the version stays 1.7.0.
 - **Not authorized:** a merge, P3, D7 or D8.
 
+### Merge closure (PR #83)
+
+- **Owner instruction.** Given to Claude directly on 2026-12-09, not as a PR comment. ASCII transcription:
+
+> Owner authorizes normal exact-head merge of #83 at ba58b901, per CEO PASS comment 7551223557. Verify post-merge tree, SHA
+> and 4/4 CI. Close ADR-0154. No P3 work.
+
+- **Merge.** PR #83 merged normally on 2026-12-09 at `ba58b901564577914198e52cdd15c84fe1ca0f43`, the approved head.
+  - Merge commit `fbdf6c4c4200cc9c30201c550208f325b7a9d661`, parents `ac0b989` (first) and `ba58b90`.
+  - Tree `6c4cd9b5b9640acb38c724a46074c79f0d6f1139`, equal to the approved head's tree.
+- **Post-merge CI.** Run `48303776963` on `main` at `fbdf6c4` (push): oracle, governance, and no-oracle 3.11 and 3.12, all four
+  success.
+- **Closure.** Claude's closure report: PR #83 comment `7579478183`. CEO PASS: PR #83 comment `7551223557`.
+- **Effect.** `ADR-0154` and `specs/CLAUDE_WORKFLOW.md` 1.7.0 are in force on `main` from `fbdf6c4`. `ADR-0154` is closed.
+- **Recorded in:** the first commit of `ADR-0155`'s branch, as its instruction asks ("Reconcile ADR-0154 closure").
+
+## ADR-0155 - VARSHAPHAL P3 (TAJIKA_ASPECT_V1) authorized; D7 N3 with Samarasimha's sextile ratios and D8 O1 with O2 ratified; the D8 chain deferred to P4 (owner decision)
+
+- **Date:** 2026-12-10
+- **Status:** **ACCEPTED** (owner decision) for s1 and s2. Every later section is Claude's record for the CEO's checkpoint, not a
+  ratification.
+
+### 1. Owner instruction
+
+Given to Claude directly on 2026-12-10, not as a PR comment. ASCII transcription; the section sign is written "s":
+
+> Owner ratifies D7=N3 with Samarasimha sextile ratios and D8=O1+O2 under DP-045. Defer D8 chain to P4. Authorize P3 only.
+> Resolve sign-place/angular geometry and s13 freeze items before code; execute s12 certification with independent
+> transcription, validator and controls. Reconcile ADR-0154 closure. One consolidated CEO checkpoint. No merge, later
+> packages, real data or prediction.
+
+### 2. The decisions, as ratified
+
+| # | Decision | As ratified | `DP-045` |
+|---|---|---|---|
+| D7 | Numeric aspect method | **N3**, Tuka's method (Tajikamuktavali 40 to 41, W1 printed 178 to 179), with **Samarasimha's ratios for the two sextiles**: a remainder of 2 signs gives `40 - 4f/3`, and 10 signs gives `10 - f/3`. The other remainders keep Tuka's rules, so the squares stay at `30 - f` (W1 printed 178, n. 20) | s7.4 |
+| D8 (orbs) | Orbs | **O1 with O2**: an aspect is full within the aspecting planet's own orb, before or behind, and middling beyond it (O1); itthasala and isarapha are measured within the swifter planet's orb (O2). Orbs: Sun 15, Moon 12, Mars 8, Mercury 7, Jupiter 9, Venus 7, Saturn 9 degrees (W1 printed 251) | s7.5 |
+| D8 (chain) | The year-lord chain | **Deferred to P4** (`VARSHESH_V1`). Nothing in P3 chooses a year lord | s8 |
+
+- **Authorized:** P3, `TAJIKA_ASPECT_V1`, only (`DP-045` s13). The instruction requires, in this order:
+  - the sign-place and angular geometry and `DP-045` s13's P3 freeze items resolved before code;
+  - `DP-045` s12's certification, with an independent transcription, an independent validator and negative controls;
+  - one consolidated CEO checkpoint.
+- **Not authorized:** a merge; P4 to P6 or any other package; real or book data (synthetic only, `DP-045` s12.3); interpretation or
+  prediction. `DP-045` stays `PROPOSED`. Only D7 and D8 (orbs) are taken from it, as above.
+
+### 3. ADR-0154 closure
+
+Recorded in `ADR-0154`'s "Merge closure (PR #83)" subsection, added in the same commit as this entry: merge `fbdf6c4`, tree `6c4cd9b`,
+post-merge CI `48303776963`, 4/4.
+
+### 4. The transcription stage, and the second transcription
+
+- **Witness:** W1 only (`DP-045` s2.1). It was rechecked on 2026-12-10: SHA-256
+  `d2c4eff162a9db71273e872e2e9dc7868095727d50679ea78b89e7f9367f4215`; printed page = PDF page - 15. Read at printed 159 to 181 and
+  249 to 277.
+- **Claude's first transcription:** the keys of `docs/TAJIKA_ASPECT_V1_TRANSCRIPTION_WORKSHEET.md` s3.
+  - It was made before this entry was committed, and is held outside Git until the design freeze.
+  - `transcription_claude.json`: SHA-256 `5e97ded61fc489c203fdcef0614202ad9c4aa919941d21800973e1f45cf5d696`, 7685 bytes, LF line
+    endings.
+  - The freeze commit publishes it byte-identical under `reports/tajika_aspect_v1/witness/`.
+- **The second transcription is the CEO's own check at the checkpoint** (`DP-045` s12.2, the second route).
+  - The CEO fills the blank form `docs/TAJIKA_ASPECT_V1_TRANSCRIPTION_FORM.json` (153 cells, 122 to fill) from W1.
+  - `reconcile.py` (committed at the freeze) compares the filled form with Claude's transcription.
+  - The worksheet's s4 gives the protocol. A disagreement is settled by the CEO's reading of W1 at the locator, never by changing a
+    frozen value to pass a gate.
+- **Delegation screen (`ADR-0145`).** The transcription, design, implementation and certification are core work, so Claude's. No Codex
+  interface is available in this session, and no task is assigned to Codex.
+- **Independence, disclosed:**
+  - The checkpoint comes after the code. The engine and witness files are in the PR, so the check is blind only if the CEO fills the form
+    before reading them (worksheet s4 item 2); the CEO states which.
+  - Until the CEO's form is reconciled, the transcription's agreement across two transcribers is **pending**. The certifier reports it as
+    pending, never as passed (s5).
+  - Both transcribers read the same edition. A shared misreading of W1's English is not guarded.
+
+### 5. Design freeze, before code (2026-12-10)
+
+Frozen in this commit, before any P3 code exists. The witness file `reports/tajika_aspect_v1/witness/transcription_claude.json` is published
+here byte-identical to the file sealed in s4. `reports/tajika_aspect_v1/derive_freeze.py` derives `freeze.json` from it, and the certifier
+checks both hashes. The holdout seed is the full SHA of this commit (s5.9).
+
+**Frozen files (SHA-256):**
+
+| File | SHA-256 |
+|---|---|
+| `reports/tajika_aspect_v1/witness/transcription_claude.json` | `5e97ded61fc489c203fdcef0614202ad9c4aa919941d21800973e1f45cf5d696` (equal to s4's) |
+| `reports/tajika_aspect_v1/derive_freeze.py` | `3bc12870a8a4f235b722b4bd9a6f97a9cd1a5fdd68a1c8aaeec69034f3702f22` |
+| `reports/tajika_aspect_v1/freeze.json` | `715f4dd74bca916b511520650d9bb7015d26b6aeaddddfad34bac982cffcc55e` |
+| `reports/tajika_aspect_v1/reconcile.py` | `704509cd7f2d23eda8459c4f1d3ef4911efe255304ece1f832b62be5f09bb27e` |
+| `reports/tajika_aspect_v1/acceleration_scan.py` | `bf4e8b857e1e367a5c9e7721d67df6826a1e8bb9ee774d3ae5eb1143d2f81d4d` |
+| `reports/tajika_aspect_v1/acceleration_scan.json` | `b7de0375f9cca3ab23656ca0c2252f2e7e275609bfd396c27b3b5ccf3603001c` |
+
+`derive_freeze.py` checks, before it writes:
+- that the table-built N3 rules equal T6's verse rules at every half degree of `f`;
+- that the points at `f = 0` equal Samarasimha's place values wherever Tuka keeps them (every remainder but the squares).
+
+#### 5.1 Geometry, resolved (`DP-045` s13, P3 item 1)
+
+**Longitudes.** Sidereal (Lahiri), as the base record stores them. Each is read as the exact `Fraction` of the stored float and taken
+mod 360. The sign is `s(L) = floor(L / 30)`, and each sign owns `[30s, 30s + 30)`. The degree within the sign is `w(L) = L - 30 s(L)`.
+
+**Place.** For an aspecting planet `A` and an aspected planet `B`, `place(A, B) = ((s(B) - s(A)) mod 12) + 1`, counted inclusively (W1
+printed 161 n. 2). Aspect places are 1, 3, 4, 5, 7, 9, 10 and 11; places 2, 6, 8 and 12 have none.
+
+| Place | 1 | 3 | 4 | 5 | 7 | 9 | 10 | 11 |
+|---|---|---|---|---|---|---|---|---|
+| Kind (W1 printed 161 to 163) | same sign, full | secret friendship | secret enmity | open friendship | open enmity | open friendship | secret enmity | secret friendship |
+| Samarasimha's value (printed 161 to 165) | 60 | 40 | 15 | 45 | 60 | 45 | 15 | 10 |
+
+**The numeric value (D7, N3 with Samarasimha's sextile ratios).** `d = (L(B) - L(A)) mod 360` (aspected minus aspecting), `r = floor(d / 30)`,
+`f = d - 30r`, so `0 <= f < 30`. The value is `points - multiplier * f / divisor`:
+
+| `r` | 0 | 2 | 3 | 4 | 6 | 8 | 9 | 10 | 1, 5, 7, 11 |
+|---|---|---|---|---|---|---|---|---|---|
+| Rule | `60 - 2f` | `40 - 4f/3` | `30 - f` | `45 - 3f/2` | `60 - 2f` | `45 - 3f/2` | `30 - f` | `10 - f/3` | 0 (no aspect value) |
+
+These are W1 printed 175's table rows with Samarasimha's two rows in place of the sextiles, as D7 ratifies, and printed 179's verse.
+
+**Remainder or place: resolved by the printed rule.** The value follows the remainder `r` of the longitude difference, as printed 178 to 179
+and the table at printed 174 to 175 state it ("the aspecting subtracted from the aspected equals ten or two signs ..."). The place is
+reported beside it, never merged:
+- `r = place - 1` when `w(B) >= w(A)`, and `r = place - 2` (mod 12) when `w(B) < w(A)`. The output states which (`same` or `differs`).
+- Every branch of the rule is at its maximum at `f = 0` and reaches 0 as `f` approaches 30. That is how this freeze reads printed 179's
+  "the aspects begin at the beginning of the sign and end at its end": within each 30-degree remainder band, with no change to the
+  printed rule.
+- **Not selected:**
+  - gating the value by the sign-count place, which would give 0 at an aspect place whenever `w(B) < w(A)`;
+  - measuring `f` from the aspected planet's sign.
+
+  Each changes the printed rule. This is the main interpretive choice of the freeze, and it is put to the CEO at the checkpoint.
+
+**The configuration geometry.** For a pair, the swifter `S` and the slower `T` come from s5.3. `k = (s(T) - s(S)) mod 12` and
+`x = w(T) - w(S)`, with `-30 < x < 30`.
+- When `k + 1` is an aspect place (`k` in {0, 2, 3, 4, 6, 8, 9, 10}), the planets are in aspect by place, and `x` is exactly the angular
+  deviation of `delta = (L(T) - L(S)) mod 360` from the aspect angle `30k`: `delta = 30k + x`.
+  - `x > 0`: the swifter is behind the slower ("fewer degrees", W1 printed 257).
+  - `x < 0`: the swifter is ahead.
+
+  W1's own measure is the same: the worked distance is `16 - 2 = 14` within the signs (printed 271).
+- When `k` is in {1, 5, 7, 11}, the pair is not in aspect by place. `y = 30 + x = delta - 30(k - 1)` is the distance short of the next
+  place's aspect angle (Vamana's case, printed 261).
+
+**Configuration labels (for a pair with a result):**
+
+| Condition | Label |
+|---|---|
+| By place, `x > 0`, and the swifter retrograde | `NONE` (reason: retrograde swifter behind, W1 printed 263) |
+| By place, `0 <= x <= 1/120` (half an arcminute; equality included) | `ITTHASALA_PERFECTED` |
+| By place, `1/120 < x <= orb(S)` | `ITTHASALA_ONGOING` |
+| By place, `x > orb(S)` | `ITTHASALA_FUTURE` (Samarasimha's future, printed 263 n. 10) |
+| By place, `-1 < x < 0` | `ITTHASALA_PASSING` (passed by less than a degree: still itthasala, printed 275) |
+| By place, `-orb(S) <= x <= -1` | `ISARAPHA` |
+| By place, `x < -orb(S)` | `NONE` |
+| Not by place, `0 < y <= orb(S)`, and the swifter direct | `ITTHASALA_CROSS_SIGN` (Vamana's impending, which Samarasimha counts as ongoing, printed 261; reported separately, never merged with `ONGOING`) |
+| Not by place, `0 < y <= orb(S)`, and the swifter retrograde | `NONE` (reason: retrograde swifter behind) |
+| Otherwise | `NONE` |
+
+- **The output value** is `LABEL;S` (the swifter named), or `NO_RESULT`.
+- **Variety flag.** Every `ITTHASALA_*` label carries `;slower_retrograde` when the slower planet is retrograde (W1 printed 263's
+  "variety of itthasala").
+- **At `x = 0` with a retrograde swifter,** the label is `ITTHASALA_PERFECTED`: the swifter is not behind.
+- **The twenty-point strength** (W1 printed 271, 275), exact, at the recorded birth:
+  - `PERFECTED` and `ONGOING`: `20 (orb(S) - x) / orb(S)`;
+  - `ISARAPHA`: `20 |x| / orb(S)`;
+  - every other label: none, because no source formula applies (`PASSING`, `FUTURE`, `CROSS_SIGN`).
+
+**O1, for an ordered pair `A` to `B`.** In aspect by place:
+- `FULL` when `|w(B) - w(A)| <= orb(A)`, the aspecting planet's own orb, before or behind (W1 printed 167, Samjnatantra 2.14);
+- `MIDDLING` otherwise.
+
+Not in aspect by place: `NONE`. O3's twelve degrees and any aspect outside the places are not produced.
+
+#### 5.2 Orb membership at equality (`DP-045` s13, P3 item 2)
+
+- **Inclusive:** a distance equal to the orb is within it (W1 printed 181, Tajikayogasudhanidhi 5.16: "equal to or less than"). This
+  covers `ONGOING`'s upper end, `ISARAPHA`'s lower end, `CROSS_SIGN` and O1.
+- **`PERFECTED`** includes 0 and `1/120` ("or equal"; "half a minute", printed 261).
+- **`ISARAPHA`** includes exactly one degree ("by one degree", printed 273 to 275). `PASSING` is the open interval `(-1, 0)`.
+
+#### 5.3 Swiftness and `NO_RESULT` (`DP-045` s13, P3 item 3)
+
+- **Swiftness** is the absolute true daily motion `|v|`, from the base record's stored speed (W1 printed 257). The swifter has the larger
+  `|v|`. A planet is retrograde when `v < 0`.
+- **`NO_RESULT`** when any of these holds, strictly (each applicable reason is recorded, in this order):
+  - `equal_speeds`: `| |v(A)| - |v(B)| | < RELATIVE_SPEED`;
+  - `station:<planet>`: `|v| < STATION_SPEED` for either planet.
+
+  Applying or separating is never guessed.
+- **`RELATIVE_SPEED = STATION_SPEED = 1/60` degree a day** (one arcminute a day). They are ACE conventions, not source values, set by
+  this freeze before any case was computed.
+
+#### 5.4 Decision surfaces (`DP-045` s13, P3 item 4)
+
+| Output | Surfaces |
+|---|---|
+| `place.<A>.<B>` | Either planet's sign cusps |
+| `remainder.<A>.<B>` and the value | `d` at every multiple of 30 (the value is continuous and decreasing within a band, and jumps at its edges) |
+| `o1.<A>.<B>` | Sign cusps; `|w(B) - w(A)| = orb(A)` |
+| `configuration.<P>.<Q>` | Sign cusps; `x` at 0, `1/120`, `orb(S)`, -1 and `-orb(S)`; `y = orb(S)`; `|v(P)| = |v(Q)|`; `| |v(P)| - |v(Q)| | = RELATIVE_SPEED`; `|v| = STATION_SPEED` and `v = 0` for each planet |
+
+#### 5.5 The component record and stability
+
+**Issuance.** `issue_component(store, entities, base)` reads the base through P1's checked loader, as P2 does (`ADR-0151` s10.6). It
+refuses:
+- an unknown, malformed, tampered, hand-built or relabelled base;
+- a superseded base;
+- any store that is not a `VarshaphalStore`;
+- an `AnnualBase` object in place of an identity.
+
+The component holds:
+- its identity (SHA-256 of the canonical typed content of every other field) and the base's identity;
+- the capability `TAJIKA_ASPECT_V1`, version `P3`, the profile and the choices (D7, D8 orbs, the geometry, the thresholds);
+- the states, the aspect values, the configurations at the recorded birth, and the at-recorded values.
+
+The base never names it, so issuance leaves the base's identity and bytes unchanged. A reissue is byte-identical. It is not persisted, and
+P1's store is unchanged.
+
+**Outputs: 147 per base.**
+- 42 ordered pairs, each with `place.<A>.<B>`, `remainder.<A>.<B>` and `o1.<A>.<B>`.
+- 21 unordered pairs, each with `configuration.<P>.<Q>` (`P` before `Q` in P1's planet order).
+
+**Enclosures** (P2's corrected form, `ADR-0151` s12.1, with no direction of motion assumed). `Delta = max(t* - r0, r1 - t*)`, exact.
+- Longitude: `L +- R`, with `R = B * Delta + ETA` (P1's `RATE_BOUNDS` and `ETA`).
+- Speed: `v +- V`, with `V = A * Delta + 2J + ETA` (s5.7's `ACCELERATION_BOUNDS` `A` and `SPEED_DEPARTURE_BOUNDS` `J`).
+
+**Possible values** are every value the output takes over the box of all planets' longitude and speed enclosures. That set is a sound
+superset, computed exactly over the surfaces of s5.4 with their closedness. The **attained** value is the value over the box with
+`Delta = 0` (the `ETA` box), when that box holds only one.
+
+**States:**
+- `place.<A>.<B>` follows P1's rule over the base's joint cells. Possible values come from the base's possible signs; attained values
+  from the cells. `STABLE`, `UNSTABLE` or `UNKNOWN`.
+- Every other output: one possible value gives `STABLE`; otherwise `UNKNOWN`, with the possible and attained values. There is no
+  `UNSTABLE`: no instant but `t*` is evaluated.
+- **`UNKNOWN` for every output of a planet** when:
+  - the base's `sign.<p>` is `UNKNOWN` with no possible value;
+  - `|v| > B`;
+  - or `t*` lies outside `[r0, r1]`.
+
+**Aspect values.** For each ordered pair:
+- the N3 value at the recorded longitudes, exactly, with `r`, `f`, the place and `same` or `differs`;
+- the infimum and supremum over the enclosure of `d` (radius `R(A) + R(B)`), each marked attained or a limit, with state `ENCLOSED`, or
+  `UNKNOWN` (with no bounds) on a planet failure;
+- `ENCLOSED` with `2R >= 360` covers the whole circle.
+
+**Configurations.** At the recorded birth, for each unordered pair: the value, the swifter, `x` or `y`, and the strength.
+
+#### 5.6 Module, API and isolation
+
+**One new module,** `engine/varshaphal/tajika_aspect.py`. The tables are written into it as constants, a third path beside the derivation
+and the validator.
+
+**Public API, exactly:**
+
+| Name | What |
+|---|---|
+| `TajikaAspectError` | Every refusal |
+| `place(aspecting, aspected)` | The inclusive place from two longitudes |
+| `aspect_value(aspecting, aspected)` -> `AspectPoint` | `d`, `r`, `f`, the N3 value, the place, its kind and Samarasimha's place value, and `same` or `differs` |
+| `value_interval(low, high)` -> `ValueInterval` | Over `d` in `[low, high]` (`low <= high < low + 360`): the remainders met, and the value's infimum and supremum, each attained or a limit |
+| `o1_class(planet, aspecting, aspected)` | `FULL`, `MIDDLING` or `NONE`, with `planet`'s orb |
+| `configuration(planet_a, longitude_a, speed_a, planet_b, longitude_b, speed_b)` -> `Configuration` | s5.1 and s5.3 at one point |
+| `issue_component(store, entities, base)` -> `TajikaAspectComponent` | s5.5 |
+| `component_payload(component)` | Its canonical bytes |
+
+`AspectPoint`, `ValueInterval`, `Configuration`, `AspectValue`, `AspectState` and `TajikaAspectComponent` are frozen dataclasses.
+
+**Refused:**
+- a planet outside the seven;
+- a longitude or speed that is a bool, not a real number, NaN or infinite;
+- an interval with `low > high` or a width of 360 or more;
+- a pair of one planet with itself.
+
+**Isolation (A5):**
+- The module imports only the standard library and `engine.varshaphal.record`. That is inside `ADR-0150` s3.1's rule.
+- It imports nothing from `engine.parashari` (`PARASHARI_DRISHTI_V1` is `engine.parashari.drishti`), `engine.astrology`, KP,
+  interpretation, convergence or `engine.varshaphal.tajika_dignity`. P3 depends on P1 only (`DP-045` s13).
+- No other engine module imports it.
+- P1's and P2's files stay byte-identical.
+
+#### 5.7 Constants: inherited, and new
+
+- **Inherited from P1** (`ADR-0150` s3.4, s3.6), read from `engine.varshaphal.record`: `ETA = 1e-6` degree, and `RATE_BOUNDS`.
+- **New: `ACCELERATION_BOUNDS` (`A`, degrees a day per day) and `SPEED_DEPARTURE_BOUNDS` (`J`, degrees a day), for the speed
+  enclosure.**
+  - **Why two constants.** The stored speed is Swiss Ephemeris's reported sidereal speed (FLG_SWIEPH | FLG_SPEED | FLG_SIDEREAL,
+    Lahiri). Measured before this freeze, it is not smooth:
+    - it carries a ripple of a few hours' period, from the apparent place (present in both ephemerides, absent with TRUEPOS, NOABERR
+      and NONUT);
+    - it has isolated spikes narrower than 0.0025 day. For example, Mercury at JD 2434871.46 reads 2.238 against about 2.185 either
+      side.
+
+    So no acceleration bound on the reported speed alone can hold.
+  - **The model.** `v(t) = c(t) + n(t)`, where `c` is the positional rate and `n` the reported speed's departure from it. Then
+    `|v(t) - v(t*)| <= A |t - t*| + 2J`.
+  - **How the values were found.** `reports/tajika_aspect_v1/acceleration_scan.py`, committed here, steps every 0.005 day over P1's
+    domain plus five days either side.
+    - `A` is twice the largest positional second difference.
+    - `J` is twice the largest departure of the reported speed from the central-difference positional rate.
+
+    Each is rounded up to two significant figures. The scan's output, `acceleration_scan.json`, is committed here.
+  - **Disclosure.** Like P1's rate bounds, these are verified over a dense scan, not proved: a spike between samples is not seen. The
+    base holds one speed per planet, so no run-time check of them is possible. A6(b) checks every scanned speed against its enclosure on
+    the holdout.
+
+  | Planet | Largest positional second difference | `A` frozen | Largest speed departure | `J` frozen |
+  |---|---|---|---|---|
+  | Sun | 0.03181 | 0.064 | 4.96357e-05 | 0.0001 |
+  | Moon | 3.89597 | 7.8 | 0.00491464 | 0.0099 |
+  | Mars | 0.0522959 | 0.11 | 0.000129099 | 0.00026 |
+  | Mercury | 1.39856 | 2.8 | 0.0554574 | 0.12 |
+  | Jupiter | 0.776727 | 1.6 | 0.00312348 | 0.0063 |
+  | Venus | 0.158194 | 0.32 | 0.000652349 | 0.0014 |
+  | Saturn | 0.517333 | 1.1 | 0.000294212 | 0.00059 |
+
+  The positional second differences at a 0.005-day step are inflated by position noise of about 1e-7 degree. For example, the
+  Sun's 0.032 exceeds its physical 0.0007 degree a day per day. So `A` is larger than physics needs, and that errs only toward
+  `UNKNOWN`.
+
+- **New conventions:** `STATION_SPEED` and `RELATIVE_SPEED` (s5.3).
+- **Source values:** `PERFECTED_LIMIT = 1/120` degree and `ISARAPHA_LIMIT = 1` degree (s5.2). The orbs are D8's.
+- **Not tuned:** no value above was chosen against a case.
+
+#### 5.8 Acceptance criteria
+
+| # | Gate | Passes when |
+|---|---|---|
+| A0 | Witness and transcription | (a) The witness file's SHA-256 equals s4's. `derive_freeze.py` reproduces `freeze.json` byte-identically. The engine's constants equal `freeze.json`'s tables cell by cell. (b) `reconcile.py` reports 0 disagreements for the witness against itself (consistency, not independence). Its 85 compared cells (values, positions, kinds and rules; descriptions are listed for review, not compared) include cells in 10 of the 12 sections. For a copy with one planted disagreement in each of those 10 sections, it reports exactly those 10. A rule written in another but equal form agrees. (c) The second transcription: when the CEO's filled form is committed, `reconcile.py` against it reports 0 disagreements. Until then the artifact records `second_transcription: "pending_ceo_check"`, and A0 does not claim it |
+| A1 | Numeric method | The engine's `aspect_value` equals the validator's independent N3, exactly. The grid: `d = j/64` for `j` in 0 to 23039; `30k` and its two neighbouring floats for each `k` in 0 to 11; and the largest float below 360. The validator builds its rule from the transcription's table rows (`points - multiplier * f / divisor`), not the engine's constants |
+| A2 | Known answers | (a) Every printed 175 row and Samarasimha's two, at `f` = 0 to 29 and `30 - 2^-40`, equal the table's arithmetic. (b) Printed 177's example (Moon 5, Mars 165): N3 = 0, and the validator's N2 = 20, W1's stated value. (c) `DP-045` s7.4's examples: 92/3 and 69/2. (d) E1 (Sun 4s2, Mars 7s16; Sun swifter): `ITTHASALA_ONGOING;Sun`, strength 4/3 (1;20), place 4. E1's variant (Sun 4s16): `ITTHASALA_PERFECTED;Sun`, strength 20. (e) E2 (Moon 1s2;18, Saturn 7s2;19): `ITTHASALA_ONGOING;Moon` at `x = 1/60`. W1 calls it perfected; the frozen `1/120` limit (Tajikayogasudhanidhi 6.7) does not. This is disclosed and not tuned. (f) E3 (Venus 10s29;30, Jupiter 11s4): `ITTHASALA_CROSS_SIGN;Venus`, `y = 9/2`. (g) E4 (Venus 3s5, Mars 11s17): `ITTHASALA_FUTURE;Venus`. (h) E5 (Mercury 2s17, Jupiter 8s16): `ISARAPHA;Mercury`, strength 20/7. Its variant (Mercury 2s28): `NONE;Mercury`. The examples' speeds are synthetic and stated in `freeze.json`; W1 gives none |
+| A3 | Orb membership | For every planet as swifter: `x = orb` is `ONGOING` and the next float above is `FUTURE`; `x = -orb` is `ISARAPHA` and the next below is `NONE`; `y = orb` is `CROSS_SIGN` and the next above is `NONE`. O1: `|w(B) - w(A)| = orb(A)` is `FULL`, and the next above is `MIDDLING`. Also `x` at `1/120`, -1 and 0, each with its neighbouring floats |
+| A4 | Retrograde and station | A retrograde swifter behind gives `NONE`, by place and across signs. A retrograde slower ahead gives the variety flag. Equal speeds, and relative speed 0, give `NO_RESULT` (`equal_speeds`). `|v| = STATION_SPEED` gives a result, and the next float below gives `NO_RESULT` (`station:<p>`). `| |v(A)| - |v(B)| | = RELATIVE_SPEED` gives a result, and just below gives `NO_RESULT`. Two planets at equal longitude give `PERFECTED` |
+| A5 | Isolation | The import rule of s5.6, by AST. No engine module imports `tajika_aspect`. P1's and P2's files equal `fbdf6c4` by blob. NC1 (Parashari drishti in place of the places) is rejected |
+| A6 | Component and stability | (a) On the 24 holdout births (s5.9): each component names its base; the base's identity and bytes are unchanged; a reissue is byte-identical; the payload has exactly s5.5's fields. (b) Against the validator's dense scan over `[r0, r1]` (the Moon at most 0.05 degree a sample): `STABLE` means the scan's one value; `UNSTABLE` (places) means the scan's set exactly; `UNKNOWN` means attained is a subset of the scan, which is a subset of possible. Every scanned longitude and speed lies within its enclosure, and every scanned N3 value within its value enclosure. (c) Where the validator's quantities are more than 0.01 degree from every longitude surface of an output, and more than 1e-4 degree a day from every speed surface, the at-recorded value equals the validator's. (d) At least 2400 of the 3528 outputs (24 x 147) are `STABLE`. (e) Constructed: c1, an `hour` birth searched from the seed whose Moon crosses a configuration surface, gives `UNKNOWN` with two or more possible values, equal to or containing the scan's; c2, a lowered Moon rate bound gives every Moon output `UNKNOWN`; c3, function-level boxes, exact: a box across `|v(A)| = |v(B)|` admits both swifters; t* at either end of an asymmetric window, direct and retrograde, the enclosure contains the true endpoints, and the one-sided formula of `ADR-0151` s12's B1 does not. (f) Refusals, each with its own message: hand-built, relabelled, tampered, superseded, malformed identity, wrong store, `AnnualBase` object |
+| A7 | Negative controls | Every control of s5.10 is rejected by the gate named there |
+| A8 | Non-invasiveness and mutation | The pinned files equal `fbdf6c4` by raw bytes: `SOLAR_RETURN_V1`, the kernel, the CONVERGENCE files, P1, P2, and P2's own pin set. At least 40 named mutants (s5.10), all killed, any equivalent proved. pytest with no skip. Every prior certifier and validator passes, and every other artifact differs only in volatile fields and the anti-fitting module count. CI 4/4 |
+
+**Expected consequence, declared now.** A new module, certifier and validator raise the anti-fitting module count in every artifact. C4's
+reachability counts change by the new public functions. The certification lists go from 28 and 26 to 29 and 27.
+
+#### 5.9 Holdout and cases
+
+- **Seed:** the full SHA of the commit that introduces this section.
+- **Holdout:** 24 synthetic births drawn from `SHA-256(seed:tajika-aspect:i)` by `ADR-0150` s4's rules, as P2 draws them
+  (`validate_tajika_dignity_holdout.births`).
+  - Precision cycles through `second`, `minute` and `hour`, and certainty through `documented`, `reported` and `uncertain`.
+  - Expected values come only from the independent validator, after this freeze. The holdout is used once.
+- **Order:** the module, its tests and the validator are committed before the holdout is drawn, as in P2.
+- **Development:** hand-made synthetic longitudes and speeds only. No real or book chart. W1's examples are bare positions, not charts.
+
+#### 5.10 Negative controls and the mutation plan, named before code
+
+**Negative controls (A7):**
+
+| NC | Substitution | Rejected by |
+|---|---|---|
+| NC1 | Parashari drishti in place of the places (7th full; Mars 4th and 8th, Jupiter 5th and 9th, Saturn 3rd and 10th) | A2, A5 |
+| NC2 | N1 (printed 173) in place of N3 | A1, A2 |
+| NC3 | N2 (printed 175 to 177) in place of N3 | A1, A2 |
+| NC4 | N3 with Vamana's sextile ratios (`15 - f/2`) | A1, A2 |
+| NC5 | O4: half the sum of the two orbs | A3 |
+| NC6 | O3: twelve degrees for every pair | A3 |
+| NC7 | O1 with the aspected planet's orb | A3 |
+| NC8 | O2 with the slower planet's orb | A2, A3 |
+| NC9 | The value gated by the sign-count place (the reading s5.1 does not select) | A1 |
+| NC10 | Stability judged at the enclosure's ends only | A6(e) |
+| NC11 | The one-sided enclosure of `ADR-0151` s12's B1 | A6(e) |
+| NC12 | Speeds taken as constant over the interval (no speed enclosure) | A6(e) |
+| NC13 | A hand-built base | A6(f) |
+| NC14 | An import of `engine.parashari.drishti` planted in the module | A5 |
+| NC15 | A tampered witness file | A0 |
+
+**Mutation plan (A8), M1 to M44:**
+
+| Range | Mutants |
+|---|---|
+| M1 to M10 (N3) | each of the ten rule constants or slopes changed (r = 0, 2, 3, 4, 6, 8, 9, 10; a nonzero value at r = 1; `f / 30` in place of `f` for r = 3) |
+| M11 to M14 (geometry) | the remainder rounded, not floored; `d` reversed (aspecting minus aspected); the bands right-closed; the place counted from 0 |
+| M15 to M17 (places) | the 3rd and 11th values swapped; the squares at 30; place 2 treated as an aspect place |
+| M18 to M21 (orbs) | Mars's orb 7; the slower's orb in a configuration; the aspected's orb in O1; orb membership exclusive at equality |
+| M22 to M27 (labels) | the perfected limit 1/60; perfected excluding 0; `PASSING` dropped (to `ISARAPHA`); `ISARAPHA` at exactly 1 degree excluded; `ISARAPHA` beyond the orb allowed; `FUTURE` merged into `ONGOING` |
+| M28 to M31 (retrograde) | the retrograde-swifter rule dropped; the variety flag dropped; `CROSS_SIGN` allowed for a retrograde swifter; `CROSS_SIGN` dropped |
+| M32 to M35 (speeds) | swiftness by signed speed; `NO_RESULT` at equality (`<=`); the station test dropped; the relative-speed test dropped |
+| M36 to M37 (strength) | the slower's orb in the strength; the isarapha strength as `20 (orb - |x|) / orb` |
+| M38 to M42 (stability) | ends-only possible sets; the one-sided enclosure; `ETA` dropped; no speed enclosure; the speed departure `2J` dropped |
+| M43 to M44 (record) | the superseded check dropped; places from per-planet possible sets only (no cells, so never `UNSTABLE`) |
+
+#### 5.11 Non-claims
+
+- **Not a reading.** The component makes no interpretation, prediction, timing or confidence statement. Yadava's days remaining (printed
+  273) and twelve-degree rule (printed 275) are not produced, and nor are good or evil results.
+- **No year lord, no "greater aspect" choice.** That is P4 (D8's chain).
+- **V1 configurations are itthasala and isarapha only** (`DP-045` s7.6). No aspect is produced outside the places, and none by O3.
+- **The thresholds of s5.3 are ACE conventions.** The geometry of s5.1 is this freeze's reading of the printed rules, disclosed in s5.1.
+- **The speed bounds `A` and `J` are verified over a dense scan,** not proved analytically.
+- **The second transcription is pending** until the CEO's check (s4).
+
+#### 5.12 Delegation screen (`ADR-0145`)
+
+Core design, implementation and certification, so Claude's. No Codex interface is available in this session, and no task is assigned.
+
+### 6. Implementation record (A0 to A8): for the CEO's consolidated checkpoint (2026-12-10)
+
+Executed under s1 and s5. **This record is the builder's evidence. It is not a P3 certification PASS: that verdict is the CEO's, and
+the owner ratifies.** The certifier's artifact carries `"result": "PASS"` because every gate's checks passed in the run. That field
+records an executed run, not a certification decision.
+
+#### 6.1 What was built
+
+| File | What |
+|---|---|
+| `engine/varshaphal/tajika_aspect.py` | The module of s5.6: the tables as constants, `place`, `aspect_value`, `value_interval`, `o1_class`, `configuration`, `issue_component`, `component_payload` |
+| `engine/tests/test_tajika_aspect.py` | 47 tests, no skip: the frozen tables and answers, remainder against place, orb equality, the limits, retrograde and station, refusals, the component record, enclosure symmetry, isolation |
+| `validate_tajika_aspect_holdout.py` | The independent validator of s5.8 and s5.9. It imports nothing from `engine` for its references |
+| `scripts/certify_tajika_aspect.py` | A0 to A8 and NC1 to NC15. Every check takes the module under certification by name, so the controls and the mutants run the same checks against substituted copies |
+| `reports/tajika_aspect_v1/mutations.py`, `mutations.json` | The 44 named mutants of s5.10 and their results |
+| Registrations | CI (the validator, the base certifier step, the network guard), the certification-support lists (29/27), the capability declaration, `NON_DECLARING_SUPPORT`, scope coverage, ENGINE_STATUS 3.8.0, README, the count tests, the Stage C `getattr` inventory, C4 |
+
+P1's and P2's files, and every other pinned file, are unchanged (A8). The component record is not persisted, so P1's store and
+schema are unchanged.
+
+#### 6.2 Order of work and the holdout
+
+1. The design, the seed and the controls were frozen at `030e8e7` before any P3 code (s5).
+2. The module was written and checked only against exposed material: `freeze.json`'s tables and examples, function-level cases,
+   and synthetic births drawn under a separate development label (`tajika-aspect-development`), never the holdout's.
+3. The module, its tests and the validator were committed at `483ae0f` **before the holdout was drawn**.
+4. The holdout comparison was then run once: every A1 to A4 case and all 24 births passed, with 3409 of 3528 outputs `STABLE`,
+   12 `UNSTABLE` and 107 `UNKNOWN` (floor 2400).
+5. **One defect was found after the holdout was drawn, and fixed at `01403c1`.** It was found by reading s5.5 against the code
+   while building control c2, not from any holdout result:
+   - s5.5 makes every output of a planet `UNKNOWN` when its enclosure cannot be formed (`|v| > B`, `t*` outside `[r0, r1]`, or
+     no possible sign). The place outputs followed the base's states only. So a speed over its bound left them `STABLE`, and an
+     at-recorded place was still claimed.
+   - Now the place is `UNKNOWN`, with the failure's reason and no value claimed.
+   - The unit test had encoded the defect: it excluded the places. It now covers all 42 Moon outputs, and it fails on the
+     previous module.
+   - None of the 24 holdout births has a planet failure, so the holdout's outcome does not bear on the change. The validator's
+     rerun on `01403c1` gives the same counts, 3409, 12 and 107.
+
+   **The engine has not changed since `01403c1`.** The certifier, the negative controls and the mutation runner re-execute the
+   same comparison on the same seed; nothing was tuned against it.
+
+#### 6.3 Results (certifier run; artifact `certification/TAJIKA_ASPECT_V1_certification.json`)
+
+| Gate | Result |
+|---|---|
+| A0 witness and transcription | Six frozen hashes equal; `derive_freeze.py --check` reproduces `freeze.json` exactly; the engine's constants equal `freeze.json` cell by cell; `reconcile.py`'s self-check compares 85 cells with 0 disagreements; one planted change in each of the ten compared sections is reported exactly; two equal forms agree. Second transcription: `pending_ceo_check` (s6.7) |
+| A1 numeric method | `d = j/64`, `j` = 0 to 23039 (23040 points), 37 band edges, 288 ordered pairs, 276 value intervals: every value equal to the validator's N3, exactly (`Fraction`) |
+| A2 known answers | 248 rows; the `DP-045` s7.4 values (sextile 92/3, trine 69/2) and printed 177's example; the seven examples E1 to E5 with their variants |
+| A3 orb membership | 58 configuration cases and 28 O1 cases; the component's O1 (c3e) |
+| A4 retrograde and station | 15 cases |
+| A5 isolation | Imports only `engine.varshaphal` and `engine.varshaphal.record`; no engine module reaches it; the public API is the 14 names of s5.6; the dataclasses are frozen |
+| A6 component and stability | (a) identity, reissue, payload and row counts. (b) 24 holdout births, 3528 outputs: 3409 `STABLE` (floor 2400), 12 `UNSTABLE`, 107 `UNKNOWN`, all equal to the validator's scan with every scanned longitude and speed inside the enclosures, and every place state equal to P1's rule. (e) c1, an hour birth crossing three Moon configurations; c2, the Moon's speed over its bound, all 42 Moon outputs `UNKNOWN`; c3, eight forged bases (s6.6 item 4). (f) seven refusals |
+| A7 negative controls | 15 of 15 rejected (table below) |
+| A8 non-invasiveness and mutation | 81 files pinned at `fbdf6c4`, unchanged; 44 mutants, 44 killed, none equivalent (s6.4) |
+
+| Control | Rejected by (failing checks) |
+|---|---|
+| NC1 Parashari drishti in place of the places | A2 2, A5 1 (and A1 720 in A5's own run of it) |
+| NC2 N1 (printed 173) in place of N3 | A1 412, A2 123 |
+| NC3 N2 (printed 175 to 177) in place of N3 | A1 444, A2 154 |
+| NC4 N3 with Vamana's sextile ratios | A1 134, A2 63 |
+| NC5 O4: half the sum of the two orbs | A3 40 |
+| NC6 O3: twelve degrees for every pair | A3 53 |
+| NC7 O1 with the aspected planet's orb | A3 2 |
+| NC8 O2 with the slower planet's orb | A2 3, A3 40 |
+| NC9 the value gated by the sign-count place | A1 96 |
+| NC10 stability judged at the enclosure's ends only | A6(e) 3 |
+| NC11 the one-sided enclosure of `ADR-0151` s12's B1 | A6(e) 44 |
+| NC12 speeds taken as constant over the interval | A6(e) 61 |
+| NC13 a hand-built base accepted | A6(f) 1 |
+| NC14 an import of `engine.parashari.drishti` planted in the module | A5 1 |
+| NC15 a tampered witness file | A0 1 |
+
+The holdout validator alone (`python validate_tajika_aspect_holdout.py`, the CI step) gives the same 24 births and counts, ALL
+PASSED.
+
+#### 6.4 Mutation audit (s5.10)
+
+The runner (`reports/tajika_aspect_v1/mutations.py`) applies each of the 44 named substitutions of s5.10 to a copy of the module,
+then runs the certifier's checks (A0 to A6(f)) and `engine/tests/test_tajika_aspect.py` against it. A mutant is killed when either
+fails. The results (`mutations.json`) record the module's and the runner's SHA-256 and the certifier's, which equal the committed
+files'.
+
+**44 of 44 killed, none equivalent.** Four were killed by the checks only (the unit tests pass on them): M10, M20, M39 and M44.
+None was killed by the unit tests only.
+
+| Mutant | Substitution | Failing checks | Unit tests |
+|---|---|---|---|
+| M1 | r = 0: points 60 -> 61 | A0, A1, A2, A6b, A6e | fail |
+| M2 | r = 2: slope 4/3 -> 1 | A0, A1, A2, A6b, A6e | fail |
+| M3 | r = 3: points 30 -> 31 | A0, A1, A2, A6b | fail |
+| M4 | r = 4: slope 3/2 -> 3 | A0, A1, A2, A6b, A6e | fail |
+| M5 | r = 6: points 60 -> 45 | A0, A1, A2, A6b, A6e | fail |
+| M6 | r = 8: slope 3/2 -> 1 | A0, A1, A2, A6b | fail |
+| M7 | r = 9: slope 1 -> 1/2 | A0, A1, A2, A6b, A6e | fail |
+| M8 | r = 10: points 10 -> 15 | A0, A1, A2, A6b, A6e | fail |
+| M9 | a nonzero value at r = 1 | A1, A6b, A6e | fail |
+| M10 | f / 30 in place of f for r = 3 | A1, A2, A6b | pass |
+| M11 | the remainder rounded, not floored | A1, A2, A6b, A6e | fail |
+| M12 | d reversed (aspecting minus aspected) | A1, A2, A6b, A6e | fail |
+| M13 | the bands right-closed | A1, A2, A6b | fail |
+| M14 | the place counted from 0 | A1, A2, A6b, A6e | fail |
+| M15 | the 3rd and 11th values swapped | A0, A1, A2 | fail |
+| M16 | the squares at 30 | A0, A1 | fail |
+| M17 | place 2 treated as an aspect place | A0, A1, A2, A3, A4, A6b, A6e | fail |
+| M18 | Mars's orb 7 | A0, A3, A4, A6b | fail |
+| M19 | the slower's orb in a configuration | A2, A3, A4, A6b, A6e | fail |
+| M20 | the aspected's orb in O1 | A3, A6b, A6e | pass |
+| M21 | orb membership exclusive at equality | A3, A4 | fail |
+| M22 | the perfected limit 1/60 | A0, A2, A3 | fail |
+| M23 | perfected excluding 0 | A2, A3, A4 | fail |
+| M24 | PASSING dropped (to ISARAPHA) | A3, A6b, A6e | fail |
+| M25 | ISARAPHA at exactly one degree excluded | A2, A3 | fail |
+| M26 | ISARAPHA beyond the orb allowed | A2, A3, A6b, A6e | fail |
+| M27 | FUTURE merged into ONGOING | A2, A3, A6b, A6e | fail |
+| M28 | the retrograde-swifter rule dropped | A4, A6b | fail |
+| M29 | the variety flag dropped | A4, A6b, A6e | fail |
+| M30 | CROSS_SIGN allowed for a retrograde swifter | A4 | fail |
+| M31 | CROSS_SIGN dropped | A2, A3, A6b, A6e | fail |
+| M32 | swiftness by signed speed | A4, A6b | fail |
+| M33 | NO_RESULT at equality (<=) | A4 | fail |
+| M34 | the station test dropped | A4, A6b | fail |
+| M35 | the relative-speed test dropped | A4, A6b | fail |
+| M36 | the slower's orb in the strength | A2, A3, A4, A6b, A6e | fail |
+| M37 | the isarapha strength as 20 (orb - \|x\|) / orb | A2, A3, A4, A6b, A6e | fail |
+| M38 | ends-only possible sets | A6b, A6e | fail |
+| M39 | the one-sided enclosure | A6e | pass |
+| M40 | ETA dropped | A6e | fail |
+| M41 | no speed enclosure | A6b, A6e | fail |
+| M42 | the speed departure 2J dropped | A6e | fail |
+| M43 | the superseded check dropped | A6f | fail |
+| M44 | places from per-planet possible sets only (no cells, so never UNSTABLE) | A6b | pass |
+
+#### 6.5 Regression, drift and CI
+
+| Run | Where | Result |
+|---|---|---|
+| Full `pytest` | Windows, the tree of `7f08cf5` before commit | 3467 passed, 0 failed, 0 skipped (22 min) |
+| `engine/tests/test_tajika_aspect.py` | Windows | 47 passed |
+| `validate_tajika_aspect_holdout.py` | Windows | ALL PASSED: 24 births, 280 samples, 3409 / 12 / 107 |
+| All 29 certifiers, natively | Linux (Ubuntu 24.04, a clean clone at `7f08cf5`; 10 base, 18 oracle and `certify_tajika_aspect` on the base environment) | 29 of 29 PASS; tier-0 `pytest` 5 passed |
+| `check_adr_numbering`, `check_retired_identifiers`, `check_identifier_families`, `check_artifact_drift`, `check_capability_state`, `check_scope_coverage` (29 artifacts), `check_reachability` | Windows, on this record's tree | all pass |
+| CI (`.github/workflows/ci.yml`) | draft PR #84 | read live; given in the checkpoint |
+
+**The Linux evidence (`e9d6e89`).** Every regenerated artifact differs from the committed one only in volatile fields (date, run
+metadata, interpreter) and in the anti-fitting scan's module count, 253 to 256. The scan now also covers the module, the certifier
+and the validator, each with 0 findings. `check_artifact_drift` passes on the committed evidence. `TAJIKA_ASPECT_V1`'s Linux
+artifact differs from the builder's Windows run in the interpreter version only.
+
+**No pinned file changed (A8).** P1's and P2's modules, tests, validators, certifiers and evidence are byte-identical to `fbdf6c4`.
+
+#### 6.6 Self-audit: where the implementation reads the frozen text, stated
+
+Each item is a reading of s5, made in the open. None narrows a gate.
+
+1. **The at-recorded value of a configuration may be withheld within its speed spread.**
+   - s5.5 defines the attained value as the `ETA` box's one value. That box still spreads each speed by `2J + ETA` (Mercury
+     about 0.24 degree a day).
+   - So A6(c) accepts a withheld (`None`) configuration only where the validator's speed margin is within the two planets'
+     `2J + ETA`.
+   - Every other output must equal the validator's wherever A6(c)'s margins hold.
+   - This reading was written into the validator before the holdout was drawn.
+2. **A planet failure is a claim of nothing.** `UNKNOWN` with no possible and no attained value, and a failure's reason, is
+   accepted as no claim in A6(b). Otherwise, for every `UNKNOWN`, the attained values must lie
+   within the scanned ones, and the scanned within the possible set.
+3. **A6(b) also checks every place state against P1's rule, restated.** The rule is applied to the base's joint cells and
+   possible signs, and the state must equal it exactly, not only soundly. Without this check, M44 (places from the possible
+   sets only, never `UNSTABLE`) stays sound and survives.
+4. **A6(e) c3 is eight forged bases, not one.** Each is a coherent forgery over the first holdout base's return. P1's loader
+   checks integrity and lineage, not recomputation (P1's disclosed non-claim).
+
+   | Case | What it is |
+   |---|---|
+   | c3a | A box across `|v(Mercury)| = |v(Venus)|` |
+   | c3b | Four windows with `t*` at either end, direct and retrograde |
+   | c3c | `ETA` alone across a band edge |
+   | c3d | The Moon's box across five configuration labels |
+   | c3e | O1 by the aspecting planet's orb, used by A3 |
+
+   For each probed planet, the validator evaluates every non-place output at:
+   - a 33-point longitude grid (ends and centre included);
+   - crossed with a 17-point speed grid, plus every speed surface inside the box.
+
+   Each value must be possible.
+5. **The one-sided formula of `ADR-0151` s12's B1 fails only for retrograde motion.** For direct motion it contains the true
+   endpoint, because the absolute bound then covers the motion's own side.
+   - c3b records both: it requires the one-sided interval to miss the true endpoint in the two retrograde windows and to hold it
+     in the two direct ones.
+   - The symmetric enclosure must give the endpoint's values in all four.
+   - s5.8's "the one-sided formula of B1 does not" holds for the retrograde windows.
+6. **NC1 is the union of the drishti places**, 3, 4, 5, 7, 8, 9 and 10:
+   - the 7th is full for all;
+   - Mars adds the 4th and 8th, Jupiter the 5th and 9th, Saturn the 3rd and 10th.
+
+   Each is given the value 60, with `DRISHTI_OFFSETS` imported. A1 also rejects it.
+7. **NC2 to NC4 replace `_n3`** with the validator's own N1, N2 and Vamana-ratio rules.
+8. **Some mutants and controls are the same substitution:**
+
+   | Mutant | Control |
+   |---|---|
+   | M19 | NC8 |
+   | M20 | NC7 |
+   | M38 | NC10 |
+   | M39 | NC11 |
+   | M41 | NC12 |
+
+   **Mutants read as implemented:**
+   - M1 to M8 each change one rule's points or slope, as listed in `mutations.py`.
+   - M13 makes each band `(start, end]`.
+   - M14 counts the place from 0 in both `place` and `aspect_value`.
+   - M21 makes every orb comparison exclusive: `ONGOING`, `ISARAPHA`, `CROSS_SIGN` and O1.
+   - M44 drops the cells.
+9. **A2 also compares each known value's place, kind and Samarasimha value.** They are computed with the validator's own
+   functions, so the drishti substitution is visible to A2.
+10. **The validator's speeds are Swiss Ephemeris's reported sidereal speeds, called directly.** That is the quantity the base
+    stores and s5.7's bounds describe. Its longitudes come from P1's validator (tropical minus ayanamsa).
+11. **A0(b)'s ten sections** are the ones holding compared cells: T1 to T7, T9, T10 and T11. T8 and T12 hold only review cells.
+    - One planted change per section is reported exactly.
+    - Two rules written in other but equal forms agree: T6 r = 2 as `(120 - 4f)/3`, and T4 r = 4 as `45 - 3f/2`.
+12. **A8's pins** are P2's own pin set, unchanged at `fbdf6c4`, plus P2's 16 module, test, validator, certifier and evidence
+    files.
+    - The folder pins are read from P2's certifier, itself pinned, so the two lists cannot drift apart.
+    - They are raw-byte blobs.
+13. **The Stage C `getattr` inventory gains the module's one site**, `getattr(value, field.name)` in `_typed`.
+    - The test asserts, for both Tajika modules, that its names come only from `dataclasses.fields` and that neither module
+      imports `engine.knowledge`.
+    - The module has no `.get` site.
+14. **Scope coverage (S10) reads the certifier statically,** so its gate functions call the module's callables directly
+    (`ta.place`, `ta.aspect_value`, `ta.configuration` and the rest), and A0 references the constants it compares by name.
+    - A5 checks imports and inspects the API; it puts no production callable's output under test. It is therefore declared as an
+      empty exercise, not as exercising `aspect_value`.
+    - A7 and A8 are empty exercises too: A7 runs the other gates' checks on substituted copies, and A8 checks pinned blobs and the
+      committed mutation audit.
+15. **Four mutants are killed by the certifier's checks only:** M10 (`f / 30` in place of `f` for `r = 3`), M20 (the aspected's
+    orb in O1), M39 (the one-sided enclosure) and M44 (places from the possible sets only). The unit tests pass on them, so the
+    certifier, not the unit tests, is what rejects them. No mutant is killed by the unit tests only.
+16. **The mutation audit was rerun on the final certifier.** An earlier run used a certifier revised afterwards (the S10 change of
+    item 14). The committed `mutations.json` records the certifier's SHA-256, which equals the committed certifier's.
+17. **What is not claimed:** the non-claims of s5.11 stand.
+
+#### 6.7 Questions for the CEO's checkpoint
+
+1. **The geometry (s5.1).** The value follows the remainder of `(aspected - aspecting)`, as printed 174 to 179 state the rule. The
+   place is reported beside it as `same` or `differs`. **Not selected:**
+   - gating the value by the sign-count place;
+   - measuring `f` from the aspected planet's sign.
+
+   NC9 (the gated reading) is rejected by A1 with 96 failures, so the two readings differ observably. This is the main
+   interpretive choice of the freeze.
+2. **E2.** W1 states perfected at `x = 1/60`. The frozen `1/120` limit (Tajikayogasudhanidhi 6.7) gives `ITTHASALA_ONGOING`. This
+   is disclosed and not tuned.
+3. **The second transcription (A0(c)).** It is pending the CEO's filled form, `docs/TAJIKA_ASPECT_V1_TRANSCRIPTION_FORM.json`.
+   When it is committed as `reports/tajika_aspect_v1/witness/transcription_ceo.json`, the certifier reconciles it and fails on any
+   disagreement. Until then the artifact records `"pending_ceo_check"`.
+
+#### 6.8 What this record does not do
+
+It does not:
+- claim a P3 certification PASS;
+- merge anything, or start P4 to P6;
+- use real data, make a genuine claim, predict or compute confidence;
+- change the roadmap, delete scratch material or start a Codex task.
+
+ENGINE_STATUS 3.8.0's listing takes effect only on the CEO's checkpoint, the owner's ratification and the merge.
+
+### 7. CEO HOLD disposition: A0(c), B1 and E3 (PR #84 comment `7584551708`)
+
+#### 7.1 Owner instruction (2026-12-10, ASCII transcription)
+
+"Execute CEO HOLD disposition in PR #84 comment 7584551708. Reconcile CEO transcription, resolve B1 and E3, regenerate affected
+evidence, and run required certification/CI. Preserve frozen criteria and protected holdouts. Return one concise delta checkpoint.
+No merge or P4."
+
+#### 7.2 The CEO's HOLD (comment `7584551708`, at `3a9599b`; ASCII summary)
+
+| Item | The CEO's finding | Required |
+|---|---|---|
+| B1 (material) | `_Box.configuration` selects the swifter by the unrestricted absolute-speed extrema, then admits each direction of motion without its own magnitudes. Mercury 5 at +0.08 and Venus 10 at +0.22 with `Delta = 0`: Mercury's box is about [-0.160001, +0.320001] and Venus's [+0.217199, +0.222801]. Retrograde Mercury's largest magnitude, 0.160001, is below Venus's smallest, yet `NONE;Mercury` is admitted. The validator's `UNKNOWN` subset test cannot reject an extra impossible label | Correct the conditional feasibility; assert the exact whole label set with an independent synthetic control; keep s5.5's contract; no broad redesign, no holdout tuning |
+| A0(c) | The CEO's W1 rereading (non-blind; the raw form posted in comment `7584347253` before the sealed first form was fetched), normalized to the form's machine notation | Run the official `reconcile.py`; do not assume a PASS |
+| E2 | Keep the frozen 1/120 limit; disclose the conflict with the one-arcminute printed example | Retained (s6.7) |
+| E3 | Printed 267's diagram gives Venus 29 and Jupiter 4 (329 and 334), so `y = 5`, not `9/2` | Keep the frozen 329.5 as a labelled synthetic representative; add the diagram's exact case to A2 |
+
+D7, D8, the selected method and the existing acceptance criteria are unchanged. No merge, no P4.
+
+#### 7.3 What is preserved
+
+- **The frozen s5 text, the frozen files and their hashes** (`transcription_claude.json`, `derive_freeze.py`, `freeze.json`,
+  `reconcile.py`, the speed scan): unchanged.
+- **The holdout:** its seed and label, and the validator committed before it was drawn, are unchanged.
+- **Gates A0 to A8, NC1 to NC15 and M1 to M44:** unchanged and still run. The additions below only add checks.
+
+#### 7.4 Disposition (frozen before the evidence is regenerated)
+
+1. **A0(c).** The CEO's form is committed byte-identical to the JSON block of comment `7584551708`, as
+   `reports/tajika_aspect_v1/witness/transcription_ceo.json` (SHA-256
+   `65598d10914282adc80771b7e513d818a42691980039df3d135151aeaa3d8028`). The certifier's existing A0(c) runs the frozen
+   `reconcile.py` against Claude's sealed form and fails on any disagreement. It is a non-blind second reading, as the CEO
+   states.
+2. **B1.** In `_Box.configuration`, a pair of directions of motion (the swifter's and the slower's) is possible only if the
+   swifter's largest magnitude in its direction, less the slower's smallest magnitude in its own, is at least `RELATIVE_SPEED`.
+   Both magnitudes are taken clear of a station. This is s5.5's point rule (s5.3: swifter by absolute speed, relative speed at
+   least 1/60, neither stationary) applied jointly. The longitudes and speeds of a box are independent, so the set stays exact.
+   Nothing else changes.
+3. **B1's control.** This is A6(e) c4: two forged bases with `Delta = 0`. c4a is the CEO's case; c4b is its mirror, both
+   speeds negated.
+   - For each, the configuration's whole possible set must equal a set derived by hand.
+   - That set must also equal the validator's values over both planets' frozen boxes.
+   - NC16, the branch as it stood at `3a9599b`, must be rejected by A6(e). Two unit tests assert the same two sets.
+4. **E3.** A2 adds `E3-diagram`: Venus 329, Jupiter 334, with `freeze.json`'s synthetic example speeds. The engine must equal the
+   validator's configuration and the stated answer, `ITTHASALA_CROSS_SIGN;Venus` with `y = 5` and place 2. The frozen E3
+   (Venus 329.5, `y = 9/2`) stays, labelled in the artifact as a synthetic representative of the prose "last degree".
+5. **Evidence.**
+   - Rerun the mutation audit on the new module and certifier.
+   - Regenerate the artifact.
+   - Regenerate every certifier on Linux.
+   - Run the full `pytest`, the governance gates and CI.
+
+#### 7.5 Execution record (for the CEO's delta checkpoint; not a PASS)
+
+| Commit | What |
+|---|---|
+| `da4cf35` | s7.1 to s7.4, and the CEO's form as `witness/transcription_ceo.json` (records) |
+| `decad4d` | The B1 correction, two unit tests, the E3 test, and the certifier's A6(e) c4, NC16 and A2 `E3-diagram` |
+| `2ea7912` | The mutation audit rerun on `decad4d`, and the regenerated `TAJIKA_ASPECT_V1` artifact (Windows) |
+| `fb6eff0` | Linux evidence: every certifier regenerated natively at `2ea7912` |
+
+| Item | Result |
+|---|---|
+| A0(c) | `reconcile.py` (frozen, unchanged) against Claude's sealed form: **85 compared, 0 disagreements**. The 36 review cells are listed side by side and not counted. The certifier records the file and its SHA-256. This is a non-blind second reading, as the CEO states |
+| B1 | Reproduced on `3a9599b`. The CEO's case gave `{ISARAPHA;Venus, ITTHASALA_ONGOING;Mercury, NONE;Mercury, NO_RESULT}`; its mirror gave `ITTHASALA_ONGOING;Mercury;slower_retrograde`, also impossible. Now c4a is exactly `{ISARAPHA;Venus, ITTHASALA_ONGOING;Mercury, NO_RESULT}` and c4b exactly `{ISARAPHA;Venus, NONE;Mercury, NO_RESULT}`, equal to the validator's values over both boxes. NC16 (the branch as at `3a9599b`) is rejected by A6(e) with 2 failures. Both unit tests fail on the previous module |
+| B1 in the holdout | **One holdout output changes:** birth 8, `configuration.Mercury.Jupiter`, loses the impossible `NONE;Mercury` from its possible set. It stays `UNKNOWN`, so the counts are unchanged (3409, 12, 107). The validator, committed before the holdout was drawn, is unchanged; the CEO's point that its subset test cannot reject an extra label stands, and c4 is the exactness check |
+| E3 | A2 `E3-diagram` (Venus 329, Jupiter 334): `ITTHASALA_CROSS_SIGN;Venus`, `y = 5`, place 2, equal to the validator's. The frozen E3 (329.5, `y = 9/2`) is kept and labelled in the artifact as a synthetic representative |
+| E2 | Unchanged: the frozen 1/120 limit gives `ITTHASALA_ONGOING`; W1's example says perfected at 1/60 (disclosed, s6.7) |
+| Mutation audit | 44 of 44 killed on `decad4d`, none equivalent. One change from s6.4: M28 is now also killed by A6(e). Killed by the checks only: M10, M20, M39, M44, as before |
+| Certifier | All gates pass in the builder's run. A7: 16 controls rejected. NC12's A6(e) failures rise from 61 to 63 because it also fails c4 |
+| Regression | Full `pytest` at `decad4d`: 3470 passed, 0 failed, 0 skipped (3467 plus the three new tests). All 29 certifiers PASS natively on Linux at `2ea7912`, with only volatile fields differing; tier-0 `pytest` passed. The seven governance gates pass. CI: read live, on draft PR #84 |
+
+#### 7.6 Self-audit
+
+1. **c4 is exact for its two boxes, not a proof for every box.** The validator's sampled values are witnesses (each is attained).
+   Their equality with the set derived by hand, and with the engine's, is the check.
+   - A scratch fuzz is development evidence only and is not committed. It compared the engine with the validator's point rule over
+     1000 random boxes, sampling each longitude at every surface and each speed at every critical value.
+   - Result: 0 labels missing and 0 extra. The same fuzz found 9 extra labels in 200 boxes on the previous module.
+2. **The correction is s5.3's point rule, taken jointly over the box.** A pair of directions is kept when the swifter's largest
+   magnitude, less the slower's smallest, is at least 1/60. Equality is a result: `NO_RESULT` is strict (`< 1/60`) at a point.
+   Station clearance is part of each direction's magnitudes. `NO_RESULT`'s own test, the longitude side and every other output
+   are unchanged.
+3. **The CEO's form is committed byte-identical**, including its three en dashes and one soft hyphen, as the comment's JSON block.
+   `reconcile.py`, its compared cells and its count are unchanged.
+4. **Nothing frozen changed.** The frozen files keep their hashes, A0 checks them, and the holdout seed and validator are
+   unchanged. NC16, c4 and `E3-diagram` are additions.
+
+#### 7.7 Not done
+
+No merge; no P4 to P6; no real data, prediction or confidence. The verdict is the CEO's, and the owner ratifies.
+
+### 8. CEO PASS and owner ratification; normal merge of PR #84 authorized (PR #84 comments `7597834089` and `7597857673`)
+
+**CEO certification checkpoint (comment `7597834089`, 2026-12-10T19:27:57Z): PASS.**
+- **Scope:** the bounded P3 certification checkpoint of `TAJIKA_ASPECT_V1`. The HOLD of comment `7584551708` is cleared.
+- **Exact candidate:** `32a1b997239b7180674b5823bcab73a0d03ae49d`.
+- **Base:** `main` `fbdf6c4c4200cc9c30201c550208f325b7a9d661`; 12 ahead, 0 behind.
+- **CI:** run `48620080097`, 4/4. Each job's tests, independent validators, certifiers and network-guard steps were verified.
+- **What the CEO checked independently:**
+  - **B1:** the sign-specific, station-clear magnitude intervals are closed. A feasible ordered speed pair exists exactly when
+    `max(swifter magnitude) - min(slower magnitude) >= RELATIVE_SPEED` for each pair of directions. The counterexample and its
+    mirror are corrected, with exact-set assertions and a negative control restoring the old logic.
+  - **E3:** the exact 329/334 diagram case and the 329.5 synthetic disclosure are present; E2 is retained.
+  - **A0(c):** 85 compared, 0 disagreements, non-blind as disclosed.
+  - **A6:** 3409/12/107 of 3528 outputs; the seed and the validator are unchanged.
+  - **Controls:** 16 of 16 negative controls rejected; 44 of 44 mutants killed.
+  - **The one narrowed holdout output:** disclosed, not a selection or tuning exercise.
+  - **The frozen files:** the frozen files, the mutation runner and the holdout validator keep their Git blobs. All 86
+    pre-existing files in the checked engine folders match `main`.
+- **The CEO's stated limits:**
+  - the local full `pytest` (3470, 0 skipped), the Windows mutation execution and the Linux rerun of all 29 certifiers are
+    builder-reported (their artifacts were inspected, not rerun);
+  - the scratch fuzz is not committed evidence;
+  - no claim of global mathematical proof, empirical predictive validity or phase exit.
+- **What the PASS is not:** a ratification or a merge authorization.
+
+**Owner ratification and merge authorization (comment `7597857673`, ASCII transcription):**
+
+> Owner approval received in ACE Master Control, 2026-12-11, in direct response to CEO PASS 7597834089 and the proposed
+> ratification/merge directive: P3 at 32a1b997239b7180674b5823bcab73a0d03ae49d ratified; PR #84 normal merge authorized
+> subject to ratification being recorded, a verified records-only delta, unchanged base
+> fbdf6c4c4200cc9c30201c550208f325b7a9d661, and final exact-head CI 4/4. Claude to integrate schedule-tracking directives
+> 7586975836 and 7587023998 in existing canonical records, verify post-merge ancestry/tree/CI and reconcile state; report
+> one closure checkpoint. No P4, real data, prediction, confidence, roadmap change or branch deletion authorized. No merge
+> performed by CEO.
+
+**P3 `TAJIKA_ASPECT_V1` is owner-ratified at `32a1b99`.** It takes effect on `main` with the merge of PR #84.
+
+**Schedule-tracking directives integrated (comments `7586975836` and `7587023998`, 2026-12-10).**
+- **Where:** in the existing records, with no new file and no new state field (`ADR-0062`'s field set is unchanged).
+- **History:** `reports/AI_HANDOFF_CURRENT.md` gains an append-only "Schedule and forecast log". It holds every dated estimate
+  given, the historical ones marked as recovered and not Git-verified, and P3's closure record.
+- **Current forecast:** `docs/ACE_EXECUTION_STATE.md` carries it, with a pointer to the log, inside `CURRENT_MILESTONE` and
+  `STATUS`.
+- **Not done:** no estimate invented, no working time inferred, no deadline set, no roadmap changed.
+
+**This records-only delta** (ADR-0155 s8, ENGINE_STATUS 3.8.1, state 8.25.0, handoff 10.25.0) changes no other file against
+`32a1b99`.
+
 ---
 
 ## ADR template (copy, do not edit above the line)

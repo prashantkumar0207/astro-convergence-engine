@@ -1,0 +1,347 @@
+{
+  "form": "TAJIKA_ASPECT_V1_TRANSCRIPTION",
+  "form_version": "1.0.0",
+  "transcriber": "ChatGPT CEO - independent W1 rereading, NON-BLIND. Raw source form posted in comment 7584347253 before fetching the sealed first form. Normalized coordinate notation only.",
+  "witness": {
+    "id": "W1",
+    "work": "Balabhadra, Hayanaratna: The Jewel of Annual Astrology, ed. and tr. Martin Gansten, Brill 2020",
+    "licence": "CC BY 4.0",
+    "pdf_sha256": "d2c4eff162a9db71273e872e2e9dc7868095727d50679ea78b89e7f9367f4215",
+    "page_rule": "printed page = PDF page - 15"
+  },
+  "notation": "Values are exact: integers, or rationals written n/d. Degrees of arc unless stated. A place is counted inclusively from the aspecting planet's sign (that sign is place 1). r is the whole signs and f the remaining degrees of (aspected - aspecting) mod 360.",
+  "T1_places": {
+    "locator": "printed 161 (n. 2), 163, 165",
+    "counting": "inclusive from the aspecting sign (place 1)",
+    "samarasimha_value": {
+      "1": 60,
+      "3": 40,
+      "4": 15,
+      "5": 45,
+      "7": 60,
+      "9": 45,
+      "10": 15,
+      "11": 10
+    },
+    "vamana_haribhatta_value": {
+      "1": 60,
+      "3": 15,
+      "4": 30,
+      "5": 45,
+      "7": 60,
+      "9": 45,
+      "10": 30,
+      "11": 15
+    },
+    "no_aspect_places": [
+      2,
+      6,
+      8,
+      12
+    ],
+    "kind": {
+      "1": "same_sign_full",
+      "3": "secret_friendship",
+      "4": "secret_enmity",
+      "5": "open_friendship",
+      "7": "open_enmity",
+      "9": "open_friendship",
+      "10": "secret_enmity",
+      "11": "secret_friendship"
+    },
+    "note": "Samarasimha calls conjunction inimical; Vamana calls it good; Balabhadra conditions good/evil on dignity (165)."
+  },
+  "T2_n1_constants": {
+    "locator": "printed 173 (Samjnatantra 2.11 to 12, tabulated)",
+    "by_remainder": [
+      60,
+      0,
+      40,
+      15,
+      45,
+      0,
+      60,
+      0,
+      45,
+      15,
+      10,
+      0
+    ],
+    "difference_column": [
+      -60,
+      40,
+      -25,
+      30,
+      -45,
+      60,
+      -60,
+      45,
+      -30,
+      -5,
+      -10,
+      60
+    ],
+    "rule": "C[r] + difference[r]*f/30"
+  },
+  "T3_tuka_table": {
+    "locator": "printed 174 (Sanskrit table), 175 (English table)",
+    "columns": [
+      "remainder",
+      "multiplier",
+      "divisor",
+      "points"
+    ],
+    "rule": "points - multiplier*f/divisor",
+    "rows": [
+      [
+        10,
+        1,
+        2,
+        15
+      ],
+      [
+        2,
+        1,
+        2,
+        15
+      ],
+      [
+        3,
+        1,
+        1,
+        30
+      ],
+      [
+        9,
+        1,
+        1,
+        30
+      ],
+      [
+        4,
+        3,
+        2,
+        45
+      ],
+      [
+        8,
+        3,
+        2,
+        45
+      ],
+      [
+        0,
+        2,
+        1,
+        60
+      ],
+      [
+        6,
+        2,
+        1,
+        60
+      ]
+    ],
+    "samarasimha_rows": [
+      [
+        2,
+        4,
+        3,
+        40
+      ],
+      [
+        10,
+        2,
+        6,
+        10
+      ]
+    ],
+    "remainders_without_row": [
+      1,
+      5,
+      7,
+      11
+    ]
+  },
+  "T4_n2_easy_method": {
+    "locator": "printed 175 to 177 (Balabhadra's own method)",
+    "by_remainder": {
+      "0": "2*(30-f)",
+      "1": "f/2",
+      "2": "f/2+15",
+      "3": "f/2+30",
+      "4": "3*(30-f)/2",
+      "5": "2*f",
+      "6": "2*(30-f)",
+      "7": "3*f/2",
+      "8": "(330-d)/2",
+      "9": "(330-d)/2",
+      "10": "(330-d)/2",
+      "11": "2*f"
+    },
+    "note": "Literal printed prose/table p175–177; the table labels the nil-sign branch 12. The editorial note 18 expresses a different converse explanation; no silent correction."
+  },
+  "T5_example_177": {
+    "locator": "printed 177 (n. 19)",
+    "aspected": {
+      "planet": "Mars",
+      "longitude": 165
+    },
+    "aspecting": {
+      "planet": "Moon",
+      "longitude": 5
+    },
+    "places": [
+      6,
+      8
+    ],
+    "stated_value_easy_method": 20
+  },
+  "T6_n3_tuka": {
+    "locator": "printed 178 (Tajikamuktavali 40 to 41), 179",
+    "by_remainder_vamana_ratios": {
+      "0": "60-2*f",
+      "2": "15-f/2",
+      "3": "30-f",
+      "4": "45-3*f/2",
+      "6": "60-2*f",
+      "8": "45-3*f/2",
+      "9": "30-f",
+      "10": "15-f/2"
+    },
+    "by_remainder_samarasimha_ratios": {
+      "2": "40-4*f/3",
+      "10": "10-f/3"
+    },
+    "other_remainders": [
+      1,
+      5,
+      7,
+      11
+    ],
+    "extent": "Aspect bands described from beginning to end of sign; author says the method reconciles place and value. The literal remainder formula and sign-place membership can nevertheless differ for unequal within-sign degrees; distinguish the two in ACE.",
+    "preference": "Balabhadra prefers Tuka",
+    "editor_note": "Sextile adjustments match Samarasimha, no square adjustment. Other scheme differences are retained, not silently harmonized."
+  },
+  "T7_orbs": {
+    "locator": "printed 251 (Daivajnalankrti 8.9; Tajikasara 88)",
+    "degrees": {
+      "Sun": 15,
+      "Moon": 12,
+      "Mars": 8,
+      "Mercury": 7,
+      "Jupiter": 9,
+      "Venus": 7,
+      "Saturn": 9
+    },
+    "excluded": "Rahu: 12 in Prasnav­aishnava (p253); outside ACE's seven-body V1."
+  },
+  "T8_orb_rules": {
+    "O1": {
+      "locator": "printed 167 (Samjnatantra 2.14)",
+      "rule": "Own orb before and behind; full at aspect places within the orb, middling beyond."
+    },
+    "O2": {
+      "locator": "printed 271, 275",
+      "rule": "Swifter's orb in both twenty-point strength formulas."
+    },
+    "O3": {
+      "locator": "printed 165 to 167, 261",
+      "rule": "12 degrees for effective aspects/configurations.",
+      "status": "source variant, not selected"
+    },
+    "equality": {
+      "locator": "printed 181 (Tajikayogasudhanidhi 5.16)",
+      "rule": "Distance equal to or less than orb."
+    }
+  },
+  "T9_itthashala": {
+    "locator": "printed 257 to 263",
+    "swiftness": "true motions",
+    "ongoing": "swifter at fewer within-sign degrees, equal or slightly less, in aspect within orb",
+    "perfected": "swifter one arcsecond or half an arcminute less, or equal",
+    "perfected_limit_degrees": "1/120",
+    "future_vamana": "swifter at end of sign approaching slower in next sign",
+    "future_samarasimha": "swifter behind by more than orb (p263 n10); Vamana's impending is ongoing for Samarasimha",
+    "different_signs": "permitted, not confined to one sign",
+    "ahead_or_behind": "which is ahead in zodiac depends on circumstances",
+    "retrograde_swifter_behind": "no itthashala result",
+    "retrograde_slower_ahead": "variety of itthashala"
+  },
+  "T10_examples": {
+    "E1": {
+      "locator": "printed 263 (Tajikayogasudhanidhi 6.10)",
+      "planets": {
+        "Mars": "7s16",
+        "Sun": "4s2"
+      },
+      "stated": "ongoing",
+      "variant": "Sun at same within-sign degrees as Mars: Leo 16 (136 degrees)"
+    },
+    "E2": {
+      "locator": "printed 265 (Jirnatajika)",
+      "planets": {
+        "Moon": "1s2;18",
+        "Saturn": "7s2;19"
+      },
+      "stated": "perfected"
+    },
+    "E3": {
+      "locator": "printed 267",
+      "planets": {
+        "Venus": "Aquarius, last degree",
+        "Jupiter": "Pisces 4"
+      },
+      "stated": "mutthashila (end of one sign, beginning of the next)",
+      "variant": "Prose reproduced in planets.Venus; printed p267 diagram explicitly Ve 29, Ju 4 (329,334 degrees), not an asserted 29.5. Retain exact diagram separately."
+    },
+    "E4": {
+      "locator": "printed 267 (Tajikayogasudhanidhi 6.11)",
+      "planets": {
+        "Venus": "3s5",
+        "Mars": "11s17"
+      },
+      "stated": "future"
+    },
+    "E5": {
+      "locator": "printed 275 (Tajikayogasudhanidhi 6.13)",
+      "planets": {
+        "Jupiter": "8s16",
+        "Mercury": "2s17"
+      },
+      "stated": "isarapha",
+      "variant": "Mercury Gemini 28 = 88 degrees; source describes 12-degree variant"
+    }
+  },
+  "T11_strength": {
+    "itthashala": {
+      "locator": "printed 271",
+      "rule": "20*(orb_swift-distance)/orb_swift"
+    },
+    "worked": {
+      "locator": "printed 271",
+      "slower": "Mars 7s16",
+      "swifter": "Sun 4s2",
+      "distance": 14,
+      "orb": 15,
+      "points": "4/3"
+    },
+    "isarapha": {
+      "locator": "printed 275",
+      "rule": "20*distance/orb_swift"
+    },
+    "days_remaining": {
+      "locator": "printed 273",
+      "rule": "distance*12; 14*12=168 days",
+      "status": "out of ACE P3 scope (timing)"
+    }
+  },
+  "T12_isarapha": {
+    "locator": "printed 273 to 275 (Tajikabhusana 4.10)",
+    "rule": "swifter passes slower by at least one degree",
+    "under_one_degree": "still itthashala",
+    "twelve_degrees": "Yadava's 12-degree variant"
+  },
+  "instructions": "Fill every null from W1 at the locator given, before reading reports/tajika_aspect_v1/witness/ or engine/varshaphal/tajika_aspect.py. Use exact integers or n/d rationals; a rule may be given as a formula in f (the remaining degrees) or d. Leave a cell null if W1 does not settle it, and say why in notes.",
+  "notes": "Source: owner-held W1 PDF, SHA-256 independently recomputed exactly matching ADR-0155 s4, printed page = PDF page -15. Read pp161–181 and 251–275 text and original diagram p267, checked T3 Sanskrit table p174. Longitudes expressed as absolute zodiac degrees; formulas and table order are from the source; machine-form encoding may differ from Claude's. E2: printed definition limit 1/120 degree versus example 1/60 degree; both retained. E3: printed chart has Ve 29, not an asserted 29.5. This is a non-blind CEO check, not a second blind transcription. No claim of predictive validity. This machine-format version expresses the independently read coordinates in the first form's notation; E3 reproduces the prose in its main field and preserves the original diagram in variant. Official reconciliation is pending."
+}

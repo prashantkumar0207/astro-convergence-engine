@@ -66,6 +66,8 @@ python validate_varsha_record_holdout.py           # independent VARSHAPHAL annu
 python scripts/certify_varsha_record.py            # regenerate VARSHA_RECORD_V1 certification
 python validate_tajika_dignity_holdout.py          # independent Tajika dignity and pancavargi holdout
 python scripts/certify_tajika_dignity.py           # regenerate TAJIKA_DIGNITY_V1 certification
+python validate_tajika_aspect_holdout.py           # independent Tajika aspect, itthasala and isarapha holdout
+python scripts/certify_tajika_aspect.py            # regenerate TAJIKA_ASPECT_V1 certification
 python scripts/certify_evidence_foundations.py     # regenerate EVIDENCE_FOUNDATIONS_V1 structural certification
 ```
 
