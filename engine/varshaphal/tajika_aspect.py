@@ -575,9 +575,13 @@ def issue_component(store, entities, base) -> TajikaAspectComponent:
             if a == b:
                 continue
             pair = (a, b)
-            place_state = _place_state(f"place.{a}.{b}", a, b, annual, base_states)
+            failed = [failures[p] for p in pair if p in failures]
+            if failed:  # s5.5: every output of a failed planet is UNKNOWN, its places included
+                place_state = AspectState(f"place.{a}.{b}", "UNKNOWN", (), (), failed[0])
+            else:
+                place_state = _place_state(f"place.{a}.{b}", a, b, annual, base_states)
             sign_a, sign_b = recorded_signs[f"sign.{a}"], recorded_signs[f"sign.{b}"]
-            place_recorded = None if sign_a is None or sign_b is None else (sign_b - sign_a) % 12 + 1
+            place_recorded = None if failed or sign_a is None or sign_b is None else (sign_b - sign_a) % 12 + 1
             remainder_state = _boxed(f"remainder.{a}.{b}", pair, failures, wide.remainder(a, b), narrow.remainder(a, b))
             o1_state = _boxed(f"o1.{a}.{b}", pair, failures, wide.o1(a, b), narrow.o1(a, b))
             states += [place_state, remainder_state, o1_state]
@@ -585,7 +589,6 @@ def issue_component(store, entities, base) -> TajikaAspectComponent:
                             (remainder_state.output, _recorded(narrow.remainder(a, b), pair, failures)),
                             (o1_state.output, _recorded(narrow.o1(a, b), pair, failures))]
             point = aspect_value(positions[a][0], positions[b][0])
-            failed = [failures[p] for p in pair if p in failures]
             if failed:
                 values.append(AspectValue(a, b, "UNKNOWN", None, None, None, None, point.value, point.remainder, point.place,
                                           point.remainder_place, failed[0]))

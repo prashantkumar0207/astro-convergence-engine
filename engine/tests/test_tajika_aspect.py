@@ -281,8 +281,11 @@ def test_a_lowered_moon_bound_gives_unknown_moon_outputs(stores, monkeypatch):
     _owner, base = base_of(entities, store)
     monkeypatch.setitem(record.RATE_BOUNDS, "Moon", 1.0)
     component = ta.issue_component(store, entities, base.identity)
-    moon = [s for s in component.states if ".Moon" in s.output and not s.output.startswith("place.")]
-    assert len(moon) == 30 and all(s.state == "UNKNOWN" and "rate bound" in s.reason for s in moon)
+    # s5.5: every output of the failed planet, its places included, is UNKNOWN, with no value claimed at the recorded birth.
+    moon = [s for s in component.states if ".Moon" in s.output]
+    assert len(moon) == 42 and all(s.state == "UNKNOWN" and "rate bound" in s.reason and not s.possible for s in moon)
+    recorded = dict(component.at_recorded_birth)
+    assert all(recorded[s.output] is None for s in moon)
     assert all(v.state == "UNKNOWN" for v in component.values if "Moon" in (v.aspecting, v.aspected))
 
 
