@@ -19057,6 +19057,58 @@ It does not:
 
 ENGINE_STATUS 3.8.0's listing takes effect only on the CEO's checkpoint, the owner's ratification and the merge.
 
+### 7. CEO HOLD disposition: A0(c), B1 and E3 (PR #84 comment `7584551708`)
+
+#### 7.1 Owner instruction (2026-12-10, ASCII transcription)
+
+"Execute CEO HOLD disposition in PR #84 comment 7584551708. Reconcile CEO transcription, resolve B1 and E3, regenerate affected
+evidence, and run required certification/CI. Preserve frozen criteria and protected holdouts. Return one concise delta checkpoint.
+No merge or P4."
+
+#### 7.2 The CEO's HOLD (comment `7584551708`, at `3a9599b`; ASCII summary)
+
+| Item | The CEO's finding | Required |
+|---|---|---|
+| B1 (material) | `_Box.configuration` selects the swifter by the unrestricted absolute-speed extrema, then admits each direction of motion without its own magnitudes. Mercury 5 at +0.08 and Venus 10 at +0.22 with `Delta = 0`: Mercury's box is about [-0.160001, +0.320001] and Venus's [+0.217199, +0.222801]. Retrograde Mercury's largest magnitude, 0.160001, is below Venus's smallest, yet `NONE;Mercury` is admitted. The validator's `UNKNOWN` subset test cannot reject an extra impossible label | Correct the conditional feasibility; assert the exact whole label set with an independent synthetic control; keep s5.5's contract; no broad redesign, no holdout tuning |
+| A0(c) | The CEO's W1 rereading (non-blind; the raw form posted in comment `7584347253` before the sealed first form was fetched), normalized to the form's machine notation | Run the official `reconcile.py`; do not assume a PASS |
+| E2 | Keep the frozen 1/120 limit; disclose the conflict with the one-arcminute printed example | Retained (s6.7) |
+| E3 | Printed 267's diagram gives Venus 29 and Jupiter 4 (329 and 334), so `y = 5`, not `9/2` | Keep the frozen 329.5 as a labelled synthetic representative; add the diagram's exact case to A2 |
+
+D7, D8, the selected method and the existing acceptance criteria are unchanged. No merge, no P4.
+
+#### 7.3 What is preserved
+
+- **The frozen s5 text, the frozen files and their hashes** (`transcription_claude.json`, `derive_freeze.py`, `freeze.json`,
+  `reconcile.py`, the speed scan): unchanged.
+- **The holdout:** its seed and label, and the validator committed before it was drawn, are unchanged.
+- **Gates A0 to A8, NC1 to NC15 and M1 to M44:** unchanged and still run. The additions below only add checks.
+
+#### 7.4 Disposition (frozen before the evidence is regenerated)
+
+1. **A0(c).** The CEO's form is committed byte-identical to the JSON block of comment `7584551708`, as
+   `reports/tajika_aspect_v1/witness/transcription_ceo.json` (SHA-256
+   `65598d10914282adc80771b7e513d818a42691980039df3d135151aeaa3d8028`). The certifier's existing A0(c) runs the frozen
+   `reconcile.py` against Claude's sealed form and fails on any disagreement. It is a non-blind second reading, as the CEO
+   states.
+2. **B1.** In `_Box.configuration`, a pair of directions of motion (the swifter's and the slower's) is possible only if the
+   swifter's largest magnitude in its direction, less the slower's smallest magnitude in its own, is at least `RELATIVE_SPEED`.
+   Both magnitudes are taken clear of a station. This is s5.5's point rule (s5.3: swifter by absolute speed, relative speed at
+   least 1/60, neither stationary) applied jointly. The longitudes and speeds of a box are independent, so the set stays exact.
+   Nothing else changes.
+3. **B1's control.** This is A6(e) c4: two forged bases with `Delta = 0`. c4a is the CEO's case; c4b is its mirror, both
+   speeds negated.
+   - For each, the configuration's whole possible set must equal a set derived by hand.
+   - That set must also equal the validator's values over both planets' frozen boxes.
+   - NC16, the branch as it stood at `3a9599b`, must be rejected by A6(e). Two unit tests assert the same two sets.
+4. **E3.** A2 adds `E3-diagram`: Venus 329, Jupiter 334, with `freeze.json`'s synthetic example speeds. The engine must equal the
+   validator's configuration and the stated answer, `ITTHASALA_CROSS_SIGN;Venus` with `y = 5` and place 2. The frozen E3
+   (Venus 329.5, `y = 9/2`) stays, labelled in the artifact as a synthetic representative of the prose "last degree".
+5. **Evidence.**
+   - Rerun the mutation audit on the new module and certifier.
+   - Regenerate the artifact.
+   - Regenerate every certifier on Linux.
+   - Run the full `pytest`, the governance gates and CI.
+
 ---
 
 ## ADR template (copy, do not edit above the line)
