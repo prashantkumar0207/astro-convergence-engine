@@ -4,6 +4,9 @@
   "engine.knowledge.registry": [
    "getattr"
   ],
+  "engine.varshaphal.tajika_aspect": [
+   "getattr"
+  ],
   "engine.varshaphal.tajika_dignity": [
    "getattr"
   ]
@@ -4948,8 +4951,9 @@
    "status": "NOT_IN_USE"
   },
   "engine.varshaphal.record.superseded": {
-   "caller_count": 1,
+   "caller_count": 2,
    "callers": [
+    "engine.varshaphal.tajika_aspect.issue_component",
     "engine.varshaphal.tajika_dignity.issue_component"
    ],
    "covered": true,
@@ -4964,6 +4968,100 @@
    "covered": true,
    "file": "engine/varshaphal/store.py",
    "status": "IN_USE_COVERED"
+  },
+  "engine.varshaphal.tajika_aspect._Box.configuration": {
+   "caller_count": 1,
+   "callers": [
+    "engine.varshaphal.tajika_aspect.issue_component"
+   ],
+   "covered": true,
+   "file": "engine/varshaphal/tajika_aspect.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.varshaphal.tajika_aspect._Box.o1": {
+   "caller_count": 1,
+   "callers": [
+    "engine.varshaphal.tajika_aspect.issue_component"
+   ],
+   "covered": true,
+   "file": "engine/varshaphal/tajika_aspect.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.varshaphal.tajika_aspect._Box.place": {
+   "covered": false,
+   "file": "engine/varshaphal/tajika_aspect.py",
+   "status": "NOT_IN_USE"
+  },
+  "engine.varshaphal.tajika_aspect._Box.remainder": {
+   "caller_count": 1,
+   "callers": [
+    "engine.varshaphal.tajika_aspect.issue_component"
+   ],
+   "covered": true,
+   "file": "engine/varshaphal/tajika_aspect.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.varshaphal.tajika_aspect._Box.signs": {
+   "caller_count": 3,
+   "callers": [
+    "engine.varshaphal.tajika_aspect._Box.configuration",
+    "engine.varshaphal.tajika_aspect._Box.o1",
+    "engine.varshaphal.tajika_aspect._Box.place"
+   ],
+   "covered": true,
+   "file": "engine/varshaphal/tajika_aspect.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.varshaphal.tajika_aspect.aspect_value": {
+   "caller_count": 1,
+   "callers": [
+    "engine.varshaphal.tajika_aspect.issue_component"
+   ],
+   "covered": true,
+   "file": "engine/varshaphal/tajika_aspect.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.varshaphal.tajika_aspect.component_payload": {
+   "caller_count": 1,
+   "callers": [
+    "engine.varshaphal.tajika_aspect.issue_component"
+   ],
+   "covered": true,
+   "file": "engine/varshaphal/tajika_aspect.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.varshaphal.tajika_aspect.configuration": {
+   "caller_count": 1,
+   "callers": [
+    "engine.varshaphal.tajika_aspect.issue_component"
+   ],
+   "covered": true,
+   "file": "engine/varshaphal/tajika_aspect.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.varshaphal.tajika_aspect.issue_component": {
+   "covered": true,
+   "file": "engine/varshaphal/tajika_aspect.py",
+   "status": "NOT_IN_USE"
+  },
+  "engine.varshaphal.tajika_aspect.o1_class": {
+   "covered": true,
+   "file": "engine/varshaphal/tajika_aspect.py",
+   "status": "NOT_IN_USE"
+  },
+  "engine.varshaphal.tajika_aspect.place": {
+   "caller_count": 1,
+   "callers": [
+    "engine.varshaphal.tajika_aspect"
+   ],
+   "covered": true,
+   "file": "engine/varshaphal/tajika_aspect.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.varshaphal.tajika_aspect.value_interval": {
+   "covered": true,
+   "file": "engine/varshaphal/tajika_aspect.py",
+   "status": "NOT_IN_USE"
   },
   "engine.varshaphal.tajika_dignity.component_payload": {
    "caller_count": 1,
@@ -5022,8 +5120,8 @@
  },
  "schema": "ace-c4-reachability-v1",
  "summary": {
-  "IN_USE_COVERED": 393,
-  "NOT_IN_USE": 150,
+  "IN_USE_COVERED": 401,
+  "NOT_IN_USE": 154,
   "UNKNOWN": 1
  },
  "universe_exclusions": {

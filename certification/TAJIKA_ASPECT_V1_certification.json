@@ -1,0 +1,487 @@
+{
+ "schema": "tajika_aspect_v1_certification",
+ "adr": "ADR-0155",
+ "date": "2026-12-10",
+ "scope": "TAJIKA_ASPECT_V1 (engine/varshaphal/tajika_aspect.py; ADR-0155 s5): the Tajika aspect places counted inclusively with Samarasimha's values and kinds; the numeric aspect value by D7 (N3 with Samarasimha's sextile ratios), exactly, by the remainder of (aspected - aspecting) with the place reported beside it, at a point and over an interval; O1 (the aspecting planet's orb); itthasala, isarapha and NO_RESULT for a pair with O2 (the swifter planet's orb) and the twenty-point strengths; and an unpersisted component record of a verified VARSHA_RECORD_V1 annual base, each of its 147 outputs proved STABLE across the birth-time interval, or UNSTABLE (places) or UNKNOWN, with value enclosures.",
+ "holdout_seed": "030e8e7e7d7c480d82689e413f8705bf354601a5",
+ "gates": {
+  "A0_witness_and_transcription": {
+   "frozen_sha256": {
+    "witness/transcription_claude.json": "5e97ded61fc489c203fdcef0614202ad9c4aa919941d21800973e1f45cf5d696",
+    "derive_freeze.py": "3bc12870a8a4f235b722b4bd9a6f97a9cd1a5fdd68a1c8aaeec69034f3702f22",
+    "freeze.json": "715f4dd74bca916b511520650d9bb7015d26b6aeaddddfad34bac982cffcc55e",
+    "reconcile.py": "704509cd7f2d23eda8459c4f1d3ef4911efe255304ece1f832b62be5f09bb27e",
+    "acceleration_scan.py": "bf4e8b857e1e367a5c9e7721d67df6826a1e8bb9ee774d3ae5eb1143d2f81d4d",
+    "acceleration_scan.json": "b7de0375f9cca3ab23656ca0c2252f2e7e275609bfd396c27b3b5ccf3603001c"
+   },
+   "derive_freeze": "freeze.json reproduced exactly",
+   "tables": "the engine's constants equal freeze.json cell by cell; the validator's copies equal the engine's",
+   "reconcile_self": "85 compared, 0 disagreements (consistency, not independence)",
+   "sections_with_compared_cells": 10,
+   "planted_disagreements_reported": 10,
+   "equal_forms_agree": [
+    "T6 r = 2 as (120 - 4f)/3",
+    "T4 r = 4 as 45 - 3f/2"
+   ],
+   "second_transcription": "pending_ceo_check",
+   "exercises": [
+    "varshaphal.tajika_aspect"
+   ]
+  },
+  "A1_numeric_method": {
+   "grid": "d = j/64, j = 0 to 23039 (23040 points)",
+   "band_edges": 37,
+   "pairs": 288,
+   "value_intervals": 276,
+   "rule_source": "the validator's N3 from the transcription's T3 rows with Samarasimha's two rows",
+   "exercises": [
+    "varshaphal.tajika_aspect"
+   ]
+  },
+  "A2_known_answers": {
+   "rows": 248,
+   "known_values": {
+    "DP-045 s7.4 sextile": {
+     "value": "92/3"
+    },
+    "DP-045 s7.4 trine": {
+     "value": "69/2"
+    },
+    "printed 177 example": {
+     "value": "0",
+     "n2": "20"
+    }
+   },
+   "examples": {
+    "E1": {
+     "value": "ITTHASALA_ONGOING;Sun",
+     "x": "14",
+     "y": null,
+     "strength": "4/3"
+    },
+    "E1-variant": {
+     "value": "ITTHASALA_PERFECTED;Sun",
+     "x": "0",
+     "y": null,
+     "strength": "20"
+    },
+    "E2": {
+     "value": "ITTHASALA_ONGOING;Moon",
+     "x": "1/60",
+     "y": null,
+     "strength": "719/36"
+    },
+    "E3": {
+     "value": "ITTHASALA_CROSS_SIGN;Venus",
+     "x": null,
+     "y": "9/2",
+     "strength": null
+    },
+    "E4": {
+     "value": "ITTHASALA_FUTURE;Venus",
+     "x": "12",
+     "y": null,
+     "strength": null
+    },
+    "E5": {
+     "value": "ISARAPHA;Mercury",
+     "x": "-1",
+     "y": null,
+     "strength": "20/7"
+    },
+    "E5-variant": {
+     "value": "NONE;Mercury",
+     "x": "-12",
+     "y": null,
+     "strength": null
+    }
+   },
+   "E2_disclosed": "W1 states perfected at x = 1/60; the frozen 1/120 limit gives ONGOING (not tuned)",
+   "exercises": [
+    "varshaphal.tajika_aspect"
+   ]
+  },
+  "A3_orb_membership": {
+   "configuration_cases": 58,
+   "o1_cases": 28,
+   "component_o1": "o1.Sun.Mars FULL and o1.Mars.Sun MIDDLING at |w(B) - w(A)| = 14 (c3e)",
+   "exercises": [
+    "varshaphal.tajika_aspect"
+   ]
+  },
+  "A4_retrograde_and_station": {
+   "cases": [
+    "retrograde swifter behind, by place",
+    "retrograde swifter behind, across signs",
+    "retrograde swifter ahead",
+    "retrograde swifter at x = 0",
+    "retrograde slower ahead",
+    "retrograde slower, isarapha (no flag)",
+    "equal speeds",
+    "equal absolute speeds, opposite directions",
+    "station at 1/60 exactly",
+    "station below 1/60",
+    "retrograde station below 1/60",
+    "relative speed 1/60 exactly",
+    "relative speed below 1/60",
+    "two stations",
+    "equal longitudes"
+   ],
+   "exercises": [
+    "varshaphal.tajika_aspect"
+   ]
+  },
+  "A5_isolation": {
+   "imports": [
+    "engine.varshaphal",
+    "engine.varshaphal.record"
+   ],
+   "public_api": [
+    "AspectPoint",
+    "AspectState",
+    "AspectValue",
+    "Configuration",
+    "TajikaAspectComponent",
+    "TajikaAspectError",
+    "ValueInterval",
+    "aspect_value",
+    "component_payload",
+    "configuration",
+    "issue_component",
+    "o1_class",
+    "place",
+    "value_interval"
+   ],
+   "no_engine_module_reaches_it": true,
+   "nc1": {
+    "A1": 720,
+    "A2": 2,
+    "A5": 1
+   },
+   "exercises": [],
+   "exercises_note": "reads the module's imports by syntax tree and its public API and dataclasses by inspection; no production callable's output is under test"
+  },
+  "A6_component_and_stability": {
+   "births": 24,
+   "holdout": "seed 030e8e7e7d7c480d82689e413f8705bf354601a5, label tajika-aspect",
+   "states": {
+    "STABLE": 3409,
+    "UNSTABLE": 12,
+    "UNKNOWN": 107
+   },
+   "outputs": 3528,
+   "min_stable": 2400,
+   "scan": "every sample of [r0, r1] with the Moon at most 0.05 degree a sample, and the return itself",
+   "enclosures": "L +- (B Delta + ETA), v +- (A Delta + 2J + ETA), Delta = max(t* - r0, r1 - t*): every scanned longitude and speed inside; each value enclosure equal to s5.5's from the base's stored values and holding every scanned N3 value",
+   "at_recorded": "equal to the validator's where every surface is more than 0.01 degree and 1e-4 degree a day away; a configuration withheld (None) only within its ETA box's speed spread (2J + ETA)",
+   "constructed": {
+    "c1_birth": "1948-05-22T18:00:00",
+    "c1_crossing": [
+     "configuration.Moon.Mars",
+     "configuration.Moon.Venus",
+     "configuration.Sun.Moon"
+    ],
+    "c3b_one_sided_contains_true_endpoint": {
+     "c3b t* = r0, retrograde": false,
+     "c3b t* = r1, retrograde": false,
+     "c3b t* = r0, direct": true,
+     "c3b t* = r1, direct": true
+    },
+    "c3_cases": [
+     "c3a a box across |v(Mercury)| = |v(Venus)|",
+     "c3b t* = r0, retrograde",
+     "c3b t* = r1, retrograde",
+     "c3b t* = r0, direct",
+     "c3b t* = r1, direct",
+     "c3c ETA alone across a band edge",
+     "c3d the Moon's box across five configuration labels",
+     "c3e O1 by the aspecting planet's orb"
+    ]
+   },
+   "refused": [
+    "a hand-built base: an identity with no stored record",
+    "a relabelled coherent base",
+    "a tampered stored base",
+    "a superseded base",
+    "a malformed identity",
+    "a wrong store",
+    "an AnnualBase object in place of an identity (hand-built)"
+   ],
+   "exercises": [
+    "varshaphal.tajika_aspect"
+   ]
+  },
+  "A7_negative_controls": {
+   "controls": 15,
+   "rejected_by": {
+    "NC1 Parashari drishti in place of the places": {
+     "A2": 2,
+     "A5": 1
+    },
+    "NC2 N1 (printed 173) in place of N3": {
+     "A1": 412,
+     "A2": 123
+    },
+    "NC3 N2 (printed 175 to 177) in place of N3": {
+     "A1": 444,
+     "A2": 154
+    },
+    "NC4 N3 with Vamana's sextile ratios": {
+     "A1": 134,
+     "A2": 63
+    },
+    "NC5 O4: half the sum of the two orbs": {
+     "A3": 40
+    },
+    "NC6 O3: twelve degrees for every pair": {
+     "A3": 53
+    },
+    "NC7 O1 with the aspected planet's orb": {
+     "A3": 2
+    },
+    "NC8 O2 with the slower planet's orb": {
+     "A2": 3,
+     "A3": 40
+    },
+    "NC9 the value gated by the sign-count place": {
+     "A1": 96
+    },
+    "NC10 stability judged at the enclosure's ends only": {
+     "A6e": 3
+    },
+    "NC11 the one-sided enclosure of ADR-0151 s12's B1": {
+     "A6e": 44
+    },
+    "NC12 speeds taken as constant over the interval": {
+     "A6e": 61
+    },
+    "NC13 a hand-built base accepted": {
+     "A6f": 1
+    },
+    "NC14 an import of engine.parashari.drishti planted in the module": {
+     "A5": 1
+    },
+    "NC15 a tampered witness file": {
+     "A0": 1
+    }
+   },
+   "exercises": [],
+   "exercises_note": "runs the other gates' checks against substituted copies of the module, so no production callable is the thing under test"
+  },
+  "A8_non_invasiveness_and_mutation": {
+   "pinned_files": 81,
+   "pins_commit": "fbdf6c4c4200cc9c30201c550208f325b7a9d661",
+   "mutants": 44,
+   "killed": 44,
+   "equivalent": [],
+   "regression": "every certifier, validator and pytest: the CI run and the local regression record (ADR-0155 s6)",
+   "exercises": [],
+   "exercises_note": "checks pinned blobs and the committed mutation audit; it calls no production callable"
+  }
+ },
+ "explicit_non_claims": [
+  "certified support pending the CEO's checkpoint and the owner's ratification; no P3 certification PASS is claimed by the builder",
+  "not a reading: no interpretation, prediction, timing or confidence; no year lord and no greater aspect (P4)",
+  "V1 configurations are itthasala and isarapha only; no aspect outside the places and none by O3",
+  "the geometry (value by remainder, place beside it) is ADR-0155 s5.1's reading of the printed rule, put to the CEO",
+  "STATION_SPEED and RELATIVE_SPEED are ACE conventions, not source values",
+  "E2: W1 states perfected at x = 1/60; the frozen 1/120 limit gives ONGOING, disclosed and not tuned",
+  "the speed bounds A and J, like P1's rate bounds, are verified over a dense scan, not proved analytically",
+  "the second transcription is pending the CEO's check unless A0 records it",
+  "two transcriptions of one edition guard against misreading, not against an error in the edition",
+  "UNKNOWN is not UNSTABLE; the component record is not persisted",
+  "P4 to P6 are not authorized; synthetic births only; no real record"
+ ],
+ "environment": {
+  "python": "3.12.10"
+ },
+ "preconditions": {
+  "data_assets": {
+   "assets_verified": 3,
+   "sha256": {
+    "seas_18.se1": "a2cd8fc33807c78ca9a700c91c2e042258b12fc4796519e00781440b5ad8b2e2",
+    "semo_18.se1": "1ca07bd67c24374d77226180c20a4f9996cba013697894810518e7eb582ca4f7",
+    "sepl_18.se1": "ca1393ceab3a44fbc895887cf789c68819ae6a1cbc9b22225872dbe4ccd99a66"
+   }
+  },
+  "trust_records": {
+   "reference_binary": "swetest",
+   "reference_binary_sha256_verified": "f53943bb6ede1575974270e0a01aff9affdabe58315c1cf69ed4d4738346dac5",
+   "reference_binary_bytes": 712872,
+   "manifest_sha256_verified": "74de363ec1d335ecce26e891634ca9358a4ac198c56c226f22c3d6b4c3401ad1",
+   "manifest_blob_id_verified": "0885f0446ba4306c7afa78eef06a0be2e7b6c5a7",
+   "manifest_anchor_commit": "a62a2c8f9e021575deeac7dee61f53aaae1bc265",
+   "cross_record_assets_agreed": 3,
+   "residual_limitation": "coordinated edits to every repository-held trust record cannot be cryptographically prevented by an in-repository trust anchor; only upstream provenance would anchor this, and it is out of M1 scope"
+  },
+  "anti_fitting": {
+   "modules_scanned": 256,
+   "findings": [],
+   "justified_exceptions": [
+    "Frozen holdout declarations and oracle imports are permitted only outside engine/; all scanned sources remain subject to suspicious-identifier detection."
+   ]
+  }
+ },
+ "result": "PASS",
+ "capability_schema": "ace-capability-enumeration-v1",
+ "capabilities": [
+  {
+   "id": "varshaphal.tajika_aspect",
+   "members": [
+    {
+     "callable": "engine.varshaphal.tajika_aspect.place",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "A1_numeric_method",
+      "A2_known_answers"
+     ]
+    },
+    {
+     "callable": "engine.varshaphal.tajika_aspect.aspect_value",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "A1_numeric_method",
+      "A2_known_answers"
+     ]
+    },
+    {
+     "callable": "engine.varshaphal.tajika_aspect.value_interval",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "A1_numeric_method"
+     ]
+    },
+    {
+     "callable": "engine.varshaphal.tajika_aspect.o1_class",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "A1_numeric_method",
+      "A3_orb_membership"
+     ]
+    },
+    {
+     "callable": "engine.varshaphal.tajika_aspect.configuration",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "A2_known_answers",
+      "A3_orb_membership",
+      "A4_retrograde_and_station"
+     ]
+    },
+    {
+     "callable": "engine.varshaphal.tajika_aspect.issue_component",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "A3_orb_membership",
+      "A6_component_and_stability"
+     ]
+    },
+    {
+     "callable": "engine.varshaphal.tajika_aspect.component_payload",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "A6_component_and_stability"
+     ]
+    },
+    {
+     "callable": "engine.varshaphal.tajika_aspect.ASPECT_PLACES",
+     "kind": "data",
+     "disposition": "GATED",
+     "exercised_by": [
+      "A0_witness_and_transcription"
+     ]
+    },
+    {
+     "callable": "engine.varshaphal.tajika_aspect.PLACE_KIND",
+     "kind": "data",
+     "disposition": "GATED",
+     "exercised_by": [
+      "A0_witness_and_transcription"
+     ]
+    },
+    {
+     "callable": "engine.varshaphal.tajika_aspect.PLACE_VALUE",
+     "kind": "data",
+     "disposition": "GATED",
+     "exercised_by": [
+      "A0_witness_and_transcription"
+     ]
+    },
+    {
+     "callable": "engine.varshaphal.tajika_aspect.N3_RULES",
+     "kind": "data",
+     "disposition": "GATED",
+     "exercised_by": [
+      "A0_witness_and_transcription"
+     ]
+    },
+    {
+     "callable": "engine.varshaphal.tajika_aspect.ORBS",
+     "kind": "data",
+     "disposition": "GATED",
+     "exercised_by": [
+      "A0_witness_and_transcription"
+     ]
+    },
+    {
+     "callable": "engine.varshaphal.tajika_aspect.PERFECTED_LIMIT",
+     "kind": "data",
+     "disposition": "GATED",
+     "exercised_by": [
+      "A0_witness_and_transcription"
+     ]
+    },
+    {
+     "callable": "engine.varshaphal.tajika_aspect.ISARAPHA_LIMIT",
+     "kind": "data",
+     "disposition": "GATED",
+     "exercised_by": [
+      "A0_witness_and_transcription"
+     ]
+    },
+    {
+     "callable": "engine.varshaphal.tajika_aspect.STATION_SPEED",
+     "kind": "data",
+     "disposition": "GATED",
+     "exercised_by": [
+      "A0_witness_and_transcription"
+     ]
+    },
+    {
+     "callable": "engine.varshaphal.tajika_aspect.RELATIVE_SPEED",
+     "kind": "data",
+     "disposition": "GATED",
+     "exercised_by": [
+      "A0_witness_and_transcription"
+     ]
+    },
+    {
+     "callable": "engine.varshaphal.tajika_aspect.ACCELERATION_BOUNDS",
+     "kind": "data",
+     "disposition": "GATED",
+     "exercised_by": [
+      "A0_witness_and_transcription"
+     ]
+    },
+    {
+     "callable": "engine.varshaphal.tajika_aspect.SPEED_DEPARTURE_BOUNDS",
+     "kind": "data",
+     "disposition": "GATED",
+     "exercised_by": [
+      "A0_witness_and_transcription"
+     ]
+    }
+   ]
+  }
+ ],
+ "scope_not_gated": [],
+ "_artifact_name": "TAJIKA_ASPECT_V1_certification.json",
+ "_slug": "tajika_aspect"
+}

@@ -96,7 +96,8 @@ FROZEN_EVIDENCE = frozenset({
 # SOLAR_RETURN_V1 joins it under ADR-0148 s8, pending the owner's ratification of the capability.
 # VARSHA_RECORD_V1 joins it under ADR-0150 s8, pending the CEO's checkpoint and the owner's ratification.
 # TAJIKA_DIGNITY_V1 joins it under ADR-0151 s10, pending the CEO's checkpoint and the owner's ratification.
-NON_DECLARING_SUPPORT = frozenset({"PARASHARI_HOUSE_LORD_V1", "SOLAR_RETURN_V1", "SUPPORT_PATHS_V1", "TAJIKA_DIGNITY_V1", "VARSHA_RECORD_V1"})
+# TAJIKA_ASPECT_V1 joins it under ADR-0155 s5, pending the CEO's checkpoint and the owner's ratification.
+NON_DECLARING_SUPPORT = frozenset({"PARASHARI_HOUSE_LORD_V1", "SOLAR_RETURN_V1", "SUPPORT_PATHS_V1", "TAJIKA_ASPECT_V1", "TAJIKA_DIGNITY_V1", "VARSHA_RECORD_V1"})
 
 # Structural certification of the EVIDENCE foundations (ADR-0115 s4). It is NOT astrological-calculation
 # certification and NOT a production analytical input, so it has its own list, apart from certified

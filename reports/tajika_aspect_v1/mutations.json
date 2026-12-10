@@ -1,0 +1,683 @@
+{
+ "schema": "tajika_aspect_v1_mutations",
+ "adr": "ADR-0155 s5.10",
+ "module": "engine/varshaphal/tajika_aspect.py",
+ "module_sha256": "7f26afa629e6c16b57ce128fc09824b30dbecc2cb4c79068010cf3aec925f2e7",
+ "runner_sha256": "9a2f4cc82a9e6afb5b0271e164d55e550f1742be0a5dc5d7c1f577f5dd10758d",
+ "certifier_sha256": "30cff51d17bcee5ce38050a12ac82c4939245a3bf595f24b49f92866a2bffc7f",
+ "baseline_passed": true,
+ "baseline_pytest": "47 passed in 9.10s",
+ "count": 44,
+ "killed": 44,
+ "survivors": [],
+ "results": [
+  {
+   "id": "M1",
+   "name": "r = 0: points 60 -> 61",
+   "killed": true,
+   "by_checks": [
+    "A0",
+    "A1",
+    "A2",
+    "A6b",
+    "A6e"
+   ],
+   "first_failure": "A0 N3 rule r = 0",
+   "pytest_killed": true,
+   "pytest": "1 failed in 0.79s",
+   "seconds": 23.9,
+   "equivalent_proof": null
+  },
+  {
+   "id": "M2",
+   "name": "r = 2: slope 4/3 -> 1",
+   "killed": true,
+   "by_checks": [
+    "A0",
+    "A1",
+    "A2",
+    "A6b",
+    "A6e"
+   ],
+   "first_failure": "A0 N3 rule r = 2",
+   "pytest_killed": true,
+   "pytest": "1 failed in 0.52s",
+   "seconds": 19.6,
+   "equivalent_proof": null
+  },
+  {
+   "id": "M3",
+   "name": "r = 3: points 30 -> 31",
+   "killed": true,
+   "by_checks": [
+    "A0",
+    "A1",
+    "A2",
+    "A6b"
+   ],
+   "first_failure": "A0 N3 rule r = 3",
+   "pytest_killed": true,
+   "pytest": "1 failed in 0.29s",
+   "seconds": 15.8,
+   "equivalent_proof": null
+  },
+  {
+   "id": "M4",
+   "name": "r = 4: slope 3/2 -> 3",
+   "killed": true,
+   "by_checks": [
+    "A0",
+    "A1",
+    "A2",
+    "A6b",
+    "A6e"
+   ],
+   "first_failure": "A0 N3 rule r = 4",
+   "pytest_killed": true,
+   "pytest": "1 failed in 0.39s",
+   "seconds": 20.4,
+   "equivalent_proof": null
+  },
+  {
+   "id": "M5",
+   "name": "r = 6: points 60 -> 45",
+   "killed": true,
+   "by_checks": [
+    "A0",
+    "A1",
+    "A2",
+    "A6b",
+    "A6e"
+   ],
+   "first_failure": "A0 N3 rule r = 6",
+   "pytest_killed": true,
+   "pytest": "1 failed in 0.40s",
+   "seconds": 15.6,
+   "equivalent_proof": null
+  },
+  {
+   "id": "M6",
+   "name": "r = 8: slope 3/2 -> 1",
+   "killed": true,
+   "by_checks": [
+    "A0",
+    "A1",
+    "A2",
+    "A6b"
+   ],
+   "first_failure": "A0 N3 rule r = 8",
+   "pytest_killed": true,
+   "pytest": "1 failed in 0.42s",
+   "seconds": 18.3,
+   "equivalent_proof": null
+  },
+  {
+   "id": "M7",
+   "name": "r = 9: slope 1 -> 1/2",
+   "killed": true,
+   "by_checks": [
+    "A0",
+    "A1",
+    "A2",
+    "A6b",
+    "A6e"
+   ],
+   "first_failure": "A0 N3 rule r = 9",
+   "pytest_killed": true,
+   "pytest": "1 failed in 0.37s",
+   "seconds": 16.0,
+   "equivalent_proof": null
+  },
+  {
+   "id": "M8",
+   "name": "r = 10: points 10 -> 15",
+   "killed": true,
+   "by_checks": [
+    "A0",
+    "A1",
+    "A2",
+    "A6b",
+    "A6e"
+   ],
+   "first_failure": "A0 N3 rule r = 10",
+   "pytest_killed": true,
+   "pytest": "1 failed in 0.30s",
+   "seconds": 17.4,
+   "equivalent_proof": null
+  },
+  {
+   "id": "M9",
+   "name": "a nonzero value at r = 1",
+   "killed": true,
+   "by_checks": [
+    "A1",
+    "A6b",
+    "A6e"
+   ],
+   "first_failure": "A1 grid d = 1920/64: 1, validator 0",
+   "pytest_killed": true,
+   "pytest": "1 failed, 12 passed in 0.45s",
+   "seconds": 15.8,
+   "equivalent_proof": null
+  },
+  {
+   "id": "M10",
+   "name": "f / 30 in place of f for r = 3",
+   "killed": true,
+   "by_checks": [
+    "A1",
+    "A2",
+    "A6b"
+   ],
+   "first_failure": "A1 grid d = 5761/64: 57599/1920, validator 1919/64",
+   "pytest_killed": false,
+   "pytest": "47 passed in 5.98s",
+   "seconds": 20.6,
+   "equivalent_proof": null
+  },
+  {
+   "id": "M11",
+   "name": "the remainder rounded, not floored",
+   "killed": true,
+   "by_checks": [
+    "A1",
+    "A2",
+    "A6b",
+    "A6e"
+   ],
+   "first_failure": "A1 grid d = 961/64: 0, validator 959/32",
+   "pytest_killed": true,
+   "pytest": "1 failed, 12 passed in 0.42s",
+   "seconds": 14.9,
+   "equivalent_proof": null
+  },
+  {
+   "id": "M12",
+   "name": "d reversed (aspecting minus aspected)",
+   "killed": true,
+   "by_checks": [
+    "A1",
+    "A2",
+    "A6b",
+    "A6e"
+   ],
+   "first_failure": "A1 grid d = 1/64: 0, validator 1919/32",
+   "pytest_killed": true,
+   "pytest": "1 failed, 2 passed in 0.41s",
+   "seconds": 14.7,
+   "equivalent_proof": null
+  },
+  {
+   "id": "M13",
+   "name": "the bands right-closed",
+   "killed": true,
+   "by_checks": [
+    "A1",
+    "A2",
+    "A6b"
+   ],
+   "first_failure": "A1 grid d = 0/64: 0, validator 60",
+   "pytest_killed": true,
+   "pytest": "1 failed, 13 passed in 0.34s",
+   "seconds": 14.8,
+   "equivalent_proof": null
+  },
+  {
+   "id": "M14",
+   "name": "the place counted from 0",
+   "killed": true,
+   "by_checks": [
+    "A1",
+    "A2",
+    "A6b",
+    "A6e"
+   ],
+   "first_failure": "A1 edge 0x0.0p+0: {'d': '0', 'remainder': 0, 'f': '0', 'value': '60', 'place': 0, 'remainder_place': 'differs'}",
+   "pytest_killed": true,
+   "pytest": "1 failed, 5 passed in 0.31s",
+   "seconds": 14.2,
+   "equivalent_proof": null
+  },
+  {
+   "id": "M15",
+   "name": "the 3rd and 11th values swapped",
+   "killed": true,
+   "by_checks": [
+    "A0",
+    "A1",
+    "A2"
+   ],
+   "first_failure": "A0 place 11",
+   "pytest_killed": true,
+   "pytest": "1 failed in 0.22s",
+   "seconds": 18.9,
+   "equivalent_proof": null
+  },
+  {
+   "id": "M16",
+   "name": "the squares at 30",
+   "killed": true,
+   "by_checks": [
+    "A0",
+    "A1"
+   ],
+   "first_failure": "A0 place 10",
+   "pytest_killed": true,
+   "pytest": "1 failed in 0.43s",
+   "seconds": 19.2,
+   "equivalent_proof": null
+  },
+  {
+   "id": "M17",
+   "name": "place 2 treated as an aspect place",
+   "killed": true,
+   "by_checks": [
+    "A0",
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A6b",
+    "A6e"
+   ],
+   "first_failure": "A0 the aspect places",
+   "pytest_killed": true,
+   "pytest": "1 failed in 0.34s",
+   "seconds": 18.6,
+   "equivalent_proof": null
+  },
+  {
+   "id": "M18",
+   "name": "Mars's orb 7",
+   "killed": true,
+   "by_checks": [
+    "A0",
+    "A3",
+    "A4",
+    "A6b"
+   ],
+   "first_failure": "A0 orbs",
+   "pytest_killed": true,
+   "pytest": "1 failed in 0.31s",
+   "seconds": 16.8,
+   "equivalent_proof": null
+  },
+  {
+   "id": "M19",
+   "name": "the slower's orb in a configuration",
+   "killed": true,
+   "by_checks": [
+    "A2",
+    "A3",
+    "A4",
+    "A6b",
+    "A6e"
+   ],
+   "first_failure": "A2 E1: engine {'value': 'ITTHASALA_FUTURE;Sun', 'label': 'ITTHASALA_FUTURE', 'swifter': 'Sun', 'slower': 'Mars', 'reasons': [], 'x': '14', 'y': None, 'strength': None}, validator {'value': 'ITTHASALA_",
+   "pytest_killed": true,
+   "pytest": "1 failed, 5 passed in 0.29s",
+   "seconds": 17.1,
+   "equivalent_proof": null
+  },
+  {
+   "id": "M20",
+   "name": "the aspected's orb in O1",
+   "killed": true,
+   "by_checks": [
+    "A3",
+    "A6b",
+    "A6e"
+   ],
+   "first_failure": "A3 component o1.Sun.Mars: STABLE ('MIDDLING',), validator FULL",
+   "pytest_killed": false,
+   "pytest": "47 passed in 9.81s",
+   "seconds": 30.9,
+   "equivalent_proof": null
+  },
+  {
+   "id": "M21",
+   "name": "orb membership exclusive at equality",
+   "killed": true,
+   "by_checks": [
+    "A3",
+    "A4"
+   ],
+   "first_failure": "A3 Sun x=orb: engine NONE;Sun, validator ITTHASALA_ONGOING;Sun",
+   "pytest_killed": true,
+   "pytest": "1 failed, 15 passed in 0.25s",
+   "seconds": 24.2,
+   "equivalent_proof": null
+  },
+  {
+   "id": "M22",
+   "name": "the perfected limit 1/60",
+   "killed": true,
+   "by_checks": [
+    "A0",
+    "A2",
+    "A3"
+   ],
+   "first_failure": "A0 PERFECTED_LIMIT",
+   "pytest_killed": true,
+   "pytest": "1 failed in 0.31s",
+   "seconds": 19.6,
+   "equivalent_proof": null
+  },
+  {
+   "id": "M23",
+   "name": "perfected excluding 0",
+   "killed": true,
+   "by_checks": [
+    "A2",
+    "A3",
+    "A4"
+   ],
+   "first_failure": "A2 E1-variant: engine {'value': 'NONE;Sun', 'label': 'NONE', 'swifter': 'Sun', 'slower': 'Mars', 'reasons': [], 'x': '0', 'y': None, 'strength': None}, validator {'value': 'ITTHASALA_PERFECTED;Sun', '",
+   "pytest_killed": true,
+   "pytest": "1 failed, 6 passed in 0.42s",
+   "seconds": 27.0,
+   "equivalent_proof": null
+  },
+  {
+   "id": "M24",
+   "name": "PASSING dropped (to ISARAPHA)",
+   "killed": true,
+   "by_checks": [
+    "A3",
+    "A6b",
+    "A6e"
+   ],
+   "first_failure": "A3 x=-1 above: engine ISARAPHA;Moon, validator ITTHASALA_PASSING;Moon",
+   "pytest_killed": true,
+   "pytest": "1 failed, 22 passed in 0.40s",
+   "seconds": 21.3,
+   "equivalent_proof": null
+  },
+  {
+   "id": "M25",
+   "name": "ISARAPHA at exactly one degree excluded",
+   "killed": true,
+   "by_checks": [
+    "A2",
+    "A3"
+   ],
+   "first_failure": "A2 E5: engine {'value': 'NONE;Mercury', 'label': 'NONE', 'swifter': 'Mercury', 'slower': 'Jupiter', 'reasons': [], 'x': '-1', 'y': None, 'strength': None}, validator {'value': 'ISARAPHA;Mercury', 'lab",
+   "pytest_killed": true,
+   "pytest": "1 failed, 10 passed in 0.29s",
+   "seconds": 20.7,
+   "equivalent_proof": null
+  },
+  {
+   "id": "M26",
+   "name": "ISARAPHA beyond the orb allowed",
+   "killed": true,
+   "by_checks": [
+    "A2",
+    "A3",
+    "A6b",
+    "A6e"
+   ],
+   "first_failure": "A2 E5-variant: engine {'value': 'ISARAPHA;Mercury', 'label': 'ISARAPHA', 'swifter': 'Mercury', 'slower': 'Jupiter', 'reasons': [], 'x': '-12', 'y': None, 'strength': '240/7'}, validator {'value': 'NON",
+   "pytest_killed": true,
+   "pytest": "1 failed, 11 passed in 0.46s",
+   "seconds": 19.0,
+   "equivalent_proof": null
+  },
+  {
+   "id": "M27",
+   "name": "FUTURE merged into ONGOING",
+   "killed": true,
+   "by_checks": [
+    "A2",
+    "A3",
+    "A6b",
+    "A6e"
+   ],
+   "first_failure": "A2 E4: engine {'value': 'ITTHASALA_ONGOING;Venus', 'label': 'ITTHASALA_ONGOING', 'swifter': 'Venus', 'slower': 'Mars', 'reasons': [], 'x': '12', 'y': None, 'strength': '-100/7'}, validator {'value': '",
+   "pytest_killed": true,
+   "pytest": "1 failed, 9 passed in 0.43s",
+   "seconds": 18.0,
+   "equivalent_proof": null
+  },
+  {
+   "id": "M28",
+   "name": "the retrograde-swifter rule dropped",
+   "killed": true,
+   "by_checks": [
+    "A4",
+    "A6b"
+   ],
+   "first_failure": "A4 retrograde swifter behind, by place: engine ITTHASALA_ONGOING;Mars, validator NONE;Mars",
+   "pytest_killed": true,
+   "pytest": "1 failed, 23 passed in 0.55s",
+   "seconds": 20.3,
+   "equivalent_proof": null
+  },
+  {
+   "id": "M29",
+   "name": "the variety flag dropped",
+   "killed": true,
+   "by_checks": [
+    "A4",
+    "A6b",
+    "A6e"
+   ],
+   "first_failure": "A4 retrograde slower ahead: engine ITTHASALA_ONGOING;Mars, validator ITTHASALA_ONGOING;Mars;slower_retrograde",
+   "pytest_killed": true,
+   "pytest": "1 failed, 23 passed in 0.33s",
+   "seconds": 19.6,
+   "equivalent_proof": null
+  },
+  {
+   "id": "M30",
+   "name": "CROSS_SIGN allowed for a retrograde swifter",
+   "killed": true,
+   "by_checks": [
+    "A4"
+   ],
+   "first_failure": "A4 retrograde swifter behind, across signs: engine ITTHASALA_CROSS_SIGN;Mars, validator NONE;Mars",
+   "pytest_killed": true,
+   "pytest": "1 failed, 23 passed in 0.44s",
+   "seconds": 20.5,
+   "equivalent_proof": null
+  },
+  {
+   "id": "M31",
+   "name": "CROSS_SIGN dropped",
+   "killed": true,
+   "by_checks": [
+    "A2",
+    "A3",
+    "A6b",
+    "A6e"
+   ],
+   "first_failure": "A2 E3: engine {'value': 'NONE;Venus', 'label': 'NONE', 'swifter': 'Venus', 'slower': 'Jupiter', 'reasons': [], 'x': None, 'y': '9/2', 'strength': None}, validator {'value': 'ITTHASALA_CROSS_SIGN;Venus",
+   "pytest_killed": true,
+   "pytest": "1 failed, 8 passed in 0.45s",
+   "seconds": 22.1,
+   "equivalent_proof": null
+  },
+  {
+   "id": "M32",
+   "name": "swiftness by signed speed",
+   "killed": true,
+   "by_checks": [
+    "A4",
+    "A6b"
+   ],
+   "first_failure": "A4 retrograde swifter behind, by place: engine ISARAPHA;Jupiter, validator NONE;Mars",
+   "pytest_killed": true,
+   "pytest": "1 failed, 23 passed in 0.42s",
+   "seconds": 13.0,
+   "equivalent_proof": null
+  },
+  {
+   "id": "M33",
+   "name": "NO_RESULT at equality (<=)",
+   "killed": true,
+   "by_checks": [
+    "A4"
+   ],
+   "first_failure": "A4 station at 1/60 exactly: engine NO_RESULT, validator ITTHASALA_ONGOING;Mars",
+   "pytest_killed": true,
+   "pytest": "1 failed, 23 passed in 0.38s",
+   "seconds": 11.7,
+   "equivalent_proof": null
+  },
+  {
+   "id": "M34",
+   "name": "the station test dropped",
+   "killed": true,
+   "by_checks": [
+    "A4",
+    "A6b"
+   ],
+   "first_failure": "A4 station below 1/60: engine ITTHASALA_ONGOING;Mars, validator NO_RESULT",
+   "pytest_killed": true,
+   "pytest": "1 failed, 23 passed in 0.27s",
+   "seconds": 13.6,
+   "equivalent_proof": null
+  },
+  {
+   "id": "M35",
+   "name": "the relative-speed test dropped",
+   "killed": true,
+   "by_checks": [
+    "A4",
+    "A6b"
+   ],
+   "first_failure": "A4 equal speeds: engine ISARAPHA;Jupiter, validator NO_RESULT",
+   "pytest_killed": true,
+   "pytest": "1 failed, 23 passed in 0.36s",
+   "seconds": 14.8,
+   "equivalent_proof": null
+  },
+  {
+   "id": "M36",
+   "name": "the slower's orb in the strength",
+   "killed": true,
+   "by_checks": [
+    "A2",
+    "A3",
+    "A4",
+    "A6b",
+    "A6e"
+   ],
+   "first_failure": "A2 E1: engine {'value': 'ITTHASALA_ONGOING;Sun', 'label': 'ITTHASALA_ONGOING', 'swifter': 'Sun', 'slower': 'Mars', 'reasons': [], 'x': '14', 'y': None, 'strength': '-15'}, validator {'value': 'ITTHASA",
+   "pytest_killed": true,
+   "pytest": "1 failed, 5 passed in 0.32s",
+   "seconds": 20.2,
+   "equivalent_proof": null
+  },
+  {
+   "id": "M37",
+   "name": "the isarapha strength as 20 (orb - |x|) / orb",
+   "killed": true,
+   "by_checks": [
+    "A2",
+    "A3",
+    "A4",
+    "A6b",
+    "A6e"
+   ],
+   "first_failure": "A2 E5: engine {'value': 'ISARAPHA;Mercury', 'label': 'ISARAPHA', 'swifter': 'Mercury', 'slower': 'Jupiter', 'reasons': [], 'x': '-1', 'y': None, 'strength': '120/7'}, validator {'value': 'ISARAPHA;Mer",
+   "pytest_killed": true,
+   "pytest": "1 failed, 10 passed in 0.23s",
+   "seconds": 20.7,
+   "equivalent_proof": null
+  },
+  {
+   "id": "M38",
+   "name": "ends-only possible sets",
+   "killed": true,
+   "by_checks": [
+    "A6b",
+    "A6e"
+   ],
+   "first_failure": "birth 11: configuration.Moon.Venus UNKNOWN not sound: attained ['ITTHASALA_PASSING;Moon'], scan ['ISARAPHA;Moon', 'ITTHASALA_PASSING;Moon'], possible ['ISARAPHA;Moon', 'ITTHASALA_ONGOING;Moon']",
+   "pytest_killed": true,
+   "pytest": "1 failed, 43 passed in 5.78s",
+   "seconds": 24.9,
+   "equivalent_proof": null
+  },
+  {
+   "id": "M39",
+   "name": "the one-sided enclosure",
+   "killed": true,
+   "by_checks": [
+    "A6e"
+   ],
+   "first_failure": "c3b t* = r0, retrograde o1.Mercury.Sun: MIDDLING at 29.1999990, -3.1400 is not possible (STABLE ['NONE'])",
+   "pytest_killed": false,
+   "pytest": "47 passed in 5.94s",
+   "seconds": 23.3,
+   "equivalent_proof": null
+  },
+  {
+   "id": "M40",
+   "name": "ETA dropped",
+   "killed": true,
+   "by_checks": [
+    "A6e"
+   ],
+   "first_failure": "c3c ETA alone across a band edge o1.Mercury.Sun: MIDDLING at 29.9999995, 1.2600 is not possible (STABLE ['NONE'])",
+   "pytest_killed": true,
+   "pytest": "1 failed, 41 passed in 4.36s",
+   "seconds": 21.9,
+   "equivalent_proof": null
+  },
+  {
+   "id": "M41",
+   "name": "no speed enclosure",
+   "killed": true,
+   "by_checks": [
+    "A6b",
+    "A6e"
+   ],
+   "first_failure": "birth 17: configuration.Mercury.Jupiter STABLE ['NONE;Mercury'], scan ['NONE;Mercury', 'NO_RESULT']",
+   "pytest_killed": true,
+   "pytest": "1 failed, 37 passed in 2.89s",
+   "seconds": 17.8,
+   "equivalent_proof": null
+  },
+  {
+   "id": "M42",
+   "name": "the speed departure 2J dropped",
+   "killed": true,
+   "by_checks": [
+    "A6e"
+   ],
+   "first_failure": "c3a a box across |v(Mercury)| = |v(Venus)| configuration.Sun.Mercury: ISARAPHA;Sun at 99.9739990, 0.8320 is not possible (STABLE ['ITTHASALA_ONGOING;Mercury'])",
+   "pytest_killed": true,
+   "pytest": "1 failed, 41 passed in 10.77s",
+   "seconds": 26.1,
+   "equivalent_proof": null
+  },
+  {
+   "id": "M43",
+   "name": "the superseded check dropped",
+   "killed": true,
+   "by_checks": [
+    "A6f"
+   ],
+   "first_failure": "A6(f) not refused: a superseded base",
+   "pytest_killed": true,
+   "pytest": "1 failed, 39 passed in 3.86s",
+   "seconds": 17.3,
+   "equivalent_proof": null
+  },
+  {
+   "id": "M44",
+   "name": "places from per-planet possible sets only (no cells, so never UNSTABLE)",
+   "killed": true,
+   "by_checks": [
+    "A6b"
+   ],
+   "first_failure": "birth 17: place.Sun.Venus UNKNOWN (11, 12), P1's rule UNSTABLE [11, 12]",
+   "pytest_killed": false,
+   "pytest": "47 passed in 7.24s",
+   "seconds": 21.8,
+   "equivalent_proof": null
+  }
+ ]
+}

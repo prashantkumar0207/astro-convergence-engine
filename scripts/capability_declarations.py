@@ -139,6 +139,7 @@ _RISE_SET = "engine.astronomy.rise_set"
 _SOLAR_RETURN = "engine.transits.solar_return"
 _VARSHA = "engine.varshaphal.record"
 _TAJIKA = "engine.varshaphal.tajika_dignity"
+_TAJIKA_ASPECT = "engine.varshaphal.tajika_aspect"
 _EVENTS = "engine.transits.events"
 _NAVAMSA = "engine.astrology.navamsa_chart"
 _DASHAMSA = "engine.astrology.dashamsa_chart"
@@ -397,6 +398,30 @@ ARTIFACT_DECLARATIONS = {
             "G6_negative_controls": "runs the other gates' checks against substituted copies of the module, so no "
                                     "production callable is the thing under test",
             "G7_non_invasiveness_and_mutation": "checks pinned blobs and the committed mutation audit; it calls no "
+                                                "production callable",
+        },
+    },
+    # ADR-0155 s5: certified support pending the CEO's checkpoint and the owner's ratification; not a production input.
+    "TAJIKA_ASPECT_V1_certification.json": {
+        "capabilities": [_cap(
+            "varshaphal.tajika_aspect",
+            _fn(f"{_TAJIKA_ASPECT}.place", "A1_numeric_method", "A2_known_answers"),
+            _fn(f"{_TAJIKA_ASPECT}.aspect_value", "A1_numeric_method", "A2_known_answers"),
+            _fn(f"{_TAJIKA_ASPECT}.value_interval", "A1_numeric_method"),
+            _fn(f"{_TAJIKA_ASPECT}.o1_class", "A1_numeric_method", "A3_orb_membership"),
+            _fn(f"{_TAJIKA_ASPECT}.configuration", "A2_known_answers", "A3_orb_membership", "A4_retrograde_and_station"),
+            _fn(f"{_TAJIKA_ASPECT}.issue_component", "A3_orb_membership", "A6_component_and_stability"),
+            _fn(f"{_TAJIKA_ASPECT}.component_payload", "A6_component_and_stability"),
+            *(_data(f"{_TAJIKA_ASPECT}.{name}", "A0_witness_and_transcription") for name in (
+                "ASPECT_PLACES", "PLACE_KIND", "PLACE_VALUE", "N3_RULES", "ORBS", "PERFECTED_LIMIT", "ISARAPHA_LIMIT",
+                "STATION_SPEED", "RELATIVE_SPEED", "ACCELERATION_BOUNDS", "SPEED_DEPARTURE_BOUNDS")),
+        )],
+        "empty_exercises": {
+            "A5_isolation": "reads the module's imports by syntax tree and its public API and dataclasses by inspection; "
+                            "no production callable's output is under test",
+            "A7_negative_controls": "runs the other gates' checks against substituted copies of the module, so no "
+                                    "production callable is the thing under test",
+            "A8_non_invasiveness_and_mutation": "checks pinned blobs and the committed mutation audit; it calls no "
                                                 "production callable",
         },
     },
