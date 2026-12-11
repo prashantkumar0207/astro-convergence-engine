@@ -611,6 +611,24 @@ def imported_names(text):
     return names
 
 
+#: ADR-0156 s7 (Amendment A1): the one engine module that may name TAJIKA_ASPECT_V1, VARSHESH_V1, which DP-045 s12.1 makes
+#: depend on it. Every other engine module that names it still fails A5.
+DECLARED_CONSUMERS = frozenset({"engine/varshaphal/varshesh.py"})
+
+
+def reaching_modules(root):
+    """The engine modules under `root`, outside the tests and the module itself, that name TAJIKA_ASPECT_V1, sorted."""
+
+    found = []
+    for path in sorted((root / "engine").rglob("*.py")):
+        if "tests" in path.parts or path.relative_to(root) == MODULE.relative_to(ROOT):
+            continue
+        text = path.read_text(encoding="utf-8-sig")
+        if "tajika_aspect" in text or any("tajika_aspect" in name for name in imported_names(text)):
+            found.append(path.relative_to(root).as_posix())
+    return found
+
+
 def check_a5(ctx):
     """A5: s5.6's import rule, by AST, over the module under test."""
 
@@ -1037,12 +1055,10 @@ def gate_a4(ctx):
 
 def gate_a5(ctx):
     require("A5", check_a5(ctx))
-    for path in sorted((ROOT / "engine").rglob("*.py")):
-        if "tests" in path.parts or path == MODULE:
-            continue
-        text = path.read_text(encoding="utf-8-sig")
-        if "tajika_aspect" in text or any("tajika_aspect" in name for name in imported_names(text)):
-            fail(f"A5: {path.relative_to(ROOT).as_posix()} reaches TAJIKA_ASPECT_V1; nothing may")
+    reaching = reaching_modules(ROOT)
+    if reaching != sorted(DECLARED_CONSUMERS):
+        undeclared = sorted(set(reaching) - DECLARED_CONSUMERS)
+        fail(f"A5: {undeclared or reaching} reaches TAJIKA_ASPECT_V1; only ADR-0156 s7's declared consumer may")
     public = {name for name, value in vars(ta).items() if not name.startswith("_") and
               (inspect.isclass(value) or inspect.isfunction(value)) and value.__module__ == ta.__name__}
     if public != PUBLIC_CLASSES | set(PUBLIC_FUNCTIONS):
@@ -1058,7 +1074,7 @@ def gate_a5(ctx):
     if not (control["A2"] and control["A5"]):
         fail("A5: NC1 (Parashari drishti in place of the places) is not rejected by A2 and A5")
     imports = sorted(n for n in imported_names(SOURCE) if n.split(".")[0] not in sys.stdlib_module_names and n != "__future__")
-    return {"imports": imports, "public_api": sorted(public), "no_engine_module_reaches_it": True,
+    return {"imports": imports, "public_api": sorted(public), "engine_modules_reaching_it": reaching,
             "nc1": {k: len(v) for k, v in control.items()}}
 
 

@@ -382,8 +382,10 @@ def test_the_module_imports_only_the_standard_library_and_p1():
 
 
 def test_nothing_else_in_engine_imports_the_module():
+    # ADR-0156 s7 (Amendment A1): VARSHESH_V1 is the one declared consumer (DP-045 s12.1); every other engine module still fails.
+    declared = {"engine/varshaphal/varshesh.py"}
     for path in (ROOT / "engine").rglob("*.py"):
-        if "tests" in path.parts or path.name == "tajika_aspect.py":
+        if "tests" in path.parts or path.name == "tajika_aspect.py" or path.relative_to(ROOT).as_posix() in declared:
             continue
         assert "tajika_aspect" not in path.read_text(encoding="utf-8-sig"), path
 
