@@ -1,0 +1,411 @@
+{
+ "capability": "VARSHESH_V1",
+ "adr": "ADR-0156 s5",
+ "nature": "synthetic known answers, worked by hand from s5.1 and s5.4 before code",
+ "roles": [
+  "natal_lagna_lord",
+  "varsha_lagna_lord",
+  "muntha_lord",
+  "triplicity_lord",
+  "day_night_lord"
+ ],
+ "weak_limit": "5",
+ "chain": "L1 with P4-W first and P4-T",
+ "chain_cases": [
+  {
+   "case": "K1",
+   "reaches": "W over an aspecting candidate at exactly 5",
+   "roles": {
+    "natal_lagna_lord": "Sun",
+    "varsha_lagna_lord": "Moon",
+    "muntha_lord": "Saturn",
+    "triplicity_lord": "Venus",
+    "day_night_lord": "Mercury"
+   },
+   "strengths": {
+    "Sun": "4",
+    "Moon": "5",
+    "Saturn": "3",
+    "Venus": "9/2",
+    "Mercury": "2"
+   },
+   "aspects": {
+    "Sun": false,
+    "Moon": true,
+    "Saturn": false,
+    "Venus": false,
+    "Mercury": false
+   },
+   "values": {
+    "Moon": "45"
+   },
+   "expected": "ALL_WEAK_MUNTHA_LORD;Saturn"
+  },
+  {
+   "case": "K2",
+   "reaches": "L1 step 1; a stronger candidate that does not aspect is passed over",
+   "roles": {
+    "natal_lagna_lord": "Sun",
+    "varsha_lagna_lord": "Moon",
+    "muntha_lord": "Saturn",
+    "triplicity_lord": "Venus",
+    "day_night_lord": "Mercury"
+   },
+   "strengths": {
+    "Sun": "12",
+    "Moon": "8",
+    "Saturn": "6",
+    "Venus": "10",
+    "Mercury": "7"
+   },
+   "aspects": {
+    "Sun": false,
+    "Moon": true,
+    "Saturn": true,
+    "Venus": true,
+    "Mercury": false
+   },
+   "values": {
+    "Moon": "20",
+    "Saturn": "50",
+    "Venus": "10"
+   },
+   "expected": "STRONGEST_ASPECTING;Venus"
+  },
+  {
+   "case": "K3",
+   "reaches": "L1 step 2: DP-045 s8.5's synthetic example under N3; aspects and values from the positions",
+   "roles": {
+    "natal_lagna_lord": "Sun",
+    "varsha_lagna_lord": "Moon",
+    "muntha_lord": "Saturn",
+    "triplicity_lord": "Venus",
+    "day_night_lord": "Mercury"
+   },
+   "strengths": {
+    "Sun": "9",
+    "Moon": "41/5",
+    "Saturn": "23/2",
+    "Venus": "23/2",
+    "Mercury": "7"
+   },
+   "positions": {
+    "varsha_lagna": "102",
+    "Sun": "75",
+    "Moon": "345",
+    "Saturn": "192",
+    "Venus": "42",
+    "Mercury": "135"
+   },
+   "aspects": {
+    "Sun": false,
+    "Moon": true,
+    "Saturn": true,
+    "Venus": true,
+    "Mercury": false
+   },
+   "values": {
+    "Moon": "3",
+    "Saturn": "30",
+    "Venus": "40"
+   },
+   "expected": "GREATER_ASPECT;Venus",
+   "n2_values": {
+    "Saturn": "30",
+    "Venus": "15"
+   }
+  },
+  {
+   "case": "K4",
+   "reaches": "L1 step 3: aspect and strength equal; the Muntha lord is not among the tied",
+   "roles": {
+    "natal_lagna_lord": "Mars",
+    "varsha_lagna_lord": "Jupiter",
+    "muntha_lord": "Saturn",
+    "triplicity_lord": "Sun",
+    "day_night_lord": "Venus"
+   },
+   "strengths": {
+    "Mars": "10",
+    "Jupiter": "10",
+    "Saturn": "6",
+    "Sun": "7",
+    "Venus": "8"
+   },
+   "aspects": {
+    "Mars": true,
+    "Jupiter": true,
+    "Saturn": true,
+    "Sun": false,
+    "Venus": false
+   },
+   "values": {
+    "Mars": "30",
+    "Jupiter": "30",
+    "Saturn": "45"
+   },
+   "expected": "EQUAL_MUNTHA_LORD;Saturn"
+  },
+  {
+   "case": "K5",
+   "reaches": "L1 step 4: none aspects",
+   "roles": {
+    "natal_lagna_lord": "Mars",
+    "varsha_lagna_lord": "Jupiter",
+    "muntha_lord": "Saturn",
+    "triplicity_lord": "Sun",
+    "day_night_lord": "Venus"
+   },
+   "strengths": {
+    "Mars": "6",
+    "Jupiter": "11",
+    "Saturn": "7",
+    "Sun": "9",
+    "Venus": "3"
+   },
+   "aspects": {
+    "Mars": false,
+    "Jupiter": false,
+    "Saturn": false,
+    "Sun": false,
+    "Venus": false
+   },
+   "values": {},
+   "expected": "STRONGEST_NO_ASPECT;Jupiter"
+  },
+  {
+   "case": "K6",
+   "reaches": "P4-T: none aspects, the Muntha lord among the tied strongest",
+   "roles": {
+    "natal_lagna_lord": "Mars",
+    "varsha_lagna_lord": "Jupiter",
+    "muntha_lord": "Saturn",
+    "triplicity_lord": "Sun",
+    "day_night_lord": "Venus"
+   },
+   "strengths": {
+    "Mars": "6",
+    "Jupiter": "11",
+    "Saturn": "11",
+    "Sun": "9",
+    "Venus": "3"
+   },
+   "aspects": {
+    "Mars": false,
+    "Jupiter": false,
+    "Saturn": false,
+    "Sun": false,
+    "Venus": false
+   },
+   "values": {},
+   "expected": "NO_ASPECT_TIE_MUNTHA_LORD;Saturn"
+  },
+  {
+   "case": "K7",
+   "reaches": "P4-T: none aspects, the Muntha lord not among the tied strongest",
+   "roles": {
+    "natal_lagna_lord": "Mars",
+    "varsha_lagna_lord": "Jupiter",
+    "muntha_lord": "Saturn",
+    "triplicity_lord": "Sun",
+    "day_night_lord": "Venus"
+   },
+   "strengths": {
+    "Mars": "11",
+    "Jupiter": "11",
+    "Saturn": "7",
+    "Sun": "9",
+    "Venus": "3"
+   },
+   "aspects": {
+    "Mars": false,
+    "Jupiter": false,
+    "Saturn": false,
+    "Sun": false,
+    "Venus": false
+   },
+   "values": {},
+   "expected": "NO_UNIQUE_RESULT"
+  },
+  {
+   "case": "K8",
+   "reaches": "multiplicity: one planet in all five roles",
+   "roles": {
+    "natal_lagna_lord": "Mars",
+    "varsha_lagna_lord": "Mars",
+    "muntha_lord": "Mars",
+    "triplicity_lord": "Mars",
+    "day_night_lord": "Mars"
+   },
+   "strengths": {
+    "Mars": "8"
+   },
+   "aspects": {
+    "Mars": false
+   },
+   "values": {},
+   "expected": "STRONGEST_NO_ASPECT;Mars"
+  },
+  {
+   "case": "K9",
+   "reaches": "multiplicity: one planet in three roles is not tied with itself",
+   "roles": {
+    "natal_lagna_lord": "Jupiter",
+    "varsha_lagna_lord": "Jupiter",
+    "muntha_lord": "Saturn",
+    "triplicity_lord": "Sun",
+    "day_night_lord": "Jupiter"
+   },
+   "strengths": {
+    "Jupiter": "9",
+    "Saturn": "8",
+    "Sun": "7"
+   },
+   "aspects": {
+    "Jupiter": true,
+    "Saturn": true,
+    "Sun": false
+   },
+   "values": {
+    "Jupiter": "10",
+    "Saturn": "40"
+   },
+   "expected": "STRONGEST_ASPECTING;Jupiter"
+  },
+  {
+   "case": "K10",
+   "reaches": "multiplicity: one planet in four roles; W at exactly 5",
+   "roles": {
+    "natal_lagna_lord": "Venus",
+    "varsha_lagna_lord": "Venus",
+    "muntha_lord": "Venus",
+    "triplicity_lord": "Venus",
+    "day_night_lord": "Moon"
+   },
+   "strengths": {
+    "Venus": "5",
+    "Moon": "5"
+   },
+   "aspects": {
+    "Venus": true,
+    "Moon": true
+   },
+   "values": {
+    "Venus": "60",
+    "Moon": "0"
+   },
+   "expected": "ALL_WEAK_MUNTHA_LORD;Venus"
+  },
+  {
+   "case": "K11",
+   "reaches": "W's boundary: 5 + 2^-40 is not weak",
+   "roles": {
+    "natal_lagna_lord": "Sun",
+    "varsha_lagna_lord": "Moon",
+    "muntha_lord": "Saturn",
+    "triplicity_lord": "Venus",
+    "day_night_lord": "Mercury"
+   },
+   "strengths": {
+    "Sun": "4",
+    "Moon": "5497558138881/1099511627776",
+    "Saturn": "3",
+    "Venus": "9/2",
+    "Mercury": "2"
+   },
+   "aspects": {
+    "Sun": false,
+    "Moon": true,
+    "Saturn": false,
+    "Venus": false,
+    "Mercury": false
+   },
+   "values": {
+    "Moon": "45"
+   },
+   "expected": "STRONGEST_ASPECTING;Moon"
+  },
+  {
+   "case": "K12",
+   "reaches": "W over the no-aspect rule; one planet in two roles",
+   "roles": {
+    "natal_lagna_lord": "Mars",
+    "varsha_lagna_lord": "Venus",
+    "muntha_lord": "Mars",
+    "triplicity_lord": "Venus",
+    "day_night_lord": "Moon"
+   },
+   "strengths": {
+    "Mars": "2",
+    "Venus": "5",
+    "Moon": "1"
+   },
+   "aspects": {
+    "Mars": false,
+    "Venus": false,
+    "Moon": false
+   },
+   "values": {},
+   "expected": "ALL_WEAK_MUNTHA_LORD;Mars"
+  }
+ ],
+ "candidate_cases": [
+  {
+   "case": "CA1",
+   "inputs": [
+    4,
+    3,
+    10,
+    "day",
+    2,
+    11
+   ],
+   "expected": [
+    "Sun",
+    "Moon",
+    "Saturn",
+    "Venus",
+    "Mercury"
+   ],
+   "note": "DP-045 s8.5: natal Leo, Varsha Lagna Cancer, Muntha Aquarius (n = 30), day, Sun in Gemini, Moon in Pisces"
+  },
+  {
+   "case": "CA2",
+   "inputs": [
+    4,
+    3,
+    10,
+    "night",
+    2,
+    11
+   ],
+   "expected": [
+    "Sun",
+    "Moon",
+    "Saturn",
+    "Mars",
+    "Jupiter"
+   ],
+   "note": "CA1 by night: T1's Cancer night ruler, and the Moon's sign lord"
+  },
+  {
+   "case": "CA3",
+   "inputs": [
+    0,
+    7,
+    0,
+    "day",
+    0,
+    5
+   ],
+   "expected": [
+    "Mars",
+    "Mars",
+    "Mars",
+    "Mars",
+    "Mars"
+   ],
+   "note": "one planet in all five roles: natal Aries, Varsha Lagna Scorpio, Muntha Aries (n a multiple of 12), day, Sun in Aries"
+  }
+ ]
+}

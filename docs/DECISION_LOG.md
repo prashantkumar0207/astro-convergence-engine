@@ -19269,6 +19269,223 @@ sign "<=" and the dash "-":
   row, are that record.
 - **Effect:** `TAJIKA_ASPECT_V1` is in force on `main` from `db7aa38`. `ADR-0155` is closed. Varshaphal has 3 of 6 packages certified.
 
+### 5. Design freeze, before code (2026-12-11)
+
+Frozen in this commit, before any P4 code exists. `reports/varshesh_v1/freeze.json` (committed here) holds the known-answer cases of
+s5.9 with their expected values, worked by hand from s5.4's rules. The holdout seed is the full SHA of this commit (s5.10).
+
+| File | SHA-256 |
+|---|---|
+| `reports/varshesh_v1/freeze.json` | `73d43b558d0b104ceddf589b96ed79ee0c35781b4bfef669ebd9967ca0ece1c4` |
+
+#### 5.1 The candidates (W2 ST 1.62; `DP-045` s8.1)
+
+All five are read from the base record (P1) and P2's tables. Signs are numbered 0 (Aries) to 11 (Pisces); `lord(s)` is P2's domicile
+ruler `DOMICILE[s]`.
+
+| Role | Planet | Source |
+|---|---|---|
+| `natal_lagna_lord` | `lord(n)`, where the natal ascendant's sign `n = (M - y) mod 12` | `M` the Muntha sign and `y` the completed years: P1's M1 is `M = (n + y) mod 12` |
+| `varsha_lagna_lord` | `lord(L)`, `L` the Varsha Lagna's sign | P1 |
+| `muntha_lord` | `lord(M)` | P1 |
+| `triplicity_lord` | P2's `triplicity_ruler(L, day_night)` (D19 = T1) | P1, P2 |
+| `day_night_lord` | by day `lord(sign of the Sun)`, by night `lord(sign of the Moon)` | P1 |
+
+**Multiplicity (V2).** A planet holding several roles is one candidate. Its roles are listed in the trace, its strength is counted once,
+and it is never tied with itself.
+
+#### 5.2 Aspect to the Varsha Lagna, and the greater aspect (`DP-045` s8.2)
+
+- **Aspects:** a candidate aspects the Varsha Lagna when P3's `place(candidate, Varsha Lagna)` is an aspect place (1, 3, 4, 5, 7, 9, 10
+  or 11; P3's `ASPECT_PLACES`). Place 1, the candidate in the Varsha Lagna's own sign, aspects it.
+- **The greater aspect:** P3's `aspect_value(candidate longitude, Varsha Lagna longitude).value`, D7's N3, exact. The candidate is the
+  aspecting body and the Varsha Lagna's degree the aspected point.
+  - The value follows the remainder band, as P3 froze it (`ADR-0155` s5.1). A candidate that aspects by place can therefore have the value 0
+    (its remainder band has no rule when the Varsha Lagna's degree within its sign is below the candidate's). That is P3's geometry,
+    reused unchanged, and disclosed here.
+
+#### 5.3 Strength (`DP-045` s8.3)
+
+The pancavargi (vimshopaka) strength of P2, at most 20: `TAJIKA_DIGNITY_V1`'s `dignity(planet, longitude).vimshopaka`, exact. It depends on
+F4, so every strength-derived output carries P2's `SOURCE_SELECTION` (D9: F4, low source-selection confidence; provenance, not a computed
+confidence).
+
+#### 5.4 The chain, with its precedence explicit (D8 = L1, P4-W, P4-T)
+
+For the distinct candidates `C`, the Muntha lord `m`, the strengths `s`, the aspecting candidates `S`, and the N3 values `v`. Each step is
+tried only if every earlier step did not decide. Equality is exact (`Fraction`).
+
+| Order | Step | Condition | Value |
+|---|---|---|---|
+| 1 | W, all weak (P4-W; ST 1.64) | `s(c) <= 5` for every `c` in `C` | `ALL_WEAK_MUNTHA_LORD;m` |
+| 2 | L1 step 1 (ST 1.63) | `S` not empty; `T` = the candidates of `S` with the greatest strength; `T` has one member `t` | `STRONGEST_ASPECTING;t` |
+| 3 | L1 step 2 (ST 1.63) | `T` has two or more; `U` = the members of `T` with the greatest `v`; `U` has one member `u` | `GREATER_ASPECT;u` |
+| 4 | L1 step 3 (ST 1.64) | `U` has two or more | `EQUAL_MUNTHA_LORD;m` |
+| 5 | L1 step 4 (ST 1.64) | `S` empty; `T` = the candidates of `C` with the greatest strength; `T` has one member `t` | `STRONGEST_NO_ASPECT;t` |
+| 6 | P4-T | `S` empty; `T` has two or more; `m` is in `T` | `NO_ASPECT_TIE_MUNTHA_LORD;m` |
+| 7 | P4-T | `S` empty; `T` has two or more; `m` is not in `T` | `NO_UNIQUE_RESULT` |
+
+- **W comes first**, before L1 step 1 as well as step 4 (s3's reading of ST 1.64). It is the owner's "explicit precedence", put to the CEO.
+- **Step 3 is L1 as read:** the Muntha lord, whether or not it is among the tied (s3). P4-T applies to the no-aspect tie only.
+- **The vocabulary is closed:** six step names, each with one of the seven planets, and `NO_UNIQUE_RESULT`; 43 values. L2's final line
+  (W1 printed 461) has no value and cannot be produced (V4). Nothing is interpreted.
+
+#### 5.5 Decision surfaces (`DP-045` s13, P4 item 3)
+
+| Output | Surfaces |
+|---|---|
+| `candidate.natal_lagna_lord`, `candidate.muntha_lord` | The natal ascendant's sign cusps |
+| `candidate.varsha_lagna_lord` | The Varsha Lagna's sign cusps |
+| `candidate.triplicity_lord` | The Varsha Lagna's sign cusps; day or night (the Sun at the horizon) |
+| `candidate.day_night_lord` | Day or night; the Sun's sign cusps by day, the Moon's by night |
+| `year_lord` | Every surface above; each candidate's sign cusps (its place to the Varsha Lagna); each candidate's strength at 5; equal strengths of two candidates; equal N3 values of two candidates; and, through those, P2's strength surfaces (the dignity boundaries, the arc from the fall) and P3's band edges |
+
+#### 5.6 Uncertainty, lineage and the component record
+
+**Issuance.** `issue_component(store, entities, base)` reads the base through P1's checked loader, as P2 and P3 do, and issues the P2 and
+P3 components from the same base through their own `issue_component`. It refuses an unknown, malformed, tampered, hand-built, relabelled
+or superseded base, a store that is not a `VarshaphalStore`, and an `AnnualBase` object in place of an identity. It is not persisted;
+the base and P1's store are unchanged.
+
+**Lineage.** The component names its base and the identities of the P2 and P3 components it used. Both are checked to name the same base.
+A reissue is byte-identical.
+
+**Outputs: 6 per base.** `candidate.<role>` for the five roles, and `year_lord`.
+
+**Inputs over the interval:**
+- **Signs:** the possible sets of P1's `muntha`, `varsha_lagna`, `day_night` and `sign.<p>` for the seven planets.
+- **Strengths:** each planet's closed interval `[infimum, supremum]` from the P2 component (its attained flags are relaxed to closed).
+- **N3 values to the Varsha Lagna degree:** P3's `value_interval(d - rho, d + rho)`, with `d = (VL - L(c)) mod 360` at the recorded birth,
+  `rho = R(c) + R(ascendant)`, `R(x) = B(x) Delta + ETA`, `Delta = max(t* - r0, r1 - t*)`, P1's `RATE_BOUNDS` (with `ascendant`) and `ETA`.
+  When `2 rho >= 360`, `[0, 60]`.
+
+**Possible values.** The union, over every combination of the sign sets' product (each combination fixes `C`, `m` and `S`), of the
+values s5.4 can give when each strength and value ranges independently over its closed interval. For closed, independent intervals
+the feasibility is exact:
+- W: every `c` in `C` has `low(c) <= 5`.
+- Not W, `S` not empty, a top set `T` within `S`: `max low(T) <= min high(T) = H`, `H > max low(S \ T)`, and (`H > 5` or some `c` in
+  `C \ S` has `high(c) > 5`). Within `T`, a top set `U` by the value intervals: `max low(U) <= min high(U) = H'` and
+  `H' > max low(T \ U)`.
+- Not W, `S` empty, a top set `T` within `C`: `max low(T) <= min high(T) = H`, `H > max low(C \ T)` and `H > 5`.
+
+The strengths and values of different planets move together in time, and the bounds are relaxed to closed, so this set is a sound
+superset, not a tight one.
+
+**The recorded birth.** The same evaluation over the `ETA` box: each sign set is P1's at-recorded value (or the base's possible set where
+P1 records none), each strength P2's `interval_dignity(p, L - ETA, L + ETA)`, each value P3's `value_interval(d - 2 ETA, d + 2 ETA)`. Its
+one value, when it has one, is the attained value.
+
+**States.** One possible value: `STABLE`. Otherwise `UNKNOWN`, with the possible values and the attained value. No `UNSTABLE`: no instant
+but `t*` is evaluated. `UNKNOWN` with no possible value when:
+- the base's `muntha`, `varsha_lagna` or `day_night` has no possible value, or `t*` lies outside `[r0, r1]` (every output);
+- a role's sign input has no possible value (that role, and `year_lord`);
+- a planet that can be a candidate has an `UNKNOWN` P2 strength, or no possible sign (`year_lord`).
+
+**The trace (every step recorded, `DP-045` s8.4).** At the recorded birth, when every sign input has a recorded value: each distinct
+candidate with its roles, sign, place to the Varsha Lagna, aspect, strength and N3 value (exact, from the base's longitudes), then each
+step of s5.4 tried in order with its finding, then the value. Otherwise no trace, with the reason.
+
+#### 5.7 Module, API and isolation
+
+**One new module,** `engine/varshaphal/varshesh.py`. Public API, exactly:
+
+| Name | What |
+|---|---|
+| `VarsheshError` | Every refusal |
+| `candidates(natal_sign, varsha_lagna_sign, muntha_sign, day_night, sun_sign, moon_sign)` | The five `(role, planet)` pairs of s5.1 |
+| `choose(roles, strengths, aspects, values)` -> `Choice` | s5.4 at one point: the value, the step, the candidates, the aspecting, and each step's finding |
+| `possible_values(roles, strengths, aspects, values)` | s5.6's feasibility: `strengths` and `values` as closed `(low, high)` intervals, `aspects` one flag per candidate |
+| `issue_component(store, entities, base)` -> `VarsheshComponent` | s5.6 |
+| `component_payload(component)` | Its canonical bytes |
+
+`Choice`, `Bound`, `Trace`, `VarsheshState` and `VarsheshComponent` are frozen dataclasses. Refused: a role set other than the five; a
+planet outside the seven; a strength or value that is a bool, not a real number, NaN or infinite; an interval with `low > high`; a
+candidate without a strength, or an aspecting candidate without a value.
+
+**Isolation (V5):** it imports only the standard library, `engine.varshaphal.record`, `engine.varshaphal.tajika_dignity` and
+`engine.varshaphal.tajika_aspect` (`DP-045` s13: P4 depends on P1 to P3). Nothing from `engine.parashari`, `engine.astrology`, KP,
+interpretation or convergence. No other engine module imports it. P1's, P2's and P3's files stay byte-identical to `db7aa38`.
+
+#### 5.8 Constants
+
+- **`WEAK_LIMIT = 5`**, inclusive (P4-W). The only new value.
+- Inherited, read from the modules: P1's `ETA` and `RATE_BOUNDS`; P2's `DOMICILE`, `triplicity_ruler` and the strength; P3's
+  `ASPECT_PLACES`, `place`, `aspect_value` and `value_interval`. None is copied.
+
+#### 5.9 Acceptance criteria
+
+| # | Gate | Passes when |
+|---|---|---|
+| V1 | The chain over a synthetic set reaching every step (`DP-045` s12.1 V1) | (a) `freeze.json`'s cases K1 to K12, each asserting its step and value, including `DP-045` s8.5's example under N3 (`GREATER_ASPECT;Venus`, 40 against Saturn's 30), give exactly their frozen values, and every row of s5.4 is reached. (b) `choose` equals the validator's independent chain on 20000 seeded cases with strengths and values drawn from small grids that force ties and the value 5. (c) `possible_values` equals the validator's brute force (every order of the interval ends, 5 and the midpoints between them) on 400 seeded interval cases |
+| V2 | Candidate multiplicity (V2) | (a) `candidates` equals the validator's for every input: 12 x 12 x 12 x 2 x 12 x 12 = 497664. (b) Cases with one planet in two, three, four and five roles are one candidate, with no self-tie (K8 to K10). (c) On the holdout, every `candidate.<role>` equals the validator's where the scan is constant |
+| V3 | The no-aspect and all-weak paths (V3) | `s = 5` exactly is weak and the next value above (`5 + 2^-40`) is not; W wins over an aspecting candidate (K1) and over the no-aspect rule; P4-T both ways (K6, K7); step 3 gives the Muntha lord when it is not among the tied (K4); exact equality decides ties |
+| V4 | "Death" never produced (V4) | Every value from V1, V2 and the holdout lies in s5.4's 43; no string constant of the module, and no payload, contains `death`, `mrityu` or `marana` (any case) |
+| V5 | Isolation | The import rule of s5.7, by AST; no engine module imports `varshesh`; P1, P2 and P3 equal `db7aa38` by blob |
+| V6 | Component, lineage and stability | (a) On the 24 holdout births: each component names its base and the P2 and P3 components issued from it; the base is unchanged; a reissue is byte-identical; the payload has exactly s5.6's fields. (b) Against the validator's dense joint scan (birth times across the natal window, each paired with its return instant by linear interpolation of `[r0, r1]`; at most 30 seconds a sample): `STABLE` means the scan's one value; `UNKNOWN` means the attained value (if any) lies in the scan, and the scan in the possible set. Every scanned Varsha Lagna longitude lies within its enclosure, and every scanned N3 value within its interval. (c) Where every margin of the recorded birth is clear (signs and the horizon 0.01 degree, strengths and values 0.001 from 5 and from each other), the at-recorded value equals the validator's, and the trace's candidates, strengths and values agree with the validator's to 1e-9. (d) At least 12 of the 24 `year_lord` outputs, and 90 of the 144 outputs, are `STABLE`. (e) Constructed: c1, an `hour` birth from the seed with `year_lord` `UNKNOWN` and two or more possible values containing the scan's; c2, a candidate planet's failed P2 strength gives `year_lord` `UNKNOWN` with no possible value; c3, ends-only evaluation (NC11) misses a value that V1(c)'s brute force finds. (f) Refusals, each with its own message: hand-built, relabelled, tampered, superseded, malformed identity, wrong store, `AnnualBase` object |
+| V7 | Negative controls | Every control of s5.11 is rejected by the gate named there |
+| V8 | Non-invasiveness and mutation | The pinned files equal `db7aa38` by raw bytes: `SOLAR_RETURN_V1`, the kernel, the CONVERGENCE files, P1, P2, P3 and their pin sets. At least 30 named mutants (s5.11), all killed, any equivalent proved. pytest with no skip. Every prior certifier and validator passes; every other artifact differs only in volatile fields and the anti-fitting module count. CI 4/4 |
+
+**Expected consequence, declared now.** A new module, certifier and validator raise the anti-fitting module count in every artifact. C4's
+reachability counts change by the new public functions. The certification lists go from 29 and 27 to 30 and 28.
+
+#### 5.10 Holdout and cases
+
+- **Seed:** the full SHA of the commit that introduces this section.
+- **Holdout:** 24 synthetic births from `SHA-256(seed:varshesh:i)` by `ADR-0150` s4's rules, as P2 and P3 draw them. Precision cycles
+  through `second`, `minute` and `hour`, and certainty through `documented`, `reported` and `uncertain`. Expected values come only from
+  the independent validator. The holdout is used once.
+- **Order:** the module, its tests and the validator are committed before the holdout is drawn.
+- **The validator** imports nothing from `engine`. It builds the candidates, aspect, strength, N3 and the chain by its own routes, reusing
+  only the P1, P2 and P3 validators' independent references (positions and returns; the witness tables, the strength and the
+  triplicity; the place and N3).
+- **Development:** hand-made synthetic values only. No real or book chart. `DP-045` s8.5's example is synthetic.
+
+#### 5.11 Negative controls and the mutation plan, named before code
+
+| NC | Substitution | Rejected by |
+|---|---|---|
+| NC1 | L1a: at equal strength, the Sun's sign lord by day or the Moon's by night | V1 |
+| NC2 | W dropped | V1, V3 |
+| NC3 | W after L1 step 1 (applied only when none aspects) | V3 |
+| NC4 | W exclusive (`< 5`) | V3 |
+| NC5 | The no-aspect tie always to the Muntha lord | V3 |
+| NC6 | The no-aspect tie to the first tied candidate in role order | V3 |
+| NC7 | Parashari drishti in place of the places (7th; Mars 4th and 8th, Jupiter 5th and 9th, Saturn 3rd and 10th) | V1 |
+| NC8 | L2's order: the greatest aspect first, then strength | V1 |
+| NC9 | Candidates counted per role, so a planet with two roles ties with itself | V2 |
+| NC10 | The day and night lords exchanged | V2 |
+| NC11 | Possible values from the interval ends only | V1(c), V6(e) |
+| NC12 | N2 (`DP-045` s8.5) in place of N3 for the greater aspect | V1 |
+| NC13 | A hand-built base | V6(f) |
+| NC14 | An import of `engine.parashari.drishti` planted in the module | V5 |
+| NC15 | L2's final line ("death") as the value for no unique result | V4 |
+| NC16 | The P2 component's identity replaced by the base's in the lineage | V6(a) |
+
+**Mutation plan (V8), M1 to M32:**
+
+| Range | Mutants |
+|---|---|
+| M1 to M4 (W) | the limit 4; `<` for `<=`; W after step 1; W dropped |
+| M5 to M11 (chain) | step 1 the weakest; a tie in step 1 broken by role order; step 2 the smaller value; step 3 the first tied; step 4 over all candidates even when one aspects; P4-T the Muntha lord unconditionally; P4-T always no unique result |
+| M12 to M15 (aspect) | place 2 an aspect place; place 1 not one; the place counted from the Varsha Lagna to the candidate; the N3 value from the Varsha Lagna to the candidate |
+| M16 to M20 (candidates) | the natal sign taken as the Muntha sign; the triplicity's day and night exchanged; the Sun's sign lord by night; the triplicity lord dropped; duplicate candidates not merged |
+| M21 to M28 (uncertainty) | the strengths at the recorded birth only; `>` for `>=` in the top-set test; the `H > 5` condition dropped; `ETA` dropped from the recorded box; the ascendant's rate bound dropped; the candidate's rate bound dropped; the value intervals at the ends only; the signs at the recorded birth only |
+| M29 to M32 (record) | the superseded check dropped; the P2 identity not linked; the Muntha lord read as the Varsha Lagna's lord in W; the trace omits the steps tried before the deciding step |
+
+#### 5.12 Non-claims
+
+- **Not a reading.** The year lord is computed; it is not interpreted, and no prediction, timing or confidence is produced. L2's final
+  line is not produced. Duruhpha (W1 printed 469) is not applied (`DP-045` s8.4).
+- **Not L1a, L2 or L3.** Only L1, with P4-W and P4-T.
+- **The precedence of W** is s3's reading of W2's commentary; step 3 is L1 as read. Both are put to the CEO.
+- **The strength depends on F4,** selected with low source-selection confidence (D9); every strength-derived output says so.
+- **The possible set is sound, not tight** (s5.6).
+- **W2 was read by one reader** (s3).
+
+#### 5.13 Delegation screen (`ADR-0145`)
+
+Core design, implementation and certification, so Claude's. No Codex interface is available in this session, and no task is assigned.
+
 ---
 
 ## ADR template (copy, do not edit above the line)

@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | INDEX ONLY - navigation aid, not evidence. See "What this file is" below. |
-| Version | 10.26.0 |
+| Version | 10.27.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-11 (`ADR-0156`: P4 `VARSHESH_V1` authorized; D8 = L1 ratified; W2 ST 1.62 to 1.65 verified; P3 closure reconciled.) |
+| Last updated | 2026-12-11 (`ADR-0156` s5: P4 `VARSHESH_V1` design frozen before code.) |
 | Review cadence | Regenerate at the start of a session if stale; not load-bearing if it isn't. |
 
 # AI handoff: current state index
@@ -114,6 +114,14 @@ times are UTC; Git's author times are +05:30.
   - unestimated scope: as listed in S4.
 
 ## Task handoff log (Claude -> ChatGPT, most recent first)
+
+### 2026-12-11 - `ADR-0156` s5: P4 `VARSHESH_V1` design frozen before code
+
+- **Chain:** W (every candidate at most 5: the Muntha lord) first; then L1 steps 1 to 4; P4-T for the no-aspect tie. 43 values;
+  no value for L2's final line.
+- **Uncertainty:** a sound possible set over P1's sign sets, P2's strength intervals and P3's N3 intervals to the Varsha Lagna
+  degree; `STABLE` or `UNKNOWN`. Lineage: the base and the P2 and P3 component identities.
+- **Gates:** V1 to V8; NC1 to NC16; M1 to M32. `reports/varshesh_v1/freeze.json` (K1 to K12, CA1 to CA3). Seed: this commit.
 
 ### 2026-12-11 - `ADR-0156`: P4 `VARSHESH_V1` authorized; D8 = L1 ratified; W2 verified; P3 closure reconciled
 
