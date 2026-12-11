@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | INDEX ONLY - navigation aid, not evidence. See "What this file is" below. |
-| Version | 10.25.0 |
+| Version | 10.26.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-11 (`ADR-0155` s8: P3 ratified; merge of PR #84 authorized; schedule and forecast log started.) |
+| Last updated | 2026-12-11 (`ADR-0156`: P4 `VARSHESH_V1` authorized; D8 = L1 ratified; W2 ST 1.62 to 1.65 verified; P3 closure reconciled.) |
 | Review cadence | Regenerate at the start of a session if stale; not load-bearing if it isn't. |
 
 # AI handoff: current state index
@@ -81,6 +81,8 @@ times are UTC; Git's author times are +05:30.
 | S3 | 2026-12-10 | 2026-12-11 | Varshaphal V1, remaining | 7 to 10 working days: P3 closure 0.5 to 1, P4 1 to 2, P5 2 to 3, P6 2 to 3, integrated exit 1 (items sum to 6.5 to 10, rounded). Assumptions: consistent builder availability, timely owner decisions, no major new defects. At `main` `fbdf6c4`, P3 at `3a9599b` (HOLD); 2 of 6 packages certified | The CEO planning baseline (comment `7586975836`). The original Varshaphal estimate was not recovered and is not invented |
 | S4 | 2026-12-10 | 2026-12-11 | Whole project | Revised ETA: TBD, pending a scope, effort and dependency assessment of the remaining ratified product contract (`ADR-0144`, `PROJECT_ROADMAP` s3, the Q8 closure matrix; not the stale roadmap status rows). Scope to distinguish: Varshaphal, Muhurta, Prashna, Mundane, orthogonal BTR, historical validation and learning, API, UI and production, and additional unresolved product scope. Domain calculation certification is not product release or predictive validity | Comment `7587023998` |
 | S5 | 2026-12-11 | 2026-12-11 | P3 `TAJIKA_ASPECT_V1` closure | See "P3 closure record" below | `ADR-0155`; Git and PR #84 comment times |
+| S6 | 2026-12-10 | 2026-12-11 | P3 `TAJIKA_ASPECT_V1` merge (completes S5) | Merge `db7aa38` at 2026-12-10T20:06:26Z; post-merge CI `48636021037` 4/4 (20:06:29Z to 20:36:03Z); closure checkpoint `7599685280` at 20:36:31Z; CEO closure verification PASS `7609329694` at 2026-12-11T03:59:37Z. Elapsed, calendar: first commit to merge 11 h 12 min; HOLD to merge 8 h 34 min. Working days: unknown; variance against S3: not computable in working days | `ADR-0156` s4; Git, CI and PR #84 comment times. S5's text is not edited |
+| S7 | 2026-12-11 | 2026-12-11 | P4 `VARSHESH_V1` start | Estimate in force: S3's "P4 1 to 2 working days", not re-estimated. Assumptions: S3's (consistent builder availability, timely owner decisions, no major new defects). Start: the owner's authorization, given directly on 2026-12-11 (its time is not evidenced by Git or a comment); the first P4 commit's author time is the evidenced start. Actuals are recorded at P4's checkpoint and closure | `ADR-0156` s1; Git |
 
 **P3 closure record (S5).**
 - **Scope:** P3 `TAJIKA_ASPECT_V1` (`ADR-0155`): geometry and freeze, implementation, certification, one HOLD cycle.
@@ -112,6 +114,15 @@ times are UTC; Git's author times are +05:30.
   - unestimated scope: as listed in S4.
 
 ## Task handoff log (Claude -> ChatGPT, most recent first)
+
+### 2026-12-11 - `ADR-0156`: P4 `VARSHESH_V1` authorized; D8 = L1 ratified; W2 verified; P3 closure reconciled
+
+- **Owner decision** (given directly; `ADR-0156` s1 and s2): D8 chain = L1; all weak = every candidate's strength at most 5;
+  a no-aspect tie gives the Muntha lord only if it is among the tied strongest, otherwise no unique result. P4 only.
+- **W2 ST 1.62 to 1.65** read at printed 28 to 29 before the freeze (`ADR-0156` s3): agrees with `DP-045` s8.1 and s8.4; ST 1.65
+  is L1a, not selected. Rules only, with locators; nothing of W2 enters the repository.
+- **P3 closure** (CEO PASS `7609329694`): merge `db7aa38`, CI `48636021037`, recorded in `ADR-0156` s4 and schedule rows S6, S7.
+- **Records:** state 8.26.0, this handoff 10.26.0. Branch `varshesh-v1` from `db7aa38`. No code yet; the design freeze is next.
 
 ### 2026-12-11 - `ADR-0155` s8: P3 CEO PASS and owner ratification; normal merge of PR #84 authorized; schedule logging started
 

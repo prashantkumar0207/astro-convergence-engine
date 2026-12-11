@@ -19197,6 +19197,78 @@ No merge; no P4 to P6; no real data, prediction or confidence. The verdict is th
 **This records-only delta** (ADR-0155 s8, ENGINE_STATUS 3.8.1, state 8.25.0, handoff 10.25.0) changes no other file against
 `32a1b99`.
 
+## ADR-0156 - VARSHAPHAL P4 (VARSHESH_V1) authorized; D8 chain L1 ratified, with the all-weak limit 5 and the no-aspect tie rule (owner decision)
+
+- **Date:** 2026-12-11
+- **Status:** **ACCEPTED** (owner decision) for s1 and s2. Every later section is Claude's record for the CEO's checkpoint, not a
+  ratification.
+
+### 1. Owner instruction
+
+Given to Claude directly on 2026-12-11, not as a PR comment. ASCII transcription; the section sign is written "ss", the less-than-or-equal
+sign "<=" and the dash "-":
+
+> Owner ratifies D8=L1 and authorizes P4 only. Verify W2 ST 1.62-1.65 before freeze. Adopt strength <=5 for all-weak fallback with
+> explicit precedence; no-aspect strength ties select Muntha lord only if tied strongest, otherwise no unique result. Preserve P1-P3
+> lineage and uncertainty. Execute DP-045 ss12-13 with independent validation and controls. Reconcile P3 closure 7609329694 and
+> schedule log. One consolidated checkpoint. No merge, P5/P6 or prediction.
+
+### 2. The decisions, as ratified
+
+| # | Decision | As ratified | `DP-045` |
+|---|---|---|---|
+| D8 (chain) | The year-lord chain | **L1** (Nilakantha, W2 ST 1.63 to 1.64, printed 28 to 29): (1) the strongest candidate that aspects the Varsha Lagna; (2) at equal strength, the greater aspect; (3) aspect and strength equal, or all weak: the Muntha lord; (4) none aspects: the strongest candidate. L1a (ST 1.65), L2 and L3 are not selected | s8.4 |
+| P4-W | "All weak" | Every candidate's strength **at most 5** (inclusive; `DP-045` s8.3, W1 printed 205: "up to 5 is powerless"). The fallback is the Muntha lord. Its precedence is to be stated explicitly (s5) | s8.3, s13 |
+| P4-T | No candidate aspects, and the strongest are tied | The **Muntha lord only if it is among the tied strongest**; otherwise **no unique result** | s13 |
+
+- **Authorized:** P4, `VARSHESH_V1`, only (`DP-045` s13). The instruction requires, in this order:
+  - W2 ST 1.62 to 1.65 verified before the design freeze (s3);
+  - the design frozen, with an explicit precedence, before code; P1 to P3 lineage and uncertainty preserved;
+  - `DP-045` s12 and s13 executed, with independent validation and controls;
+  - the P3 closure (CEO comment `7609329694`) and the schedule log reconciled (s4);
+  - one consolidated checkpoint.
+- **Not authorized:** a merge; P5, P6 or any other package; prediction. Real or book data stays out (`DP-045` s12.3, and every prior
+  package's rule). `DP-045` stays `PROPOSED`; only D8's chain and the two P4 items above are taken from it.
+
+### 3. W2 ST 1.62 to 1.65, verified before the freeze (2026-12-11)
+
+- **Witness:** W2, Nilakantha's Tajikanilakanthi with Vishvanatha's commentary (Khemraj edition), the owner's library copy, read-only.
+  - SHA-256 `d082510024f88d564e305cb71fa0137e5b272e260abee47c348645d804fe8ddf`, recomputed on 2026-12-11; equal to `DP-045` s2.1's.
+  - Printed page = PDF page - 8. Read at printed 28 and 29 (PDF 36 and 37), with printed 30 for the next verse's start.
+  - Rendered to images outside the repository for reading. No page image, scan or transcription enters the repository (`DP-045`
+    s2.1). What follows is Claude's reading, stated as rules in Claude's own words, with locators.
+- **Reading, by verse:**
+
+| Verse | Printed | Claude's reading (rule only) | Against `DP-045` |
+|---|---|---|---|
+| ST 1.62 | 28 | Five office-holders are named: the lord of the natal ascendant, the lord of the year's ascendant, the Muntha's lord, the triplicity lord of the year's ascendant, and, by day the lord of the Sun's sign, by night the lord of the Moon's sign | Agrees with s8.1 |
+| ST 1.63, with its commentary | 28 to 29 | Of the five, the one of greatest pancavargi strength that aspects the year's ascendant is the year lord. A strong one that does not aspect it does not become the year lord. When the strengths are equal, the one whose aspect is greater is chosen | Agrees with s8.4 L1 steps 1 and 2 |
+| ST 1.64, with its commentary | 29 | When aspect and strength are both equal, or when all are without strength, the Muntha's lord is the year lord. When none of the five aspects, though they are strong, the one numerically strongest is the year lord | Agrees with s8.4 L1 steps 3 and 4 |
+| ST 1.65 | 29 | Introduced as what "some" say: on equal strength the lord of the Sun's sign by day or of the Moon's sign by night; and the Moon's itthasala partner when the Moon would be lord | Agrees with s8.4's L1a; **not selected** (D8 = L1) |
+
+- **Precedence, from the text.** The commentary on ST 1.64 qualifies the no-aspect rule by "though they are strong". Claude reads that
+  as presupposing that the all-weak case has already been taken out, so the all-weak test comes before step 4. The verse lists "all
+  without strength" with the equal case, as the Muntha lord's ground, without limiting it to the no-aspect case; Claude reads it as
+  applying whether or not a candidate aspects, so it comes before step 1 too. This is a reading, frozen in s5 and put to the CEO.
+- **Not stated in W2 at these verses:**
+  - a numeric threshold for "without strength": the owner's P4-W supplies it;
+  - what happens when none aspects and the strongest are tied: the owner's P4-T supplies it;
+  - whether step 3's Muntha lord must itself be among the tied: the verse names the Muntha lord without that condition. L1 is kept as
+    read, and P4-T is applied to the no-aspect tie only, as the instruction words it.
+- **No discrepancy** was found between W2 at these verses and `DP-045` s8.1 and s8.4.
+- **Independence, disclosed:** one reader (Claude), from page images. The CEO can check each row at its locator.
+
+### 4. P3 closure reconciliation (CEO comment `7609329694`)
+
+- **Merge:** PR #84 merged at `db7aa38a3b302df2ce504c45e309efcea70cc9db`, 2026-12-10T20:06:26Z (+05:30 author time 2026-12-11T01:36:25),
+  parents `fbdf6c4` and `91f923b`; its tree `b9a4d7b` equals the final head's. Branch `tajika-aspect-v1` kept at `91f923b`.
+- **CI:** `48631122870` at the final head `91f923b`, and `48636021037` at the merge (2026-12-10T20:06:29Z to 20:36:03Z), each 4/4.
+- **Closure checkpoint:** PR #84 comment `7599685280`, 2026-12-10T20:36:31Z.
+- **CEO closure verification PASS:** comment `7609329694`, 2026-12-11T03:59:37Z. It asks that the closure SHA, CI, timestamp and the
+  verification be recorded at the next authorized records update, with no separate PR. This section, and the schedule log's S6
+  row, are that record.
+- **Effect:** `TAJIKA_ASPECT_V1` is in force on `main` from `db7aa38`. `ADR-0155` is closed. Varshaphal has 3 of 6 packages certified.
+
 ---
 
 ## ADR template (copy, do not edit above the line)
