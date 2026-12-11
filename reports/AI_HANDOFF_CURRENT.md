@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | INDEX ONLY - navigation aid, not evidence. See "What this file is" below. |
-| Version | 10.27.0 |
+| Version | 10.28.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-11 (`ADR-0156` s5: P4 `VARSHESH_V1` design frozen before code.) |
+| Last updated | 2026-12-11 (`ADR-0156` s6 and s7: the restated instruction; B6 recorded with its integration gap; Amendment A1 frozen before code.) |
 | Review cadence | Regenerate at the start of a session if stale; not load-bearing if it isn't. |
 
 # AI handoff: current state index
@@ -83,6 +83,7 @@ times are UTC; Git's author times are +05:30.
 | S5 | 2026-12-11 | 2026-12-11 | P3 `TAJIKA_ASPECT_V1` closure | See "P3 closure record" below | `ADR-0155`; Git and PR #84 comment times |
 | S6 | 2026-12-10 | 2026-12-11 | P3 `TAJIKA_ASPECT_V1` merge (completes S5) | Merge `db7aa38` at 2026-12-10T20:06:26Z; post-merge CI `48636021037` 4/4 (20:06:29Z to 20:36:03Z); closure checkpoint `7599685280` at 20:36:31Z; CEO closure verification PASS `7609329694` at 2026-12-11T03:59:37Z. Elapsed, calendar: first commit to merge 11 h 12 min; HOLD to merge 8 h 34 min. Working days: unknown; variance against S3: not computable in working days | `ADR-0156` s4; Git, CI and PR #84 comment times. S5's text is not edited |
 | S7 | 2026-12-11 | 2026-12-11 | P4 `VARSHESH_V1` start | Estimate in force: S3's "P4 1 to 2 working days", not re-estimated. Assumptions: S3's (consistent builder availability, timely owner decisions, no major new defects). Start: the owner's authorization, given directly on 2026-12-11 (its time is not evidenced by Git or a comment); the first P4 commit's author time is the evidenced start. Actuals are recorded at P4's checkpoint and closure | `ADR-0156` s1; Git |
+| S8 | 2026-12-11 | 2026-12-11 | Backend (B6) | Bounded backend estimate: 24 to 50 person-weeks. Whole-project ETA: TBD (S4 unchanged) | The owner's B6 ratification, PR #84 comment `7609547721`, as stated there; the pinned B6 artifacts were not available to Claude, so its basis is not reproduced (`ADR-0156` s6) |
 
 **P3 closure record (S5).**
 - **Scope:** P3 `TAJIKA_ASPECT_V1` (`ADR-0155`): geometry and freeze, implementation, certification, one HOLD cycle.
@@ -114,6 +115,14 @@ times are UTC; Git's author times are +05:30.
   - unestimated scope: as listed in S4.
 
 ## Task handoff log (Claude -> ChatGPT, most recent first)
+
+### 2026-12-11 - `ADR-0156` s6 and s7: restated instruction, B6 recorded, Amendment A1 frozen before code
+
+- **s6:** the owner's restated P4 instruction; the CEO's selection rules read as s1's (to confirm); B6 (comment `7609547721`)
+  transcribed, its 24 to 50 person-week estimate in row S8; **integration gap:** the pinned B6 ZIP and packets are not available,
+  so R1 to R7, the nine dispositions, AT1 to AT16 and the upstream gates are not integrated or reconstructed.
+- **s7, Amendment A1:** P2's G2 and P3's A5 isolation scans (and their tests) exempt exactly `engine/varshaphal/varshesh.py`,
+  `DP-045` s12.1's declared consumer; NC17 and NC18 prove any other module still fails. For the CEO first.
 
 ### 2026-12-11 - `ADR-0156` s5: P4 `VARSHESH_V1` design frozen before code
 

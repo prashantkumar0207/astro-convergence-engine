@@ -19486,6 +19486,84 @@ reachability counts change by the new public functions. The certification lists 
 
 Core design, implementation and certification, so Claude's. No Codex interface is available in this session, and no task is assigned.
 
+### 6. The owner's restated instruction; the CEO's selection rules; the B6 ratification (2026-12-11)
+
+**The restated instruction,** given to Claude directly on 2026-12-11 after s5's commit. ASCII transcription; the section sign is "ss":
+
+> Owner ratifies D8=L1 and authorizes P4 VARSHESH_V1 only, subject to the CEO's proposed selection rules and targeted W2 verification
+> before design freeze.
+>
+> Execute DP-045 ss12-13. Preserve P1-P3 certification and uncertainty guarantees.
+>
+> Reconcile P3 closure per comment 7609329694 and integrate B6 ratification per comment 7609547721 during the authorized records update.
+>
+> Log P4's 1-2 working-day estimate. Return one consolidated certification checkpoint. No merge, P5/P6, backend implementation or
+> prediction.
+
+- **Consistent with s1.** It adds the B6 integration and names no rule that s1 does not.
+- **The CEO's proposed selection rules.** No GitHub comment carries them separately. Claude reads them as the rules s1 adopts: P4-W (at
+  most 5, with explicit precedence) and P4-T. s5.4 freezes them, with W first. **The CEO is asked to confirm this at the checkpoint.** A
+  difference would be a change to s5.4 before ratification, not a reinterpretation after it.
+- **W2 before the freeze:** s3, committed at `2792262`, before the freeze at `e9c360b`.
+- **P3 closure:** s4. **P4's estimate:** schedule row S7 (S3's 1 to 2 working days).
+
+**B6 (PR #84 comment `7609547721`, 2026-12-11T04:11:21Z).** The owner's instruction, as the comment quotes it, ASCII transcription:
+
+> I ratify B6 R1-R7 as backend architecture constraints only, pinned to ZIP SHA-256
+> ff620a46f70fac9c5c18b3d07d3834e0641cc01924df83383da797db621e2035.
+>
+> Authorize Claude to integrate the accepted decisions, nine finding dispositions, applicable Charter AT1-AT16, upstream acceptance gates
+> and 24-50 person-week estimate during the next appropriate authorized records update. Correct the local-checkout reference and preserve
+> the full ADR-0042 hierarchy.
+>
+> No separate documentation cycle, core interruption, implementation, real-data admission, expenditure, deployment, PR or merge
+> authorization. Preserve the ratified roadmap sequence.
+
+- **Integration gap, flagged as the comment directs.** The hash-pinned ZIP and its upstream packets are not available to Claude in this
+  session. They are not in the repository, and a search of the local workspace and of the owner's Drive found no file with that hash.
+  So the following are **not integrated**, and none is reconstructed:
+  - R1 to R7;
+  - the nine finding dispositions;
+  - the applicable Charter AT1 to AT16;
+  - the upstream acceptance gates;
+  - the local-checkout reference correction.
+
+  Integration waits until the artifacts are supplied. It does not interrupt P4.
+- **Recorded now, from the comment itself:**
+  - the owner's ratification text above;
+  - the baselines the comment names (B0 to B5 at `fbdf6c4`; the B6 review at `db7aa38`);
+  - the bounded backend estimate of 24 to 50 person-weeks, in schedule row S8. The whole-project ETA stays TBD.
+- **Not authorized by B6:** implementation, real data, expenditure, deployment, a PR or a merge. Nothing in P4 is backend work.
+
+### 7. Amendment A1 to s5, frozen before code: P4 as the one declared consumer of P2 and P3
+
+- **The conflict.** `DP-045` s12.1 and s13 make `VARSHESH_V1` depend on `TAJIKA_DIGNITY_V1` and `TAJIKA_ASPECT_V1`. s5.6 and s5.7 use
+  them through their public functions and `issue_component`. But both prior certifiers fail any engine module that names the module:
+  - P2's G2 (`scripts/certify_tajika_dignity.py`): "reaches TAJIKA_DIGNITY_V1; nothing may";
+  - P3's A5 (`scripts/certify_tajika_aspect.py`);
+  - their tests, `test_nothing_else_in_engine_imports_the_module` in `engine/tests/test_tajika_dignity.py` and
+    `engine/tests/test_tajika_aspect.py`.
+
+  The rule was written when no consumer existed. Its purpose was to keep the module unreached by uncertified code.
+- **Not done, because each would evade the gate rather than meet it:**
+  - an import hidden from the scan (a lazy import or a string-built name);
+  - the module placed outside `engine/`;
+  - P2's or P3's rules copied into P4. That would be a second implementation, which `DP-045` s13's dependency excludes.
+- **Done:**
+  - Each scan exempts exactly one path, `engine/varshaphal/varshesh.py`, named in a constant `DECLARED_CONSUMERS` that cites this
+    section. Every other engine module that names P2 or P3 still fails.
+  - P2's and P3's engine files are unchanged (`db7aa38` blobs).
+  - In P3's artifact, `no_engine_module_reaches_it: true` becomes `engine_modules_reaching_it: ["engine/varshaphal/varshesh.py"]`. P2's
+    artifact records its reach the same way. That is the one disclosed non-volatile difference in the prior artifacts.
+- **Controls:**
+  - NC17: an import of `tajika_aspect` planted in a copy of another engine module is rejected by P3's scan.
+  - NC18: the same for `tajika_dignity`, rejected by P2's scan.
+
+  Both are run by P4's certifier against the amended scan functions (V7).
+- **V8 amended accordingly:** every prior certifier and validator passes; every other artifact differs only in volatile fields, the
+  anti-fitting module count and, for P2 and P3, the reach record above.
+- **Put to the CEO first at the checkpoint.** Changing a prior gate's scope is the most consequential item in this package.
+
 ---
 
 ## ADR template (copy, do not edit above the line)
