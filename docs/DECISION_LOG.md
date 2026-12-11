@@ -19564,6 +19564,29 @@ Core design, implementation and certification, so Claude's. No Codex interface i
   anti-fitting module count and, for P2 and P3, the reach record above.
 - **Put to the CEO first at the checkpoint.** Changing a prior gate's scope is the most consequential item in this package.
 
+### 8. Amendment A2 to s5.9 V6(c): the trace comparison (found on the holdout run, 2026-12-11)
+
+- **The first holdout run** (validator at `bff85a4`, engine unchanged since) gave 44 failures. Every one was V6(c)'s comparison of the
+  trace's strengths and N3 values with the validator's to 1e-9. Every categorical output, enclosure, vocabulary check and floor passed:
+  - 109 of 144 outputs `STABLE`, 35 `UNKNOWN`;
+  - 17 of 24 `year_lord` `STABLE`.
+- **Cause, measured.** The validator's independent return instant differs from the base's by one float step of the Julian day
+  (`|dt|` = 4e-5 s) on 17 births, and is bit-identical on 7.
+  - Where they differ, the largest trace difference is 5.1e-8 to 7.1e-7.
+  - Where they are identical, it is at most 5.7e-14.
+
+  The 1e-9 assumed identical instants. The engine is not at fault; the frozen tolerance was not derived.
+- **The change: a stricter check, and a derived bound in place of 1e-9.**
+  - (i) **New, exact:** the validator's own rules on the base's stored longitudes (its strength, its place and its N3) equal the trace's
+    strength, value, place and aspect **exactly**.
+  - (ii) **Replaced:** against the validator's own positions, `|ds| <= R(c)/36` and `|dv| <= 2 (R(c) + R(ascendant))`, with
+    `R(x) = B(x) |dt| + ETA`. This is s5.6's enclosure formula with the run's own `|dt|`. `1/36` is the strength's slope inside a
+    dignity cell (the arc over 9, over 4), and 2 is the N3 value's largest slope (`60 - 2f`). V6(c)'s margins exclude every jump.
+
+  Neither value was chosen against a case.
+- **Disclosure.** The same holdout was run again after the change; its expected values are unchanged, and the engine was not touched.
+  The second run passes. This is the only change made after the holdout was drawn.
+
 ---
 
 ## ADR template (copy, do not edit above the line)

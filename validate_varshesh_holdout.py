@@ -305,13 +305,27 @@ def check_component(component, item, label, base, vs, counts):
             vlo, vhi = (F(x) for x in item["value_range"][p])
             if not (b.value_low <= vlo and vhi <= b.value_high):
                 failures.append(f"{label}: {p} scanned N3 values to the Varsha Lagna leave the interval")
+    if component.trace.state == "RECORDED":
+        # ADR-0156 s8 (Amendment A2), (i): the validator's own rules on the base's stored longitudes equal the trace exactly.
+        stored = {p: F(lon) % 360 for p, lon, _speed in base.planets}
+        for c in component.trace.candidates:
+            point = aspect_validator.aspect_point(stored[c.planet], lagna)
+            if c.strength != dignity_validator.evaluate(c.planet, stored[c.planet])["vimshopaka"] or c.value != point["value"] or \
+                    c.place != point["place"] or c.aspects != (point["place"] in ASPECT_PLACES):
+                failures.append(f"{label}: the trace's {c.planet} differs from the validator's rules on the stored longitudes")
     if item["margins"]["longitude"] > LONGITUDE_MARGIN and component.trace.state == "RECORDED":
+        # A2 (ii): against the validator's own positions, within the derived bound. The validator's return instant differs from
+        # the base's by |dt|; each longitude then differs by at most R = B |dt| + ETA, the strength's slope is 1/36 a degree
+        # inside a dignity cell and the N3 value's at most 2 inside a band (the margins exclude every jump).
+        dt = abs(F(base.return_julian_day) - F(item["return"]))
+        reach = {p: F(P1_RATE_BOUNDS[p]) * dt + F(P1_ETA) for p in P1_RATE_BOUNDS}
         mine = {c.planet: c for c in component.trace.candidates}
         for row in item["trace"]:
             c = mine.get(row["planet"])
             if c is None or c.place != row["place"] or c.aspects != row["aspects"] or \
-                    abs(float(c.strength - F(row["strength"]))) > 1e-9 or abs(float(c.value - F(row["value"]))) > 1e-9:
-                failures.append(f"{label}: the trace's {row['planet']} differs from the validator's")
+                    abs(c.strength - F(row["strength"])) > reach[c.planet] / 36 or \
+                    abs(c.value - F(row["value"])) > 2 * (reach[c.planet] + reach["ascendant"]):
+                failures.append(f"{label}: the trace's {row['planet']} differs from the validator's beyond A2's bound")
         if len(mine) != len(item["trace"]):
             failures.append(f"{label}: the trace has {len(mine)} candidates; the validator {len(item['trace'])}")
     payload = vs.component_payload(component).lower()
