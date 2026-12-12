@@ -1,0 +1,506 @@
+{
+ "schema": "varshesh_v1_certification",
+ "adr": "ADR-0156",
+ "date": "2026-12-12",
+ "scope": "VARSHESH_V1 (engine/varshaphal/varshesh.py; ADR-0156 s5): the five year-lord candidates of W2 ST 1.62; the aspect to the Varsha Lagna by place and the greater aspect by D7's N3 to its degree (TAJIKA_ASPECT_V1); the pancavargi strength (TAJIKA_DIGNITY_V1, F4); the chain D8 = L1 with W (every candidate at most 5) first and P4-T for the no-aspect tie, every step recorded; and an unpersisted component record of a verified VARSHA_RECORD_V1 annual base naming the P2 and P3 components issued from it, its six outputs proved STABLE across the birth-time interval or UNKNOWN with a sound possible set.",
+ "holdout_seed": "e9c360b18e948146bd76bf8b1c11656aeec0d69b",
+ "gates": {
+  "V1_chain": {
+   "frozen_cases": 12,
+   "freeze_sha256": "73d43b558d0b104ceddf589b96ed79ee0c35781b4bfef669ebd9967ca0ece1c4",
+   "rows_reached": [
+    "ALL_WEAK_MUNTHA_LORD",
+    "EQUAL_MUNTHA_LORD",
+    "GREATER_ASPECT",
+    "NO_ASPECT_TIE_MUNTHA_LORD",
+    "NO_UNIQUE_RESULT",
+    "STRONGEST_ASPECTING",
+    "STRONGEST_NO_ASPECT"
+   ],
+   "chain_cases": 20000,
+   "interval_cases": 400,
+   "known_answer": "DP-045 s8.5 under N3: GREATER_ASPECT;Venus (40 against Saturn's 30)",
+   "exercises": [
+    "varshaphal.varshesh"
+   ]
+  },
+  "V2_candidate_multiplicity": {
+   "inputs": 497664,
+   "digest": "feb239fd2ad28f8f245da6f79ae36fddd46493ad9250d6407adc6524965a0d52",
+   "candidate_cases": 3,
+   "multiplicity_cases": [
+    "K8",
+    "K9",
+    "K10",
+    "K12"
+   ],
+   "exercises": [
+    "varshaphal.varshesh"
+   ]
+  },
+  "V3_no_aspect_and_all_weak": {
+   "cases": [
+    "K1",
+    "K4",
+    "K6",
+    "K7",
+    "K10",
+    "K11",
+    "K12",
+    "interval touching 5",
+    "interval above 5",
+    "no-aspect tie inside an interval"
+   ],
+   "weak_limit": "5, inclusive",
+   "precedence": "W first",
+   "exercises": [
+    "varshaphal.varshesh"
+   ]
+  },
+  "V4_no_death": {
+   "vocabulary": 43,
+   "forbidden": [
+    "death",
+    "mrityu",
+    "marana"
+   ],
+   "exercises": [
+    "varshaphal.varshesh"
+   ]
+  },
+  "V5_isolation": {
+   "imports": [
+    "engine.varshaphal",
+    "engine.varshaphal.record",
+    "engine.varshaphal.tajika_aspect",
+    "engine.varshaphal.tajika_dignity"
+   ],
+   "public_api": [
+    "Bound",
+    "CandidateTrace",
+    "Choice",
+    "Trace",
+    "VarsheshComponent",
+    "VarsheshError",
+    "VarsheshState",
+    "candidates",
+    "choose",
+    "component_payload",
+    "issue_component",
+    "possible_values"
+   ],
+   "no_engine_module_reaches_it": true,
+   "exercises": [],
+   "exercises_note": "reads the module's imports by syntax tree and its public API and dataclasses by inspection; no production callable's output is under test"
+  },
+  "V6_component_lineage_and_stability": {
+   "births": 24,
+   "holdout": "seed e9c360b18e948146bd76bf8b1c11656aeec0d69b, label varshesh",
+   "states": {
+    "STABLE": 109,
+    "UNSTABLE": 0,
+    "UNKNOWN": 35
+   },
+   "year_lord_stable": 17,
+   "outputs": 144,
+   "floors": {
+    "year_lord": 12,
+    "outputs": 90
+   },
+   "scan": "birth times across the natal window, each paired with its return instant by linear interpolation of [r0, r1], at most 30 seconds a sample, and the recorded birth itself",
+   "at_recorded": "equal to the validator's where every sign and horizon margin exceeds 0.01 degree and every strength and value gap 0.001; the trace exact on the stored longitudes and, on every RECORDED trace, within the P2 and P3 validators' piecewise bounds about the validator's positions (ADR-0156 s10, H3); place and aspect equal where the sign-cusp margin is clear",
+   "a2_targeted": [
+    {
+     "kind": "hadda",
+     "planet": "Sun",
+     "surface": "6",
+     "rulers_changed": [
+      "hadda"
+     ],
+     "validator": "59999999/10000000",
+     "stored": "60000001/10000000",
+     "reach": "1/5000000",
+     "strength_at_stored": "1336666667/120000000",
+     "strength_gap": "-168749999/180000000",
+     "piecewise_contains": true,
+     "slope_rejects": true
+    },
+    {
+     "kind": "decan",
+     "planet": "Sun",
+     "surface": "10",
+     "rulers_changed": [
+      "decan",
+      "ninth_part"
+     ],
+     "validator": "99999999/10000000",
+     "stored": "100000001/10000000",
+     "reach": "1/5000000",
+     "strength_at_stored": "4612499999/360000000",
+     "strength_gap": "25/16",
+     "piecewise_contains": true,
+     "slope_rejects": true
+    },
+    {
+     "kind": "ninth_part",
+     "planet": "Sun",
+     "surface": "10/3",
+     "rulers_changed": [
+      "ninth_part"
+     ],
+     "validator": "99999997/30000000",
+     "stored": "100000003/30000000",
+     "reach": "1/5000000",
+     "strength_at_stored": "12962500003/1080000000",
+     "strength_gap": "-56249999/180000000",
+     "piecewise_contains": true,
+     "slope_rejects": true
+    },
+    {
+     "kind": "n3_band_edge",
+     "planet": "Sun",
+     "surface": "d = 60",
+     "validator": "ascendant 749999999/10000000",
+     "stored": "ascendant 750000001/10000000",
+     "reach": "ascendant 1/5000000",
+     "value_at_stored": "299999999/7500000",
+     "value_gap": "299999999/7500000",
+     "piecewise_contains": true,
+     "slope_rejects": true
+    }
+   ],
+   "constructed": {
+    "c1": {
+     "birth": "1910-11-19T12:00:00",
+     "precision": "hour",
+     "possible": [
+      "STRONGEST_ASPECTING;Jupiter",
+      "STRONGEST_ASPECTING;Mars",
+      "STRONGEST_ASPECTING;Saturn"
+     ],
+     "scanned": [
+      "STRONGEST_ASPECTING;Jupiter",
+      "STRONGEST_ASPECTING;Saturn"
+     ]
+    },
+    "c2": {
+     "planet": "Venus",
+     "reason": "the strength of the candidate Venus is UNKNOWN: the recorded speed of Venus exceeds its rate bound"
+    },
+    "c3": {
+     "cases_where_the_ends_miss": 93
+    },
+    "c4": {
+     "planet": "Moon",
+     "longitude": "807/4",
+     "strength": "5",
+     "years": 1,
+     "candidates": [
+      "Mercury",
+      "Moon",
+      "Sun",
+      "Venus"
+     ],
+     "possible": [
+      "ALL_WEAK_MUNTHA_LORD;Sun",
+      "STRONGEST_ASPECTING;Moon"
+     ]
+    },
+    "c5": {
+     "day_night": "day",
+     "unbounded": "sign.Sun",
+     "years": 2,
+     "roles": {
+      "candidate.natal_lagna_lord": [
+       "Mercury"
+      ],
+      "candidate.varsha_lagna_lord": [
+       "Venus"
+      ],
+      "candidate.muntha_lord": [
+       "Sun"
+      ],
+      "candidate.triplicity_lord": [
+       "Venus"
+      ],
+      "candidate.day_night_lord": [],
+      "year_lord": []
+     }
+    },
+    "c6": {
+     "day_night": "night",
+     "unbounded": "sign.Moon",
+     "years": 3,
+     "roles": {
+      "candidate.natal_lagna_lord": [
+       "Venus"
+      ],
+      "candidate.varsha_lagna_lord": [
+       "Venus"
+      ],
+      "candidate.muntha_lord": [
+       "Sun"
+      ],
+      "candidate.triplicity_lord": [
+       "Moon"
+      ],
+      "candidate.day_night_lord": [],
+      "year_lord": []
+     }
+    }
+   },
+   "refused": [
+    "a hand-built base: an identity with no stored record",
+    "a relabelled coherent base",
+    "a tampered stored base",
+    "a superseded base",
+    "a malformed identity",
+    "a wrong store",
+    "an AnnualBase object in place of an identity (hand-built)"
+   ],
+   "exercises": [
+    "varshaphal.varshesh"
+   ]
+  },
+  "V7_negative_controls": {
+   "controls": 18,
+   "rejected_by": {
+    "NC1 L1a at equal strength: the Sun's sign lord by day, the Moon's by night": {
+     "V1": 21,
+     "V3": 1
+    },
+    "NC2 W dropped": {
+     "V1": 21,
+     "V3": 3
+    },
+    "NC3 W after L1 step 1 (only when none aspects)": {
+     "V3": 2
+    },
+    "NC4 W exclusive (< 5)": {
+     "V3": 3
+    },
+    "NC5 the no-aspect tie always to the Muntha lord": {
+     "V3": 1
+    },
+    "NC6 the no-aspect tie to the first tied candidate": {
+     "V3": 1
+    },
+    "NC7 Parashari drishti in place of the places": {
+     "V1": 1
+    },
+    "NC8 L2's order: the greatest aspect first, then strength": {
+     "V1": 21
+    },
+    "NC9 candidates counted per role": {
+     "V2": 6
+    },
+    "NC10 the day and night lords exchanged": {
+     "V2": 4
+    },
+    "NC11 possible values from the interval ends only": {
+     "V1": 41,
+     "V6e": 1
+    },
+    "NC12 N2 in place of N3 for the greater aspect": {
+     "V1": 3
+    },
+    "NC14 an import of engine.parashari.drishti planted": {
+     "V5": 1
+    },
+    "NC15 L2's final line as the value for no unique result": {
+     "V4": 3
+    },
+    "NC16 the P2 component's identity replaced by the base's in the lineage": {
+     "V6a": 24
+    },
+    "NC13 a hand-built base": {
+     "V6f": 1
+    },
+    "NC17 an import of tajika_aspect planted in another engine module": {
+     "A5": 3,
+     "message": "TAJIKA_ASPECT_V1 CERTIFICATION FAIL: A5: ['engine/varshaphal/planted_importer.py'] reaches TAJIKA_ASPECT_V1; only ADR-0156 s7's declared consumer may",
+     "without_fail": "returned, not rejected"
+    },
+    "NC18 an import of tajika_dignity planted in another engine module": {
+     "G2": 3,
+     "message": "TAJIKA_DIGNITY_V1 CERTIFICATION FAIL: G2: ['engine/varshaphal/planted_importer.py'] reaches TAJIKA_DIGNITY_V1; only ADR-0156 s7's declared consumer may",
+     "without_fail": "returned, not rejected"
+    }
+   },
+   "exercises": [],
+   "exercises_note": "runs the other gates' checks against substituted copies of the module, so no production callable is the thing under test"
+  },
+  "V8_non_invasiveness_and_mutation": {
+   "pinned_files": 95,
+   "pins_commit": "db7aa38a3b302df2ce504c45e309efcea70cc9db",
+   "re_pinned": [
+    "engine/tests/test_tajika_aspect.py",
+    "scripts/certify_tajika_aspect.py",
+    "engine/tests/test_tajika_dignity.py",
+    "scripts/certify_tajika_dignity.py"
+   ],
+   "reach_gates": {
+    "gate_a5": "enforce_reach(ROOT)",
+    "gate_g2": "enforce_reach(ROOT)",
+    "control": "each gate's pre-H2 form (reaching_modules(ROOT)) rejected"
+   },
+   "mutants": 33,
+   "killed": 33,
+   "equivalent": [],
+   "regression": "every certifier, validator and pytest: the CI run and the local regression record (ADR-0156)",
+   "exercises": [],
+   "exercises_note": "checks pinned blobs and the committed mutation audit; it calls no production callable"
+  }
+ },
+ "explicit_non_claims": [
+  "certified support pending the CEO's checkpoint and the owner's ratification; no P4 certification PASS is claimed by the builder",
+  "not a reading: the year lord is computed, not interpreted; no prediction, timing or confidence; W1 printed 461's final line has no value; duruhpha is not applied",
+  "not L1a, L2 or L3; W's precedence is ADR-0156 s3's reading of W2's commentary, and step 3 is L1 as read",
+  "every strength-derived output depends on F4 (D9, low source-selection confidence)",
+  "the possible set is sound, not tight: strengths and values of different planets are treated as independent",
+  "W2 was read by one reader; the CEO's selection rules are read as s1's, pending the CEO's confirmation",
+  "ADR-0156 s7 (Amendment A1) changes P2's and P3's isolation scans to admit exactly this module",
+  "UNKNOWN is not UNSTABLE; the component record is not persisted",
+  "P5 and P6 are not authorized; synthetic births only; no real record"
+ ],
+ "environment": {
+  "python": "3.11.17"
+ },
+ "preconditions": {
+  "data_assets": {
+   "assets_verified": 3,
+   "sha256": {
+    "seas_18.se1": "a2cd8fc33807c78ca9a700c91c2e042258b12fc4796519e00781440b5ad8b2e2",
+    "semo_18.se1": "1ca07bd67c24374d77226180c20a4f9996cba013697894810518e7eb582ca4f7",
+    "sepl_18.se1": "ca1393ceab3a44fbc895887cf789c68819ae6a1cbc9b22225872dbe4ccd99a66"
+   }
+  },
+  "trust_records": {
+   "reference_binary": "swetest",
+   "reference_binary_sha256_verified": "f53943bb6ede1575974270e0a01aff9affdabe58315c1cf69ed4d4738346dac5",
+   "reference_binary_bytes": 712872,
+   "manifest_sha256_verified": "74de363ec1d335ecce26e891634ca9358a4ac198c56c226f22c3d6b4c3401ad1",
+   "manifest_blob_id_verified": "0885f0446ba4306c7afa78eef06a0be2e7b6c5a7",
+   "manifest_anchor_commit": "a62a2c8f9e021575deeac7dee61f53aaae1bc265",
+   "cross_record_assets_agreed": 3,
+   "residual_limitation": "coordinated edits to every repository-held trust record cannot be cryptographically prevented by an in-repository trust anchor; only upstream provenance would anchor this, and it is out of M1 scope"
+  },
+  "anti_fitting": {
+   "modules_scanned": 259,
+   "findings": [],
+   "justified_exceptions": [
+    "Frozen holdout declarations and oracle imports are permitted only outside engine/; all scanned sources remain subject to suspicious-identifier detection."
+   ]
+  }
+ },
+ "result": "PASS",
+ "capability_schema": "ace-capability-enumeration-v1",
+ "capabilities": [
+  {
+   "id": "varshaphal.varshesh",
+   "members": [
+    {
+     "callable": "engine.varshaphal.varshesh.candidates",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "V2_candidate_multiplicity"
+     ]
+    },
+    {
+     "callable": "engine.varshaphal.varshesh.choose",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "V1_chain",
+      "V3_no_aspect_and_all_weak"
+     ]
+    },
+    {
+     "callable": "engine.varshaphal.varshesh.possible_values",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "V1_chain",
+      "V3_no_aspect_and_all_weak"
+     ]
+    },
+    {
+     "callable": "engine.varshaphal.varshesh.issue_component",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "V6_component_lineage_and_stability"
+     ]
+    },
+    {
+     "callable": "engine.varshaphal.varshesh.component_payload",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "V6_component_lineage_and_stability"
+     ]
+    },
+    {
+     "callable": "engine.varshaphal.varshesh.ROLES",
+     "kind": "data",
+     "disposition": "GATED",
+     "exercised_by": [
+      "V1_chain"
+     ]
+    },
+    {
+     "callable": "engine.varshaphal.varshesh.STEPS",
+     "kind": "data",
+     "disposition": "GATED",
+     "exercised_by": [
+      "V1_chain"
+     ]
+    },
+    {
+     "callable": "engine.varshaphal.varshesh.NO_UNIQUE_RESULT",
+     "kind": "data",
+     "disposition": "GATED",
+     "exercised_by": [
+      "V1_chain"
+     ]
+    },
+    {
+     "callable": "engine.varshaphal.varshesh.WEAK_LIMIT",
+     "kind": "data",
+     "disposition": "GATED",
+     "exercised_by": [
+      "V3_no_aspect_and_all_weak"
+     ]
+    },
+    {
+     "callable": "engine.varshaphal.varshesh.VALUES",
+     "kind": "data",
+     "disposition": "GATED",
+     "exercised_by": [
+      "V4_no_death"
+     ]
+    },
+    {
+     "callable": "engine.varshaphal.varshesh.OUTPUTS",
+     "kind": "data",
+     "disposition": "GATED",
+     "exercised_by": [
+      "V4_no_death"
+     ]
+    },
+    {
+     "callable": "engine.varshaphal.varshesh.CHOICES",
+     "kind": "data",
+     "disposition": "GATED",
+     "exercised_by": [
+      "V4_no_death"
+     ]
+    }
+   ]
+  }
+ ],
+ "scope_not_gated": [],
+ "_artifact_name": "VARSHESH_V1_certification.json",
+ "_slug": "varshesh"
+}

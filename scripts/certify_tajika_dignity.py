@@ -1052,13 +1052,38 @@ def require(name, failures):
         fail(f"{name}: {len(failures)} failures; first {failures[:4]}")
 
 
-def gate_g2(ctx):
-    require("G2", check_g2(ctx))
-    for path in sorted((ROOT / "engine").rglob("*.py")):
-        if "tests" in path.parts or path == MODULE:
+#: ADR-0156 s7 (Amendment A1): the one engine module that may name TAJIKA_DIGNITY_V1, VARSHESH_V1, which DP-045 s12.1 makes
+#: depend on it. Every other engine module that names it still fails G2.
+DECLARED_CONSUMERS = frozenset({"engine/varshaphal/varshesh.py"})
+
+
+def reaching_modules(root):
+    """The engine modules under `root`, outside the tests and the module itself, that name TAJIKA_DIGNITY_V1, sorted."""
+
+    found = []
+    for path in sorted((root / "engine").rglob("*.py")):
+        if "tests" in path.parts or path.relative_to(root) == MODULE.relative_to(ROOT):
             continue
         if "tajika_dignity" in path.read_text(encoding="utf-8-sig"):
-            fail(f"G2: {path.relative_to(ROOT).as_posix()} reaches TAJIKA_DIGNITY_V1; nothing may")
+            found.append(path.relative_to(root).as_posix())
+    return found
+
+
+def enforce_reach(root):
+    """G2's reach rule, enforced (ADR-0156 s7, with s10's H2): the engine modules under `root` that name TAJIKA_DIGNITY_V1 must be
+    exactly the declared consumer, or the certification fails (exit 3). gate_g2 calls it on the live tree; VARSHESH_V1's
+    negative control calls this same function on a tree with a planted importer. Returns the reaching modules."""
+
+    reaching = reaching_modules(root)
+    if reaching != sorted(DECLARED_CONSUMERS):
+        undeclared = sorted(set(reaching) - DECLARED_CONSUMERS)
+        fail(f"G2: {undeclared or reaching} reaches TAJIKA_DIGNITY_V1; only ADR-0156 s7's declared consumer may")
+    return reaching
+
+
+def gate_g2(ctx):
+    require("G2", check_g2(ctx))
+    reaching = enforce_reach(ROOT)
     public = {name for name, value in vars(td).items() if not name.startswith("_") and
               (inspect.isclass(value) or inspect.isfunction(value)) and value.__module__ == td.__name__}
     if public != PUBLIC_CLASSES | set(PUBLIC_FUNCTIONS):
@@ -1075,7 +1100,7 @@ def gate_g2(ctx):
     if not (control["G2"] and control["G3a"]):
         fail("G2: the drekkana substituted for the decans is not rejected by G2 and G3a")
     return {"cells_differ": 27, "cells_agree": 9, "decans_equal_validator_st_1_30": True,
-            "imports": sorted(ALLOWED_ENGINE_IMPORTS), "public_api": sorted(public),
+            "imports": sorted(ALLOWED_ENGINE_IMPORTS), "public_api": sorted(public), "engine_modules_reaching_it": reaching,
             "drekkana_substitution": {"G2": len(control["G2"]), "G3a": len(control["G3a"])}}
 
 

@@ -1,0 +1,13 @@
+============================================================
+VARSHESH_V1 CERTIFICATION
+============================================================
+V1 chain           : 12 frozen; 20000 chain; 400 interval cases
+V2 candidates      : 497664 inputs
+V3 paths           : 10 cases
+V4 vocabulary      : 43 values
+V5 isolation       : imports ['engine.varshaphal', 'engine.varshaphal.record', 'engine.varshaphal.tajika_aspect', 'engine.varshaphal.tajika_dignity']
+V6 component       : {'STABLE': 109, 'UNSTABLE': 0, 'UNKNOWN': 35}; year_lord STABLE 17; 7 refusals
+V7 controls        : 18 rejected
+V8 non-invasiveness: 95 files pinned; 33 mutants, 33 killed
+archived           : certification/VARSHESH_V1_certification.json
+RESULT             : PASS (the builder's run; the verdict is the CEO's)

@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | INDEX ONLY - navigation aid, not evidence. See "What this file is" below. |
-| Version | 10.25.0 |
+| Version | 10.30.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-11 (`ADR-0155` s8: P3 ratified; merge of PR #84 authorized; schedule and forecast log started.) |
+| Last updated | 2026-12-12 (`ADR-0156` s10 and s11: the CEO's H1 to H3 corrected on P4; `ADR-0157`: B6 and B7 integrated, records only. One consolidated checkpoint; not a PASS.) |
 | Review cadence | Regenerate at the start of a session if stale; not load-bearing if it isn't. |
 
 # AI handoff: current state index
@@ -81,6 +81,11 @@ times are UTC; Git's author times are +05:30.
 | S3 | 2026-12-10 | 2026-12-11 | Varshaphal V1, remaining | 7 to 10 working days: P3 closure 0.5 to 1, P4 1 to 2, P5 2 to 3, P6 2 to 3, integrated exit 1 (items sum to 6.5 to 10, rounded). Assumptions: consistent builder availability, timely owner decisions, no major new defects. At `main` `fbdf6c4`, P3 at `3a9599b` (HOLD); 2 of 6 packages certified | The CEO planning baseline (comment `7586975836`). The original Varshaphal estimate was not recovered and is not invented |
 | S4 | 2026-12-10 | 2026-12-11 | Whole project | Revised ETA: TBD, pending a scope, effort and dependency assessment of the remaining ratified product contract (`ADR-0144`, `PROJECT_ROADMAP` s3, the Q8 closure matrix; not the stale roadmap status rows). Scope to distinguish: Varshaphal, Muhurta, Prashna, Mundane, orthogonal BTR, historical validation and learning, API, UI and production, and additional unresolved product scope. Domain calculation certification is not product release or predictive validity | Comment `7587023998` |
 | S5 | 2026-12-11 | 2026-12-11 | P3 `TAJIKA_ASPECT_V1` closure | See "P3 closure record" below | `ADR-0155`; Git and PR #84 comment times |
+| S6 | 2026-12-10 | 2026-12-11 | P3 `TAJIKA_ASPECT_V1` merge (completes S5) | Merge `db7aa38` at 2026-12-10T20:06:26Z; post-merge CI `48636021037` 4/4 (20:06:29Z to 20:36:03Z); closure checkpoint `7599685280` at 20:36:31Z; CEO closure verification PASS `7609329694` at 2026-12-11T03:59:37Z. Elapsed, calendar: first commit to merge 11 h 12 min; HOLD to merge 8 h 34 min. Working days: unknown; variance against S3: not computable in working days | `ADR-0156` s4; Git, CI and PR #84 comment times. S5's text is not edited |
+| S7 | 2026-12-11 | 2026-12-11 | P4 `VARSHESH_V1` start | Estimate in force: S3's "P4 1 to 2 working days", not re-estimated. Assumptions: S3's (consistent builder availability, timely owner decisions, no major new defects). Start: the owner's authorization, given directly on 2026-12-11 (its time is not evidenced by Git or a comment); the first P4 commit's author time is the evidenced start. Actuals are recorded at P4's checkpoint and closure | `ADR-0156` s1; Git |
+| S8 | 2026-12-11 | 2026-12-11 | Backend (B6) | Bounded backend estimate: 24 to 50 person-weeks. Whole-project ETA: TBD (S4 unchanged) | The owner's B6 ratification, PR #84 comment `7609547721`, as stated there; the pinned B6 artifacts were not available to Claude, so its basis is not reproduced (`ADR-0156` s6) |
+| S9 | 2026-12-12 | 2026-12-12 | P4 `VARSHESH_V1` consolidated checkpoint (actuals to date) | Estimate in force: S3's "P4 1 to 2 working days". Evidenced start: the first P4 commit `2792262`, 2026-12-11T04:16:17Z. Certification evidence committed at `c93e801`, 2026-12-12T10:05:10Z: 1 d 5 h 49 min of calendar time, across two calendar dates. Working days: not evidenced (no working-time record), so the variance against the estimate is not computed. The CEO's verdict, any remediation and the merge are not yet in the actuals | Git author times; `ADR-0156` s9 |
+| S10 | 2026-12-12 | 2026-12-12 | P4 HOLD corrections (H1 to H3) and backend records (B6, B7) | P4: estimate in force unchanged (S3's "1 to 2 working days"); the HOLD remediation adds calendar time to S9's actuals (s10 frozen at `56cc700`, corrections at `df9f1fa`), working days not evidenced, variance not computed. Backend: 24 to 50 person-weeks (S8), now integrated from the hash-pinned B6 and B7 packets (`ADR-0157`); B7 found no evidence to revise it. Whole-project ETA: TBD | Git author times; `ADR-0156` s11; `ADR-0157` |
 
 **P3 closure record (S5).**
 - **Scope:** P3 `TAJIKA_ASPECT_V1` (`ADR-0155`): geometry and freeze, implementation, certification, one HOLD cycle.
@@ -112,6 +117,49 @@ times are UTC; Git's author times are +05:30.
   - unestimated scope: as listed in S4.
 
 ## Task handoff log (Claude -> ChatGPT, most recent first)
+
+### 2026-12-12 - `ADR-0156` s10 and s11: H1 to H3 corrected; `ADR-0157`: B6 and B7 integrated (records only)
+
+- **H1 (engine):** each candidate role's sets come from that role's own inputs; an unbounded light fails only the day or night lord and the year lord. A day and a night regression through `issue_component`, V6(e) c5 and c6, and M33 (killed).
+- **H2 (P2 and P3 certifiers):** `enforce_reach(root)` is the gate's own enforced check; NC17 and NC18 call it (live returns; planted exits 3 naming the importer; with its `fail` removed it returns). V8 checks the gates by syntax tree, with a control. P2's and P3's certifiers re-pinned.
+- **H3 (validator):** A2 (ii) is the P2 and P3 validators' piecewise bounds on every `RECORDED` trace; four targeted boundary constructions (hadda, decan, ninth part, N3 edge) are contained and rejected by the replaced slope bound.
+- **Holdout unchanged:** 109 / 0 / 35, 17 of 24 year lords; margins, floors and seed unchanged.
+- **B6 and B7:** integrated as `ADR-0157` from the hash-pinned packets under the owner's comments `7609547721` and `7649376763`; no backend implementation.
+- **Records:** state 8.30.0, this handoff 10.30.0, schedule row S10. No merge, P5, P6, backend implementation or prediction.
+
+### 2026-12-12 - `ADR-0156` s8 and s9: P4 `VARSHESH_V1` built and certified (builder's run); consolidated checkpoint
+
+- **Built:** `engine/varshaphal/varshesh.py`, its 46 tests, the independent validator, the certifier (V1 to V8, NC1 to NC18) and the 32-mutant audit (32 killed). The engine has not changed since `bff85a4`.
+- **Holdout:** 109 of 144 outputs `STABLE`, 35 `UNKNOWN`; 17 of 24 year lords `STABLE` (floors 90 and 12). A2 (s8) replaced V6(c)'s underived 1e-9 with an exact check and a derived bound; the engine was untouched.
+- **Certifier corrections after the holdout, all disclosed in s9.2:** V3's hand-written K7 interval set; NC7 made the frozen per-planet drishti; V6(e) c3 made to test the module (NC11); c4 built; the declaration's overclaim answered with real checks.
+- **For the CEO, A1 first:** P4 as the one declared consumer of P2 and P3 (s7); then the selection-rule reading (s6), A2 (s8) and the re-pin.
+- **B6:** not integrated; the pinned artifacts were not supplied (s6).
+- **Records:** state 8.29.0, this handoff 10.29.0, ENGINE_STATUS 3.9.0, schedule row S9. No merge, P5, P6, backend or prediction.
+
+### 2026-12-11 - `ADR-0156` s6 and s7: restated instruction, B6 recorded, Amendment A1 frozen before code
+
+- **s6:** the owner's restated P4 instruction; the CEO's selection rules read as s1's (to confirm); B6 (comment `7609547721`)
+  transcribed, its 24 to 50 person-week estimate in row S8; **integration gap:** the pinned B6 ZIP and packets are not available,
+  so R1 to R7, the nine dispositions, AT1 to AT16 and the upstream gates are not integrated or reconstructed.
+- **s7, Amendment A1:** P2's G2 and P3's A5 isolation scans (and their tests) exempt exactly `engine/varshaphal/varshesh.py`,
+  `DP-045` s12.1's declared consumer; NC17 and NC18 prove any other module still fails. For the CEO first.
+
+### 2026-12-11 - `ADR-0156` s5: P4 `VARSHESH_V1` design frozen before code
+
+- **Chain:** W (every candidate at most 5: the Muntha lord) first; then L1 steps 1 to 4; P4-T for the no-aspect tie. 43 values;
+  no value for L2's final line.
+- **Uncertainty:** a sound possible set over P1's sign sets, P2's strength intervals and P3's N3 intervals to the Varsha Lagna
+  degree; `STABLE` or `UNKNOWN`. Lineage: the base and the P2 and P3 component identities.
+- **Gates:** V1 to V8; NC1 to NC16; M1 to M32. `reports/varshesh_v1/freeze.json` (K1 to K12, CA1 to CA3). Seed: this commit.
+
+### 2026-12-11 - `ADR-0156`: P4 `VARSHESH_V1` authorized; D8 = L1 ratified; W2 verified; P3 closure reconciled
+
+- **Owner decision** (given directly; `ADR-0156` s1 and s2): D8 chain = L1; all weak = every candidate's strength at most 5;
+  a no-aspect tie gives the Muntha lord only if it is among the tied strongest, otherwise no unique result. P4 only.
+- **W2 ST 1.62 to 1.65** read at printed 28 to 29 before the freeze (`ADR-0156` s3): agrees with `DP-045` s8.1 and s8.4; ST 1.65
+  is L1a, not selected. Rules only, with locators; nothing of W2 enters the repository.
+- **P3 closure** (CEO PASS `7609329694`): merge `db7aa38`, CI `48636021037`, recorded in `ADR-0156` s4 and schedule rows S6, S7.
+- **Records:** state 8.26.0, this handoff 10.26.0. Branch `varshesh-v1` from `db7aa38`. No code yet; the design freeze is next.
 
 ### 2026-12-11 - `ADR-0155` s8: P3 CEO PASS and owner ratification; normal merge of PR #84 authorized; schedule logging started
 

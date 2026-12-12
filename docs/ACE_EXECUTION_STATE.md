@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | **ACCEPTED (`ADR-0062`) - canonical, machine-checkable current-state record.** Regenerate/refresh on every meaningful implementation task, same discipline as `reports/AI_HANDOFF_CURRENT.md`. |
-| Version | 8.25.0 |
+| Version | 8.30.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-11 (**`ADR-0155` s8: P3 `TAJIKA_ASPECT_V1` CEO PASS (PR #84 comment `7597834089`) and owner-ratified at `32a1b99` (comment `7597857673`); normal merge of PR #84 authorized; the schedule-tracking directives (comments `7586975836`, `7587023998`) integrated.**) |
+| Last updated | 2026-12-12 (**`ADR-0156` s10 and s11: the CEO's HOLD H1 to H3 corrected on P4 `VARSHESH_V1` (role-specific sets; the enforced reach path; piecewise A2 bounds), 33 of 33 mutants killed; `ADR-0157`: B6 and B7 integrated, records only. One consolidated checkpoint on the draft PR. Not a PASS.**) |
 | Review cadence | Refresh at the start of a session if stale; not load-bearing if it isn't. |
 
 # ACE execution state
@@ -42,23 +42,23 @@ independently is in these fields plus the pointers they name.
 
 | Field | Value |
 |---|---|
-| `CURRENT_PHASE` | **VARSHAPHAL entered** (`ADR-0150` s1). CONVERGENCE V1 exited (`ADR-0147`); INTERPRETATION exited (`ADR-0138`). P1 `VARSHA_RECORD_V1`, P2 `TAJIKA_DIGNITY_V1` and P3 `TAJIKA_ASPECT_V1` (with the merge of PR #84) in force on `main`. No phase change. |
-| `CURRENT_MILESTONE` | P3 `TAJIKA_ASPECT_V1` closed on its merge (`ADR-0155` s8); 3 of 6 Varshaphal packages certified. Next: P4 (the D8 chain), not authorized. **Schedule (current forecast, judgment-based, not deadlines):** Varshaphal remaining, the 2026-12-10 CEO baseline's items with P3 done: P4 1 to 2, P5 2 to 3, P6 2 to 3, integrated exit 1 working days (6 to 9 summed; not re-estimated). Whole project: ETA TBD, pending the scope, effort and dependency assessment. History and P3's actuals: `reports/AI_HANDOFF_CURRENT.md`, "Schedule and forecast log". |
-| `CURRENT_AUTHORIZED_TASK` | The normal merge of PR #84 and its closure (comment `7597857673`): records-only delta, exact-head CI 4/4, merge, post-merge verification, one closure checkpoint. Not authorized: P4 to P6, real data, prediction, confidence, roadmap change, branch deletion. |
-| `TASK_OWNER` | CLAUDE (merge and closure); the owner (any next authorization). |
+| `CURRENT_PHASE` | **VARSHAPHAL entered** (`ADR-0150` s1). CONVERGENCE V1 exited (`ADR-0147`); INTERPRETATION exited (`ADR-0138`). P1 `VARSHA_RECORD_V1`, P2 `TAJIKA_DIGNITY_V1` and P3 `TAJIKA_ASPECT_V1` in force on `main` (P3 from `db7aa38`). No phase change. |
+| `CURRENT_MILESTONE` | P4 `VARSHESH_V1` (`ADR-0156`): HOLD corrections H1 to H3 done by the builder's run; at the CEO's consolidated checkpoint. 3 of 6 Varshaphal packages certified and in force; P4 pending. **Schedule (current forecast, judgment-based, not deadlines):** P4 1 to 2 working days (S3's item; actuals in rows S9 and S10); then P5 2 to 3, P6 2 to 3, integrated exit 1 (not authorized). Backend: 24 to 50 person-weeks (rows S8 and S10; `ADR-0157`). Whole-project ETA: TBD. |
+| `CURRENT_AUTHORIZED_TASK` | P4 `VARSHESH_V1` only (`ADR-0156` s1, with s10's bounded corrections H1 to H3 of CEO comment `7650638210`); B6 and B7 records integration (`ADR-0157`, done). Not authorized: merge, P5, P6, backend implementation, prediction, real data. |
+| `TASK_OWNER` | CLAUDE (P4 build and certification); the CEO (the checkpoint); the owner (ratification). |
 | `STATUS` | Two certified analytical systems (Parashari; KP, `ADR-0139`). Certified support, not declared: `PARASHARI_HOUSE_LORD_V1`, `SOLAR_RETURN_V1`, `SUPPORT_PATHS_V1`, `TAJIKA_ASPECT_V1` (owner-ratified, `ADR-0155` s8; in force with the merge of PR #84), `TAJIKA_DIGNITY_V1`, `VARSHA_RECORD_V1`. Domain calculation certification is not product release or predictive validity. |
-| `LAST_COMPLETED_ACTION` | `ADR-0155` s8: the CEO PASS and the owner's ratification recorded; schedule logging integrated; the records-only delta before the merge of PR #84. |
-| `LAST_COMMIT` (main) | `fbdf6c4c4200cc9c30201c550208f325b7a9d661` (PR #83 merge, `ADR-0154`; parents `ac0b989` and `ba58b90`; tree `6c4cd9b`, equal to the approved head's; post-merge CI `48303776963`, 4/4; CEO PASS PR #83 comment `7551223557`; closure report comment `7579478183`). |
-| `LAST_COMMIT` (branches) | `tajika-aspect-v1` (`ADR-0155`, from `fbdf6c4`; approved head `32a1b99`, then this records-only delta): live Git gives its tip; kept after the merge. `records-ceo-preflight` merged at `ba58b90` and kept. |
-| `LAST_CI_RUN` | On `main`: `48303776963` at `fbdf6c4`, 4/4 (post-merge of PR #83). On `tajika-aspect-v1`: `48620080097` at `32a1b99`, 4/4 (the CEO-passed head); the final head's run and the post-merge run are given in the closure checkpoint. |
-| `LAST_CEO_DECISION` | PR #84 comment `7597834089`: PASS for P3 at `32a1b99` (the HOLD of `7584551708` cleared). The owner ratified in comment `7597857673`. |
-| `NEXT_AUTHORIZED_ACTION` | None after the merge of PR #84 and its closure checkpoint. P4 needs a separate owner authorization. |
-| `WAITING_FOR` | After the closure: the owner's next decision (P4 is not authorized). |
+| `LAST_COMPLETED_ACTION` | `ADR-0156` s10 and s11: H1 to H3 corrected and rerun (impacted controls, M1 to M33, prior certifiers, Linux, pytest); `ADR-0157`: B6 and B7 integrated from the hash-pinned packets; one consolidated checkpoint. |
+| `LAST_COMMIT` (main) | `db7aa38a3b302df2ce504c45e309efcea70cc9db` (PR #84 merge, `ADR-0155`; parents `fbdf6c4` and `91f923b`; tree `b9a4d7b`, equal to the final head's; post-merge CI `48636021037`, 4/4; closure checkpoint comment `7599685280`; CEO closure verification PASS comment `7609329694`). |
+| `LAST_COMMIT` (branches) | `varshesh-v1` (`ADR-0156`, from `db7aa38`): live Git gives its tip; corrections at `df9f1fa`. `tajika-aspect-v1` merged at `91f923b` and kept. |
+| `LAST_CI_RUN` | On `main`: `48636021037` at `db7aa38`, 4/4 (post-merge of PR #84). On `varshesh-v1`: the draft PR's run at the exact head, reported in the checkpoint comment. |
+| `LAST_CEO_DECISION` | PR #84 comment `7609329694`: P3 closure verification PASS. The owner authorized P4 directly (`ADR-0156` s1). |
+| `NEXT_AUTHORIZED_ACTION` | None for Claude until the CEO's verdict on the corrected P4 checkpoint. No merge, P5, P6, backend implementation or prediction. |
+| `WAITING_FOR` | The CEO's verdict on the corrected P4 checkpoint (H1 to H3), then the owner's ratification. |
 | `BLOCKER` | None. |
-| `CEO_APPROVAL_REQUIRED` | None outstanding for P3. Any next package's checkpoints. |
-| `CLAUDE_ACTION_REQUIRED` | Merge PR #84 normally at the exact head, verify ancestry, tree and post-merge CI, and report one closure checkpoint; record the merge closure at the next authorized records update (the `ADR-0153` s10 and `ADR-0154` precedent). |
-| `CHATGPT_ACTION_REQUIRED` | Review the closure checkpoint on PR #84. |
-| `USER_ACTION_REQUIRED` | None for P3. Any P4 authorization is separate. The historical machine-path issue stays a separate owner decision. |
+| `CEO_APPROVAL_REQUIRED` | The corrected P4 checkpoint: H1 (role-specific sets), H2 (the enforced reach path and re-pins), H3 (piecewise A2 bounds), and `ADR-0157`'s records integration. |
+| `CLAUDE_ACTION_REQUIRED` | None until the CEO's verdict. |
+| `CHATGPT_ACTION_REQUIRED` | Audit the corrected P4 checkpoint on the draft PR: PASS, HOLD or FAIL. |
+| `USER_ACTION_REQUIRED` | None until the P4 checkpoint (the B6 packets are integrated, `ADR-0157`). The historical machine-path issue stays a separate owner decision. |
 | `HANDOFF_REQUIRED` | None beyond this file and the latest entry in `reports/AI_HANDOFF_CURRENT.md`. |
 ## How to independently verify every field above
 
@@ -96,6 +96,11 @@ exactly as `reports/AI_HANDOFF_CURRENT.md` already requires of itself.
 | 8.14.0 | 2026-12-06 | **`ADR-0151` s12: CEO HOLD B1/B2; amendment A1 frozen before code.** Current-status fields reconciled. |
 | 8.15.0 | 2026-12-06 | **`ADR-0151` s13: A1 implemented, certified by the builder's run and self-audited; the P2 delta checkpoint.** Current-status fields reconciled. |
 | 8.25.0 | 2026-12-11 | **`ADR-0155` s8: P3 CEO PASS and owner ratification; normal merge of PR #84 authorized; schedule logging integrated (current forecast in `CURRENT_MILESTONE`).** Current-status fields reconciled. |
+| 8.26.0 | 2026-12-11 | **`ADR-0156` s1 to s4: P4 `VARSHESH_V1` authorized; D8 = L1 ratified; W2 ST 1.62 to 1.65 verified; P3 closure reconciled; schedule rows S6 and S7.** Current-status fields reconciled. |
+| 8.27.0 | 2026-12-11 | **`ADR-0156` s5: P4 `VARSHESH_V1` design frozen before code.** Current-status fields reconciled. |
+| 8.28.0 | 2026-12-11 | **`ADR-0156` s6 and s7: restated instruction; B6 recorded with its integration gap; Amendment A1 frozen before code.** Current-status fields reconciled. |
+| 8.29.0 | 2026-12-12 | **`ADR-0156` s8 and s9: Amendment A2; P4 `VARSHESH_V1` built and certified by the builder's run; consolidated checkpoint on a draft PR; schedule row S9.** Current-status fields reconciled. |
+| 8.30.0 | 2026-12-12 | **`ADR-0156` s10 and s11: the CEO's H1 to H3 corrected on P4; `ADR-0157`: B6 and B7 integrated (records only); schedule row S10.** Current-status fields reconciled. |
 | 8.24.0 | 2026-12-11 | **`ADR-0155` s7: the CEO's HOLD disposed (A0(c), B1, E3); evidence regenerated; the delta checkpoint (draft PR #84).** Current-status fields reconciled. |
 | 8.23.0 | 2026-12-10 | **`ADR-0155` s6: P3 implemented, validated, certified by the builder's run and self-audited; the consolidated CEO checkpoint (draft PR #84).** Current-status fields reconciled. |
 | 8.22.0 | 2026-12-10 | **`ADR-0155` s5: P3 design frozen before code.** Current-status fields reconciled. |
