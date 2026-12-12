@@ -120,8 +120,9 @@ PINS = {
     # Re-pinned under ADR-0156 s7 (Amendment A1: the declared consumer VARSHESH_V1); 070a256 at fbdf6c4.
     "engine/tests/test_tajika_dignity.py": "48b0c2b92d1cd7ab914ad023526b06c06990df4e",
     "validate_tajika_dignity_holdout.py": "ccb41f494e1585520146b25ea07f71c22c520268",
-    # Re-pinned under ADR-0156 s7 (Amendment A1: the declared consumer VARSHESH_V1); a17048c at fbdf6c4.
-    "scripts/certify_tajika_dignity.py": "070f5bb1fe90dfc82061404d2bacb0b7db1fd60a",
+    # Re-pinned under ADR-0156 s7 (Amendment A1: the declared consumer VARSHESH_V1); a17048c at fbdf6c4. Re-pinned again under
+    # s10's H2 (enforce_reach: the gate's reach rule as one enforced function); 070f5bb at 56cc700.
+    "scripts/certify_tajika_dignity.py": "8aba19f3b648cd3fee961b257ee13dcb819b0fdc",
     "reports/tajika_dignity_v1/a1_cases.json": "9a272ff635eb0375beef92d95aa2a5549f956e1c",
     "reports/tajika_dignity_v1/a1_derive_cases.py": "86dc12b029dad131bcdfd8b2a8f245d7e452b56e",
     "reports/tajika_dignity_v1/derive_freeze.py": "0beff95bd18cbc13f86d93b5ae6038ae523ffc06",
@@ -631,6 +632,18 @@ def reaching_modules(root):
     return found
 
 
+def enforce_reach(root):
+    """A5's reach rule, enforced (ADR-0156 s7, with s10's H2): the engine modules under `root` that name TAJIKA_ASPECT_V1 must be
+    exactly the declared consumer, or the certification fails (exit 3). gate_a5 calls it on the live tree; VARSHESH_V1's
+    negative control calls this same function on a tree with a planted importer. Returns the reaching modules."""
+
+    reaching = reaching_modules(root)
+    if reaching != sorted(DECLARED_CONSUMERS):
+        undeclared = sorted(set(reaching) - DECLARED_CONSUMERS)
+        fail(f"A5: {undeclared or reaching} reaches TAJIKA_ASPECT_V1; only ADR-0156 s7's declared consumer may")
+    return reaching
+
+
 def check_a5(ctx):
     """A5: s5.6's import rule, by AST, over the module under test."""
 
@@ -1057,10 +1070,7 @@ def gate_a4(ctx):
 
 def gate_a5(ctx):
     require("A5", check_a5(ctx))
-    reaching = reaching_modules(ROOT)
-    if reaching != sorted(DECLARED_CONSUMERS):
-        undeclared = sorted(set(reaching) - DECLARED_CONSUMERS)
-        fail(f"A5: {undeclared or reaching} reaches TAJIKA_ASPECT_V1; only ADR-0156 s7's declared consumer may")
+    reaching = enforce_reach(ROOT)
     public = {name for name, value in vars(ta).items() if not name.startswith("_") and
               (inspect.isclass(value) or inspect.isfunction(value)) and value.__module__ == ta.__name__}
     if public != PUBLIC_CLASSES | set(PUBLIC_FUNCTIONS):

@@ -245,8 +245,9 @@ def component_expected(case):
             strength[p].append(at["strengths"][p])
             value[p].append(at["values"][p])
     trace = [{"planet": p, "strength": fs(at_central["strengths"][p]), "value": fs(at_central["values"][p]),
-              "place": at_central["places"][p], "aspects": at_central["aspects"][p]} for p in sorted(at_central["strengths"])]
-    return {**case, "return": central, "return_low": low, "return_high": high, "samples": len(pairs),
+              "place": at_central["places"][p], "aspects": at_central["aspects"][p], "longitude": fs(at_central["where"][p])}
+             for p in sorted(at_central["strengths"])]
+    return {**case, "return": central, "rising": fs(at_central["rising"]), "return_low": low, "return_high": high, "samples": len(pairs),
             "central": {**{f"candidate.{r}": at_central["roles"][r] for r in ROLES}, "year_lord": at_central["value"]},
             "trace": trace, "margins": margins(at_central), "sets": {k: sorted(v) for k, v in sets.items()},
             "rising_range": [min(rising), max(rising)],
@@ -256,7 +257,97 @@ def component_expected(case):
 
 def independent_results():
     return {"chain": chain_cases(), "intervals": interval_cases(), "candidates": candidate_digest(),
-            "births": [component_expected(case) for case in births()]}
+            "births": [component_expected(case) for case in births()], "a2_targeted": a2_targeted()}
+
+
+# ------------------------------------------------------------------------------------------------- A2's bound (s10, H3)
+
+
+def inside(x, infimum, infimum_attained, supremum, supremum_attained):
+    return (infimum <= x if infimum_attained else infimum < x) and (x <= supremum if supremum_attained else x < supremum)
+
+
+def a2_within(planet, strength, value, longitude, rising, reach, ascendant_reach):
+    """(strength inside, value inside): the strength within the P2 validator's interval(planet, L - R(c), L + R(c)) and the N3
+    value within the P3 validator's value_range(d - rho, d + rho), d = (A - L) mod 360, rho = R(c) + R(ascendant)."""
+
+    longitude, rising = F(longitude) % 360, F(rising) % 360
+    held = dignity_validator.interval(planet, longitude - reach, longitude + reach)
+    strength_in = inside(F(strength), held["infimum"], held["infimum_attained"], held["supremum"], held["supremum_attained"])
+    rho = reach + ascendant_reach
+    if 2 * rho >= 360:
+        return strength_in, False  # no bound is derived for a full circle; the holdout's rho is far below it
+    d = (rising - longitude) % 360
+    _remainders, low, low_attained, high, high_attained = aspect_validator.value_range(d - rho, d + rho)
+    return strength_in, inside(F(value), low, low_attained, high, high_attained)
+
+
+def slope_within(strength_gap, value_gap, reach, ascendant_reach):
+    """The replaced A2 (ii) bound (ADR-0156 s8), kept only to show the targeted cases' defect: the strength's slope 1/36 a degree,
+    the N3 value's at most 2."""
+
+    return abs(strength_gap) <= reach / 36 and abs(value_gap) <= 2 * (reach + ascendant_reach)
+
+
+A2_EPSILON = F(1, 10**7)
+
+
+def a2_surface(kind):
+    """The first (planet, longitude, rulers changed) in a fixed order on a `kind` surface (not a sign edge, nor a hadda edge for
+    the others) where the strength jumps: preferring one where only the `kind` ruler changes. A decan edge is also a ninth-part
+    edge (ten degrees is three ninths), so its ninth-part ruler may change with it."""
+
+    hadda = {F(30 * sign + edge) for sign in range(12) for edge in
+             (sum(extent for _r, extent in dignity_validator.TABLES["hadda"][sign][:k + 1]) for k in range(4))}
+    on = {"hadda": lambda u: u in hadda and (3 * u) % 10 != 0,
+          "decan": lambda u: u % 10 == 0 and u not in hadda,
+          "ninth_part": lambda u: (3 * u) % 10 == 0 and u % 10 != 0 and u not in hadda}[kind]
+    found = []
+    for planet in PLANETS:
+        for u in sorted({F(10 * k, 3) for k in range(108)} | hadda):
+            if u % 30 == 0 or not on(u):
+                continue
+            below = dignity_validator.evaluate(planet, u - A2_EPSILON)
+            above = dignity_validator.evaluate(planet, u + A2_EPSILON)
+            changed = [n for n in below["components"] if below["components"][n]["ruler"] != above["components"][n]["ruler"]]
+            if kind in changed and "hadda" not in set(changed) - {kind} and below["vimshopaka"] != above["vimshopaka"]:
+                found.append((changed != [kind], planet, u, changed))
+    if not found:
+        raise ValueError(f"no {kind} surface with a strength jump")
+    _mixed, planet, u, changed = min(found, key=lambda f: (f[0], PLANETS.index(f[1]), f[2]))
+    return planet, u, changed
+
+
+def a2_targeted():
+    """ADR-0156 s10 (H3)'s constructed boundary checks: the stored position and the validator's on opposite sides of a hadda,
+    a decan and a ninth-part boundary, and the CEO's N3 band edge (candidate at 15, ascendant at 75 plus or minus 1e-7). In each
+    the piecewise bound must contain the rule's value at the stored position and the replaced slope bound must reject it."""
+
+    found = []
+    reach = 2 * A2_EPSILON
+    for kind in ("hadda", "decan", "ninth_part"):
+        planet, u, changed = a2_surface(kind)
+        mine, stored = u - A2_EPSILON, u + A2_EPSILON
+        rising = (mine + 90) % 360
+        strength = dignity_validator.evaluate(planet, stored)["vimshopaka"]
+        value = aspect_validator.aspect_point(stored, rising)["value"]
+        gap = strength - dignity_validator.evaluate(planet, mine)["vimshopaka"]
+        vgap = value - aspect_validator.aspect_point(mine, rising)["value"]
+        found.append({"kind": kind, "planet": planet, "surface": fs(u), "rulers_changed": changed, "validator": fs(mine), "stored": fs(stored),
+                      "reach": fs(reach), "strength_at_stored": fs(strength), "strength_gap": fs(gap),
+                      "piecewise_contains": all(a2_within(planet, strength, value, mine, rising, reach, F(0))),
+                      "slope_rejects": not slope_within(gap, vgap, reach, F(0))})
+    planet, longitude = "Sun", F(15)
+    mine, stored = F(75) - A2_EPSILON, F(75) + A2_EPSILON
+    value = aspect_validator.aspect_point(longitude, stored)["value"]
+    vgap = value - aspect_validator.aspect_point(longitude, mine)["value"]
+    strength = dignity_validator.evaluate(planet, longitude)["vimshopaka"]
+    found.append({"kind": "n3_band_edge", "planet": planet, "surface": "d = 60", "validator": f"ascendant {fs(mine)}",
+                  "stored": f"ascendant {fs(stored)}", "reach": f"ascendant {fs(reach)}", "value_at_stored": fs(value),
+                  "value_gap": fs(vgap),
+                  "piecewise_contains": all(a2_within(planet, strength, value, longitude, mine, F(0), reach)),
+                  "slope_rejects": not slope_within(F(0), vgap, F(0), reach)})
+    return found
 
 
 # ----------------------------------------------------------------------------------------------------------- compare
@@ -313,19 +404,27 @@ def check_component(component, item, label, base, vs, counts):
             if c.strength != dignity_validator.evaluate(c.planet, stored[c.planet])["vimshopaka"] or c.value != point["value"] or \
                     c.place != point["place"] or c.aspects != (point["place"] in ASPECT_PLACES):
                 failures.append(f"{label}: the trace's {c.planet} differs from the validator's rules on the stored longitudes")
-    if item["margins"]["longitude"] > LONGITUDE_MARGIN and component.trace.state == "RECORDED":
-        # A2 (ii): against the validator's own positions, within the derived bound. The validator's return instant differs from
-        # the base's by |dt|; each longitude then differs by at most R = B |dt| + ETA, the strength's slope is 1/36 a degree
-        # inside a dignity cell and the N3 value's at most 2 inside a band (the margins exclude every jump).
+    if component.trace.state == "RECORDED":
+        # A2 (ii), as ADR-0156 s10 (H3) replaces it: against the validator's own positions (the candidate at L, the ascendant at
+        # A). The validator's return instant differs from the base's by |dt|, so each stored longitude lies within R = B |dt| + ETA
+        # of the validator's; the trace's strength and N3 value must lie within the P2 and P3 validators' piecewise bounds over
+        # those intervals, which hold every dignity and band surface (no jump is assumed away). Every RECORDED trace; place and
+        # aspect, which read signs alone, only where the sign-cusp margin is clear.
         dt = abs(F(base.return_julian_day) - F(item["return"]))
         reach = {p: F(P1_RATE_BOUNDS[p]) * dt + F(P1_ETA) for p in P1_RATE_BOUNDS}
+        clear = item["margins"]["longitude"] > LONGITUDE_MARGIN
         mine = {c.planet: c for c in component.trace.candidates}
         for row in item["trace"]:
             c = mine.get(row["planet"])
-            if c is None or c.place != row["place"] or c.aspects != row["aspects"] or \
-                    abs(c.strength - F(row["strength"])) > reach[c.planet] / 36 or \
-                    abs(c.value - F(row["value"])) > 2 * (reach[c.planet] + reach["ascendant"]):
-                failures.append(f"{label}: the trace's {row['planet']} differs from the validator's beyond A2's bound")
+            if c is None:
+                failures.append(f"{label}: the trace lacks the validator's candidate {row['planet']}")
+                continue
+            within = a2_within(c.planet, c.strength, c.value, F(row["longitude"]), F(item["rising"]), reach[c.planet],
+                               reach["ascendant"])
+            if not all(within):
+                failures.append(f"{label}: the trace's {c.planet} leaves A2's piecewise bound (strength, value: {within})")
+            if clear and (c.place != row["place"] or c.aspects != row["aspects"]):
+                failures.append(f"{label}: the trace's {c.planet} place or aspect differs from the validator's")
         if len(mine) != len(item["trace"]):
             failures.append(f"{label}: the trace has {len(mine)} candidates; the validator {len(item['trace'])}")
     payload = vs.component_payload(component).lower()
@@ -372,6 +471,10 @@ def compare(results):
     if vs.WEAK_LIMIT != WEAK or set(vs.VALUES) != VOCABULARY or tuple(vs.ROLES) != ROLES:
         failures.append("the engine's limit, vocabulary or roles differ from s5's")
     failures += check_functions(results, vs)
+    for case in results["a2_targeted"]:
+        if not (case["piecewise_contains"] and case["slope_rejects"]):
+            failures.append(f"A2 (ii) targeted {case['kind']}: piecewise contains {case['piecewise_contains']}, the replaced "
+                            f"slope bound rejects {case['slope_rejects']}")
     counts = {"STABLE": 0, "UNSTABLE": 0, "UNKNOWN": 0}
     year_lord_stable = 0
     provenance = RecordProvenance(source="synthetic holdout", method="ADR-0156 s5.10", schema_version="v1")
@@ -415,6 +518,7 @@ def main():
     print(f"V1(c) interval cases : {len(results['intervals'])}")
     print(f"V2(a) candidates     : {results['candidates']['lines']} inputs")
     print(f"Births cross-checked : {len(results['births'])}; samples {sum(b['samples'] for b in results['births'])}")
+    print(f"A2 (ii) targeted     : {[c['kind'] for c in results['a2_targeted']]}")
     print(f"Component states     : {counts}; year_lord STABLE {year_lord_stable} of {len(results['births'])}")
     if failures:
         print(f"FAILURES: {len(failures)}; first: {failures[:4]}")

@@ -1,4 +1,5 @@
-"""The named mutants of ADR-0156 s5.11 (M1 to M32), each an exact source substitution in engine/varshaphal/varshesh.py.
+"""The named mutants of ADR-0156 s5.11 (M1 to M32) and s10 (M33), each an exact source substitution in
+engine/varshaphal/varshesh.py.
 
 Each mutant is run two ways, and is killed if either rejects it:
 - the certifier's gate checks V1 to V6(f) (scripts/certify_varshesh.py `checks`), in this process, against a copy of the
@@ -148,6 +149,9 @@ MUTANTS = (
     ("M32", "the trace omits the steps tried before the deciding step", [(
         "        return Choice(value, step, planet, distinct, aspecting, tuple(findings))\n",
         "        return Choice(value, step, planet, distinct, aspecting, tuple(findings[-1:]))\n")]),
+    ("M33", "the pre-H1 joint role sets: a light with no possible sign empties every role (ADR-0156 s10, H1)", [(
+        "        possible = _role_values(wide, years, k)\n        near = _role_values(narrow, years, k)\n",
+        "        possible = {roles[k][1] for roles in wide_roles}\n        near = {roles[k][1] for roles in narrow_roles}\n")]),
 )
 
 #: Survivors proved equivalent (none expected; filled only with a stated proof).

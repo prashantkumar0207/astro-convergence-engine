@@ -378,6 +378,23 @@ def _role_sets(signs: dict, years: int) -> list:
     return sorted(found)
 
 
+def _role_values(signs: dict, years: int, k: int) -> set:
+    """The possible planets of the k-th role, from only the sign inputs that role reads under s5.1 (ADR-0156 s10, H1): the light
+    enters the day or night lord alone, so a light with no possible sign leaves the other four roles' sets intact (s5.6)."""
+
+    role = ROLES[k]
+    found = set()
+    for muntha, lagna, day_night in product(signs["muntha"], signs["varsha_lagna"], signs["day_night"]):
+        if role == "day_night_lord":
+            lights = signs["sign.Sun"] if day_night == "day" else signs["sign.Moon"]
+        else:
+            lights = (0,)  # a placeholder: s5.1 reads no light for this role
+        for light in lights:
+            sun, moon = (light, 0) if day_night == "day" else (0, light)
+            found.add(candidates((muntha - years) % 12, lagna, muntha, day_night, sun, moon)[k][1])
+    return found
+
+
 def _evaluate(role_sets: list, signs: dict, lagna_signs, strengths: dict, value_bounds: dict) -> set:
     """The union of possible_values over every role tuple and every product of its candidates' signs (s5.6)."""
 
@@ -492,6 +509,7 @@ def issue_component(store, entities, base) -> VarsheshComponent:
         bounds.append(Bound(planet, "ENCLOSED", *wide_strength[planet], *wide_value[planet], ""))
 
     states, at_recorded = [], []
+    # The joint role tuples, for year_lord only: it needs every role (s5.6).
     wide_roles = [] if failure else _role_sets(wide, years) if all(_role_failure(r, wide) is None for r in ROLES) else []
     narrow_roles = _role_sets(narrow, years) if not failure and all(_role_failure(r, wide) is None for r in ROLES) else []
     for k, role in enumerate(ROLES):
@@ -501,8 +519,8 @@ def issue_component(store, entities, base) -> VarsheshComponent:
             states.append(_decide(output, set(), set(), reason))
             at_recorded.append((output, None))
             continue
-        possible = {roles[k][1] for roles in wide_roles}
-        near = {roles[k][1] for roles in narrow_roles}
+        possible = _role_values(wide, years, k)
+        near = _role_values(narrow, years, k)
         attained = near if len(near) == 1 else set()
         states.append(_decide(output, possible, attained, None))
         at_recorded.append((output, next(iter(attained)) if attained else None))

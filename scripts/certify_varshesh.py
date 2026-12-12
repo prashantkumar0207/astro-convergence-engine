@@ -1,5 +1,6 @@
 """VARSHESH_V1 CERTIFICATION RUNNER (ADR-0156 s5: the candidates, the chain with W first, the decision surfaces, V1 to V8, NC1 to
-NC16 and M1 to M32 frozen at e9c360b before this file existed; s7's Amendment A1 with NC17 and NC18; s8's Amendment A2).
+NC16 and M1 to M32 frozen at e9c360b before this file existed; s7's Amendment A1 with NC17 and NC18; s8's Amendment A2; s10's
+corrections H1 to H3, with V6(e) c5 and c6 and M33).
 
 Regenerates certification/VARSHESH_V1_certification.json FROM SCRATCH on every run; the stored JSON is never accepted as proof. The
 holdout's expected values come from the independent validator, run as its own process with the engine never imported. Every gate check
@@ -8,11 +9,13 @@ run the same checks against substituted copies. Synthetic only. Exit 0 = PASS, 3
 """
 
 import ast
+import contextlib
 import dataclasses
 import functools
 import hashlib
 import importlib.util
 import inspect
+import io
 import itertools
 import json
 import shutil
@@ -48,7 +51,7 @@ aspect_validator = independent.aspect_validator
 BIRTHS = 24
 MIN_STABLE = 90
 MIN_YEAR_LORD_STABLE = 12
-MIN_MUTANTS = 30
+MIN_MUTANTS = 33  # M1 to M32 (s5.11) and M33 (s10)
 MODULE = ROOT / "engine" / "varshaphal" / "varshesh.py"
 OUT = ROOT / "reports" / "varshesh_v1"
 FREEZE = OUT / "freeze.json"
@@ -86,8 +89,9 @@ PINS = {
     "reports/tajika_aspect_v1/witness/transcription_claude.json": "3890d73f5c43b5f6d4cb1bfd459d193844443db4",
     # Re-pinned under ADR-0156 s7 (Amendment A1); a1f0662 at db7aa38.
     "engine/tests/test_tajika_aspect.py": "0b9680875499dff644f04c6f751acbecb363a6ba",
-    # Re-pinned under ADR-0156 s7 (Amendment A1, with P2's two re-pins in its own PINS); 70b659f at db7aa38.
-    "scripts/certify_tajika_aspect.py": "055678289223eafe92f40466f7c4b94df1c92c6d",
+    # Re-pinned under ADR-0156 s7 (Amendment A1, with P2's two re-pins in its own PINS); 70b659f at db7aa38. Re-pinned again
+    # under s10's H2 (enforce_reach in P3's certifier, and P2's certifier re-pinned in P3's PINS); 0556782 at 56cc700.
+    "scripts/certify_tajika_aspect.py": "2803decb3948fcfef86f676ba0a0777fb1755087",
 }
 PINS_COMMIT = "db7aa38a3b302df2ce504c45e309efcea70cc9db"
 PROVENANCE = RecordProvenance(source="synthetic certifier fixture", method="constructed", schema_version="h1-v2")
@@ -326,6 +330,39 @@ def build_c4(fx, first):
     return None
 
 
+def build_lights(fx, first, used):
+    """V6(e) c5 and c6 (ADR-0156 s10, H1): forged bases with day_night bound to one value and the light that value reads given no
+    possible sign: a day birth without sign.Sun (c5) and its night mirror without sign.Moon (c6). Constructed inputs under free
+    years, as c4; every other output is the held base's."""
+
+    item, identity, held = first
+    free = (years for years in range(1, 120) if years not in used)
+    cases = {}
+    for key, day_night, light in (("c5", "day", "sign.Sun"), ("c6", "night", "sign.Moon")):
+        states = tuple(record.OutputState(s.output, "STABLE", (day_night,), (day_night,), "") if s.output == "day_night" else
+                       record.OutputState(s.output, "UNKNOWN", (), (), "constructed: no possible sign") if s.output == light
+                       else s for s in held.states)
+        recorded = tuple((name, day_night if name == "day_night" else None if name == light else value)
+                         for name, value in held.at_recorded_birth)
+        years = next(free)
+        cases[key] = {"base": forge(fx.store, fx.entities, identity, years, states=states, at_recorded_birth=recorded),
+                      "day_night": day_night, "light": light, "years": years}
+    return cases
+
+
+def light_roles(base, day_night):
+    """The validator's possible planets of the four roles that read no light (validate_varshesh_holdout.roles_of, over the base's
+    own possible signs; the light arguments are placeholders those roles do not read)."""
+
+    signs = {s.output: s.possible for s in base.states}
+    found = {role: set() for role in independent.ROLES if role != "day_night_lord"}
+    for muntha, lagna in itertools.product(signs["muntha"], signs["varsha_lagna"]):
+        roles = independent.roles_of((muntha - base.completed_years) % 12, lagna, muntha, day_night, 0, 0)
+        for role in found:
+            found[role].add(roles[role])
+    return found
+
+
 class Context:
     """The references, the issued holdout bases, the constructed cases and the refusal fixture: built once, before any engine
     output is compared, and shared by the gates, the negative controls and the mutation runner."""
@@ -344,6 +381,7 @@ class Context:
             self.holdout.append((item, base.identity, record._load_base(self.fx.store, self.fx.entities, base.identity)[0]))
         self.c1_base = issued(self.fx, self.c1)[2]
         self.c4 = build_c4(self.fx, self.holdout[0])
+        self.lights = build_lights(self.fx, self.holdout[0], {self.holdout[0][0]["years"], self.c4["years"]})
         self.refusals = refusal_fixture(self.holdout[0][0])
 
     def close(self):
@@ -663,7 +701,9 @@ def ends_only(case):
 def check_v6e(ctx, log=None):
     """V6(e): c1, an hour birth with an UNKNOWN year lord whose possible set contains the scan's two or more; c2, a candidate's
     failed P2 strength gives UNKNOWN with no possible value; c3, on every interval case where ends-only evaluation misses a value the
-    brute force finds, the module's possible values are the brute force's; c4, a candidate at exactly 5."""
+    brute force finds, the module's possible values are the brute force's; c4, a candidate at exactly 5; c5 and c6 (ADR-0156 s10, H1),
+    a day birth without sign.Sun and its night mirror without sign.Moon fail the day or night lord and the year lord alone, the
+    other four roles keeping the validator's sets."""
 
     found = []
     c1 = vs.issue_component(ctx.fx.store, ctx.fx.entities, ctx.c1_base.identity)
@@ -686,6 +726,26 @@ def check_v6e(ctx, log=None):
     if dict(c4.at_recorded_birth)["year_lord"] is not None or weak not in state.possible or len(state.possible) < 2:
         found.append(f"V6(e) c4: a candidate at exactly 5 gives {state.possible}, recorded "
                      f"{dict(c4.at_recorded_birth)['year_lord']}; the ETA box straddles 5")
+    lights = {}
+    for key, case in ctx.lights.items():
+        component = vs.issue_component(ctx.fx.store, ctx.fx.entities, case["base"].identity)
+        states, recorded = {s.output: s for s in component.states}, dict(component.at_recorded_birth)
+        for role, planets in light_roles(case["base"], case["day_night"]).items():
+            state = states[f"candidate.{role}"]
+            if not planets or set(state.possible) != planets or state.state != ("STABLE" if len(planets) == 1 else "UNKNOWN") \
+                    or state.reason not in ("", "more than one value is possible over the birth-time interval"):
+                found.append(f"V6(e) {key}: without {case['light']}, candidate.{role} gives {state.state} {state.possible} "
+                             f"{state.reason!r}; the validator's {sorted(planets)}")
+        for output in ("candidate.day_night_lord", "year_lord"):
+            state = states[output]
+            if state.state != "UNKNOWN" or state.possible or state.values or recorded[output] is not None or \
+                    state.reason != f"the base could not bound {case['light']}":
+                found.append(f"V6(e) {key}: without {case['light']}, {output} gives {state.state} {state.possible} "
+                             f"{state.reason!r}")
+        if component.trace.state != "UNAVAILABLE" or case["light"] not in component.trace.reason:
+            found.append(f"V6(e) {key}: without {case['light']}, the trace is {component.trace.state}")
+        lights[key] = {"day_night": case["day_night"], "unbounded": case["light"], "years": case["years"],
+                       "roles": {s.output: list(s.possible) for s in component.states}}
     missed = [k for k, case in enumerate(ctx.refs["intervals"]) if set(case["expected"]) - ends_only(case)]
     if not missed:
         found.append("V6(e) c3: no interval case where the ends alone miss a value")
@@ -703,7 +763,7 @@ def check_v6e(ctx, log=None):
                    c2={"planet": lord, "reason": failed.states[-1].reason}, c3={"cases_where_the_ends_miss": len(missed)},
                    c4={"planet": ctx.c4["planet"], "longitude": str(ctx.c4["longitude"]), "strength": "5",
                        "years": ctx.c4["years"], "candidates": ctx.c4["candidates"],
-                       "possible": list(c4.states[-1].possible)})
+                       "possible": list(c4.states[-1].possible)}, **lights)
     return found
 
 
@@ -825,14 +885,20 @@ def gate_v6(ctx):
     require("V6(e)", check_v6e(ctx, constructed))
     log = []
     require("V6(f)", check_v6f(ctx, log))
+    targeted = ctx.refs["a2_targeted"]
+    if [case["kind"] for case in targeted] != ["hadda", "decan", "ninth_part", "n3_band_edge"] or \
+            not all(case["piecewise_contains"] and case["slope_rejects"] for case in targeted):
+        fail(f"V6: ADR-0156 s10's A2 (ii) targeted boundary checks do not hold: {targeted}")
     return {"births": BIRTHS, "holdout": f"seed {independent.SEED}, label {independent.LABEL}", "states": tallies["counts"],
             "year_lord_stable": tallies["year_lord_stable"], "outputs": sum(tallies["counts"].values()),
             "floors": {"year_lord": MIN_YEAR_LORD_STABLE, "outputs": MIN_STABLE},
             "scan": "birth times across the natal window, each paired with its return instant by linear interpolation of "
                     "[r0, r1], at most 30 seconds a sample, and the recorded birth itself",
             "at_recorded": "equal to the validator's where every sign and horizon margin exceeds 0.01 degree and every "
-                           "strength and value gap 0.001; the trace exact on the stored longitudes and within ADR-0156 s8's "
-                           "derived bound of the validator's positions",
+                           "strength and value gap 0.001; the trace exact on the stored longitudes and, on every RECORDED "
+                           "trace, within the P2 and P3 validators' piecewise bounds about the validator's positions "
+                           "(ADR-0156 s10, H3); place and aspect equal where the sign-cusp margin is clear",
+            "a2_targeted": targeted,
             "constructed": constructed, "refused": log}
 
 
@@ -932,22 +998,70 @@ def planted_tree(name, text):
     return root
 
 
-def scan_control(certifier, name, module_text):
-    """Run a prior certifier's amended reach scan (ADR-0156 s7) on the live tree and on a tree with a planted importer."""
+def load_certifier(name, source=None):
+    """A prior certifier as a module: its own file, or `source` (a modified copy) compiled under its file name so its ROOT holds."""
 
-    spec = importlib.util.spec_from_file_location(name, ROOT / "scripts" / f"{name}.py")
-    mod = importlib.util.module_from_spec(spec)
-    sys.modules[name] = mod
-    spec.loader.exec_module(mod)
-    live = mod.reaching_modules(ROOT)
+    path = ROOT / "scripts" / f"{name}.py"
+    if source is None:
+        spec = importlib.util.spec_from_file_location(name, path)
+        mod = importlib.util.module_from_spec(spec)
+        sys.modules[name] = mod
+        spec.loader.exec_module(mod)
+        return mod
+    mod = types.ModuleType(f"{name}_control")
+    mod.__file__ = str(path)
+    exec(compile(source, str(path), "exec"), mod.__dict__)  # noqa: S102 - the certifier's own source, one call removed
+    return mod
+
+
+def run_reach(mod, root):
+    """(exit code, printed output, returned modules) of the certifier's own enforce_reach(root): 0 when it returns."""
+
+    printed = io.StringIO()
+    try:
+        with contextlib.redirect_stdout(printed), contextlib.redirect_stderr(printed):
+            reaching = mod.enforce_reach(root)
+    except SystemExit as stop:
+        return stop.code, printed.getvalue(), None
+    return 0, printed.getvalue(), reaching
+
+
+def without_fail(name):
+    """The certifier's source with the one `fail(` call inside enforce_reach removed (the control of NC17 and NC18)."""
+
+    source = (ROOT / "scripts" / f"{name}.py").read_text(encoding="utf-8")
+    tree = ast.parse(source)
+    function = next(node for node in tree.body if isinstance(node, ast.FunctionDef) and node.name == "enforce_reach")
+    calls = [node for node in ast.walk(function) if isinstance(node, ast.Call) and getattr(node.func, "id", None) == "fail"]
+    if len(calls) != 1:
+        fail(f"V7: {name}'s enforce_reach has {len(calls)} fail calls, not one")
+    lines = source.splitlines(keepends=True)
+    call = calls[0]
+    statement = next(node for node in ast.walk(function) if isinstance(node, ast.Expr) and node.value is call)
+    indent = " " * statement.col_offset
+    lines[statement.lineno - 1:statement.end_lineno] = [f"{indent}pass  # control: the rejection removed\n"]
+    return "".join(lines)
+
+
+def scan_control(certifier, module_text):
+    """NC17 and NC18 (ADR-0156 s7, with s10's H2): the prior certifier's own enforce_reach, the function its gate calls, on the
+    live tree (it must return the declared consumer) and on a tree with a planted importer (it must exit 3, naming it); then the
+    same planted call on a copy of the certifier with that function's fail call removed (it must return: the control's control)."""
+
+    mod = load_certifier(certifier)
+    live = run_reach(mod, ROOT)
+    control = load_certifier(certifier, without_fail(certifier))
     root = planted_tree("planted_importer.py", module_text)
     try:
-        planted = mod.reaching_modules(root)
+        planted = run_reach(mod, root)
+        uncontrolled = run_reach(control, root)
     finally:
         shutil.rmtree(root, ignore_errors=True)
-    accepted_live = live == sorted(mod.DECLARED_CONSUMERS)
-    rejected_planted = planted != sorted(mod.DECLARED_CONSUMERS) and "engine/varshaphal/planted_importer.py" in planted
-    return accepted_live, rejected_planted, planted
+    planted_name = "engine/varshaphal/planted_importer.py"
+    return {"live_accepted": live[0] == 0 and live[2] == sorted(mod.DECLARED_CONSUMERS),
+            "planted_rejected": planted[0] == 3 and planted_name in planted[1] and "CERTIFICATION FAIL" in planted[1],
+            "without_fail_returns": uncontrolled[0] == 0 and planted_name in (uncontrolled[2] or []),
+            "planted_exit": planted[0], "planted_message": planted[1].strip()}
 
 
 def gate_v7(ctx):
@@ -968,14 +1082,44 @@ def gate_v7(ctx):
              "from engine.varshaphal import tajika_aspect  # planted\n"),
             ("NC18 an import of tajika_dignity planted in another engine module", "certify_tajika_dignity",
              "from engine.varshaphal import tajika_dignity  # planted\n")):
-        accepted_live, rejected_planted, planted = scan_control(certifier, certifier, text)
-        if not (accepted_live and rejected_planted):
-            fail(f"V7: {nc}: the amended scan accepts the live tree {accepted_live}, rejects the planted {rejected_planted}")
-        rejected[nc] = {"A5" if "aspect" in certifier else "G2": len(planted)}
+        result = scan_control(certifier, text)
+        if not (result["live_accepted"] and result["planted_rejected"] and result["without_fail_returns"]):
+            fail(f"V7: {nc}: enforce_reach accepts the live tree {result['live_accepted']}, rejects the planted "
+                 f"{result['planted_rejected']}; with its fail call removed it returns {result['without_fail_returns']}")
+        rejected[nc] = {"A5" if "aspect" in certifier else "G2": result["planted_exit"],
+                        "message": result["planted_message"], "without_fail": "returned, not rejected"}
     return {"controls": len(rejected), "rejected_by": rejected}
 
 
+def gate_calls_reach(source, gate):
+    """V8 (ADR-0156 s10, H2): by syntax tree, the prior certifier's gate assigns enforce_reach(ROOT)'s result, and enforce_reach
+    scans `root` with reaching_modules and holds the fail branch, so NC17 and NC18 exercise the gate's own rejection path."""
+
+    tree = ast.parse(source)
+    functions = {node.name: node for node in tree.body if isinstance(node, ast.FunctionDef)}
+    if gate not in functions or "enforce_reach" not in functions:
+        return False
+
+    def call(node, function, argument):
+        return isinstance(node, ast.Call) and getattr(node.func, "id", None) == function and not node.keywords and \
+            [getattr(a, "id", None) for a in node.args] == [argument]
+
+    assigned = any(isinstance(node, ast.Assign) and call(node.value, "enforce_reach", "ROOT") for node in ast.walk(functions[gate]))
+    enforce = functions["enforce_reach"]
+    scans = any(call(node, "reaching_modules", "root") for node in ast.walk(enforce))
+    fails = sum(1 for node in ast.walk(enforce) if isinstance(node, ast.Call) and getattr(node.func, "id", None) == "fail") == 1
+    return assigned and scans and fails
+
+
 def gate_v8():
+    for name, gate in (("certify_tajika_aspect", "gate_a5"), ("certify_tajika_dignity", "gate_g2")):
+        source = (ROOT / "scripts" / f"{name}.py").read_text(encoding="utf-8")
+        if not gate_calls_reach(source, gate):
+            fail(f"V8: {name}'s {gate} does not call enforce_reach(ROOT), or enforce_reach is not the enforced scan")
+        # The check's own control: the gate's pre-H2 form (its own scan, beside the enforced function) must be rejected.
+        if source.count("    reaching = enforce_reach(ROOT)\n") != 1 or \
+                gate_calls_reach(source.replace("    reaching = enforce_reach(ROOT)\n", "    reaching = reaching_modules(ROOT)\n"), gate):
+            fail(f"V8: the enforce_reach check does not reject {name}'s {gate} scanning on its own")
     p3_pins = literal("scripts/certify_tajika_aspect.py", "PINS")
     p2_folders = literal("scripts/certify_tajika_dignity.py", "FOLDER_PINS")
     pins = {**p3_pins, **p2_folders, **PINS}
@@ -997,6 +1141,8 @@ def gate_v8():
     return {"pinned_files": len(pins), "pins_commit": PINS_COMMIT,
             "re_pinned": ["engine/tests/test_tajika_aspect.py", "scripts/certify_tajika_aspect.py",
                           "engine/tests/test_tajika_dignity.py", "scripts/certify_tajika_dignity.py"],
+            "reach_gates": {"gate_a5": "enforce_reach(ROOT)", "gate_g2": "enforce_reach(ROOT)",
+                            "control": "each gate's pre-H2 form (reaching_modules(ROOT)) rejected"},
             "mutants": data["count"], "killed": sum(1 for r in data["results"] if r["killed"]),
             "equivalent": [r["id"] for r in data["results"] if not r["killed"]],
             "regression": "every certifier, validator and pytest: the CI run and the local regression record (ADR-0156)"}

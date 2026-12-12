@@ -236,6 +236,50 @@ def test_a_failed_candidate_strength_gives_an_unknown_year_lord(stores, monkeypa
     assert dict(failed.at_recorded_birth)["year_lord"] is None
 
 
+def _without_light(store, entities, base, day_night, light):
+    """A base forged through the record's own sealing (as the certifier's forge), with day_night bound to one value and the light
+    it reads unbounded."""
+    held, _binding = record._load_base(store, entities, base.identity)
+    states = tuple(record.OutputState(s.output, s.state, (day_night,), (day_night,), "") if s.output == "day_night" else
+                   record.OutputState(s.output, "UNKNOWN", (), (), "synthetic: no possible sign") if s.output == light else s
+                   for s in held.states)
+    recorded = tuple((name, day_night if name == "day_night" else None if name == light else value)
+                     for name, value in held.at_recorded_birth)
+    values = {f.name: getattr(held, f.name) for f in dataclasses.fields(held) if f.name != "identity"}
+    years = held.completed_years + 1  # an unissued year: the store never overwrites the issued one
+    values.update(completed_years=years, varsha_number=years + 1, states=states, at_recorded_birth=recorded)
+    forged, payload = record._seal(record.AnnualBase, values)
+    store._put_base(forged.identity, forged.binding, years, payload)
+    return forged
+
+
+@pytest.mark.parametrize("day_night, light", [("day", "sign.Sun"), ("night", "sign.Moon")])
+def test_an_unbounded_light_fails_only_the_roles_that_read_it(stores, day_night, light):
+    # ADR-0156 s10, H1: the light enters the day or night lord alone (s5.1); the other four roles keep their own sets.
+    entities, store = stores
+    _owner, base = base_of(entities, store)
+    forged = _without_light(store, entities, base, day_night, light)
+    component = vs.issue_component(store, entities, forged.identity)
+    states = {s.output: s for s in component.states}
+    signs = {s.output: s.possible for s in forged.states}
+    years, lord = forged.completed_years, tajika_dignity.DOMICILE
+    expected = {"natal_lagna_lord": {lord[(m - years) % 12] for m in signs["muntha"]},
+                "varsha_lagna_lord": {lord[v] for v in signs["varsha_lagna"]},
+                "muntha_lord": {lord[m] for m in signs["muntha"]},
+                "triplicity_lord": {tajika_dignity.triplicity_ruler(v, day_night) for v in signs["varsha_lagna"]}}
+    for role, planets in expected.items():
+        state = states[f"candidate.{role}"]
+        assert planets and set(state.possible) == planets and not state.reason, role
+    for output in ("candidate.day_night_lord", "year_lord"):
+        state = states[output]
+        assert state.state == "UNKNOWN" and not state.possible and not state.values, output
+        assert state.reason == f"the base could not bound {light}", output
+    recorded = dict(component.at_recorded_birth)
+    assert recorded["candidate.day_night_lord"] is None and recorded["year_lord"] is None
+    assert component.trace.state == "UNAVAILABLE" and light in component.trace.reason
+    assert vs.issue_component(store, entities, forged.identity) == component
+
+
 def test_a_superseded_base_is_refused(stores):
     entities, store = stores
     owner, base = base_of(entities, store)

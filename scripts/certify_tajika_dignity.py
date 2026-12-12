@@ -1069,12 +1069,21 @@ def reaching_modules(root):
     return found
 
 
-def gate_g2(ctx):
-    require("G2", check_g2(ctx))
-    reaching = reaching_modules(ROOT)
+def enforce_reach(root):
+    """G2's reach rule, enforced (ADR-0156 s7, with s10's H2): the engine modules under `root` that name TAJIKA_DIGNITY_V1 must be
+    exactly the declared consumer, or the certification fails (exit 3). gate_g2 calls it on the live tree; VARSHESH_V1's
+    negative control calls this same function on a tree with a planted importer. Returns the reaching modules."""
+
+    reaching = reaching_modules(root)
     if reaching != sorted(DECLARED_CONSUMERS):
         undeclared = sorted(set(reaching) - DECLARED_CONSUMERS)
         fail(f"G2: {undeclared or reaching} reaches TAJIKA_DIGNITY_V1; only ADR-0156 s7's declared consumer may")
+    return reaching
+
+
+def gate_g2(ctx):
+    require("G2", check_g2(ctx))
+    reaching = enforce_reach(ROOT)
     public = {name for name, value in vars(td).items() if not name.startswith("_") and
               (inspect.isclass(value) or inspect.isfunction(value)) and value.__module__ == td.__name__}
     if public != PUBLIC_CLASSES | set(PUBLIC_FUNCTIONS):
