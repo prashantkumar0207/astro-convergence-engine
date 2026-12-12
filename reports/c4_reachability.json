@@ -5143,9 +5143,10 @@
    "status": "IN_USE_COVERED"
   },
   "engine.varshaphal.varshesh.candidates": {
-   "caller_count": 2,
+   "caller_count": 3,
    "callers": [
     "engine.varshaphal.varshesh._role_sets",
+    "engine.varshaphal.varshesh._role_values",
     "engine.varshaphal.varshesh._trace"
    ],
    "covered": true,
