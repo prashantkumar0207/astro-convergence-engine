@@ -1,7 +1,7 @@
 {
  "schema": "varshesh_v1_certification",
  "adr": "ADR-0156",
- "date": "2026-12-11",
+ "date": "2026-12-12",
  "scope": "VARSHESH_V1 (engine/varshaphal/varshesh.py; ADR-0156 s5): the five year-lord candidates of W2 ST 1.62; the aspect to the Varsha Lagna by place and the greater aspect by D7's N3 to its degree (TAJIKA_ASPECT_V1); the pancavargi strength (TAJIKA_DIGNITY_V1, F4); the chain D8 = L1 with W (every candidate at most 5) first and P4-T for the no-aspect tie, every step recorded; and an unpersisted component record of a verified VARSHA_RECORD_V1 annual base naming the P2 and P3 components issued from it, its six outputs proved STABLE across the birth-time interval or UNKNOWN with a sound possible set.",
  "holdout_seed": "e9c360b18e948146bd76bf8b1c11656aeec0d69b",
  "gates": {
@@ -253,7 +253,7 @@
   "P5 and P6 are not authorized; synthetic births only; no real record"
  ],
  "environment": {
-  "python": "3.12.10"
+  "python": "3.11.17"
  },
  "preconditions": {
   "data_assets": {
