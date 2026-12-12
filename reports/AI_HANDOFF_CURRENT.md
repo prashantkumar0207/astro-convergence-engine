@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | INDEX ONLY - navigation aid, not evidence. See "What this file is" below. |
-| Version | 10.29.0 |
+| Version | 10.30.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-12 (`ADR-0156` s8 and s9: P4 `VARSHESH_V1` built and certified by the builder's run; one consolidated checkpoint on a draft PR; not a PASS.) |
+| Last updated | 2026-12-12 (`ADR-0156` s10 and s11: the CEO's H1 to H3 corrected on P4; `ADR-0157`: B6 and B7 integrated, records only. One consolidated checkpoint; not a PASS.) |
 | Review cadence | Regenerate at the start of a session if stale; not load-bearing if it isn't. |
 
 # AI handoff: current state index
@@ -85,6 +85,7 @@ times are UTC; Git's author times are +05:30.
 | S7 | 2026-12-11 | 2026-12-11 | P4 `VARSHESH_V1` start | Estimate in force: S3's "P4 1 to 2 working days", not re-estimated. Assumptions: S3's (consistent builder availability, timely owner decisions, no major new defects). Start: the owner's authorization, given directly on 2026-12-11 (its time is not evidenced by Git or a comment); the first P4 commit's author time is the evidenced start. Actuals are recorded at P4's checkpoint and closure | `ADR-0156` s1; Git |
 | S8 | 2026-12-11 | 2026-12-11 | Backend (B6) | Bounded backend estimate: 24 to 50 person-weeks. Whole-project ETA: TBD (S4 unchanged) | The owner's B6 ratification, PR #84 comment `7609547721`, as stated there; the pinned B6 artifacts were not available to Claude, so its basis is not reproduced (`ADR-0156` s6) |
 | S9 | 2026-12-12 | 2026-12-12 | P4 `VARSHESH_V1` consolidated checkpoint (actuals to date) | Estimate in force: S3's "P4 1 to 2 working days". Evidenced start: the first P4 commit `2792262`, 2026-12-11T04:16:17Z. Certification evidence committed at `c93e801`, 2026-12-12T10:05:10Z: 1 d 5 h 49 min of calendar time, across two calendar dates. Working days: not evidenced (no working-time record), so the variance against the estimate is not computed. The CEO's verdict, any remediation and the merge are not yet in the actuals | Git author times; `ADR-0156` s9 |
+| S10 | 2026-12-12 | 2026-12-12 | P4 HOLD corrections (H1 to H3) and backend records (B6, B7) | P4: estimate in force unchanged (S3's "1 to 2 working days"); the HOLD remediation adds calendar time to S9's actuals (s10 frozen at `56cc700`, corrections at `df9f1fa`), working days not evidenced, variance not computed. Backend: 24 to 50 person-weeks (S8), now integrated from the hash-pinned B6 and B7 packets (`ADR-0157`); B7 found no evidence to revise it. Whole-project ETA: TBD | Git author times; `ADR-0156` s11; `ADR-0157` |
 
 **P3 closure record (S5).**
 - **Scope:** P3 `TAJIKA_ASPECT_V1` (`ADR-0155`): geometry and freeze, implementation, certification, one HOLD cycle.
@@ -116,6 +117,15 @@ times are UTC; Git's author times are +05:30.
   - unestimated scope: as listed in S4.
 
 ## Task handoff log (Claude -> ChatGPT, most recent first)
+
+### 2026-12-12 - `ADR-0156` s10 and s11: H1 to H3 corrected; `ADR-0157`: B6 and B7 integrated (records only)
+
+- **H1 (engine):** each candidate role's sets come from that role's own inputs; an unbounded light fails only the day or night lord and the year lord. A day and a night regression through `issue_component`, V6(e) c5 and c6, and M33 (killed).
+- **H2 (P2 and P3 certifiers):** `enforce_reach(root)` is the gate's own enforced check; NC17 and NC18 call it (live returns; planted exits 3 naming the importer; with its `fail` removed it returns). V8 checks the gates by syntax tree, with a control. P2's and P3's certifiers re-pinned.
+- **H3 (validator):** A2 (ii) is the P2 and P3 validators' piecewise bounds on every `RECORDED` trace; four targeted boundary constructions (hadda, decan, ninth part, N3 edge) are contained and rejected by the replaced slope bound.
+- **Holdout unchanged:** 109 / 0 / 35, 17 of 24 year lords; margins, floors and seed unchanged.
+- **B6 and B7:** integrated as `ADR-0157` from the hash-pinned packets under the owner's comments `7609547721` and `7649376763`; no backend implementation.
+- **Records:** state 8.30.0, this handoff 10.30.0, schedule row S10. No merge, P5, P6, backend implementation or prediction.
 
 ### 2026-12-12 - `ADR-0156` s8 and s9: P4 `VARSHESH_V1` built and certified (builder's run); consolidated checkpoint
 

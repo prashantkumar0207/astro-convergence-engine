@@ -19892,6 +19892,384 @@ The hash-pinned packets are now accessible to Claude, and their SHA-256 values e
 Their internal `SHA256SUMS` verify. They are integrated in this records update under the owner's existing authority (PR #84 comments
 `7609547721` and `7649376763`), in `ADR-0157`. This is records only: no backend implementation.
 
+### 11. Implementation record for s10 (2026-12-12; for the CEO's checkpoint; not a PASS)
+
+Executed under s10.3, which was frozen at `56cc700` before any code. **This record is the builder's evidence. It is not a P4 PASS:
+that verdict is the CEO's, and the owner ratifies.** The selection rules (s1, s5), the frozen holdout and seed, the floors, the
+categorical margins and P1 to P3's engine files are unchanged.
+
+#### 11.1 Commits
+
+| Commit | What |
+|---|---|
+| `df9f1fa` | H1 to H3: the engine, the tests, the validator, the three certifiers and M33 |
+| `150813a` | The mutation audit (M1 to M33) and C4 regenerated |
+| this record's commit | P4's Linux artifacts, `ADR-0157`, and these records (state 8.30.0, handoff 10.30.0, schedule row S10) |
+
+#### 11.2 H1: role-specific sets
+
+**The change.**
+- `issue_component` now takes each candidate role's possible and attained sets from `_role_values`.
+- `_role_values` enumerates only the inputs that role reads under s5.1. The light enters the day or night lord's sets alone; the
+  other roles get a placeholder light that s5.1 never reads.
+- `year_lord` keeps the joint tuples (`_role_sets`), because it needs every role.
+- `_role_failure` is unchanged. It fails only `day_night_lord`.
+- The base-wide failures are unchanged.
+
+**Regression, through the real issuance path.**
+- **The tests.** `test_an_unbounded_light_fails_only_the_roles_that_read_it` is parametrized:
+  - a day birth with `sign.Sun` given no possible sign;
+  - its night mirror, with `sign.Moon` given none.
+
+  Each base is forged through P1's own sealing, under an unissued year, as the certifier's `forge` does. In each:
+  - the four other roles equal the lords of the base's own possible signs;
+  - `candidate.day_night_lord` and `year_lord` are `UNKNOWN`, with no possible or attained value and the reason "the base could
+    not bound" the light;
+  - the trace is `UNAVAILABLE`;
+  - reissue is byte-identical.
+
+  On the pre-H1 engine both cases fail: the four roles come back empty. On `df9f1fa` both pass.
+- **V6(e) c5 and c6.** These are the same two constructions, under free years. Their expected sets come from the validator's own
+  `roles_of`, over the forged base's possible signs.
+  - c5 (day, no `sign.Sun`): natal-lagna lord Mercury, Varsha Lagna's lord Venus, Muntha lord Sun, triplicity lord Venus.
+  - c6 (night, no `sign.Moon`): Venus, Venus, Sun, Moon.
+  - Both: day or night lord and year lord `UNKNOWN`, with no value.
+- **M33** restores the pre-H1 joint sets. V6(e) c5 and c6 report all eight role failures, and the H1 test fails.
+- **The holdout** is unchanged, as s10.3 requires: 109 `STABLE`, 0 `UNSTABLE`, 35 `UNKNOWN`; 17 of 24 year lords.
+
+#### 11.3 H2: the actual rejection path
+
+**The function.**
+- `enforce_reach(root)` is added to P3's certifier and to P2's.
+- It holds `reaching_modules(root)`, `DECLARED_CONSUMERS` and the one `fail` branch.
+- `gate_a5` and `gate_g2` now assign `reaching = enforce_reach(ROOT)`.
+- `reaching_modules` and the exception are byte-unchanged, so the scanner is not loosened.
+
+**NC17 and NC18** (P4's `scan_control`) load each prior certifier and call that function:
+- **live tree:** it returns `["engine/varshaphal/varshesh.py"]`;
+- **planted tree:** it exits 3, printing the certifier's own failure line, which names
+  `engine/varshaphal/planted_importer.py`:
+  - `TAJIKA_ASPECT_V1 CERTIFICATION FAIL: A5: [...planted_importer.py] reaches TAJIKA_ASPECT_V1; ...`
+  - the G2 line for P2;
+- **the control's control:** the same planted call on a copy of the certifier, with that function's single `fail(...)` statement
+  replaced by `pass` (located by syntax tree), returns the planted module and does not exit.
+
+**V8** checks, by syntax tree, three things:
+- each gate assigns `enforce_reach(ROOT)`;
+- `enforce_reach` calls `reaching_modules(root)`;
+- `enforce_reach` holds exactly one `fail` call.
+
+The check has its own control: each gate's pre-H2 form (`reaching = reaching_modules(ROOT)`) must be rejected, and it is.
+
+**Re-pins, with their lineage comments:**
+
+| File | Old blob | New blob | Pinned in |
+|---|---|---|---|
+| P2's certifier | `070f5bb` (at `56cc700`) | `8aba19f` | P3's A8 `PINS` |
+| P3's certifier | `0556782` (at `56cc700`) | `2803dec` | P4's `PINS` |
+
+Both prior certifiers were rerun on Linux: their artifacts are unchanged outside volatile fields (s11.6). P3's and P2's
+`mutations.json` are unaffected, because their V8 binds the module and the runner, and neither changed.
+
+#### 11.4 H3: piecewise bounds
+
+**A2 (i)** (exact, on the stored longitudes) is unchanged.
+
+**A2 (ii)** is replaced, as s10.3. Each trace row of the validator now carries the validator's own longitude, and each birth its
+rising degree. Then:
+- the trace's strength must lie within `dignity_validator.interval(c, L - R(c), L + R(c))`;
+- its N3 value must lie within `aspect_validator.value_range(d - rho, d + rho)`, where `d = (A - L) mod 360` and
+  `rho = R(c) + R(ascendant)`;
+- attainment is honoured at each end;
+- the check runs on every `RECORDED` trace;
+- place and aspect stay gated by the sign-cusp margin.
+
+**Targeted constructions** (`a2_targeted`, in the validator's references; the certifier's V6 requires all four). The stored and
+validator positions sit plus or minus 1e-7 about the surface, and `R = 2e-7`:
+
+| Kind | Planet, surface | Rulers changed | Piecewise contains | Slope bound rejects |
+|---|---|---|---|---|
+| hadda | Sun, 6 deg | hadda | yes | yes |
+| decan | Sun, 10 deg | decan and ninth part | yes | yes |
+| ninth part | Sun, 10/3 deg | ninth part | yes | yes |
+| N3 band edge | candidate 15, ascendant 75 plus or minus 1e-7 (d = 60) | - | yes | yes (value gap 299999999/7500000) |
+
+A decan edge is always a ninth-part edge too (ten degrees is three ninths). The search prefers a decan edge where only the decan
+ruler changes, and no planet has one, so the decan case changes both rulers. This is disclosed, not narrowed.
+
+**Coverage.** On this holdout every one of the 24 traces is `RECORDED`, and every one already cleared the 0.01-degree margin. The
+replaced check therefore covered the same 24 traces. H3 does not widen holdout coverage. It makes the bound sound wherever a
+surface lies between the two positions, which is what the four constructions show.
+
+**Unchanged:** the 0.01-degree and 0.001 margins, the floors 90 and 12, and the seed. No bound is fitted to a residual.
+
+#### 11.5 Certifier and other changes
+
+**Changes:**
+- `MIN_MUTANTS` rises from 30 to 33 (M1 to M33). This strengthens the check.
+- The certifier's docstring and V6's record text name s10.
+- C4 is regenerated. Its one change is the new caller `_role_values` of `candidates`.
+- `ENGINE_STATUS.md` stays 3.9.0: no stated count changed.
+
+**Controls:**
+- All 18 V7 controls are rejected by their frozen gates.
+- NC17 and NC18 now run as in s11.3.
+
+#### 11.6 Reruns
+
+- **Mutation audit** (`reports/varshesh_v1/mutations.py`, scratch work tree at `df9f1fa`):
+  - The baseline passes: no gate failure, and 48 tests.
+  - **33 of 33 killed**, with no survivor and no equivalence claim.
+  - M33 is killed by V6(e) and by the H1 test.
+  - Compared with the previous audit, no mutant lost a killing gate. M17 and M19 are now also caught by V6(e).
+- **The P4 certifier** (Windows, at `150813a`, before the Linux run): `PASS`.
+  - V1 to V8 pass.
+  - V7: 18 controls rejected, NC17 and NC18 among them, each with its control's control.
+  - V8: 95 files pinned, 33 of 33 killed.
+- **The validator alone:**
+  - ALL PASSED;
+  - the four A2 (ii) targeted cases;
+  - 24 births and 2016 samples;
+  - `{'STABLE': 109, 'UNSTABLE': 0, 'UNKNOWN': 35}`, with 17 of 24 year lords.
+- **Full pytest** (Windows, at `df9f1fa`): 3518 passed, 0 skipped, 0 failed.
+  - Before the full run, the four affected files passed on their own (397).
+  - The H1 test fails on the pre-H1 engine (both cases) and passes after.
+- **Governance and drift gates:**
+  - `check_adr_numbering`, `check_retired_identifiers`, `check_identifier_families`, `check_artifact_drift` (94 files),
+    `check_capability_state` and `check_scope_coverage` (30 artifacts) pass.
+  - `check_reachability` passes after C4's regeneration (`_role_values`).
+- **Linux** (WSL, a native clone at `150813a`, every certifier regenerated): **30 of 30 `PASS`**. The tier-0 and official
+  `swetest` tests pass (5).
+  - **Changed artifacts:** P4's three (`VARSHESH_V1_certification.json`, `varshesh.console.txt`, `varshesh.report.md`), with the
+    expected new content: c5 and c6, NC17 and NC18's exits and messages, the A2 targeted cases, the reach-gate record, and 33
+    mutants.
+  - `current_engine` changed in volatile fields only: the source revision and the execution time. It is not recommitted.
+  - **P2's and P3's artifacts are byte-identical to the committed ones**, after their certifiers' H2 change.
+  - **No other artifact changed.** No additional non-volatile drift.
+- **CI:** the run at the PR's exact head is reported in the checkpoint comment. A record cannot cite the run of its own commit.
+
+---
+
+## ADR-0157 - Backend B6 architecture constraints and B7 planning closure integrated (owner decisions; records only)
+
+- **Date:** 2026-12-12
+- **Status:** **ACCEPTED** (owner decisions) for s1 and s2, in the owner's words: PR #84 comments `7609547721` (B6, 2026-12-11)
+  and `7649376763` (B7, 2026-12-12). Sections 3 to 6 are Claude's records integration of the hash-pinned packets, under
+  that authority and subject to the CEO's audit. They decide nothing further.
+- **Scope:** records only. Nothing here authorizes:
+  - implementation, installation or provisioning;
+  - real-data admission, expenditure or deployment;
+  - a PR or merge for backend work;
+  - a core interruption or a separate documentation cycle.
+
+  The ratified roadmap sequence is unchanged. Historical Validation and Learning come before the API; UI and Production
+  follow the API.
+
+### 1. Owner decision: B6 (comment `7609547721`, ASCII transcription)
+
+> I ratify B6 R1-R7 as backend architecture constraints only, pinned to ZIP SHA-256
+> ff620a46f70fac9c5c18b3d07d3834e0641cc01924df83383da797db621e2035.
+>
+> Authorize Claude to integrate the accepted decisions, nine finding dispositions, applicable Charter AT1-AT16, upstream
+> acceptance gates and 24-50 person-week estimate during the next appropriate authorized records update. Correct the
+> local-checkout reference and preserve the full ADR-0042 hierarchy.
+>
+> No separate documentation cycle, core interruption, implementation, real-data admission, expenditure, deployment, PR or merge
+> authorization. Preserve the ratified roadmap sequence.
+
+### 2. Owner decision: B7 (comment `7649376763`, ASCII transcription)
+
+> I accept B7 planning closure, pinned to SHA-256 666a5b194140124065085319ef5f7e6d2cd939ce224a15bf47f932fb32f4ed53.
+>
+> Accept Python 3.12/PostgreSQL 17 as the trial baseline, subject to dependency qualification and licensing resolution.
+>
+> Authorize B7 canonical integration alongside the previously authorized B6 records update.
+>
+> Suspend auxiliary backend research unless a material new dependency arises. Preserve all inherited gates, the ratified roadmap
+> and default-deny production admission.
+>
+> No implementation, installation, expenditure, provisioning, PR, merge or deployment authorized.
+
+### 3. The packets
+
+**Hashes.** Both ZIPs hash to the owner's pins (`ADR-0156` s10.5). Their internal `SHA256SUMS` re-verify:
+- B6: 6 members;
+- B7: 7 members.
+
+**B6** (`ACE-B6-owner-review`):
+- `01-owner-decision.md`
+- `02-traceability.md`
+- `03-acceptance.md`
+- `04-proposed-ADR.md`
+- `05-handoff.md`
+- `sources.json`
+
+**B7** (`ACE-B7-readiness-db7aa38`):
+- `00-decision-delta.md`
+- `technology.md`
+- `wheel-and-rights.md`
+- `contracts.md`
+- `test-specifications.md`
+- `dependencies.json`
+- `sources.json`
+
+**Baselines, preserved:**
+- B0 to B5 were reviewed at `fbdf6c4c4200cc9c30201c550208f325b7a9d661`.
+- B6 and B7 were reviewed at main `db7aa38a3b302df2ce504c45e309efcea70cc9db` (after PR #84).
+
+The packets stay outside the repository. This entry records their decisions and pins, not their text. Their original finding
+classifications and gate thresholds govern wherever this summary is shorter.
+
+### 4. B6: what is integrated
+
+**4.1 R1 to R7, as architecture constraints only.** These are the B6 votes, condensed. The "open" items stay open; ratifying a
+constraint did not decide them.
+
+| Vote | Constraint | Left open |
+|---|---|---|
+| R1 Application shape | A centralized, responsive web product on one origin, with a session-aware application backend. Interfaces are client-independent, versioned REST/OpenAPI. Core adapters are thin, in the existing `app/` boundary. The system starts as a modular monolith with separate worker processes. | The framework and runtime versions (FastAPI leads), the provider, native or PWA clients, and extra services. |
+| R2 Calculation admission | Zero operations and zero parameter tuples to start, metadata routes included. Each release needs, per item, an exact callable, variant, named profile, valid inputs, coverage and approved output fields. Presentation keeps civil time, zone and fold, stated precision, units, provenance, refusals and uncertainty. | The operation and projection allowlists, the wire precision, the date and latitude envelope, health visibility, and the release trust root. |
+| R3 Durable intent and stores | PostgreSQL holds application metadata, grants, commands and outbox. It is kept separate from the governed shared SQLite and the separate Varshaphal SQLite. Each physical file has one exclusive writer for every effect-capable operation, audited reads included. A write without proof stays `UNCERTAIN`. | PostgreSQL hosting and queue transport. Any governed receipt extension needs new authority and crash evidence. |
+| R4 Identity and disclosure | OIDC-backed, server-managed sessions. Tenant, resource, action and purpose are authorized at each decision. Execution, historical delivery, restricted reconciliation, Atlas publication and protected validation are each authorized separately. | The issuer, tenancy and delegation, consent and representation, retention, withdrawal, deletion, custody and exception authority, all before real data. |
+| R5 Frontend handoff | The hash-pinned B3 mock covers five domain journeys, including both Muhurta modes. The browser renders canonical data, status and explanation in English and Hindi. Only the backend grants a capability or attaches a governed identity. | Live jobs, pagination, richer Atlas queries and dynamic fixture intake, until their gates pass. |
+| R6 Operation and recovery | Centralized hosting. Before deployment, prove the installed wheel, the effective ephemeris assets, exclusive ownership, process isolation, coordinated restore and workload capacity. Stage identical release bytes. | The region, tiers, standby, commercial SLO, expenditure and deployment approval. |
+| R7 Authority and evidence | The Charter and its applicable AT1 to AT16, the roadmap, and the separate approval chain are preserved. Auxiliary work is bounded under `ADR-0145`. Evidence is release-specific, and limitations, refusals and dependency classes are retained. | Master Control decides when upstream milestones have passed. Any implementation, publication or release is a separate owner decision. |
+
+**4.2 The nine finding dispositions** (the CEO's B6 register, classifications as recorded there):
+
+| Finding | Disposition at B6 | Still to demonstrate |
+|---|---|---|
+| BA-F01 catalogue projection | Retained, gate A2 | Valid catalogue data cannot enable unsupported output. D20 needs release-specific composition evidence and an approved projection. |
+| BA-F02 lost receipt after allocation | Retained, A4 to A5 | Quarantine, no implicit ownership, and zero duplicate dispatch across the commit gap. |
+| BA-F03 fixture semantic mismatch | Retained, A6 | Independent rejection of a mismatched domain, provenance, response or limitation before expansion. |
+| BA-F04 missing command handle or polling example | Retained, A5 to A6 | A stable scoped ID across reload, with authorization checks and zero replacement submits. |
+| BA-F05 Atlas publication authority | Closed for the corrected **symbolic** decision only | A7's runtime enforcement of current authority, consent, tenant binding and revocation. |
+| BA-F06 execution versus historical delivery | Closed for the corrected **symbolic** decision only | A3's end-to-end suspension, disclosure restriction and certification warning or quarantine. |
+| BA-F07 loose symbolic inputs | Closed for the corrected **symbolic** checker only | A2 and A3's wire and adapter validation, strict Booleans and closed vocabularies. |
+| BA-F08 compute headroom | Retained, A8; non-blocking for planning | A measured OS and supervisor reserve, and sustained entitlement under load, before hardware is chosen. |
+| BA-F09 availability versus recovery | Retained, A9; an owner trade-off | Redundancy, the objective, or deferring a promise. 99.9% over 30 days allows 43.2 minutes, and a 120-minute event uses 2.78 times that. |
+
+**4.3 Charter AT1 to AT16.** `specs/PROJECT_CHARTER.md` defines AT1 to AT16 (AT8 to AT16 were owner-ratified under the `ADR-0117` addendum).
+- Gate A0 requires an applicability matrix, frozen before any backend coding, with evidence or a justified exclusion for each test.
+- An applicable Charter requirement cannot be waived.
+- AT16 (certification preserved) binds every backend stage.
+
+**4.4 Upstream acceptance gates.** B6 consolidates the gates and executes none of them.
+- **A0:** authority and Charter.
+- **A1:** web and contract compatibility.
+- **A2:** technical admission and installation. It first reconciles the B2 manifest against the release, because PR #84 changed
+  capability declarations after the B2 review.
+- **A3:** identity, data use and delivery.
+- **A4:** storage and durable intent.
+- **A5:** cross-store crash cuts.
+- **A6:** the synthetic web handoff.
+- **A7:** Atlas and protected isolation.
+- **A8:** isolation, observability, cost and capacity.
+- **A9:** cut, restore, rollback and service promise.
+
+How the gates apply:
+- B5's G01 to G16 keep their original thresholds, and the stricter applicable upstream criterion governs.
+- A failed prerequisite keeps its operation, data scope or release closed.
+- A8's latency figures and A9's RPO 15 minutes and RTO 120 minutes are **candidate** engineering targets. They await measured
+  evidence and the owner's choice.
+
+**4.5 The estimate.**
+- **Scope:** 24 to 50 person-weeks, judgment-based and additive, for the first bounded operational backend.
+- **Breakdown:**
+  - wire, admission and packaging gates: 3 to 6;
+  - session, grants, privacy and delivery controls: 4 to 8;
+  - PostgreSQL, adapters, command identity and recovery: 6 to 12;
+  - API, workers, projections and contract integration: 4 to 8;
+  - release controls and drills: 4 to 9;
+  - independent verification support: 3 to 7.
+- **Not measured:** velocity, benchmarks, dates or staffing.
+- **Excluded:** upstream core certification, protected validation, the consumer UI build, owner decision time and ongoing
+  operations.
+- **Re-estimate** on any of: new receipt semantics, rights work, HA, packaging remediation, or a changed allowlist.
+
+The figure is recorded in the schedule log (row S8; row S10 records this integration). The whole-project ETA remains TBD.
+
+**4.6 Correction: the local-checkout reference.** B6's handoff counted "local checkout state" among the evidence rechecked for
+B6, without naming whose observation it was. The corrected record, per B7's `sources.json`:
+- The local checkout was observed read-only by the auxiliary (Codex) role, on branch `phase-g-governance` at
+  `37aca593ba9e066a2a66b83fd7af358fa9cb84a0`, with one pre-existing modified test (`engine/tests/test_vimshottari_certification.py`).
+- It is **not** an independent CEO verification and **not** a baseline.
+- The architectural baselines are the pinned remote commits in s3.
+- Under `ADR-0145`, auxiliary output is not ACE-authoritative.
+
+**4.7 The full ADR-0042 hierarchy.** B6's proposed-ADR text abbreviated the authority chain as "owner, Charter, accepted ADRs,
+standards and specifications". The governing chain is `ADR-0042`'s, in full:
+
+    OWNER -> PROJECT CONSTITUTION -> ENGINEERING CONSTITUTION -> DECISION LOG / ADR -> STANDARDS -> SPECIFICATIONS -> CODE ->
+    CONVERSATION
+
+Where the Charter sits:
+- The Charter (`specs/PROJECT_CHARTER.md`) is a requirements specification within that chain.
+- Its applicable requirements bind backend work (s4.3).
+- An ADR does not narrow a higher document (`ADR-0042` item 2).
+- `ADR-0144` (strategic continuity), `ADR-0145` (the bounded auxiliary role) and `ADR-0154` (CEO verification) continue to
+  apply.
+
+### 5. B7: what is integrated
+
+**Planning closure.** B0 to B7 planning is closed. Auxiliary backend research is suspended unless a material new dependency
+arises.
+
+**Trial baseline:** CPython 3.12 on Linux x86-64 with PostgreSQL 17. It is accepted subject to dependency qualification and
+licensing resolution.
+- B7 names the candidate versions in `technology.md`, among them CPython 3.12.16, PostgreSQL 17.12, FastAPI 0.167.0 and
+  SQLAlchemy 2.0.59.
+- Those are candidates for a future compatibility trial, not a freeze. Production must use the then-supported patch levels,
+  locked files and an independently verified installed environment.
+- No version may be substituted silently.
+
+**Open items, carried as blockers** (from the comment and the packet):
+- Binary qualification of pinned `pyswisseph` 2.10.3.2: no CP312 glibc x86-64 wheel is published for it. This is concrete W1b
+  scope.
+- Installed-package completeness:
+  - the package list and the data mapping for the three root `.se1` files;
+  - the ephemeris path in an installed layout.
+- Q7 licensing (`docs/OPEN_QUESTIONS.md`), with the rights for:
+  - the Swiss Ephemeris native code;
+  - the Python binding (AGPL-3.0 in its release metadata);
+  - the three asset files;
+  - the distributed image.
+
+  No legal clearance or external contact occurred.
+
+**Decisions still owed:** B7-D1 to B7-D8.
+- D1: runtime and packaging.
+- D2: the release allowlist, which stays empty initially.
+- D3: schema and witnesses.
+- D4: identity.
+- D5: privacy.
+- D6: licensing.
+- D7: operations.
+- D8: release authority.
+
+Each keeps the exit evidence and decision owner named in B7's `00-decision-delta.md`.
+
+**Unchanged:**
+- **The estimate.** B7 subdivides 24 to 50 person-weeks across W1 to W6 and finds no evidence to revise it.
+- **The gates.** All inherited gates are preserved, and production admission is default-deny.
+- **The tests.** All IR tests in `test-specifications.md` remain unexecuted.
+- **The CEO PASS.** The backend thread's reported CEO PASS is not a fresh Master Control archive inspection.
+
+### 6. Consequences
+
+- **Gap closed.** The B6 integration gap of `ADR-0156` s6 is closed. The state's `USER_ACTION_REQUIRED` no longer asks for the
+  B6 packets.
+- **Core work.** No new core assignment arises. P4 continues under `ADR-0156`, and P5 and P6 remain unauthorized.
+- **Next step.** Any backend implementation needs, in order:
+  - the roadmap prerequisites;
+  - express owner authority for that stage;
+  - gate A0's applicability matrix.
+- **Evidence:**
+  - the owner comments `7609547721` and `7649376763`;
+  - the packet pins in s1, s2 and s3;
+  - `ADR-0156` s10.5 (the ZIP hash verification);
+  - the re-verified member `SHA256SUMS` (s3).
+
 ---
 
 ## ADR template (copy, do not edit above the line)

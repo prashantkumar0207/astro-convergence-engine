@@ -108,7 +108,67 @@
     "outputs": 90
    },
    "scan": "birth times across the natal window, each paired with its return instant by linear interpolation of [r0, r1], at most 30 seconds a sample, and the recorded birth itself",
-   "at_recorded": "equal to the validator's where every sign and horizon margin exceeds 0.01 degree and every strength and value gap 0.001; the trace exact on the stored longitudes and within ADR-0156 s8's derived bound of the validator's positions",
+   "at_recorded": "equal to the validator's where every sign and horizon margin exceeds 0.01 degree and every strength and value gap 0.001; the trace exact on the stored longitudes and, on every RECORDED trace, within the P2 and P3 validators' piecewise bounds about the validator's positions (ADR-0156 s10, H3); place and aspect equal where the sign-cusp margin is clear",
+   "a2_targeted": [
+    {
+     "kind": "hadda",
+     "planet": "Sun",
+     "surface": "6",
+     "rulers_changed": [
+      "hadda"
+     ],
+     "validator": "59999999/10000000",
+     "stored": "60000001/10000000",
+     "reach": "1/5000000",
+     "strength_at_stored": "1336666667/120000000",
+     "strength_gap": "-168749999/180000000",
+     "piecewise_contains": true,
+     "slope_rejects": true
+    },
+    {
+     "kind": "decan",
+     "planet": "Sun",
+     "surface": "10",
+     "rulers_changed": [
+      "decan",
+      "ninth_part"
+     ],
+     "validator": "99999999/10000000",
+     "stored": "100000001/10000000",
+     "reach": "1/5000000",
+     "strength_at_stored": "4612499999/360000000",
+     "strength_gap": "25/16",
+     "piecewise_contains": true,
+     "slope_rejects": true
+    },
+    {
+     "kind": "ninth_part",
+     "planet": "Sun",
+     "surface": "10/3",
+     "rulers_changed": [
+      "ninth_part"
+     ],
+     "validator": "99999997/30000000",
+     "stored": "100000003/30000000",
+     "reach": "1/5000000",
+     "strength_at_stored": "12962500003/1080000000",
+     "strength_gap": "-56249999/180000000",
+     "piecewise_contains": true,
+     "slope_rejects": true
+    },
+    {
+     "kind": "n3_band_edge",
+     "planet": "Sun",
+     "surface": "d = 60",
+     "validator": "ascendant 749999999/10000000",
+     "stored": "ascendant 750000001/10000000",
+     "reach": "ascendant 1/5000000",
+     "value_at_stored": "299999999/7500000",
+     "value_gap": "299999999/7500000",
+     "piecewise_contains": true,
+     "slope_rejects": true
+    }
+   ],
    "constructed": {
     "c1": {
      "birth": "1910-11-19T12:00:00",
@@ -145,6 +205,48 @@
       "ALL_WEAK_MUNTHA_LORD;Sun",
       "STRONGEST_ASPECTING;Moon"
      ]
+    },
+    "c5": {
+     "day_night": "day",
+     "unbounded": "sign.Sun",
+     "years": 2,
+     "roles": {
+      "candidate.natal_lagna_lord": [
+       "Mercury"
+      ],
+      "candidate.varsha_lagna_lord": [
+       "Venus"
+      ],
+      "candidate.muntha_lord": [
+       "Sun"
+      ],
+      "candidate.triplicity_lord": [
+       "Venus"
+      ],
+      "candidate.day_night_lord": [],
+      "year_lord": []
+     }
+    },
+    "c6": {
+     "day_night": "night",
+     "unbounded": "sign.Moon",
+     "years": 3,
+     "roles": {
+      "candidate.natal_lagna_lord": [
+       "Venus"
+      ],
+      "candidate.varsha_lagna_lord": [
+       "Venus"
+      ],
+      "candidate.muntha_lord": [
+       "Sun"
+      ],
+      "candidate.triplicity_lord": [
+       "Moon"
+      ],
+      "candidate.day_night_lord": [],
+      "year_lord": []
+     }
     }
    },
    "refused": [
@@ -215,10 +317,14 @@
      "V6f": 1
     },
     "NC17 an import of tajika_aspect planted in another engine module": {
-     "A5": 2
+     "A5": 3,
+     "message": "TAJIKA_ASPECT_V1 CERTIFICATION FAIL: A5: ['engine/varshaphal/planted_importer.py'] reaches TAJIKA_ASPECT_V1; only ADR-0156 s7's declared consumer may",
+     "without_fail": "returned, not rejected"
     },
     "NC18 an import of tajika_dignity planted in another engine module": {
-     "G2": 2
+     "G2": 3,
+     "message": "TAJIKA_DIGNITY_V1 CERTIFICATION FAIL: G2: ['engine/varshaphal/planted_importer.py'] reaches TAJIKA_DIGNITY_V1; only ADR-0156 s7's declared consumer may",
+     "without_fail": "returned, not rejected"
     }
    },
    "exercises": [],
@@ -233,8 +339,13 @@
     "engine/tests/test_tajika_dignity.py",
     "scripts/certify_tajika_dignity.py"
    ],
-   "mutants": 32,
-   "killed": 32,
+   "reach_gates": {
+    "gate_a5": "enforce_reach(ROOT)",
+    "gate_g2": "enforce_reach(ROOT)",
+    "control": "each gate's pre-H2 form (reaching_modules(ROOT)) rejected"
+   },
+   "mutants": 33,
+   "killed": 33,
    "equivalent": [],
    "regression": "every certifier, validator and pytest: the CI run and the local regression record (ADR-0156)",
    "exercises": [],

@@ -22,7 +22,7 @@ docs/VALIDATION_STANDARD.md s1. Do not edit: regenerate.
 - **V5_isolation**: no_engine_module_reaches_it=True
 - **V6_component_lineage_and_stability**: births=24, holdout=seed e9c360b18e948146bd76bf8b1c11656aeec0d69b, label varshesh, year_lord_stable=17, outputs=144
 - **V7_negative_controls**: controls=18
-- **V8_non_invasiveness_and_mutation**: pinned_files=95, pins_commit=db7aa38a3b302df2ce504c45e309efcea70cc9db, mutants=32, killed=32
+- **V8_non_invasiveness_and_mutation**: pinned_files=95, pins_commit=db7aa38a3b302df2ce504c45e309efcea70cc9db, mutants=33, killed=33
 
 ## Capabilities (ADR-0101 s2)
 
