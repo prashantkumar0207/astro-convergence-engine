@@ -19785,6 +19785,113 @@ Where the implementation reads the frozen text, stated so the CEO can check each
 - No merge, no P5 or P6, no backend implementation, no prediction, no real data.
 - B6 is not integrated (s6): the pinned artifacts were not available.
 
+### 10. The CEO's HOLD (comment `7650638210`) and its disposition, frozen before code (2026-12-12)
+
+#### 10.1 Owner instruction (2026-12-12, ASCII transcription)
+
+> Execute the bounded P4 corrections H1-H3 in PR #85 CEO comment 7650638210.
+>
+> Preserve the confirmed selection rules, frozen holdout, acceptance floors and P1-P3 lineage. Return one consolidated checkpoint with
+> impacted controls, mutation evidence and exact-head CI.
+>
+> Integrate B6/B7 under existing owner authorization only when the original packets are accessible.
+>
+> No merge, P5/P6 or backend implementation.
+
+#### 10.2 The CEO's checkpoint (comment `7650638210`, at `cbe6f8a`; ASCII summary)
+
+**Confirmed:**
+- A1's one-consumer dependency is architecturally correct (`DP-045` s12 and s13), subject to H2.
+- The selection rules: W first, inclusive (at most 5); L1's equal-aspect, equal-strength fallback is the Muntha lord unconditionally;
+  P4-T applies only when no candidate aspects. These are s5.4 as frozen; nothing in s5.4 changes.
+- A2(i), the exact stored-position reference, is accepted in principle. A2(ii) needs H3.
+- The re-pins and P1's `itertools` inventory change are acceptable in principle, with their lineage kept.
+- The V3, NC7, V6(e) c3 and scope-coverage corrections restore frozen intent. No new holdout tuning is authorized.
+- Mars's minimum is not a defect. F4's source uncertainty remains.
+
+**HOLD on three bounded defects:**
+- **H1.** s5.6's role-specific failure contract is violated. A missing active light sign fails `day_night_lord`, and `issue_component`
+  then empties the role sets of all five roles. The first four roles get no possible value, no reason of their own and `_decide`'s
+  misleading "more than one value" reason. Under s5.6 only `day_night_lord` and `year_lord` lose their possible sets.
+- **H2.** NC17 and NC18 do not exercise A5's and G2's actual rejection. `scan_control` calls `reaching_modules` and repeats the gate's
+  predicate inside P4, so deleting the real gate's `fail` branch leaves both controls green.
+- **H3.** A2(ii)'s slope justification is incomplete. `margins()` checks sign cusps and the horizon only, so it does not exclude the
+  hadda, decan and ninth-part boundaries inside a sign, or the N3 band edges of the relative longitude. Example: a candidate at 15
+  degrees, the ascendant at 75 degrees plus or minus 1e-7: each is 15 degrees from its cusp, and N3 jumps from 0 below d = 60 to about
+  40 above it. "The margins exclude every jump" is false.
+
+#### 10.3 Disposition
+
+**H1: role-specific sets (engine).**
+- `issue_component` computes each candidate role's possible and attained sets from the inputs that role reads under s5.1, and from
+  nothing else:
+  - the natal-lagna lord: `muntha` and the completed years;
+  - the Varsha Lagna's lord: `varsha_lagna`;
+  - the Muntha lord: `muntha`;
+  - the triplicity lord: `varsha_lagna` and `day_night`;
+  - the day or night lord: `day_night` and the active light's sign.
+- A missing active light sign therefore fails `day_night_lord` and `year_lord` only, each `UNKNOWN` with that reason and no possible
+  value. The four other roles keep their own sets and states. The base-wide failures (`muntha`, `varsha_lagna`, `day_night`, or `t*`
+  outside `[r0, r1]`) still fail every output, and `year_lord` still needs every role. No-result semantics are unchanged.
+- **Regression, through the real issuance path:**
+  - `engine/tests/test_varshesh.py`: a forged base, day only, with `sign.Sun` failed (no possible value); and its night mirror, with
+    `sign.Moon` failed.
+  - The certifier's V6(e) gains the same two as c5 and c6. Their expected role sets are the validator's own, computed from the base's
+    possible sets by its independent role function.
+  - Mutant **M33**: the pre-H1 joint role sets (a missing light empties every role). It must be killed.
+- **The holdout.** This engine change follows the holdout. No holdout birth has a failed light sign, so the change cannot move a holdout
+  output: the rerun must give the same 109 `STABLE`, 0 `UNSTABLE`, 35 `UNKNOWN` and 17 of 24 year lords, or the change is wrong.
+
+**H2: the actual rejection path (P2 and P3 certifiers).**
+- Each prior certifier gains one enforced check, `enforce_reach(root)`. It holds the one-path exception (`DECLARED_CONSUMERS`) and the
+  `fail` branch. `gate_a5` and `gate_g2` call it on the live tree. `reaching_modules` and the exception are unchanged: the scanner is
+  not loosened.
+- NC17 and NC18 call that same function:
+  - on the live tree, it must return the declared consumer without failing;
+  - on a planted tree, it must exit with the certifier's failure code (3), naming the planted importer.
+- **A control of each control.** The same planted call is run on a copy of the certifier whose `enforce_reach` has its `fail` call
+  removed. That call must not exit, which shows NC17 and NC18 would detect a deleted `fail` branch.
+- V8 checks, by syntax tree, that `gate_a5` and `gate_g2` call `enforce_reach(ROOT)` and record its result.
+- **Consequence:** P2's and P3's certifier blobs change. They are re-pinned in P4's pins and, for P2's certifier, in P3's A8 pins, with
+  lineage comments. Their artifacts must not change outside volatile fields.
+
+**H3: piecewise bounds (validator).**
+- A2(i) is unchanged.
+- A2(ii) is replaced. The comparison uses the validator's own positions: the candidate at `L`, the ascendant at `A`, with
+  `R(x) = B(x) |dt| + ETA` and `rho = R(c) + R(ascendant)`.
+  - The trace's strength must lie within P2's validator's independent piecewise `interval(c, L - R(c), L + R(c))`.
+  - The trace's N3 value must lie within P3's validator's independent `value_range(d - rho, d + rho)`, with `d = (A - L) mod 360`.
+  - Both bounds account for every hadda, decan, ninth-part and exaltation surface and every N3 band edge, so neither assumes that a
+    jump is excluded.
+  - They apply on every `RECORDED` trace, no longer only where the sign-cusp margin is clear.
+  - Place and aspect equality stay gated by the sign-cusp margin, because they read only signs.
+- **Targeted boundary checks,** constructed. Each puts the stored position and the validator's position on opposite sides of:
+  - a hadda boundary;
+  - a decan boundary;
+  - a ninth-part boundary;
+  - the CEO's N3 band edge (candidate at 15, ascendant at 75 plus or minus 1e-7).
+
+  In each, the piecewise bound must contain the rule's value at the stored position, and the replaced slope bound must reject it. That
+  shows the defect, and that the correction closes it.
+- **Unchanged:** the categorical margins (0.01 degree, 0.001), the floors and the holdout seed. No bound is fitted to a residual.
+
+#### 10.4 Reruns
+
+- Every impacted control.
+- The mutation audit (M1 to M33).
+- All 30 certifiers on Linux, with any additional non-volatile drift disclosed.
+- The full pytest.
+- CI at the exact head.
+
+#### 10.5 B6 and B7
+
+The hash-pinned packets are now accessible to Claude, and their SHA-256 values equal the owner's pins:
+- B6 `ff620a46...2035`;
+- B7 `666a5b19...ed53`.
+
+Their internal `SHA256SUMS` verify. They are integrated in this records update under the owner's existing authority (PR #84 comments
+`7609547721` and `7649376763`), in `ADR-0157`. This is records only: no backend implementation.
+
 ---
 
 ## ADR template (copy, do not edit above the line)
