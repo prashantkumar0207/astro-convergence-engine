@@ -19587,6 +19587,204 @@ Core design, implementation and certification, so Claude's. No Codex interface i
 - **Disclosure.** The same holdout was run again after the change; its expected values are unchanged, and the engine was not touched.
   The second run passes. This is the only change made after the holdout was drawn.
 
+### 9. Implementation record (2026-12-11 to 2026-12-12; for the CEO's consolidated checkpoint; not a PASS)
+
+Executed under s1 and s5, with s7 (A1) and s8 (A2). **This record is the builder's evidence. It is not a P4 certification PASS: that
+verdict is the CEO's, and the owner ratifies.** The certifier's artifact carries `"result": "PASS"` because every gate's checks passed in
+the run. That field records an executed run, not a certification decision.
+
+#### 9.1 What was built
+
+| File | What |
+|---|---|
+| `engine/varshaphal/varshesh.py` | The module of s5.7: `candidates`, `choose`, `possible_values`, `issue_component`, `component_payload`, the dataclasses and the constants of s5.8 |
+| `engine/tests/test_varshesh.py` | 46 tests, no skip |
+| `validate_varshesh_holdout.py` | The independent validator of s5.9 and s5.10 (A2 applied). Its chain is a ranking, written apart from the module's step order; its interval reference is a brute force over every point of a fine grid |
+| `scripts/certify_varshesh.py` | V1 to V8, NC1 to NC18. Every check takes the module under certification by name, so the controls and the mutants run the same checks against substituted copies |
+| `reports/varshesh_v1/mutations.py`, `mutations.json` | The 32 named mutants of s5.11 and their results |
+| A1 | `DECLARED_CONSUMERS` and `reaching_modules` in P2's and P3's certifiers and tests (s7) |
+| Registrations | CI (the validator, the base certifier step, the network guard), the certification-support lists (30/28), the capability declaration, `NON_DECLARING_SUPPORT`, scope coverage, ENGINE_STATUS 3.9.0, README, the count tests, the Stage C `getattr` and `.get` inventories, C4 |
+
+P1's, P2's and P3's engine files are unchanged (`db7aa38` blobs, V8). The component record is not persisted, so P1's store and schema
+are unchanged.
+
+#### 9.2 Order of work and the holdout
+
+1. W2 ST 1.62 to 1.65 verified and recorded (s3) at `2792262`, before the freeze.
+2. The design, the seed (`e9c360b`), the controls and the mutants frozen at `e9c360b` before any P4 code (s5); A1 frozen at `10e1da4`
+   before code (s7).
+3. The module, its tests and the validator committed at `bff85a4` **before the holdout was drawn**.
+4. The holdout was run: 44 failures, all V6(c)'s 1e-9 trace tolerance (s8). A2 at `4de281a`; the engine untouched. The second run
+   passes: 109 of 144 outputs `STABLE`, 35 `UNKNOWN`; 17 of 24 `year_lord` `STABLE` (floors 90 and 12).
+5. **After the holdout, the certifier only** (no engine or validator change):
+   - V3's interval case for the no-aspect tie (K7 with Mars over [10, 12]) had a hand-written expected set that omitted
+     `STRONGEST_NO_ASPECT;Jupiter` (Mars below Jupiter's 11). The module and the validator's brute force both give the three values.
+     The check now requires the exact three-value set **and** equality with the brute force. Function-level; not a holdout case.
+   - V6(e) gains c4 (s5.11's plan for M24): a forged base whose every candidate is weak and one is at exactly 5. Mars's least
+     strength under F4 is above 5 (exact infimum 541/108), so c4 picks the first year in which Mars is not a candidate.
+   - V6(b) gains the bounds check: each strength interval is the P2 component's, and each value interval is s5.6's formula with the
+     validator's copies of P1's bounds and the P3 validator's value range.
+   - V6(f): the superseded refusal must begin with P4's own message (so a dropped check that P2 catches is not accepted).
+   - V1(a): the findings must be every step tried, in order, for the deciding step (s5.4, M32).
+   - **NC7 made faithful to s5.11.** The certifier's first NC7 admitted the union of every special drishti (3, 4, 5, 7, 8, 9, 10) for
+     every planet, because a rebound `ASPECT_PLACES` cannot see the planet. That is not the frozen rule, which is per planet. On K3
+     it gives the same flags as the Tajika places (Moon 5, Saturn 10, Venus 3), so V1 did not reject it, and the first full run
+     failed V7. NC7 is now the frozen per-planet rule, substituted at the module's two flag sites, where the planet is known.
+     V1(a) gains K3 through the module's own position path (`_evaluate`), which gives `STRONGEST_ASPECTING;Saturn` under NC7
+     against the frozen `GREATER_ASPECT;Venus`. The control's rejecting gate is unchanged (V1); the gate gains a check; nothing
+     is narrowed.
+   - **V6(e) c3 made to test the module.** As first written, c3 showed only that an ends-only evaluation (with the real `choose`)
+     misses values; it asked nothing of the module, so it could not reject NC11, and the second full run failed V7. c3 now also
+     requires, on every interval case where the ends miss a value, the module's `possible_values` to equal the brute force's
+     exactly. NC11 is rejected by V1(c) (41 cases) and V6(e) (as frozen).
+   - **Scope coverage (S10) found the capability declaration overclaiming:** `WEAK_LIMIT` was declared against V1 and `OUTPUTS` and
+     `CHOICES` against V4, but neither gate read them. The declaration is not narrowed to pass: V3 now checks `WEAK_LIMIT` is the
+     exact `Fraction` 5 (and declares it), and V4 checks the module's `OUTPUTS` are s5.6's six in order (the validator's roles), that
+     every holdout component's outputs and recorded choices are `OUTPUTS` and `CHOICES`, and that no recorded choice names a
+     forbidden word.
+   - All 18 controls were then checked in one pass before the final run; each is rejected by its frozen gates.
+   - The mutation audit was rerun on the final certifier (the runner unchanged); `mutations.json` is that run.
+
+   **The engine has not changed since `bff85a4`.**
+
+#### 9.3 Results (certifier run; artifact `certification/VARSHESH_V1_certification.json`)
+
+| Gate | Result |
+|---|---|
+| V1 chain | K1 to K12 (`freeze.json`, SHA-256 `73d43b55...c1c4`), every row of s5.4 reached, each with every step tried recorded in order; K3 (`DP-045` s8.5) `GREATER_ASPECT;Venus` both from the frozen inputs and through the module's own position path; 20000 chain cases equal to the validator's ranking; 400 interval cases equal to its brute force |
+| V2 candidate multiplicity | `candidates` over all 497664 inputs, digest equal to the validator's (`feb239fd...0a52`); CA1 to CA3; K8, K9, K10, K12 one candidate per planet |
+| V3 no aspect and all weak | `WEAK_LIMIT` the exact 5; K1, K4, K6, K7, K10, K11, K12; an interval touching 5, one above 5, a no-aspect tie inside an interval (equal to the brute force) |
+| V4 no death | The 43-value vocabulary; no forbidden word in the module's strings, its recorded choices or any holdout payload; outputs and choices as frozen |
+| V5 isolation | Imports only `engine.varshaphal`, `record`, `tajika_dignity` and `tajika_aspect`; the public API is s5.7's 12 names; no engine module reaches it |
+| V6 component, lineage and stability | (a) identity, reissue, payload, lineage to the base and the P2 and P3 components. (b, c, d) 24 holdout births, 144 outputs: 109 `STABLE` (floor 90), 0 `UNSTABLE`, 35 `UNKNOWN`; 17 of 24 `year_lord` `STABLE` (floor 12); every bound equal to s5.6's formula; the trace exact on the stored longitudes (A2). (e) c1 an hour birth, `UNKNOWN`, its possible set containing the scan's two; c2 Venus's speed over its bound, `UNKNOWN` with no value; c3 93 interval cases where the ends miss a value, the module equal to the brute force on each; c4 the Moon at exactly 5 (longitude 807/4), every other candidate weak: possible `ALL_WEAK_MUNTHA_LORD;Sun` and `STRONGEST_ASPECTING;Moon`, no value at the recorded birth. (f) seven refusals |
+| V7 negative controls | 18 of 18 rejected (table below) |
+| V8 non-invasiveness and mutation | 95 files pinned (`db7aa38`, with s7's four re-pins), unchanged; 32 mutants, 32 killed (s9.4) |
+
+| Control | Rejected by (failing checks) |
+|---|---|
+| NC1 L1a at equal strength: the Sun's sign lord by day, the Moon's by night | V1 21, V3 1 |
+| NC2 W dropped | V1 21, V3 3 |
+| NC3 W after L1 step 1 (only when none aspects) | V3 2 |
+| NC4 W exclusive (< 5) | V3 3 |
+| NC5 the no-aspect tie always to the Muntha lord | V3 1 |
+| NC6 the no-aspect tie to the first tied candidate | V3 1 |
+| NC7 Parashari drishti in place of the places | V1 1 |
+| NC8 L2's order: the greatest aspect first, then strength | V1 21 |
+| NC9 candidates counted per role | V2 6 |
+| NC10 the day and night lords exchanged | V2 4 |
+| NC11 possible values from the interval ends only | V1 41, V6e 1 |
+| NC12 N2 in place of N3 for the greater aspect | V1 3 |
+| NC14 an import of engine.parashari.drishti planted | V5 1 |
+| NC15 L2's final line as the value for no unique result | V4 3 |
+| NC16 the P2 component's identity replaced by the base's in the lineage | V6a 24 |
+| NC13 a hand-built base | V6f 1 |
+| NC17 an import of tajika_aspect planted in another engine module | A5 2 |
+| NC18 an import of tajika_dignity planted in another engine module | G2 2 |
+
+The holdout validator alone (`python validate_varshesh_holdout.py`, the CI step) gives the same 24 births and counts.
+
+#### 9.4 Mutation audit (s5.11)
+
+Run in a detached scratch work tree at `4de281a` (module and tests byte-equal to the branch's) on the final certifier, by `python -B reports/varshesh_v1/mutations.py <tree> <out>`. The unmutated module passes every check and 46 of 46 tests first. **32 of 32 killed, none equivalent, no survivor.** 11 are killed by the certifier's checks only, the tests passing: M12, M13, M14, M15, M16, M21, M24, M25, M26, M27, M29.
+
+| Mutant | Change | Killed by (checks) | pytest |
+|---|---|---|---|
+| M1 | the limit 4 | V1, V2, V3, V6e | fail |
+| M2 | < for <= (a strength of exactly 5 is not weak) | V1, V2, V3, V6e | fail |
+| M3 | W after step 1 | V1, V3 | fail |
+| M4 | W dropped | V1, V2, V3, V6e | fail |
+| M5 | step 1 the weakest | V1, V2, V3 | fail |
+| M6 | a tie in step 1 broken by role order | V1, V3 | fail |
+| M7 | step 2 the smaller value | V1 | fail |
+| M8 | step 3 the first tied | V1, V3 | fail |
+| M9 | step 4 over all candidates even when one aspects | V1, V2, V3 | fail |
+| M10 | P4-T the Muntha lord unconditionally | V1, V3, V6e | fail |
+| M11 | P4-T always no unique result | V1, V3, V6e | fail |
+| M12 | place 2 an aspect place | V6b | pass |
+| M13 | place 1 not an aspect place | V6b, V6e | pass |
+| M14 | the place counted from the Varsha Lagna to the candidate | V6b | pass |
+| M15 | the N3 value from the Varsha Lagna to the candidate | V6b | pass |
+| M16 | the natal sign taken as the Muntha sign | V6b | pass |
+| M17 | the triplicity's day and night exchanged | V2, V6b | fail |
+| M18 | the Sun's sign lord by night | V2, V6b, V6e | fail |
+| M19 | the triplicity lord dropped (its role held by the natal-lagna lord) | V2, V6b | fail |
+| M20 | duplicate candidates not merged | V1, V2, V6b, V6e | fail |
+| M21 | the strengths at the recorded birth only | V6b, V6e | pass |
+| M22 | > for >= in the top-set test | V1, V6e | fail |
+| M23 | the H > 5 condition dropped | V1, V6e | fail |
+| M24 | ETA dropped from the recorded box | V6e | pass |
+| M25 | the ascendant's rate bound dropped | V6b | pass |
+| M26 | the candidate's rate bound dropped | V6b | pass |
+| M27 | the value intervals at the ends only | V6b | pass |
+| M28 | the signs at the recorded birth only | V6b, V6e | fail |
+| M29 | the superseded check dropped | V6f | pass |
+| M30 | the P2 identity not linked | V6a | fail |
+| M31 | the Muntha lord read as the Varsha Lagna's lord in W | V1, V2, V3, V6e | fail |
+| M32 | the trace omits the steps tried before the deciding step | V1 | fail |
+
+#### 9.5 Regression, drift and CI
+
+- **Full pytest (Windows, the builder's host):** 3515 passed, 0 skipped, and one failure:
+  `test_every_get_site_in_engine_production_code_is_named`, the Stage C `.get` inventory, which did not yet name the module's one
+  `recorded.get` site. It was pinned at `c93e801` the way P2's is (the dict's single assignment and its one hand-off to `_trace`);
+  that file then 44 passed. The CI run on the PR head runs the whole suite.
+- **Governance and drift gates:** `check_adr_numbering`, `check_retired_identifiers`, `check_identifier_families` and
+  `check_artifact_drift` (94 files) PASS; `check_capability_state`, `check_scope_coverage` (30 artifacts) and `check_reachability`
+  PASS.
+- **The validator alone** (`python validate_varshesh_holdout.py`): ALL PASSED, with the same 24 births, 2016 samples and counts.
+- **Linux (WSL, a native clone at `c93e801`, every certifier regenerated):**
+
+- all 30 certifiers PASS: the 12 base certifiers (`certify_current_engine` to `certify_varshesh`) and the 18 oracle certifiers
+    (the eleven vargas, Vimshottari, transits, Parashari drishti, panchanga, trikalam, support paths, house lord); the tier-0
+    pytest 5 passed. Committed at `9e32de7`.
+  - Every artifact differs from the committed one only in volatile fields and the anti-fitting module count, 256 -> 259 (the
+    module, the certifier and the validator, 0 findings each), except:
+    - P2 and P3 carry A1's reach record (s7);
+    - **not anticipated by s7:** `VARSHA_RECORD_V1`'s R8 import inventory gains `itertools`, the standard-library module
+      `varshesh.py` imports. R8 lists the union of `engine/varshaphal/`'s imports and admits the standard library, so R8 passes;
+      the change is to the recorded inventory, not to a verdict. It is put to the CEO with A1.
+  - `VARSHESH_V1`'s Linux artifact equals the Windows run outside the volatile fields (the Windows file had CRLF line endings; the
+    committed one is the Linux LF file).
+- **CI:** the run on the draft PR's head is reported in the checkpoint comment (a record cannot cite the run of its own commit).
+
+#### 9.6 Self-audit
+
+Where the implementation reads the frozen text, stated so the CEO can check each:
+
+1. **The possible set is sound, not tight.** s5.6 takes the union over the product of each input's sign set, as if the signs varied
+   independently; over a real birth-time interval they move together. So `possible` can hold a value no birth time gives. c1 shows
+   it: the scan finds Jupiter and Saturn, and `possible` also holds Mars. V6(b) checks containment (every scanned value is
+   possible), which is s5.6's guarantee; it does not claim tightness.
+2. **A value at the recorded birth** is claimed only when the narrow (ETA) evaluation gives exactly one value; otherwise none
+   (c4: a candidate at exactly 5).
+3. **The unused light** (the Moon by day, the Sun by night) is given a placeholder sign in the role product; s5.1 does not read it.
+4. **The trace** reads the recorded signs and the stored longitudes. It is `UNAVAILABLE`, with its reason, when a needed sign has
+   no value at the recorded birth (within ETA of a surface).
+5. **c4 is a constructed input:** a forged base that keeps the held base's at-recorded outputs and changes only the candidates'
+   longitudes. P1's loader checks integrity and lineage, not recomputation, so its recorded sun and moon signs need not match the
+   new longitudes. c4 tests the chain's handling of a strength of exactly 5, not an ephemeris.
+6. **A consequence of the ratified rules, found while building c4, not a defect:** under F4, Mars's strength is never at most 5
+   (its exact infimum over the circle, from P2's `interval_dignity` on each whole degree, is 541/108, about 5.0093). So W cannot
+   apply in a year in which Mars
+   is a candidate. This is how P2's F4 strengths and P4-W combine; it is reported, not changed.
+7. **The precedence of W** (first) is s3's reading of W2's commentary, and step 3 is L1 as read. Every strength-derived output
+   depends on F4 (D9, low source-selection confidence), carried on the `year_lord` state.
+
+#### 9.7 Questions for the CEO's checkpoint
+
+1. **A1 first** (s7): P4 as the one declared consumer of P2 and P3, and the changed reach record in both prior artifacts.
+2. **The selection rules** (s6): Claude reads the CEO's proposed rules as s1's P4-W and P4-T, frozen in s5.4 with W first. Confirm, or
+   name the difference.
+3. **A2** (s8): the exact trace comparison and the derived bound in place of 1e-9.
+4. **The re-pin** of P2's test and certifier blobs in P3's A8 pins, a consequence of A1.
+5. **P1's R8 import inventory** gains `itertools` (s9.5), a difference s7 did not anticipate; R8's verdict is unchanged.
+6. **The certifier corrections made after the holdout** (s9.2 item 5): each adds or corrects a check; none narrows one.
+
+#### 9.8 What this record does not do
+
+- No merge, no P5 or P6, no backend implementation, no prediction, no real data.
+- B6 is not integrated (s6): the pinned artifacts were not available.
+
 ---
 
 ## ADR template (copy, do not edit above the line)

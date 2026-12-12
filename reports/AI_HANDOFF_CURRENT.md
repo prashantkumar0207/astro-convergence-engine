@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | INDEX ONLY - navigation aid, not evidence. See "What this file is" below. |
-| Version | 10.28.0 |
+| Version | 10.29.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-11 (`ADR-0156` s6 and s7: the restated instruction; B6 recorded with its integration gap; Amendment A1 frozen before code.) |
+| Last updated | 2026-12-12 (`ADR-0156` s8 and s9: P4 `VARSHESH_V1` built and certified by the builder's run; one consolidated checkpoint on a draft PR; not a PASS.) |
 | Review cadence | Regenerate at the start of a session if stale; not load-bearing if it isn't. |
 
 # AI handoff: current state index
@@ -84,6 +84,7 @@ times are UTC; Git's author times are +05:30.
 | S6 | 2026-12-10 | 2026-12-11 | P3 `TAJIKA_ASPECT_V1` merge (completes S5) | Merge `db7aa38` at 2026-12-10T20:06:26Z; post-merge CI `48636021037` 4/4 (20:06:29Z to 20:36:03Z); closure checkpoint `7599685280` at 20:36:31Z; CEO closure verification PASS `7609329694` at 2026-12-11T03:59:37Z. Elapsed, calendar: first commit to merge 11 h 12 min; HOLD to merge 8 h 34 min. Working days: unknown; variance against S3: not computable in working days | `ADR-0156` s4; Git, CI and PR #84 comment times. S5's text is not edited |
 | S7 | 2026-12-11 | 2026-12-11 | P4 `VARSHESH_V1` start | Estimate in force: S3's "P4 1 to 2 working days", not re-estimated. Assumptions: S3's (consistent builder availability, timely owner decisions, no major new defects). Start: the owner's authorization, given directly on 2026-12-11 (its time is not evidenced by Git or a comment); the first P4 commit's author time is the evidenced start. Actuals are recorded at P4's checkpoint and closure | `ADR-0156` s1; Git |
 | S8 | 2026-12-11 | 2026-12-11 | Backend (B6) | Bounded backend estimate: 24 to 50 person-weeks. Whole-project ETA: TBD (S4 unchanged) | The owner's B6 ratification, PR #84 comment `7609547721`, as stated there; the pinned B6 artifacts were not available to Claude, so its basis is not reproduced (`ADR-0156` s6) |
+| S9 | 2026-12-12 | 2026-12-12 | P4 `VARSHESH_V1` consolidated checkpoint (actuals to date) | Estimate in force: S3's "P4 1 to 2 working days". Evidenced start: the first P4 commit `2792262`, 2026-12-11T04:16:17Z. Certification evidence committed at `c93e801`, 2026-12-12T10:05:10Z: 1 d 5 h 49 min of calendar time, across two calendar dates. Working days: not evidenced (no working-time record), so the variance against the estimate is not computed. The CEO's verdict, any remediation and the merge are not yet in the actuals | Git author times; `ADR-0156` s9 |
 
 **P3 closure record (S5).**
 - **Scope:** P3 `TAJIKA_ASPECT_V1` (`ADR-0155`): geometry and freeze, implementation, certification, one HOLD cycle.
@@ -115,6 +116,15 @@ times are UTC; Git's author times are +05:30.
   - unestimated scope: as listed in S4.
 
 ## Task handoff log (Claude -> ChatGPT, most recent first)
+
+### 2026-12-12 - `ADR-0156` s8 and s9: P4 `VARSHESH_V1` built and certified (builder's run); consolidated checkpoint
+
+- **Built:** `engine/varshaphal/varshesh.py`, its 46 tests, the independent validator, the certifier (V1 to V8, NC1 to NC18) and the 32-mutant audit (32 killed). The engine has not changed since `bff85a4`.
+- **Holdout:** 109 of 144 outputs `STABLE`, 35 `UNKNOWN`; 17 of 24 year lords `STABLE` (floors 90 and 12). A2 (s8) replaced V6(c)'s underived 1e-9 with an exact check and a derived bound; the engine was untouched.
+- **Certifier corrections after the holdout, all disclosed in s9.2:** V3's hand-written K7 interval set; NC7 made the frozen per-planet drishti; V6(e) c3 made to test the module (NC11); c4 built; the declaration's overclaim answered with real checks.
+- **For the CEO, A1 first:** P4 as the one declared consumer of P2 and P3 (s7); then the selection-rule reading (s6), A2 (s8) and the re-pin.
+- **B6:** not integrated; the pinned artifacts were not supplied (s6).
+- **Records:** state 8.29.0, this handoff 10.29.0, ENGINE_STATUS 3.9.0, schedule row S9. No merge, P5, P6, backend or prediction.
 
 ### 2026-12-11 - `ADR-0156` s6 and s7: restated instruction, B6 recorded, Amendment A1 frozen before code
 
