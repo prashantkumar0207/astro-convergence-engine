@@ -9,6 +9,9 @@
   ],
   "engine.varshaphal.tajika_dignity": [
    "getattr"
+  ],
+  "engine.varshaphal.varshesh": [
+   "getattr"
   ]
  },
  "exit_clause_2": {
@@ -4951,10 +4954,11 @@
    "status": "NOT_IN_USE"
   },
   "engine.varshaphal.record.superseded": {
-   "caller_count": 2,
+   "caller_count": 3,
    "callers": [
     "engine.varshaphal.tajika_aspect.issue_component",
-    "engine.varshaphal.tajika_dignity.issue_component"
+    "engine.varshaphal.tajika_dignity.issue_component",
+    "engine.varshaphal.varshesh.issue_component"
    ],
    "covered": true,
    "file": "engine/varshaphal/record.py",
@@ -5013,9 +5017,10 @@
    "status": "IN_USE_COVERED"
   },
   "engine.varshaphal.tajika_aspect.aspect_value": {
-   "caller_count": 1,
+   "caller_count": 2,
    "callers": [
-    "engine.varshaphal.tajika_aspect.issue_component"
+    "engine.varshaphal.tajika_aspect.issue_component",
+    "engine.varshaphal.varshesh._trace"
    ],
    "covered": true,
    "file": "engine/varshaphal/tajika_aspect.py",
@@ -5040,9 +5045,13 @@
    "status": "IN_USE_COVERED"
   },
   "engine.varshaphal.tajika_aspect.issue_component": {
+   "caller_count": 1,
+   "callers": [
+    "engine.varshaphal.varshesh.issue_component"
+   ],
    "covered": true,
    "file": "engine/varshaphal/tajika_aspect.py",
-   "status": "NOT_IN_USE"
+   "status": "IN_USE_COVERED"
   },
   "engine.varshaphal.tajika_aspect.o1_class": {
    "covered": true,
@@ -5050,18 +5059,24 @@
    "status": "NOT_IN_USE"
   },
   "engine.varshaphal.tajika_aspect.place": {
-   "caller_count": 1,
+   "caller_count": 3,
    "callers": [
-    "engine.varshaphal.tajika_aspect"
+    "engine.varshaphal.tajika_aspect",
+    "engine.varshaphal.varshesh._evaluate",
+    "engine.varshaphal.varshesh._trace"
    ],
    "covered": true,
    "file": "engine/varshaphal/tajika_aspect.py",
    "status": "IN_USE_COVERED"
   },
   "engine.varshaphal.tajika_aspect.value_interval": {
+   "caller_count": 1,
+   "callers": [
+    "engine.varshaphal.varshesh.issue_component"
+   ],
    "covered": true,
    "file": "engine/varshaphal/tajika_aspect.py",
-   "status": "NOT_IN_USE"
+   "status": "IN_USE_COVERED"
   },
   "engine.varshaphal.tajika_dignity.component_payload": {
    "caller_count": 1,
@@ -5073,25 +5088,34 @@
    "status": "IN_USE_COVERED"
   },
   "engine.varshaphal.tajika_dignity.dignity": {
-   "caller_count": 3,
+   "caller_count": 4,
    "callers": [
     "engine.varshaphal.tajika_dignity._categorical",
     "engine.varshaphal.tajika_dignity._planet_outputs",
-    "engine.varshaphal.tajika_dignity.supremum"
+    "engine.varshaphal.tajika_dignity.supremum",
+    "engine.varshaphal.varshesh._trace"
    ],
    "covered": true,
    "file": "engine/varshaphal/tajika_dignity.py",
    "status": "IN_USE_COVERED"
   },
   "engine.varshaphal.tajika_dignity.interval_dignity": {
+   "caller_count": 1,
+   "callers": [
+    "engine.varshaphal.varshesh.issue_component"
+   ],
    "covered": true,
    "file": "engine/varshaphal/tajika_dignity.py",
-   "status": "NOT_IN_USE"
+   "status": "IN_USE_COVERED"
   },
   "engine.varshaphal.tajika_dignity.issue_component": {
+   "caller_count": 1,
+   "callers": [
+    "engine.varshaphal.varshesh.issue_component"
+   ],
    "covered": true,
    "file": "engine/varshaphal/tajika_dignity.py",
-   "status": "NOT_IN_USE"
+   "status": "IN_USE_COVERED"
   },
   "engine.varshaphal.tajika_dignity.relation": {
    "caller_count": 2,
@@ -5109,19 +5133,62 @@
    "status": "NOT_IN_USE"
   },
   "engine.varshaphal.tajika_dignity.triplicity_ruler": {
-   "caller_count": 1,
+   "caller_count": 2,
    "callers": [
-    "engine.varshaphal.tajika_dignity._triplicity"
+    "engine.varshaphal.tajika_dignity._triplicity",
+    "engine.varshaphal.varshesh.candidates"
    ],
    "covered": true,
    "file": "engine/varshaphal/tajika_dignity.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.varshaphal.varshesh.candidates": {
+   "caller_count": 2,
+   "callers": [
+    "engine.varshaphal.varshesh._role_sets",
+    "engine.varshaphal.varshesh._trace"
+   ],
+   "covered": true,
+   "file": "engine/varshaphal/varshesh.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.varshaphal.varshesh.choose": {
+   "caller_count": 1,
+   "callers": [
+    "engine.varshaphal.varshesh._trace"
+   ],
+   "covered": true,
+   "file": "engine/varshaphal/varshesh.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.varshaphal.varshesh.component_payload": {
+   "caller_count": 1,
+   "callers": [
+    "engine.varshaphal.varshesh.issue_component"
+   ],
+   "covered": true,
+   "file": "engine/varshaphal/varshesh.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.varshaphal.varshesh.issue_component": {
+   "covered": true,
+   "file": "engine/varshaphal/varshesh.py",
+   "status": "NOT_IN_USE"
+  },
+  "engine.varshaphal.varshesh.possible_values": {
+   "caller_count": 1,
+   "callers": [
+    "engine.varshaphal.varshesh._evaluate"
+   ],
+   "covered": true,
+   "file": "engine/varshaphal/varshesh.py",
    "status": "IN_USE_COVERED"
   }
  },
  "schema": "ace-c4-reachability-v1",
  "summary": {
-  "IN_USE_COVERED": 401,
-  "NOT_IN_USE": 154,
+  "IN_USE_COVERED": 409,
+  "NOT_IN_USE": 151,
   "UNKNOWN": 1
  },
  "universe_exclusions": {

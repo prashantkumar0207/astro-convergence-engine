@@ -117,9 +117,11 @@ PINS = {
     "engine/varshaphal/store.py": "17ffed5ed66fa1ff1c9b0da9a5ba3c16c44079c0",
     # P2 (TAJIKA_DIGNITY_V1)
     "engine/varshaphal/tajika_dignity.py": "2840b7d9ff97899acf2fa3b7b1b19dd0a33dcc12",
-    "engine/tests/test_tajika_dignity.py": "070a2560c3d4ddded8bbcc81c1796e4c06068988",
+    # Re-pinned under ADR-0156 s7 (Amendment A1: the declared consumer VARSHESH_V1); 070a256 at fbdf6c4.
+    "engine/tests/test_tajika_dignity.py": "48b0c2b92d1cd7ab914ad023526b06c06990df4e",
     "validate_tajika_dignity_holdout.py": "ccb41f494e1585520146b25ea07f71c22c520268",
-    "scripts/certify_tajika_dignity.py": "a17048c664ba4dda127498eab2f31c45d6e6c5b5",
+    # Re-pinned under ADR-0156 s7 (Amendment A1: the declared consumer VARSHESH_V1); a17048c at fbdf6c4.
+    "scripts/certify_tajika_dignity.py": "070f5bb1fe90dfc82061404d2bacb0b7db1fd60a",
     "reports/tajika_dignity_v1/a1_cases.json": "9a272ff635eb0375beef92d95aa2a5549f956e1c",
     "reports/tajika_dignity_v1/a1_derive_cases.py": "86dc12b029dad131bcdfd8b2a8f245d7e452b56e",
     "reports/tajika_dignity_v1/derive_freeze.py": "0beff95bd18cbc13f86d93b5ae6038ae523ffc06",

@@ -1,0 +1,466 @@
+{
+ "schema": "varshesh_v1_mutations",
+ "adr": "ADR-0156 s5.11",
+ "module": "engine/varshaphal/varshesh.py",
+ "module_sha256": "3054533c781f7f92a1156bf0c276b0d9a15dda1d4461e0d7734f799a691cab1e",
+ "runner_sha256": "49864037a5d9378538c3d3223d1a8992f8c3cd938ae1a8edfb14c65b39266066",
+ "certifier_sha256": "8b49c82b0c1eab8dab910aa253e8e7b4cef6865a9e56bac8c5282c5e09b2a3bc",
+ "baseline_passed": true,
+ "baseline_pytest": "46 passed in 5.76s",
+ "count": 32,
+ "killed": 32,
+ "survivors": [],
+ "results": [
+  {
+   "id": "M1",
+   "name": "the limit 4",
+   "killed": true,
+   "by_checks": [
+    "V1",
+    "V2",
+    "V3",
+    "V6e"
+   ],
+   "first_failure": "V1(a) K1: STRONGEST_ASPECTING;Moon != ALL_WEAK_MUNTHA_LORD;Saturn",
+   "pytest_killed": true,
+   "pytest": "1 failed in 0.54s",
+   "seconds": 16.5,
+   "equivalent_proof": null
+  },
+  {
+   "id": "M2",
+   "name": "< for <= (a strength of exactly 5 is not weak)",
+   "killed": true,
+   "by_checks": [
+    "V1",
+    "V2",
+    "V3",
+    "V6e"
+   ],
+   "first_failure": "V1(a) K1: STRONGEST_ASPECTING;Moon != ALL_WEAK_MUNTHA_LORD;Saturn",
+   "pytest_killed": true,
+   "pytest": "1 failed in 0.41s",
+   "seconds": 14.9,
+   "equivalent_proof": null
+  },
+  {
+   "id": "M3",
+   "name": "W after step 1",
+   "killed": true,
+   "by_checks": [
+    "V1",
+    "V3"
+   ],
+   "first_failure": "V1(a) K1: the findings () are not every step tried, in order",
+   "pytest_killed": true,
+   "pytest": "1 failed in 0.45s",
+   "seconds": 16.3,
+   "equivalent_proof": null
+  },
+  {
+   "id": "M4",
+   "name": "W dropped",
+   "killed": true,
+   "by_checks": [
+    "V1",
+    "V2",
+    "V3",
+    "V6e"
+   ],
+   "first_failure": "V1(a) K1: STRONGEST_ASPECTING;Moon != ALL_WEAK_MUNTHA_LORD;Saturn",
+   "pytest_killed": true,
+   "pytest": "1 failed in 0.50s",
+   "seconds": 17.9,
+   "equivalent_proof": null
+  },
+  {
+   "id": "M5",
+   "name": "step 1 the weakest",
+   "killed": true,
+   "by_checks": [
+    "V1",
+    "V2",
+    "V3"
+   ],
+   "first_failure": "V1(a) K2: STRONGEST_ASPECTING;Saturn != STRONGEST_ASPECTING;Venus",
+   "pytest_killed": true,
+   "pytest": "1 failed, 1 passed in 0.54s",
+   "seconds": 19.1,
+   "equivalent_proof": null
+  },
+  {
+   "id": "M6",
+   "name": "a tie in step 1 broken by role order",
+   "killed": true,
+   "by_checks": [
+    "V1",
+    "V3"
+   ],
+   "first_failure": "V1(a) K3: STRONGEST_ASPECTING;Saturn != GREATER_ASPECT;Venus",
+   "pytest_killed": true,
+   "pytest": "1 failed, 2 passed in 0.55s",
+   "seconds": 19.5,
+   "equivalent_proof": null
+  },
+  {
+   "id": "M7",
+   "name": "step 2 the smaller value",
+   "killed": true,
+   "by_checks": [
+    "V1"
+   ],
+   "first_failure": "V1(a) K3: GREATER_ASPECT;Saturn != GREATER_ASPECT;Venus",
+   "pytest_killed": true,
+   "pytest": "1 failed, 2 passed in 0.48s",
+   "seconds": 15.3,
+   "equivalent_proof": null
+  },
+  {
+   "id": "M8",
+   "name": "step 3 the first tied",
+   "killed": true,
+   "by_checks": [
+    "V1",
+    "V3"
+   ],
+   "first_failure": "V1(a) K4: EQUAL_MUNTHA_LORD;Mars != EQUAL_MUNTHA_LORD;Saturn",
+   "pytest_killed": true,
+   "pytest": "1 failed, 3 passed in 0.50s",
+   "seconds": 17.0,
+   "equivalent_proof": null
+  },
+  {
+   "id": "M9",
+   "name": "step 4 over all candidates even when one aspects",
+   "killed": true,
+   "by_checks": [
+    "V1",
+    "V2",
+    "V3"
+   ],
+   "first_failure": "V1(a) K2: STRONGEST_NO_ASPECT;Sun != STRONGEST_ASPECTING;Venus",
+   "pytest_killed": true,
+   "pytest": "1 failed, 1 passed in 0.49s",
+   "seconds": 15.9,
+   "equivalent_proof": null
+  },
+  {
+   "id": "M10",
+   "name": "P4-T the Muntha lord unconditionally",
+   "killed": true,
+   "by_checks": [
+    "V1",
+    "V3",
+    "V6e"
+   ],
+   "first_failure": "V1(a) K7: NO_ASPECT_TIE_MUNTHA_LORD;Saturn != NO_UNIQUE_RESULT",
+   "pytest_killed": true,
+   "pytest": "1 failed, 6 passed in 0.45s",
+   "seconds": 16.3,
+   "equivalent_proof": null
+  },
+  {
+   "id": "M11",
+   "name": "P4-T always no unique result",
+   "killed": true,
+   "by_checks": [
+    "V1",
+    "V3",
+    "V6e"
+   ],
+   "first_failure": "V1(a) K6: NO_UNIQUE_RESULT != NO_ASPECT_TIE_MUNTHA_LORD;Saturn",
+   "pytest_killed": true,
+   "pytest": "1 failed, 5 passed in 0.40s",
+   "seconds": 16.4,
+   "equivalent_proof": null
+  },
+  {
+   "id": "M12",
+   "name": "place 2 an aspect place",
+   "killed": true,
+   "by_checks": [
+    "V6b"
+   ],
+   "first_failure": "V6(b, c) birth 1: year_lord STABLE ('STRONGEST_ASPECTING;Saturn',) but the scan gives ['STRONGEST_ASPECTING;Venus']",
+   "pytest_killed": false,
+   "pytest": "46 passed in 7.93s",
+   "seconds": 25.2,
+   "equivalent_proof": null
+  },
+  {
+   "id": "M13",
+   "name": "place 1 not an aspect place",
+   "killed": true,
+   "by_checks": [
+    "V6b",
+    "V6e"
+   ],
+   "first_failure": "V6(b, c) birth 0: year_lord STABLE ('STRONGEST_ASPECTING;Jupiter',) but the scan gives ['STRONGEST_ASPECTING;Venus']",
+   "pytest_killed": false,
+   "pytest": "46 passed in 7.65s",
+   "seconds": 27.5,
+   "equivalent_proof": null
+  },
+  {
+   "id": "M14",
+   "name": "the place counted from the Varsha Lagna to the candidate",
+   "killed": true,
+   "by_checks": [
+    "V6b"
+   ],
+   "first_failure": "V6(b, c) birth 0: the trace's Jupiter differs from the validator's rules on the stored longitudes",
+   "pytest_killed": false,
+   "pytest": "46 passed in 6.37s",
+   "seconds": 25.5,
+   "equivalent_proof": null
+  },
+  {
+   "id": "M15",
+   "name": "the N3 value from the Varsha Lagna to the candidate",
+   "killed": true,
+   "by_checks": [
+    "V6b"
+   ],
+   "first_failure": "V6(b, c) birth 0: Sun scanned N3 values to the Varsha Lagna leave the interval",
+   "pytest_killed": false,
+   "pytest": "46 passed in 5.85s",
+   "seconds": 22.6,
+   "equivalent_proof": null
+  },
+  {
+   "id": "M16",
+   "name": "the natal sign taken as the Muntha sign",
+   "killed": true,
+   "by_checks": [
+    "V6b"
+   ],
+   "first_failure": "V6(b, c) birth 0: candidate.natal_lagna_lord STABLE ('Sun',) but the scan gives ['Jupiter']",
+   "pytest_killed": false,
+   "pytest": "46 passed in 6.33s",
+   "seconds": 23.5,
+   "equivalent_proof": null
+  },
+  {
+   "id": "M17",
+   "name": "the triplicity's day and night exchanged",
+   "killed": true,
+   "by_checks": [
+    "V2",
+    "V6b"
+   ],
+   "first_failure": "V2(a) the candidates differ from the validator's over the 497664 inputs",
+   "pytest_killed": true,
+   "pytest": "1 failed, 14 passed in 0.48s",
+   "seconds": 18.8,
+   "equivalent_proof": null
+  },
+  {
+   "id": "M18",
+   "name": "the Sun's sign lord by night",
+   "killed": true,
+   "by_checks": [
+    "V2",
+    "V6b",
+    "V6e"
+   ],
+   "first_failure": "V2(a) the candidates differ from the validator's over the 497664 inputs",
+   "pytest_killed": true,
+   "pytest": "1 failed, 15 passed in 0.62s",
+   "seconds": 19.3,
+   "equivalent_proof": null
+  },
+  {
+   "id": "M19",
+   "name": "the triplicity lord dropped (its role held by the natal-lagna lord)",
+   "killed": true,
+   "by_checks": [
+    "V2",
+    "V6b"
+   ],
+   "first_failure": "V2(a) the candidates differ from the validator's over the 497664 inputs",
+   "pytest_killed": true,
+   "pytest": "1 failed, 14 passed in 0.53s",
+   "seconds": 19.3,
+   "equivalent_proof": null
+  },
+  {
+   "id": "M20",
+   "name": "duplicate candidates not merged",
+   "killed": true,
+   "by_checks": [
+    "V1",
+    "V2",
+    "V6b",
+    "V6e"
+   ],
+   "first_failure": "V1(a) K8: NO_ASPECT_TIE_MUNTHA_LORD;Mars != STRONGEST_NO_ASPECT;Mars",
+   "pytest_killed": true,
+   "pytest": "1 failed, 7 passed in 0.49s",
+   "seconds": 15.8,
+   "equivalent_proof": null
+  },
+  {
+   "id": "M21",
+   "name": "the strengths at the recorded birth only",
+   "killed": true,
+   "by_checks": [
+    "V6b",
+    "V6e"
+   ],
+   "first_failure": "V6(b, c) birth 0: Sun scanned strengths leave the P2 interval",
+   "pytest_killed": false,
+   "pytest": "46 passed in 6.04s",
+   "seconds": 23.2,
+   "equivalent_proof": null
+  },
+  {
+   "id": "M22",
+   "name": "> for >= in the top-set test",
+   "killed": true,
+   "by_checks": [
+    "V1",
+    "V6e"
+   ],
+   "first_failure": "V1(a) K3: possible ['GREATER_ASPECT;Venus', 'STRONGEST_ASPECTING;Saturn', 'STRONGEST_ASPECTING;Venus'] at a point",
+   "pytest_killed": true,
+   "pytest": "1 failed, 2 passed in 0.50s",
+   "seconds": 17.5,
+   "equivalent_proof": null
+  },
+  {
+   "id": "M23",
+   "name": "the H > 5 condition dropped",
+   "killed": true,
+   "by_checks": [
+    "V1",
+    "V6e"
+   ],
+   "first_failure": "V1(a) K1: possible ['ALL_WEAK_MUNTHA_LORD;Saturn', 'STRONGEST_ASPECTING;Moon'] at a point",
+   "pytest_killed": true,
+   "pytest": "1 failed in 0.35s",
+   "seconds": 14.8,
+   "equivalent_proof": null
+  },
+  {
+   "id": "M24",
+   "name": "ETA dropped from the recorded box",
+   "killed": true,
+   "by_checks": [
+    "V6e"
+   ],
+   "first_failure": "V6(e) c4: a candidate at exactly 5 gives ('ALL_WEAK_MUNTHA_LORD;Sun', 'STRONGEST_ASPECTING;Moon'), recorded ALL_WEAK_MUNTHA_LORD;Sun; the ETA box straddles 5",
+   "pytest_killed": false,
+   "pytest": "46 passed in 5.34s",
+   "seconds": 24.0,
+   "equivalent_proof": null
+  },
+  {
+   "id": "M25",
+   "name": "the ascendant's rate bound dropped",
+   "killed": true,
+   "by_checks": [
+    "V6b"
+   ],
+   "first_failure": "V6(b, c) birth 0: Sun scanned N3 values to the Varsha Lagna leave the interval",
+   "pytest_killed": false,
+   "pytest": "46 passed in 5.60s",
+   "seconds": 18.6,
+   "equivalent_proof": null
+  },
+  {
+   "id": "M26",
+   "name": "the candidate's rate bound dropped",
+   "killed": true,
+   "by_checks": [
+    "V6b"
+   ],
+   "first_failure": "V6(b) birth 0: Sun's value interval (Fraction(14012248739421159559795, 2361183241434822606848), Fraction(14113215781621168729485, 2361183241434822606848)) is not s5.6's (Fraction(143485092625090947781",
+   "pytest_killed": false,
+   "pytest": "46 passed in 6.19s",
+   "seconds": 23.0,
+   "equivalent_proof": null
+  },
+  {
+   "id": "M27",
+   "name": "the value intervals at the ends only",
+   "killed": true,
+   "by_checks": [
+    "V6b"
+   ],
+   "first_failure": "V6(b) birth 1: Mars's value interval (Fraction(4000038748184397606285, 2361183241434822606848), Fraction(69249993528989520106099, 7083549724304467820544)) is not s5.6's (Fraction(0, 1), Fraction(10, 1",
+   "pytest_killed": false,
+   "pytest": "46 passed in 6.35s",
+   "seconds": 24.5,
+   "equivalent_proof": null
+  },
+  {
+   "id": "M28",
+   "name": "the signs at the recorded birth only",
+   "killed": true,
+   "by_checks": [
+    "V6b",
+    "V6e"
+   ],
+   "first_failure": "V6(b, c) birth 2: candidate.natal_lagna_lord STABLE ('Jupiter',) but the scan gives ['Jupiter', 'Mars']",
+   "pytest_killed": true,
+   "pytest": "1 failed, 39 passed in 5.46s",
+   "seconds": 23.7,
+   "equivalent_proof": null
+  },
+  {
+   "id": "M29",
+   "name": "the superseded check dropped",
+   "killed": true,
+   "by_checks": [
+    "V6f"
+   ],
+   "first_failure": "V6(f) a superseded base: refused with another message: a component of the base could not be issued: the base record is superseded; a component is issued only on a current base",
+   "pytest_killed": false,
+   "pytest": "46 passed in 4.72s",
+   "seconds": 21.2,
+   "equivalent_proof": null
+  },
+  {
+   "id": "M30",
+   "name": "the P2 identity not linked",
+   "killed": true,
+   "by_checks": [
+    "V6a"
+   ],
+   "first_failure": "V6(a) birth 0: the lineage does not name the P2 and P3 components issued from the base",
+   "pytest_killed": true,
+   "pytest": "1 failed, 36 passed in 1.76s",
+   "seconds": 17.4,
+   "equivalent_proof": null
+  },
+  {
+   "id": "M31",
+   "name": "the Muntha lord read as the Varsha Lagna's lord in W",
+   "killed": true,
+   "by_checks": [
+    "V1",
+    "V2",
+    "V3",
+    "V6e"
+   ],
+   "first_failure": "V1(a) K1: ALL_WEAK_MUNTHA_LORD;Moon != ALL_WEAK_MUNTHA_LORD;Saturn",
+   "pytest_killed": true,
+   "pytest": "1 failed in 0.49s",
+   "seconds": 18.5,
+   "equivalent_proof": null
+  },
+  {
+   "id": "M32",
+   "name": "the trace omits the steps tried before the deciding step",
+   "killed": true,
+   "by_checks": [
+    "V1"
+   ],
+   "first_failure": "V1(a) K2: the findings (('L1.1', 'the strongest aspecting at 10: Venus'),) are not every step tried, in order",
+   "pytest_killed": true,
+   "pytest": "1 failed, 19 passed in 0.49s",
+   "seconds": 17.5,
+   "equivalent_proof": null
+  }
+ ]
+}

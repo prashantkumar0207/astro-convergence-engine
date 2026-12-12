@@ -113,10 +113,10 @@ def test_no_dynamic_route_names_these_classes_or_modules():
 def test_the_engine_getattr_dispatch_targets_only_the_repository():
     """The engine's dynamic dispatch in production code cannot reach the five.
 
-    Three sites, each pinned exactly; any other site fails. The second (ADR-0151 s11) and the third (ADR-0155 s5) each read a
-    dataclass's own fields to serialize a Tajika component payload: the attribute name comes only from `dataclasses.fields`,
-    which never names a method, and neither module imports anything from `engine.knowledge`, so neither can hold one of the
-    five (IMPORTERS pins who can).
+    Four sites, each pinned exactly; any other site fails. The second (ADR-0151 s11), the third (ADR-0155 s5) and the fourth
+    (ADR-0156 s5) each read a dataclass's own fields to serialize a Tajika component payload: the attribute name comes only
+    from `dataclasses.fields`, which never names a method, and none of the three modules imports anything from
+    `engine.knowledge`, so none can hold one of the five (IMPORTERS pins who can).
     """
 
     sites = [(relative, ast.unparse(node)) for relative, tree in _outside().items() if relative.startswith("engine/")
@@ -124,8 +124,10 @@ def test_the_engine_getattr_dispatch_targets_only_the_repository():
              if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == "getattr"]
     assert sorted(sites) == [("engine/knowledge/registry.py", "getattr(KnowledgeRepository, name)"),
                              ("engine/varshaphal/tajika_aspect.py", "getattr(value, field.name)"),
-                             ("engine/varshaphal/tajika_dignity.py", "getattr(value, field.name)")]
-    for module in ("engine/varshaphal/tajika_dignity.py", "engine/varshaphal/tajika_aspect.py"):
+                             ("engine/varshaphal/tajika_dignity.py", "getattr(value, field.name)"),
+                             ("engine/varshaphal/varshesh.py", "getattr(value, field.name)")]
+    for module in ("engine/varshaphal/tajika_dignity.py", "engine/varshaphal/tajika_aspect.py",
+                   "engine/varshaphal/varshesh.py"):
         tree = _outside()[module]
         comprehension = next(node for node in ast.walk(tree) if isinstance(node, ast.DictComp)
                              and "getattr(value, field.name)" in ast.unparse(node))
@@ -178,11 +180,21 @@ def test_every_get_site_in_engine_production_code_is_named():
                      ("engine/main.py", "app"),
                      # ADR-0151 s11: two dicts built by `dict(...)` from the base record's recorded-birth pairs.
                      ("engine/varshaphal/tajika_dignity.py", "dict(base.at_recorded_birth)"),
-                     ("engine/varshaphal/tajika_dignity.py", "recorded")}
-    tree = _outside()["engine/varshaphal/tajika_dignity.py"]
-    assigned = [ast.unparse(node.value) for node in ast.walk(tree) if isinstance(node, ast.Assign)
-                and ast.unparse(node.targets[0]) == "recorded"]
-    assert assigned == ["dict(base.at_recorded_birth)"]
+                     ("engine/varshaphal/tajika_dignity.py", "recorded"),
+                     # ADR-0156 s5: one dict built by `dict(...)` from the base record's recorded-birth pairs, passed on to
+                     # `_trace` as its `recorded` parameter.
+                     ("engine/varshaphal/varshesh.py", "recorded")}
+    for module, source in (("engine/varshaphal/tajika_dignity.py", "dict(base.at_recorded_birth)"),
+                           ("engine/varshaphal/varshesh.py", "dict(annual.at_recorded_birth)")):
+        tree = _outside()[module]
+        assigned = [ast.unparse(node.value) for node in ast.walk(tree) if isinstance(node, ast.Assign)
+                    and ast.unparse(node.targets[0]) == "recorded"]
+        assert assigned == [source]
+    trace = next(node for node in ast.walk(_outside()["engine/varshaphal/varshesh.py"])
+                 if isinstance(node, ast.FunctionDef) and node.name == "_trace")
+    calls = [ast.unparse(node) for node in ast.walk(_outside()["engine/varshaphal/varshesh.py"])
+             if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == "_trace"]
+    assert [a.arg for a in trace.args.args][1] == "recorded" and calls == ["_trace(annual, recorded, positions, lagna)"]
 
 
 # ------------------------------------------------------------------ controls on a copy of the real tree

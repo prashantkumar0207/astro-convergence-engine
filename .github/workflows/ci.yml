@@ -77,7 +77,7 @@ jobs:
       - name: Default gate (engine/tests)
         run: python -m pytest -q
 
-      - name: Independent holdout validators (all nineteen)
+      - name: Independent holdout validators (all twenty)
         run: |
           set -e
           for v in validate_d9_holdout.py \
@@ -94,6 +94,7 @@ jobs:
                    validate_varsha_record_holdout.py \
                    validate_tajika_dignity_holdout.py \
                    validate_tajika_aspect_holdout.py \
+                   validate_varshesh_holdout.py \
                    validate_parashari_drishti_holdout.py \
                    validate_rise_set_holdout.py \
                    validate_panchanga_holdout.py \
@@ -137,6 +138,8 @@ jobs:
           python scripts/certify_tajika_dignity.py
           # ADR-0155 s5: the committed witness files and the independent validator only; no swetest, no PyJHora, no network.
           python scripts/certify_tajika_aspect.py
+          # ADR-0156 s5: the committed freeze and the independent validator only; no swetest, no PyJHora, no network.
+          python scripts/certify_varshesh.py
 
       - name: Re-run a representative subset under the in-process network guard
         run: |
@@ -156,6 +159,7 @@ jobs:
           python scripts/ci_no_network.py scripts/certify_varsha_record.py
           python scripts/ci_no_network.py scripts/certify_tajika_dignity.py
           python scripts/ci_no_network.py scripts/certify_tajika_aspect.py
+          python scripts/ci_no_network.py scripts/certify_varshesh.py
 
       - name: Assert the network guard actually blocks (negative control)
         run: |
