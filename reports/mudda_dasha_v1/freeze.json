@@ -1,0 +1,2784 @@
+{
+ "capability": "MUDDA_DASHA_V1",
+ "record": "ADR-0158 s5",
+ "witness": "W1, Balabhadra, Hayanaratna, ed. and tr. M. Gansten (Brill, 2020), CC BY 4.0; 7.9, printed 841 to 847",
+ "order": [
+  "Sun",
+  "Moon",
+  "Mars",
+  "Rahu",
+  "Jupiter",
+  "Saturn",
+  "Mercury",
+  "Ketu",
+  "Venus"
+ ],
+ "days": [
+  18,
+  30,
+  21,
+  54,
+  48,
+  57,
+  51,
+  21,
+  60
+ ],
+ "multipliers": [
+  4,
+  8,
+  5,
+  7,
+  10,
+  6,
+  9,
+  5,
+  6
+ ],
+ "cumulative": [
+  18,
+  48,
+  69,
+  123,
+  171,
+  228,
+  279,
+  300,
+  360
+ ],
+ "w1_table": [
+  {
+   "period": "Sun",
+   "subperiod": "Sun",
+   "days_ghatis": "1;12"
+  },
+  {
+   "period": "Sun",
+   "subperiod": "Moon",
+   "days_ghatis": "2;24"
+  },
+  {
+   "period": "Sun",
+   "subperiod": "Mars",
+   "days_ghatis": "1;30"
+  },
+  {
+   "period": "Sun",
+   "subperiod": "Rahu",
+   "days_ghatis": "2;6"
+  },
+  {
+   "period": "Sun",
+   "subperiod": "Jupiter",
+   "days_ghatis": "3;0"
+  },
+  {
+   "period": "Sun",
+   "subperiod": "Saturn",
+   "days_ghatis": "1;48"
+  },
+  {
+   "period": "Sun",
+   "subperiod": "Mercury",
+   "days_ghatis": "2;42"
+  },
+  {
+   "period": "Sun",
+   "subperiod": "Ketu",
+   "days_ghatis": "1;30"
+  },
+  {
+   "period": "Sun",
+   "subperiod": "Venus",
+   "days_ghatis": "1;48"
+  },
+  {
+   "period": "Moon",
+   "subperiod": "Moon",
+   "days_ghatis": "4;0"
+  },
+  {
+   "period": "Moon",
+   "subperiod": "Mars",
+   "days_ghatis": "2;30"
+  },
+  {
+   "period": "Moon",
+   "subperiod": "Rahu",
+   "days_ghatis": "3;30"
+  },
+  {
+   "period": "Moon",
+   "subperiod": "Jupiter",
+   "days_ghatis": "5;0"
+  },
+  {
+   "period": "Moon",
+   "subperiod": "Saturn",
+   "days_ghatis": "3;0"
+  },
+  {
+   "period": "Moon",
+   "subperiod": "Mercury",
+   "days_ghatis": "4;30"
+  },
+  {
+   "period": "Moon",
+   "subperiod": "Ketu",
+   "days_ghatis": "2;30"
+  },
+  {
+   "period": "Moon",
+   "subperiod": "Venus",
+   "days_ghatis": "3;0"
+  },
+  {
+   "period": "Moon",
+   "subperiod": "Sun",
+   "days_ghatis": "2;0"
+  },
+  {
+   "period": "Mars",
+   "subperiod": "Mars",
+   "days_ghatis": "1;45"
+  },
+  {
+   "period": "Mars",
+   "subperiod": "Rahu",
+   "days_ghatis": "2;27"
+  },
+  {
+   "period": "Mars",
+   "subperiod": "Jupiter",
+   "days_ghatis": "3;30"
+  },
+  {
+   "period": "Mars",
+   "subperiod": "Saturn",
+   "days_ghatis": "2;6"
+  },
+  {
+   "period": "Mars",
+   "subperiod": "Mercury",
+   "days_ghatis": "3;9"
+  },
+  {
+   "period": "Mars",
+   "subperiod": "Ketu",
+   "days_ghatis": "1;45"
+  },
+  {
+   "period": "Mars",
+   "subperiod": "Venus",
+   "days_ghatis": "2;6"
+  },
+  {
+   "period": "Mars",
+   "subperiod": "Sun",
+   "days_ghatis": "1;24"
+  },
+  {
+   "period": "Mars",
+   "subperiod": "Moon",
+   "days_ghatis": "2;48"
+  },
+  {
+   "period": "Rahu",
+   "subperiod": "Rahu",
+   "days_ghatis": "6;18"
+  },
+  {
+   "period": "Rahu",
+   "subperiod": "Jupiter",
+   "days_ghatis": "9;0"
+  },
+  {
+   "period": "Rahu",
+   "subperiod": "Saturn",
+   "days_ghatis": "5;24"
+  },
+  {
+   "period": "Rahu",
+   "subperiod": "Mercury",
+   "days_ghatis": "8;6"
+  },
+  {
+   "period": "Rahu",
+   "subperiod": "Ketu",
+   "days_ghatis": "4;30"
+  },
+  {
+   "period": "Rahu",
+   "subperiod": "Venus",
+   "days_ghatis": "5;24"
+  },
+  {
+   "period": "Rahu",
+   "subperiod": "Sun",
+   "days_ghatis": "3;36"
+  },
+  {
+   "period": "Rahu",
+   "subperiod": "Moon",
+   "days_ghatis": "7;12"
+  },
+  {
+   "period": "Rahu",
+   "subperiod": "Mars",
+   "days_ghatis": "4;30"
+  },
+  {
+   "period": "Jupiter",
+   "subperiod": "Jupiter",
+   "days_ghatis": "8;0"
+  },
+  {
+   "period": "Jupiter",
+   "subperiod": "Saturn",
+   "days_ghatis": "4;48"
+  },
+  {
+   "period": "Jupiter",
+   "subperiod": "Mercury",
+   "days_ghatis": "7;12"
+  },
+  {
+   "period": "Jupiter",
+   "subperiod": "Ketu",
+   "days_ghatis": "4;0"
+  },
+  {
+   "period": "Jupiter",
+   "subperiod": "Venus",
+   "days_ghatis": "4;48"
+  },
+  {
+   "period": "Jupiter",
+   "subperiod": "Sun",
+   "days_ghatis": "3;12"
+  },
+  {
+   "period": "Jupiter",
+   "subperiod": "Moon",
+   "days_ghatis": "6;24"
+  },
+  {
+   "period": "Jupiter",
+   "subperiod": "Mars",
+   "days_ghatis": "4;0"
+  },
+  {
+   "period": "Jupiter",
+   "subperiod": "Rahu",
+   "days_ghatis": "5;36"
+  },
+  {
+   "period": "Saturn",
+   "subperiod": "Saturn",
+   "days_ghatis": "5;42"
+  },
+  {
+   "period": "Saturn",
+   "subperiod": "Mercury",
+   "days_ghatis": "8;33"
+  },
+  {
+   "period": "Saturn",
+   "subperiod": "Ketu",
+   "days_ghatis": "4;45"
+  },
+  {
+   "period": "Saturn",
+   "subperiod": "Venus",
+   "days_ghatis": "5;42"
+  },
+  {
+   "period": "Saturn",
+   "subperiod": "Sun",
+   "days_ghatis": "3;48"
+  },
+  {
+   "period": "Saturn",
+   "subperiod": "Moon",
+   "days_ghatis": "7;36"
+  },
+  {
+   "period": "Saturn",
+   "subperiod": "Mars",
+   "days_ghatis": "4;45"
+  },
+  {
+   "period": "Saturn",
+   "subperiod": "Rahu",
+   "days_ghatis": "6;39"
+  },
+  {
+   "period": "Saturn",
+   "subperiod": "Jupiter",
+   "days_ghatis": "9;30"
+  },
+  {
+   "period": "Mercury",
+   "subperiod": "Mercury",
+   "days_ghatis": "7;39"
+  },
+  {
+   "period": "Mercury",
+   "subperiod": "Ketu",
+   "days_ghatis": "4;15"
+  },
+  {
+   "period": "Mercury",
+   "subperiod": "Venus",
+   "days_ghatis": "5;6"
+  },
+  {
+   "period": "Mercury",
+   "subperiod": "Sun",
+   "days_ghatis": "3;24"
+  },
+  {
+   "period": "Mercury",
+   "subperiod": "Moon",
+   "days_ghatis": "6;48"
+  },
+  {
+   "period": "Mercury",
+   "subperiod": "Mars",
+   "days_ghatis": "4;15"
+  },
+  {
+   "period": "Mercury",
+   "subperiod": "Rahu",
+   "days_ghatis": "5;57"
+  },
+  {
+   "period": "Mercury",
+   "subperiod": "Jupiter",
+   "days_ghatis": "8;30"
+  },
+  {
+   "period": "Mercury",
+   "subperiod": "Saturn",
+   "days_ghatis": "5;6"
+  },
+  {
+   "period": "Ketu",
+   "subperiod": "Ketu",
+   "days_ghatis": "1;45"
+  },
+  {
+   "period": "Ketu",
+   "subperiod": "Venus",
+   "days_ghatis": "2;6"
+  },
+  {
+   "period": "Ketu",
+   "subperiod": "Sun",
+   "days_ghatis": "1;24"
+  },
+  {
+   "period": "Ketu",
+   "subperiod": "Moon",
+   "days_ghatis": "2;48"
+  },
+  {
+   "period": "Ketu",
+   "subperiod": "Mars",
+   "days_ghatis": "1;45"
+  },
+  {
+   "period": "Ketu",
+   "subperiod": "Rahu",
+   "days_ghatis": "2;27"
+  },
+  {
+   "period": "Ketu",
+   "subperiod": "Jupiter",
+   "days_ghatis": "3;30"
+  },
+  {
+   "period": "Ketu",
+   "subperiod": "Saturn",
+   "days_ghatis": "2;6"
+  },
+  {
+   "period": "Ketu",
+   "subperiod": "Mercury",
+   "days_ghatis": "3;9"
+  },
+  {
+   "period": "Venus",
+   "subperiod": "Venus",
+   "days_ghatis": "6;0"
+  },
+  {
+   "period": "Venus",
+   "subperiod": "Sun",
+   "days_ghatis": "4;0"
+  },
+  {
+   "period": "Venus",
+   "subperiod": "Moon",
+   "days_ghatis": "8;0"
+  },
+  {
+   "period": "Venus",
+   "subperiod": "Mars",
+   "days_ghatis": "5;0"
+  },
+  {
+   "period": "Venus",
+   "subperiod": "Rahu",
+   "days_ghatis": "7;0"
+  },
+  {
+   "period": "Venus",
+   "subperiod": "Jupiter",
+   "days_ghatis": "10;0"
+  },
+  {
+   "period": "Venus",
+   "subperiod": "Saturn",
+   "days_ghatis": "6;0"
+  },
+  {
+   "period": "Venus",
+   "subperiod": "Mercury",
+   "days_ghatis": "9;0"
+  },
+  {
+   "period": "Venus",
+   "subperiod": "Ketu",
+   "days_ghatis": "5;0"
+  }
+ ],
+ "misra_examples": [
+  {
+   "nakshatra": 4,
+   "completed_years": 0,
+   "first_lord": "Moon"
+  },
+  {
+   "nakshatra": 4,
+   "completed_years": 1,
+   "first_lord": "Mars"
+  },
+  {
+   "nakshatra": 4,
+   "completed_years": 2,
+   "first_lord": "Rahu"
+  },
+  {
+   "nakshatra": 4,
+   "completed_years": 7,
+   "first_lord": "Venus"
+  }
+ ],
+ "known_years": [
+  {
+   "case": "K2",
+   "source": "W1 printed 843 to 845, year 8 (Sun 18: s3.1)",
+   "nakshatra": 4,
+   "completed_years": 7,
+   "fraction": "2/3",
+   "periods": [
+    {
+     "lord": "Venus",
+     "kind": "remaining",
+     "length": "20",
+     "subperiods": [
+      [
+       "Venus",
+       "2"
+      ],
+      [
+       "Sun",
+       "4/3"
+      ],
+      [
+       "Moon",
+       "8/3"
+      ],
+      [
+       "Mars",
+       "5/3"
+      ],
+      [
+       "Rahu",
+       "7/3"
+      ],
+      [
+       "Jupiter",
+       "10/3"
+      ],
+      [
+       "Saturn",
+       "2"
+      ],
+      [
+       "Mercury",
+       "3"
+      ],
+      [
+       "Ketu",
+       "5/3"
+      ]
+     ]
+    },
+    {
+     "lord": "Sun",
+     "kind": "full",
+     "length": "18",
+     "subperiods": [
+      [
+       "Sun",
+       "6/5"
+      ],
+      [
+       "Moon",
+       "12/5"
+      ],
+      [
+       "Mars",
+       "3/2"
+      ],
+      [
+       "Rahu",
+       "21/10"
+      ],
+      [
+       "Jupiter",
+       "3"
+      ],
+      [
+       "Saturn",
+       "9/5"
+      ],
+      [
+       "Mercury",
+       "27/10"
+      ],
+      [
+       "Ketu",
+       "3/2"
+      ],
+      [
+       "Venus",
+       "9/5"
+      ]
+     ]
+    },
+    {
+     "lord": "Moon",
+     "kind": "full",
+     "length": "30",
+     "subperiods": [
+      [
+       "Moon",
+       "4"
+      ],
+      [
+       "Mars",
+       "5/2"
+      ],
+      [
+       "Rahu",
+       "7/2"
+      ],
+      [
+       "Jupiter",
+       "5"
+      ],
+      [
+       "Saturn",
+       "3"
+      ],
+      [
+       "Mercury",
+       "9/2"
+      ],
+      [
+       "Ketu",
+       "5/2"
+      ],
+      [
+       "Venus",
+       "3"
+      ],
+      [
+       "Sun",
+       "2"
+      ]
+     ]
+    },
+    {
+     "lord": "Mars",
+     "kind": "full",
+     "length": "21",
+     "subperiods": [
+      [
+       "Mars",
+       "7/4"
+      ],
+      [
+       "Rahu",
+       "49/20"
+      ],
+      [
+       "Jupiter",
+       "7/2"
+      ],
+      [
+       "Saturn",
+       "21/10"
+      ],
+      [
+       "Mercury",
+       "63/20"
+      ],
+      [
+       "Ketu",
+       "7/4"
+      ],
+      [
+       "Venus",
+       "21/10"
+      ],
+      [
+       "Sun",
+       "7/5"
+      ],
+      [
+       "Moon",
+       "14/5"
+      ]
+     ]
+    },
+    {
+     "lord": "Rahu",
+     "kind": "full",
+     "length": "54",
+     "subperiods": [
+      [
+       "Rahu",
+       "63/10"
+      ],
+      [
+       "Jupiter",
+       "9"
+      ],
+      [
+       "Saturn",
+       "27/5"
+      ],
+      [
+       "Mercury",
+       "81/10"
+      ],
+      [
+       "Ketu",
+       "9/2"
+      ],
+      [
+       "Venus",
+       "27/5"
+      ],
+      [
+       "Sun",
+       "18/5"
+      ],
+      [
+       "Moon",
+       "36/5"
+      ],
+      [
+       "Mars",
+       "9/2"
+      ]
+     ]
+    },
+    {
+     "lord": "Jupiter",
+     "kind": "full",
+     "length": "48",
+     "subperiods": [
+      [
+       "Jupiter",
+       "8"
+      ],
+      [
+       "Saturn",
+       "24/5"
+      ],
+      [
+       "Mercury",
+       "36/5"
+      ],
+      [
+       "Ketu",
+       "4"
+      ],
+      [
+       "Venus",
+       "24/5"
+      ],
+      [
+       "Sun",
+       "16/5"
+      ],
+      [
+       "Moon",
+       "32/5"
+      ],
+      [
+       "Mars",
+       "4"
+      ],
+      [
+       "Rahu",
+       "28/5"
+      ]
+     ]
+    },
+    {
+     "lord": "Saturn",
+     "kind": "full",
+     "length": "57",
+     "subperiods": [
+      [
+       "Saturn",
+       "57/10"
+      ],
+      [
+       "Mercury",
+       "171/20"
+      ],
+      [
+       "Ketu",
+       "19/4"
+      ],
+      [
+       "Venus",
+       "57/10"
+      ],
+      [
+       "Sun",
+       "19/5"
+      ],
+      [
+       "Moon",
+       "38/5"
+      ],
+      [
+       "Mars",
+       "19/4"
+      ],
+      [
+       "Rahu",
+       "133/20"
+      ],
+      [
+       "Jupiter",
+       "19/2"
+      ]
+     ]
+    },
+    {
+     "lord": "Mercury",
+     "kind": "full",
+     "length": "51",
+     "subperiods": [
+      [
+       "Mercury",
+       "153/20"
+      ],
+      [
+       "Ketu",
+       "17/4"
+      ],
+      [
+       "Venus",
+       "51/10"
+      ],
+      [
+       "Sun",
+       "17/5"
+      ],
+      [
+       "Moon",
+       "34/5"
+      ],
+      [
+       "Mars",
+       "17/4"
+      ],
+      [
+       "Rahu",
+       "119/20"
+      ],
+      [
+       "Jupiter",
+       "17/2"
+      ],
+      [
+       "Saturn",
+       "51/10"
+      ]
+     ]
+    },
+    {
+     "lord": "Ketu",
+     "kind": "full",
+     "length": "21",
+     "subperiods": [
+      [
+       "Ketu",
+       "7/4"
+      ],
+      [
+       "Venus",
+       "21/10"
+      ],
+      [
+       "Sun",
+       "7/5"
+      ],
+      [
+       "Moon",
+       "14/5"
+      ],
+      [
+       "Mars",
+       "7/4"
+      ],
+      [
+       "Rahu",
+       "49/20"
+      ],
+      [
+       "Jupiter",
+       "7/2"
+      ],
+      [
+       "Saturn",
+       "21/10"
+      ],
+      [
+       "Mercury",
+       "63/20"
+      ]
+     ]
+    },
+    {
+     "lord": "Venus",
+     "kind": "elapsed",
+     "length": "40",
+     "subperiods": [
+      [
+       "Venus",
+       "4"
+      ],
+      [
+       "Sun",
+       "8/3"
+      ],
+      [
+       "Moon",
+       "16/3"
+      ],
+      [
+       "Mars",
+       "10/3"
+      ],
+      [
+       "Rahu",
+       "14/3"
+      ],
+      [
+       "Jupiter",
+       "20/3"
+      ],
+      [
+       "Saturn",
+       "4"
+      ],
+      [
+       "Mercury",
+       "6"
+      ],
+      [
+       "Ketu",
+       "10/3"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "case": "K3",
+   "source": "DP-045 s10.2 worked example",
+   "nakshatra": 4,
+   "completed_years": 10,
+   "fraction": "1/4",
+   "periods": [
+    {
+     "lord": "Mars",
+     "kind": "remaining",
+     "length": "63/4",
+     "subperiods": [
+      [
+       "Mars",
+       "21/16"
+      ],
+      [
+       "Rahu",
+       "147/80"
+      ],
+      [
+       "Jupiter",
+       "21/8"
+      ],
+      [
+       "Saturn",
+       "63/40"
+      ],
+      [
+       "Mercury",
+       "189/80"
+      ],
+      [
+       "Ketu",
+       "21/16"
+      ],
+      [
+       "Venus",
+       "63/40"
+      ],
+      [
+       "Sun",
+       "21/20"
+      ],
+      [
+       "Moon",
+       "21/10"
+      ]
+     ]
+    },
+    {
+     "lord": "Rahu",
+     "kind": "full",
+     "length": "54",
+     "subperiods": [
+      [
+       "Rahu",
+       "63/10"
+      ],
+      [
+       "Jupiter",
+       "9"
+      ],
+      [
+       "Saturn",
+       "27/5"
+      ],
+      [
+       "Mercury",
+       "81/10"
+      ],
+      [
+       "Ketu",
+       "9/2"
+      ],
+      [
+       "Venus",
+       "27/5"
+      ],
+      [
+       "Sun",
+       "18/5"
+      ],
+      [
+       "Moon",
+       "36/5"
+      ],
+      [
+       "Mars",
+       "9/2"
+      ]
+     ]
+    },
+    {
+     "lord": "Jupiter",
+     "kind": "full",
+     "length": "48",
+     "subperiods": [
+      [
+       "Jupiter",
+       "8"
+      ],
+      [
+       "Saturn",
+       "24/5"
+      ],
+      [
+       "Mercury",
+       "36/5"
+      ],
+      [
+       "Ketu",
+       "4"
+      ],
+      [
+       "Venus",
+       "24/5"
+      ],
+      [
+       "Sun",
+       "16/5"
+      ],
+      [
+       "Moon",
+       "32/5"
+      ],
+      [
+       "Mars",
+       "4"
+      ],
+      [
+       "Rahu",
+       "28/5"
+      ]
+     ]
+    },
+    {
+     "lord": "Saturn",
+     "kind": "full",
+     "length": "57",
+     "subperiods": [
+      [
+       "Saturn",
+       "57/10"
+      ],
+      [
+       "Mercury",
+       "171/20"
+      ],
+      [
+       "Ketu",
+       "19/4"
+      ],
+      [
+       "Venus",
+       "57/10"
+      ],
+      [
+       "Sun",
+       "19/5"
+      ],
+      [
+       "Moon",
+       "38/5"
+      ],
+      [
+       "Mars",
+       "19/4"
+      ],
+      [
+       "Rahu",
+       "133/20"
+      ],
+      [
+       "Jupiter",
+       "19/2"
+      ]
+     ]
+    },
+    {
+     "lord": "Mercury",
+     "kind": "full",
+     "length": "51",
+     "subperiods": [
+      [
+       "Mercury",
+       "153/20"
+      ],
+      [
+       "Ketu",
+       "17/4"
+      ],
+      [
+       "Venus",
+       "51/10"
+      ],
+      [
+       "Sun",
+       "17/5"
+      ],
+      [
+       "Moon",
+       "34/5"
+      ],
+      [
+       "Mars",
+       "17/4"
+      ],
+      [
+       "Rahu",
+       "119/20"
+      ],
+      [
+       "Jupiter",
+       "17/2"
+      ],
+      [
+       "Saturn",
+       "51/10"
+      ]
+     ]
+    },
+    {
+     "lord": "Ketu",
+     "kind": "full",
+     "length": "21",
+     "subperiods": [
+      [
+       "Ketu",
+       "7/4"
+      ],
+      [
+       "Venus",
+       "21/10"
+      ],
+      [
+       "Sun",
+       "7/5"
+      ],
+      [
+       "Moon",
+       "14/5"
+      ],
+      [
+       "Mars",
+       "7/4"
+      ],
+      [
+       "Rahu",
+       "49/20"
+      ],
+      [
+       "Jupiter",
+       "7/2"
+      ],
+      [
+       "Saturn",
+       "21/10"
+      ],
+      [
+       "Mercury",
+       "63/20"
+      ]
+     ]
+    },
+    {
+     "lord": "Venus",
+     "kind": "full",
+     "length": "60",
+     "subperiods": [
+      [
+       "Venus",
+       "6"
+      ],
+      [
+       "Sun",
+       "4"
+      ],
+      [
+       "Moon",
+       "8"
+      ],
+      [
+       "Mars",
+       "5"
+      ],
+      [
+       "Rahu",
+       "7"
+      ],
+      [
+       "Jupiter",
+       "10"
+      ],
+      [
+       "Saturn",
+       "6"
+      ],
+      [
+       "Mercury",
+       "9"
+      ],
+      [
+       "Ketu",
+       "5"
+      ]
+     ]
+    },
+    {
+     "lord": "Sun",
+     "kind": "full",
+     "length": "18",
+     "subperiods": [
+      [
+       "Sun",
+       "6/5"
+      ],
+      [
+       "Moon",
+       "12/5"
+      ],
+      [
+       "Mars",
+       "3/2"
+      ],
+      [
+       "Rahu",
+       "21/10"
+      ],
+      [
+       "Jupiter",
+       "3"
+      ],
+      [
+       "Saturn",
+       "9/5"
+      ],
+      [
+       "Mercury",
+       "27/10"
+      ],
+      [
+       "Ketu",
+       "3/2"
+      ],
+      [
+       "Venus",
+       "9/5"
+      ]
+     ]
+    },
+    {
+     "lord": "Moon",
+     "kind": "full",
+     "length": "30",
+     "subperiods": [
+      [
+       "Moon",
+       "4"
+      ],
+      [
+       "Mars",
+       "5/2"
+      ],
+      [
+       "Rahu",
+       "7/2"
+      ],
+      [
+       "Jupiter",
+       "5"
+      ],
+      [
+       "Saturn",
+       "3"
+      ],
+      [
+       "Mercury",
+       "9/2"
+      ],
+      [
+       "Ketu",
+       "5/2"
+      ],
+      [
+       "Venus",
+       "3"
+      ],
+      [
+       "Sun",
+       "2"
+      ]
+     ]
+    },
+    {
+     "lord": "Mars",
+     "kind": "elapsed",
+     "length": "21/4",
+     "subperiods": [
+      [
+       "Mars",
+       "7/16"
+      ],
+      [
+       "Rahu",
+       "49/80"
+      ],
+      [
+       "Jupiter",
+       "7/8"
+      ],
+      [
+       "Saturn",
+       "21/40"
+      ],
+      [
+       "Mercury",
+       "63/80"
+      ],
+      [
+       "Ketu",
+       "7/16"
+      ],
+      [
+       "Venus",
+       "21/40"
+      ],
+      [
+       "Sun",
+       "7/20"
+      ],
+      [
+       "Moon",
+       "7/10"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "case": "K5",
+   "source": "C1: each fragment on its own length",
+   "nakshatra": 4,
+   "completed_years": 10,
+   "fraction": "1/4",
+   "periods": [
+    {
+     "lord": "Mars",
+     "kind": "remaining",
+     "length": "63/4",
+     "subperiods": [
+      [
+       "Mars",
+       "21/16"
+      ],
+      [
+       "Rahu",
+       "147/80"
+      ],
+      [
+       "Jupiter",
+       "21/8"
+      ],
+      [
+       "Saturn",
+       "63/40"
+      ],
+      [
+       "Mercury",
+       "189/80"
+      ],
+      [
+       "Ketu",
+       "21/16"
+      ],
+      [
+       "Venus",
+       "63/40"
+      ],
+      [
+       "Sun",
+       "21/20"
+      ],
+      [
+       "Moon",
+       "21/10"
+      ]
+     ]
+    },
+    {
+     "lord": "Rahu",
+     "kind": "full",
+     "length": "54",
+     "subperiods": [
+      [
+       "Rahu",
+       "63/10"
+      ],
+      [
+       "Jupiter",
+       "9"
+      ],
+      [
+       "Saturn",
+       "27/5"
+      ],
+      [
+       "Mercury",
+       "81/10"
+      ],
+      [
+       "Ketu",
+       "9/2"
+      ],
+      [
+       "Venus",
+       "27/5"
+      ],
+      [
+       "Sun",
+       "18/5"
+      ],
+      [
+       "Moon",
+       "36/5"
+      ],
+      [
+       "Mars",
+       "9/2"
+      ]
+     ]
+    },
+    {
+     "lord": "Jupiter",
+     "kind": "full",
+     "length": "48",
+     "subperiods": [
+      [
+       "Jupiter",
+       "8"
+      ],
+      [
+       "Saturn",
+       "24/5"
+      ],
+      [
+       "Mercury",
+       "36/5"
+      ],
+      [
+       "Ketu",
+       "4"
+      ],
+      [
+       "Venus",
+       "24/5"
+      ],
+      [
+       "Sun",
+       "16/5"
+      ],
+      [
+       "Moon",
+       "32/5"
+      ],
+      [
+       "Mars",
+       "4"
+      ],
+      [
+       "Rahu",
+       "28/5"
+      ]
+     ]
+    },
+    {
+     "lord": "Saturn",
+     "kind": "full",
+     "length": "57",
+     "subperiods": [
+      [
+       "Saturn",
+       "57/10"
+      ],
+      [
+       "Mercury",
+       "171/20"
+      ],
+      [
+       "Ketu",
+       "19/4"
+      ],
+      [
+       "Venus",
+       "57/10"
+      ],
+      [
+       "Sun",
+       "19/5"
+      ],
+      [
+       "Moon",
+       "38/5"
+      ],
+      [
+       "Mars",
+       "19/4"
+      ],
+      [
+       "Rahu",
+       "133/20"
+      ],
+      [
+       "Jupiter",
+       "19/2"
+      ]
+     ]
+    },
+    {
+     "lord": "Mercury",
+     "kind": "full",
+     "length": "51",
+     "subperiods": [
+      [
+       "Mercury",
+       "153/20"
+      ],
+      [
+       "Ketu",
+       "17/4"
+      ],
+      [
+       "Venus",
+       "51/10"
+      ],
+      [
+       "Sun",
+       "17/5"
+      ],
+      [
+       "Moon",
+       "34/5"
+      ],
+      [
+       "Mars",
+       "17/4"
+      ],
+      [
+       "Rahu",
+       "119/20"
+      ],
+      [
+       "Jupiter",
+       "17/2"
+      ],
+      [
+       "Saturn",
+       "51/10"
+      ]
+     ]
+    },
+    {
+     "lord": "Ketu",
+     "kind": "full",
+     "length": "21",
+     "subperiods": [
+      [
+       "Ketu",
+       "7/4"
+      ],
+      [
+       "Venus",
+       "21/10"
+      ],
+      [
+       "Sun",
+       "7/5"
+      ],
+      [
+       "Moon",
+       "14/5"
+      ],
+      [
+       "Mars",
+       "7/4"
+      ],
+      [
+       "Rahu",
+       "49/20"
+      ],
+      [
+       "Jupiter",
+       "7/2"
+      ],
+      [
+       "Saturn",
+       "21/10"
+      ],
+      [
+       "Mercury",
+       "63/20"
+      ]
+     ]
+    },
+    {
+     "lord": "Venus",
+     "kind": "full",
+     "length": "60",
+     "subperiods": [
+      [
+       "Venus",
+       "6"
+      ],
+      [
+       "Sun",
+       "4"
+      ],
+      [
+       "Moon",
+       "8"
+      ],
+      [
+       "Mars",
+       "5"
+      ],
+      [
+       "Rahu",
+       "7"
+      ],
+      [
+       "Jupiter",
+       "10"
+      ],
+      [
+       "Saturn",
+       "6"
+      ],
+      [
+       "Mercury",
+       "9"
+      ],
+      [
+       "Ketu",
+       "5"
+      ]
+     ]
+    },
+    {
+     "lord": "Sun",
+     "kind": "full",
+     "length": "18",
+     "subperiods": [
+      [
+       "Sun",
+       "6/5"
+      ],
+      [
+       "Moon",
+       "12/5"
+      ],
+      [
+       "Mars",
+       "3/2"
+      ],
+      [
+       "Rahu",
+       "21/10"
+      ],
+      [
+       "Jupiter",
+       "3"
+      ],
+      [
+       "Saturn",
+       "9/5"
+      ],
+      [
+       "Mercury",
+       "27/10"
+      ],
+      [
+       "Ketu",
+       "3/2"
+      ],
+      [
+       "Venus",
+       "9/5"
+      ]
+     ]
+    },
+    {
+     "lord": "Moon",
+     "kind": "full",
+     "length": "30",
+     "subperiods": [
+      [
+       "Moon",
+       "4"
+      ],
+      [
+       "Mars",
+       "5/2"
+      ],
+      [
+       "Rahu",
+       "7/2"
+      ],
+      [
+       "Jupiter",
+       "5"
+      ],
+      [
+       "Saturn",
+       "3"
+      ],
+      [
+       "Mercury",
+       "9/2"
+      ],
+      [
+       "Ketu",
+       "5/2"
+      ],
+      [
+       "Venus",
+       "3"
+      ],
+      [
+       "Sun",
+       "2"
+      ]
+     ]
+    },
+    {
+     "lord": "Mars",
+     "kind": "elapsed",
+     "length": "21/4",
+     "subperiods": [
+      [
+       "Mars",
+       "7/16"
+      ],
+      [
+       "Rahu",
+       "49/80"
+      ],
+      [
+       "Jupiter",
+       "7/8"
+      ],
+      [
+       "Saturn",
+       "21/40"
+      ],
+      [
+       "Mercury",
+       "63/80"
+      ],
+      [
+       "Ketu",
+       "7/16"
+      ],
+      [
+       "Venus",
+       "21/40"
+      ],
+      [
+       "Sun",
+       "7/20"
+      ],
+      [
+       "Moon",
+       "7/10"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "case": "K6",
+   "source": "C2: f = 0, the elapsed fragment of length zero",
+   "nakshatra": 1,
+   "completed_years": 1,
+   "fraction": "0",
+   "periods": [
+    {
+     "lord": "Venus",
+     "kind": "remaining",
+     "length": "60",
+     "subperiods": [
+      [
+       "Venus",
+       "6"
+      ],
+      [
+       "Sun",
+       "4"
+      ],
+      [
+       "Moon",
+       "8"
+      ],
+      [
+       "Mars",
+       "5"
+      ],
+      [
+       "Rahu",
+       "7"
+      ],
+      [
+       "Jupiter",
+       "10"
+      ],
+      [
+       "Saturn",
+       "6"
+      ],
+      [
+       "Mercury",
+       "9"
+      ],
+      [
+       "Ketu",
+       "5"
+      ]
+     ]
+    },
+    {
+     "lord": "Sun",
+     "kind": "full",
+     "length": "18",
+     "subperiods": [
+      [
+       "Sun",
+       "6/5"
+      ],
+      [
+       "Moon",
+       "12/5"
+      ],
+      [
+       "Mars",
+       "3/2"
+      ],
+      [
+       "Rahu",
+       "21/10"
+      ],
+      [
+       "Jupiter",
+       "3"
+      ],
+      [
+       "Saturn",
+       "9/5"
+      ],
+      [
+       "Mercury",
+       "27/10"
+      ],
+      [
+       "Ketu",
+       "3/2"
+      ],
+      [
+       "Venus",
+       "9/5"
+      ]
+     ]
+    },
+    {
+     "lord": "Moon",
+     "kind": "full",
+     "length": "30",
+     "subperiods": [
+      [
+       "Moon",
+       "4"
+      ],
+      [
+       "Mars",
+       "5/2"
+      ],
+      [
+       "Rahu",
+       "7/2"
+      ],
+      [
+       "Jupiter",
+       "5"
+      ],
+      [
+       "Saturn",
+       "3"
+      ],
+      [
+       "Mercury",
+       "9/2"
+      ],
+      [
+       "Ketu",
+       "5/2"
+      ],
+      [
+       "Venus",
+       "3"
+      ],
+      [
+       "Sun",
+       "2"
+      ]
+     ]
+    },
+    {
+     "lord": "Mars",
+     "kind": "full",
+     "length": "21",
+     "subperiods": [
+      [
+       "Mars",
+       "7/4"
+      ],
+      [
+       "Rahu",
+       "49/20"
+      ],
+      [
+       "Jupiter",
+       "7/2"
+      ],
+      [
+       "Saturn",
+       "21/10"
+      ],
+      [
+       "Mercury",
+       "63/20"
+      ],
+      [
+       "Ketu",
+       "7/4"
+      ],
+      [
+       "Venus",
+       "21/10"
+      ],
+      [
+       "Sun",
+       "7/5"
+      ],
+      [
+       "Moon",
+       "14/5"
+      ]
+     ]
+    },
+    {
+     "lord": "Rahu",
+     "kind": "full",
+     "length": "54",
+     "subperiods": [
+      [
+       "Rahu",
+       "63/10"
+      ],
+      [
+       "Jupiter",
+       "9"
+      ],
+      [
+       "Saturn",
+       "27/5"
+      ],
+      [
+       "Mercury",
+       "81/10"
+      ],
+      [
+       "Ketu",
+       "9/2"
+      ],
+      [
+       "Venus",
+       "27/5"
+      ],
+      [
+       "Sun",
+       "18/5"
+      ],
+      [
+       "Moon",
+       "36/5"
+      ],
+      [
+       "Mars",
+       "9/2"
+      ]
+     ]
+    },
+    {
+     "lord": "Jupiter",
+     "kind": "full",
+     "length": "48",
+     "subperiods": [
+      [
+       "Jupiter",
+       "8"
+      ],
+      [
+       "Saturn",
+       "24/5"
+      ],
+      [
+       "Mercury",
+       "36/5"
+      ],
+      [
+       "Ketu",
+       "4"
+      ],
+      [
+       "Venus",
+       "24/5"
+      ],
+      [
+       "Sun",
+       "16/5"
+      ],
+      [
+       "Moon",
+       "32/5"
+      ],
+      [
+       "Mars",
+       "4"
+      ],
+      [
+       "Rahu",
+       "28/5"
+      ]
+     ]
+    },
+    {
+     "lord": "Saturn",
+     "kind": "full",
+     "length": "57",
+     "subperiods": [
+      [
+       "Saturn",
+       "57/10"
+      ],
+      [
+       "Mercury",
+       "171/20"
+      ],
+      [
+       "Ketu",
+       "19/4"
+      ],
+      [
+       "Venus",
+       "57/10"
+      ],
+      [
+       "Sun",
+       "19/5"
+      ],
+      [
+       "Moon",
+       "38/5"
+      ],
+      [
+       "Mars",
+       "19/4"
+      ],
+      [
+       "Rahu",
+       "133/20"
+      ],
+      [
+       "Jupiter",
+       "19/2"
+      ]
+     ]
+    },
+    {
+     "lord": "Mercury",
+     "kind": "full",
+     "length": "51",
+     "subperiods": [
+      [
+       "Mercury",
+       "153/20"
+      ],
+      [
+       "Ketu",
+       "17/4"
+      ],
+      [
+       "Venus",
+       "51/10"
+      ],
+      [
+       "Sun",
+       "17/5"
+      ],
+      [
+       "Moon",
+       "34/5"
+      ],
+      [
+       "Mars",
+       "17/4"
+      ],
+      [
+       "Rahu",
+       "119/20"
+      ],
+      [
+       "Jupiter",
+       "17/2"
+      ],
+      [
+       "Saturn",
+       "51/10"
+      ]
+     ]
+    },
+    {
+     "lord": "Ketu",
+     "kind": "full",
+     "length": "21",
+     "subperiods": [
+      [
+       "Ketu",
+       "7/4"
+      ],
+      [
+       "Venus",
+       "21/10"
+      ],
+      [
+       "Sun",
+       "7/5"
+      ],
+      [
+       "Moon",
+       "14/5"
+      ],
+      [
+       "Mars",
+       "7/4"
+      ],
+      [
+       "Rahu",
+       "49/20"
+      ],
+      [
+       "Jupiter",
+       "7/2"
+      ],
+      [
+       "Saturn",
+       "21/10"
+      ],
+      [
+       "Mercury",
+       "63/20"
+      ]
+     ]
+    },
+    {
+     "lord": "Venus",
+     "kind": "elapsed",
+     "length": "0",
+     "subperiods": [
+      [
+       "Venus",
+       "0"
+      ],
+      [
+       "Sun",
+       "0"
+      ],
+      [
+       "Moon",
+       "0"
+      ],
+      [
+       "Mars",
+       "0"
+      ],
+      [
+       "Rahu",
+       "0"
+      ],
+      [
+       "Jupiter",
+       "0"
+      ],
+      [
+       "Saturn",
+       "0"
+      ],
+      [
+       "Mercury",
+       "0"
+      ],
+      [
+       "Ketu",
+       "0"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "case": "K7",
+   "source": "C2: f = 1, the remaining fragment of length zero; Revati's end wraps to 0 degrees",
+   "nakshatra": 27,
+   "completed_years": 118,
+   "fraction": "1",
+   "periods": [
+    {
+     "lord": "Ketu",
+     "kind": "remaining",
+     "length": "0",
+     "subperiods": [
+      [
+       "Ketu",
+       "0"
+      ],
+      [
+       "Venus",
+       "0"
+      ],
+      [
+       "Sun",
+       "0"
+      ],
+      [
+       "Moon",
+       "0"
+      ],
+      [
+       "Mars",
+       "0"
+      ],
+      [
+       "Rahu",
+       "0"
+      ],
+      [
+       "Jupiter",
+       "0"
+      ],
+      [
+       "Saturn",
+       "0"
+      ],
+      [
+       "Mercury",
+       "0"
+      ]
+     ]
+    },
+    {
+     "lord": "Venus",
+     "kind": "full",
+     "length": "60",
+     "subperiods": [
+      [
+       "Venus",
+       "6"
+      ],
+      [
+       "Sun",
+       "4"
+      ],
+      [
+       "Moon",
+       "8"
+      ],
+      [
+       "Mars",
+       "5"
+      ],
+      [
+       "Rahu",
+       "7"
+      ],
+      [
+       "Jupiter",
+       "10"
+      ],
+      [
+       "Saturn",
+       "6"
+      ],
+      [
+       "Mercury",
+       "9"
+      ],
+      [
+       "Ketu",
+       "5"
+      ]
+     ]
+    },
+    {
+     "lord": "Sun",
+     "kind": "full",
+     "length": "18",
+     "subperiods": [
+      [
+       "Sun",
+       "6/5"
+      ],
+      [
+       "Moon",
+       "12/5"
+      ],
+      [
+       "Mars",
+       "3/2"
+      ],
+      [
+       "Rahu",
+       "21/10"
+      ],
+      [
+       "Jupiter",
+       "3"
+      ],
+      [
+       "Saturn",
+       "9/5"
+      ],
+      [
+       "Mercury",
+       "27/10"
+      ],
+      [
+       "Ketu",
+       "3/2"
+      ],
+      [
+       "Venus",
+       "9/5"
+      ]
+     ]
+    },
+    {
+     "lord": "Moon",
+     "kind": "full",
+     "length": "30",
+     "subperiods": [
+      [
+       "Moon",
+       "4"
+      ],
+      [
+       "Mars",
+       "5/2"
+      ],
+      [
+       "Rahu",
+       "7/2"
+      ],
+      [
+       "Jupiter",
+       "5"
+      ],
+      [
+       "Saturn",
+       "3"
+      ],
+      [
+       "Mercury",
+       "9/2"
+      ],
+      [
+       "Ketu",
+       "5/2"
+      ],
+      [
+       "Venus",
+       "3"
+      ],
+      [
+       "Sun",
+       "2"
+      ]
+     ]
+    },
+    {
+     "lord": "Mars",
+     "kind": "full",
+     "length": "21",
+     "subperiods": [
+      [
+       "Mars",
+       "7/4"
+      ],
+      [
+       "Rahu",
+       "49/20"
+      ],
+      [
+       "Jupiter",
+       "7/2"
+      ],
+      [
+       "Saturn",
+       "21/10"
+      ],
+      [
+       "Mercury",
+       "63/20"
+      ],
+      [
+       "Ketu",
+       "7/4"
+      ],
+      [
+       "Venus",
+       "21/10"
+      ],
+      [
+       "Sun",
+       "7/5"
+      ],
+      [
+       "Moon",
+       "14/5"
+      ]
+     ]
+    },
+    {
+     "lord": "Rahu",
+     "kind": "full",
+     "length": "54",
+     "subperiods": [
+      [
+       "Rahu",
+       "63/10"
+      ],
+      [
+       "Jupiter",
+       "9"
+      ],
+      [
+       "Saturn",
+       "27/5"
+      ],
+      [
+       "Mercury",
+       "81/10"
+      ],
+      [
+       "Ketu",
+       "9/2"
+      ],
+      [
+       "Venus",
+       "27/5"
+      ],
+      [
+       "Sun",
+       "18/5"
+      ],
+      [
+       "Moon",
+       "36/5"
+      ],
+      [
+       "Mars",
+       "9/2"
+      ]
+     ]
+    },
+    {
+     "lord": "Jupiter",
+     "kind": "full",
+     "length": "48",
+     "subperiods": [
+      [
+       "Jupiter",
+       "8"
+      ],
+      [
+       "Saturn",
+       "24/5"
+      ],
+      [
+       "Mercury",
+       "36/5"
+      ],
+      [
+       "Ketu",
+       "4"
+      ],
+      [
+       "Venus",
+       "24/5"
+      ],
+      [
+       "Sun",
+       "16/5"
+      ],
+      [
+       "Moon",
+       "32/5"
+      ],
+      [
+       "Mars",
+       "4"
+      ],
+      [
+       "Rahu",
+       "28/5"
+      ]
+     ]
+    },
+    {
+     "lord": "Saturn",
+     "kind": "full",
+     "length": "57",
+     "subperiods": [
+      [
+       "Saturn",
+       "57/10"
+      ],
+      [
+       "Mercury",
+       "171/20"
+      ],
+      [
+       "Ketu",
+       "19/4"
+      ],
+      [
+       "Venus",
+       "57/10"
+      ],
+      [
+       "Sun",
+       "19/5"
+      ],
+      [
+       "Moon",
+       "38/5"
+      ],
+      [
+       "Mars",
+       "19/4"
+      ],
+      [
+       "Rahu",
+       "133/20"
+      ],
+      [
+       "Jupiter",
+       "19/2"
+      ]
+     ]
+    },
+    {
+     "lord": "Mercury",
+     "kind": "full",
+     "length": "51",
+     "subperiods": [
+      [
+       "Mercury",
+       "153/20"
+      ],
+      [
+       "Ketu",
+       "17/4"
+      ],
+      [
+       "Venus",
+       "51/10"
+      ],
+      [
+       "Sun",
+       "17/5"
+      ],
+      [
+       "Moon",
+       "34/5"
+      ],
+      [
+       "Mars",
+       "17/4"
+      ],
+      [
+       "Rahu",
+       "119/20"
+      ],
+      [
+       "Jupiter",
+       "17/2"
+      ],
+      [
+       "Saturn",
+       "51/10"
+      ]
+     ]
+    },
+    {
+     "lord": "Ketu",
+     "kind": "elapsed",
+     "length": "21",
+     "subperiods": [
+      [
+       "Ketu",
+       "7/4"
+      ],
+      [
+       "Venus",
+       "21/10"
+      ],
+      [
+       "Sun",
+       "7/5"
+      ],
+      [
+       "Moon",
+       "14/5"
+      ],
+      [
+       "Mars",
+       "7/4"
+      ],
+      [
+       "Rahu",
+       "49/20"
+      ],
+      [
+       "Jupiter",
+       "7/2"
+      ],
+      [
+       "Saturn",
+       "21/10"
+      ],
+      [
+       "Mercury",
+       "63/20"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "baseline_births": [
+  {
+   "label": "B1",
+   "local": "1950-03-14T06:30:15",
+   "latitude": 28.61,
+   "longitude": 77.21,
+   "completed_years": 30
+  },
+  {
+   "label": "B2",
+   "local": "1987-11-02T18:05:42",
+   "latitude": -33.87,
+   "longitude": 151.21,
+   "completed_years": 7
+  },
+  {
+   "label": "B3",
+   "local": "2001-07-21T00:00:01",
+   "latitude": 51.51,
+   "longitude": -0.13,
+   "completed_years": 1
+  },
+  {
+   "label": "B4",
+   "local": "1923-01-29T12:00:00",
+   "latitude": 40.71,
+   "longitude": -74.01,
+   "completed_years": 119
+  },
+  {
+   "label": "B5",
+   "local": "2030-05-05T23:59:59",
+   "latitude": 0.0,
+   "longitude": 0.0,
+   "completed_years": 45
+  },
+  {
+   "label": "B6",
+   "local": "1999-12-31T23:30:00",
+   "latitude": 59.91,
+   "longitude": 10.75,
+   "completed_years": 12
+  },
+  {
+   "label": "B7",
+   "local": "2000-02-29T04:20:00",
+   "latitude": 19.08,
+   "longitude": 72.88,
+   "completed_years": 24
+  }
+ ],
+ "baseline_rules": {
+  "timezone": "UTC",
+  "precision": "second",
+  "certainty": "reported",
+  "nakshatra_lords_and_offsets": "exact",
+  "fraction_tolerance": "1e-8",
+  "instant_tolerance_days": "4e-6"
+ },
+ "boundary_constructions": [
+  {
+   "label": "X1",
+   "search_from": "1964-06-10T00:00:00",
+   "latitude": 12.97,
+   "longitude": 77.59,
+   "completed_years": 20,
+   "births": [
+    "hour_straddle",
+    "minute_straddle",
+    "second_before_2s",
+    "second_after_2s"
+   ]
+  },
+  {
+   "label": "X2",
+   "search_from": "2011-09-01T00:00:00",
+   "latitude": -23.55,
+   "longitude": -46.63,
+   "completed_years": 9,
+   "births": [
+    "hour_straddle",
+    "second_straddle",
+    "second_before_2s",
+    "second_after_2s"
+   ]
+  },
+  {
+   "label": "X3",
+   "search_from": "1931-02-14T00:00:00",
+   "latitude": 55.75,
+   "longitude": 37.62,
+   "completed_years": 60,
+   "births": [
+    "minute_straddle",
+    "second_before_2s",
+    "second_after_2s"
+   ]
+  }
+ ],
+ "boundary_rules": {
+  "crossing": "the first Moon crossing of a nakshatra boundary after search_from (UTC), found by the validator",
+  "hour_straddle": "local time = the whole hour nearest the crossing, precision hour",
+  "minute_straddle": "local time = the whole minute nearest the crossing, precision minute",
+  "second_straddle": "local time = the whole second nearest the crossing, precision second",
+  "second_before_2s": "local time = the whole second at or below the crossing, less 2 s, precision second",
+  "second_after_2s": "local time = the whole second at or above the crossing, plus 2 s, precision second",
+  "timezone": "UTC",
+  "certainty": "reported"
+ }
+}

@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | INDEX ONLY - navigation aid, not evidence. See "What this file is" below. |
-| Version | 10.32.0 |
+| Version | 10.33.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-13 (`ADR-0158`: P5 `MUDDA_DASHA_V1` authorized; D12 to D15 ratified; W1 verified before the freeze; P4 closure reconciled.) |
+| Last updated | 2026-12-13 (`ADR-0158` s5: P5 `MUDDA_DASHA_V1` design frozen before code.) |
 | Review cadence | Regenerate at the start of a session if stale; not load-bearing if it isn't. |
 
 # AI handoff: current state index
@@ -120,6 +120,20 @@ times are UTC; Git's author times are +05:30.
   - unestimated scope: as listed in S4.
 
 ## Task handoff log (Claude -> ChatGPT, most recent first)
+
+### 2026-12-13 - `ADR-0158` s5: P5 `MUDDA_DASHA_V1` design frozen before code
+
+- **Rules** (s5.1, s5.2): W1's order, days and multipliers; Misra's first lord; ten periods (remaining fragment, eight full, elapsed
+  fragment) and ninety subperiods, always. C1: each fragment subdivided on its own length (the owner's preference, unwitnessed in
+  W1). C2: a zero-length span is kept with `start = end` and owns nothing. Every offset is exact and affine in `f`.
+- **Solver** (s5.3, s5.4): Y1 instants from the certified crossing kernel over the year's outer window, the first or last
+  occurrence by `D`; P1's returns at `D = 0` and 360. TF from the kernel's Moon crossings; no angular fallback.
+- **Uncertainty** (s5.5): one or two seed cells over the natal interval; `f`'s enclosure at the box's corners; each boundary
+  `[B(T_lo) - TAU, B(T_hi) + TAU]`. Membership `[start, end)` on the degree scale, enclosure-aware in time (s5.6).
+- **Gates:** M1 to M7 as `DP-045` names them, plus M8 isolation, M9 component and stability, M10 controls NC1 to NC20, M11
+  non-invasiveness and MU1 to MU32. P1's R8 gains a narrow per-file allowance for the crossing kernel and the classifier, with two
+  controls (s5.7).
+- **Records:** state 8.33.0, this handoff 10.33.0. The holdout seed is this commit's SHA. No code yet.
 
 ### 2026-12-13 - `ADR-0158` s1 to s4: P5 `MUDDA_DASHA_V1` authorized; D12 to D15 ratified; W1 verified; P4 closure reconciled
 

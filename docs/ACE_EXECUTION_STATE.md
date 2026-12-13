@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | **ACCEPTED (`ADR-0062`) - canonical, machine-checkable current-state record.** Regenerate/refresh on every meaningful implementation task, same discipline as `reports/AI_HANDOFF_CURRENT.md`. |
-| Version | 8.32.0 |
+| Version | 8.33.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-13 (**`ADR-0158`: P5 `MUDDA_DASHA_V1` authorized; D12 Y1, D13 TF, D14 G, D15 2 ratified; W1 verified before the freeze; P4 closure reconciled (merge `4b9c689`, CI `49124434024`, CEO PASS `7675150755`).**) |
+| Last updated | 2026-12-13 (**`ADR-0158` s5: P5 `MUDDA_DASHA_V1` design frozen before code; the holdout seed is this commit's SHA.**) |
 | Review cadence | Refresh at the start of a session if stale; not load-bearing if it isn't. |
 
 # ACE execution state
@@ -43,16 +43,16 @@ independently is in these fields plus the pointers they name.
 | Field | Value |
 |---|---|
 | `CURRENT_PHASE` | **VARSHAPHAL entered** (`ADR-0150` s1). CONVERGENCE V1 exited (`ADR-0147`); INTERPRETATION exited (`ADR-0138`). P1 `VARSHA_RECORD_V1`, P2 `TAJIKA_DIGNITY_V1`, P3 `TAJIKA_ASPECT_V1` and P4 `VARSHESH_V1` in force on `main` (P4 from `4b9c689`). P5 `MUDDA_DASHA_V1` authorized (`ADR-0158`). No phase change. |
-| `CURRENT_MILESTONE` | P5 `MUDDA_DASHA_V1` (`ADR-0158`): authorized; D12 Y1, D13 TF, D14 G, D15 2 ratified; W1 7.9 and 7.1 verified (the Sun 10/18 finding, the 81-cell table); the design freeze is next. 4 of 6 Varshaphal packages certified. **Schedule (current forecast, judgment-based, not deadlines):** overall completion 35 to 45 percent (2026-12-12, not effort-weighted; row S11); P5 2 to 3 working days (the owner, row S13), P6 2 to 3, integrated exit 1 (not authorized). Backend: 24 to 50 person-weeks (rows S8, S10). Whole-project ETA: TBD. |
+| `CURRENT_MILESTONE` | P5 `MUDDA_DASHA_V1` (`ADR-0158`): design frozen before code (s5: rules, solver, seed cells, enclosures, membership, C1 fragment and C2 zero-duration conventions, M1 to M11, NC1 to NC20, MU1 to MU32; the holdout seed is the freeze commit's SHA). 4 of 6 Varshaphal packages certified. **Schedule (current forecast, judgment-based, not deadlines):** overall completion 35 to 45 percent (2026-12-12, not effort-weighted; row S11); P5 2 to 3 working days (the owner, row S13), P6 2 to 3, integrated exit 1 (not authorized). Backend: 24 to 50 person-weeks (rows S8, S10). Whole-project ETA: TBD. |
 | `CURRENT_AUTHORIZED_TASK` | P5 `MUDDA_DASHA_V1` only, under `DP-045` ss10 to 13 (`ADR-0158` s2): the design frozen before code, with the fragment subdivision, the crossing uncertainty and zero-duration handling explicit; the certified kernels reused, none changed; P1 to P4 lineage, independent validation, the protected holdout and the M1 to M7 gates preserved; P4 closure and schedule reconciled; one consolidated checkpoint. Not authorized: a merge, P6, backend implementation, real data, prediction. |
 | `TASK_OWNER` | CLAUDE (implementation and self-audit); the CEO (the consolidated checkpoint); the owner (ratification). |
 | `STATUS` | Two certified analytical systems (Parashari; KP, `ADR-0139`). Certified support, not declared: `PARASHARI_HOUSE_LORD_V1`, `SOLAR_RETURN_V1`, `SUPPORT_PATHS_V1`, `TAJIKA_ASPECT_V1`, `TAJIKA_DIGNITY_V1`, `VARSHA_RECORD_V1`, `VARSHESH_V1` (owner-ratified, `ADR-0156` s12; in force on `main` from `4b9c689`). Domain calculation certification is not product release or predictive validity. |
-| `LAST_COMPLETED_ACTION` | `ADR-0158` s1 to s4: P5 authorized and D12 to D15 ratified (comment `7675206726`); W1 7.9 and 7.1 verified before the freeze (the Sun's 10 is a slip of the English on printed 845; the Sanskrit, every table and the year's sum give 18; the 81-cell table agrees); the P4 closure reconciled; schedule rows S12 and S13. |
+| `LAST_COMPLETED_ACTION` | `ADR-0158` s5: P5's design frozen before code, with `reports/mudda_dasha_v1/freeze.json` (W1's 81 cells, the year-8 and `DP-045` examples, C1 and C2 cases, the baseline and boundary births) and its derivation script; P1's R8 amendment declared, narrow, with its controls. |
 | `LAST_COMMIT` (main) | `4b9c689c5d6cd470baaaf671044d6547280b3a06` (PR #85 merge, `ADR-0156`; parents `db7aa38` and `60e4daf`; tree `89534ae`, equal to the final head's; post-merge CI `49124434024`, 4/4; closure checkpoint comment `7674955942`; CEO closure verification PASS comment `7675150755`). |
 | `LAST_COMMIT` (branches) | `mudda-dasha-v1` (`ADR-0158`, from `4b9c689`): live Git gives its tip. `varshesh-v1` merged at `60e4daf` and kept. |
 | `LAST_CI_RUN` | On `main`: `49124434024` at `4b9c689`, 4/4 (post-merge of PR #85). On `mudda-dasha-v1`: reported in the consolidated checkpoint. |
 | `LAST_CEO_DECISION` | PR #85 comment `7675150755`: P4 closure verified, PASS. The owner ratified D12 to D15 and authorized P5 (comment `7675206726`). |
-| `NEXT_AUTHORIZED_ACTION` | P5's design freeze (`ADR-0158` s5), then the module, its tests and the independent validator before the holdout is drawn, then certification and one consolidated checkpoint. |
+| `NEXT_AUTHORIZED_ACTION` | The module, its tests, the independent validator and the hermetic baseline, committed before the holdout is drawn; then the certifier, the mutation audit and one consolidated checkpoint. |
 | `WAITING_FOR` | Nothing: Claude's P5 work. |
 | `BLOCKER` | None. |
 | `CEO_APPROVAL_REQUIRED` | P5's consolidated checkpoint, when it is returned. |
@@ -103,6 +103,7 @@ exactly as `reports/AI_HANDOFF_CURRENT.md` already requires of itself.
 | 8.30.0 | 2026-12-12 | **`ADR-0156` s10 and s11: the CEO's H1 to H3 corrected on P4; `ADR-0157`: B6 and B7 integrated (records only); schedule row S10.** Current-status fields reconciled. |
 | 8.31.0 | 2026-12-13 | **`ADR-0156` s12: P4 CEO PASS and owner ratification; `ADR-0157` s7: the B2 to B7 archives preserved; schedule row S11 (35 to 45 percent, judgment-based).** Current-status fields reconciled. |
 | 8.32.0 | 2026-12-13 | **`ADR-0158` s1 to s4: P5 `MUDDA_DASHA_V1` authorized; D12 to D15 ratified; W1 verified; P4 closure reconciled; schedule rows S12 and S13.** Current-status fields reconciled. |
+| 8.33.0 | 2026-12-13 | **`ADR-0158` s5: P5 `MUDDA_DASHA_V1` design frozen before code.** Current-status fields reconciled. |
 | 8.24.0 | 2026-12-11 | **`ADR-0155` s7: the CEO's HOLD disposed (A0(c), B1, E3); evidence regenerated; the delta checkpoint (draft PR #84).** Current-status fields reconciled. |
 | 8.23.0 | 2026-12-10 | **`ADR-0155` s6: P3 implemented, validated, certified by the builder's run and self-audited; the consolidated CEO checkpoint (draft PR #84).** Current-status fields reconciled. |
 | 8.22.0 | 2026-12-10 | **`ADR-0155` s5: P3 design frozen before code.** Current-status fields reconciled. |
