@@ -20409,6 +20409,137 @@ the outstanding gap.
 - backend planning closed;
 - no backend implementation, real data, provisioning or deployment.
 
+## ADR-0158 - VARSHAPHAL P5 (MUDDA_DASHA_V1) authorized; D12 Y1, D13 TF, D14 G and D15 2 ratified (owner decision)
+
+- **Date:** 2026-12-13
+- **Status:** **ACCEPTED** (owner decision) for s1 and s2. Every later section is Claude's record for the CEO's checkpoint, not a
+  ratification.
+
+### 1. Owner instruction
+
+PR #85 comment `7675206726`, 2026-12-13T15:40:44Z. The owner replied "approved" to the CEO's consolidated P5 methodology and
+authorization proposal; the comment records that approval. ASCII transcription; the section sign is written "ss" and the dash "-":
+
+> Owner ratification - P5 MUDDA_DASHA_V1
+>
+> Owner replied approved to the CEO's consolidated P5 methodology and authorization proposal. Baseline independently rechecked: main
+> `4b9c689c5d6cd470baaaf671044d6547280b3a06`, P4 closure comment `7675150755`.
+>
+> Owner ratifies P5 decisions D12=Y1 (true solar motion), D13=TF (time fraction), D14=G (Gauri multipliers), D15=2
+> (period/subperiod).
+>
+> Authorize MUDDA_DASHA_V1 only under DP-045 ss10-13. Before code freeze, reconcile W1's reported Sun 10/18 discrepancy against the
+> owner-held witness (record actual finding, not assumed discrepancy), verify the complete subperiod table, and explicitly freeze
+> fragment subdivision, crossing uncertainty and zero-duration handling. Prefer G multipliers applied to each fragment's actual
+> length, disclosed as an ACE convention where unwitnessed.
+>
+> Reuse certified kernels; preserve P1-P4 lineage, independent validation, protected holdout and M1-M7 gates. No angular fallback
+> for unresolved TF. Freeze solver, decision surfaces and measurable acceptance criteria before code; distinguish exact rational
+> weights from numerical crossing enclosures. No changes to certified calculation kernels authorized.
+>
+> Reconcile P4 closure comment 7675150755 and schedule records. P5 estimate: 2-3 working days, judgment-based. Return one
+> consolidated CEO checkpoint. No merge, P6, backend implementation, real data or prediction. DP-045 remains PROPOSED except
+> ratified decisions; P5 certification still requires CEO review and owner ratification.
+>
+> Claude to implement and self-audit within this scope. Master Control has made no implementation changes and has not independently
+> inspected the local working tree.
+
+The CEO's consolidated proposal itself was given to the owner outside the repository; only the owner's comment above is evidenced in
+Git or on the PR. Nothing here relies on the proposal's text beyond what the comment states.
+
+### 2. The decisions, as ratified
+
+| # | Decision | As ratified | `DP-045` |
+|---|---|---|---|
+| D12 | Mudda year scale | **Y1**, true solar motion: one "day" is one degree of the true Sun's motion from `SR(n)`; a period ends when the Sun has moved its cumulative days, so the year closes at `SR(n + 1)` | s10.3 |
+| D13 | Seed fraction | **TF**, the time fraction: the natal Moon's elapsed time in its nakshatra over the nakshatra's whole time, from the certified crossing kernel. No angular fallback when TF is unresolved | s10.3 |
+| D14 | Subperiods | **G**, the Gauri multipliers (Sun 4, Moon 8, Mars 5, Rahu 7, Jupiter 10, Saturn 6, Mercury 9, Ketu 5, Venus 6; over 60). Applied to each fragment's actual length, as an ACE convention where unwitnessed (the owner's preference; s5) | s10.3 |
+| D15 | Depth | **2**: period and subperiod | s10.3 |
+
+- **Authorized:** P5, `MUDDA_DASHA_V1`, only, under `DP-045` ss10 to 13. The instruction requires, in this order:
+  - before the code freeze: W1's Sun 10/18 reading reconciled against the owner-held witness, with the actual finding recorded; the
+    complete subperiod table verified; the fragment subdivision, the crossing uncertainty and zero-duration handling frozen (s3, s5);
+  - the solver, the decision surfaces and measurable acceptance criteria frozen before code, with exact rational weights kept apart
+    from numerical crossing enclosures (s5);
+  - the certified kernels reused and none changed; the P1 to P4 lineage, independent validation, the protected holdout and the M1 to
+    M7 gates preserved;
+  - the P4 closure (comment `7675150755`) and the schedule records reconciled (s4);
+  - one consolidated CEO checkpoint.
+- **Not authorized:** a merge; P6 or any other package; backend implementation; real data; prediction. `DP-045` stays `PROPOSED`;
+  only D12 to D15 are taken from it. P5's certification still needs the CEO's review and the owner's ratification.
+
+### 3. W1 7.9 and 7.1 verified before the freeze (2026-12-13)
+
+- **Witness:** W1, Balabhadra's *Hayanaratna*, critical edition and translation by M. Gansten (Brill, 2020, open access, CC BY 4.0),
+  the owner's library copy, read-only.
+  - SHA-256 `d2c4eff162a9db71273e872e2e9dc7868095727d50679ea78b89e7f9367f4215`, recomputed on 2026-12-13; equal to `DP-045` s2.1's.
+  - Printed page = PDF page - 15 (`DP-045` s2.1). Read at printed 841 to 859 (7.9) and 747 to 753 (7.1), from the text layer and
+    from page images rendered outside the repository at printed 844, 845 and 847. No page image or transcription of the witness
+    enters the repository beyond the numbers and short quotations below, cited with attribution under CC BY 4.0.
+
+**3.1 The Sun 10/18 reading: the actual finding.**
+
+| Place in W1 | What it gives for the Sun's period in the worked example (year 8, natal Rohini, 40 ghatis elapsed, 20 remaining) |
+|---|---|
+| Printed 844, Sanskrit, line 5 | "tato raveh 18" (then the Sun's 18). The critical apparatus on printed 844 has no entry for line 5: no witness collated there reads otherwise |
+| Printed 845, English translation | "then 10 [days] for the sun" |
+| Printed 842 (Sanskrit table), 843 (English table) and 847 (subperiod table) | The Sun's period is 18 days in each |
+| The example's own sum | 20 + 18 + 30 + 21 + 54 + 48 + 57 + 51 + 21 + 40 = 360, the year. With 10 in place of 18 it is 352 |
+
+- **Finding:** the discrepancy is real and confined to the English rendering on printed 845. The edited Sanskrit at that place, every
+  table and the year's own total give 18. ACE reads the Sun's period as 18 days. The English "10" is recorded as a slip of the
+  translation (an inference from the four agreeing places; the edition does not comment on it).
+- **Consequence:** none for the rule. "Sun 10" is kept as a negative control (s5.11, NC8): it must fail M1 (the year sums to 352)
+  and M3.
+
+**3.2 The complete subperiod table (printed 847), verified.**
+- All 81 cells (nine periods by nine subperiods, in days and ghatis) were read from the text layer and checked against the page
+  image. Every cell equals `L x m / 60` exactly, where `L` is the period's days and `m` the subperiod lord's multiplier; for
+  example Sun-Moon `18 x 8 / 60 = 2;24` and Venus-Jupiter `60 x 10 / 60 = 10;0`. Each column begins with the period's own lord and
+  follows the order Sun, Moon, Mars, Rahu, Jupiter, Saturn, Mercury, Ketu, Venus. Each column sums to its period. 81 of 81 agree; no
+  cell differs.
+- The table's cumulative row (18, 48, 69, 123, 171, 228, 279, 300, 360) and multiplier row (4, 8, 5, 7, 10, 6, 9, 5, 6) agree with
+  the lengths and with `DP-045` s10.2.
+- The Sanskrit table on printed 846 has manuscript variants in its apparatus (for example 1|19 for 1|12 in G); the edited values are
+  those of printed 847 and are used. Footnote 90 (printed 844 to 845) states that the multipliers are not proportional to the
+  periods, as `DP-045` s10.2 records.
+
+**3.3 The other rules P5 reads, rechecked.**
+
+| Rule | W1 | Finding |
+|---|---|---|
+| Lords, order, lengths; three nakshatras each from Krttika | 7.9, printed 841 (verse) and 843 (table) | As `DP-045` s10.2 |
+| Seed: the first period multiplied by the elapsed and remaining ghatis of the Moon's course through the asterism, divided by all the nadis of the asterism; remaining part first, elapsed part last | printed 843 (rule), 843 to 845 (example: Venus 60 x 40 / 60 = 40 elapsed, 60 x 20 / 60 = 20 remaining) | A time fraction (D13 = TF). The example uses a 60-ghati asterism; ACE uses the asterism's actual time |
+| Misra's rule for the year's first lord | printed 845 (verse), 844 (Sanskrit) | As `DP-045` s10.2. Example: Rohini gives the Moon in the first year, Mars in the second, Rahu in the third (printed 843), Venus in the eighth (printed 845) |
+| Subperiods: multipliers over 60; the first belongs to the period's own lord, the others follow | printed 845 and the table on 847 | As `DP-045` s10.2 (D14 = G) |
+| The split first period's subperiods | not stated in 7.9 (printed 841 to 859 read) | Unwitnessed. Frozen as an ACE convention (s5.3) |
+| Year scale: solar days added to the Sun at the revolution; a period begins when the Sun reaches that longitude | 7.1, printed 751 (deducted-degree periods), with footnote 4 on printed 747: 360 solar "days", "each equalling the passage of the sun through one degree of the ecliptic" | The Y1 framework (D12). 7.9 itself does not restate it; the G manuscript's addition to the table on printed 842 names the year's period days solar (apparatus to line 17) |
+
+- **No discrepancy** other than s3.1 was found between W1 and `DP-045` s10.
+- **Independence, disclosed:** one reader (Claude). The 81-cell check is arithmetic against the text layer, with the page image
+  read for agreement. The CEO can check each row at its locator.
+
+### 4. P4 closure reconciliation (CEO comment `7675150755`)
+
+- **CEO verification of the final records delta, PASS:** PR #85 comment `7673447401`, 2026-12-13T13:48:05Z, at the exact head
+  `60e4daf50d9ebf01995285c707cba6b5a4f662a5`; CI `49110443285` there, 4/4 (2026-12-13T12:37:37Z to 13:08:46Z).
+- **Merge:** PR #85 merged normally at `4b9c689c5d6cd470baaaf671044d6547280b3a06`, 2026-12-13T14:55:37Z (author time
+  2026-12-13T20:25:37+05:30); parents `db7aa38a3b302df2ce504c45e309efcea70cc9db` and
+  `60e4daf50d9ebf01995285c707cba6b5a4f662a5`, in that order; its tree `89534ae650a3546181ca03603732252fa470e3e5` equals the final
+  head's. Branch `varshesh-v1` kept at `60e4daf`.
+- **Post-merge CI:** `49124434024` at `4b9c689`, 4/4 (2026-12-13T14:55:40Z to 15:23:49Z).
+- **Closure checkpoint:** PR #85 comment `7674955942`, 2026-12-13T15:24:25Z.
+- **CEO closure verification PASS:** comment `7675150755`, 2026-12-13T15:37:03Z. It asks that the exact SHA, CI, merge time and the
+  verdict be recorded at the next authorized records update, with schedule actuals and the working-day variance unknown, and no
+  separate documentation PR. This section, the state and handoff records and the schedule log's S12 row are that record.
+- **Effect:** `VARSHESH_V1` is in force on `main` from `4b9c689`, as certified support, not production analytical admission or
+  predictive validity. `ADR-0156` is closed. Varshaphal has 4 of 6 packages certified. The B2 to B7 archives are on `main`; the B0,
+  B1 and review-message gap stays accepted (`ADR-0157` s7.5).
+- **Schedule:** P4's merge completes S11's actuals: first commit to merge 2 d 10 h 39 min of calendar time (2026-12-11T04:16:17Z to
+  2026-12-13T14:55:37Z); working days not evidenced, so the variance against S3's "1 to 2 working days" is unknown. P5's estimate
+  of 2 to 3 working days (judgment-based) is restated by the owner and is in force; P6 2 to 3 and the integrated exit 1 are not
+  re-estimated. Overall 35 to 45 percent and the whole-project ETA TBD are unchanged (S11).
+
 ---
 
 ## ADR template (copy, do not edit above the line)

@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | INDEX ONLY - navigation aid, not evidence. See "What this file is" below. |
-| Version | 10.31.0 |
+| Version | 10.32.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-13 (`ADR-0156` s12: P4 CEO PASS and owner ratification at `46190e8`; `ADR-0157` s7: the original B2 to B7 archives preserved in `docs/history/backend_planning/`; final records delta for the CEO's verification before the merge.) |
+| Last updated | 2026-12-13 (`ADR-0158`: P5 `MUDDA_DASHA_V1` authorized; D12 to D15 ratified; W1 verified before the freeze; P4 closure reconciled.) |
 | Review cadence | Regenerate at the start of a session if stale; not load-bearing if it isn't. |
 
 # AI handoff: current state index
@@ -87,6 +87,8 @@ times are UTC; Git's author times are +05:30.
 | S9 | 2026-12-12 | 2026-12-12 | P4 `VARSHESH_V1` consolidated checkpoint (actuals to date) | Estimate in force: S3's "P4 1 to 2 working days". Evidenced start: the first P4 commit `2792262`, 2026-12-11T04:16:17Z. Certification evidence committed at `c93e801`, 2026-12-12T10:05:10Z: 1 d 5 h 49 min of calendar time, across two calendar dates. Working days: not evidenced (no working-time record), so the variance against the estimate is not computed. The CEO's verdict, any remediation and the merge are not yet in the actuals | Git author times; `ADR-0156` s9 |
 | S10 | 2026-12-12 | 2026-12-12 | P4 HOLD corrections (H1 to H3) and backend records (B6, B7) | P4: estimate in force unchanged (S3's "1 to 2 working days"); the HOLD remediation adds calendar time to S9's actuals (s10 frozen at `56cc700`, corrections at `df9f1fa`), working days not evidenced, variance not computed. Backend: 24 to 50 person-weeks (S8), now integrated from the hash-pinned B6 and B7 packets (`ADR-0157`); B7 found no evidence to revise it. Whole-project ETA: TBD | Git author times; `ADR-0156` s11; `ADR-0157` |
 | S11 | 2026-12-12 | 2026-12-13 | Whole project; P4 `VARSHESH_V1` actuals and ratification | Overall completion **35 to 45 percent**: the 2026-12-12 judgment-based estimate, not effort-weighted, recorded on the owner's authorization (comment `7671444559`); it succeeds S2's historical 25 to 35 percent. Whole-project ETA: TBD (S4). Backend: 24 to 50 person-weeks (S8). P4 actuals, evidenced: first commit `2792262` 2026-12-11T04:16:17Z; the CEO's HOLD 2026-12-12T11:20:22Z; the approved technical head `46190e8` 2026-12-12T12:18:59Z (1 d 8 h 2 min from the start); CEO PASS 2026-12-12T12:47:31Z; owner ratification 2026-12-13T11:34:31Z; merge pending the CEO's verification of the final records delta. Estimate in force: S3's "P4 1 to 2 working days"; working days not evidenced, so the working-day variance is unknown | Git author times; PR #85 comments `7650638210`, `7651843074`, `7671444559`; `ADR-0156` s12 |
+| S12 | 2026-12-13 | 2026-12-13 | P4 `VARSHESH_V1` merge (completes S11) | CEO verification of the final records delta, PASS `7673447401` at 13:48:05Z (CI `49110443285` at `60e4daf`, 4/4). Merge `4b9c689` at 2026-12-13T14:55:37Z; post-merge CI `49124434024` 4/4 (14:55:40Z to 15:23:49Z); closure checkpoint `7674955942` at 15:24:25Z; CEO closure verification PASS `7675150755` at 15:37:03Z. Elapsed, calendar: first commit `2792262` to merge 2 d 10 h 39 min. Working days: not evidenced; the variance against S3's "P4 1 to 2 working days" is unknown. 4 of 6 Varshaphal packages certified | `ADR-0158` s4; Git, CI and PR #85 comment times. S11's text is not edited |
+| S13 | 2026-12-13 | 2026-12-13 | P5 `MUDDA_DASHA_V1` start | Estimate in force: **2 to 3 working days**, judgment-based, as the owner restates it (comment `7675206726`; S3's P5 item). P6 2 to 3 and the integrated exit 1 are not re-estimated. Overall 35 to 45 percent and the whole-project ETA TBD unchanged (S11). Start, evidenced: the owner's authorization at 2026-12-13T15:40:44Z; the first P5 commit's author time follows. Actuals are recorded at P5's checkpoint and closure | `ADR-0158` s1 and s4; PR #85 comment time |
 
 **P3 closure record (S5).**
 - **Scope:** P3 `TAJIKA_ASPECT_V1` (`ADR-0155`): geometry and freeze, implementation, certification, one HOLD cycle.
@@ -118,6 +120,18 @@ times are UTC; Git's author times are +05:30.
   - unestimated scope: as listed in S4.
 
 ## Task handoff log (Claude -> ChatGPT, most recent first)
+
+### 2026-12-13 - `ADR-0158` s1 to s4: P5 `MUDDA_DASHA_V1` authorized; D12 to D15 ratified; W1 verified; P4 closure reconciled
+
+- **Owner decision** (PR #85 comment `7675206726`): D12 = Y1 (true solar motion), D13 = TF (time fraction), D14 = G (the Gauri
+  multipliers, on each fragment's actual length as an ACE convention), D15 = 2. P5 only, under `DP-045` ss10 to 13.
+- **W1 verified before the freeze** (`ADR-0158` s3; hash rechecked): the Sun's "10" in the year-8 example is the English rendering's
+  alone (printed 845); the Sanskrit (printed 844, no variant in the apparatus), every table and the year's sum (360) give 18. ACE
+  reads 18; "Sun 10" becomes a negative control. All 81 cells of the subperiod table (printed 847) equal `L x m / 60`. The split
+  period's subperiods are not stated in 7.9 (an ACE convention follows). Y1's framework is W1 7.1 (printed 751; 747 n. 4).
+- **P4 closure** (CEO PASS `7675150755`): merge `4b9c689`, CI `49124434024`, recorded in `ADR-0158` s4 and schedule rows S12 and
+  S13 (P5 2 to 3 working days, judgment-based).
+- **Records:** state 8.32.0, this handoff 10.32.0. Branch `mudda-dasha-v1` from `4b9c689`. No code yet; the design freeze is next.
 
 ### 2026-12-13 - `ADR-0156` s12 and `ADR-0157` s7: P4 ratified; B2 to B7 archives preserved; final records delta
 
