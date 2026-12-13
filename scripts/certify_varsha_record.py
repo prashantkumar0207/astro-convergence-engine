@@ -139,6 +139,9 @@ OUTPUTS = ("muntha", "varsha_lagna", "day_night", "sign.Sun", "sign.Moon", "sign
 ALLOWED_IMPORTS = ("engine.astronomy", "engine.models", "engine.core", "engine.services.time_service",
                    "engine.transits.solar_return", "engine.evidence.entity", "engine.evidence.store",
                    "engine.evidence.identifiers", "engine.varshaphal")
+#: ADR-0158 s5.7, the narrow per-file amendment: mudda_dasha.py alone may also import the certified crossing kernel and
+#: VIMSHOTTARI_V1's classifier and table. Nothing else in the rule changes (controls NC19 and NC20, P5's certifier).
+FILE_ALLOWED_IMPORTS = {"mudda_dasha.py": ("engine.transits.crossing", "engine.dasha.vimshottari", "engine.dasha.tables")}
 #: ADR-0150 s3.1, the public API, exactly.
 PUBLIC_CLASSES = {"VarshaphalStore", "VarshaphalProfile", "ParentBinding", "AnnualBase", "OutputState", "Cell",
                   "AnnualLineage", "VarshaRecordError"}
@@ -1389,7 +1392,8 @@ def gate_r8_non_invasiveness():
             imports.add(name)
             if name.split(".")[0] in sys.stdlib_module_names or name == "__future__":
                 continue
-            if not any(name == allowed or name.startswith(allowed + ".") for allowed in ALLOWED_IMPORTS):
+            allowed_here = ALLOWED_IMPORTS + FILE_ALLOWED_IMPORTS.get(path.name, ())
+            if not any(name == allowed or name.startswith(allowed + ".") for allowed in allowed_here):
                 fail(f"R8: {path.name} imports {name}, outside ADR-0150 s3.1's rule")
     for path in sorted((ROOT / "engine").rglob("*.py")):
         if "varshaphal" in path.parts or "tests" in path.parts:
