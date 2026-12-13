@@ -1,7 +1,7 @@
 {
  "schema": "transit_v1_certification",
  "adr": "ADR-0008",
- "date": "2026-12-10",
+ "date": "2026-12-12",
  "scope": "longitude-crossing primitive; sign/nakshatra ingresses (with declared_division, H-02 fix Option 1, ADR-0065, and the direction-aware entered_division, ADR-0152 D3); returns (inherited from find_crossings through a committed neutrality test, ADR-0152 D6 / DP-040 1-B); natal conjunctions (gate G, DP-040 2-A); natal-relative view (gate H, DP-040 3-A)",
  "decisions": {
   "TR-A": "event-time guarantee 1e-6 day; bisection bracket 1e-9 day",
@@ -392,7 +392,7 @@
    "residual_limitation": "coordinated edits to every repository-held trust record cannot be cryptographically prevented by an in-repository trust anchor; only upstream provenance would anchor this, and it is out of M1 scope"
   },
   "anti_fitting": {
-   "modules_scanned": 256,
+   "modules_scanned": 259,
    "findings": [],
    "justified_exceptions": [
     "Frozen holdout declarations and oracle imports are permitted only outside engine/; all scanned sources remain subject to suspicious-identifier detection."

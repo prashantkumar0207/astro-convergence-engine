@@ -1,7 +1,7 @@
 {
  "schema": "solar_return_v1_certification",
  "adr": "ADR-0148",
- "date": "2026-12-10",
+ "date": "2026-12-12",
  "scope": "SOLAR_RETURN_V1 (engine/transits/solar_return.py): for a verified natal parent (a PARASHARI_LAHIRI snapshot, the place it was computed from and their identity; ADR-0148 s10.2, s11), the instant 1 to 120 completed sidereal years later at which the Sun's apparent geocentric sidereal longitude equals its natal value, 1900 to 2100, with the return interval of the stated birth-time half-width.",
  "holdout_seed": "95cb54bed86f7fc84e37bf55d369314a9d197d3e",
  "gates": {
@@ -276,7 +276,7 @@
    "residual_limitation": "coordinated edits to every repository-held trust record cannot be cryptographically prevented by an in-repository trust anchor; only upstream provenance would anchor this, and it is out of M1 scope"
   },
   "anti_fitting": {
-   "modules_scanned": 256,
+   "modules_scanned": 259,
    "findings": [],
    "justified_exceptions": [
     "Frozen holdout declarations and oracle imports are permitted only outside engine/; all scanned sources remain subject to suspicious-identifier detection."

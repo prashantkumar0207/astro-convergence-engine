@@ -1,7 +1,7 @@
 {
  "schema": "tajika_aspect_v1_certification",
  "adr": "ADR-0155",
- "date": "2026-12-10",
+ "date": "2026-12-12",
  "scope": "TAJIKA_ASPECT_V1 (engine/varshaphal/tajika_aspect.py; ADR-0155 s5): the Tajika aspect places counted inclusively with Samarasimha's values and kinds; the numeric aspect value by D7 (N3 with Samarasimha's sextile ratios), exactly, by the remainder of (aspected - aspecting) with the place reported beside it, at a point and over an interval; O1 (the aspecting planet's orb); itthasala, isarapha and NO_RESULT for a pair with O2 (the swifter planet's orb) and the twenty-point strengths; and an unpersisted component record of a verified VARSHA_RECORD_V1 annual base, each of its 147 outputs proved STABLE across the birth-time interval, or UNSTABLE (places) or UNKNOWN, with value enclosures.",
  "holdout_seed": "030e8e7e7d7c480d82689e413f8705bf354601a5",
  "gates": {
@@ -164,7 +164,9 @@
     "place",
     "value_interval"
    ],
-   "no_engine_module_reaches_it": true,
+   "engine_modules_reaching_it": [
+    "engine/varshaphal/varshesh.py"
+   ],
    "nc1": {
     "A1": 720,
     "A2": 2,
@@ -342,7 +344,7 @@
    "residual_limitation": "coordinated edits to every repository-held trust record cannot be cryptographically prevented by an in-repository trust anchor; only upstream provenance would anchor this, and it is out of M1 scope"
   },
   "anti_fitting": {
-   "modules_scanned": 256,
+   "modules_scanned": 259,
    "findings": [],
    "justified_exceptions": [
     "Frozen holdout declarations and oracle imports are permitted only outside engine/; all scanned sources remain subject to suspicious-identifier detection."

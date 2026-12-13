@@ -117,9 +117,12 @@ PINS = {
     "engine/varshaphal/store.py": "17ffed5ed66fa1ff1c9b0da9a5ba3c16c44079c0",
     # P2 (TAJIKA_DIGNITY_V1)
     "engine/varshaphal/tajika_dignity.py": "2840b7d9ff97899acf2fa3b7b1b19dd0a33dcc12",
-    "engine/tests/test_tajika_dignity.py": "070a2560c3d4ddded8bbcc81c1796e4c06068988",
+    # Re-pinned under ADR-0156 s7 (Amendment A1: the declared consumer VARSHESH_V1); 070a256 at fbdf6c4.
+    "engine/tests/test_tajika_dignity.py": "48b0c2b92d1cd7ab914ad023526b06c06990df4e",
     "validate_tajika_dignity_holdout.py": "ccb41f494e1585520146b25ea07f71c22c520268",
-    "scripts/certify_tajika_dignity.py": "a17048c664ba4dda127498eab2f31c45d6e6c5b5",
+    # Re-pinned under ADR-0156 s7 (Amendment A1: the declared consumer VARSHESH_V1); a17048c at fbdf6c4. Re-pinned again under
+    # s10's H2 (enforce_reach: the gate's reach rule as one enforced function); 070f5bb at 56cc700.
+    "scripts/certify_tajika_dignity.py": "8aba19f3b648cd3fee961b257ee13dcb819b0fdc",
     "reports/tajika_dignity_v1/a1_cases.json": "9a272ff635eb0375beef92d95aa2a5549f956e1c",
     "reports/tajika_dignity_v1/a1_derive_cases.py": "86dc12b029dad131bcdfd8b2a8f245d7e452b56e",
     "reports/tajika_dignity_v1/derive_freeze.py": "0beff95bd18cbc13f86d93b5ae6038ae523ffc06",
@@ -611,6 +614,36 @@ def imported_names(text):
     return names
 
 
+#: ADR-0156 s7 (Amendment A1): the one engine module that may name TAJIKA_ASPECT_V1, VARSHESH_V1, which DP-045 s12.1 makes
+#: depend on it. Every other engine module that names it still fails A5.
+DECLARED_CONSUMERS = frozenset({"engine/varshaphal/varshesh.py"})
+
+
+def reaching_modules(root):
+    """The engine modules under `root`, outside the tests and the module itself, that name TAJIKA_ASPECT_V1, sorted."""
+
+    found = []
+    for path in sorted((root / "engine").rglob("*.py")):
+        if "tests" in path.parts or path.relative_to(root) == MODULE.relative_to(ROOT):
+            continue
+        text = path.read_text(encoding="utf-8-sig")
+        if "tajika_aspect" in text or any("tajika_aspect" in name for name in imported_names(text)):
+            found.append(path.relative_to(root).as_posix())
+    return found
+
+
+def enforce_reach(root):
+    """A5's reach rule, enforced (ADR-0156 s7, with s10's H2): the engine modules under `root` that name TAJIKA_ASPECT_V1 must be
+    exactly the declared consumer, or the certification fails (exit 3). gate_a5 calls it on the live tree; VARSHESH_V1's
+    negative control calls this same function on a tree with a planted importer. Returns the reaching modules."""
+
+    reaching = reaching_modules(root)
+    if reaching != sorted(DECLARED_CONSUMERS):
+        undeclared = sorted(set(reaching) - DECLARED_CONSUMERS)
+        fail(f"A5: {undeclared or reaching} reaches TAJIKA_ASPECT_V1; only ADR-0156 s7's declared consumer may")
+    return reaching
+
+
 def check_a5(ctx):
     """A5: s5.6's import rule, by AST, over the module under test."""
 
@@ -1037,12 +1070,7 @@ def gate_a4(ctx):
 
 def gate_a5(ctx):
     require("A5", check_a5(ctx))
-    for path in sorted((ROOT / "engine").rglob("*.py")):
-        if "tests" in path.parts or path == MODULE:
-            continue
-        text = path.read_text(encoding="utf-8-sig")
-        if "tajika_aspect" in text or any("tajika_aspect" in name for name in imported_names(text)):
-            fail(f"A5: {path.relative_to(ROOT).as_posix()} reaches TAJIKA_ASPECT_V1; nothing may")
+    reaching = enforce_reach(ROOT)
     public = {name for name, value in vars(ta).items() if not name.startswith("_") and
               (inspect.isclass(value) or inspect.isfunction(value)) and value.__module__ == ta.__name__}
     if public != PUBLIC_CLASSES | set(PUBLIC_FUNCTIONS):
@@ -1058,7 +1086,7 @@ def gate_a5(ctx):
     if not (control["A2"] and control["A5"]):
         fail("A5: NC1 (Parashari drishti in place of the places) is not rejected by A2 and A5")
     imports = sorted(n for n in imported_names(SOURCE) if n.split(".")[0] not in sys.stdlib_module_names and n != "__future__")
-    return {"imports": imports, "public_api": sorted(public), "no_engine_module_reaches_it": True,
+    return {"imports": imports, "public_api": sorted(public), "engine_modules_reaching_it": reaching,
             "nc1": {k: len(v) for k, v in control.items()}}
 
 

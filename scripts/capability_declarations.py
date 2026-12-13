@@ -140,6 +140,7 @@ _SOLAR_RETURN = "engine.transits.solar_return"
 _VARSHA = "engine.varshaphal.record"
 _TAJIKA = "engine.varshaphal.tajika_dignity"
 _TAJIKA_ASPECT = "engine.varshaphal.tajika_aspect"
+_VARSHESH = "engine.varshaphal.varshesh"
 _EVENTS = "engine.transits.events"
 _NAVAMSA = "engine.astrology.navamsa_chart"
 _DASHAMSA = "engine.astrology.dashamsa_chart"
@@ -422,6 +423,28 @@ ARTIFACT_DECLARATIONS = {
             "A7_negative_controls": "runs the other gates' checks against substituted copies of the module, so no "
                                     "production callable is the thing under test",
             "A8_non_invasiveness_and_mutation": "checks pinned blobs and the committed mutation audit; it calls no "
+                                                "production callable",
+        },
+    },
+    # ADR-0156 s5: certified support pending the CEO's checkpoint and the owner's ratification; not a production input.
+    "VARSHESH_V1_certification.json": {
+        "capabilities": [_cap(
+            "varshaphal.varshesh",
+            _fn(f"{_VARSHESH}.candidates", "V2_candidate_multiplicity"),
+            _fn(f"{_VARSHESH}.choose", "V1_chain", "V3_no_aspect_and_all_weak"),
+            _fn(f"{_VARSHESH}.possible_values", "V1_chain", "V3_no_aspect_and_all_weak"),
+            _fn(f"{_VARSHESH}.issue_component", "V6_component_lineage_and_stability"),
+            _fn(f"{_VARSHESH}.component_payload", "V6_component_lineage_and_stability"),
+            *(_data(f"{_VARSHESH}.{name}", "V1_chain") for name in ("ROLES", "STEPS", "NO_UNIQUE_RESULT")),
+            _data(f"{_VARSHESH}.WEAK_LIMIT", "V3_no_aspect_and_all_weak"),
+            *(_data(f"{_VARSHESH}.{name}", "V4_no_death") for name in ("VALUES", "OUTPUTS", "CHOICES")),
+        )],
+        "empty_exercises": {
+            "V5_isolation": "reads the module's imports by syntax tree and its public API and dataclasses by inspection; "
+                            "no production callable's output is under test",
+            "V7_negative_controls": "runs the other gates' checks against substituted copies of the module, so no "
+                                    "production callable is the thing under test",
+            "V8_non_invasiveness_and_mutation": "checks pinned blobs and the committed mutation audit; it calls no "
                                                 "production callable",
         },
     },

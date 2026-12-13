@@ -68,6 +68,8 @@ python validate_tajika_dignity_holdout.py          # independent Tajika dignity 
 python scripts/certify_tajika_dignity.py           # regenerate TAJIKA_DIGNITY_V1 certification
 python validate_tajika_aspect_holdout.py           # independent Tajika aspect, itthasala and isarapha holdout
 python scripts/certify_tajika_aspect.py            # regenerate TAJIKA_ASPECT_V1 certification
+python validate_varshesh_holdout.py                # independent Tajika year-lord (varshesh) holdout
+python scripts/certify_varshesh.py                 # regenerate VARSHESH_V1 certification
 python scripts/certify_evidence_foundations.py     # regenerate EVIDENCE_FOUNDATIONS_V1 structural certification
 ```
 
