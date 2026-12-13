@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | CURRENT - regenerate on every certified change. Reconciled against live repository evidence 2026-09-05 per `ADR-0093`. Section 6's machine-readable capability block is now mechanically enforced against live sources by `scripts/check_capability_state.py` (`ADR-0094`); **the prose in sections 1-5 is not machine-checked and remains a manual discipline.** |
-| Version | 3.9.1 |
+| Version | 3.10.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-13 (`ADR-0156` s12: `VARSHESH_V1` CEO PASS (PR #85 comment `7651843074`) and owner-ratified at `46190e8` (comment `7671444559`); in force on `main` with the merge of PR #85, which awaits the CEO's verification of the final records delta.) |
+| Last updated | 2026-12-13 (`ADR-0158` s5: `MUDDA_DASHA_V1` joins `certified_support_not_declared`, pending the CEO's checkpoint, the owner's ratification and the merge.) |
 | Review cadence | TBD (see docs/OPEN_QUESTIONS.md Q1) |
 
 # Consolidated engine status
@@ -52,6 +52,8 @@ FOUNDATION capabilities are certified: rise and set with declared conventions (`
 **The Tajika aspects are certified support, not a production analytical input (`TAJIKA_ASPECT_V1`, `ADR-0155` s5 and s6, `engine/varshaphal/tajika_aspect.py`; CEO PASS and owner-ratified, s8; in force on `main` with the merge of PR #84).** For two planets it gives the aspect place counted inclusively with Samarasimha's value and kind, and the numeric aspect value exactly by D7 (N3 with Samarasimha's sextile ratios) from the remainder of their longitude difference, with the place reported beside it; O1 by the aspecting planet's orb; and itthasala (perfected, ongoing, passing, future, cross-sign), isarapha or no result for a pair, by the swifter planet's orb (O2), with the twenty-point strengths. On a verified `VARSHA_RECORD_V1` base it states whether each of 147 outputs is proved stable across the birth-time interval, or unknown, with value enclosures. It chooses no year lord and no greater aspect (the chain is P4) and interprets nothing.
 
 **The Tajika year lord (varshesh) is certified support, not a production analytical input (`VARSHESH_V1`, `ADR-0156` s5 to s11, `engine/varshaphal/varshesh.py`; CEO PASS and owner-ratified, s12; in force on `main` with the merge of PR #85).** On a verified `VARSHA_RECORD_V1` base it names the five year-lord candidates of W2 ST 1.62 (the natal-lagna, Varsha-Lagna, Muntha, triplicity and day-or-night lords) and chooses among them by the chain D8 = L1: every candidate at most 5 gives the Muntha lord (W, first); otherwise the strongest candidate aspecting the Varsha Lagna by place, a strength tie broken by the greater N3 aspect value and then by the Muntha lord; with no aspecting candidate, the strongest, a tie going to the Muntha lord only if it is among the tied strongest and otherwise to no unique result (P4-T). Strengths are `TAJIKA_DIGNITY_V1`'s (F4, low source-selection confidence) and aspects `TAJIKA_ASPECT_V1`'s. Each of its six outputs is proved stable across the birth-time interval or unknown with a sound possible set, every step tried is recorded, and the component names the P2 and P3 components it reads. It interprets nothing and predicts nothing.
+
+**The Gauri mudda periods of the year are certified support, not a production analytical input (`MUDDA_DASHA_V1`, `ADR-0158` s5 and s6, `engine/varshaphal/mudda_dasha.py`; pending the CEO's checkpoint, the owner's ratification and the merge).** On a verified `VARSHA_RECORD_V1` base it gives W1 7.9's ten periods and ninety subperiods: the year's first lord by Misra's rule from the natal Moon's nakshatra and the completed years; the first lord's remaining and elapsed fragments split by the time fraction of the natal Moon's course through its nakshatra (D13 TF, from the certified crossing kernel and VIMSHOTTARI_V1's classifier; never the arc fraction); subperiods by the Gauri multipliers over 60 (D14 G), each fragment on its own length (C1) and a zero-length span kept in place (C2), both ACE conventions; and a day as one degree of the true Sun's motion from SR(n) (D12 Y1), so the year closes at SR(n + 1). Weights are exact rationals; only instants are numerical, each with a sound enclosure across the birth-time interval in one or two seed cells. It interprets nothing and predicts nothing.
 
 Sign conventions are explicit and enforced (`engine/astrology/sign.py` and `sign_conventions.py`). See the open-items section for what this did and deliberately did not change.
 
@@ -131,7 +133,7 @@ gates its capability and cites an ACCEPTED decision entry.
     "TRIKALAM_V1",
     "VIMSHOTTARI_V1"
   ],
-  "certified_support_not_declared": ["PARASHARI_HOUSE_LORD_V1", "SOLAR_RETURN_V1", "SUPPORT_PATHS_V1", "TAJIKA_ASPECT_V1", "TAJIKA_DIGNITY_V1", "VARSHA_RECORD_V1", "VARSHESH_V1"],
+  "certified_support_not_declared": ["MUDDA_DASHA_V1", "PARASHARI_HOUSE_LORD_V1", "SOLAR_RETURN_V1", "SUPPORT_PATHS_V1", "TAJIKA_ASPECT_V1", "TAJIKA_DIGNITY_V1", "VARSHA_RECORD_V1", "VARSHESH_V1"],
   "certified_evidence_structure_not_calculation": ["EVIDENCE_FOUNDATIONS_V1"],
   "non_claims": [
     "planet_strength",
@@ -146,8 +148,8 @@ gates its capability and cites an ACCEPTED decision entry.
     "numerology"
   ],
   "counts": {
-    "certifier_sources": 30,
-    "validator_sources": 28
+    "certifier_sources": 31,
+    "validator_sources": 29
   }
 }
 ```
@@ -157,6 +159,7 @@ gates its capability and cites an ACCEPTED decision entry.
 
 | Version | Date | Change |
 |---|---|---|
+| 3.10.0 | 2026-12-13 | Section 6: `MUDDA_DASHA_V1` joins `certified_support_not_declared` (`ADR-0158` s5): the Gauri mudda periods with D12 Y1, D13 TF, D14 G and D15 2 and the conventions C1 and C2, not a production analytical input. Counts 30/28 -> 31/29. Section 2 gains one paragraph. **Effective only on the CEO's checkpoint, the owner's ratification and the merge.** |
 | 3.9.0 | 2026-12-11 | Section 6: `VARSHESH_V1` joins `certified_support_not_declared` (`ADR-0156` s5): the Tajika year-lord candidates and the chain D8 = L1 with W and P4-T, not a production analytical input. Counts 29/27 -> 30/28. Section 2 gains one paragraph. **Effective only on the CEO's checkpoint, the owner's ratification and the merge.** |
 | 3.9.1 | 2026-12-13 | `VARSHESH_V1`: CEO PASS and owner ratification recorded (`ADR-0156` s12); in force on `main` with the merge of PR #85. No list or count changes. |
 | 3.8.1 | 2026-12-11 | `TAJIKA_ASPECT_V1`: CEO PASS and owner ratification recorded (`ADR-0155` s8); in force on `main` with the merge of PR #84. No list or count changes. |

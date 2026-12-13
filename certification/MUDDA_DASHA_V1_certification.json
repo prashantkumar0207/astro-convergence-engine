@@ -1,0 +1,402 @@
+{
+ "schema": "mudda_dasha_v1_certification",
+ "adr": "ADR-0158",
+ "date": "2026-12-14",
+ "scope": "MUDDA_DASHA_V1 (engine/varshaphal/mudda_dasha.py; ADR-0158 s5): W1 7.9's Gauri mudda periods with D12 Y1 (a day is one degree of the true Sun from SR(n)), D13 TF (the natal Moon's time fraction in its nakshatra, from the crossing kernel), D14 G (the multipliers over 60) and D15 2 (period and subperiod), and the ACE conventions C1 and C2; exact rational weights, numerical crossing instants within the kernel's tolerance; an unpersisted component record of a verified VARSHA_RECORD_V1 annual base, with one or two seed cells and sound enclosures of the fraction and every boundary across the birth-time interval.",
+ "holdout_seed": "eb84c5e797d4f04cf3858e6b7820d80e2630b90d",
+ "gates": {
+  "M1_exact_sums": {
+   "hierarchies": 27528,
+   "fractions": [
+    "0",
+    "1/4",
+    "1/2",
+    "2/3",
+    "3/4",
+    "1",
+    "1/4503599627370496",
+    "4503599627370495/4503599627370496"
+   ],
+   "equality": "Fraction",
+   "exercises": [
+    "varshaphal.mudda_dasha"
+   ]
+  },
+  "M2_misra": {
+   "pairs": 3240,
+   "stepping": "the validator's walk from Krttika, one lord a year",
+   "w1_examples": 4,
+   "exercises": [
+    "varshaphal.mudda_dasha"
+   ]
+  },
+  "M3_w1_known_answers": {
+   "cells": 81,
+   "transcriptions": [
+    "freeze.json (column-wise)",
+    "the validator (row-wise)"
+   ],
+   "known_years": [
+    "K2",
+    "K3",
+    "K5",
+    "K6",
+    "K7"
+   ],
+   "exercises": [
+    "varshaphal.mudda_dasha"
+   ]
+  },
+  "M4_year_closes_at_next_return": {
+   "components": 35,
+   "year_end": "P1's next return and its interval, by identity",
+   "kernel": "the last crossing of S0 in the window within next_return_interval and 2 TAU",
+   "exercises": [
+    "varshaphal.mudda_dasha"
+   ]
+  },
+  "M5_seed_near_boundaries": {
+   "constructed": [
+    "X1:hour_straddle",
+    "X1:minute_straddle",
+    "X1:second_before_2s",
+    "X1:second_after_2s",
+    "X2:hour_straddle",
+    "X2:second_straddle",
+    "X2:second_before_2s",
+    "X2:second_after_2s",
+    "X3:minute_straddle",
+    "X3:second_before_2s",
+    "X3:second_after_2s"
+   ],
+   "near_zero_bound": "ADR-0158 s6 E1: under L0 / 24000 degree, and exactly L0 |t_b - c| / (t_out - t_in)",
+   "forced_empty": "UNKNOWN, lords given, no fraction",
+   "exercises": [
+    "varshaphal.mudda_dasha"
+   ]
+  },
+  "M6_hermetic_baseline": {
+   "births": 7,
+   "baseline_sha256": "d285cf698cb36798fca64683d3242d2bf3f2ba0b96166895c4208a202ee8d6d9",
+   "fraction_tolerance": 1e-08,
+   "instant_tolerance_days": 4e-06,
+   "exercises": [
+    "varshaphal.mudda_dasha"
+   ]
+  },
+  "M7_membership": {
+   "locate": "K5 to K7 and every holdout recorded hierarchy",
+   "membership": 24,
+   "exercises": [
+    "varshaphal.mudda_dasha"
+   ]
+  },
+  "M8_isolation": {
+   "imports": [
+    "engine.astronomy.profile",
+    "engine.dasha.tables",
+    "engine.dasha.vimshottari",
+    "engine.transits.crossing",
+    "engine.transits.solar_return",
+    "engine.varshaphal",
+    "engine.varshaphal.record"
+   ],
+   "public_api": [
+    "Boundary",
+    "Hierarchy",
+    "Membership",
+    "MuddaComponent",
+    "MuddaDashaError",
+    "MuddaState",
+    "SeedCell",
+    "Span",
+    "boundary_offsets",
+    "component_payload",
+    "hierarchy",
+    "issue_component",
+    "locate",
+    "membership",
+    "nakshatra_lord",
+    "year_lord"
+   ],
+   "no_engine_module_reaches_it": true,
+   "p1_r8": "enforce_imports(ROOT) accepts the live tree under s5.7's per-file allowance",
+   "exercises": [],
+   "exercises_note": "reads the module's imports by syntax tree and its public API and dataclasses by inspection, and P1's R8 import rule; no production callable's output is under test"
+  },
+  "M9_component_lineage_and_stability": {
+   "births": 24,
+   "holdout": "seed eb84c5e797d4f04cf3858e6b7820d80e2630b90d, label mudda",
+   "clear_margin": 24,
+   "scanned_instants": 19838,
+   "year_lord_stable": 23,
+   "boundaries": 2275,
+   "enclosed": 2275,
+   "seed_states": [
+    "STABLE",
+    "STABLE",
+    "STABLE",
+    "STABLE",
+    "STABLE",
+    "STABLE",
+    "STABLE",
+    "STABLE",
+    "STABLE",
+    "STABLE",
+    "STABLE",
+    "STABLE",
+    "STABLE",
+    "STABLE",
+    "STABLE",
+    "STABLE",
+    "STABLE",
+    "STABLE",
+    "STABLE",
+    "STABLE",
+    "STABLE",
+    "STABLE",
+    "STABLE",
+    "UNSTABLE"
+   ],
+   "floors": {
+    "year_lord_stable": 20,
+    "enclosed": "97/100"
+   },
+   "scan": "each natal interval's ends, seven interior points and each side of any crossing at 1e-5 day",
+   "refused": [
+    "a hand-built base: an identity with no stored record",
+    "a relabelled coherent base",
+    "a tampered stored base",
+    "a superseded base",
+    "a malformed identity",
+    "a wrong store",
+    "an AnnualBase object in place of an identity"
+   ],
+   "exercises": [
+    "varshaphal.mudda_dasha"
+   ]
+  },
+  "M10_negative_controls": {
+   "controls": 20,
+   "rejected_by": {
+    "NC1 Vimshottari-proportional subperiods (D14 P)": {
+     "M3": 129
+    },
+    "NC2 Y3: 360 civil days from SR(n)": {
+     "M4": 35
+    },
+    "NC3 Y2: civil days scaled by (SR(n+1) - SR(n)) / 360": {
+     "M6": 7,
+     "M9c": 24
+    },
+    "NC4 Y4: the constant year 365;15,31,30 days": {
+     "M4": 35
+    },
+    "NC5 AF, the arc fraction, in place of TF": {
+     "M6": 7,
+     "M9c": 48
+    },
+    "NC6 Misra's anchor off by one": {
+     "M2": 3244,
+     "M6": 7
+    },
+    "NC7 Mahadeva's school (lords from Ardra)": {
+     "M2": 3271,
+     "M6": 7
+    },
+    "NC8 the Sun's period 10 (W1's English, printed 845)": {
+     "M1": 109041,
+     "M3": 29
+    },
+    "NC9 the elapsed fragment first, the remaining last": {
+     "M3": 20
+    },
+    "NC10 the fragments as the cut of one whole period": {
+     "M3": 6
+    },
+    "NC11 the natal Sun's uncertainty dropped (S0 at the recorded birth only)": {
+     "M9b": 106
+    },
+    "NC12 one seed cell only": {
+     "M5": 5
+    },
+    "NC14 an import of engine.varshaphal.tajika_aspect planted": {
+     "M8": 1
+    },
+    "NC15 subperiods always from the Sun": {
+     "M3": 45
+    },
+    "NC16 the other occurrence of a target (first and last exchanged)": {
+     "M4": 70
+    },
+    "NC17 the year's last span closed at SR(n + 1)": {
+     "M7": 24
+    },
+    "NC18 a zero-length fragment dropped (nine periods)": {
+     "M1": 12852,
+     "M7": 1
+    },
+    "NC13 a hand-built base": {
+     "M9e": 1
+    },
+    "NC19 engine.transits.crossing planted in another VARSHAPHAL module": {
+     "planted_rejected": true,
+     "without_fail_returns": true,
+     "planted_exit": 3,
+     "message": "VARSHA_RECORD_V1 CERTIFICATION FAIL: R8: planted_importer.py imports engine.transits.crossing, outside ADR-0150 s3.1's rule"
+    },
+    "NC20 engine.parashari planted in mudda_dasha.py": {
+     "planted_rejected": true,
+     "without_fail_returns": true,
+     "planted_exit": 3,
+     "message": "VARSHA_RECORD_V1 CERTIFICATION FAIL: R8: mudda_dasha.py imports engine.parashari, outside ADR-0150 s3.1's rule"
+    }
+   },
+   "exercises": [],
+   "exercises_note": "runs the other gates' checks against substituted copies of the module and P1's R8 on planted trees, so no production callable is the thing under test"
+  },
+  "M11_non_invasiveness_and_mutation": {
+   "pinned_files": 126,
+   "pins_commit": "4b9c689c5d6cd470baaaf671044d6547280b3a06",
+   "excepted": [
+    "scripts/certify_varsha_record.py (s5.7)"
+   ],
+   "p1_r8": "gate_r8_non_invasiveness assigns enforce_imports(ROOT); the check rejects its absence",
+   "mutants": 32,
+   "killed": 32,
+   "equivalent": [],
+   "pytest": "136 passed in 40.68s",
+   "regression": "every certifier, validator and pytest: the CI run and the local regression record (ADR-0158)",
+   "exercises": [],
+   "exercises_note": "checks pinned blobs, P1's R8 call site and the committed mutation audit; it calls no production callable"
+  }
+ },
+ "explicit_non_claims": [
+  "certified support pending the CEO's checkpoint and the owner's ratification; no P5 certification PASS is claimed by the builder",
+  "not a reading: periods are computed, not interpreted; no prediction, timing claim or confidence",
+  "only the Gauri mudda of W1 7.9; no third level, no other period scheme",
+  "C1 and C2 are ACE conventions where W1 is silent; ADR-0158 s6's E1 replaces M5(b)'s frozen bound, pending the CEO",
+  "the enclosures are sound, not tight; W1 was read by one reader",
+  "ADR-0158 s5.7 amends P1's R8 with a per-file allowance for this module only",
+  "UNKNOWN is not UNSTABLE; the component record is not persisted",
+  "P6 is not authorized; synthetic births only; no real record"
+ ],
+ "environment": {
+  "python": "3.12.10"
+ },
+ "preconditions": {
+  "data_assets": {
+   "assets_verified": 3,
+   "sha256": {
+    "seas_18.se1": "a2cd8fc33807c78ca9a700c91c2e042258b12fc4796519e00781440b5ad8b2e2",
+    "semo_18.se1": "1ca07bd67c24374d77226180c20a4f9996cba013697894810518e7eb582ca4f7",
+    "sepl_18.se1": "ca1393ceab3a44fbc895887cf789c68819ae6a1cbc9b22225872dbe4ccd99a66"
+   }
+  },
+  "trust_records": {
+   "reference_binary": "swetest",
+   "reference_binary_sha256_verified": "f53943bb6ede1575974270e0a01aff9affdabe58315c1cf69ed4d4738346dac5",
+   "reference_binary_bytes": 712872,
+   "manifest_sha256_verified": "74de363ec1d335ecce26e891634ca9358a4ac198c56c226f22c3d6b4c3401ad1",
+   "manifest_blob_id_verified": "0885f0446ba4306c7afa78eef06a0be2e7b6c5a7",
+   "manifest_anchor_commit": "a62a2c8f9e021575deeac7dee61f53aaae1bc265",
+   "cross_record_assets_agreed": 3,
+   "residual_limitation": "coordinated edits to every repository-held trust record cannot be cryptographically prevented by an in-repository trust anchor; only upstream provenance would anchor this, and it is out of M1 scope"
+  },
+  "anti_fitting": {
+   "modules_scanned": 262,
+   "findings": [],
+   "justified_exceptions": [
+    "Frozen holdout declarations and oracle imports are permitted only outside engine/; all scanned sources remain subject to suspicious-identifier detection."
+   ]
+  }
+ },
+ "result": "PASS",
+ "capability_schema": "ace-capability-enumeration-v1",
+ "capabilities": [
+  {
+   "id": "varshaphal.mudda_dasha",
+   "members": [
+    {
+     "callable": "engine.varshaphal.mudda_dasha.nakshatra_lord",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "M2_misra"
+     ]
+    },
+    {
+     "callable": "engine.varshaphal.mudda_dasha.year_lord",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "M2_misra"
+     ]
+    },
+    {
+     "callable": "engine.varshaphal.mudda_dasha.boundary_offsets",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "M1_exact_sums"
+     ]
+    },
+    {
+     "callable": "engine.varshaphal.mudda_dasha.hierarchy",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "M1_exact_sums",
+      "M3_w1_known_answers"
+     ]
+    },
+    {
+     "callable": "engine.varshaphal.mudda_dasha.locate",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "M7_membership"
+     ]
+    },
+    {
+     "callable": "engine.varshaphal.mudda_dasha.issue_component",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "M4_year_closes_at_next_return",
+      "M5_seed_near_boundaries",
+      "M6_hermetic_baseline",
+      "M9_component_lineage_and_stability"
+     ]
+    },
+    {
+     "callable": "engine.varshaphal.mudda_dasha.membership",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "M7_membership"
+     ]
+    },
+    {
+     "callable": "engine.varshaphal.mudda_dasha.component_payload",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "M9_component_lineage_and_stability"
+     ]
+    },
+    {
+     "callable": "engine.varshaphal.mudda_dasha.CHOICES",
+     "kind": "data",
+     "disposition": "GATED",
+     "exercised_by": [
+      "M9_component_lineage_and_stability"
+     ]
+    }
+   ]
+  }
+ ],
+ "scope_not_gated": [],
+ "_artifact_name": "MUDDA_DASHA_V1_certification.json",
+ "_slug": "mudda_dasha"
+}

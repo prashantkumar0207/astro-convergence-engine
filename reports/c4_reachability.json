@@ -4,6 +4,9 @@
   "engine.knowledge.registry": [
    "getattr"
   ],
+  "engine.varshaphal.mudda_dasha": [
+   "getattr"
+  ],
   "engine.varshaphal.tajika_aspect": [
    "getattr"
   ],
@@ -1418,10 +1421,11 @@
    "status": "IN_USE_COVERED"
   },
   "engine.dasha.vimshottari.vimshottari_from_snapshot": {
-   "caller_count": 2,
+   "caller_count": 3,
    "callers": [
     "engine.dasha.vimshottari.vimshottari_kp",
-    "engine.dasha.vimshottari.vimshottari_parashari"
+    "engine.dasha.vimshottari.vimshottari_parashari",
+    "engine.varshaphal.mudda_dasha._classify"
    ],
    "covered": true,
    "file": "engine/dasha/vimshottari.py",
@@ -4859,12 +4863,13 @@
    "status": "IN_USE_COVERED"
   },
   "engine.transits.crossing.find_crossings": {
-   "caller_count": 4,
+   "caller_count": 6,
    "callers": [
     "engine.transits.events._multi_target",
     "engine.transits.events.natal_conjunctions",
     "engine.transits.events.returns",
-    "engine.transits.solar_return._solve"
+    "engine.transits.solar_return._solve",
+    "engine.varshaphal.mudda_dasha._one_crossing"
    ],
    "covered": true,
    "file": "engine/transits/crossing.py",
@@ -4899,8 +4904,9 @@
    "status": "IN_USE_COVERED"
   },
   "engine.transits.solar_return.natal_parent": {
-   "caller_count": 3,
+   "caller_count": 4,
    "callers": [
+    "engine.varshaphal.mudda_dasha._classify",
     "engine.varshaphal.record._derive_binding",
     "engine.varshaphal.record._stability",
     "engine.varshaphal.record.issue"
@@ -4933,6 +4939,60 @@
    "file": "engine/transits/view.py",
    "status": "NOT_IN_USE"
   },
+  "engine.varshaphal.mudda_dasha.boundary_offsets": {
+   "covered": true,
+   "file": "engine/varshaphal/mudda_dasha.py",
+   "status": "NOT_IN_USE"
+  },
+  "engine.varshaphal.mudda_dasha.component_payload": {
+   "caller_count": 1,
+   "callers": [
+    "engine.varshaphal.mudda_dasha.issue_component"
+   ],
+   "covered": true,
+   "file": "engine/varshaphal/mudda_dasha.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.varshaphal.mudda_dasha.hierarchy": {
+   "covered": true,
+   "file": "engine/varshaphal/mudda_dasha.py",
+   "status": "NOT_IN_USE"
+  },
+  "engine.varshaphal.mudda_dasha.issue_component": {
+   "covered": true,
+   "file": "engine/varshaphal/mudda_dasha.py",
+   "status": "NOT_IN_USE"
+  },
+  "engine.varshaphal.mudda_dasha.locate": {
+   "covered": true,
+   "file": "engine/varshaphal/mudda_dasha.py",
+   "status": "NOT_IN_USE"
+  },
+  "engine.varshaphal.mudda_dasha.membership": {
+   "covered": true,
+   "file": "engine/varshaphal/mudda_dasha.py",
+   "status": "NOT_IN_USE"
+  },
+  "engine.varshaphal.mudda_dasha.nakshatra_lord": {
+   "caller_count": 1,
+   "callers": [
+    "engine.varshaphal.mudda_dasha.issue_component"
+   ],
+   "covered": true,
+   "file": "engine/varshaphal/mudda_dasha.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.varshaphal.mudda_dasha.year_lord": {
+   "caller_count": 3,
+   "callers": [
+    "engine.varshaphal.mudda_dasha._offsets",
+    "engine.varshaphal.mudda_dasha.hierarchy",
+    "engine.varshaphal.mudda_dasha.issue_component"
+   ],
+   "covered": true,
+   "file": "engine/varshaphal/mudda_dasha.py",
+   "status": "IN_USE_COVERED"
+  },
   "engine.varshaphal.record.bind": {
    "covered": true,
    "file": "engine/varshaphal/record.py",
@@ -4954,8 +5014,9 @@
    "status": "NOT_IN_USE"
   },
   "engine.varshaphal.record.superseded": {
-   "caller_count": 3,
+   "caller_count": 4,
    "callers": [
+    "engine.varshaphal.mudda_dasha.issue_component",
     "engine.varshaphal.tajika_aspect.issue_component",
     "engine.varshaphal.tajika_dignity.issue_component",
     "engine.varshaphal.varshesh.issue_component"
@@ -5188,8 +5249,8 @@
  },
  "schema": "ace-c4-reachability-v1",
  "summary": {
-  "IN_USE_COVERED": 409,
-  "NOT_IN_USE": 151,
+  "IN_USE_COVERED": 412,
+  "NOT_IN_USE": 156,
   "UNKNOWN": 1
  },
  "universe_exclusions": {

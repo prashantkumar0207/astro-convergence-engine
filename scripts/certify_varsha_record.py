@@ -1373,6 +1373,22 @@ def imported(path):
     return found
 
 
+def enforce_imports(root):
+    """R8's import rule over root's engine/varshaphal (ADR-0150 s3.1, with ADR-0158 s5.7's per-file allowance): the modules
+    imported, or exit 3. One function, called by the gate on ROOT and by P5's controls NC19 and NC20 on planted trees."""
+
+    imports = set()
+    for path in sorted((root / "engine" / "varshaphal").glob("*.py")):
+        for name in imported(path):
+            imports.add(name)
+            if name.split(".")[0] in sys.stdlib_module_names or name == "__future__":
+                continue
+            allowed_here = ALLOWED_IMPORTS + FILE_ALLOWED_IMPORTS.get(path.name, ())
+            if not any(name == allowed or name.startswith(allowed + ".") for allowed in allowed_here):
+                fail(f"R8: {path.name} imports {name}, outside ADR-0150 s3.1's rule")
+    return imports
+
+
 def gate_r8_non_invasiveness():
     for path, (_prior, current) in ADR_0153_REPINS.items():
         if FROZEN_BLOBS[path] != current:
@@ -1386,15 +1402,7 @@ def gate_r8_non_invasiveness():
                    if path.is_file() and "__pycache__" not in path.parts}
         if present != {path for path in FROZEN_BLOBS if path.startswith(folder + "/")}:
             fail(f"R8: {folder} holds a file main 9ab7a52 does not: {sorted(present - set(FROZEN_BLOBS))}")
-    imports = set()
-    for path in sorted((ROOT / "engine" / "varshaphal").glob("*.py")):
-        for name in imported(path):
-            imports.add(name)
-            if name.split(".")[0] in sys.stdlib_module_names or name == "__future__":
-                continue
-            allowed_here = ALLOWED_IMPORTS + FILE_ALLOWED_IMPORTS.get(path.name, ())
-            if not any(name == allowed or name.startswith(allowed + ".") for allowed in allowed_here):
-                fail(f"R8: {path.name} imports {name}, outside ADR-0150 s3.1's rule")
+    imports = enforce_imports(ROOT)
     for path in sorted((ROOT / "engine").rglob("*.py")):
         if "varshaphal" in path.parts or "tests" in path.parts:
             continue

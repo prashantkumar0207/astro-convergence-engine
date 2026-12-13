@@ -1,0 +1,16 @@
+============================================================
+MUDDA_DASHA_V1 CERTIFICATION
+============================================================
+M1 exact sums      : 27528 hierarchies
+M2 Misra           : 3240 pairs
+M3 W1              : 81 cells; ['K2', 'K3', 'K5', 'K6', 'K7']
+M4 year end        : 35 components
+M5 seed            : 11 constructed births
+M6 baseline        : 7 births
+M7 membership      : 24 components
+M8 isolation       : imports ['engine.astronomy.profile', 'engine.dasha.tables', 'engine.dasha.vimshottari', 'engine.transits.crossing', 'engine.transits.solar_return', 'engine.varshaphal', 'engine.varshaphal.record']
+M9 component       : year_lord STABLE 23; 2275 of 2275 ENCLOSED; 19838 scanned instants; 7 refusals
+M10 controls       : 20 rejected
+M11 non-invasive   : 126 files pinned; 32 mutants, 32 killed
+archived           : certification/MUDDA_DASHA_V1_certification.json
+RESULT             : PASS (the builder's run; the verdict is the CEO's)

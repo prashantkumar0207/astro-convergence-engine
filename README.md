@@ -70,6 +70,8 @@ python validate_tajika_aspect_holdout.py           # independent Tajika aspect, 
 python scripts/certify_tajika_aspect.py            # regenerate TAJIKA_ASPECT_V1 certification
 python validate_varshesh_holdout.py                # independent Tajika year-lord (varshesh) holdout
 python scripts/certify_varshesh.py                 # regenerate VARSHESH_V1 certification
+python validate_mudda_dasha_holdout.py             # independent Gauri mudda period (Mudda dasha) holdout
+python scripts/certify_mudda_dasha.py              # regenerate MUDDA_DASHA_V1 certification
 python scripts/certify_evidence_foundations.py     # regenerate EVIDENCE_FOUNDATIONS_V1 structural certification
 ```
 
