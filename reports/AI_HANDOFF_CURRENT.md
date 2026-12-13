@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | INDEX ONLY - navigation aid, not evidence. See "What this file is" below. |
-| Version | 10.30.0 |
+| Version | 10.31.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-12 (`ADR-0156` s10 and s11: the CEO's H1 to H3 corrected on P4; `ADR-0157`: B6 and B7 integrated, records only. One consolidated checkpoint; not a PASS.) |
+| Last updated | 2026-12-13 (`ADR-0156` s12: P4 CEO PASS and owner ratification at `46190e8`; `ADR-0157` s7: the original B2 to B7 archives preserved in `docs/history/backend_planning/`; final records delta for the CEO's verification before the merge.) |
 | Review cadence | Regenerate at the start of a session if stale; not load-bearing if it isn't. |
 
 # AI handoff: current state index
@@ -86,6 +86,7 @@ times are UTC; Git's author times are +05:30.
 | S8 | 2026-12-11 | 2026-12-11 | Backend (B6) | Bounded backend estimate: 24 to 50 person-weeks. Whole-project ETA: TBD (S4 unchanged) | The owner's B6 ratification, PR #84 comment `7609547721`, as stated there; the pinned B6 artifacts were not available to Claude, so its basis is not reproduced (`ADR-0156` s6) |
 | S9 | 2026-12-12 | 2026-12-12 | P4 `VARSHESH_V1` consolidated checkpoint (actuals to date) | Estimate in force: S3's "P4 1 to 2 working days". Evidenced start: the first P4 commit `2792262`, 2026-12-11T04:16:17Z. Certification evidence committed at `c93e801`, 2026-12-12T10:05:10Z: 1 d 5 h 49 min of calendar time, across two calendar dates. Working days: not evidenced (no working-time record), so the variance against the estimate is not computed. The CEO's verdict, any remediation and the merge are not yet in the actuals | Git author times; `ADR-0156` s9 |
 | S10 | 2026-12-12 | 2026-12-12 | P4 HOLD corrections (H1 to H3) and backend records (B6, B7) | P4: estimate in force unchanged (S3's "1 to 2 working days"); the HOLD remediation adds calendar time to S9's actuals (s10 frozen at `56cc700`, corrections at `df9f1fa`), working days not evidenced, variance not computed. Backend: 24 to 50 person-weeks (S8), now integrated from the hash-pinned B6 and B7 packets (`ADR-0157`); B7 found no evidence to revise it. Whole-project ETA: TBD | Git author times; `ADR-0156` s11; `ADR-0157` |
+| S11 | 2026-12-12 | 2026-12-13 | Whole project; P4 `VARSHESH_V1` actuals and ratification | Overall completion **35 to 45 percent**: the 2026-12-12 judgment-based estimate, not effort-weighted, recorded on the owner's authorization (comment `7671444559`); it succeeds S2's historical 25 to 35 percent. Whole-project ETA: TBD (S4). Backend: 24 to 50 person-weeks (S8). P4 actuals, evidenced: first commit `2792262` 2026-12-11T04:16:17Z; the CEO's HOLD 2026-12-12T11:20:22Z; the approved technical head `46190e8` 2026-12-12T12:18:59Z (1 d 8 h 2 min from the start); CEO PASS 2026-12-12T12:47:31Z; owner ratification 2026-12-13T11:34:31Z; merge pending the CEO's verification of the final records delta. Estimate in force: S3's "P4 1 to 2 working days"; working days not evidenced, so the working-day variance is unknown | Git author times; PR #85 comments `7650638210`, `7651843074`, `7671444559`; `ADR-0156` s12 |
 
 **P3 closure record (S5).**
 - **Scope:** P3 `TAJIKA_ASPECT_V1` (`ADR-0155`): geometry and freeze, implementation, certification, one HOLD cycle.
@@ -117,6 +118,13 @@ times are UTC; Git's author times are +05:30.
   - unestimated scope: as listed in S4.
 
 ## Task handoff log (Claude -> ChatGPT, most recent first)
+
+### 2026-12-13 - `ADR-0156` s12 and `ADR-0157` s7: P4 ratified; B2 to B7 archives preserved; final records delta
+
+- **P4:** CEO PASS (PR #85 comment `7651843074`) and owner ratification at `46190e8` (comment `7671444559`). In force on `main` with the normal merge of PR #85, authorized only after the CEO verifies this records delta and exact-head CI passes.
+- **Preserved:** the six original backend archives (B2, B3, B4, B4 correction and B5, B6, B7), byte-exact, in `docs/history/backend_planning/`, with `INVENTORY.json` (56 members) and `README.md`; every hash equals the manifests' and the owner's pins; `engine/tests/test_backend_planning_archive.py` verifies them, with a negative control. Original statuses kept. Two private ChatGPT conversation URLs in the members are committed exactly, on the owner's choice.
+- **Gap:** B0, B1, the web alignment and the CEO's reviews were review messages, never archives; identified in the committed manifests, kept in the owner's ChatGPT project conversation, not reconstructed.
+- **Records:** state 8.31.0, this handoff 10.31.0, ENGINE_STATUS 3.9.1, schedule row S11 (35 to 45 percent, judgment-based). The technical head's calculation, test and certification lineage is unchanged. No merge yet, P5, P6, backend implementation or prediction.
 
 ### 2026-12-12 - `ADR-0156` s10 and s11: H1 to H3 corrected; `ADR-0157`: B6 and B7 integrated (records only)
 

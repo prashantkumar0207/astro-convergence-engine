@@ -20048,6 +20048,62 @@ surface lies between the two positions, which is what the four constructions sho
   - **No other artifact changed.** No additional non-volatile drift.
 - **CI:** the run at the PR's exact head is reported in the checkpoint comment. A record cannot cite the run of its own commit.
 
+### 12. CEO PASS and owner ratification of P4 at `46190e8`; final records-only closure (2026-12-13)
+
+#### 12.1 The CEO's verdict (PR #85 comment `7651843074`, 2026-12-12T12:47:31Z; ASCII summary)
+
+The CEO reviewed the exact head `46190e8ab20aeab87052cb1292ca7d104182d20f` against base `db7aa38`, with CI `48973392690` (4 of 4
+jobs). The disposition `56cc700` was verified to predate the code `df9f1fa`.
+
+The tree comparison found:
+- all 233 existing non-test engine blobs on main unchanged;
+- `freeze.json` unchanged;
+- only P4's three certification and report artifacts changed against `cbe6f8a`;
+- the re-pinned blobs `8aba19f` and `2803dec` confirmed.
+
+The verdict, item by item:
+- **P4: PASS.** H1, H2 and H3 are CLOSED.
+  - A1 (the exact one-consumer exception) and A2 as amended are accepted.
+  - The selection rules, the re-pins and the post-holdout gate corrections are accepted.
+- **Recorded:**
+  - V1 to V8 PASS; 109 `STABLE`, 0 `UNSTABLE`, 35 `UNKNOWN` of 144; 17 of 24 year lords; floors 90 and 12;
+  - 18 controls rejected; 33 of 33 mutants killed, with no killing gate lost.
+- **Nonblocking:** the Mars minimum and the conservative possible-set limitation. F4's low source-selection confidence is retained.
+- **Scope of the certification:** calculation support only. It is not predictive validity or production analytical admission.
+- **No further technical remediation** was requested.
+- **Backend records:** `ADR-0157`'s decision integration is accepted within its verified scope. Full preservation was **not**
+  complete: s3 left the packets outside Git. The CEO recommended preserving the original B0 to B7 planning packets in a non-runtime
+  historical location, after a rights and security inspection.
+
+#### 12.2 Owner ratification and conditional merge authorization (PR #85 comment `7671444559`, 2026-12-13T11:34:31Z; ASCII transcription)
+
+The owner replied "approved" to the consolidated authorization proposed after the CEO's PASS. The approved scope:
+
+> - Ratify P4 VARSHESH_V1 at exact CEO-approved technical head 46190e8ab20aeab87052cb1292ca7d104182d20f.
+> - Authorize final records-only closure, including durable preservation of original B0-B7 backend planning artifacts, manifests
+>   and hashes in Git, subject to rights/security checks. Use exact recoverable contents, preserve original document statuses,
+>   verify inventory and hashes, record paths in ADR-0157 and canonical handoff. If any source cannot be committed, disclose the
+>   exact gap and durable accessible location; do not reconstruct it. No new backend decisions or research.
+> - Record 35-45% overall completion (2026-12-12 judgment-based estimate, not effort-weighted) in existing schedule log; preserve
+>   24-50 person-weeks backend and whole-project ETA TBD. Record CEO PASS, owner approval and evidenced actuals; working-day
+>   variance unknown.
+> - Authorize normal merge of PR #85 only after independent CEO verification of final records delta and successful exact-head
+>   CI. Return the final records checkpoint first; do not merge before that verification. Preserve technical head's
+>   calculation/test/certification lineage and all gates.
+> - No P5/P6, backend implementation, real data, prediction, provisioning or deployment authorized.
+
+#### 12.3 Effect
+
+- **P4 is ratified** at `46190e8`.
+  - `VARSHESH_V1` is certified support, not a production analytical input.
+  - It comes into force on `main` with the normal merge of PR #85.
+  - That merge waits for the CEO's verification of this records delta and for exact-head CI.
+- **The technical lineage is closed at `46190e8`.** The closure commit after it is records only:
+  - no engine, validator, certifier, mutation-runner or certification-artifact byte changes;
+  - one new test file, for the preserved archives (`ADR-0157` s7);
+  - one `.gitattributes` line.
+- **Varshaphal:** 4 of 6 packages are ratified (P1 to P4). P5 and P6 are not authorized.
+
 ---
 
 ## ADR-0157 - Backend B6 architecture constraints and B7 planning closure integrated (owner decisions; records only)
@@ -20269,6 +20325,89 @@ Each keeps the exit evidence and decision owner named in B7's `00-decision-delta
   - the packet pins in s1, s2 and s3;
   - `ADR-0156` s10.5 (the ZIP hash verification);
   - the re-verified member `SHA256SUMS` (s3).
+
+### 7. The original packets preserved in Git (2026-12-13; records only)
+
+**Authority and supersession.** Done under the owner's authorization in PR #85 comment `7671444559` (`ADR-0156` s12.2), answering
+the CEO's archival finding (comment `7651843074`). s3 said the packets stay outside the repository. This section supersedes that
+statement; s3 is kept as written.
+
+**7.1 Where they are.** The folder `docs/history/backend_planning/` holds:
+- the six original archives, byte-exact, with no extraction, re-packing, redaction or reconstruction;
+- `INVENTORY.json`;
+- `README.md`.
+
+`.gitattributes` marks the archives `binary`, so no checkout changes their bytes.
+
+| Package | Archive | Reviewed baseline | SHA-256 | Members |
+|---|---|---|---|---|
+| B2 | `ACE-backend-contract-fbdf6c4.zip` | `fbdf6c4` | `fc6b5ae73043ee3202ca716b121af95718fdcfde83ab2d1e02c55ea8ff5b69a5` | 6 |
+| B3 | `ACE-B3-web-reference-fbdf6c4.zip` | `fbdf6c4` | `156a6030a427bb168a49fd17c2d2aee0f7719eb10cc776d6a5e69029e78f25a5` | 11 |
+| B4 | `ACE-B4-security-fbdf6c4.zip` | `fbdf6c4` | `7d50549397986f26f82877fc087c987374c448e6d2c9c08af6671b82018002d1` | 8 |
+| B4 correction and B5 | `ACE-B4-delta-B5-fbdf6c4.zip` | `fbdf6c4` | `73b7a9a64a4eb6eaacb37fc0b5aae7765c9c61253a0a5e1de751645e1fd397b5` | 16 |
+| B6 | `ACE-B6-owner-review-db7aa38.zip` | `db7aa38` | `ff620a46f70fac9c5c18b3d07d3834e0641cc01924df83383da797db621e2035` | 7 |
+| B7 | `ACE-B7-readiness-db7aa38.zip` | `db7aa38` | `666a5b194140124065085319ef5f7e6d2cd939ce224a15bf47f932fb32f4ed53` | 8 |
+
+`INVENTORY.json` gives each archive's size and digest and each of its 56 members' size and digest. It was derived from the
+committed bytes.
+
+What this preserves that the s3 to s5 summary abbreviated:
+- the detailed A0 to A9 requirements (B6 `03-acceptance.md`);
+- B5's original G01 to G16 thresholds (`B5-acceptance.md`);
+- B7's test specifications and dependency inventory.
+
+**7.2 Verification.**
+- **The local copies:** the archives were found in the owner's local ChatGPT project folder. Every archive hash equals:
+  - the owner's pins, for B6 and B7;
+  - the pins in the B6 manifest (`sources.json`, 4 archives);
+  - the pins in the B7 manifest (5 archives).
+- **The members:** every member digest equals those manifests' member pins, and each archive's own `SHA256SUMS` verifies. The B3
+  archive embeds the B2 archive byte for byte.
+- **The extracted copies:** the extracted folders beside the ZIPs are byte-identical to the members, and add nothing. That
+  includes a folder labelled `ACE-B6-owner-review-fbdf6c4`, which holds the same bytes as the B6 archive's members.
+- **The test:** `engine/tests/test_backend_planning_archive.py` (6 tests) re-derives every digest from the committed bytes. It
+  checks:
+  - each archive's `SHA256SUMS`;
+  - the nine manifest pins and the two owner pins;
+  - the embedded B2 archive.
+
+  It shows that one changed byte and one renamed member are each rejected, and that nothing under `engine/`, `scripts/` or `app/`
+  (outside the tests) reads the folder.
+
+**7.3 Rights and security inspection.** Every member was scanned before commit.
+- **Nothing sensitive found:** no credentials, keys, tokens, e-mail addresses or machine paths. "Secret" and "token" appear only
+  as design vocabulary.
+- **Data:** the fixtures are synthetic.
+- **Rights:** the members are project planning documents, synthetic fixtures, checker scripts and dependency metadata. No
+  third-party source text is reproduced. Licence names appear only as inventory, as in B7's `wheel-and-rights.md`.
+- **Disclosed:**
+  - the public repository's own URLs, which carry the owner's public GitHub account name;
+  - two private ChatGPT conversation URLs. They open only with the owner's login and are not credentials.
+- **The owner's choice:** asked in this session whether to commit the bytes exactly or withhold them, the owner chose to commit
+  them exactly (2026-12-13).
+
+**7.4 Statuses preserved.** Each package keeps the status written inside it: proposed, unexecuted, or for CEO review, as
+originally issued. These files decide nothing. The owner's decisions remain s1 and s2, and nothing in s7 is a new backend decision
+or research.
+
+**7.5 The exact gap.** Some sources were never archives:
+- B0 (the architecture command);
+- the B1 inventory review;
+- the web-first alignment;
+- the CEO's B2, B2/B3, B4 and B7 reviews.
+
+They are review messages in the owner's ChatGPT project conversation. The B6 manifest (`review_sources`) and the B7 manifest
+(`upstream_reviews`, `ceo_B7_packet`) identify each one by chat, turn and message. Both manifests are now in Git. B6's
+`index_scope` states that no standalone digest exists for them.
+
+They are not reconstructed. Their durable location is that conversation, under the owner's account. Git preservation of them is
+the outstanding gap.
+
+**7.6 Unchanged:**
+- the 24 to 50 person-week estimate;
+- whole-project ETA TBD;
+- backend planning closed;
+- no backend implementation, real data, provisioning or deployment.
 
 ---
 
