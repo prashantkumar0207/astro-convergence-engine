@@ -357,7 +357,8 @@ def test_a_birth_interval_straddling_a_nakshatra_crossing_has_two_cells(stores):
     assert (found.period_state, set(found.periods)) == ("AMBIGUOUS", {("Mars", "elapsed"), ("Mars", "full")})
 
 
-@pytest.mark.parametrize("label, kind", [("X1:second_before_2s", "remaining"), ("X1:second_after_2s", "elapsed")])
+@pytest.mark.parametrize("label, kind", [(f"{x}:second_{side}_2s", kind) for x in ("X1", "X2", "X3")
+                                         for side, kind in (("before", "remaining"), ("after", "elapsed"))])
 def test_a_birth_seconds_from_a_crossing_has_a_near_zero_fragment(stores, label, kind):
     """M5(b): one cell; the fragment on the crossing's side is exactly L0 times the found time fraction, and tiny."""
 
@@ -373,7 +374,15 @@ def test_a_birth_seconds_from_a_crossing_has_a_near_zero_fragment(stores, label,
     length = fragment.end - fragment.start
     seconds = abs(base.natal_julian_day - item["crossing"]) * 86400.0
     assert 2.0 <= seconds <= 3.0
-    assert 0 < length < Fraction(md.DAYS[md.ORDER.index(cell.first_lord)] * 4, 86400 * Fraction(4, 5))
+    l0 = md.DAYS[md.ORDER.index(cell.first_lord)]
+    # ADR-0158 s6, E1 (i): under L0 x 3 s over the least time in a nakshatra (NAK_SPAN over P1's Moon bound).
+    least = 86400 * md.NAK_SPAN / Fraction(md.record.RATE_BOUNDS["Moon"])
+    assert 0 < length < l0 * 3 / least == Fraction(l0, 24000)
+    # E1 (ii): exactly L0 |t_b - c| / (t_out - t_in) of the cell's own found instants; c within 2 TAU of the validator's.
+    crossing = cell.exit if kind == "remaining" else cell.entry
+    assert abs(crossing - item["crossing"]) <= 2 * md.TAU
+    t_b = Fraction(base.natal_julian_day)
+    assert length == l0 * abs(t_b - Fraction(crossing)) / (Fraction(cell.exit) - Fraction(cell.entry))
 
 
 def test_an_unresolved_moon_crossing_gives_unknown_boundaries_and_no_fraction(stores, monkeypatch):

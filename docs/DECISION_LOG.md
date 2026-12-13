@@ -20842,6 +20842,38 @@ certification artifact changes with its certifier (s5.7).
 
 Core design, implementation and certification, so Claude's. No Codex interface is available in this session, and no task is assigned.
 
+### 6. Erratum E1 to s5.9 M5(b): the near-zero fragment's bound (found before the certifier and the holdout, 2026-12-13)
+
+- **Found on the constructed births, not on the holdout.** The validator's constructed births of `freeze.json` (X1 to X3) were
+  issued through the module at `a396931`. The holdout has not been drawn.
+- **The frozen bound cannot be met by any implementation.** M5(b) asks that a second-precision birth 2 s before a crossing give a
+  `remaining` fragment, and 2 s after an `elapsed` fragment, under 0.001 degree. The fragment is exactly
+  `L0 |t_b - c| / (t_out - t_in)`. The construction puts `|t_b - c|` in `[2, 3)` s, and the Moon spends about 86 000 s in a
+  nakshatra, so the fragment is about `L0 / 34 000` degree. That exceeds 0.001 whenever `L0` exceeds about 34 (Rahu 54, Jupiter
+  48, Saturn 57, Mercury 51, Venus 60), whatever the code does.
+- **Measured** (module at `a396931`, every value from the engine; the validator's crossing agrees with the module's within
+  5e-10 day on each):
+
+  | Birth | First lord, `L0` | Fragment, degree | Frozen 0.001 | E1 bound `L0 / 24 000` |
+  |---|---|---|---|---|
+  | X1 2 s before | Rahu, 54 | 0.0018074 | exceeds | 0.00225, within |
+  | X1 2 s after | Jupiter, 48 | 0.0015566 | exceeds | 0.00200, within |
+  | X2 2 s before | Mars, 21 | 0.0006307 | within | 0.000875, within |
+  | X2 2 s after | Rahu, 54 | 0.0018078 | exceeds | 0.00225, within |
+  | X3 2 s before | Saturn, 57 | 0.0016271 | exceeds | 0.002375, within |
+  | X3 2 s after | Mercury, 51 | 0.0012523 | exceeds | 0.002125, within |
+
+- **The change: a derived bound in place of 0.001, and an exact check beside it.**
+  - (i) **Replaced:** the fragment is under `L0 x 3 s / (86 400 s x NAK_SPAN / RATE_BOUNDS["Moon"])` = `L0 / 24 000` degree
+    (at most 0.0025). 3 s is the construction's own upper limit on `|t_b - c|`. `NAK_SPAN / RATE_BOUNDS["Moon"]` (40/3 over 16
+    degrees a day, P1's bound) is the least time the Moon can spend in a nakshatra, 0.8333 day.
+  - (ii) **New, exact:** the fragment equals `L0 |t_b - c| / (t_out - t_in)` exactly, as a `Fraction` of the cell's own found
+    instants. The cell's crossing lies within `2 TAU` of the validator's root-found one.
+
+  Neither value was chosen against a case. The other parts of M5, and every other gate and threshold, are unchanged.
+- **Disclosure.** The frozen text of s5.9 is not edited; this section governs M5(b). The engine was not changed for E1. This is put
+  to the CEO at the checkpoint: E1 is Claude's correction, not a ratification.
+
 ---
 
 ## ADR template (copy, do not edit above the line)
