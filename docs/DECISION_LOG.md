@@ -20874,6 +20874,107 @@ Core design, implementation and certification, so Claude's. No Codex interface i
 - **Disclosure.** The frozen text of s5.9 is not edited; this section governs M5(b). The engine was not changed for E1. This is put
   to the CEO at the checkpoint: E1 is Claude's correction, not a ratification.
 
+### 7. Implementation record and self-audit (2026-12-14; Claude's record for the CEO's checkpoint, not a ratification)
+
+#### 7.1 Commits, in order (branch `mudda-dasha-v1`, from `main` `4b9c689`)
+
+| Commit | What |
+|---|---|
+| `1b77fe9` | s1 to s4: the owner's authorization, D12 to D15, W1 verified before the freeze, P4 closure reconciled |
+| `eb84c5e` | s5: the design frozen before code; its full SHA is the holdout seed |
+| `a396931` | The module, its tests, the independent validator and `baseline.json`, committed before the holdout was drawn; P1's R8 per-file allowance |
+| `a6f2aac` | s6: Erratum E1 to M5(b), found on the constructed births before the certifier and the holdout |
+| `fc8c633` | The certifier (M1 to M11, NC1 to NC20), the mutation audit (MU1 to MU32), the registrations, `ENGINE_STATUS` 3.10.0, C4 |
+| `0fd9bea` | s7 E2: `baseline.json` normalized from CRLF to LF, its pin updated, the mutation audit rerun |
+| `2251731` | s7 E3: M11 records pytest's counts without the run's duration; the mutation audit rerun |
+| `33a3142` | Linux evidence: every certifier regenerated natively at `2251731` |
+
+The engine has not changed since `a396931`. No certified calculation kernel changed: every file of P1 to P4, SOLAR_RETURN_V1, the
+crossing kernel, VIMSHOTTARI_V1 and CONVERGENCE is byte-identical to `4b9c689` (M11: 126 files pinned, through P2's, P3's and P4's
+own pin sets and 31 new pins). P1's certifier is the one excepted file (s5.7).
+
+#### 7.2 Results (the builder's run; the verdict is the CEO's)
+
+- **The holdout was drawn once** (validator at `a6f2aac`, `python validate_mudda_dasha_holdout.py`, 2026-12-13) and passed on its
+  first run. Nothing was changed after the draw.
+  - 24 synthetic births, 8 each at second, minute and hour precision;
+  - `year_lord` `STABLE` on 23 of 24 (the floor is 20);
+  - 2275 of 2275 boundaries `ENCLOSED` (the floor is 97 percent);
+  - 19 838 scanned boundary instants, every one inside its enclosure;
+  - all 24 recorded births at least 0.01 degree from a nakshatra boundary, each equal to the validator's (`f_b` within 1e-8, every
+    nominal instant within `4 TAU`).
+- **The hermetic baseline (M6):** the engine equals the validator on all seven births: nakshatra, lords and exact `(a, b)`
+  identical; `f_b` within 5e-10; nominal instants within 3e-8 day.
+- **The certifier:** M1 to M11 PASS on Windows at `fc8c633` and `0fd9bea`, and natively on Linux at `fc8c633`, `0fd9bea` and
+  `2251731`.
+  - M1: 27 528 exact hierarchies. M2: 3240 Misra pairs. M3: 81 cells, K2, K3, K5 to K7.
+  - M4: 35 components. M5: 11 constructed births. M7: 24 components.
+  - M10: 20 of 20 controls rejected. M11: 126 files pinned; 32 of 32 mutants killed, none claimed equivalent (rerun
+    against each changed certifier, at `0fd9bea` and `2251731`: 32 of 32 killed each time).
+- **Linux** (`acemut` WSL, Ubuntu 24.04, Python 3.11.17, native clone at `2251731`): all 31 certifiers exit 0 with PASS (13 base
+  and 18 oracle-tier, P1's `certify_varsha_record` and `certify_mudda_dasha` among them); tier-0 pytest 5 passed. Against the
+  committed artifacts, `check_artifact_drift` reported only run metadata and three understood changes: the anti-fitting scan's
+  count, 262 production modules (259 before P5) with 0 findings; P1's R8 import inventory, gaining the three imports s5.7 allows
+  `mudda_dasha.py`; and M11's pytest field, now counts only (E3). Every other value, count and verdict is identical. Committed at
+  `33a3142`. A second, independent run of `certify_mudda_dasha` on Linux after that commit reproduced the three MUDDA artifacts
+  byte for byte, and `check_artifact_drift` then reported PASS (97 evidence files identical outside the volatile fields).
+- **pytest:** the full suite at `fc8c633` on Windows, 3660 passed, none skipped (22 min). E2 and E3 change no engine or test file;
+  the module's 136 tests pass, without a skip, inside M11 at every certifier run. The governance gates exit 0, and the drift gate
+  passes on the committed evidence.
+
+#### 7.3 Deviations from the frozen text, each disclosed
+
+1. **E1 (s6).** M5(b)'s 0.001 degree could not be met; replaced by the derived bound `L0 / 24 000` and an exact identity, before the
+   certifier and the holdout.
+2. **M1 strengthened.** The frozen sums telescope to 360 whatever the lengths: with the Sun's 10 the last subperiod silently
+   absorbs the 8 days, and the dev run showed M1 passing NC8. M1 now also checks every span's lord, kind and length against the
+   validator's own construction (its stepping, its days and W1's table read row-wise) at every frozen `N`, `n` and `f`. Stricter,
+   not looser.
+3. **NC16 is required of M4 only.** s5.11 names M4 and M6. No baseline birth has a target that occurs twice in its window, so the
+   exchange cannot show in M6. M4 rejects it (70 failures in the dev run).
+4. **M9(b) restates s5.5.** Besides the validator's scan, each cell's fraction enclosure must equal s5.5's eight corners, and each
+   boundary's enclosure s5.5's formula, computed in the certifier from the cell's own births and found instants. This kills MU19,
+   MU22 and MU28, which the scan alone could not see.
+5. **M5(a) checks the cells exactly:** births `[u0, min(u1, c + TAU)]` and `[max(u0, c - TAU), u1]`, and every fraction enclosure
+   inside `[0, 1]`.
+6. **P1's certifier, beyond the declared allowance:** R8's import loop moved into `enforce_imports(root)`, called by the gate on
+   `ROOT`. The rule is unchanged. This lets NC19 and NC20 run the gate's own rejection path (P4's H2 lesson), and M11 checks by
+   syntax tree that the gate calls it, with a control.
+7. **Three conformance fixes to the module before `a396931`**, found by reading s5.5 to s5.8 against it: `boundary_offsets` refuses
+   year 0; membership is `UNKNOWN` only when a neighbouring enclosure is `UNKNOWN`; the one-cell case reads P1's
+   `RATE_BOUNDS["Moon"]`.
+8. **Containment and coverage tests.** The Stage C `getattr` inventory gains the module's payload site under the same structural
+   checks. The C4 withdrawal control now withdraws both certified routes to `DashaPeriod` (VIMSHOTTARI_V1's and this module's) and
+   shows either alone keeps it covered.
+9. **The capability declaration** claims only what a gate reads: `ORDER`, `DAYS` and `MULTIPLIERS` are checked through the
+   callables against the validator's tables, never read by a gate, so they are not declared (S10 rejected the first draft).
+10. **`.gitattributes`:** the pinned freeze files and the baseline are never line-ending converted. Blobs unchanged.
+11. **E2, the baseline's line endings.** `baseline.json` was written on Windows by a shell redirect, so its lines ended in CRLF;
+    `-text` kept those bytes and the certifier pinned their hash, against the repository's LF convention. Before the Linux
+    evidence, the validator at `fc8c633` was rerun on Linux (Python 3.11.17): its output is byte-identical to the committed file
+    with every CR removed (SHA-256 `0f0ced1844fc65b6b3a0aa04918173bc5fd0c370fe14b672b1318e9b6e404fca`). E2 commits those LF
+    bytes and that pin; no value, birth or tolerance changed, and the hash check still rejects the old CRLF bytes. The mutation
+    audit records the certifier's hash, so it was rerun. Separately, `fc8c633`'s three MUDDA artifacts came from the Windows run
+    and were CRLF; the Linux evidence replaces them with LF, as for every other certifier.
+12. **E3, a duration in a certified field.** M11 recorded pytest's last line, duration included (`136 passed in 134.05s`).
+    `check_artifact_drift` found it differing between the Windows and the Linux runs at `0fd9bea`, outside its volatile fields,
+    so CI's regenerate-then-check step would have failed on every run. The gate is right and unchanged: the certifier now keeps
+    the counts only (`136 passed`), and still fails on any failure or skip. The mutation audit was rerun.
+
+#### 7.4 Self-audit
+
+- **Uncertainty guarantees.** Weights are exact `Fraction`s throughout; only instants are numerical. Every enclosure is sound by
+  construction (s5.5) and was checked against an independent scan at 19 838 instants. No angular fallback: with the Moon's crossing
+  forced empty the component is `UNKNOWN` with the lords still given, and no arc fraction appears anywhere (M5(e)).
+- **Independence.** The validator imports nothing from `engine` (each mode reports `engine_imported: false`). It builds positions as
+  tropical less ayanamsa, its own returns, its own crossings by bisection, its own nakshatra classifier and stepping, and W1's table
+  read a second time, row-wise. It shares the ephemeris files with the engine (disclosed).
+- **Not shown.** M11's CI 4 of 4 is the CI run on this branch's head, still to come. P1's certifier cannot run on Windows (its R2
+  needs the Linux `swetest`); its evidence is the Linux run.
+- **Open for the CEO.** E1 (s6), E2 and E3 (deviations 11 and 12); deviations 2, 3, 6 and 9 above; C1 and C2 as ACE conventions
+  (unwitnessed in W1, the owner's preference); W1 read by one reader.
+- **Not done, by instruction.** No merge, no P6, no backend, no real data, no prediction. DP-045 stays PROPOSED except D12 to D15.
+
 ---
 
 ## ADR template (copy, do not edit above the line)
