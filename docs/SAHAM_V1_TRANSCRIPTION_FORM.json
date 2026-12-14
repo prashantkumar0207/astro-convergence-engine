@@ -1,0 +1,963 @@
+{
+  "form": "SAHAM_V1 second transcription (ADR-0159 s5). Fill every null from the witnesses themselves, without correcting them. Do not consult DP-045 s9.4, ADR-0159's sealed files or any other ACE transcription while filling it. Where a value is unreadable or ambiguous, write 'UNREADABLE: <why>'.",
+  "form_version": 1,
+  "transcriber": null,
+  "copies_used": {
+    "W1_sha256": null,
+    "W2_sha256": null,
+    "how_read": null
+  },
+  "notation": {
+    "points": "Sun, Moon, Mars, Mercury, Jupiter, Venus, Saturn; Lagna (the annual ascendant); 'lagna lord'; 'saham N' for another saham by its number below; 'house N' for the N-th house; 'lord of house N'; 'lord of the Sun's sign', 'lord of the Moon's sign'; a fixed point as '<Sign> d;mm' (for example 'Aries 10;00').",
+    "formula": "Each formula is minuend - subtrahend + addend, reduced mod 360. 'addend' is Lagna unless the text names another.",
+    "night_rule": "'reverse' (minuend and subtrahend exchanged, addend unchanged), 'always' (the day formula by day and by night) or 'other' (fill night_formula explicitly).",
+    "locators": "Printed page numbers of the witness, for example 'W1 374' or 'W2 63'."
+  },
+  "general_rules": {
+    "general_form": {
+      "statement": null,
+      "locators": null
+    },
+    "default_addend": {
+      "statement": null,
+      "locators": null
+    },
+    "add_one_rule": {
+      "statement": null,
+      "direction_of_the_arc": null,
+      "locators": null
+    },
+    "addend_identical_to_minuend_or_subtrahend": {
+      "statement": null,
+      "locators": null
+    },
+    "add_one_dispute": {
+      "against": null,
+      "who": null,
+      "locators": null
+    }
+  },
+  "sahams": {
+    "1": {
+      "name_sanskrit": null,
+      "name_english": null,
+      "day_formula": {
+        "minuend": null,
+        "subtrahend": null,
+        "addend": null
+      },
+      "night_rule": null,
+      "night_formula": null,
+      "special_cases": null,
+      "W1_edited_text": null,
+      "W1_apparatus_variants": null,
+      "W1_translation_or_gloss_differs": null,
+      "W2_verse_or_commentary_differs_from_W1": null,
+      "locators": null
+    },
+    "2": {
+      "name_sanskrit": null,
+      "name_english": null,
+      "day_formula": {
+        "minuend": null,
+        "subtrahend": null,
+        "addend": null
+      },
+      "night_rule": null,
+      "night_formula": null,
+      "special_cases": null,
+      "W1_edited_text": null,
+      "W1_apparatus_variants": null,
+      "W1_translation_or_gloss_differs": null,
+      "W2_verse_or_commentary_differs_from_W1": null,
+      "locators": null
+    },
+    "3": {
+      "name_sanskrit": null,
+      "name_english": null,
+      "day_formula": {
+        "minuend": null,
+        "subtrahend": null,
+        "addend": null
+      },
+      "night_rule": null,
+      "night_formula": null,
+      "special_cases": null,
+      "W1_edited_text": null,
+      "W1_apparatus_variants": null,
+      "W1_translation_or_gloss_differs": null,
+      "W2_verse_or_commentary_differs_from_W1": null,
+      "locators": null
+    },
+    "4": {
+      "name_sanskrit": null,
+      "name_english": null,
+      "day_formula": {
+        "minuend": null,
+        "subtrahend": null,
+        "addend": null
+      },
+      "night_rule": null,
+      "night_formula": null,
+      "special_cases": null,
+      "W1_edited_text": null,
+      "W1_apparatus_variants": null,
+      "W1_translation_or_gloss_differs": null,
+      "W2_verse_or_commentary_differs_from_W1": null,
+      "locators": null
+    },
+    "5": {
+      "name_sanskrit": null,
+      "name_english": null,
+      "day_formula": {
+        "minuend": null,
+        "subtrahend": null,
+        "addend": null
+      },
+      "night_rule": null,
+      "night_formula": null,
+      "special_cases": null,
+      "W1_edited_text": null,
+      "W1_apparatus_variants": null,
+      "W1_translation_or_gloss_differs": null,
+      "W2_verse_or_commentary_differs_from_W1": null,
+      "locators": null
+    },
+    "6": {
+      "name_sanskrit": null,
+      "name_english": null,
+      "day_formula": {
+        "minuend": null,
+        "subtrahend": null,
+        "addend": null
+      },
+      "night_rule": null,
+      "night_formula": null,
+      "special_cases": null,
+      "W1_edited_text": null,
+      "W1_apparatus_variants": null,
+      "W1_translation_or_gloss_differs": null,
+      "W2_verse_or_commentary_differs_from_W1": null,
+      "locators": null
+    },
+    "7": {
+      "name_sanskrit": null,
+      "name_english": null,
+      "day_formula": {
+        "minuend": null,
+        "subtrahend": null,
+        "addend": null
+      },
+      "night_rule": null,
+      "night_formula": null,
+      "special_cases": null,
+      "W1_edited_text": null,
+      "W1_apparatus_variants": null,
+      "W1_translation_or_gloss_differs": null,
+      "W2_verse_or_commentary_differs_from_W1": null,
+      "locators": null
+    },
+    "8": {
+      "name_sanskrit": null,
+      "name_english": null,
+      "day_formula": {
+        "minuend": null,
+        "subtrahend": null,
+        "addend": null
+      },
+      "night_rule": null,
+      "night_formula": null,
+      "special_cases": null,
+      "W1_edited_text": null,
+      "W1_apparatus_variants": null,
+      "W1_translation_or_gloss_differs": null,
+      "W2_verse_or_commentary_differs_from_W1": null,
+      "locators": null
+    },
+    "9": {
+      "name_sanskrit": null,
+      "name_english": null,
+      "day_formula": {
+        "minuend": null,
+        "subtrahend": null,
+        "addend": null
+      },
+      "night_rule": null,
+      "night_formula": null,
+      "special_cases": null,
+      "W1_edited_text": null,
+      "W1_apparatus_variants": null,
+      "W1_translation_or_gloss_differs": null,
+      "W2_verse_or_commentary_differs_from_W1": null,
+      "locators": null
+    },
+    "10": {
+      "name_sanskrit": null,
+      "name_english": null,
+      "day_formula": {
+        "minuend": null,
+        "subtrahend": null,
+        "addend": null
+      },
+      "night_rule": null,
+      "night_formula": null,
+      "special_cases": null,
+      "W1_edited_text": null,
+      "W1_apparatus_variants": null,
+      "W1_translation_or_gloss_differs": null,
+      "W2_verse_or_commentary_differs_from_W1": null,
+      "locators": null
+    },
+    "11": {
+      "name_sanskrit": null,
+      "name_english": null,
+      "day_formula": {
+        "minuend": null,
+        "subtrahend": null,
+        "addend": null
+      },
+      "night_rule": null,
+      "night_formula": null,
+      "special_cases": null,
+      "W1_edited_text": null,
+      "W1_apparatus_variants": null,
+      "W1_translation_or_gloss_differs": null,
+      "W2_verse_or_commentary_differs_from_W1": null,
+      "locators": null
+    },
+    "12": {
+      "name_sanskrit": null,
+      "name_english": null,
+      "day_formula": {
+        "minuend": null,
+        "subtrahend": null,
+        "addend": null
+      },
+      "night_rule": null,
+      "night_formula": null,
+      "special_cases": null,
+      "W1_edited_text": null,
+      "W1_apparatus_variants": null,
+      "W1_translation_or_gloss_differs": null,
+      "W2_verse_or_commentary_differs_from_W1": null,
+      "locators": null
+    },
+    "13": {
+      "name_sanskrit": null,
+      "name_english": null,
+      "day_formula": {
+        "minuend": null,
+        "subtrahend": null,
+        "addend": null
+      },
+      "night_rule": null,
+      "night_formula": null,
+      "special_cases": null,
+      "W1_edited_text": null,
+      "W1_apparatus_variants": null,
+      "W1_translation_or_gloss_differs": null,
+      "W2_verse_or_commentary_differs_from_W1": null,
+      "locators": null
+    },
+    "14": {
+      "name_sanskrit": null,
+      "name_english": null,
+      "day_formula": {
+        "minuend": null,
+        "subtrahend": null,
+        "addend": null
+      },
+      "night_rule": null,
+      "night_formula": null,
+      "special_cases": null,
+      "W1_edited_text": null,
+      "W1_apparatus_variants": null,
+      "W1_translation_or_gloss_differs": null,
+      "W2_verse_or_commentary_differs_from_W1": null,
+      "locators": null
+    },
+    "15": {
+      "name_sanskrit": null,
+      "name_english": null,
+      "day_formula": {
+        "minuend": null,
+        "subtrahend": null,
+        "addend": null
+      },
+      "night_rule": null,
+      "night_formula": null,
+      "special_cases": null,
+      "W1_edited_text": null,
+      "W1_apparatus_variants": null,
+      "W1_translation_or_gloss_differs": null,
+      "W2_verse_or_commentary_differs_from_W1": null,
+      "locators": null
+    },
+    "16": {
+      "name_sanskrit": null,
+      "name_english": null,
+      "day_formula": {
+        "minuend": null,
+        "subtrahend": null,
+        "addend": null
+      },
+      "night_rule": null,
+      "night_formula": null,
+      "special_cases": null,
+      "W1_edited_text": null,
+      "W1_apparatus_variants": null,
+      "W1_translation_or_gloss_differs": null,
+      "W2_verse_or_commentary_differs_from_W1": null,
+      "locators": null
+    },
+    "17": {
+      "name_sanskrit": null,
+      "name_english": null,
+      "day_formula": {
+        "minuend": null,
+        "subtrahend": null,
+        "addend": null
+      },
+      "night_rule": null,
+      "night_formula": null,
+      "special_cases": null,
+      "W1_edited_text": null,
+      "W1_apparatus_variants": null,
+      "W1_translation_or_gloss_differs": null,
+      "W2_verse_or_commentary_differs_from_W1": null,
+      "locators": null
+    },
+    "18": {
+      "name_sanskrit": null,
+      "name_english": null,
+      "day_formula": {
+        "minuend": null,
+        "subtrahend": null,
+        "addend": null
+      },
+      "night_rule": null,
+      "night_formula": null,
+      "special_cases": null,
+      "W1_edited_text": null,
+      "W1_apparatus_variants": null,
+      "W1_translation_or_gloss_differs": null,
+      "W2_verse_or_commentary_differs_from_W1": null,
+      "locators": null
+    },
+    "19": {
+      "name_sanskrit": null,
+      "name_english": null,
+      "day_formula": {
+        "minuend": null,
+        "subtrahend": null,
+        "addend": null
+      },
+      "night_rule": null,
+      "night_formula": null,
+      "special_cases": null,
+      "W1_edited_text": null,
+      "W1_apparatus_variants": null,
+      "W1_translation_or_gloss_differs": null,
+      "W2_verse_or_commentary_differs_from_W1": null,
+      "locators": null
+    },
+    "20": {
+      "name_sanskrit": null,
+      "name_english": null,
+      "day_formula": {
+        "minuend": null,
+        "subtrahend": null,
+        "addend": null
+      },
+      "night_rule": null,
+      "night_formula": null,
+      "special_cases": null,
+      "W1_edited_text": null,
+      "W1_apparatus_variants": null,
+      "W1_translation_or_gloss_differs": null,
+      "W2_verse_or_commentary_differs_from_W1": null,
+      "locators": null
+    },
+    "21": {
+      "name_sanskrit": null,
+      "name_english": null,
+      "day_formula": {
+        "minuend": null,
+        "subtrahend": null,
+        "addend": null
+      },
+      "night_rule": null,
+      "night_formula": null,
+      "special_cases": null,
+      "W1_edited_text": null,
+      "W1_apparatus_variants": null,
+      "W1_translation_or_gloss_differs": null,
+      "W2_verse_or_commentary_differs_from_W1": null,
+      "locators": null
+    },
+    "22": {
+      "name_sanskrit": null,
+      "name_english": null,
+      "day_formula": {
+        "minuend": null,
+        "subtrahend": null,
+        "addend": null
+      },
+      "night_rule": null,
+      "night_formula": null,
+      "special_cases": null,
+      "W1_edited_text": null,
+      "W1_apparatus_variants": null,
+      "W1_translation_or_gloss_differs": null,
+      "W2_verse_or_commentary_differs_from_W1": null,
+      "locators": null
+    },
+    "23": {
+      "name_sanskrit": null,
+      "name_english": null,
+      "day_formula": {
+        "minuend": null,
+        "subtrahend": null,
+        "addend": null
+      },
+      "night_rule": null,
+      "night_formula": null,
+      "special_cases": null,
+      "W1_edited_text": null,
+      "W1_apparatus_variants": null,
+      "W1_translation_or_gloss_differs": null,
+      "W2_verse_or_commentary_differs_from_W1": null,
+      "locators": null
+    },
+    "24": {
+      "name_sanskrit": null,
+      "name_english": null,
+      "day_formula": {
+        "minuend": null,
+        "subtrahend": null,
+        "addend": null
+      },
+      "night_rule": null,
+      "night_formula": null,
+      "special_cases": null,
+      "W1_edited_text": null,
+      "W1_apparatus_variants": null,
+      "W1_translation_or_gloss_differs": null,
+      "W2_verse_or_commentary_differs_from_W1": null,
+      "locators": null
+    },
+    "25": {
+      "name_sanskrit": null,
+      "name_english": null,
+      "day_formula": {
+        "minuend": null,
+        "subtrahend": null,
+        "addend": null
+      },
+      "night_rule": null,
+      "night_formula": null,
+      "special_cases": null,
+      "W1_edited_text": null,
+      "W1_apparatus_variants": null,
+      "W1_translation_or_gloss_differs": null,
+      "W2_verse_or_commentary_differs_from_W1": null,
+      "locators": null
+    },
+    "26": {
+      "name_sanskrit": null,
+      "name_english": null,
+      "day_formula": {
+        "minuend": null,
+        "subtrahend": null,
+        "addend": null
+      },
+      "night_rule": null,
+      "night_formula": null,
+      "special_cases": null,
+      "W1_edited_text": null,
+      "W1_apparatus_variants": null,
+      "W1_translation_or_gloss_differs": null,
+      "W2_verse_or_commentary_differs_from_W1": null,
+      "locators": null
+    },
+    "27": {
+      "name_sanskrit": null,
+      "name_english": null,
+      "day_formula": {
+        "minuend": null,
+        "subtrahend": null,
+        "addend": null
+      },
+      "night_rule": null,
+      "night_formula": null,
+      "special_cases": null,
+      "W1_edited_text": null,
+      "W1_apparatus_variants": null,
+      "W1_translation_or_gloss_differs": null,
+      "W2_verse_or_commentary_differs_from_W1": null,
+      "locators": null
+    },
+    "28": {
+      "name_sanskrit": null,
+      "name_english": null,
+      "day_formula": {
+        "minuend": null,
+        "subtrahend": null,
+        "addend": null
+      },
+      "night_rule": null,
+      "night_formula": null,
+      "special_cases": null,
+      "W1_edited_text": null,
+      "W1_apparatus_variants": null,
+      "W1_translation_or_gloss_differs": null,
+      "W2_verse_or_commentary_differs_from_W1": null,
+      "locators": null
+    },
+    "29": {
+      "name_sanskrit": null,
+      "name_english": null,
+      "day_formula": {
+        "minuend": null,
+        "subtrahend": null,
+        "addend": null
+      },
+      "night_rule": null,
+      "night_formula": null,
+      "special_cases": null,
+      "W1_edited_text": null,
+      "W1_apparatus_variants": null,
+      "W1_translation_or_gloss_differs": null,
+      "W2_verse_or_commentary_differs_from_W1": null,
+      "locators": null
+    },
+    "30": {
+      "name_sanskrit": null,
+      "name_english": null,
+      "day_formula": {
+        "minuend": null,
+        "subtrahend": null,
+        "addend": null
+      },
+      "night_rule": null,
+      "night_formula": null,
+      "special_cases": null,
+      "W1_edited_text": null,
+      "W1_apparatus_variants": null,
+      "W1_translation_or_gloss_differs": null,
+      "W2_verse_or_commentary_differs_from_W1": null,
+      "locators": null
+    },
+    "31": {
+      "name_sanskrit": null,
+      "name_english": null,
+      "day_formula": {
+        "minuend": null,
+        "subtrahend": null,
+        "addend": null
+      },
+      "night_rule": null,
+      "night_formula": null,
+      "special_cases": null,
+      "W1_edited_text": null,
+      "W1_apparatus_variants": null,
+      "W1_translation_or_gloss_differs": null,
+      "W2_verse_or_commentary_differs_from_W1": null,
+      "locators": null
+    },
+    "32": {
+      "name_sanskrit": null,
+      "name_english": null,
+      "day_formula": {
+        "minuend": null,
+        "subtrahend": null,
+        "addend": null
+      },
+      "night_rule": null,
+      "night_formula": null,
+      "special_cases": null,
+      "W1_edited_text": null,
+      "W1_apparatus_variants": null,
+      "W1_translation_or_gloss_differs": null,
+      "W2_verse_or_commentary_differs_from_W1": null,
+      "locators": null
+    },
+    "33": {
+      "name_sanskrit": null,
+      "name_english": null,
+      "day_formula": {
+        "minuend": null,
+        "subtrahend": null,
+        "addend": null
+      },
+      "night_rule": null,
+      "night_formula": null,
+      "special_cases": null,
+      "W1_edited_text": null,
+      "W1_apparatus_variants": null,
+      "W1_translation_or_gloss_differs": null,
+      "W2_verse_or_commentary_differs_from_W1": null,
+      "locators": null
+    },
+    "34": {
+      "name_sanskrit": null,
+      "name_english": null,
+      "day_formula": {
+        "minuend": null,
+        "subtrahend": null,
+        "addend": null
+      },
+      "night_rule": null,
+      "night_formula": null,
+      "special_cases": null,
+      "W1_edited_text": null,
+      "W1_apparatus_variants": null,
+      "W1_translation_or_gloss_differs": null,
+      "W2_verse_or_commentary_differs_from_W1": null,
+      "locators": null
+    },
+    "35": {
+      "name_sanskrit": null,
+      "name_english": null,
+      "day_formula": {
+        "minuend": null,
+        "subtrahend": null,
+        "addend": null
+      },
+      "night_rule": null,
+      "night_formula": null,
+      "special_cases": null,
+      "W1_edited_text": null,
+      "W1_apparatus_variants": null,
+      "W1_translation_or_gloss_differs": null,
+      "W2_verse_or_commentary_differs_from_W1": null,
+      "locators": null
+    },
+    "36": {
+      "name_sanskrit": null,
+      "name_english": null,
+      "day_formula": {
+        "minuend": null,
+        "subtrahend": null,
+        "addend": null
+      },
+      "night_rule": null,
+      "night_formula": null,
+      "special_cases": null,
+      "W1_edited_text": null,
+      "W1_apparatus_variants": null,
+      "W1_translation_or_gloss_differs": null,
+      "W2_verse_or_commentary_differs_from_W1": null,
+      "locators": null
+    },
+    "37": {
+      "name_sanskrit": null,
+      "name_english": null,
+      "day_formula": {
+        "minuend": null,
+        "subtrahend": null,
+        "addend": null
+      },
+      "night_rule": null,
+      "night_formula": null,
+      "special_cases": null,
+      "W1_edited_text": null,
+      "W1_apparatus_variants": null,
+      "W1_translation_or_gloss_differs": null,
+      "W2_verse_or_commentary_differs_from_W1": null,
+      "locators": null
+    },
+    "38": {
+      "name_sanskrit": null,
+      "name_english": null,
+      "day_formula": {
+        "minuend": null,
+        "subtrahend": null,
+        "addend": null
+      },
+      "night_rule": null,
+      "night_formula": null,
+      "special_cases": null,
+      "W1_edited_text": null,
+      "W1_apparatus_variants": null,
+      "W1_translation_or_gloss_differs": null,
+      "W2_verse_or_commentary_differs_from_W1": null,
+      "locators": null
+    },
+    "39": {
+      "name_sanskrit": null,
+      "name_english": null,
+      "day_formula": {
+        "minuend": null,
+        "subtrahend": null,
+        "addend": null
+      },
+      "night_rule": null,
+      "night_formula": null,
+      "special_cases": null,
+      "W1_edited_text": null,
+      "W1_apparatus_variants": null,
+      "W1_translation_or_gloss_differs": null,
+      "W2_verse_or_commentary_differs_from_W1": null,
+      "locators": null
+    },
+    "40": {
+      "name_sanskrit": null,
+      "name_english": null,
+      "day_formula": {
+        "minuend": null,
+        "subtrahend": null,
+        "addend": null
+      },
+      "night_rule": null,
+      "night_formula": null,
+      "special_cases": null,
+      "W1_edited_text": null,
+      "W1_apparatus_variants": null,
+      "W1_translation_or_gloss_differs": null,
+      "W2_verse_or_commentary_differs_from_W1": null,
+      "locators": null
+    },
+    "41": {
+      "name_sanskrit": null,
+      "name_english": null,
+      "day_formula": {
+        "minuend": null,
+        "subtrahend": null,
+        "addend": null
+      },
+      "night_rule": null,
+      "night_formula": null,
+      "special_cases": null,
+      "W1_edited_text": null,
+      "W1_apparatus_variants": null,
+      "W1_translation_or_gloss_differs": null,
+      "W2_verse_or_commentary_differs_from_W1": null,
+      "locators": null
+    },
+    "42": {
+      "name_sanskrit": null,
+      "name_english": null,
+      "day_formula": {
+        "minuend": null,
+        "subtrahend": null,
+        "addend": null
+      },
+      "night_rule": null,
+      "night_formula": null,
+      "special_cases": null,
+      "W1_edited_text": null,
+      "W1_apparatus_variants": null,
+      "W1_translation_or_gloss_differs": null,
+      "W2_verse_or_commentary_differs_from_W1": null,
+      "locators": null
+    },
+    "43": {
+      "name_sanskrit": null,
+      "name_english": null,
+      "day_formula": {
+        "minuend": null,
+        "subtrahend": null,
+        "addend": null
+      },
+      "night_rule": null,
+      "night_formula": null,
+      "special_cases": null,
+      "W1_edited_text": null,
+      "W1_apparatus_variants": null,
+      "W1_translation_or_gloss_differs": null,
+      "W2_verse_or_commentary_differs_from_W1": null,
+      "locators": null
+    },
+    "44": {
+      "name_sanskrit": null,
+      "name_english": null,
+      "day_formula": {
+        "minuend": null,
+        "subtrahend": null,
+        "addend": null
+      },
+      "night_rule": null,
+      "night_formula": null,
+      "special_cases": null,
+      "W1_edited_text": null,
+      "W1_apparatus_variants": null,
+      "W1_translation_or_gloss_differs": null,
+      "W2_verse_or_commentary_differs_from_W1": null,
+      "locators": null
+    },
+    "45": {
+      "name_sanskrit": null,
+      "name_english": null,
+      "day_formula": {
+        "minuend": null,
+        "subtrahend": null,
+        "addend": null
+      },
+      "night_rule": null,
+      "night_formula": null,
+      "special_cases": null,
+      "W1_edited_text": null,
+      "W1_apparatus_variants": null,
+      "W1_translation_or_gloss_differs": null,
+      "W2_verse_or_commentary_differs_from_W1": null,
+      "locators": null
+    },
+    "46": {
+      "name_sanskrit": null,
+      "name_english": null,
+      "day_formula": {
+        "minuend": null,
+        "subtrahend": null,
+        "addend": null
+      },
+      "night_rule": null,
+      "night_formula": null,
+      "special_cases": null,
+      "W1_edited_text": null,
+      "W1_apparatus_variants": null,
+      "W1_translation_or_gloss_differs": null,
+      "W2_verse_or_commentary_differs_from_W1": null,
+      "locators": null
+    },
+    "47": {
+      "name_sanskrit": null,
+      "name_english": null,
+      "day_formula": {
+        "minuend": null,
+        "subtrahend": null,
+        "addend": null
+      },
+      "night_rule": null,
+      "night_formula": null,
+      "special_cases": null,
+      "W1_edited_text": null,
+      "W1_apparatus_variants": null,
+      "W1_translation_or_gloss_differs": null,
+      "W2_verse_or_commentary_differs_from_W1": null,
+      "locators": null
+    },
+    "48": {
+      "name_sanskrit": null,
+      "name_english": null,
+      "day_formula": {
+        "minuend": null,
+        "subtrahend": null,
+        "addend": null
+      },
+      "night_rule": null,
+      "night_formula": null,
+      "special_cases": null,
+      "W1_edited_text": null,
+      "W1_apparatus_variants": null,
+      "W1_translation_or_gloss_differs": null,
+      "W2_verse_or_commentary_differs_from_W1": null,
+      "locators": null
+    },
+    "49": {
+      "name_sanskrit": null,
+      "name_english": null,
+      "day_formula": {
+        "minuend": null,
+        "subtrahend": null,
+        "addend": null
+      },
+      "night_rule": null,
+      "night_formula": null,
+      "special_cases": null,
+      "W1_edited_text": null,
+      "W1_apparatus_variants": null,
+      "W1_translation_or_gloss_differs": null,
+      "W2_verse_or_commentary_differs_from_W1": null,
+      "locators": null
+    },
+    "50": {
+      "name_sanskrit": null,
+      "name_english": null,
+      "day_formula": {
+        "minuend": null,
+        "subtrahend": null,
+        "addend": null
+      },
+      "night_rule": null,
+      "night_formula": null,
+      "special_cases": null,
+      "W1_edited_text": null,
+      "W1_apparatus_variants": null,
+      "W1_translation_or_gloss_differs": null,
+      "W2_verse_or_commentary_differs_from_W1": null,
+      "locators": null
+    }
+  },
+  "W2_worked_example": {
+    "locator": null,
+    "inputs": {
+      "Sun": null,
+      "Moon": null,
+      "Mars": null,
+      "Mercury": null,
+      "Jupiter": null,
+      "Venus": null,
+      "Saturn": null,
+      "Lagna": null,
+      "day_or_night": null
+    },
+    "results_table": {
+      "locator": null,
+      "values": {
+        "1": null,
+        "2": null,
+        "3": null,
+        "4": null,
+        "5": null,
+        "6": null,
+        "7": null,
+        "8": null,
+        "9": null,
+        "10": null,
+        "11": null,
+        "12": null,
+        "13": null,
+        "14": null,
+        "15": null,
+        "16": null,
+        "17": null,
+        "18": null,
+        "19": null,
+        "20": null,
+        "21": null,
+        "22": null,
+        "23": null,
+        "24": null,
+        "25": null,
+        "26": null,
+        "27": null,
+        "28": null,
+        "29": null,
+        "30": null,
+        "31": null,
+        "32": null,
+        "33": null,
+        "34": null,
+        "35": null,
+        "36": null,
+        "37": null,
+        "38": null,
+        "39": null,
+        "40": null,
+        "41": null,
+        "42": null,
+        "43": null,
+        "44": null,
+        "45": null,
+        "46": null,
+        "47": null,
+        "48": null,
+        "49": null,
+        "50": null
+      }
+    },
+    "notation": "Values as printed, 's,d;m,s' (signs completed, degrees, minutes, seconds)."
+  },
+  "notes": null
+}

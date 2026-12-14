@@ -21051,6 +21051,146 @@ No PR comment carries it; the final records checkpoint on PR #86 quotes it.
   SHA and post-merge CI are recorded at the next authorized update.
 - **`DP-045`** stays PROPOSED except D12 to D15.
 
+## ADR-0159 - VARSHAPHAL P6 (SAHAM_V1) authorized; D10 H1 and D11 the 45 ratified (owner decision)
+
+- **Date:** 2026-12-14
+- **Status:** **ACCEPTED** (owner decision) for s1 and s2. Every later section is Claude's record for the CEO's checkpoint, not a
+  ratification.
+
+### 1. Owner instruction
+
+Given in the builder's session on 2026-12-14, after the P5 closure checkpoint (PR #86 comment `7708279722`, 17:42:23Z). No PR
+comment carries it; this entry is its first record, and the P6 pull request quotes it. ASCII transcription; the section signs are
+written "ss" and the dashes "-":
+
+> I accept the CEO's P5 closure PASS at `ed05464748a0981b9efcb5f667b56ff00c48e5db`.
+>
+> Authorize P6 `SAHAM_V1` only under DP-045 ss9 and 12:
+> - D10 = H1, medium confidence; preserve H2 and the source dispute.
+> - D11 = 45 sahams; retain D3 and explicitly exclude the five house-position-dependent sahams.
+> - Reconcile P5 merge closure, canonical records and schedule.
+> - Complete W2 commentary verification and arrange the independent second transcription of all 50 formulas before design freeze.
+> - Freeze S1-S4 plus scope rejection, independent formula tables, wraparound/degenerate boundaries, sound uncertainty enclosures,
+>   protected holdout, mutation controls and certified-lineage preservation.
+>
+> Resolve material source conflicts before freezing. After independent source verification, proceed through implementation and
+> certification without routine interruptions. Return one consolidated CEO checkpoint.
+>
+> No merge, integrated phase exit, backend, real data, prediction or deployment authorized.
+
+The CEO's P5 closure PASS that the owner accepts reached the builder through the owner; no PR comment carries it, and this entry
+records only that the owner accepted it.
+
+### 2. Decisions
+
+- **D10 = H1** (`DP-045` s9.2; confidence medium): when the addend does not lie on the arc from the subtrahend forward to the minuend,
+  one sign is added. **H2** (no add-one) and the dispute (`DP-045` s9.3) are preserved as a recorded variant, not implemented as an
+  alternative output.
+- **D11 = the 45** (`DP-045` s9.4; confidence medium): `SAHAM_V1` computes the 45 sahams that need no house position. Sahams 25
+  (Death), 26 (Foreign countries), 27 (Wealth), 34 (Affliction) and 50 (Horses) are **excluded**: a request for one is refused
+  explicitly, never approximated, and the refusal is a gated case. **D3** (sign houses only) is retained. The further twenty-five
+  sahams and the sahams of planets and houses stay out of V1.
+- **`DP-045`** stays PROPOSED except D10 and D11 (this entry) and D12 to D15 (`ADR-0158`).
+- **Not authorized:** merge, the integrated Varshaphal exit, backend, real data, prediction, deployment.
+
+### 3. P5 merge closure, reconciled
+
+| Item | Evidence |
+|---|---|
+| Merge of PR #86 | `ed05464748a0981b9efcb5f667b56ff00c48e5db`, normal merge with the head pinned to `f51913c`, committed 2026-12-14T17:06:32Z |
+| Parents | `4b9c689c5d6cd470baaaf671044d6547280b3a06` (`main`) and `f51913c2fe62e61172a0b043e2f39cb1d5a591a2` (the CEO-verified records head) |
+| Tree | `583bd72c13d6173f7de4c6b85c6453bc8705cd0c`, equal to `f51913c`'s |
+| Post-merge CI | `49343426964` at `ed05464`, 4 of 4 jobs, 17:06:35Z to 17:42:00Z |
+| Comments | the CEO's final-delta verdict relayed verbatim (`7707211495`); the closure checkpoint (`7708279722`) |
+| Closure PASS | the CEO's, accepted by the owner (s1) |
+
+- `MUDDA_DASHA_V1` is in force on `main` from `ed05464`. `ENGINE_STATUS` 3.10.2 records it; no list or count change.
+- **Varshaphal:** P1 to P5 are ratified and in force on `main`. P6 is authorized (s1). The integrated exit is not.
+- Certified lineage at the P6 base: `main` `ed05464`; nothing in this entry changes an engine, validator, certifier, test or
+  certification artifact.
+
+### 4. Source verification before the second transcription
+
+**Witnesses rehashed** (owner-held, read-only, outside the repository):
+- W1, Gansten's *Hayanaratna* edition (CC BY 4.0): SHA-256
+  `d2c4eff162a9db71273e872e2e9dc7868095727d50679ea78b89e7f9367f4215`, equal to `DP-045` s2.1. Read: printed 357 to 391, the text
+  layer (Sanskrit, apparatus and English).
+- W2, the Khemraj printing of the *Tajika Nilakanthi* with Visvanatha's commentary: SHA-256
+  `d082510024f88d564e305cb71fa0137e5b272e260abee47c348645d804fe8ddf`, equal to `DP-045` s2.1. Read: printed 61 to 70, rendered as
+  page images outside the repository and read by eye. That covers the verses of the sahams, Visvanatha's commentary on every one, the
+  worked example he carries through all fifty, and its results table.
+
+**W2 commentary verification (`DP-045` s2.4, s9.3).** This check is complete:
+- The objection to the add-one that W1 attributes to Visvanatha, which `DP-045` s9.3 had not located in W2, is located in W2.
+- W2's worked example was recomputed exactly (rational arithmetic, H1, each formula as W2 itself gives it). The 45 in-scope
+  results printed in W2 agree with it to the second, except four. Each of the four is W2's own arithmetic: its stated terms give the
+  recomputed value. The recomputation changes no formula.
+
+**What the reading found, stated only by count.** Detail would steer the second transcriber, so the findings stay sealed (below)
+until the CEO's form is posted:
+- 6 points: 1 **material textual conflict**, affecting the formula of one in-scope saham; 3 resolved by the witnesses themselves
+  (W1's verse against its own translation or gloss, confirmed by W2); 1 rule witnessed in both W1 and W2 for a case that `DP-045`
+  s9.2 left as an assumption [A] (an addend structurally identical to the minuend or subtrahend); 1 group of W2 arithmetic slips.
+- The material conflict will be resolved before the freeze (s5), as the owner requires.
+
+**Sealed files** (scratch, outside Git, read-only). Each is published unchanged after the CEO posts the form, subject to the rights
+check of s5:
+
+| File | Bytes | SHA-256 | Content |
+|---|---|---|---|
+| `transcription_claude.json` | 28517 | `fdc56696df9bc27be1d796afb75fbe53e1764e362cfa1a53b595be2a7457d089` | Claude's first transcription of all 50 formulas, in the committed form's structure |
+| `sealed_register.md` | 5473 | `0b59649fc8697f5378511dc36fe2418251384de5b9ecda7d4a054a02977dac2c` | The six points, the proposed resolutions and the W2 recomputation |
+
+**Independence, its limits disclosed:**
+- **Already exposed.** `DP-045` s9.4, committed before this entry and audited by the CEO, states Claude's reading of W1 for all 50
+  formulas. The second transcription is blind only if the transcriber does not consult it. The form asks that, and the form's
+  statement of which sources were used is part of the record.
+- **Witnesses.** W1 is one critical edition with an apparatus. W2 is one printing of one commentary tradition, which W1 collates as
+  a witness. Two readers guard against misreading, not against an error in the edition.
+- **Roles.** The CEO, if it is the second transcriber, is also P6's auditor (the `ADR-0151` s4 precedent).
+
+### 5. The blind protocol, and what follows, in order
+
+1. **The second transcription.** The CEO (or a transcriber the CEO names, never Codex, which is outside the ACE workflow) fills
+   `docs/SAHAM_V1_TRANSCRIPTION_FORM.json`. That means all 50 sahams (the five excluded ones too), the general rules and W2's worked
+   example, read from W1 printed 357 to 391 and W2 printed 61 to 70. The form holds no values. The filled form is posted as a
+   comment on the P6 pull request, with the hashes of the copies used. **Nothing below starts before it is posted.**
+2. **The reveal.** Claude checks both sealed files against `DP-045` s2.1 and the rights reading of `ADR-0151` s5 and s7. Only values
+   and short descriptions in ACE's words, with locators, enter the repository. W1's numbers are attributed under CC BY 4.0. Any
+   material the check bars is withheld and stated. Claude then publishes the files unchanged, and anyone can check the two hashes
+   above.
+3. **The reconciliation.** A script compares the two transcriptions field by field. Each difference, and each material source
+   conflict, is settled against the page before the freeze. The resolution, its reason and who confirmed it are recorded.
+4. **The design freeze** (a later section of this entry, before code). It covers:
+   - S1 to S4 (`DP-045` s12.1), with the scope rejection of s2;
+   - the reconciled formula table, and an independent formula table for the validator;
+   - wraparound at 0 and 360 degrees, and the degenerate add-one cases: an addend identical to the minuend or subtrahend, a
+     numerical coincidence of distinct points, and one ULP either side;
+   - sound uncertainty enclosures on the `DP-045` s4.5 partition. A day or night flip, a lagna-lord change or an add-one flip inside
+     the birth-time interval is reported, never resolved silently;
+   - a protected synthetic holdout seed;
+   - named mutation controls, including H2 in place of H1 and the reverse (`DP-045` s12.3);
+   - certified-lineage pins: `SOLAR_RETURN_V1`, the kernel, the CONVERGENCE files and P1 to P5 byte-identical.
+5. **Then, without routine interruptions:** the implementation, an independent validator, the certifier, the mutation audit,
+   registrations, Linux certification evidence, records, CI, and **one consolidated CEO checkpoint**.
+
+**A question for the CEO, with the form:**
+- **O1.** W2's worked example (a 1907 printing): its eight input positions and fifty printed results are numeric facts. May they be
+  committed as a known-answer fixture beside W1's Fortune example (S2), with a locator? If not, they stay verification evidence on
+  the pull request only.
+- Claude's default, if O1 is not answered by the freeze, is the stricter reading (verification evidence only). The material
+  textual conflict is put to the CEO with the reconciliation (step 3), not before.
+
+### 6. Schedule
+
+- **P6 start:** the owner's instruction (s1), received after 2026-12-14T17:42:23Z. The estimate in force is unchanged: P6 **2 to 3
+  working days** (row S15). The second transcription is on the CEO's side of the critical path and is not in Claude's estimate.
+- **P5 actuals, completed:** from the authorization (2026-12-13T15:40:44Z) to the merge (2026-12-14T17:06:32Z) about 25.4 calendar
+  hours; the post-merge CI ended 17:42:00Z. Working days are not evidenced, and the variance against 2 to 3 working days is not
+  computed.
+- **Unchanged:** the integrated exit (1 working day, not authorized), overall 35 to 45 percent, and the whole-project ETA (TBD).
+  No new overall estimate is inferred. Row S16.
+
 ---
 
 ## ADR template (copy, do not edit above the line)
