@@ -25,7 +25,7 @@ docs/VALIDATION_STANDARD.md s1. Do not edit: regenerate.
 - **M8_isolation**: no_engine_module_reaches_it=True, p1_r8=enforce_imports(ROOT) accepts the live tree under s5.7's per-file allowance
 - **M9_component_lineage_and_stability**: births=24, holdout=seed eb84c5e797d4f04cf3858e6b7820d80e2630b90d, label mudda, clear_margin=24, scanned_instants=19838, year_lord_stable=23, boundaries=2275, enclosed=2275
 - **M10_negative_controls**: controls=20
-- **M11_non_invasiveness_and_mutation**: pinned_files=126, pins_commit=4b9c689c5d6cd470baaaf671044d6547280b3a06, mutants=32, killed=32, pytest=136 passed in 134.05s (0:02:14)
+- **M11_non_invasiveness_and_mutation**: pinned_files=126, pins_commit=4b9c689c5d6cd470baaaf671044d6547280b3a06, mutants=32, killed=32, pytest=136 passed
 
 ## Capabilities (ADR-0101 s2)
 

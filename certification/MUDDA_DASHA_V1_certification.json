@@ -265,7 +265,7 @@
    "mutants": 32,
    "killed": 32,
    "equivalent": [],
-   "pytest": "136 passed in 134.05s (0:02:14)",
+   "pytest": "136 passed",
    "regression": "every certifier, validator and pytest: the CI run and the local regression record (ADR-0158)",
    "exercises": [],
    "exercises_note": "checks pinned blobs, P1's R8 call site and the committed mutation audit; it calls no production callable"
@@ -282,7 +282,7 @@
   "P6 is not authorized; synthetic births only; no real record"
  ],
  "environment": {
-  "python": "3.12.10"
+  "python": "3.11.17"
  },
  "preconditions": {
   "data_assets": {
