@@ -1277,10 +1277,13 @@ def gate_m11():
     summary = [line for line in tests.stdout.splitlines() if line.strip()][-1:] or [tests.stderr[-200:]]
     if tests.returncode != 0 or "skipped" in tests.stdout or " passed" not in summary[0]:
         fail(f"M11: P5's tests do not all pass without a skip: {summary[0]}")
+    # ADR-0158 s7 E3: the artifact keeps pytest's counts only; its wall-clock duration is not a certified value, and recorded
+    # here it drifted on every regeneration outside check_artifact_drift's volatile fields.
+    counts = summary[0].rsplit(" in ", 1)[0]
     return {"pinned_files": len(pins), "pins_commit": PINS_COMMIT, "excepted": ["scripts/certify_varsha_record.py (s5.7)"],
             "p1_r8": "gate_r8_non_invasiveness assigns enforce_imports(ROOT); the check rejects its absence",
             "mutants": data["count"], "killed": sum(1 for r in data["results"] if r["killed"]),
-            "equivalent": [r["id"] for r in data["results"] if not r["killed"]], "pytest": summary[0],
+            "equivalent": [r["id"] for r in data["results"] if not r["killed"]], "pytest": counts,
             "regression": "every certifier, validator and pytest: the CI run and the local regression record (ADR-0158)"}
 
 
