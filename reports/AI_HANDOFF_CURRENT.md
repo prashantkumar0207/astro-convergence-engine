@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | INDEX ONLY - navigation aid, not evidence. See "What this file is" below. |
-| Version | 10.34.0 |
+| Version | 10.35.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-14 (`ADR-0158` s6 and s7: P5 `MUDDA_DASHA_V1` builder-certified; consolidated checkpoint.) |
+| Last updated | 2026-12-14 (`ADR-0158` s8: P5 `MUDDA_DASHA_V1` CEO PASS and owner-ratified at `4e09188`; final records closure.) |
 | Review cadence | Regenerate at the start of a session if stale; not load-bearing if it isn't. |
 
 # AI handoff: current state index
@@ -90,6 +90,7 @@ times are UTC; Git's author times are +05:30.
 | S12 | 2026-12-13 | 2026-12-13 | P4 `VARSHESH_V1` merge (completes S11) | CEO verification of the final records delta, PASS `7673447401` at 13:48:05Z (CI `49110443285` at `60e4daf`, 4/4). Merge `4b9c689` at 2026-12-13T14:55:37Z; post-merge CI `49124434024` 4/4 (14:55:40Z to 15:23:49Z); closure checkpoint `7674955942` at 15:24:25Z; CEO closure verification PASS `7675150755` at 15:37:03Z. Elapsed, calendar: first commit `2792262` to merge 2 d 10 h 39 min. Working days: not evidenced; the variance against S3's "P4 1 to 2 working days" is unknown. 4 of 6 Varshaphal packages certified | `ADR-0158` s4; Git, CI and PR #85 comment times. S11's text is not edited |
 | S13 | 2026-12-13 | 2026-12-13 | P5 `MUDDA_DASHA_V1` start | Estimate in force: **2 to 3 working days**, judgment-based, as the owner restates it (comment `7675206726`; S3's P5 item). P6 2 to 3 and the integrated exit 1 are not re-estimated. Overall 35 to 45 percent and the whole-project ETA TBD unchanged (S11). Start, evidenced: the owner's authorization at 2026-12-13T15:40:44Z; the first P5 commit's author time follows. Actuals are recorded at P5's checkpoint and closure | `ADR-0158` s1 and s4; PR #85 comment time |
 | S14 | 2026-12-14 | 2026-12-14 | P5 `MUDDA_DASHA_V1` actuals to the consolidated checkpoint | Estimate in force unchanged: **2 to 3 working days** (S13). Actuals, evidenced by timestamps: the owner's authorization at 2026-12-13T15:40:44Z; the first P5 commit `1b77fe9` at 2026-12-13T15:54:43Z; the design freeze `eb84c5e` at 16:00:54Z; the implementation `a396931` at 16:31:05Z; the certifier `fc8c633` at 19:09:13Z; E2 `0fd9bea` at 2026-12-14T05:18:37Z; E3 `2251731` at 2026-12-14T10:49:34Z; the Linux evidence `33a3142` at 2026-12-14T11:08:38Z. Calendar elapsed to the Linux evidence about 19.5 hours, including unattended certifier, mutation and Linux runs and an overnight gap; working days are not evidenced, so variance against the estimate is not computed. P6 and the integrated exit not re-estimated; overall 35 to 45 percent and the ETA TBD unchanged (S11). Closure actuals, if a merge is authorized | Git commit times; PR #85 comment `7675206726`; `ADR-0158` s7 |
+| S15 | 2026-12-14 | 2026-12-14 | P5 `MUDDA_DASHA_V1` ratification (completes S14); remaining Varshaphal | P5 actuals, evidenced: the consolidated checkpoint at 2026-12-14T12:26:00Z (comment `7698821960`, CI `49274576708` 4/4 at `4e09188`); the CEO's PASS at 12:35:17Z (comment `7699067087`); the owner's ratification in the builder's session after it (no comment id; `ADR-0158` s8.3). Elapsed from the authorization (2026-12-13T15:40:44Z) to the CEO's PASS about 20.9 calendar hours; working days not evidenced, variance against 2 to 3 working days not computed. Merge SHA and post-merge CI at the next authorized update. Remaining Varshaphal, as the CEO restates it: P6 2 to 3 working days plus the integrated exit 1, 3 to 4 in all, judgment-based, not authorized. Overall 35 to 45 percent and the whole-project ETA TBD unchanged; no new overall estimate inferred | PR #86 comments; `ADR-0158` s8 |
 
 **P3 closure record (S5).**
 - **Scope:** P3 `TAJIKA_ASPECT_V1` (`ADR-0155`): geometry and freeze, implementation, certification, one HOLD cycle.
@@ -121,6 +122,18 @@ times are UTC; Git's author times are +05:30.
   - unestimated scope: as listed in S4.
 
 ## Task handoff log (Claude -> ChatGPT, most recent first)
+
+### 2026-12-14 - `ADR-0158` s8: P5 `MUDDA_DASHA_V1` CEO PASS and owner-ratified at `4e09188`; final records closure
+
+- **CEO PASS** (PR #86 comment `7699067087`) at `4e09188`, CI `49274576708` 4/4. C1 and C2 accepted as ACE conventions; E1 to E3
+  and s7.3's deviations accepted; no further remediation.
+- **Independent source verification:** the CEO's second reading of W1 (PDF SHA-256 `d2c4eff1...f4215`, printed pages 841 to 847):
+  the Sun's 18 supported (18 gives 360, 10 gives 352; the translation slip an inference); all 81 subperiod cells match the freeze,
+  the validator and integer-ghati products. Same edition, second reader.
+- **Owner ratification** of P5 at `4e09188`, transcribed in `ADR-0158` s8.3; closure and the normal merge of PR #86 authorized
+  after the CEO verifies this delta and exact-head CI passes.
+- **Records only:** `ADR-0158` s8, `ENGINE_STATUS` 3.10.1, state 8.35.0, this handoff 10.35.0, schedule row S15. No engine,
+  validator, certifier, test or certification-artifact change. Not authorized: P6, backend, real data, prediction, deployment.
 
 ### 2026-12-14 - `ADR-0158` s6 and s7: P5 `MUDDA_DASHA_V1` implemented and builder-certified; consolidated checkpoint
 

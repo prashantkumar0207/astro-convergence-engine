@@ -20975,6 +20975,82 @@ own pin sets and 31 new pins). P1's certifier is the one excepted file (s5.7).
   (unwitnessed in W1, the owner's preference); W1 read by one reader.
 - **Not done, by instruction.** No merge, no P6, no backend, no real data, no prediction. DP-045 stays PROPOSED except D12 to D15.
 
+### 8. CEO PASS and owner ratification of P5 at `4e09188`; final records-only closure (2026-12-14)
+
+#### 8.1 The CEO's verdict (PR #86 comment `7699067087`, 2026-12-14T12:35:17Z; ASCII summary)
+
+The CEO reviewed the exact head `4e09188c0ab4e2eaf4ec201b367fa49add4085c4` against `main` `4b9c689`, with CI `49274576708` (4 of
+4 jobs at that head: validators, certifiers, the network-guard rerun, governance and drift).
+
+The review found:
+- the nine-commit sequence verified: the freeze `eb84c5e` before the implementation `a396931`, E1 before the certifier, the module
+  and the freeze unchanged since their commits;
+- all 234 pre-existing non-test engine blobs on `main` unchanged;
+- existing certification JSON changes confined to volatile metadata, the anti-fitting count 259 to 262 and P1's three permitted
+  imports;
+- the freeze and derivation SHA-256 recomputed and equal to s5's; the mutation record's module, runner and certifier hashes equal
+  to the final sources; 32 of 32 mutants killed, 20 of 20 controls, M1 to M11, 23 of 24 year lords stable (floor 20), 2275 of 2275
+  boundaries enclosed (floor 97 percent), 19 838 sampled instants.
+
+The verdict, item by item:
+- **P5: PASS.** No further technical remediation was requested.
+- **C1 and C2** are accepted as disclosed ACE conventions, not classical assertions, subject to the owner's ratification.
+- **E1, E2 and E3** are accepted. E1: the minimum transit time is 86400 x (40/3) / 16 = 72 000 s, and 3 / 72 000 = 1 / 24 000.
+  E2: the old baseline compared with the LF text, no value changed. E3: a nondeterministic duration removed, the gate unchanged.
+- **Accepted as disclosed:** M1's per-span checks; M9(b)'s explicit enclosure checks; M5(a); P1's narrow per-file R8 allowance and
+  its enforced rejection path (NC19 and NC20 observe the real exit 3 and the deleted-fail controls); the C4 withdrawal control's
+  two routes; NC16 required of M4 only, M6 and all its tolerances and other controls retained.
+- **Exact rational weights and numerical enclosures** are distinguished; an unresolved TF is never replaced by an arc fraction.
+- **Recorded limits of the review:** the builder's 3660 passed, 0 skipped and the 31 Linux certifier runs are reported execution
+  evidence, not a CEO rerun; CI verified independently. The builder's local working tree and the first-draw history were not
+  observed; the committed freeze order was verified.
+- **Scope of the certification:** calculation support only, not prediction or production analytical admission.
+
+#### 8.2 The independent source verification (the CEO's second reading of W1, in the same comment)
+
+The builder verified W1 before the freeze (s3). The CEO then read it a second time, independently:
+- the owner-held W1 PDF rehashed: SHA-256 `d2c4eff162a9db71273e872e2e9dc7868095727d50679ea78b89e7f9367f4215`;
+- printed pages 841 to 847 read, and the page images of printed pages 844 and 847 inspected;
+- **the Sun's days:** the Sanskrit example gives 18 and the English translation 10; 18 gives a total of 360 and 10 gives 352. The
+  correction to 18 is supported; that the 10 is a translation slip remains an inference, stated as such;
+- **the subperiod table:** printed page 847's numerical rows transcribed independently and compared, all 81 cells, with the freeze,
+  the validator's row-wise transcription and independently calculated integer-ghati products: 81 of 81 match, no discrepancy. The
+  lengths sum to 360 and the multipliers to 60.
+
+This is the same edition read by a second reader: not an independent historical witness and not empirical evidence. D12 Y1 remains
+the ratified, medium-confidence choice of source framework; D13 TF, D14 G and D15 2 are confirmed. No W1 text or page image is
+reproduced in this repository.
+
+#### 8.3 Owner ratification and conditional merge authorization (given in the builder's session, 2026-12-14, after the CEO's PASS; ASCII transcription)
+
+No PR comment carries it; the final records checkpoint on PR #86 quotes it.
+
+> I ratify MUDDA_DASHA_V1 at CEO-approved head 4e09188 and accept the verdict in PR #86 comment 7699067087, including C1, C2 and
+> the disclosed certification corrections.
+>
+> Authorize final records-only closure and normal merge of PR #86 after CEO verification of the final delta and successful
+> exact-head CI.
+>
+> Preserve certified lineage and record the independent source verification, certification evidence and schedule actuals.
+>
+> No P6, backend implementation, real data, prediction or deployment authorized.
+
+#### 8.4 Effect
+
+- **P5 is ratified** at `4e09188`, with C1 and C2 as ACE conventions and the corrections E1 to E3 and s7.3's deviations as
+  disclosed.
+  - `MUDDA_DASHA_V1` is certified support, not a production analytical input.
+  - It comes into force on `main` with the normal merge of PR #86.
+  - That merge waits for the CEO's verification of this records delta and for exact-head CI.
+- **The technical lineage is closed at `4e09188`.** The closure commit after it is records only: `docs/DECISION_LOG.md`,
+  `docs/ENGINE_STATUS.md` (3.10.1, no list or count change), the state and the handoff. No engine, validator, certifier, mutation,
+  test or certification-artifact byte changes.
+- **Varshaphal:** 5 of 6 packages are ratified (P1 to P5). P6 is not authorized.
+- **Schedule** (row S15): P6 2 to 3 working days and the integrated exit 1, 3 to 4 working days in all, judgment-based and not
+  authorized. Overall 35 to 45 percent and the whole-project ETA TBD are unchanged; no new overall estimate is inferred. The merge
+  SHA and post-merge CI are recorded at the next authorized update.
+- **`DP-045`** stays PROPOSED except D12 to D15.
+
 ---
 
 ## ADR template (copy, do not edit above the line)
