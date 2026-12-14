@@ -113,21 +113,22 @@ def test_no_dynamic_route_names_these_classes_or_modules():
 def test_the_engine_getattr_dispatch_targets_only_the_repository():
     """The engine's dynamic dispatch in production code cannot reach the five.
 
-    Four sites, each pinned exactly; any other site fails. The second (ADR-0151 s11), the third (ADR-0155 s5) and the fourth
-    (ADR-0156 s5) each read a dataclass's own fields to serialize a Tajika component payload: the attribute name comes only
-    from `dataclasses.fields`, which never names a method, and none of the three modules imports anything from
-    `engine.knowledge`, so none can hold one of the five (IMPORTERS pins who can).
+    Five sites, each pinned exactly; any other site fails. The second (ADR-0151 s11), the third (ADR-0155 s5), the fourth
+    (ADR-0156 s5) and the fifth (ADR-0158 s5) each read a dataclass's own fields to serialize a VARSHAPHAL component payload:
+    the attribute name comes only from `dataclasses.fields`, which never names a method, and none of the four modules imports
+    anything from `engine.knowledge`, so none can hold one of the five (IMPORTERS pins who can).
     """
 
     sites = [(relative, ast.unparse(node)) for relative, tree in _outside().items() if relative.startswith("engine/")
              for node in ast.walk(tree)
              if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == "getattr"]
     assert sorted(sites) == [("engine/knowledge/registry.py", "getattr(KnowledgeRepository, name)"),
+                             ("engine/varshaphal/mudda_dasha.py", "getattr(value, field.name)"),
                              ("engine/varshaphal/tajika_aspect.py", "getattr(value, field.name)"),
                              ("engine/varshaphal/tajika_dignity.py", "getattr(value, field.name)"),
                              ("engine/varshaphal/varshesh.py", "getattr(value, field.name)")]
     for module in ("engine/varshaphal/tajika_dignity.py", "engine/varshaphal/tajika_aspect.py",
-                   "engine/varshaphal/varshesh.py"):
+                   "engine/varshaphal/varshesh.py", "engine/varshaphal/mudda_dasha.py"):
         tree = _outside()[module]
         comprehension = next(node for node in ast.walk(tree) if isinstance(node, ast.DictComp)
                              and "getattr(value, field.name)" in ast.unparse(node))

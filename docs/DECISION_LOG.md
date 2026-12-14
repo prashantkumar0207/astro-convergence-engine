@@ -20409,6 +20409,648 @@ the outstanding gap.
 - backend planning closed;
 - no backend implementation, real data, provisioning or deployment.
 
+## ADR-0158 - VARSHAPHAL P5 (MUDDA_DASHA_V1) authorized; D12 Y1, D13 TF, D14 G and D15 2 ratified (owner decision)
+
+- **Date:** 2026-12-13
+- **Status:** **ACCEPTED** (owner decision) for s1 and s2. Every later section is Claude's record for the CEO's checkpoint, not a
+  ratification.
+
+### 1. Owner instruction
+
+PR #85 comment `7675206726`, 2026-12-13T15:40:44Z. The owner replied "approved" to the CEO's consolidated P5 methodology and
+authorization proposal; the comment records that approval. ASCII transcription; the section sign is written "ss" and the dash "-":
+
+> Owner ratification - P5 MUDDA_DASHA_V1
+>
+> Owner replied approved to the CEO's consolidated P5 methodology and authorization proposal. Baseline independently rechecked: main
+> `4b9c689c5d6cd470baaaf671044d6547280b3a06`, P4 closure comment `7675150755`.
+>
+> Owner ratifies P5 decisions D12=Y1 (true solar motion), D13=TF (time fraction), D14=G (Gauri multipliers), D15=2
+> (period/subperiod).
+>
+> Authorize MUDDA_DASHA_V1 only under DP-045 ss10-13. Before code freeze, reconcile W1's reported Sun 10/18 discrepancy against the
+> owner-held witness (record actual finding, not assumed discrepancy), verify the complete subperiod table, and explicitly freeze
+> fragment subdivision, crossing uncertainty and zero-duration handling. Prefer G multipliers applied to each fragment's actual
+> length, disclosed as an ACE convention where unwitnessed.
+>
+> Reuse certified kernels; preserve P1-P4 lineage, independent validation, protected holdout and M1-M7 gates. No angular fallback
+> for unresolved TF. Freeze solver, decision surfaces and measurable acceptance criteria before code; distinguish exact rational
+> weights from numerical crossing enclosures. No changes to certified calculation kernels authorized.
+>
+> Reconcile P4 closure comment 7675150755 and schedule records. P5 estimate: 2-3 working days, judgment-based. Return one
+> consolidated CEO checkpoint. No merge, P6, backend implementation, real data or prediction. DP-045 remains PROPOSED except
+> ratified decisions; P5 certification still requires CEO review and owner ratification.
+>
+> Claude to implement and self-audit within this scope. Master Control has made no implementation changes and has not independently
+> inspected the local working tree.
+
+The CEO's consolidated proposal itself was given to the owner outside the repository; only the owner's comment above is evidenced in
+Git or on the PR. Nothing here relies on the proposal's text beyond what the comment states.
+
+### 2. The decisions, as ratified
+
+| # | Decision | As ratified | `DP-045` |
+|---|---|---|---|
+| D12 | Mudda year scale | **Y1**, true solar motion: one "day" is one degree of the true Sun's motion from `SR(n)`; a period ends when the Sun has moved its cumulative days, so the year closes at `SR(n + 1)` | s10.3 |
+| D13 | Seed fraction | **TF**, the time fraction: the natal Moon's elapsed time in its nakshatra over the nakshatra's whole time, from the certified crossing kernel. No angular fallback when TF is unresolved | s10.3 |
+| D14 | Subperiods | **G**, the Gauri multipliers (Sun 4, Moon 8, Mars 5, Rahu 7, Jupiter 10, Saturn 6, Mercury 9, Ketu 5, Venus 6; over 60). Applied to each fragment's actual length, as an ACE convention where unwitnessed (the owner's preference; s5) | s10.3 |
+| D15 | Depth | **2**: period and subperiod | s10.3 |
+
+- **Authorized:** P5, `MUDDA_DASHA_V1`, only, under `DP-045` ss10 to 13. The instruction requires, in this order:
+  - before the code freeze: W1's Sun 10/18 reading reconciled against the owner-held witness, with the actual finding recorded; the
+    complete subperiod table verified; the fragment subdivision, the crossing uncertainty and zero-duration handling frozen (s3, s5);
+  - the solver, the decision surfaces and measurable acceptance criteria frozen before code, with exact rational weights kept apart
+    from numerical crossing enclosures (s5);
+  - the certified kernels reused and none changed; the P1 to P4 lineage, independent validation, the protected holdout and the M1 to
+    M7 gates preserved;
+  - the P4 closure (comment `7675150755`) and the schedule records reconciled (s4);
+  - one consolidated CEO checkpoint.
+- **Not authorized:** a merge; P6 or any other package; backend implementation; real data; prediction. `DP-045` stays `PROPOSED`;
+  only D12 to D15 are taken from it. P5's certification still needs the CEO's review and the owner's ratification.
+
+### 3. W1 7.9 and 7.1 verified before the freeze (2026-12-13)
+
+- **Witness:** W1, Balabhadra's *Hayanaratna*, critical edition and translation by M. Gansten (Brill, 2020, open access, CC BY 4.0),
+  the owner's library copy, read-only.
+  - SHA-256 `d2c4eff162a9db71273e872e2e9dc7868095727d50679ea78b89e7f9367f4215`, recomputed on 2026-12-13; equal to `DP-045` s2.1's.
+  - Printed page = PDF page - 15 (`DP-045` s2.1). Read at printed 841 to 859 (7.9) and 747 to 753 (7.1), from the text layer and
+    from page images rendered outside the repository at printed 844, 845 and 847. No page image or transcription of the witness
+    enters the repository beyond the numbers and short quotations below, cited with attribution under CC BY 4.0.
+
+**3.1 The Sun 10/18 reading: the actual finding.**
+
+| Place in W1 | What it gives for the Sun's period in the worked example (year 8, natal Rohini, 40 ghatis elapsed, 20 remaining) |
+|---|---|
+| Printed 844, Sanskrit, line 5 | "tato raveh 18" (then the Sun's 18). The critical apparatus on printed 844 has no entry for line 5: no witness collated there reads otherwise |
+| Printed 845, English translation | "then 10 [days] for the sun" |
+| Printed 842 (Sanskrit table), 843 (English table) and 847 (subperiod table) | The Sun's period is 18 days in each |
+| The example's own sum | 20 + 18 + 30 + 21 + 54 + 48 + 57 + 51 + 21 + 40 = 360, the year. With 10 in place of 18 it is 352 |
+
+- **Finding:** the discrepancy is real and confined to the English rendering on printed 845. The edited Sanskrit at that place, every
+  table and the year's own total give 18. ACE reads the Sun's period as 18 days. The English "10" is recorded as a slip of the
+  translation (an inference from the four agreeing places; the edition does not comment on it).
+- **Consequence:** none for the rule. "Sun 10" is kept as a negative control (s5.11, NC8): it must fail M1 (the year sums to 352)
+  and M3.
+
+**3.2 The complete subperiod table (printed 847), verified.**
+- All 81 cells (nine periods by nine subperiods, in days and ghatis) were read from the text layer and checked against the page
+  image. Every cell equals `L x m / 60` exactly, where `L` is the period's days and `m` the subperiod lord's multiplier; for
+  example Sun-Moon `18 x 8 / 60 = 2;24` and Venus-Jupiter `60 x 10 / 60 = 10;0`. Each column begins with the period's own lord and
+  follows the order Sun, Moon, Mars, Rahu, Jupiter, Saturn, Mercury, Ketu, Venus. Each column sums to its period. 81 of 81 agree; no
+  cell differs.
+- The table's cumulative row (18, 48, 69, 123, 171, 228, 279, 300, 360) and multiplier row (4, 8, 5, 7, 10, 6, 9, 5, 6) agree with
+  the lengths and with `DP-045` s10.2.
+- The Sanskrit table on printed 846 has manuscript variants in its apparatus (for example 1|19 for 1|12 in G); the edited values are
+  those of printed 847 and are used. Footnote 90 (printed 844 to 845) states that the multipliers are not proportional to the
+  periods, as `DP-045` s10.2 records.
+
+**3.3 The other rules P5 reads, rechecked.**
+
+| Rule | W1 | Finding |
+|---|---|---|
+| Lords, order, lengths; three nakshatras each from Krttika | 7.9, printed 841 (verse) and 843 (table) | As `DP-045` s10.2 |
+| Seed: the first period multiplied by the elapsed and remaining ghatis of the Moon's course through the asterism, divided by all the nadis of the asterism; remaining part first, elapsed part last | printed 843 (rule), 843 to 845 (example: Venus 60 x 40 / 60 = 40 elapsed, 60 x 20 / 60 = 20 remaining) | A time fraction (D13 = TF). The example uses a 60-ghati asterism; ACE uses the asterism's actual time |
+| Misra's rule for the year's first lord | printed 845 (verse), 844 (Sanskrit) | As `DP-045` s10.2. Example: Rohini gives the Moon in the first year, Mars in the second, Rahu in the third (printed 843), Venus in the eighth (printed 845) |
+| Subperiods: multipliers over 60; the first belongs to the period's own lord, the others follow | printed 845 and the table on 847 | As `DP-045` s10.2 (D14 = G) |
+| The split first period's subperiods | not stated in 7.9 (printed 841 to 859 read) | Unwitnessed. Frozen as an ACE convention (s5.3) |
+| Year scale: solar days added to the Sun at the revolution; a period begins when the Sun reaches that longitude | 7.1, printed 751 (deducted-degree periods), with footnote 4 on printed 747: 360 solar "days", "each equalling the passage of the sun through one degree of the ecliptic" | The Y1 framework (D12). 7.9 itself does not restate it; the G manuscript's addition to the table on printed 842 names the year's period days solar (apparatus to line 17) |
+
+- **No discrepancy** other than s3.1 was found between W1 and `DP-045` s10.
+- **Independence, disclosed:** one reader (Claude). The 81-cell check is arithmetic against the text layer, with the page image
+  read for agreement. The CEO can check each row at its locator.
+
+### 4. P4 closure reconciliation (CEO comment `7675150755`)
+
+- **CEO verification of the final records delta, PASS:** PR #85 comment `7673447401`, 2026-12-13T13:48:05Z, at the exact head
+  `60e4daf50d9ebf01995285c707cba6b5a4f662a5`; CI `49110443285` there, 4/4 (2026-12-13T12:37:37Z to 13:08:46Z).
+- **Merge:** PR #85 merged normally at `4b9c689c5d6cd470baaaf671044d6547280b3a06`, 2026-12-13T14:55:37Z (author time
+  2026-12-13T20:25:37+05:30); parents `db7aa38a3b302df2ce504c45e309efcea70cc9db` and
+  `60e4daf50d9ebf01995285c707cba6b5a4f662a5`, in that order; its tree `89534ae650a3546181ca03603732252fa470e3e5` equals the final
+  head's. Branch `varshesh-v1` kept at `60e4daf`.
+- **Post-merge CI:** `49124434024` at `4b9c689`, 4/4 (2026-12-13T14:55:40Z to 15:23:49Z).
+- **Closure checkpoint:** PR #85 comment `7674955942`, 2026-12-13T15:24:25Z.
+- **CEO closure verification PASS:** comment `7675150755`, 2026-12-13T15:37:03Z. It asks that the exact SHA, CI, merge time and the
+  verdict be recorded at the next authorized records update, with schedule actuals and the working-day variance unknown, and no
+  separate documentation PR. This section, the state and handoff records and the schedule log's S12 row are that record.
+- **Effect:** `VARSHESH_V1` is in force on `main` from `4b9c689`, as certified support, not production analytical admission or
+  predictive validity. `ADR-0156` is closed. Varshaphal has 4 of 6 packages certified. The B2 to B7 archives are on `main`; the B0,
+  B1 and review-message gap stays accepted (`ADR-0157` s7.5).
+- **Schedule:** P4's merge completes S11's actuals: first commit to merge 2 d 10 h 39 min of calendar time (2026-12-11T04:16:17Z to
+  2026-12-13T14:55:37Z); working days not evidenced, so the variance against S3's "1 to 2 working days" is unknown. P5's estimate
+  of 2 to 3 working days (judgment-based) is restated by the owner and is in force; P6 2 to 3 and the integrated exit 1 are not
+  re-estimated. Overall 35 to 45 percent and the whole-project ETA TBD are unchanged (S11).
+
+### 5. Design freeze, before code (2026-12-13)
+
+Frozen in this commit, before any P5 code exists. `reports/mudda_dasha_v1/freeze.json` (committed here) holds the known answers of
+s5.9, derived in exact arithmetic from W1's numbers by `reports/mudda_dasha_v1/derive_freeze.py` (committed here; it imports nothing
+from `engine`), the definitions of the hermetic baseline's births and of the constructed boundary births. The holdout seed is the
+full SHA of this commit (s5.10).
+
+| File | SHA-256 |
+|---|---|
+| `reports/mudda_dasha_v1/freeze.json` | `5ada0bf0337a3582d7916a013db685f9c9ff7c5e2d6e040abdc3c980b4b3b4a5` |
+| `reports/mudda_dasha_v1/derive_freeze.py` | `c931ff1fa991ea26c0c50936ff0167182c1a2d72d76cb15cad6d2abcad727b0c` |
+
+**Exact and numerical, kept apart.** Every weight in P5 is an exact rational: the lengths, the multipliers, the year of 360, the
+fraction `f` once its instants are given, and every boundary's degree offset. Only four things are numerical: the Moon's crossing
+instants that give `f`, the natal Sun, the Sun's crossing instants that place a boundary in time, and P1's two return intervals. Each
+numerical value is carried as an enclosure with the certified kernel's guarantee; no numerical value enters a weight.
+
+#### 5.1 Lords, order, lengths and the year's first lord (W1 7.9; `DP-045` s10.2)
+
+- **Order** `ORDER` = Sun, Moon, Mars, Rahu, Jupiter, Saturn, Mercury, Ketu, Venus. **Days** `DAYS` = 18, 30, 21, 54, 48, 57, 51,
+  21, 60 (sum 360). **Multipliers** `MULTIPLIERS` = 4, 8, 5, 7, 10, 6, 9, 5, 6 (sum 60).
+- **Nakshatra lord.** For the natal Moon's nakshatra `N` (1 = Ashvini to 27 = Revati), the Gauri lord is `ORDER[(N - 3) mod 9]`
+  (Krttika, 3, is the Sun's; each lord rules three nakshatras nine apart).
+- **The year's first lord (Misra; W1 printed 845).** For P1's completed years `n` (1 to 119), `ORDER[(n + N - 3) mod 9]`. This is
+  W1's `(n + N - 2) mod 9` with remainder 0 read as Venus, written zero-based. It equals the nakshatra lord stepped `n` times
+  through `ORDER` (M2).
+
+#### 5.2 The year's periods and subperiods, in degrees (D12 Y1, D14 G, D15 2; the ACE conventions)
+
+With `L0` the first lord's days and `f` the seed fraction (s5.4), the year has **ten periods, always**, in this order:
+
+| Index | Lord | Kind | Length (degrees) |
+|---|---|---|---|
+| 0 | the first lord | `remaining` | `(1 - f) L0` |
+| 1 to 8 | the next eight lords of `ORDER`, in order | `full` | their days |
+| 9 | the first lord | `elapsed` | `f L0` |
+
+- The periods sum to 360 exactly. Period `k` starts at `S_k`: `S_0 = 0`, `S_1 = (1 - f) L0`, `S_(k+1) = S_k + DAYS[lord k]` for
+  `k` 1 to 8, so `S_9 = 360 - f L0`; the year ends at 360.
+- **Subperiods (D14 = G).** Within a period of length `X` whose lord is `p`, **nine subperiods, always**, in `ORDER` beginning with
+  `p`, the `j`-th of length `X x MULTIPLIERS[its lord] / 60`. They sum to `X` exactly.
+- **Fragment subdivision (ACE convention C1, the owner's preference; unwitnessed in W1 7.9, s3.3).** Each fragment, `remaining` and
+  `elapsed`, is subdivided on its own actual length, from the first lord, exactly as a full period of that length. It is not the cut
+  of one whole period (NC10).
+- **Zero duration (ACE convention C2).** The structure is fixed: ten periods and ninety subperiods, whatever `f` is. A period or
+  subperiod of length zero (the `remaining` fragment and its subperiods at `f = 1`, the `elapsed` fragment and its subperiods at
+  `f = 0`) is kept in place, with `start = end`; it owns no offset and no instant (s5.6). Nothing is dropped, merged or re-ordered.
+- **Degree offsets are affine in `f`, exactly.** Every boundary (each subperiod's start, and the year's end) is `D = a + b f` with
+  exact rationals `a`, `b`:
+  - in the `remaining` fragment: `a = c L0`, `b = -c L0`;
+  - in full period `k`: `a = L0 + R_k + c DAYS[k]`, `b = -L0`, where `R_k` is the sum of the full periods before `k`;
+  - in the `elapsed` fragment: `a = 360`, `b = -(1 - c) L0`;
+  - the year's end: `a = 360`, `b = 0`;
+  - with `c` the cumulative multipliers before the subperiod, over 60.
+
+#### 5.3 The year scale (D12 = Y1) and the boundary solver
+
+- **A "day" is one degree** of the true Sun's motion: PARASHARI_LAHIRI's apparent geocentric sidereal Sun, the longitude
+  SOLAR_RETURN_V1 uses. A boundary at offset `D` falls at the instant in year `n` when the Sun's longitude is `S0 + D`, `S0` being the
+  natal Sun.
+- **The year's ends are P1's, never solved again.** `D = 0` is `SR(n)`: the base record's `return_julian_day` and `return_interval`.
+  `D = 360` is `SR(n + 1)`: its `next_return_julian_day` and `next_return_interval`.
+- **Every other boundary instant:** SOLAR_RETURN_V1's certified crossing kernel (`find_crossings("Sun", target, W0, W1,
+  PARASHARI_LAHIRI)`, `TIME_TOLERANCE_DAYS` = `TAU` = 1e-6 day) over the year's outer window `[W0, W1]` = `[return_interval[0],
+  next_return_interval[1]]`.
+  - Every event must have direction +1 and kind `crossing`. One or two events are admitted; two must lie more than 300 days apart.
+  - Of the events, the **first** is taken when `D <= 180`, and the **last** when `D > 180`. The window covers the Sun's motion from
+    just below `S0` to just above `S0 + 360`, so a target appears at most twice, 360 degrees apart. The rule picks the occurrence
+    whose unwrapped longitude is `S0 + D` (D in [0, 360]).
+  - Any other outcome (no event, a refused window, three events, a wrong direction or kind) leaves that boundary `UNKNOWN`. Nothing
+    is retried, widened or estimated.
+- **Targets are exact until the kernel.** `S0 + D` is formed in exact rationals from the float `S0` and the exact `D`, reduced mod
+  360, then rounded to a float: to nearest for a nominal target, downward for a lower bound and upward for an upper bound
+  (`math.nextafter` past the nearest when it is inexact). The rounding error, under 1e-13 degree, is three orders below what `TAU`
+  covers at the Sun's speed.
+
+#### 5.4 The seed (D13 = TF) and its crossings
+
+- **Nakshatra:** the certified classifier, VIMSHOTTARI_V1's exact `[start, end)` rule (`ADR-0071`), read through
+  `vimshottari_from_snapshot(snapshot, depth=1)` on SOLAR_RETURN_V1's `natal_parent(t, latitude, longitude).snapshot`:
+  `seed_nakshatra_number`, with its disclosure field `seed_boundary_convention` and the `ADR-0073` distance
+  `seed_nakshatra_boundary_arcsec` (H-07, H-08). P5 holds no second copy of the classifier. The arc fraction
+  `seed_elapsed_fraction` is never read (no angular fallback).
+- **The time fraction.** For a nakshatra `N` with start `(N - 1) x 40/3` and end `N x 40/3` (mod 360; the exact span is
+  VIMSHOTTARI_V1's `NAK_SPAN`), its entry `t_in` and exit `t_out` are the Moon's crossings of those longitudes, each from the
+  crossing kernel (`find_crossings("Moon", ...)`, `TAU`). Then `f = (t - t_in) / (t_out - t_in)` for a birth `t`, exactly, clipped
+  to `[0, 1]`.
+- **Search windows:** entry in `[u0 - 1.5, u0 + 0.5]` and exit in `[u1 - 0.5, u1 + 1.5]` days, `[u0, u1]` being the base's natal
+  interval. The Moon covers a nakshatra in at most 1.15 days and at most 32 degrees in two days, so each window holds exactly one
+  crossing of its longitude. Exactly one event, direction +1, kind `crossing`, is required in each. The entry must not be later than
+  `u0 + TAU`, nor the exit earlier than `u1 - TAU`.
+- **No angular fallback.** When a crossing is not resolved as above, `f` and every boundary instant that depends on it are
+  `UNKNOWN`, with the reason. The lords, which depend on `N` only, are still given. `seed_elapsed_fraction` (AF) is never substituted
+  (NC5; MU-list).
+
+#### 5.5 The birth-time interval: seed cells, enclosures and the recorded birth
+
+- **Seed cells.** The classifier is read at the natal interval's ends `u0` and `u1`.
+  - The same `N` at both ends: **one cell**, births `[u0, u1]`. The Moon is direct, and moves at most `RATE_BOUNDS["Moon"]` = 16
+    degrees a day (P1), under 1.4 degrees across the widest interval (two hours), so it cannot leave and re-enter a nakshatra inside
+    it.
+  - `N(u1) = N(u0) + 1` (mod 27): **two cells.** The crossing `c` of `N(u1)`'s start is found by the kernel in `[u0 - 0.5, u1 + 0.5]`
+    (exactly one event, direction +1, within `[u0 - TAU, u1 + TAU]`).
+    - Cell A, nakshatra `N(u0)`: births `[u0, min(u1, c + TAU)]`, `t_out = c`.
+    - Cell B, nakshatra `N(u1)`: births `[max(u0, c - TAU), u1]`, `t_in = c`.
+    - The cells overlap on `c`'s tolerance, so a birth there is covered by both.
+  - Anything else: every output `UNKNOWN`.
+- **The fraction's enclosure in a cell.** `f` is monotone in each of `t`, `t_in` and `t_out` when the others are fixed. Its least
+  and greatest values over the box (`t` over the cell's births, `t_in` and `t_out` each within `TAU` of their found instants) are
+  therefore taken at corners. They are computed exactly over the eight corners, then clipped to `[0, 1]`.
+- **A boundary's enclosure in a cell.**
+  - Offset: `D` over `f`'s enclosure, exactly (affine, so its ends).
+  - Natal Sun: `S0` over the whole natal interval, from `S0(u0)` to `S0(u1)` (unwrapped). The sidereal Sun is strictly increasing
+    over the domain, SOLAR_RETURN_V1's premise.
+  - Targets: `T_lo = S0(u0) + D_lo` and `T_hi = S0(u1) + D_hi`.
+  - Instant: `[B(T_lo) - TAU, B(T_hi) + TAU]`, `B` being s5.3's solver. When `D_lo = 0` the lower end is `return_interval[0]`;
+    when `D_hi = 360` the upper end is `next_return_interval[1]`. When `D_lo = D_hi = 0` the enclosure is `return_interval`; when
+    `D_lo = D_hi = 360`, `next_return_interval`.
+  - The Sun's longitude is increasing in time, and `T` lies in `[T_lo, T_hi]` for every birth of the cell, so `B` of every birth's
+    target lies in the enclosure. It is sound, not tight. `S0` and `f` move together in time, and their bounds are taken
+    independently.
+- **The recorded birth** `t_b` (the base's natal instant). Its nakshatra is the classifier's at `t_b`, and its cell the one with that
+  nakshatra. Then, at nominal values:
+  - `f_b = (t_b - t_in) / (t_out - t_in)` exactly, from the found instants, clipped;
+  - the exact hierarchy at `f_b`;
+  - the nominal instants `B(S0(t_b) + D)`, with `D = 0` and `D = 360` being P1's `return_julian_day` and `next_return_julian_day`.
+
+  The nominal instants are each within `TAU` of the kernel's root. They are the record's at-recorded values, not a claim about any
+  other birth.
+- **States** (P1's vocabulary):
+  - `seed.nakshatra` and `year_lord`: `STABLE` with one cell; `UNSTABLE` with two, both values attained (each holds at an end of
+    the natal interval); `UNKNOWN` otherwise, with the reason.
+  - Each cell's `fraction` and each of its boundaries: `ENCLOSED`, with the interval, or `UNKNOWN`, with the reason.
+  - No combination is reported across components or cells.
+
+#### 5.6 Membership, `[start, end)` (M7)
+
+- **On the degree scale, exact:** `locate(hierarchy, offset)` gives the period and the subperiod whose `[start, end)` holds an exact
+  offset in `[0, 360)`. A zero-length span holds nothing, so an offset at its start belongs to the next span that is not empty.
+  `360` belongs to the next year and is refused.
+- **On the time scale, with the enclosures:** `membership(component, julian_day)` gives, for the instant:
+  - the year: P1's vocabulary (`before`, `boundary_start`, `in_year`, `boundary_end`, `after`), on the base's two return intervals.
+    An instant in `SR(n + 1)`'s interval belongs to no year (P1); the year's last period ends there.
+  - for each level (period, subperiod), in each cell:
+    - `BOUNDARY` when the instant lies in a boundary's closed enclosure;
+    - otherwise `ASSIGNED` to the span between the last enclosure below it and the first above it;
+    - `UNKNOWN` when a neighbouring enclosure is `UNKNOWN`.
+
+    Across cells: `ASSIGNED` only when every cell assigns the same lords; `AMBIGUOUS` when the cells assign different ones;
+    otherwise the most cautious state (`UNKNOWN` over `BOUNDARY`).
+- An instant is never assigned inside an enclosure, and a zero-length span, whose two enclosures coincide, is never assigned.
+
+#### 5.7 Module, API and isolation
+
+**One new module,** `engine/varshaphal/mudda_dasha.py`. Public API, exactly:
+
+| Name | What |
+|---|---|
+| `MuddaDashaError` | Every refusal |
+| `nakshatra_lord(nakshatra)` | s5.1 |
+| `year_lord(nakshatra, completed_years)` | s5.1 (Misra) |
+| `hierarchy(nakshatra, completed_years, fraction)` -> `Hierarchy` | s5.2 at an exact `fraction` in `[0, 1]` |
+| `boundary_offsets(nakshatra, completed_years)` | The 91 boundaries' exact `(a, b)`, in order: the ninety subperiods' starts, then the year's end |
+| `locate(hierarchy, offset)` | s5.6, the degree scale |
+| `issue_component(store, entities, base)` -> `MuddaComponent` | s5.5 |
+| `membership(component, julian_day)` -> `Membership` | s5.6, the time scale |
+| `component_payload(component)` | Its canonical bytes |
+
+- `Hierarchy`, `Span`, `SeedCell`, `Boundary`, `MuddaState`, `Membership` and `MuddaComponent` are frozen dataclasses.
+- Refused:
+  - a nakshatra outside 1 to 27, or completed years outside 1 to 119 (0 is admitted by `year_lord` and `hierarchy` only, for W1's
+    first-year example);
+  - a fraction that is not an exact `Fraction` or `int` in `[0, 1]`, or that is a bool;
+  - an offset outside `[0, 360)`;
+  - a non-finite or non-float instant;
+  - a base that does not verify, as P4 refuses one: unknown, malformed, tampered, hand-built, relabelled or superseded; a wrong
+    store; an `AnnualBase` object in place of an identity.
+
+**Isolation (M8).** It imports only:
+- the standard library;
+- `engine.varshaphal.record` (P1);
+- `engine.transits.solar_return` (`natal_parent`, `SolarReturnError`);
+- `engine.transits.crossing` (`find_crossings`, `TIME_TOLERANCE_DAYS`);
+- `engine.dasha.vimshottari` (`vimshottari_from_snapshot`);
+- `engine.dasha.tables` (`NAK_SPAN`);
+- `engine.astronomy.profile` (`PARASHARI_LAHIRI`).
+
+Nothing from `engine.parashari`, `engine.astrology`, KP, interpretation, convergence, or P2 to P4. No other engine module imports it.
+Every file of P1 to P4, SOLAR_RETURN_V1, the crossing kernel, VIMSHOTTARI_V1 and CONVERGENCE stays byte-identical to `4b9c689`.
+
+**Amendment of P1's R8, narrow, declared now.** P1's certifier checks every `engine/varshaphal/*.py` against `ADR-0150` s3.1's
+import list, which names neither `engine.transits.crossing` nor `engine.dasha`. `DP-045` s12.1 names P5's dependencies as the
+certified nakshatra classifier and `SOLAR_RETURN_V1`'s kernel. The owner's instruction is to reuse the certified kernels.
+- **The amendment:** `scripts/certify_varsha_record.py` gains a per-file allowance. `mudda_dasha.py` alone may also import
+  `engine.transits.crossing`, `engine.dasha.vimshottari` and `engine.dasha.tables`. Nothing else in the rule changes.
+- **Its negative controls (M10, NC19 and NC20):**
+  - NC19: R8 still rejects `engine.transits.crossing` planted in another VARSHAPHAL module;
+  - NC20: R8 still rejects `engine.parashari` planted in `mudda_dasha.py`.
+- **Effect on P1's evidence:** P1's certifier blob changes; its certification artifact is regenerated. No P1 calculation, gate or
+  threshold changes. No other certifier pins P1's certifier.
+
+#### 5.8 Constants
+
+- New, all integers or exact: `ORDER`, `DAYS`, `MULTIPLIERS`, `YEAR = 360`, `SCALE = 60`, `KINDS = ("remaining", "full",
+  "elapsed")`; the Moon's windows 1.5 and 0.5 days (s5.4); the two-event separation of 300 days (s5.3).
+- Inherited, read from the modules, never copied: `TAU` (the kernel's `TIME_TOLERANCE_DAYS`, also P1's `TAU`), P1's
+  `RATE_BOUNDS["Moon"]`, `NAK_SPAN`.
+- The choices are recorded in each component: D12 Y1, D13 TF, D14 G, D15 2, C1 and C2.
+
+#### 5.9 Acceptance criteria
+
+| # | Gate | Passes when |
+|---|---|---|
+| M1 | Exact sums (`DP-045` M1) | For every `N` 1 to 27 and `n` 1 to 119 at `f` in {0, 1/4, 1/2, 2/3, 3/4, 1, 1/2^52, 1 - 1/2^52}, and for each of the nine first lords at 200 seeded rationals: ten periods summing to 360 and ninety subperiods, each nine summing to their period, by `Fraction` equality; starts and ends contiguous; `boundary_offsets` equal to the hierarchy's starts at every `f`; on the holdout, every cell's nominal hierarchy the same |
+| M2 | Misra equal to stepping (`DP-045` M2) | `year_lord` equals the nakshatra lord stepped `n` times, and the validator's independent stepping, for every `N` 1 to 27 and `n` 0 to 119; W1's Rohini examples (n 0 Moon, 1 Mars, 2 Rahu, 7 Venus) |
+| M3 | W1's known answers (`DP-045` M3) | (a) every one of the 81 cells of printed 847 (days and ghatis), the cumulative row and the multipliers, from `hierarchy`'s full periods; (b) W1's year-8 example (Rohini, `f` = 40/60): Venus 20, Sun 18, Moon 30, Mars 21, Rahu 54, Jupiter 48, Saturn 57, Mercury 51, Ketu 21, Venus 40; (c) `DP-045` s10.2's worked example (Rohini, `f` = 1/4, `n` = 10: Mars 63/4 first, Mars 21/4 last); (d) the frozen C1 and C2 cases K5 to K7 of `freeze.json`, every span exactly |
+| M4 | The year closes at `SR(n + 1)` (`DP-045` M4) | On every holdout component and cell: the last boundary's nominal instant is `next_return_julian_day` and its enclosure `next_return_interval`, both P1's; the kernel's own crossing of `S0` in the window's last occurrence lies within `next_return_interval` and within `2 TAU` of `next_return_julian_day`; Y3 (360 civil days) and Y4 (365;15,31,30) are rejected (NC2, NC4) |
+| M5 | Seed near nakshatra boundaries, root-found (`DP-045` M5) | The constructed births of `freeze.json` (s5.10), each around a Moon crossing found by the validator: (a) an interval straddling the crossing gives `seed.nakshatra` and `year_lord` `UNSTABLE`, two cells, both values, and the validator's scan finds both; (b) a second-precision birth 2 s before a crossing is one cell with the `remaining` fragment's length under 0.001 degree, and 2 s after, the `elapsed` fragment's; (c) `f` exactly 0 and 1 and one ULP inside them give C2's structure; (d) the seed's nakshatra and boundary distance equal VIMSHOTTARI_V1's for every holdout and constructed birth; (e) an unresolved crossing (the kernel's result forced empty) gives `UNKNOWN` boundaries, the lords still given, and no arc fraction anywhere in the component |
+| M6 | Hermetic baseline, H-05 (`DP-045` M6) | `reports/mudda_dasha_v1/baseline.json`, the validator's nominal timelines for `freeze.json`'s seven baseline births, committed with the validator before the holdout: the engine's nakshatra, lords and exact `(a, b)` equal; `f_b` within 1e-8; every nominal instant within `4 TAU`. A mutated seed (N + 1; AF for TF) and a mutated year-lord anchor (`n + 1`; Mahadeva's Ardra start) each fail it (NC5, NC6, NC7) |
+| M7 | Membership `[start, end)` (`DP-045` M7) | (a) `locate` at every boundary of the holdout's nominal hierarchies and of K5 to K7: the offset `D` itself gives the span that starts there (or the next non-empty one); `D - 2^-40` gives the span before; zero-length spans never returned; 360 refused. (b) `membership` on each holdout component: the instant at each nominal boundary is `BOUNDARY`; one `TAU` beyond each enclosure's ends is `ASSIGNED` to the adjacent span (where the neighbouring enclosures leave room); inside either return interval the year is `boundary_start` or `boundary_end` and nothing is assigned |
+| M8 | Isolation | s5.7's import rule by syntax tree; no engine module imports `mudda_dasha`; P1 to P4, SOLAR_RETURN_V1, the crossing kernel, VIMSHOTTARI_V1 and CONVERGENCE equal `4b9c689` by blob; the module contains no `seed_elapsed_fraction`, no nakshatra arithmetic of its own (no `floor` or `//` on a longitude), no `40/3` literal |
+| M9 | Component, lineage and stability | (a) On the 24 holdout births: each component names its base; the base unchanged; a reissue byte-identical; the payload has exactly s5.5's fields. (b) Against the validator's scan of each natal interval (its ends, seven interior points, and each side of any crossing within it, at 1e-5 day): every scanned birth's nakshatra is a possible one, its `f` lies in its cell's enclosure, and each of its 91 boundary instants (the ninety subperiods' starts and the year's end) in its enclosure. (c) Where the recorded Moon is at least 0.01 degree from a nakshatra boundary: the nakshatra and lords equal the validator's, `f_b` within 1e-8, every nominal instant within `4 TAU`. (d) At least 20 of the 24 `year_lord` outputs `STABLE`, and at least 97 percent of all cells' boundaries `ENCLOSED` (enclosures may be wide, never missing without a reason). (e) Refusals, each with its own message: hand-built, relabelled, tampered, superseded, malformed identity, wrong store, `AnnualBase` object |
+| M10 | Negative controls | Every control of s5.11 is rejected by the gate named there |
+| M11 | Non-invasiveness and mutation | The pinned files equal `4b9c689` by raw bytes (P1's certifier excepted, s5.7, its diff confined to the per-file allowance). At least 30 named mutants (s5.11), all killed, any equivalent proved. pytest with no skip. Every prior certifier and validator passes; every other artifact differs only in volatile fields and the anti-fitting module count. CI 4/4 |
+
+**Expected consequence, declared now.** A new module, certifier and validator raise the anti-fitting module count in every artifact.
+C4's reachability counts change by the new public functions. The certification lists go from 30 and 28 to 31 and 29. P1's
+certification artifact changes with its certifier (s5.7).
+
+#### 5.10 Holdout, baseline and constructed births
+
+- **Seed:** the full SHA of the commit that introduces this section.
+- **Holdout:** 24 synthetic births from `SHA-256(seed:mudda:i)` by `ADR-0150` s4's rules, as P1 to P4 draw them. Precision cycles
+  through `second`, `minute` and `hour`, and certainty through `documented`, `reported` and `uncertain`. Expected values come only
+  from the independent validator. The holdout is used once.
+- **Baseline (M6):** the seven births of `freeze.json` (`baseline_births`). They are synthetic, fixed here, and include `n` = 1,
+  12 and 119, and 29 February. Their expected values are computed by the validator and committed with it, before the holdout is
+  drawn.
+- **Constructed (M5):** `freeze.json`'s `boundary_constructions`. Each names a synthetic search start, a nakshatra boundary and the
+  births built around the validator's root-found crossing.
+- **Order:** the module, its tests, the validator and `baseline.json` are committed before the holdout is drawn.
+- **The validator** imports nothing from `engine`. It builds every value by its own route:
+  - positions: the tropical apparent longitude less the true Lahiri ayanamsa, as P1's validator does;
+  - returns: SOLAR_RETURN_V1's independent finder;
+  - the Moon's crossings: its own bisection;
+  - the boundary instants: its own bisection on the Sun's advance from its own return;
+  - the nakshatra: by the `[start, end)` convention transcribed, not imported;
+  - the year lord: by stepping;
+  - the subperiods: W1's 81-cell table, read separately into the validator, scaled to each fragment.
+- **Development:** hand-made synthetic values only. No real or book chart. W1's and `DP-045` s10.2's examples are seeds and fractions,
+  not charts.
+
+#### 5.11 Negative controls and the mutation plan, named before code
+
+| NC | Substitution | Rejected by |
+|---|---|---|
+| NC1 | Vimshottari-proportional subperiods (D14 P) | M3 |
+| NC2 | Y3: 360 civil days from `SR(n)` | M4 |
+| NC3 | Y2: civil days scaled by `(SR(n+1) - SR(n)) / 360` | M6, M9(c) |
+| NC4 | Y4: the constant year 365;15,31,30 days | M4 |
+| NC5 | AF, the arc fraction, in place of TF | M6, M9(c) |
+| NC6 | Misra's anchor off by one (`n + N - 2` zero-based) | M2, M6 |
+| NC7 | Mahadeva's school (lords from Ardra) | M2, M6 |
+| NC8 | The Sun's period 10 (W1's English, printed 845) | M1, M3 |
+| NC9 | The elapsed fragment first, the remaining last | M3 |
+| NC10 | The fragments as the cut of one whole period (the remaining fragment holding the period's later subperiods) | M3 |
+| NC11 | The natal Sun's uncertainty dropped (`S0` at the recorded birth only) | M9(b) |
+| NC12 | One seed cell only (the nakshatra at the recorded birth only) | M5(a) |
+| NC13 | A hand-built base | M9(e) |
+| NC14 | An import of `engine.varshaphal.tajika_aspect` planted in the module | M8 |
+| NC15 | Subperiods always from the Sun, not from the period's lord | M3 |
+| NC16 | The other occurrence of a target (first and last exchanged) | M4, M6 |
+| NC17 | The year's last span closed at `SR(n + 1)` (its end owned by the year) | M7 |
+| NC18 | A zero-length fragment dropped (nine periods) | M1, M7 |
+| NC19 | `engine.transits.crossing` planted in another VARSHAPHAL module | M8 (P1's R8) |
+| NC20 | `engine.parashari` planted in `mudda_dasha.py` | M8 (P1's R8) |
+
+**Mutation plan (M11), MU1 to MU32:**
+
+| Range | Mutants |
+|---|---|
+| MU1 to MU4 (tables) | a day changed (Sun 10); a multiplier changed; the order of Rahu and Ketu exchanged; `SCALE` 59 |
+| MU5 to MU8 (lords) | the nakshatra lord from Ashvini; Misra's `n` dropped; Misra plus one; the stepping reversed |
+| MU9 to MU13 (hierarchy) | the fragments exchanged; the elapsed fragment `(1 - f) L0`; subperiods from the Sun; C1 replaced by the cut of the whole period; a zero-length period dropped |
+| MU14 to MU18 (seed) | `f` from the arc; `f` not clipped; `t_in` and `t_out` exchanged; the classifier read at the window's start; the entry window searched forward only |
+| MU19 to MU24 (enclosures) | `TAU` dropped from `f`'s corners; `S0` at the recorded birth only; `D` at the nominal `f` only; `TAU` dropped from the instant; the second cell dropped; the cells not overlapped |
+| MU25 to MU28 (solver) | the first event always; the last event always; `D = 360` re-solved by the kernel; the window's start at `return_julian_day` |
+| MU29 to MU32 (record) | the superseded check dropped; `[start, end]` for `locate`; a boundary enclosure treated as assigned; the base's identity not named |
+
+#### 5.12 Non-claims
+
+- **Not a reading.** Periods are computed; they are not interpreted. No prediction, timing claim or confidence is produced.
+- **Only the Gauri mudda of W1 7.9**, with D12 to D15 and C1, C2. No deducted-degree, tasira, hour, hadda, natural or Balarama
+  periods; no monthly or daily revolution; no third level (`DP-045` s10.4).
+- **C1 and C2 are ACE conventions** (s5.2), the owner's preference where W1 is silent; disclosed in every component.
+- **The enclosures are sound, not tight** (s5.5).
+- **W1 was read by one reader** (s3).
+
+#### 5.13 Delegation screen (`ADR-0145`)
+
+Core design, implementation and certification, so Claude's. No Codex interface is available in this session, and no task is assigned.
+
+### 6. Erratum E1 to s5.9 M5(b): the near-zero fragment's bound (found before the certifier and the holdout, 2026-12-13)
+
+- **Found on the constructed births, not on the holdout.** The validator's constructed births of `freeze.json` (X1 to X3) were
+  issued through the module at `a396931`. The holdout has not been drawn.
+- **The frozen bound cannot be met by any implementation.** M5(b) asks that a second-precision birth 2 s before a crossing give a
+  `remaining` fragment, and 2 s after an `elapsed` fragment, under 0.001 degree. The fragment is exactly
+  `L0 |t_b - c| / (t_out - t_in)`. The construction puts `|t_b - c|` in `[2, 3)` s, and the Moon spends about 86 000 s in a
+  nakshatra, so the fragment is about `L0 / 34 000` degree. That exceeds 0.001 whenever `L0` exceeds about 34 (Rahu 54, Jupiter
+  48, Saturn 57, Mercury 51, Venus 60), whatever the code does.
+- **Measured** (module at `a396931`, every value from the engine; the validator's crossing agrees with the module's within
+  5e-10 day on each):
+
+  | Birth | First lord, `L0` | Fragment, degree | Frozen 0.001 | E1 bound `L0 / 24 000` |
+  |---|---|---|---|---|
+  | X1 2 s before | Rahu, 54 | 0.0018074 | exceeds | 0.00225, within |
+  | X1 2 s after | Jupiter, 48 | 0.0015566 | exceeds | 0.00200, within |
+  | X2 2 s before | Mars, 21 | 0.0006307 | within | 0.000875, within |
+  | X2 2 s after | Rahu, 54 | 0.0018078 | exceeds | 0.00225, within |
+  | X3 2 s before | Saturn, 57 | 0.0016271 | exceeds | 0.002375, within |
+  | X3 2 s after | Mercury, 51 | 0.0012523 | exceeds | 0.002125, within |
+
+- **The change: a derived bound in place of 0.001, and an exact check beside it.**
+  - (i) **Replaced:** the fragment is under `L0 x 3 s / (86 400 s x NAK_SPAN / RATE_BOUNDS["Moon"])` = `L0 / 24 000` degree
+    (at most 0.0025). 3 s is the construction's own upper limit on `|t_b - c|`. `NAK_SPAN / RATE_BOUNDS["Moon"]` (40/3 over 16
+    degrees a day, P1's bound) is the least time the Moon can spend in a nakshatra, 0.8333 day.
+  - (ii) **New, exact:** the fragment equals `L0 |t_b - c| / (t_out - t_in)` exactly, as a `Fraction` of the cell's own found
+    instants. The cell's crossing lies within `2 TAU` of the validator's root-found one.
+
+  Neither value was chosen against a case. The other parts of M5, and every other gate and threshold, are unchanged.
+- **Disclosure.** The frozen text of s5.9 is not edited; this section governs M5(b). The engine was not changed for E1. This is put
+  to the CEO at the checkpoint: E1 is Claude's correction, not a ratification.
+
+### 7. Implementation record and self-audit (2026-12-14; Claude's record for the CEO's checkpoint, not a ratification)
+
+#### 7.1 Commits, in order (branch `mudda-dasha-v1`, from `main` `4b9c689`)
+
+| Commit | What |
+|---|---|
+| `1b77fe9` | s1 to s4: the owner's authorization, D12 to D15, W1 verified before the freeze, P4 closure reconciled |
+| `eb84c5e` | s5: the design frozen before code; its full SHA is the holdout seed |
+| `a396931` | The module, its tests, the independent validator and `baseline.json`, committed before the holdout was drawn; P1's R8 per-file allowance |
+| `a6f2aac` | s6: Erratum E1 to M5(b), found on the constructed births before the certifier and the holdout |
+| `fc8c633` | The certifier (M1 to M11, NC1 to NC20), the mutation audit (MU1 to MU32), the registrations, `ENGINE_STATUS` 3.10.0, C4 |
+| `0fd9bea` | s7 E2: `baseline.json` normalized from CRLF to LF, its pin updated, the mutation audit rerun |
+| `2251731` | s7 E3: M11 records pytest's counts without the run's duration; the mutation audit rerun |
+| `33a3142` | Linux evidence: every certifier regenerated natively at `2251731` |
+
+The engine has not changed since `a396931`. No certified calculation kernel changed: every file of P1 to P4, SOLAR_RETURN_V1, the
+crossing kernel, VIMSHOTTARI_V1 and CONVERGENCE is byte-identical to `4b9c689` (M11: 126 files pinned, through P2's, P3's and P4's
+own pin sets and 31 new pins). P1's certifier is the one excepted file (s5.7).
+
+#### 7.2 Results (the builder's run; the verdict is the CEO's)
+
+- **The holdout was drawn once** (validator at `a6f2aac`, `python validate_mudda_dasha_holdout.py`, 2026-12-13) and passed on its
+  first run. Nothing was changed after the draw.
+  - 24 synthetic births, 8 each at second, minute and hour precision;
+  - `year_lord` `STABLE` on 23 of 24 (the floor is 20);
+  - 2275 of 2275 boundaries `ENCLOSED` (the floor is 97 percent);
+  - 19 838 scanned boundary instants, every one inside its enclosure;
+  - all 24 recorded births at least 0.01 degree from a nakshatra boundary, each equal to the validator's (`f_b` within 1e-8, every
+    nominal instant within `4 TAU`).
+- **The hermetic baseline (M6):** the engine equals the validator on all seven births: nakshatra, lords and exact `(a, b)`
+  identical; `f_b` within 5e-10; nominal instants within 3e-8 day.
+- **The certifier:** M1 to M11 PASS on Windows at `fc8c633` and `0fd9bea`, and natively on Linux at `fc8c633`, `0fd9bea` and
+  `2251731`.
+  - M1: 27 528 exact hierarchies. M2: 3240 Misra pairs. M3: 81 cells, K2, K3, K5 to K7.
+  - M4: 35 components. M5: 11 constructed births. M7: 24 components.
+  - M10: 20 of 20 controls rejected. M11: 126 files pinned; 32 of 32 mutants killed, none claimed equivalent (rerun
+    against each changed certifier, at `0fd9bea` and `2251731`: 32 of 32 killed each time).
+- **Linux** (`acemut` WSL, Ubuntu 24.04, Python 3.11.17, native clone at `2251731`): all 31 certifiers exit 0 with PASS (13 base
+  and 18 oracle-tier, P1's `certify_varsha_record` and `certify_mudda_dasha` among them); tier-0 pytest 5 passed. Against the
+  committed artifacts, `check_artifact_drift` reported only run metadata and three understood changes: the anti-fitting scan's
+  count, 262 production modules (259 before P5) with 0 findings; P1's R8 import inventory, gaining the three imports s5.7 allows
+  `mudda_dasha.py`; and M11's pytest field, now counts only (E3). Every other value, count and verdict is identical. Committed at
+  `33a3142`. A second, independent run of `certify_mudda_dasha` on Linux after that commit reproduced the three MUDDA artifacts
+  byte for byte, and `check_artifact_drift` then reported PASS (97 evidence files identical outside the volatile fields).
+- **pytest:** the full suite at `fc8c633` on Windows, 3660 passed, none skipped (22 min). E2 and E3 change no engine or test file;
+  the module's 136 tests pass, without a skip, inside M11 at every certifier run. The governance gates exit 0, and the drift gate
+  passes on the committed evidence.
+
+#### 7.3 Deviations from the frozen text, each disclosed
+
+1. **E1 (s6).** M5(b)'s 0.001 degree could not be met; replaced by the derived bound `L0 / 24 000` and an exact identity, before the
+   certifier and the holdout.
+2. **M1 strengthened.** The frozen sums telescope to 360 whatever the lengths: with the Sun's 10 the last subperiod silently
+   absorbs the 8 days, and the dev run showed M1 passing NC8. M1 now also checks every span's lord, kind and length against the
+   validator's own construction (its stepping, its days and W1's table read row-wise) at every frozen `N`, `n` and `f`. Stricter,
+   not looser.
+3. **NC16 is required of M4 only.** s5.11 names M4 and M6. No baseline birth has a target that occurs twice in its window, so the
+   exchange cannot show in M6. M4 rejects it (70 failures in the dev run).
+4. **M9(b) restates s5.5.** Besides the validator's scan, each cell's fraction enclosure must equal s5.5's eight corners, and each
+   boundary's enclosure s5.5's formula, computed in the certifier from the cell's own births and found instants. This kills MU19,
+   MU22 and MU28, which the scan alone could not see.
+5. **M5(a) checks the cells exactly:** births `[u0, min(u1, c + TAU)]` and `[max(u0, c - TAU), u1]`, and every fraction enclosure
+   inside `[0, 1]`.
+6. **P1's certifier, beyond the declared allowance:** R8's import loop moved into `enforce_imports(root)`, called by the gate on
+   `ROOT`. The rule is unchanged. This lets NC19 and NC20 run the gate's own rejection path (P4's H2 lesson), and M11 checks by
+   syntax tree that the gate calls it, with a control.
+7. **Three conformance fixes to the module before `a396931`**, found by reading s5.5 to s5.8 against it: `boundary_offsets` refuses
+   year 0; membership is `UNKNOWN` only when a neighbouring enclosure is `UNKNOWN`; the one-cell case reads P1's
+   `RATE_BOUNDS["Moon"]`.
+8. **Containment and coverage tests.** The Stage C `getattr` inventory gains the module's payload site under the same structural
+   checks. The C4 withdrawal control now withdraws both certified routes to `DashaPeriod` (VIMSHOTTARI_V1's and this module's) and
+   shows either alone keeps it covered.
+9. **The capability declaration** claims only what a gate reads: `ORDER`, `DAYS` and `MULTIPLIERS` are checked through the
+   callables against the validator's tables, never read by a gate, so they are not declared (S10 rejected the first draft).
+10. **`.gitattributes`:** the pinned freeze files and the baseline are never line-ending converted. Blobs unchanged.
+11. **E2, the baseline's line endings.** `baseline.json` was written on Windows by a shell redirect, so its lines ended in CRLF;
+    `-text` kept those bytes and the certifier pinned their hash, against the repository's LF convention. Before the Linux
+    evidence, the validator at `fc8c633` was rerun on Linux (Python 3.11.17): its output is byte-identical to the committed file
+    with every CR removed (SHA-256 `0f0ced1844fc65b6b3a0aa04918173bc5fd0c370fe14b672b1318e9b6e404fca`). E2 commits those LF
+    bytes and that pin; no value, birth or tolerance changed, and the hash check still rejects the old CRLF bytes. The mutation
+    audit records the certifier's hash, so it was rerun. Separately, `fc8c633`'s three MUDDA artifacts came from the Windows run
+    and were CRLF; the Linux evidence replaces them with LF, as for every other certifier.
+12. **E3, a duration in a certified field.** M11 recorded pytest's last line, duration included (`136 passed in 134.05s`).
+    `check_artifact_drift` found it differing between the Windows and the Linux runs at `0fd9bea`, outside its volatile fields,
+    so CI's regenerate-then-check step would have failed on every run. The gate is right and unchanged: the certifier now keeps
+    the counts only (`136 passed`), and still fails on any failure or skip. The mutation audit was rerun.
+
+#### 7.4 Self-audit
+
+- **Uncertainty guarantees.** Weights are exact `Fraction`s throughout; only instants are numerical. Every enclosure is sound by
+  construction (s5.5) and was checked against an independent scan at 19 838 instants. No angular fallback: with the Moon's crossing
+  forced empty the component is `UNKNOWN` with the lords still given, and no arc fraction appears anywhere (M5(e)).
+- **Independence.** The validator imports nothing from `engine` (each mode reports `engine_imported: false`). It builds positions as
+  tropical less ayanamsa, its own returns, its own crossings by bisection, its own nakshatra classifier and stepping, and W1's table
+  read a second time, row-wise. It shares the ephemeris files with the engine (disclosed).
+- **Not shown.** M11's CI 4 of 4 is the CI run on this branch's head, still to come. P1's certifier cannot run on Windows (its R2
+  needs the Linux `swetest`); its evidence is the Linux run.
+- **Open for the CEO.** E1 (s6), E2 and E3 (deviations 11 and 12); deviations 2, 3, 6 and 9 above; C1 and C2 as ACE conventions
+  (unwitnessed in W1, the owner's preference); W1 read by one reader.
+- **Not done, by instruction.** No merge, no P6, no backend, no real data, no prediction. DP-045 stays PROPOSED except D12 to D15.
+
+### 8. CEO PASS and owner ratification of P5 at `4e09188`; final records-only closure (2026-12-14)
+
+#### 8.1 The CEO's verdict (PR #86 comment `7699067087`, 2026-12-14T12:35:17Z; ASCII summary)
+
+The CEO reviewed the exact head `4e09188c0ab4e2eaf4ec201b367fa49add4085c4` against `main` `4b9c689`, with CI `49274576708` (4 of
+4 jobs at that head: validators, certifiers, the network-guard rerun, governance and drift).
+
+The review found:
+- the nine-commit sequence verified: the freeze `eb84c5e` before the implementation `a396931`, E1 before the certifier, the module
+  and the freeze unchanged since their commits;
+- all 234 pre-existing non-test engine blobs on `main` unchanged;
+- existing certification JSON changes confined to volatile metadata, the anti-fitting count 259 to 262 and P1's three permitted
+  imports;
+- the freeze and derivation SHA-256 recomputed and equal to s5's; the mutation record's module, runner and certifier hashes equal
+  to the final sources; 32 of 32 mutants killed, 20 of 20 controls, M1 to M11, 23 of 24 year lords stable (floor 20), 2275 of 2275
+  boundaries enclosed (floor 97 percent), 19 838 sampled instants.
+
+The verdict, item by item:
+- **P5: PASS.** No further technical remediation was requested.
+- **C1 and C2** are accepted as disclosed ACE conventions, not classical assertions, subject to the owner's ratification.
+- **E1, E2 and E3** are accepted. E1: the minimum transit time is 86400 x (40/3) / 16 = 72 000 s, and 3 / 72 000 = 1 / 24 000.
+  E2: the old baseline compared with the LF text, no value changed. E3: a nondeterministic duration removed, the gate unchanged.
+- **Accepted as disclosed:** M1's per-span checks; M9(b)'s explicit enclosure checks; M5(a); P1's narrow per-file R8 allowance and
+  its enforced rejection path (NC19 and NC20 observe the real exit 3 and the deleted-fail controls); the C4 withdrawal control's
+  two routes; NC16 required of M4 only, M6 and all its tolerances and other controls retained.
+- **Exact rational weights and numerical enclosures** are distinguished; an unresolved TF is never replaced by an arc fraction.
+- **Recorded limits of the review:** the builder's 3660 passed, 0 skipped and the 31 Linux certifier runs are reported execution
+  evidence, not a CEO rerun; CI verified independently. The builder's local working tree and the first-draw history were not
+  observed; the committed freeze order was verified.
+- **Scope of the certification:** calculation support only, not prediction or production analytical admission.
+
+#### 8.2 The independent source verification (the CEO's second reading of W1, in the same comment)
+
+The builder verified W1 before the freeze (s3). The CEO then read it a second time, independently:
+- the owner-held W1 PDF rehashed: SHA-256 `d2c4eff162a9db71273e872e2e9dc7868095727d50679ea78b89e7f9367f4215`;
+- printed pages 841 to 847 read, and the page images of printed pages 844 and 847 inspected;
+- **the Sun's days:** the Sanskrit example gives 18 and the English translation 10; 18 gives a total of 360 and 10 gives 352. The
+  correction to 18 is supported; that the 10 is a translation slip remains an inference, stated as such;
+- **the subperiod table:** printed page 847's numerical rows transcribed independently and compared, all 81 cells, with the freeze,
+  the validator's row-wise transcription and independently calculated integer-ghati products: 81 of 81 match, no discrepancy. The
+  lengths sum to 360 and the multipliers to 60.
+
+This is the same edition read by a second reader: not an independent historical witness and not empirical evidence. D12 Y1 remains
+the ratified, medium-confidence choice of source framework; D13 TF, D14 G and D15 2 are confirmed. No W1 text or page image is
+reproduced in this repository.
+
+#### 8.3 Owner ratification and conditional merge authorization (given in the builder's session, 2026-12-14, after the CEO's PASS; ASCII transcription)
+
+No PR comment carries it; the final records checkpoint on PR #86 quotes it.
+
+> I ratify MUDDA_DASHA_V1 at CEO-approved head 4e09188 and accept the verdict in PR #86 comment 7699067087, including C1, C2 and
+> the disclosed certification corrections.
+>
+> Authorize final records-only closure and normal merge of PR #86 after CEO verification of the final delta and successful
+> exact-head CI.
+>
+> Preserve certified lineage and record the independent source verification, certification evidence and schedule actuals.
+>
+> No P6, backend implementation, real data, prediction or deployment authorized.
+
+#### 8.4 Effect
+
+- **P5 is ratified** at `4e09188`, with C1 and C2 as ACE conventions and the corrections E1 to E3 and s7.3's deviations as
+  disclosed.
+  - `MUDDA_DASHA_V1` is certified support, not a production analytical input.
+  - It comes into force on `main` with the normal merge of PR #86.
+  - That merge waits for the CEO's verification of this records delta and for exact-head CI.
+- **The technical lineage is closed at `4e09188`.** The closure commit after it is records only: `docs/DECISION_LOG.md`,
+  `docs/ENGINE_STATUS.md` (3.10.1, no list or count change), the state and the handoff. No engine, validator, certifier, mutation,
+  test or certification-artifact byte changes.
+- **Varshaphal:** 5 of 6 packages are ratified (P1 to P5). P6 is not authorized.
+- **Schedule** (row S15): P6 2 to 3 working days and the integrated exit 1, 3 to 4 working days in all, judgment-based and not
+  authorized. Overall 35 to 45 percent and the whole-project ETA TBD are unchanged; no new overall estimate is inferred. The merge
+  SHA and post-merge CI are recorded at the next authorized update.
+- **`DP-045`** stays PROPOSED except D12 to D15.
+
 ---
 
 ## ADR template (copy, do not edit above the line)

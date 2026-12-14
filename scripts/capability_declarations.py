@@ -141,6 +141,7 @@ _VARSHA = "engine.varshaphal.record"
 _TAJIKA = "engine.varshaphal.tajika_dignity"
 _TAJIKA_ASPECT = "engine.varshaphal.tajika_aspect"
 _VARSHESH = "engine.varshaphal.varshesh"
+_MUDDA = "engine.varshaphal.mudda_dasha"
 _EVENTS = "engine.transits.events"
 _NAVAMSA = "engine.astrology.navamsa_chart"
 _DASHAMSA = "engine.astrology.dashamsa_chart"
@@ -446,6 +447,32 @@ ARTIFACT_DECLARATIONS = {
                                     "production callable is the thing under test",
             "V8_non_invasiveness_and_mutation": "checks pinned blobs and the committed mutation audit; it calls no "
                                                 "production callable",
+        },
+    },
+    # ADR-0158 s5: certified support pending the CEO's checkpoint and the owner's ratification; not a production input.
+    "MUDDA_DASHA_V1_certification.json": {
+        "capabilities": [_cap(
+            "varshaphal.mudda_dasha",
+            _fn(f"{_MUDDA}.nakshatra_lord", "M2_misra"),
+            _fn(f"{_MUDDA}.year_lord", "M2_misra"),
+            _fn(f"{_MUDDA}.boundary_offsets", "M1_exact_sums"),
+            _fn(f"{_MUDDA}.hierarchy", "M1_exact_sums", "M3_w1_known_answers"),
+            _fn(f"{_MUDDA}.locate", "M7_membership"),
+            _fn(f"{_MUDDA}.issue_component", "M4_year_closes_at_next_return", "M5_seed_near_boundaries",
+                "M6_hermetic_baseline", "M9_component_lineage_and_stability"),
+            _fn(f"{_MUDDA}.membership", "M7_membership"),
+            _fn(f"{_MUDDA}.component_payload", "M9_component_lineage_and_stability"),
+            # ORDER, DAYS and MULTIPLIERS are not declared: M1 and M3 check every span against the validator's own tables,
+            # never against the module's constants, so they are verified through the callables above.
+            _data(f"{_MUDDA}.CHOICES", "M9_component_lineage_and_stability"),
+        )],
+        "empty_exercises": {
+            "M8_isolation": "reads the module's imports by syntax tree and its public API and dataclasses by inspection, and "
+                            "P1's R8 import rule; no production callable's output is under test",
+            "M10_negative_controls": "runs the other gates' checks against substituted copies of the module and P1's R8 on "
+                                     "planted trees, so no production callable is the thing under test",
+            "M11_non_invasiveness_and_mutation": "checks pinned blobs, P1's R8 call site and the committed mutation audit; it "
+                                                 "calls no production callable",
         },
     },
     "TRIKALAM_V1_certification.json": {

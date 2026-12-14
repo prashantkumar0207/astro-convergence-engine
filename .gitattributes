@@ -34,3 +34,8 @@ engine/evidence/factor_vocabulary.json -text
 
 # ADR-0157 s7: the original backend planning archives are preserved byte-exact and hash-pinned (INVENTORY.json, the test).
 docs/history/backend_planning/*.zip binary
+
+# ADR-0158 s5: P5's freeze derivation and output are pinned by SHA-256, and the hermetic baseline (M6) is read by the certifier.
+reports/mudda_dasha_v1/derive_freeze.py -text
+reports/mudda_dasha_v1/freeze.json -text
+reports/mudda_dasha_v1/baseline.json -text

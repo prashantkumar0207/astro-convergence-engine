@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | INDEX ONLY - navigation aid, not evidence. See "What this file is" below. |
-| Version | 10.31.0 |
+| Version | 10.35.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-13 (`ADR-0156` s12: P4 CEO PASS and owner ratification at `46190e8`; `ADR-0157` s7: the original B2 to B7 archives preserved in `docs/history/backend_planning/`; final records delta for the CEO's verification before the merge.) |
+| Last updated | 2026-12-14 (`ADR-0158` s8: P5 `MUDDA_DASHA_V1` CEO PASS and owner-ratified at `4e09188`; final records closure.) |
 | Review cadence | Regenerate at the start of a session if stale; not load-bearing if it isn't. |
 
 # AI handoff: current state index
@@ -87,6 +87,10 @@ times are UTC; Git's author times are +05:30.
 | S9 | 2026-12-12 | 2026-12-12 | P4 `VARSHESH_V1` consolidated checkpoint (actuals to date) | Estimate in force: S3's "P4 1 to 2 working days". Evidenced start: the first P4 commit `2792262`, 2026-12-11T04:16:17Z. Certification evidence committed at `c93e801`, 2026-12-12T10:05:10Z: 1 d 5 h 49 min of calendar time, across two calendar dates. Working days: not evidenced (no working-time record), so the variance against the estimate is not computed. The CEO's verdict, any remediation and the merge are not yet in the actuals | Git author times; `ADR-0156` s9 |
 | S10 | 2026-12-12 | 2026-12-12 | P4 HOLD corrections (H1 to H3) and backend records (B6, B7) | P4: estimate in force unchanged (S3's "1 to 2 working days"); the HOLD remediation adds calendar time to S9's actuals (s10 frozen at `56cc700`, corrections at `df9f1fa`), working days not evidenced, variance not computed. Backend: 24 to 50 person-weeks (S8), now integrated from the hash-pinned B6 and B7 packets (`ADR-0157`); B7 found no evidence to revise it. Whole-project ETA: TBD | Git author times; `ADR-0156` s11; `ADR-0157` |
 | S11 | 2026-12-12 | 2026-12-13 | Whole project; P4 `VARSHESH_V1` actuals and ratification | Overall completion **35 to 45 percent**: the 2026-12-12 judgment-based estimate, not effort-weighted, recorded on the owner's authorization (comment `7671444559`); it succeeds S2's historical 25 to 35 percent. Whole-project ETA: TBD (S4). Backend: 24 to 50 person-weeks (S8). P4 actuals, evidenced: first commit `2792262` 2026-12-11T04:16:17Z; the CEO's HOLD 2026-12-12T11:20:22Z; the approved technical head `46190e8` 2026-12-12T12:18:59Z (1 d 8 h 2 min from the start); CEO PASS 2026-12-12T12:47:31Z; owner ratification 2026-12-13T11:34:31Z; merge pending the CEO's verification of the final records delta. Estimate in force: S3's "P4 1 to 2 working days"; working days not evidenced, so the working-day variance is unknown | Git author times; PR #85 comments `7650638210`, `7651843074`, `7671444559`; `ADR-0156` s12 |
+| S12 | 2026-12-13 | 2026-12-13 | P4 `VARSHESH_V1` merge (completes S11) | CEO verification of the final records delta, PASS `7673447401` at 13:48:05Z (CI `49110443285` at `60e4daf`, 4/4). Merge `4b9c689` at 2026-12-13T14:55:37Z; post-merge CI `49124434024` 4/4 (14:55:40Z to 15:23:49Z); closure checkpoint `7674955942` at 15:24:25Z; CEO closure verification PASS `7675150755` at 15:37:03Z. Elapsed, calendar: first commit `2792262` to merge 2 d 10 h 39 min. Working days: not evidenced; the variance against S3's "P4 1 to 2 working days" is unknown. 4 of 6 Varshaphal packages certified | `ADR-0158` s4; Git, CI and PR #85 comment times. S11's text is not edited |
+| S13 | 2026-12-13 | 2026-12-13 | P5 `MUDDA_DASHA_V1` start | Estimate in force: **2 to 3 working days**, judgment-based, as the owner restates it (comment `7675206726`; S3's P5 item). P6 2 to 3 and the integrated exit 1 are not re-estimated. Overall 35 to 45 percent and the whole-project ETA TBD unchanged (S11). Start, evidenced: the owner's authorization at 2026-12-13T15:40:44Z; the first P5 commit's author time follows. Actuals are recorded at P5's checkpoint and closure | `ADR-0158` s1 and s4; PR #85 comment time |
+| S14 | 2026-12-14 | 2026-12-14 | P5 `MUDDA_DASHA_V1` actuals to the consolidated checkpoint | Estimate in force unchanged: **2 to 3 working days** (S13). Actuals, evidenced by timestamps: the owner's authorization at 2026-12-13T15:40:44Z; the first P5 commit `1b77fe9` at 2026-12-13T15:54:43Z; the design freeze `eb84c5e` at 16:00:54Z; the implementation `a396931` at 16:31:05Z; the certifier `fc8c633` at 19:09:13Z; E2 `0fd9bea` at 2026-12-14T05:18:37Z; E3 `2251731` at 2026-12-14T10:49:34Z; the Linux evidence `33a3142` at 2026-12-14T11:08:38Z. Calendar elapsed to the Linux evidence about 19.5 hours, including unattended certifier, mutation and Linux runs and an overnight gap; working days are not evidenced, so variance against the estimate is not computed. P6 and the integrated exit not re-estimated; overall 35 to 45 percent and the ETA TBD unchanged (S11). Closure actuals, if a merge is authorized | Git commit times; PR #85 comment `7675206726`; `ADR-0158` s7 |
+| S15 | 2026-12-14 | 2026-12-14 | P5 `MUDDA_DASHA_V1` ratification (completes S14); remaining Varshaphal | P5 actuals, evidenced: the consolidated checkpoint at 2026-12-14T12:26:00Z (comment `7698821960`, CI `49274576708` 4/4 at `4e09188`); the CEO's PASS at 12:35:17Z (comment `7699067087`); the owner's ratification in the builder's session after it (no comment id; `ADR-0158` s8.3). Elapsed from the authorization (2026-12-13T15:40:44Z) to the CEO's PASS about 20.9 calendar hours; working days not evidenced, variance against 2 to 3 working days not computed. Merge SHA and post-merge CI at the next authorized update. Remaining Varshaphal, as the CEO restates it: P6 2 to 3 working days plus the integrated exit 1, 3 to 4 in all, judgment-based, not authorized. Overall 35 to 45 percent and the whole-project ETA TBD unchanged; no new overall estimate inferred | PR #86 comments; `ADR-0158` s8 |
 
 **P3 closure record (S5).**
 - **Scope:** P3 `TAJIKA_ASPECT_V1` (`ADR-0155`): geometry and freeze, implementation, certification, one HOLD cycle.
@@ -118,6 +122,59 @@ times are UTC; Git's author times are +05:30.
   - unestimated scope: as listed in S4.
 
 ## Task handoff log (Claude -> ChatGPT, most recent first)
+
+### 2026-12-14 - `ADR-0158` s8: P5 `MUDDA_DASHA_V1` CEO PASS and owner-ratified at `4e09188`; final records closure
+
+- **CEO PASS** (PR #86 comment `7699067087`) at `4e09188`, CI `49274576708` 4/4. C1 and C2 accepted as ACE conventions; E1 to E3
+  and s7.3's deviations accepted; no further remediation.
+- **Independent source verification:** the CEO's second reading of W1 (PDF SHA-256 `d2c4eff1...f4215`, printed pages 841 to 847):
+  the Sun's 18 supported (18 gives 360, 10 gives 352; the translation slip an inference); all 81 subperiod cells match the freeze,
+  the validator and integer-ghati products. Same edition, second reader.
+- **Owner ratification** of P5 at `4e09188`, transcribed in `ADR-0158` s8.3; closure and the normal merge of PR #86 authorized
+  after the CEO verifies this delta and exact-head CI passes.
+- **Records only:** `ADR-0158` s8, `ENGINE_STATUS` 3.10.1, state 8.35.0, this handoff 10.35.0, schedule row S15. No engine,
+  validator, certifier, test or certification-artifact change. Not authorized: P6, backend, real data, prediction, deployment.
+
+### 2026-12-14 - `ADR-0158` s6 and s7: P5 `MUDDA_DASHA_V1` implemented and builder-certified; consolidated checkpoint
+
+- **Commits** (`mudda-dasha-v1`, from `4b9c689`): `a396931` module, tests, independent validator and hermetic baseline before the
+  holdout; `a6f2aac` s6 Erratum E1 (M5(b)'s bound derived as `L0 / 24 000`); `fc8c633` certifier, mutation audit, registrations,
+  `ENGINE_STATUS` 3.10.0; `0fd9bea` s7 E2 (`baseline.json` CRLF to LF, pin updated); `2251731` s7 E3 (M11 keeps pytest's counts,
+  not its duration, which `check_artifact_drift` caught); the mutation audit rerun after each; `33a3142` Linux evidence.
+- **Results (the builder's; the verdict is the CEO's):** M1 to M11 PASS on Windows and natively on Linux. Holdout drawn once, passed
+  first time: 24 births, `year_lord` STABLE 23, 2275 of 2275 boundaries ENCLOSED, 19 838 scanned instants inside. M10 20 of 20
+  controls rejected; M11 126 files pinned, 32 of 32 mutants killed. Linux: all 31 certifiers PASS, tier-0 pytest 5 passed. Full
+  Windows pytest at `fc8c633`: 3660 passed.
+- **Deviations** (s7.3): E1 to E3, M1 strengthened, NC16 in M4 only, M9(b) restating s5.5, P1's `enforce_imports` refactor, the
+  narrowed capability declaration, the C4 control's two routes, three module conformance fixes. No certified kernel changed.
+- **Records:** state 8.34.0, this handoff 10.34.0, schedule row S14. Not done: no merge, no P6, no backend, no real data, no
+  prediction. `DP-045` stays PROPOSED except D12 to D15.
+
+### 2026-12-13 - `ADR-0158` s5: P5 `MUDDA_DASHA_V1` design frozen before code
+
+- **Rules** (s5.1, s5.2): W1's order, days and multipliers; Misra's first lord; ten periods (remaining fragment, eight full, elapsed
+  fragment) and ninety subperiods, always. C1: each fragment subdivided on its own length (the owner's preference, unwitnessed in
+  W1). C2: a zero-length span is kept with `start = end` and owns nothing. Every offset is exact and affine in `f`.
+- **Solver** (s5.3, s5.4): Y1 instants from the certified crossing kernel over the year's outer window, the first or last
+  occurrence by `D`; P1's returns at `D = 0` and 360. TF from the kernel's Moon crossings; no angular fallback.
+- **Uncertainty** (s5.5): one or two seed cells over the natal interval; `f`'s enclosure at the box's corners; each boundary
+  `[B(T_lo) - TAU, B(T_hi) + TAU]`. Membership `[start, end)` on the degree scale, enclosure-aware in time (s5.6).
+- **Gates:** M1 to M7 as `DP-045` names them, plus M8 isolation, M9 component and stability, M10 controls NC1 to NC20, M11
+  non-invasiveness and MU1 to MU32. P1's R8 gains a narrow per-file allowance for the crossing kernel and the classifier, with two
+  controls (s5.7).
+- **Records:** state 8.33.0, this handoff 10.33.0. The holdout seed is this commit's SHA. No code yet.
+
+### 2026-12-13 - `ADR-0158` s1 to s4: P5 `MUDDA_DASHA_V1` authorized; D12 to D15 ratified; W1 verified; P4 closure reconciled
+
+- **Owner decision** (PR #85 comment `7675206726`): D12 = Y1 (true solar motion), D13 = TF (time fraction), D14 = G (the Gauri
+  multipliers, on each fragment's actual length as an ACE convention), D15 = 2. P5 only, under `DP-045` ss10 to 13.
+- **W1 verified before the freeze** (`ADR-0158` s3; hash rechecked): the Sun's "10" in the year-8 example is the English rendering's
+  alone (printed 845); the Sanskrit (printed 844, no variant in the apparatus), every table and the year's sum (360) give 18. ACE
+  reads 18; "Sun 10" becomes a negative control. All 81 cells of the subperiod table (printed 847) equal `L x m / 60`. The split
+  period's subperiods are not stated in 7.9 (an ACE convention follows). Y1's framework is W1 7.1 (printed 751; 747 n. 4).
+- **P4 closure** (CEO PASS `7675150755`): merge `4b9c689`, CI `49124434024`, recorded in `ADR-0158` s4 and schedule rows S12 and
+  S13 (P5 2 to 3 working days, judgment-based).
+- **Records:** state 8.32.0, this handoff 10.32.0. Branch `mudda-dasha-v1` from `4b9c689`. No code yet; the design freeze is next.
 
 ### 2026-12-13 - `ADR-0156` s12 and `ADR-0157` s7: P4 ratified; B2 to B7 archives preserved; final records delta
 

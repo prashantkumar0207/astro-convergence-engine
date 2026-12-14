@@ -1,0 +1,431 @@
+{
+ "schema": "mudda_dasha_v1_mutations",
+ "adr": "ADR-0158 s5.11",
+ "module": "engine/varshaphal/mudda_dasha.py",
+ "module_sha256": "42c1d96fe1c8cfc4b21c84c9c1b7358060d3ec8371dfe9099b03417f285f6116",
+ "runner_sha256": "26814cdef46aa893b6b6b6504662f8eb0fc04c9a968315e893e526eee1a9d7c6",
+ "certifier_sha256": "db3eeab6958992e3dcac992106f269392da79106cf8f7ce1ffb1b518face7721",
+ "baseline_passed": true,
+ "baseline_pytest": "136 passed in 53.17s",
+ "count": 32,
+ "killed": 32,
+ "survivors": [],
+ "results": [
+  {
+   "id": "MU1",
+   "name": "a day changed (the Sun's 10)",
+   "killed": true,
+   "by_checks": [
+    "M3"
+   ],
+   "first_failure": "M3 cell Sun/Sun",
+   "pytest_killed": true,
+   "pytest": "1 failed in 0.29s",
+   "seconds": 0.7,
+   "equivalent_proof": null
+  },
+  {
+   "id": "MU2",
+   "name": "a multiplier changed (the Moon's 9)",
+   "killed": true,
+   "by_checks": [
+    "M3"
+   ],
+   "first_failure": "M3 cell Sun/Moon",
+   "pytest_killed": true,
+   "pytest": "1 failed in 0.28s",
+   "seconds": 0.6,
+   "equivalent_proof": null
+  },
+  {
+   "id": "MU3",
+   "name": "Rahu and Ketu exchanged in the order",
+   "killed": true,
+   "by_checks": [
+    "M2"
+   ],
+   "first_failure": "M2 the lord of nakshatra 1",
+   "pytest_killed": true,
+   "pytest": "1 failed in 0.27s",
+   "seconds": 0.6,
+   "equivalent_proof": null
+  },
+  {
+   "id": "MU4",
+   "name": "SCALE 59",
+   "killed": true,
+   "by_checks": [
+    "M3"
+   ],
+   "first_failure": "M3 cell Sun/Sun",
+   "pytest_killed": true,
+   "pytest": "1 failed in 0.52s",
+   "seconds": 1.1,
+   "equivalent_proof": null
+  },
+  {
+   "id": "MU5",
+   "name": "the nakshatra lord from Ashvini",
+   "killed": true,
+   "by_checks": [
+    "M2"
+   ],
+   "first_failure": "M2 the lord of nakshatra 1",
+   "pytest_killed": true,
+   "pytest": "1 failed, 1 passed in 0.48s",
+   "seconds": 1.0,
+   "equivalent_proof": null
+  },
+  {
+   "id": "MU6",
+   "name": "Misra's n dropped",
+   "killed": true,
+   "by_checks": [
+    "M2"
+   ],
+   "first_failure": "M2 N=1 n=1",
+   "pytest_killed": true,
+   "pytest": "1 failed, 2 passed in 0.27s",
+   "seconds": 0.6,
+   "equivalent_proof": null
+  },
+  {
+   "id": "MU7",
+   "name": "Misra plus one",
+   "killed": true,
+   "by_checks": [
+    "M2"
+   ],
+   "first_failure": "M2 N=1 n=0",
+   "pytest_killed": true,
+   "pytest": "1 failed, 83 passed in 0.52s",
+   "seconds": 0.9,
+   "equivalent_proof": null
+  },
+  {
+   "id": "MU8",
+   "name": "the stepping reversed",
+   "killed": true,
+   "by_checks": [
+    "M2"
+   ],
+   "first_failure": "M2 N=1 n=1",
+   "pytest_killed": true,
+   "pytest": "1 failed, 38 passed in 0.52s",
+   "seconds": 1.0,
+   "equivalent_proof": null
+  },
+  {
+   "id": "MU9",
+   "name": "the fragments exchanged",
+   "killed": true,
+   "by_checks": [
+    "M3"
+   ],
+   "first_failure": "M3 K2 period 0",
+   "pytest_killed": true,
+   "pytest": "1 failed, 83 passed in 0.36s",
+   "seconds": 1.0,
+   "equivalent_proof": null
+  },
+  {
+   "id": "MU10",
+   "name": "the elapsed fragment (1 - f) L0",
+   "killed": true,
+   "by_checks": [
+    "M3"
+   ],
+   "first_failure": "M3 K2 period 9's subperiods",
+   "pytest_killed": true,
+   "pytest": "1 failed, 83 passed in 0.34s",
+   "seconds": 0.7,
+   "equivalent_proof": null
+  },
+  {
+   "id": "MU11",
+   "name": "subperiods from the Sun",
+   "killed": true,
+   "by_checks": [
+    "M3"
+   ],
+   "first_failure": "M3 K2 period 0's subperiods",
+   "pytest_killed": true,
+   "pytest": "1 failed, 83 passed in 0.79s",
+   "seconds": 1.4,
+   "equivalent_proof": null
+  },
+  {
+   "id": "MU12",
+   "name": "C1 replaced by the cut of the whole period",
+   "killed": true,
+   "by_checks": [
+    "M3"
+   ],
+   "first_failure": "M3 K2 period 0's subperiods",
+   "pytest_killed": true,
+   "pytest": "1 failed, 83 passed in 0.35s",
+   "seconds": 0.9,
+   "equivalent_proof": null
+  },
+  {
+   "id": "MU13",
+   "name": "a zero-length period dropped",
+   "killed": true,
+   "by_checks": [
+    "M3"
+   ],
+   "first_failure": "M3 K6: not ten periods and ninety subperiods",
+   "pytest_killed": true,
+   "pytest": "1 failed, 86 passed in 0.34s",
+   "seconds": 0.7,
+   "equivalent_proof": null
+  },
+  {
+   "id": "MU14",
+   "name": "f from the arc",
+   "killed": true,
+   "by_checks": [
+    "M8"
+   ],
+   "first_failure": "M8 the module's text holds 'elapsed_fraction'",
+   "pytest_killed": true,
+   "pytest": "1 failed, 120 passed in 15.28s",
+   "seconds": 15.7,
+   "equivalent_proof": null
+  },
+  {
+   "id": "MU15",
+   "name": "f not clipped",
+   "killed": true,
+   "by_checks": [
+    "M7"
+   ],
+   "first_failure": "M7 (b) 8: an instant at a nominal boundary is not BOUNDARY",
+   "pytest_killed": true,
+   "pytest": "1 failed, 122 passed in 71.95s (0:01:11)",
+   "seconds": 382.2,
+   "equivalent_proof": null
+  },
+  {
+   "id": "MU16",
+   "name": "t_in and t_out exchanged",
+   "killed": true,
+   "by_checks": [
+    "M6"
+   ],
+   "first_failure": "M6 B1: f_b 34813941/724665638 against 0.951958614417794",
+   "pytest_killed": true,
+   "pytest": "1 failed, 122 passed in 111.35s (0:01:51)",
+   "seconds": 747.6,
+   "equivalent_proof": null
+  },
+  {
+   "id": "MU17",
+   "name": "the classifier read at the window's start",
+   "killed": true,
+   "by_checks": [
+    "M1"
+   ],
+   "first_failure": "M1 raised MuddaDashaError: the recomputed natal parent's identity differs from the bound one",
+   "pytest_killed": true,
+   "pytest": "1 failed, 118 passed in 6.74s",
+   "seconds": 133.4,
+   "equivalent_proof": null
+  },
+  {
+   "id": "MU18",
+   "name": "the entry window searched forward only",
+   "killed": true,
+   "by_checks": [
+    "M6"
+   ],
+   "first_failure": "M6 B1: f_b None against 0.951958614417794",
+   "pytest_killed": true,
+   "pytest": "1 failed, 120 passed in 4.21s",
+   "seconds": 70.1,
+   "equivalent_proof": null
+  },
+  {
+   "id": "MU19",
+   "name": "TAU dropped from f's corners",
+   "killed": true,
+   "by_checks": [
+    "M9b"
+   ],
+   "first_failure": "M9 (b) 0: cell 16's fraction enclosure is not s5.5's eight corners",
+   "pytest_killed": false,
+   "pytest": "136 passed in 159.22s (0:02:39)",
+   "seconds": 715.1,
+   "equivalent_proof": null
+  },
+  {
+   "id": "MU20",
+   "name": "S0 at the recorded birth only",
+   "killed": true,
+   "by_checks": [
+    "M9b"
+   ],
+   "first_failure": "M9 (b) 0: cell 16's boundary enclosures are not s5.5's",
+   "pytest_killed": false,
+   "pytest": "136 passed in 139.18s (0:02:19)",
+   "seconds": 1088.2,
+   "equivalent_proof": null
+  },
+  {
+   "id": "MU21",
+   "name": "D at the nominal f only",
+   "killed": true,
+   "by_checks": [
+    "M7"
+   ],
+   "first_failure": "M7 (b) 8: an instant at a nominal boundary is not BOUNDARY",
+   "pytest_killed": false,
+   "pytest": "136 passed in 47.17s",
+   "seconds": 501.5,
+   "equivalent_proof": null
+  },
+  {
+   "id": "MU22",
+   "name": "TAU dropped from the instant",
+   "killed": true,
+   "by_checks": [
+    "M9b"
+   ],
+   "first_failure": "M9 (b) 0: cell 16's boundary enclosures are not s5.5's",
+   "pytest_killed": false,
+   "pytest": "136 passed in 127.53s (0:02:07)",
+   "seconds": 694.6,
+   "equivalent_proof": null
+  },
+  {
+   "id": "MU23",
+   "name": "the second cell dropped",
+   "killed": true,
+   "by_checks": [
+    "M5"
+   ],
+   "first_failure": "M5 X1:hour_straddle (a): not UNSTABLE with the two scanned nakshatras",
+   "pytest_killed": true,
+   "pytest": "1 failed, 122 passed in 61.76s (0:01:01)",
+   "seconds": 551.0,
+   "equivalent_proof": null
+  },
+  {
+   "id": "MU24",
+   "name": "the cells not overlapped",
+   "killed": true,
+   "by_checks": [
+    "M5"
+   ],
+   "first_failure": "M5 X1:hour_straddle (a): the cells are not s5.5's, overlapping on the crossing's tolerance",
+   "pytest_killed": false,
+   "pytest": "136 passed in 153.99s (0:02:33)",
+   "seconds": 730.4,
+   "equivalent_proof": null
+  },
+  {
+   "id": "MU25",
+   "name": "the first event always",
+   "killed": true,
+   "by_checks": [
+    "M4"
+   ],
+   "first_failure": "M4 0: the solver's S0 at offset 360 is not the next return",
+   "pytest_killed": false,
+   "pytest": "136 passed in 167.52s (0:02:47)",
+   "seconds": 815.6,
+   "equivalent_proof": null
+  },
+  {
+   "id": "MU26",
+   "name": "the last event always",
+   "killed": true,
+   "by_checks": [
+    "M4"
+   ],
+   "first_failure": "M4 0: the solver's S0 at offset 0 is not the return",
+   "pytest_killed": false,
+   "pytest": "136 passed in 124.31s (0:02:04)",
+   "seconds": 751.2,
+   "equivalent_proof": null
+  },
+  {
+   "id": "MU27",
+   "name": "D = 360 re-solved by the kernel",
+   "killed": true,
+   "by_checks": [
+    "M4"
+   ],
+   "first_failure": "M4 1: the recorded cell's year does not run from P1's return to its next return",
+   "pytest_killed": true,
+   "pytest": "1 failed, 120 passed in 25.48s",
+   "seconds": 437.3,
+   "equivalent_proof": null
+  },
+  {
+   "id": "MU28",
+   "name": "the window's start at return_julian_day",
+   "killed": true,
+   "by_checks": [
+    "M9b"
+   ],
+   "first_failure": "M9 (b) 0: cell 16's boundary enclosures are not s5.5's",
+   "pytest_killed": false,
+   "pytest": "136 passed in 88.60s (0:01:28)",
+   "seconds": 665.1,
+   "equivalent_proof": null
+  },
+  {
+   "id": "MU29",
+   "name": "the superseded check dropped",
+   "killed": true,
+   "by_checks": [
+    "M9e"
+   ],
+   "first_failure": "M9 (e) not refused: a superseded base",
+   "pytest_killed": true,
+   "pytest": "1 failed, 130 passed in 95.39s (0:01:35)",
+   "seconds": 716.7,
+   "equivalent_proof": null
+  },
+  {
+   "id": "MU30",
+   "name": "[start, end] for locate",
+   "killed": true,
+   "by_checks": [
+    "M7"
+   ],
+   "first_failure": "M7 (a) tree 0: locate at a boundary gave another span",
+   "pytest_killed": true,
+   "pytest": "1 failed, 97 passed in 3.47s",
+   "seconds": 315.5,
+   "equivalent_proof": null
+  },
+  {
+   "id": "MU31",
+   "name": "a boundary enclosure treated as assigned",
+   "killed": true,
+   "by_checks": [
+    "M7"
+   ],
+   "first_failure": "M7 (b) 0: an instant at a nominal boundary is not BOUNDARY",
+   "pytest_killed": true,
+   "pytest": "1 failed, 121 passed in 27.40s",
+   "seconds": 343.8,
+   "equivalent_proof": null
+  },
+  {
+   "id": "MU32",
+   "name": "the base's identity not named",
+   "killed": true,
+   "by_checks": [
+    "M9a"
+   ],
+   "first_failure": "M9 (a) 0: the component does not name its base",
+   "pytest_killed": true,
+   "pytest": "1 failed, 118 passed in 11.67s",
+   "seconds": 433.9,
+   "equivalent_proof": null
+  }
+ ]
+}
