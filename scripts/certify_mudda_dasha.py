@@ -65,10 +65,11 @@ DERIVE = OUT / "derive_freeze.py"
 BASELINE = OUT / "baseline.json"
 MUTATIONS = OUT / "mutations.json"
 MUTATION_RUNNER = OUT / "mutations.py"
-#: ADR-0158 s5 (freeze.json, derive_freeze.py) and a396931 (baseline.json, committed before the holdout was drawn).
+#: ADR-0158 s5 (freeze.json, derive_freeze.py) and a396931 (baseline.json, committed before the holdout was drawn;
+#: ADR-0158 s7 E2 normalized its line endings from CRLF to LF and changed no other byte).
 FREEZE_SHA256 = "5ada0bf0337a3582d7916a013db685f9c9ff7c5e2d6e040abdc3c980b4b3b4a5"
 DERIVE_SHA256 = "c931ff1fa991ea26c0c50936ff0167182c1a2d72d76cb15cad6d2abcad727b0c"
-BASELINE_SHA256 = "d285cf698cb36798fca64683d3242d2bf3f2ba0b96166895c4208a202ee8d6d9"
+BASELINE_SHA256 = "0f0ced1844fc65b6b3a0aa04918173bc5fd0c370fe14b672b1318e9b6e404fca"
 FRACTION_TOLERANCE = 1e-8
 INSTANT_TOLERANCE = 4 * TAU
 CENTRAL_MARGIN = 0.01

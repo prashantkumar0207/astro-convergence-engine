@@ -20,12 +20,12 @@ docs/VALIDATION_STANDARD.md s1. Do not edit: regenerate.
 - **M3_w1_known_answers**: cells=81
 - **M4_year_closes_at_next_return**: components=35, year_end=P1's next return and its interval, by identity, kernel=the last crossing of S0 in the window within next_return_interval and 2 TAU
 - **M5_seed_near_boundaries**: forced_empty=UNKNOWN, lords given, no fraction
-- **M6_hermetic_baseline**: births=7, baseline_sha256=d285cf698cb36798fca64683d3242d2bf3f2ba0b96166895c4208a202ee8d6d9, fraction_tolerance=1e-08, instant_tolerance_days=4e-06
+- **M6_hermetic_baseline**: births=7, baseline_sha256=0f0ced1844fc65b6b3a0aa04918173bc5fd0c370fe14b672b1318e9b6e404fca, fraction_tolerance=1e-08, instant_tolerance_days=4e-06
 - **M7_membership**: locate=K5 to K7 and every holdout recorded hierarchy, membership=24
 - **M8_isolation**: no_engine_module_reaches_it=True, p1_r8=enforce_imports(ROOT) accepts the live tree under s5.7's per-file allowance
 - **M9_component_lineage_and_stability**: births=24, holdout=seed eb84c5e797d4f04cf3858e6b7820d80e2630b90d, label mudda, clear_margin=24, scanned_instants=19838, year_lord_stable=23, boundaries=2275, enclosed=2275
 - **M10_negative_controls**: controls=20
-- **M11_non_invasiveness_and_mutation**: pinned_files=126, pins_commit=4b9c689c5d6cd470baaaf671044d6547280b3a06, mutants=32, killed=32, pytest=136 passed in 40.68s
+- **M11_non_invasiveness_and_mutation**: pinned_files=126, pins_commit=4b9c689c5d6cd470baaaf671044d6547280b3a06, mutants=32, killed=32, pytest=136 passed in 134.05s (0:02:14)
 
 ## Capabilities (ADR-0101 s2)
 

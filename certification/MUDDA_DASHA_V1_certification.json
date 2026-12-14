@@ -77,7 +77,7 @@
   },
   "M6_hermetic_baseline": {
    "births": 7,
-   "baseline_sha256": "d285cf698cb36798fca64683d3242d2bf3f2ba0b96166895c4208a202ee8d6d9",
+   "baseline_sha256": "0f0ced1844fc65b6b3a0aa04918173bc5fd0c370fe14b672b1318e9b6e404fca",
    "fraction_tolerance": 1e-08,
    "instant_tolerance_days": 4e-06,
    "exercises": [
@@ -265,7 +265,7 @@
    "mutants": 32,
    "killed": 32,
    "equivalent": [],
-   "pytest": "136 passed in 40.68s",
+   "pytest": "136 passed in 134.05s (0:02:14)",
    "regression": "every certifier, validator and pytest: the CI run and the local regression record (ADR-0158)",
    "exercises": [],
    "exercises_note": "checks pinned blobs, P1's R8 call site and the committed mutation audit; it calls no production callable"
