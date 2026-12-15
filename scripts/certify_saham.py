@@ -1,6 +1,7 @@
 """SAHAM_V1 CERTIFICATION RUNNER (ADR-0159 s9: the table, the add-one rule with R-b, the enclosures, S1 to S10, NC1 to NC14 and
 MU1 to MU36 frozen at 461d2ea before this file existed; ADR-0159 s11, P6-B1: S6 enforces s9.4's state contract per saham,
-with NC15 to NC17).
+with NC15 to NC17; ADR-0159 s12: UNKNOWN's unboundedness and every branch radius are s9.4's construction recomputed
+exactly, not an upper bound, with NC18).
 
 Regenerates certification/SAHAM_V1_certification.json FROM SCRATCH on every run; the stored JSON is never accepted as proof. The
 expected values come from the independent validator, run as its own process with the engine never imported (S1(b)'s digests, the
@@ -542,31 +543,81 @@ def formulas_over(ctx, number, night, categories):
     return {ctx.formula_of[(number, night, a, b, c)] for a, b, c in itertools.product(*sets)}
 
 
-def branch_bound(ctx, number, night, categories, radii):
-    """An upper bound on a branch's radius under s9.4's construction: the sum of the term radii, a fixed point 0, a nested saham
-    its own bound plus half a sign (the hull of its two add-one branches)."""
+def avoids(x, y):
+    """s9.4: whether the surface x = y is strictly avoided by the two enclosures (center, radius); touching counts as crossing."""
 
-    def term(word):
-        if word in FIXED_WORDS:
-            return F(0)
-        if word.startswith("Saham"):
-            return branch_bound(ctx, int(word[5:]), night, categories, radii) + 15
-        return F(radii[word])
-
-    return max(sum(term(w) for w in terms) for terms in formulas_over(ctx, number, night, categories))
+    gap = (x[0] - y[0]) % 360
+    width = x[1] + y[1]
+    return width < gap < 360 - width
 
 
-def grounds(ctx, number, categories, available, radii, nights=None):
-    """(the dependencies of saham `number` that the base cannot bound, whether its s9.4 bound reaches 180 degrees): the grounds on
-    which s9.4 allows UNKNOWN, for this saham only (ADR-0159 s11, P6-B1)."""
+def cover_radius(arcs):
+    """Half the shortest arc that covers every (center, radius) arc, or 180 when only the whole circle covers them: the covering
+    arc can start at some arc's start, and from start s it must reach every arc's far end."""
 
-    if number in DAY_NIGHT_FREE:
-        nights = ("day",)
-    elif nights is None:
-        nights = tuple(d for d in ("day", "night") if d in categories["day_night"])
+    starts = [((c - r) % 360, 2 * r) for c, r in arcs]
+    length = min(max((s_j - s_i) % 360 + w_j for s_j, w_j in starts) for s_i, _w_i in starts)
+    return F(180) if length >= 360 else length / 2
+
+
+def nested_radius(ctx, number, night, centers, radii, categories):
+    """The radius s9.4 gives nested saham `number` by `night` as a term: half the shortest arc covering all its branches (each
+    formula, each add-one value its enclosures leave open); None when one of its branches is not narrower than the circle."""
+
+    arcs = []
+    for terms in formulas_over(ctx, number, night, categories):
+        if any(w in FIXED_WORDS or w.startswith("Saham") for w in terms):
+            fail(f"S6: nested saham {number} reads {terms}; s9.4's hull is stated for input terms only")
+        ea, eb, ec = ((F(centers[w]), F(radii[w])) for w in terms)
+        radius = ea[1] + eb[1] + ec[1]
+        if 2 * radius >= 360:
+            return None
+        raw = (ea[0] - eb[0] + ec[0]) % 360
+        if terms[2] in terms[:2]:
+            adds = (0,)
+        elif avoids(ec, ea) and avoids(ec, eb) and avoids(ea, eb):
+            adds = (30 if (ec[0] - eb[0]) % 360 > (ea[0] - eb[0]) % 360 else 0,)
+        else:
+            adds = (0, 30)
+        arcs += [((raw + add) % 360, radius) for add in adds]
+    return cover_radius(arcs)
+
+
+def construction(ctx, number, night, centers, radii, categories):
+    """{formula: radius} of saham `number`'s branches by `night` under s9.4's construction, recomputed here: the sum of the term
+    radii, a fixed point 0, a nested saham the half-width of the arc covering its own branches (radius None: a nested saham has
+    no enclosure)."""
+
+    out = {}
+    for terms in formulas_over(ctx, number, night, categories):
+        total = F(0)
+        for word in terms:
+            if word in FIXED_WORDS:
+                continue
+            inner = nested_radius(ctx, int(word[5:]), night, centers, radii, categories) if word.startswith("Saham") \
+                else F(radii[word])
+            if inner is None:
+                total = None
+                break
+            total += inner
+        out[terms] = total
+    return out
+
+
+def nights_of(number, categories):
+    return ("day",) if number in DAY_NIGHT_FREE else tuple(d for d in ("day", "night") if d in categories["day_night"])
+
+
+def grounds(ctx, number, categories, available, centers, radii, nights=None):
+    """(the dependencies of saham `number` that the base cannot bound, whether s9.4's construction for it is unbounded): the
+    grounds on which s9.4 allows UNKNOWN, for this saham only (ADR-0159 s11 and s12). Unbounded means the construction itself,
+    recomputed exactly, has a branch not narrower than the circle or a nested saham without an enclosure; an upper bound on it
+    is not enough (s12)."""
+
+    nights = nights or nights_of(number, categories)
     if not nights:
         return ["day or night has no possible value"], False
-    hard, unbounded = set(), False
+    hard = set()
     for night in nights:
         hard.update(f"the {k}'s sign has no possible value" for k in sorted(ctx.depends[(number, night)]) if not categories[k])
         for terms in formulas_over(ctx, number, night, categories):
@@ -574,29 +625,32 @@ def grounds(ctx, number, categories, available, radii, nights=None):
                 if word in FIXED_WORDS:
                     continue
                 if word.startswith("Saham"):
-                    inner, _inner_unbounded = grounds(ctx, int(word[5:]), categories, available, radii, (night,))
+                    inner, _inner_unbounded = grounds(ctx, int(word[5:]), categories, available, centers, radii, (night,))
                     hard.update(f"saham {word[5:]}: {g}" for g in inner)
                 elif word not in available:
                     hard.add(f"{word} has no enclosure")
-        unbounded = unbounded or branch_bound(ctx, number, night, categories, radii) >= 180
-    return sorted(hard), unbounded
+    if hard:
+        return sorted(hard), False
+    unbounded = any(r is None or r >= 180 for night in nights
+                    for r in construction(ctx, number, night, centers, radii, categories).values())
+    return [], unbounded
 
 
-def check_states(ctx, states, categories, available, radii, label):
-    """s9.4's state contract, per saham (ADR-0159 s11, P6-B1): STABLE exactly one branch, BRANCHED at least two with the surfaces
-    that branch it, every branch radius in [0, 180) and within s9.4's construction, no reason; UNKNOWN a reason, no branch and no
-    surface, and only on a dependency of that saham the base cannot bound or a bound not under 180 degrees; never an enclosure
-    claimed over a dependency the base cannot bound."""
+def check_states(ctx, states, categories, available, centers, radii, label):
+    """s9.4's state contract, per saham (ADR-0159 s11 and s12): STABLE exactly one branch, BRANCHED at least two with the
+    surfaces that branch it, no reason, every branch a formula of the construction with exactly its radius, in [0, 180); UNKNOWN
+    a reason, no branch and no surface, and only on a dependency of that saham the base cannot bound or a construction not
+    narrower than the circle; never an enclosure claimed over a dependency the base cannot bound."""
 
     found = []
     for s in states:
-        hard, unbounded = grounds(ctx, s.number, categories, available, radii)
+        hard, unbounded = grounds(ctx, s.number, categories, available, centers, radii)
         if s.state == "UNKNOWN":
             if not s.reason or s.branches or s.surfaces:
                 found.append(f"{label}: saham {s.number} UNKNOWN without a reason, or with a branch or surface")
             if not hard and not unbounded:
-                found.append(f"{label}: saham {s.number} UNKNOWN although every dependency is bounded and its enclosure is "
-                             f"under 180 degrees")
+                found.append(f"{label}: saham {s.number} UNKNOWN although every dependency is bounded and its construction is "
+                             f"narrower than the circle")
             continue
         if s.state not in ("STABLE", "BRANCHED"):
             found.append(f"{label}: saham {s.number} has the state {s.state!r}")
@@ -608,19 +662,26 @@ def check_states(ctx, states, categories, available, radii, label):
         if hard:
             found.append(f"{label}: saham {s.number} {s.state} although {hard[0]}")
             continue
+        if unbounded:
+            found.append(f"{label}: saham {s.number} {s.state} although its construction is not narrower than the circle")
+            continue
+        built = {night: construction(ctx, s.number, night, centers, radii, categories)
+                 for night in nights_of(s.number, categories)}
         for b in s.branches:
-            limit = max(branch_bound(ctx, s.number, d, categories, radii) for d in b.day_night) if b.day_night else None
+            terms = (b.minuend, b.subtrahend, b.addend)
+            wanted = {built.get("day" if s.number in DAY_NIGHT_FREE else d, {}).get(terms) for d in b.day_night}
             if not 0 <= b.radius < 180 or not 0 <= b.center < 360:
                 found.append(f"{label}: saham {s.number} {s.state} branch center {b.center}, radius {b.radius} outside "
                              f"[0, 360) and [0, 180)")
-            elif limit is None or b.radius > limit:
-                found.append(f"{label}: saham {s.number} branch radius {b.radius} exceeds s9.4's construction ({limit})")
+            elif not b.day_night or wanted != {b.radius}:
+                found.append(f"{label}: saham {s.number} branch {terms} {list(b.day_night)} radius {b.radius}, not s9.4's "
+                             f"construction ({sorted(str(w) for w in wanted)})")
     return found
 
 
 def base_context(base):
-    """(categories, available) from the P1 base's states: the possible sets of day or night and of the Lagna's, the Sun's and the
-    Moon's signs; the inputs whose position the base bounds."""
+    """(categories, available, centers) from the P1 base: the possible sets of day or night and of the Lagna's, the Sun's and the
+    Moon's signs; the inputs whose position the base bounds; the positions at the return moment."""
 
     states = {s.output: s for s in base.states}
     categories = {"day_night": set(states["day_night"].possible), "Lagna": set(states["varsha_lagna"].possible),
@@ -628,7 +689,9 @@ def base_context(base):
     available = {p for p in independent.PLANETS if states[f"sign.{p}"].possible}
     if states["varsha_lagna"].possible:
         available.add("Lagna")
-    return categories, available
+    centers = {planet: F(longitude) % 360 for planet, longitude, _speed in base.planets}
+    centers["Lagna"] = F(base.varsha_lagna) % 360
+    return categories, available, centers
 
 
 def check_s6a(ctx):
@@ -640,7 +703,7 @@ def check_s6a(ctx):
         states = {s.number: s for s in sh.enclose(centers, radii, nights, signs["Lagna"], signs["Sun"], signs["Moon"])}
         categories = {"day_night": set(nights), "Lagna": set(signs["Lagna"]), "Sun": set(signs["Sun"]),
                       "Moon": set(signs["Moon"])}
-        found += check_states(ctx, states.values(), categories, set(independent.INPUTS), radii, f"S6(a) box {k}")
+        found += check_states(ctx, states.values(), categories, set(independent.INPUTS), centers, radii, f"S6(a) box {k}")
         for pos, night, expected in samples:
             for n, (terms, pairs, _flags, _margin) in expected.items():
                 s = states[n]
@@ -688,8 +751,8 @@ def scan_and_states(ctx, item, base, component, label):
     radii = expected_radii(base)
     if dict(component.radii) != radii:
         found.append(f"{label}: the radii are not s9.4's")
-    categories, available = base_context(base)
-    found += check_states(ctx, component.states, categories, available, radii, label)
+    categories, available, centers = base_context(base)
+    found += check_states(ctx, component.states, categories, available, centers, radii, label)
     return found
 
 
@@ -1133,7 +1196,7 @@ def context_control(ctx):
     UNKNOWN on Mars's reason (the control, which must be rejected, and for saham 49 only)."""
 
     item, base, component = components(ctx, "holdout")[0]
-    categories, available = base_context(base)
+    categories, available, centers = base_context(base)
     available = available - {"Mars"}
     radii = dict(component.radii)
     reason = "the base could not bound sign.Mars: planted"
@@ -1141,17 +1204,49 @@ def context_control(ctx):
     def unknown(s):
         return dataclasses.replace(s, state="UNKNOWN", branches=(), surfaces=(), reason=reason)
 
-    positive = [unknown(s) if grounds(ctx, s.number, categories, available, radii)[0] else s for s in component.states]
+    positive = [unknown(s) if grounds(ctx, s.number, categories, available, centers, radii)[0] else s for s in component.states]
     if any(s.number == 49 and s.state == "UNKNOWN" for s in positive) or not any(s.state == "UNKNOWN" for s in positive):
         fail("S9: NC16's positive control is not built as specified")
-    accepted = check_states(ctx, positive, categories, available, radii, "NC16 positive")
+    accepted = check_states(ctx, positive, categories, available, centers, radii, "NC16 positive")
     if accepted:
         fail(f"S9: NC16's positive control (UNKNOWN only where Mars is read) is rejected: {accepted[0]}")
     control = [unknown(s) if s.number == 49 else s for s in positive]
-    rejected = check_states(ctx, control, categories, available, radii, "NC16")
+    rejected = check_states(ctx, control, categories, available, centers, radii, "NC16")
     if not rejected or any("saham 49 " not in r for r in rejected):
         fail(f"S9: NC16 is not rejected for saham 49 alone: {rejected}")
     return {"positive_control_unknown": sum(s.state == "UNKNOWN" for s in positive), "rejection": rejected[0][:160]}
+
+
+CEO_CASE = {"centers": {"Sun": F(0), "Moon": F(120), "Mars": F(60), "Mercury": F(20), "Jupiter": F(200), "Venus": F(300),
+                        "Saturn": F(150), "Lagna": F(240)},
+            "radii": {"Sun": F(5), "Moon": F(5), "Mars": F(1), "Mercury": F(1), "Jupiter": F(1), "Venus": F(1), "Saturn": F(1),
+                      "Lagna": F(50)}}
+
+
+def construction_control(ctx):
+    """NC18 (ADR-0159 s12): the CEO's synthetic day case, Sun 0 +- 5, Moon 120 +- 5, Lagna 240 +- 50 (the other planets bounded
+    and irrelevant). Sahams 1 and 3 have one branch each of radius 60, so saham 36 (Saham3 - Saham1 + Lagna) has branches of
+    radius 170, under 180; an upper bound of 75 + 75 + 50 = 200 must not license UNKNOWN. The module's states must pass (the
+    positive control); the same states with saham 36 UNKNOWN must be rejected, for saham 36 alone."""
+
+    centers, radii = CEO_CASE["centers"], CEO_CASE["radii"]
+    signs = {body: independent.covered_signs(centers[body], radii[body]) for body in CATEGORIES}
+    categories = {"day_night": {"day"}, **{body: set(signs[body]) for body in CATEGORIES}}
+    states = {s.number: s for s in sh.enclose(centers, radii, ("day",), signs["Lagna"], signs["Sun"], signs["Moon"])}
+    shape = {n: (states[n].state, sorted(b.radius for b in states[n].branches)) for n in (1, 3, 36)}
+    if shape != {1: ("STABLE", [60]), 3: ("STABLE", [60]), 36: ("BRANCHED", [170, 170])}:
+        fail(f"S9: NC18's case is not the CEO's: {shape}")
+    accepted = check_states(ctx, states.values(), categories, set(independent.INPUTS), centers, radii, "NC18 positive")
+    if accepted:
+        fail(f"S9: NC18's positive control (the module's states) is rejected: {accepted[0]}")
+    control = [dataclasses.replace(s, state="UNKNOWN", branches=(), surfaces=(),
+                                   reason="an enclosure is not narrower than the circle") if n == 36 else s
+               for n, s in states.items()]
+    rejected = check_states(ctx, control, categories, set(independent.INPUTS), centers, radii, "NC18")
+    if not rejected or any("saham 36 " not in r for r in rejected):
+        fail(f"S9: NC18 is not rejected for saham 36 alone: {rejected}")
+    return {"positive_control": "sahams 1 and 3 STABLE radius 60; saham 36 BRANCHED, two branches of radius 170",
+            "rejection": rejected[0][:160]}
 
 
 def gate_s9(ctx):
@@ -1176,6 +1271,8 @@ def gate_s9(ctx):
             fail(f"S9: NC8 ({name}) is not rejected by S8's reach check: {planted[name]}")
     rejected["NC8 an engine module importing saham (planted, three import forms)"] = {"S8": planted}
     rejected["NC16 saham 49 UNKNOWN on an unrelated unavailable input (Mars)"] = {"S6b": context_control(ctx)}
+    rejected["NC18 saham 36 UNKNOWN in the CEO's day case (its branches 170 degrees; an upper bound of 200)"] = {
+        "S6a": construction_control(ctx)}
     return {"controls": len(rejected), "rejected_by": dict(sorted(rejected.items(), key=lambda kv: int(kv[0].split()[0][2:])))}
 
 

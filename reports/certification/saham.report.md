@@ -23,7 +23,7 @@ docs/VALIDATION_STANDARD.md s1. Do not edit: regenerate.
 - **S6_enclosures_and_stability**: boxes=2000, box_samples=22829, births=24, holdout=seed 461d2eaadb743e33b95b5728f851d8c5d57ad609, label saham, scan_samples=2993, clear_births=24, recorded_values_compared=1080, floor_outputs=720, floor_stable=715, floor=3/4, clear_margin=0.01
 - **S7_component_and_lineage**: components=27
 - **S8_isolation**: no_engine_module_imports_it=True, lords=equal to TAJIKA_DIGNITY_V1's DOMICILE, fixed_points=Aries 10 and Taurus 3 its EXALTATION; Cancer 15
-- **S9_negative_controls**: controls=17
+- **S9_negative_controls**: controls=18
 - **S10_non_invasiveness_and_mutation**: pinned_files=136, pins_commit=ed05464748a0981b9efcb5f667b56ff00c48e5db, mutants=36, killed=36, pytest=56 passed
 
 ## Capabilities (ADR-0101 s2)

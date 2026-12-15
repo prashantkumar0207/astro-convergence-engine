@@ -174,7 +174,7 @@
    ]
   },
   "S9_negative_controls": {
-   "controls": 17,
+   "controls": 18,
    "rejected_by": {
     "NC1 H2 (no add-one) in place of H1": {
      "S2": "S2 K1: ['314'], not 344",
@@ -239,12 +239,18 @@
     "NC16 saham 49 UNKNOWN on an unrelated unavailable input (Mars)": {
      "S6b": {
       "positive_control_unknown": 10,
-      "rejection": "NC16: saham 49 UNKNOWN although every dependency is bounded and its enclosure is under 180 degrees"
+      "rejection": "NC16: saham 49 UNKNOWN although every dependency is bounded and its construction is narrower than the circle"
      }
     },
     "NC17 every state labelled STABLE, however many branches": {
      "S6b": "S6(b) birth 1: saham 4 STABLE with 2 branch(es), surfaces ['add_one'], reason ''",
      "S6d": "S6(d) X1: saham 1 STABLE with 4 branch(es), surfaces ['day_night', 'add_one'], reason ''"
+    },
+    "NC18 saham 36 UNKNOWN in the CEO's day case (its branches 170 degrees; an upper bound of 200)": {
+     "S6a": {
+      "positive_control": "sahams 1 and 3 STABLE radius 60; saham 36 BRANCHED, two branches of radius 170",
+      "rejection": "NC18: saham 36 UNKNOWN although every dependency is bounded and its construction is narrower than the circle"
+     }
     }
    },
    "exercises": [],
@@ -273,7 +279,7 @@
   "UNKNOWN is not BRANCHED; the component record is not persisted; synthetic births only; no real record"
  ],
  "environment": {
-  "python": "3.11.17"
+  "python": "3.12.10"
  },
  "preconditions": {
   "data_assets": {
