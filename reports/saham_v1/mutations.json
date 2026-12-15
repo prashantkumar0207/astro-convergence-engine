@@ -1,0 +1,483 @@
+{
+ "schema": "saham_v1_mutations",
+ "adr": "ADR-0159 s9.10",
+ "module": "engine/varshaphal/saham.py",
+ "module_sha256": "564e5e47bf51f56cb6b89bc166d267f942cf3f15c4adfa579899012aa57ce4a6",
+ "runner_sha256": "3881eb4b54b2b5557a01ac1f307b1266a8b9c404f3f714cf69ff736011d056f3",
+ "certifier_sha256": "1dcdfe5d0e871a40f35ab0b7ba0384fc5154cdd20d8d9f3171acf809ff4e98ca",
+ "baseline_passed": true,
+ "baseline_pytest": "56 passed in 7.15s",
+ "count": 36,
+ "killed": 36,
+ "survivors": [],
+ "results": [
+  {
+   "id": "MU1",
+   "name": "1's terms exchanged",
+   "killed": true,
+   "by_checks": [
+    "S2"
+   ],
+   "first_failure": "S2 K1: ['186'], not 344",
+   "pytest_killed": true,
+   "pytest": "1 failed in 1.69s",
+   "seconds": 3.9,
+   "equivalent_proof": null
+  },
+  {
+   "id": "MU2",
+   "name": "9 reversed at night",
+   "killed": true,
+   "by_checks": [
+    "S1a"
+   ],
+   "first_failure": "S1(a) saham 9: the module's formula differs from the freeze",
+   "pytest_killed": true,
+   "pytest": "1 failed in 1.09s",
+   "seconds": 5.8,
+   "equivalent_proof": null
+  },
+  {
+   "id": "MU3",
+   "name": "44 as V44-S",
+   "killed": true,
+   "by_checks": [
+    "S1a"
+   ],
+   "first_failure": "S1(a) saham 44: the module's formula differs from the freeze",
+   "pytest_killed": true,
+   "pytest": "1 failed in 1.77s",
+   "seconds": 6.0,
+   "equivalent_proof": null
+  },
+  {
+   "id": "MU4",
+   "name": "24's night as W1's English",
+   "killed": true,
+   "by_checks": [
+    "S1a"
+   ],
+   "first_failure": "S1(a) saham 24: the module's formula differs from the freeze",
+   "pytest_killed": true,
+   "pytest": "1 failed in 0.97s",
+   "seconds": 5.6,
+   "equivalent_proof": null
+  },
+  {
+   "id": "MU5",
+   "name": "8's exception dropped",
+   "killed": true,
+   "by_checks": [
+    "S1a"
+   ],
+   "first_failure": "S1(a) saham 8: the exception differs",
+   "pytest_killed": true,
+   "pytest": "1 failed in 1.22s",
+   "seconds": 5.4,
+   "equivalent_proof": null
+  },
+  {
+   "id": "MU6",
+   "name": "19's exception dropped",
+   "killed": true,
+   "by_checks": [
+    "S1a"
+   ],
+   "first_failure": "S1(a) saham 19: the exception differs",
+   "pytest_killed": true,
+   "pytest": "1 failed in 0.91s",
+   "seconds": 5.8,
+   "equivalent_proof": null
+  },
+  {
+   "id": "MU7",
+   "name": "8 as TM27",
+   "killed": true,
+   "by_checks": [
+    "S1a"
+   ],
+   "first_failure": "S1(a) saham 8: the exception differs",
+   "pytest_killed": true,
+   "pytest": "1 failed in 0.80s",
+   "seconds": 4.6,
+   "equivalent_proof": null
+  },
+  {
+   "id": "MU8",
+   "name": "10's night addend the Sun",
+   "killed": true,
+   "by_checks": [
+    "S1a"
+   ],
+   "first_failure": "S1(a) saham 10: the module's formula differs from the freeze",
+   "pytest_killed": true,
+   "pytest": "1 failed in 1.78s",
+   "seconds": 6.1,
+   "equivalent_proof": null
+  },
+  {
+   "id": "MU9",
+   "name": "31's night subtrahend the Sun",
+   "killed": true,
+   "by_checks": [
+    "S3"
+   ],
+   "first_failure": "S3 chart 0 night: saham 31 adds a sign or carries ENDPOINT",
+   "pytest_killed": true,
+   "pytest": "1 failed in 2.44s",
+   "seconds": 5.2,
+   "equivalent_proof": null
+  },
+  {
+   "id": "MU10",
+   "name": "46's night point Aries 10",
+   "killed": true,
+   "by_checks": [
+    "S1a"
+   ],
+   "first_failure": "S1(a) saham 46: the module's formula differs from the freeze",
+   "pytest_killed": true,
+   "pytest": "1 failed in 1.44s",
+   "seconds": 9.2,
+   "equivalent_proof": null
+  },
+  {
+   "id": "MU11",
+   "name": "47's point Cancer 0",
+   "killed": true,
+   "by_checks": [
+    "S1a"
+   ],
+   "first_failure": "S1(a) the fixed points differ",
+   "pytest_killed": true,
+   "pytest": "1 failed in 1.61s",
+   "seconds": 7.5,
+   "equivalent_proof": null
+  },
+  {
+   "id": "MU12",
+   "name": "45's addend the Lagna",
+   "killed": true,
+   "by_checks": [
+    "S3"
+   ],
+   "first_failure": "S3 chart 0 day: saham 45 adds a sign or carries ENDPOINT",
+   "pytest_killed": true,
+   "pytest": "1 failed in 1.67s",
+   "seconds": 3.2,
+   "equivalent_proof": null
+  },
+  {
+   "id": "MU13",
+   "name": "H2",
+   "killed": true,
+   "by_checks": [
+    "S2"
+   ],
+   "first_failure": "S2 K1: ['314'], not 344",
+   "pytest_killed": true,
+   "pytest": "1 failed, 4 passed in 1.52s",
+   "seconds": 3.0,
+   "equivalent_proof": null
+  },
+  {
+   "id": "MU14",
+   "name": "one sign always",
+   "killed": true,
+   "by_checks": [
+    "S2"
+   ],
+   "first_failure": "S2 K2: ['40'], not 10",
+   "pytest_killed": true,
+   "pytest": "1 failed, 5 passed in 1.44s",
+   "seconds": 2.8,
+   "equivalent_proof": null
+  },
+  {
+   "id": "MU15",
+   "name": "the arc reversed (from A to B)",
+   "killed": true,
+   "by_checks": [
+    "S2"
+   ],
+   "first_failure": "S2 K1: ['314'], not 344",
+   "pytest_killed": true,
+   "pytest": "1 failed, 4 passed in 1.66s",
+   "seconds": 3.2,
+   "equivalent_proof": null
+  },
+  {
+   "id": "MU16",
+   "name": "the arc open at A",
+   "killed": true,
+   "by_checks": [
+    "S3"
+   ],
+   "first_failure": "S3 E1 (C at A): ['330'] ['ENDPOINT']",
+   "pytest_killed": true,
+   "pytest": "1 failed, 8 passed in 1.57s",
+   "seconds": 3.5,
+   "equivalent_proof": null
+  },
+  {
+   "id": "MU17",
+   "name": "the arc open at B",
+   "killed": true,
+   "by_checks": [
+    "S3"
+   ],
+   "first_failure": "S3 E2 (C at B): ['230'] ['ENDPOINT']",
+   "pytest_killed": true,
+   "pytest": "1 failed, 9 passed in 1.42s",
+   "seconds": 3.2,
+   "equivalent_proof": null
+  },
+  {
+   "id": "MU18",
+   "name": "the Lagna as the test's addend",
+   "killed": true,
+   "by_checks": [
+    "S6b"
+   ],
+   "first_failure": "S6(b) birth 0: saham 22's recorded value ['22052670254949229/140737488355328'] ('Saturn', 'Jupiter', 'Mercury') against ['17830545604289389/140737488355328'] ['Saturn', 'Jupiter', 'Mercury'] (toleranc",
+   "pytest_killed": true,
+   "pytest": "1 failed, 45 passed in 2.44s",
+   "seconds": 16.0,
+   "equivalent_proof": null
+  },
+  {
+   "id": "MU19",
+   "name": "the degenerate arc as one value",
+   "killed": true,
+   "by_checks": [
+    "S3"
+   ],
+   "first_failure": "S3 D1 (A = B, C elsewhere: both values): ['10'] ['DEGENERATE_ARC']",
+   "pytest_killed": true,
+   "pytest": "1 failed, 23 passed in 1.67s",
+   "seconds": 4.5,
+   "equivalent_proof": null
+  },
+  {
+   "id": "MU20",
+   "name": "structural identity ignored",
+   "killed": true,
+   "by_checks": [
+    "S3"
+   ],
+   "first_failure": "S3 chart 0 day: saham 18 adds a sign or carries ENDPOINT",
+   "pytest_killed": true,
+   "pytest": "1 failed, 29 passed in 1.77s",
+   "seconds": 4.2,
+   "equivalent_proof": null
+  },
+  {
+   "id": "MU21",
+   "name": "ENDPOINT dropped",
+   "killed": true,
+   "by_checks": [
+    "S3"
+   ],
+   "first_failure": "S3 E1 (C at A): ['300'] []",
+   "pytest_killed": true,
+   "pytest": "1 failed, 8 passed in 1.38s",
+   "seconds": 3.5,
+   "equivalent_proof": null
+  },
+  {
+   "id": "MU22",
+   "name": "a nested saham without its own add-one",
+   "killed": true,
+   "by_checks": [
+    "S3"
+   ],
+   "first_failure": "S3 chart 1 day: saham 45 adds a sign or carries ENDPOINT",
+   "pytest_killed": true,
+   "pytest": "1 failed, 29 passed in 1.55s",
+   "seconds": 3.0,
+   "equivalent_proof": null
+  },
+  {
+   "id": "MU23",
+   "name": "360 not reduced",
+   "killed": true,
+   "by_checks": [
+    "S3"
+   ],
+   "first_failure": "S3 W9 (the sum is 360: reduced to 0): ['360'] []",
+   "pytest_killed": true,
+   "pytest": "1 failed, 22 passed in 0.91s",
+   "seconds": 2.1,
+   "equivalent_proof": null
+  },
+  {
+   "id": "MU24",
+   "name": "the day formula by night",
+   "killed": true,
+   "by_checks": [
+    "S2"
+   ],
+   "first_failure": "S2 K2: ['168'], not 10",
+   "pytest_killed": true,
+   "pytest": "1 failed, 2 passed in 1.02s",
+   "seconds": 2.1,
+   "equivalent_proof": null
+  },
+  {
+   "id": "MU25",
+   "name": "ETA dropped from a radius",
+   "killed": true,
+   "by_checks": [
+    "S6d"
+   ],
+   "first_failure": "S6(d) X1: the radii are not s9.4's",
+   "pytest_killed": false,
+   "pytest": "56 passed in 4.71s",
+   "seconds": 17.3,
+   "equivalent_proof": null
+  },
+  {
+   "id": "MU26",
+   "name": "the Lagna's radius at the Sun's rate",
+   "killed": true,
+   "by_checks": [
+    "S6d"
+   ],
+   "first_failure": "S6(d) X1: saham 1 at 2462562.4833569266 (night, Sun|Moon|Lagna, 94988373730303/274877906944) leaves its BRANCHED enclosures",
+   "pytest_killed": false,
+   "pytest": "56 passed in 5.84s",
+   "seconds": 17.5,
+   "equivalent_proof": null
+  },
+  {
+   "id": "MU27",
+   "name": "touching counted as avoiding",
+   "killed": true,
+   "by_checks": [
+    "S6a"
+   ],
+   "first_failure": "S6(a) box 448: saham 33 (day, ('Jupiter', 'Mercury', 'Lagna'), 126.86885829774073, add False) leaves its STABLE enclosures",
+   "pytest_killed": false,
+   "pytest": "56 passed in 5.99s",
+   "seconds": 46.2,
+   "equivalent_proof": null
+  },
+  {
+   "id": "MU28",
+   "name": "C = B not tested",
+   "killed": true,
+   "by_checks": [
+    "S6d"
+   ],
+   "first_failure": "S6(d) X1: saham 14 at 2462562.4833569266 (night, Jupiter|Moon|Lagna, 8499122435539707/35184372088832) leaves its STABLE enclosures",
+   "pytest_killed": false,
+   "pytest": "56 passed in 7.13s",
+   "seconds": 24.7,
+   "equivalent_proof": null
+  },
+  {
+   "id": "MU29",
+   "name": "A = B not tested",
+   "killed": true,
+   "by_checks": [
+    "S6b"
+   ],
+   "first_failure": "S6(b) birth 23: saham 1 at 2468825.670256463 (day, Moon|Sun|Lagna, 10582074635021893/140737488355328) leaves its STABLE enclosures",
+   "pytest_killed": false,
+   "pytest": "56 passed in 5.86s",
+   "seconds": 34.1,
+   "equivalent_proof": null
+  },
+  {
+   "id": "MU30",
+   "name": "a nested saham's hull without its second branch",
+   "killed": true,
+   "by_checks": [
+    "S6a"
+   ],
+   "first_failure": "S6(a) box 3: saham 4 (night, ('Saham1', 'Jupiter', 'Lagna'), 290.7517312601982, add True) leaves its BRANCHED enclosures",
+   "pytest_killed": false,
+   "pytest": "56 passed in 9.03s",
+   "seconds": 34.8,
+   "equivalent_proof": null
+  },
+  {
+   "id": "MU31",
+   "name": "delta from one side only (the later)",
+   "killed": true,
+   "by_checks": [
+    "S6d"
+   ],
+   "first_failure": "S6(d) X3: the radii are not s9.4's",
+   "pytest_killed": false,
+   "pytest": "56 passed in 6.45s",
+   "seconds": 26.5,
+   "equivalent_proof": null
+  },
+  {
+   "id": "MU32",
+   "name": "day or night from the recorded birth only",
+   "killed": true,
+   "by_checks": [
+    "S6d"
+   ],
+   "first_failure": "S6(d) X1: saham 1 at 2462562.551403327 (day, Moon|Sun|Lagna, 1276854996102975/4398046511104) leaves its BRANCHED enclosures",
+   "pytest_killed": false,
+   "pytest": "56 passed in 5.95s",
+   "seconds": 21.5,
+   "equivalent_proof": null
+  },
+  {
+   "id": "MU33",
+   "name": "the superseded check dropped",
+   "killed": true,
+   "by_checks": [
+    "S7"
+   ],
+   "first_failure": "S7 not refused: a superseded base",
+   "pytest_killed": true,
+   "pytest": "1 failed, 54 passed in 5.51s",
+   "seconds": 23.1,
+   "equivalent_proof": null
+  },
+  {
+   "id": "MU34",
+   "name": "the base's identity not named",
+   "killed": true,
+   "by_checks": [
+    "S7"
+   ],
+   "first_failure": "S7 0: the component does not name its base",
+   "pytest_killed": true,
+   "pytest": "1 failed, 50 passed in 4.76s",
+   "seconds": 14.2,
+   "equivalent_proof": null
+  },
+  {
+   "id": "MU35",
+   "name": "saham 50 computed, not refused",
+   "killed": true,
+   "by_checks": [
+    "S5"
+   ],
+   "first_failure": "S5 raised KeyError: 'House11'",
+   "pytest_killed": true,
+   "pytest": "1 failed in 2.34s",
+   "seconds": 7.7,
+   "equivalent_proof": null
+  },
+  {
+   "id": "MU36",
+   "name": "the lagna lord from the Moon's sign",
+   "killed": true,
+   "by_checks": [
+    "S4"
+   ],
+   "first_failure": "S4 saham 8 day signs (1, 0, 0): ('Mars', 'Mars', 'Lagna')",
+   "pytest_killed": true,
+   "pytest": "1 failed, 3 passed in 2.98s",
+   "seconds": 12.6,
+   "equivalent_proof": null
+  }
+ ]
+}

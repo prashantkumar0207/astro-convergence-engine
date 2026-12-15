@@ -72,6 +72,8 @@ python validate_varshesh_holdout.py                # independent Tajika year-lor
 python scripts/certify_varshesh.py                 # regenerate VARSHESH_V1 certification
 python validate_mudda_dasha_holdout.py             # independent Gauri mudda period (Mudda dasha) holdout
 python scripts/certify_mudda_dasha.py              # regenerate MUDDA_DASHA_V1 certification
+python validate_saham_holdout.py                   # independent saham (Tajika sensitive point) holdout
+python scripts/certify_saham.py                    # regenerate SAHAM_V1 certification
 python scripts/certify_evidence_foundations.py     # regenerate EVIDENCE_FOUNDATIONS_V1 structural certification
 ```
 

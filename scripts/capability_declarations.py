@@ -142,6 +142,7 @@ _TAJIKA = "engine.varshaphal.tajika_dignity"
 _TAJIKA_ASPECT = "engine.varshaphal.tajika_aspect"
 _VARSHESH = "engine.varshaphal.varshesh"
 _MUDDA = "engine.varshaphal.mudda_dasha"
+_SAHAM = "engine.varshaphal.saham"
 _EVENTS = "engine.transits.events"
 _NAVAMSA = "engine.astrology.navamsa_chart"
 _DASHAMSA = "engine.astrology.dashamsa_chart"
@@ -473,6 +474,29 @@ ARTIFACT_DECLARATIONS = {
                                      "planted trees, so no production callable is the thing under test",
             "M11_non_invasiveness_and_mutation": "checks pinned blobs, P1's R8 call site and the committed mutation audit; it "
                                                  "calls no production callable",
+        },
+    },
+    # ADR-0159 s9: certified support pending the CEO's checkpoint and the owner's ratification; not a production input.
+    "SAHAM_V1_certification.json": {
+        "capabilities": [_cap(
+            "varshaphal.saham",
+            _fn(f"{_SAHAM}.formula", "S4_day_night_exchange", "S5_scope_rejection"),
+            _fn(f"{_SAHAM}.saham_value", "S3_add_one_boundary"),
+            _fn(f"{_SAHAM}.saham", "S2_known_answers", "S5_scope_rejection"),
+            _fn(f"{_SAHAM}.evaluate", "S1_formulas", "S3_add_one_boundary", "S5_scope_rejection"),
+            _fn(f"{_SAHAM}.enclose", "S5_scope_rejection", "S6_enclosures_and_stability"),
+            _fn(f"{_SAHAM}.issue_component", "S6_enclosures_and_stability", "S7_component_and_lineage"),
+            _fn(f"{_SAHAM}.component_payload", "S7_component_and_lineage"),
+            *(_data(f"{_SAHAM}.{name}", "S1_formulas") for name in ("FORMULAS", "EXCEPTIONS", "NAMES", "SAHAMS")),
+            _data(f"{_SAHAM}.EXCLUDED", "S1_formulas"),
+            *(_data(f"{_SAHAM}.{name}", "S1_formulas", "S8_isolation") for name in ("LORDS", "FIXED_POINTS")),
+            _data(f"{_SAHAM}.CHOICES", "S7_component_and_lineage"),
+        )],
+        "empty_exercises": {
+            "S9_negative_controls": "runs the other gates' checks against substituted copies of the module and its reach check "
+                                    "on planted trees, so no production callable is the thing under test",
+            "S10_non_invasiveness_and_mutation": "checks pinned blobs and the committed mutation audit; it calls no production "
+                                                 "callable",
         },
     },
     "TRIKALAM_V1_certification.json": {

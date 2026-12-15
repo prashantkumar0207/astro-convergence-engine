@@ -113,10 +113,10 @@ def test_no_dynamic_route_names_these_classes_or_modules():
 def test_the_engine_getattr_dispatch_targets_only_the_repository():
     """The engine's dynamic dispatch in production code cannot reach the five.
 
-    Five sites, each pinned exactly; any other site fails. The second (ADR-0151 s11), the third (ADR-0155 s5), the fourth
-    (ADR-0156 s5) and the fifth (ADR-0158 s5) each read a dataclass's own fields to serialize a VARSHAPHAL component payload:
-    the attribute name comes only from `dataclasses.fields`, which never names a method, and none of the four modules imports
-    anything from `engine.knowledge`, so none can hold one of the five (IMPORTERS pins who can).
+    Six sites, each pinned exactly; any other site fails. The second (ADR-0151 s11), the third (ADR-0155 s5), the fourth
+    (ADR-0156 s5), the fifth (ADR-0158 s5) and the sixth (ADR-0159 s9) each read a dataclass's own fields to serialize a
+    VARSHAPHAL component payload: the attribute name comes only from `dataclasses.fields`, which never names a method, and none
+    of the five modules imports anything from `engine.knowledge`, so none can hold one of the five (IMPORTERS pins who can).
     """
 
     sites = [(relative, ast.unparse(node)) for relative, tree in _outside().items() if relative.startswith("engine/")
@@ -124,11 +124,12 @@ def test_the_engine_getattr_dispatch_targets_only_the_repository():
              if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == "getattr"]
     assert sorted(sites) == [("engine/knowledge/registry.py", "getattr(KnowledgeRepository, name)"),
                              ("engine/varshaphal/mudda_dasha.py", "getattr(value, field.name)"),
+                             ("engine/varshaphal/saham.py", "getattr(value, field.name)"),
                              ("engine/varshaphal/tajika_aspect.py", "getattr(value, field.name)"),
                              ("engine/varshaphal/tajika_dignity.py", "getattr(value, field.name)"),
                              ("engine/varshaphal/varshesh.py", "getattr(value, field.name)")]
     for module in ("engine/varshaphal/tajika_dignity.py", "engine/varshaphal/tajika_aspect.py",
-                   "engine/varshaphal/varshesh.py", "engine/varshaphal/mudda_dasha.py"):
+                   "engine/varshaphal/varshesh.py", "engine/varshaphal/mudda_dasha.py", "engine/varshaphal/saham.py"):
         tree = _outside()[module]
         comprehension = next(node for node in ast.walk(tree) if isinstance(node, ast.DictComp)
                              and "getattr(value, field.name)" in ast.unparse(node))
@@ -184,7 +185,12 @@ def test_every_get_site_in_engine_production_code_is_named():
                      ("engine/varshaphal/tajika_dignity.py", "recorded"),
                      # ADR-0156 s5: one dict built by `dict(...)` from the base record's recorded-birth pairs, passed on to
                      # `_trace` as its `recorded` parameter.
-                     ("engine/varshaphal/varshesh.py", "recorded")}
+                     ("engine/varshaphal/varshesh.py", "recorded"),
+                     # ADR-0159 s9: three dicts in the saham module (checked below): the signs read at exact positions, the
+                     # reasons for unbounded inputs, and the hulls of the nested sahams.
+                     ("engine/varshaphal/saham.py", "signs"),
+                     ("engine/varshaphal/saham.py", "reasons"),
+                     ("engine/varshaphal/saham.py", "hulls")}
     for module, source in (("engine/varshaphal/tajika_dignity.py", "dict(base.at_recorded_birth)"),
                            ("engine/varshaphal/varshesh.py", "dict(annual.at_recorded_birth)")):
         tree = _outside()[module]
@@ -196,6 +202,32 @@ def test_every_get_site_in_engine_production_code_is_named():
     calls = [ast.unparse(node) for node in ast.walk(_outside()["engine/varshaphal/varshesh.py"])
              if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == "_trace"]
     assert [a.arg for a in trace.args.args][1] == "recorded" and calls == ["_trace(annual, recorded, positions, lagna)"]
+    _saham_receivers_are_dicts(_outside()["engine/varshaphal/saham.py"])
+
+
+def _saham_receivers_are_dicts(tree):
+    """ADR-0159 s9: `signs` reaches `_value` only from `_signs_of` (a dict comprehension) or a dict literal, `reasons` reaches
+    `_enclose` only as `{}` or the dict `issue_component` starts as `{}`, and `hulls` is assigned `{}` once."""
+
+    functions = {node.name: node for node in ast.walk(tree) if isinstance(node, ast.FunctionDef)}
+    signs_of = next(node for node in ast.walk(functions["_signs_of"]) if isinstance(node, ast.Return))
+    assert isinstance(signs_of.value, ast.DictComp)
+    signs = [ast.unparse(node.value) for node in ast.walk(tree) if isinstance(node, ast.Assign)
+             and ast.unparse(node.targets[0]) == "signs"]
+    assert signs == ["_signs_of(exact)", "_signs_of(exact)", "{'Lagna': recorded['varsha_lagna'], 'Sun': recorded['sign.Sun'], "
+                                                             "'Moon': recorded['sign.Moon']}"]
+    values = [ast.unparse(node.args[3]) for node in ast.walk(tree) if isinstance(node, ast.Call)
+              and isinstance(node.func, ast.Name) and node.func.id == "_value"]
+    assert set(values) == {"signs"} and [a.arg for a in functions["_value"].args.args][3] == "signs"
+    encloses = [ast.unparse(node.args[3]) for node in ast.walk(tree) if isinstance(node, ast.Call)
+                and isinstance(node.func, ast.Name) and node.func.id == "_enclose"]
+    assert sorted(encloses) == ["reasons", "{}"] and [a.arg for a in functions["_enclose"].args.args][3] == "reasons"
+    reasons = [ast.unparse(node) for node in ast.walk(functions["issue_component"]) if isinstance(node, ast.Assign)
+               and not isinstance(node.targets[0], ast.Subscript) and "reasons" in ast.unparse(node.targets[0])]
+    assert reasons == ["centers, reasons = (dict(positions), {})"]
+    hulls = [ast.unparse(node) for node in ast.walk(tree) if isinstance(node, ast.Assign)
+             and not isinstance(node.targets[0], ast.Subscript) and "hulls" in ast.unparse(node.targets[0])]
+    assert hulls == ["raw, hulls, out = ({}, {}, [])"]
 
 
 # ------------------------------------------------------------------ controls on a copy of the real tree

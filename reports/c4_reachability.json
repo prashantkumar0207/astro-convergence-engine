@@ -7,6 +7,9 @@
   "engine.varshaphal.mudda_dasha": [
    "getattr"
   ],
+  "engine.varshaphal.saham": [
+   "getattr"
+  ],
   "engine.varshaphal.tajika_aspect": [
    "getattr"
   ],
@@ -5014,9 +5017,10 @@
    "status": "NOT_IN_USE"
   },
   "engine.varshaphal.record.superseded": {
-   "caller_count": 4,
+   "caller_count": 5,
    "callers": [
     "engine.varshaphal.mudda_dasha.issue_component",
+    "engine.varshaphal.saham.issue_component",
     "engine.varshaphal.tajika_aspect.issue_component",
     "engine.varshaphal.tajika_dignity.issue_component",
     "engine.varshaphal.varshesh.issue_component"
@@ -5024,6 +5028,45 @@
    "covered": true,
    "file": "engine/varshaphal/record.py",
    "status": "IN_USE_COVERED"
+  },
+  "engine.varshaphal.saham.component_payload": {
+   "caller_count": 1,
+   "callers": [
+    "engine.varshaphal.saham.issue_component"
+   ],
+   "covered": true,
+   "file": "engine/varshaphal/saham.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.varshaphal.saham.enclose": {
+   "covered": true,
+   "file": "engine/varshaphal/saham.py",
+   "status": "NOT_IN_USE"
+  },
+  "engine.varshaphal.saham.evaluate": {
+   "covered": true,
+   "file": "engine/varshaphal/saham.py",
+   "status": "NOT_IN_USE"
+  },
+  "engine.varshaphal.saham.formula": {
+   "covered": true,
+   "file": "engine/varshaphal/saham.py",
+   "status": "NOT_IN_USE"
+  },
+  "engine.varshaphal.saham.issue_component": {
+   "covered": true,
+   "file": "engine/varshaphal/saham.py",
+   "status": "NOT_IN_USE"
+  },
+  "engine.varshaphal.saham.saham": {
+   "covered": true,
+   "file": "engine/varshaphal/saham.py",
+   "status": "NOT_IN_USE"
+  },
+  "engine.varshaphal.saham.saham_value": {
+   "covered": true,
+   "file": "engine/varshaphal/saham.py",
+   "status": "NOT_IN_USE"
   },
   "engine.varshaphal.store.VarshaphalStore.close": {
    "caller_count": 1,
@@ -5249,8 +5292,8 @@
  },
  "schema": "ace-c4-reachability-v1",
  "summary": {
-  "IN_USE_COVERED": 412,
-  "NOT_IN_USE": 156,
+  "IN_USE_COVERED": 413,
+  "NOT_IN_USE": 162,
   "UNKNOWN": 1
  },
  "universe_exclusions": {

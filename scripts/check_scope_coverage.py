@@ -23,7 +23,7 @@ The gate reads the 22 scope-bearing artifacts named by ADR-0102 s2, plus SUPPORT
 which ADR-0108 s4 item 5's certification route added later, and EVIDENCE_FOUNDATIONS_V1, the
 structural EVIDENCE certification ADR-0115 s4 added, and PARASHARI_HOUSE_LORD_V1, the certified
 support ADR-0133 D5 (PROPOSED) adds, SOLAR_RETURN_V1 (ADR-0148), VARSHA_RECORD_V1 (ADR-0150), TAJIKA_DIGNITY_V1
-(ADR-0151 s10), TAJIKA_ASPECT_V1 (ADR-0155 s5), VARSHESH_V1 (ADR-0156 s5) and MUDDA_DASHA_V1 (ADR-0158 s5). The four
+(ADR-0151 s10), TAJIKA_ASPECT_V1 (ADR-0155 s5), VARSHESH_V1 (ADR-0156 s5), MUDDA_DASHA_V1 (ADR-0158 s5) and SAHAM_V1 (ADR-0159 s9). The four
 frozen artifacts carry
 no such content; their dispositions live in the backlog.
 
@@ -57,7 +57,7 @@ SCOPE_BEARING_ARTIFACTS = (
     "SOLAR_RETURN_V1_certification.json", "SUPPORT_PATHS_V1_certification.json",
     "TAJIKA_ASPECT_V1_certification.json", "TAJIKA_DIGNITY_V1_certification.json",
     "TRANSIT_V1_certification.json", "TRIKALAM_V1_certification.json", "VARSHA_RECORD_V1_certification.json",
-    "VARSHESH_V1_certification.json", "MUDDA_DASHA_V1_certification.json",
+    "VARSHESH_V1_certification.json", "MUDDA_DASHA_V1_certification.json", "SAHAM_V1_certification.json",
     "VARGA_D2_V1_certification.json", "VARGA_D3_V1_certification.json",
     "VARGA_D4_V1_certification.json", "VARGA_D7_V1_certification.json",
     "VARGA_D12_V1_certification.json", "VARGA_D16_V1_certification.json",
@@ -87,6 +87,7 @@ CERTIFIERS = {
     "TAJIKA_ASPECT_V1_certification.json": "certify_tajika_aspect.py",
     "VARSHESH_V1_certification.json": "certify_varshesh.py",
     "MUDDA_DASHA_V1_certification.json": "certify_mudda_dasha.py",
+    "SAHAM_V1_certification.json": "certify_saham.py",
     "VIMSHOTTARI_V1_certification.json": "certify_vimshottari.py",
     **{f"VARGA_D{n}_V1_certification.json": f"certify_d{n}.py" for n in (2, 3, 4, 7, 12, 16, 20, 24, 30, 40, 45)},
 }
