@@ -21318,6 +21318,392 @@ read as no, so the stricter default holds: verification evidence only.
 2. Then the design freeze (s5 step 4), then implementation and certification to one consolidated CEO checkpoint (s5 step 5).
 3. Not authorized: merge, the integrated exit, backend, real data, prediction, deployment.
 
+### 8. R-a and R-b ratified, O1 closed, the CEO's reconciliation PASS accepted (owner decision, 2026-12-15)
+
+- **Status:** **ACCEPTED** (owner decision) for the ratifications quoted in s8.1. The rest of s8 is Claude's record.
+
+#### 8.1 Owner instruction
+
+Given in the builder's session on 2026-12-15, after the reconciliation checkpoint (PR #87 comment `7725510323`). No PR comment carries
+it. ASCII transcription; the section sign is written "ss" and the dashes "-":
+
+> I accept the CEO's independent reconciliation PASS at `9b07181333e0be92de852972070aa8ef47115bfb`.
+>
+> Ratify R-a and R-b under ADR-0159 ss7:
+>
+> - R-a: W1 Sun-based saham 44; preserve V44-S as an unimplemented variant, with low-to-medium source confidence.
+> - R-b: structural identity and nondegenerate numerical endpoint equality receive no additional sign; flag numerical equality
+>   ENDPOINT. Preserve both branches for degenerate arcs and uncertainty crossing boundaries, with sound enclosures or UNKNOWN.
+>   Identify unwitnessed conventions as ACE-defined.
+> - O1 closed: W2 worked example remains private verification evidence.
+>
+> Record independent verification of all three transcription artifacts and both witness hashes, 350 cross-transcription
+> comparisons, 141 consistency checks, zero formula disagreements, 5/5 mutation detections and 40/45 W2 printed-table
+> reproduction.
+>
+> Preserve the partial-blindness disclosure and corrections C1-C3.
+>
+> Proceed through design freeze, implementation, certification and self-audit under the existing ADR-0159 authorization and agreed
+> acceptance gates. Preserve certified lineage. Return one consolidated CEO checkpoint.
+>
+> No merge, integrated phase exit, backend, real data, prediction or deployment authorized.
+
+The CEO's reconciliation PASS reached the builder through the owner; this entry records only that the owner accepted it.
+
+#### 8.2 The verification record
+
+Each count below was rerun by Claude for this entry, against the same files (s7.1).
+
+| Item | What it is | Result |
+|---|---|---|
+| The three transcription artifacts | SHA-256 of Claude's two sealed files and of the CEO's form | Equal to s7.1: `fdc56696...d089`, `0b59649f...ac2c`, `72bc894e...03db8`. The CEO checked the private reveal against s4's hashes (the owner's relay) |
+| Both witness hashes | SHA-256 of the owner-held copies | W1 `d2c4eff1...f4215`, W2 `d0825100...8ddf`, equal to s4 and `DP-045` s2.1 |
+| 350 cross-transcription comparisons | For each of the 50 sahams: the three day terms, the night rule and the three terms of the effective night formula (7 x 50) | 0 disagreements |
+| 141 consistency checks | Each night formula written beside a reverse or always rule, checked term by term against that rule (47 such formulas, all in the CEO's form, x 3) | 0 disagreements. 350 + 141 = s7.3's 491 |
+| 5/5 mutation detections | The negative control alters two fields (saham 9's night rule; saham 44's day minuend), which must produce 5 disagreements (3 and 2) | All 5 reported; exit 1 |
+| 40/45 W2 printed-table reproduction | The recomputation of W2's example with the reconciled formulas, H1 and W2's own reading of 44, against the printed table (W2 printed 69) | Equal at 40 of the 45 in-scope values (s7 N3; both readers) |
+
+#### 8.3 Dispositions
+
+- **R-a (ratified).** V1's saham 44 is W1's: Sun - Jupiter + Lagna by day, Jupiter - Sun + Lagna by night. **V44-S** (Saturn - Jupiter
+  by day, the reverse at night) is a recorded variant, never computed. Source confidence for 44: **low to medium**; disclosed in
+  every component.
+- **R-b (ratified).** As s9.2 states it:
+  - structural identity gives no sign, as witnessed;
+  - a nondegenerate numerical equality of the addend with the minuend or the subtrahend gives no sign and is flagged `ENDPOINT`;
+  - a degenerate arc (the minuend equal to the subtrahend), and any enclosure that crosses an add-one surface, keeps both branches,
+    each with a sound enclosure, or is `UNKNOWN`;
+  - every convention the sources do not witness is labelled ACE-defined.
+
+  `DP-045` s9.2's BOUNDARY [A] for numerical equality is superseded for V1 by this ruling.
+- **O1 (closed).** W2's worked example (inputs and printed results) stays private verification evidence. Nothing of it enters the
+  repository.
+- **Preserved, unchanged:** s7.6 (the partial unblinding) and s7.7 (corrections C1 to C3).
+
+### 9. Design freeze, before code (2026-12-15)
+
+Frozen in this commit, before any P6 code exists. Claude's record for the CEO's checkpoint, not a ratification.
+`reports/saham_v1/freeze.json` holds:
+- the reconciled formula table;
+- the known answers (S2) and the add-one boundary cases (S3), each derived in exact arithmetic;
+- the variants;
+- the constructed births (S6(d)).
+
+It is produced by `reports/saham_v1/derive_freeze.py`, which imports nothing from `engine` and writes the add-one rule as a
+forward-distance sum. The holdout seed is the full SHA of this commit (s9.9).
+
+| File | SHA-256 |
+|---|---|
+| `reports/saham_v1/freeze.json` | `e044687045d4ea45ac2f961e30a8d0796ebbf1f91b22a82332ab1114fa9b283b` |
+| `reports/saham_v1/derive_freeze.py` | `2876e8adce5ef20e78f942e3938094b4922ce59364b6dc7d3c0a371be85b447d` |
+
+**Exact, numerical and categorical, kept apart.**
+- Every saham at given positions is computed exactly, in rationals.
+- Only the base record's stored floats are numerical. Each is taken as the exact rational of the float and enclosed with P1's rate
+  bounds (s9.4).
+- The categorical inputs (day or night, the signs that give lords) come from P1's states, never recomputed.
+
+#### 9.1 The formula table (reconciled; `DP-045` s9.4; s7, s8)
+
+`S = A - B + C (mod 360)`; `A` the minuend, `B` the subtrahend, `C` the addend. The night formula is written out (a reversal
+expanded). Terms:
+- the seven planets;
+- `Lagna`, the Varsha Lagna;
+- `LagnaLord`, the lord of the Varsha Lagna's sign;
+- `LordOfSunSign`, `LordOfMoonSign`;
+- `Saham1`, `Saham2`, `Saham3`;
+- three fixed points: `Aries10` = 10, `Taurus3` = 33 and `Cancer15` = 105 degrees.
+
+Locators are those of s7 (W1 printed 373 to 385; W2 printed 61 to 70).
+
+| # | Saham | By day | By night |
+|---|---|---|---|
+| 1 | Punya (Fortune) | Moon - Sun + Lagna | Sun - Moon + Lagna |
+| 2, 3 | Guru (Teacher); Vidya (Knowledge) | Sun - Moon + Lagna | Moon - Sun + Lagna |
+| 4, 37, 38 | Yasas (Renown); Bala (Force); Tanu (Body) | Jupiter - Saham1 + Lagna | Saham1 - Jupiter + Lagna |
+| 5 | Mitra (Friends) | Saham2 - Saham1 + Venus | Saham1 - Saham2 + Venus |
+| 6, 43 | Mahatmya (Greatness); Saurya (Valour) | Saham1 - Mars + Lagna | Mars - Saham1 + Lagna |
+| 7 | Asa (Hope) | Saturn - Venus + Lagna | Venus - Saturn + Lagna |
+| 8 | Samarthya (Ability) | Mars - LagnaLord + Lagna | LagnaLord - Mars + Lagna |
+| 9 | Bhratr (Brothers) | Jupiter - Saturn + Lagna | the same (always) |
+| 10 | Gaurava (Honour) | Jupiter - Moon + Sun | Jupiter - Sun + Moon |
+| 11, 12 | Rajya (Dominion); Pitr (Father) | Saturn - Sun + Lagna | Sun - Saturn + Lagna |
+| 13, 16 | Matr (Mother); Jala (Water) | Moon - Venus + Lagna | Venus - Moon + Lagna |
+| 14 | Putra (Children) | Jupiter - Moon + Lagna | the same (always) |
+| 15 | Jivita (Life) | Saturn - Jupiter + Lagna | Jupiter - Saturn + Lagna |
+| 17 | Karma (Work) | Mars - Mercury + Lagna | Mercury - Mars + Lagna |
+| 18 | Roga (Illness) | Lagna - Moon + Lagna | the same (always) |
+| 19 | Manmatha (Desire) | Moon - LagnaLord + Lagna | LagnaLord - Moon + Lagna |
+| 20, 21 | Kali (Strife); Ksama (Forbearance) | Jupiter - Mars + Lagna | Mars - Jupiter + Lagna |
+| 22 | Sastra (Instruction) | Jupiter - Saturn + Mercury | Saturn - Jupiter + Mercury |
+| 23 | Bandhu (Kinsmen) | Mercury - Moon + Lagna | the same (always) |
+| 24 | Bhrtya (Serfs) | Moon - Mercury + Lagna | Mercury - Moon + Lagna (N4) |
+| 28 | Paradara (Others' wives) | Venus - Sun + Lagna | the same (always) |
+| 29 | Anyakarma (Others' work) | Moon - Saturn + Lagna | Saturn - Moon + Lagna |
+| 30 | Vanij (Trade) | Moon - Mercury + Lagna | the same (always) |
+| 31 | Karyasiddhi (Success) | Saturn - Sun + LordOfSunSign | Saturn - Moon + LordOfMoonSign |
+| 32 | Vivaha (Marriage) | Venus - Saturn + Lagna | the same (always) |
+| 33 | Prasava (Birth) | Jupiter - Mercury + Lagna | Mercury - Jupiter + Lagna |
+| 35 | Sraddha (Faith) | Venus - Mars + Lagna | the same (always) |
+| 36 | Priti (Love) | Saham3 - Saham1 + Lagna | the same (always) |
+| 39 | Jadya (Dullness) | Mars - Saturn + Mercury | Saturn - Mars + Mercury |
+| 40 | Vyapara (Occupation) | Mars - Mercury + Lagna | the same (always) |
+| 41 | Jalapatana (Falling into water) | Saturn - Moon + Lagna | Moon - Saturn + Lagna |
+| 42 | Satru (Enemy) | Mars - Saturn + Lagna | Saturn - Mars + Lagna |
+| 44 | Upaya (Means) | Sun - Jupiter + Lagna | Jupiter - Sun + Lagna (R-a) |
+| 45 | Daridrya (Poverty) | Saham1 - Mercury + Mercury | Mercury - Saham1 + Mercury |
+| 46 | Mahatta (Dignity) | Aries10 - Sun + Lagna | Taurus3 - Moon + Lagna (N6) |
+| 47 | Jalapatha (Travel by water) | Cancer15 - Saturn + Lagna | Saturn - Cancer15 + Lagna |
+| 48 | Bandhana (Imprisonment) | Saham1 - Saturn + Lagna | Saturn - Saham1 + Lagna |
+| 49 | Duhitr (Daughters) | Venus - Moon + Lagna | the same (always) |
+
+**Exceptions.**
+- 8: when the lagna lord is Mars, Jupiter - Mars + Lagna by day and by night.
+- 19: when the lagna lord is the Moon, Sun - Moon + Lagna by day and by night.
+
+Without these exceptions, 8 and 19 would subtract a planet from itself. No other formula can resolve to `A` and `B` being the same
+point.
+
+**Excluded (D11), refused and never approximated:**
+- 25 Mrtyu (Death): eighth house - Moon + Saturn;
+- 26 Desantara (Foreign countries): ninth house - its lord + Lagna;
+- 27 Artha (Wealth): second house - its lord + Lagna;
+- 34 Santapa (Affliction): Saturn - Moon + sixth house;
+- 50 Asva (Horses): Saham1 - Sun + eleventh house, reversed at night.
+
+**Lords and signs.**
+- A sign is `floor(x / 30)` of an exact longitude `x` in `[0, 360)` (`[start, end)`: 30 is Taurus).
+- Lords are TAJIKA_DIGNITY_V1's domicile rulers, D3's sign houses: Aries Mars, Taurus Venus, Gemini Mercury, Cancer Moon, Leo Sun,
+  Virgo Mercury, Libra Venus, Scorpio Mars, Sagittarius Jupiter, Capricorn and Aquarius Saturn, Pisces Jupiter.
+- The two exaltation points equal TAJIKA_DIGNITY_V1's certified `EXALTATION` (Sun Aries 10, Moon Taurus 3).
+
+**Nested sahams.** 1, 2 and 3 are computed first, with the same day or night, each with its own add-one, and enter as terms.
+
+**The two tables.**
+- The module's table is generated from Claude's transcription.
+- The validator's table is generated, in its own form (explicit day and night triples), from the CEO's.
+- Both equal `freeze.json`'s.
+
+#### 9.2 The add-one rule (D10 = H1, with R-b)
+
+For exact `a`, `b` and `c` in `[0, 360)`, define:
+- `L = (a - b) mod 360`;
+- `p = (c - b) mod 360`;
+- `raw = (a - b + c) mod 360`.
+
+| Case | Values | Flags | Basis |
+|---|---|---|---|
+| Structural: the resolved addend is the same point as the minuend or the subtrahend (18; 45; 31 when the lord is Saturn or the luminary) | `raw` | `DEGENERATE_ARC` if `a = b` | Witnessed (W1 383; W2 65 to 69), R-b |
+| `a = b`, not structural, `c = b` | `raw` | `DEGENERATE_ARC`, `ENDPOINT` | ACE-defined (R-b): both readings of a zero arc agree |
+| `a = b`, not structural, `c != b` | `raw` and `raw + 30` | `DEGENERATE_ARC` | ACE-defined (R-b): the zero arc and the full circle disagree; both kept |
+| `c = a` or `c = b`, not structural | `raw` | `ENDPOINT` | ACE-defined (R-b): the closed arc |
+| Otherwise | `raw + 30` if `p > L`, else `raw` | none | ST 3.5 (W1 printed 357 to 359; W2 printed 61 to 62), H1 |
+
+- Every value is reduced mod 360 into `[0, 360)`.
+- A nested saham with two values gives the outer saham the union of its values (sorted, without duplicates), and the union of
+  their flags.
+- **H2** is not an output (s2).
+
+#### 9.3 The recorded birth
+
+- **Positions.** The base's stored longitudes (the seven planets and the Varsha Lagna at `SR(n)`), each the exact rational of its
+  float.
+- **Categories.** Day or night and the signs come from the base's `at_recorded_birth`, never recomputed.
+- **Missing categories.** Where P1 gives `None` (within `ETA` of a surface), every saham that reads that category has no recorded
+  value, with the reason:
+  - day or night: every saham whose day and night formulas differ, itself or through a nested saham;
+  - the Varsha Lagna's sign: 8 and 19;
+  - the Sun's sign: 31 by day;
+  - the Moon's sign: 31 by night.
+- **The value.** Each recorded value is s9.2 at those exact positions, with its resolved formula and flags.
+- **Not a claim.** It is the record's nominal value, not a claim about any other birth (the P5 precedent).
+
+#### 9.4 Enclosures over the birth-time interval (the decision surfaces)
+
+**Radii.**
+- `delta = max(t* - r0, r1 - t*, 0)`, exactly, from the base's `return_julian_day` `t*` and `return_interval` `[r0, r1]`. Every
+  birth in the natal interval has its return in `[r0, r1]`, by SOLAR_RETURN_V1's certificate.
+- A planet `P`'s radius is `RATE_BOUNDS[P] x delta + ETA`. The Varsha Lagna's is `RATE_BOUNDS["ascendant"] x delta + ETA`. A fixed
+  point's is 0.
+- These are P1's constants, read from the module, never copied. This is P4's accepted construction (`ADR-0156` s5.6).
+
+**The categories.** Day or night, the Varsha Lagna's sign and the signs of the Sun and the Moon come from the base's `states`: each
+one's `possible` set. If a set the saham reads is empty (P1's rate bound failed), the saham is `UNKNOWN`, with the base's reason.
+The same holds for a planet whose state has no possible value and whose position the saham reads.
+
+**Branches.** For each saham, every combination of the categories it reads is resolved to a formula `(A, B, C)`:
+- day or night;
+- the lagna lord, for 8 and 19;
+- the lord of the Sun's or the Moon's sign, for 31.
+
+Then:
+- **Term enclosures.** A planet, the Lagna or a fixed point is its center (the stored value) with its radius. A nested saham's
+  enclosure is the **hull** of its own branches for the same day or night: the smallest arc that covers them, the complement of the
+  largest gap between them.
+- **The add-one test.**
+  - Structural identity: no sign.
+  - Otherwise each surface `C = A`, `C = B` and `A = B` is tested. Write `d = (center X - center Y) mod 360` and `w = r_X + r_Y`. A
+    surface is **avoided** when `w < d < 360 - w`, strictly; touching counts as crossing.
+  - All three avoided: the test is constant over the box (the predicate changes only on those surfaces, and the box is connected).
+    It is evaluated once, at the centers.
+  - Otherwise both branches, no sign and one sign, are kept.
+- **A branch's enclosure.** Center `(cA - cB + cC + add) mod 360`; radius `rA + rB + rC`.
+- **Duplicates.** Branches equal in formula, sign and enclosure are merged. The day-or-night labels they hold are listed.
+
+**States.**
+- `STABLE`: one branch, with an enclosure narrower than the circle (`2r < 360`).
+- `BRANCHED`: two or more, each narrower than the circle. Every branch is a possible value, not one proved attained, and none is
+  chosen. The surfaces that branch it are listed: `day_night`, `lagna_lord`, `sign_lord`, `add_one`.
+- `UNKNOWN`: an input cannot be bounded, or some branch's enclosure is not narrower than the circle. The reason is given, and no
+  enclosure is claimed.
+
+The enclosures are **sound, not tight**: the terms are bounded independently, though all move with one instant.
+
+#### 9.5 Module, API and isolation
+
+**One new module,** `engine/varshaphal/saham.py`. Public API, exactly:
+
+| Name | What |
+|---|---|
+| `SahamError` | Every refusal |
+| `formula(number, day_night, lagna_sign, sun_sign, moon_sign)` | The resolved `(A, B, C)` (s9.1) |
+| `saham_value(minuend, subtrahend, addend, structural=False)` -> `Evaluation` | s9.2 at exact values |
+| `saham(number, positions, day_night)` -> `SahamValue` | One saham at exact positions (only the terms it reads) |
+| `evaluate(positions, day_night)` | The 45, at exact positions (the seven planets and `Lagna`) |
+| `enclose(centers, radii, day_nights, lagna_signs, sun_signs, moon_signs)` | The 45 states of s9.4 over a box |
+| `issue_component(store, entities, base)` -> `SahamComponent` | The component of a verified base |
+| `component_payload(component)` | Its canonical bytes |
+
+- `Evaluation`, `SahamValue`, `Branch`, `SahamState` and `SahamComponent` are frozen dataclasses.
+- **Positions** are the exact rationals of the numbers given (an `int`, a `Fraction` or a finite `float`), reduced mod 360.
+- **Constants:**
+  - `CAPABILITY` = `SAHAM_V1`, `COMPONENT_VERSION` = `P6`;
+  - `SAHAMS`, the 45; `EXCLUDED`, the five; `NAMES`, `FORMULAS`, `EXCEPTIONS`;
+  - `LORDS`, `FIXED_POINTS`, `FLAGS`, `STATES`, `CHOICES`, `VARIANTS`.
+- **The component** names its base and holds:
+  - the choices: D10 H1, D11, D3, R-a with its confidence, R-b, and the ACE-defined conventions of s9.2 to s9.4;
+  - the variants (H2, V44-S, TM27; none computed);
+  - the five excluded numbers;
+  - the radii;
+  - the 45 states;
+  - the 45 recorded values.
+
+**Refused** (`SahamError`):
+- 25, 26, 27, 34 or 50, with a message naming D11 and the house position;
+- any other number outside 1 to 50, or a bool, float or string, with a different message;
+- a day or night other than `day` and `night`;
+- a position that is missing, a bool, non-finite or not a real number;
+- a sign outside 0 to 11;
+- a negative or non-finite radius;
+- a base that does not verify, as P5 refuses one: unknown, malformed, tampered, hand-built, relabelled or superseded; a wrong store;
+  an `AnnualBase` object in place of an identity.
+
+**Isolation (S8).**
+- It imports only the standard library and `engine.varshaphal.record`.
+- It holds its own sign lords and exaltation points. The certifier proves them equal to TAJIKA_DIGNITY_V1's certified `DOMICILE`
+  and `EXALTATION`.
+- **A deviation from s7 N6, disclosed now.** N6 said the implementation reads the certified table. Importing it would make
+  `saham.py` a consumer that P2's G2 rejects (`ADR-0156` s7 A1 declares only `varshesh.py`). Admitting it would mean amending P2's
+  certifier and re-pinning P3's, P4's and P5's, against the lineage pin below. The values are the certified ones, gated by equality
+  (NC10), and the certified module itself is untouched.
+- Its text names none of P2 to P5's modules, so their reach gates are unchanged. No engine module imports it.
+- Every file of P1 to P5, SOLAR_RETURN_V1, the crossing kernel and CONVERGENCE stays byte-identical to `ed05464` (all of P1 to P5's
+  certifiers included). P1's R8 rule admits the module as it stands.
+
+#### 9.6 Acceptance criteria
+
+| # | Gate | Passes when |
+|---|---|---|
+| S1 | Formulas (`DP-045` S1) | (a) The module's `FORMULAS`, `EXCEPTIONS`, `FIXED_POINTS` and `EXCLUDED` equal `freeze.json`, and so does the validator's independent table (from the CEO's transcription), every term of all 50. (b) `evaluate` equals the validator's independent evaluator on 20 000 seeded synthetic charts, all 45, values and flags: by day and by night; every Varsha Lagna sign (so both exceptions); every sign of the Sun and the Moon (31's structural cases); a quarter on a half-degree grid and a quarter with the Lagna placed on a planet (forcing `ENDPOINT` and `DEGENERATE_ARC`) |
+| S2 | Known answers (`DP-045` S2) | `freeze.json`'s K1 to K4 exactly: W1's Fortune by day 11s 14;0 and by night 0s 10;0 (printed 358 to 359, Samarasimha's method agreeing at 360 to 362); `DP-045` s9.3's 40 and 130 |
+| S3 | Add-one boundary (`DP-045` S3) | `freeze.json`'s 21 cases exactly, values and flags, through `saham_value`: C at A and at B, one ULP either side; the arc through 0 and 360; the sum reduced to 0; the degenerate arc; structural identity. Through `evaluate`: 18, and 45 by day and by night, add no sign and carry no `ENDPOINT`; 31 with the Sun in Leo by day and the Moon in Capricorn by night is structural |
+| S4 | Day and night exchange (`DP-045` S4) | For every saham of the 45, `formula` by night equals the day formula exchanged where s9.1 reverses it, unchanged where it is always, and the written night formula for 10, 31 and 46; 8's and 19's exceptions are the same by day and night; the validator's table agrees |
+| S5 | Scope rejection (D11) | Each public function refuses 25, 26, 27, 34 and 50 with D11's message; 0, 51, -1, `True`, `8.0` and `"8"` are refused with another; every component and evaluation holds exactly the 45 numbers; no API takes a house or cusp input |
+| S6 | Enclosures and stability | (a) 2 000 seeded synthetic boxes, some straddling each surface: every point the validator samples in the box (corners, seeded interior points, and points exactly on `C = A`, `C = B` and `A = B` where the box holds them) has its value or values inside an enclosure of a branch with the sample's day or night, formula and sign. A `STABLE` state's branch matches every sample. (b) The 24 holdout births: every value of the validator's dense scan of its own return interval lies in such a branch (states not `UNKNOWN`); where the recorded birth is clear (sign and horizon margins over 0.01 degree; every add-one surface's margin over twice the tolerance) the recorded value equals the validator's within the tolerance `sum over terms of (rate x |dt| + ETA)`, nested terms counted in full. (c) At least 75 percent of the 720 outputs of the second- and minute-precision births are `STABLE`; hour precision has no floor. (d) The constructed births X1 to X3 (`freeze.json`): X1's base is day-or-night `UNSTABLE` and every saham whose formulas differ by day and night, itself or through a nested saham, holds a branch labelled `day` and one labelled `night` (or is `UNKNOWN`), while 9, 14, 18, 23, 28, 30, 32, 35, 40 and 49 list no `day_night` surface; X2's 8 and 19 list a branch for each possible lord, the exception among them; X3's 31 by day lists both lords, one structural. The scan of (b) applies to each |
+| S7 | Component and lineage | On the holdout and X1 to X3: each component names its base; the base is unchanged; a reissue is byte-identical; the payload holds exactly s9.5's fields; the identity is its SHA-256; nothing is persisted. Refusals, each with its own message: hand-built, relabelled, tampered, superseded, malformed identity, wrong store, `AnnualBase` object |
+| S8 | Isolation | s9.5's import rule by syntax tree; no engine module imports `saham`; the module's text names none of P2 to P5's modules; `LORDS` and `FIXED_POINTS` equal TAJIKA_DIGNITY_V1's `DOMICILE` and `EXALTATION` (Aries10, Taurus3); no house or cusp computation |
+| S9 | Negative controls | Every control of s9.10 is rejected by the gate named there |
+| S10 | Non-invasiveness and mutation | The pinned files equal `ed05464` by raw bytes. At least 30 named mutants (s9.10), all killed, any equivalent proved. pytest with no skip. Every prior certifier and validator passes; every other artifact differs only in volatile fields and the anti-fitting module count. CI 4/4 |
+
+**Expected consequence, declared now.**
+- A new module, certifier and validator raise the anti-fitting module count in every artifact.
+- C4's reachability counts change by the new public functions.
+- The certification lists go from 31 and 29 to 32 and 30.
+- No prior certifier changes.
+
+#### 9.7 Constants
+
+- **New:** `SAHAMS`, `EXCLUDED`, `NAMES`, `FORMULAS`, `EXCEPTIONS`, `FIXED_POINTS` (10, 33, 105), `LORDS`, `SIGN = 30`, `TURN = 360`
+  and the flags and states. All are exact.
+- **Inherited, read from P1's module:** `RATE_BOUNDS`, `ETA`, `PLANETS`.
+- **The thresholds of S6.** 0.01 degree, as P4's margin, and 75 percent.
+  - The a-priori estimate: second and minute precision give a Varsha Lagna radius under 1.3 degrees, and a surface within that of a
+    term occurs in a few percent of outputs. A day-or-night flip inside an interval affects some 35 outputs of one birth.
+  - The thresholds are set before the holdout and are not tuned to it.
+
+#### 9.8 Non-claims
+
+- **Not a reading.** Sahams are computed points; no signification, prediction, timing or confidence is produced.
+- **Only the 45 of `ST` 3.1 to 3.24**, with D10 H1, D11 and R-a. No house-dependent saham, none of the further twenty-five, no
+  sahams of planets or houses (`DP-045` s9.4).
+- **ACE-defined, not witnessed:**
+  - the `ENDPOINT` rule for numerical equality and the `DEGENERATE_ARC` treatment (R-b);
+  - the union rule for nested sahams;
+  - the `[start, end)` sign convention;
+  - the hull of a nested saham's branches.
+- **The enclosures are sound, not tight**, and a `BRANCHED` state claims no branch attained.
+- **Source confidence.** 44 is low to medium (R-a); H1 is medium (D10).
+
+#### 9.9 Holdout and constructed births
+
+- **Seed:** the full SHA of the commit that introduces this section.
+- **Holdout:** 24 synthetic births from `SHA-256(seed:saham:i)`, by `ADR-0150` s4's rules, drawn as P1 to P5 draw them.
+  - Precision cycles through `second`, `minute` and `hour`, and certainty through `documented`, `reported` and `uncertain`.
+  - Expected values come only from the independent validator, and the holdout is used once.
+- **Constructed (S6(d)):** `freeze.json`'s X1 to X3. The validator finds each by its own scan.
+- **Order:** the module, its tests and the validator are committed before the holdout is drawn.
+- **The validator** imports nothing from `engine`. It builds every value by its own route:
+  - positions, returns, day or night and signs: P1's validator;
+  - lords: P2's validator's tables;
+  - the formulas: its own table from the CEO's transcription;
+  - the add-one test: the forward-distance sum of `derive_freeze.py`, not the module's `p > L`;
+  - the scan: the validator's own return interval, sampled at least 20 times and at most 30 seconds apart.
+- **Development:** hand-made synthetic values only. No real or book chart. W1's and `DP-045` s9.3's examples are positions, not
+  charts. W2's example (O1) stays private: if it is used, only a count is recorded.
+
+#### 9.10 Negative controls and the mutation plan, named before code
+
+| NC | Substitution | Rejected by |
+|---|---|---|
+| NC1 | H2 (no add-one) in place of H1 | S2, S1 |
+| NC2 | One sign always added (the reverse) | S2 |
+| NC3 | V44-S in place of R-a's 44 | S1 |
+| NC4 | Saham 50 computed with the eleventh sign house in place of a refusal | S5 |
+| NC5 | The Lagna, not the formula's own addend, in the add-one test | S1 |
+| NC6 | Stability judged at the recorded positions only (radii zero) | S6 |
+| NC7 | A hand-built base | S7 |
+| NC8 | An engine module importing `saham` (planted) | S8 |
+| NC9 | An import of `engine.varshaphal.varshesh` planted in the module | S8 |
+| NC10 | A sign lord changed in the module's `LORDS` | S8, S1 |
+| NC11 | The open arc: an addend equal to the minuend adds a sign | S3 |
+| NC12 | The degenerate arc resolved to one value | S3 |
+| NC13 | The day formula used by night | S4, S2 |
+| NC14 | Saham 24's night form as W1's English (Moon - Mercury) | S1, S4 |
+
+**Mutation plan (S10), MU1 to MU36:**
+
+| Range | Mutants |
+|---|---|
+| MU1 to MU12 (table) | 1's terms exchanged; 9 reversed at night; 44 as V44-S; 24's night as W1's English; 8's exception dropped; 19's exception dropped; 8 as TM27; 10's night addend the Sun; 31's night subtrahend the Sun; 46's night point Aries 10; 47's point Cancer 0; 45's addend the Lagna |
+| MU13 to MU24 (rule) | H2; one sign always; the arc reversed (from A to B); the arc open at A; the arc open at B; the Lagna as the test's addend; the degenerate arc as one value; structural identity ignored; `ENDPOINT` dropped; a nested saham without its own add-one; 360 not reduced; the day formula by night |
+| MU25 to MU32 (enclosure) | `ETA` dropped from a radius; the Lagna's radius at the Sun's rate; touching counted as avoiding; `C = B` not tested; `A = B` not tested; a nested saham's hull without its second branch; `delta` from one side only; day or night from the recorded birth only |
+| MU33 to MU36 (record) | the superseded check dropped; the base's identity not named; saham 50 computed, not refused; the lagna lord from the Moon's sign |
+
+#### 9.11 Delegation screen (`ADR-0145`)
+
+Core design, implementation and certification, so Claude's. No Codex interface is available in this session, and no task is
+assigned.
+
 ---
 
 ## ADR template (copy, do not edit above the line)

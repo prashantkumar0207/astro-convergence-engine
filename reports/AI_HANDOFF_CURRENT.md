@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | INDEX ONLY - navigation aid, not evidence. See "What this file is" below. |
-| Version | 10.37.0 |
+| Version | 10.38.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-15 (`ADR-0159` s7: P6 second transcription reconciled; R-a and R-b await the CEO.) |
+| Last updated | 2026-12-15 (`ADR-0159` s8 and s9: R-a and R-b ratified; P6 design frozen before code.) |
 | Review cadence | Regenerate at the start of a session if stale; not load-bearing if it isn't. |
 
 # AI handoff: current state index
@@ -123,6 +123,20 @@ times are UTC; Git's author times are +05:30.
   - unestimated scope: as listed in S4.
 
 ## Task handoff log (Claude -> ChatGPT, most recent first)
+
+### 2026-12-15 - `ADR-0159` s8 and s9: R-a and R-b ratified; P6 design frozen before code
+
+- **s8 (owner decision):** the CEO's reconciliation PASS at `9b07181` accepted; R-a (W1's Sun - Jupiter for 44, V44-S recorded, not
+  computed, confidence low to medium) and R-b (no sign for structural identity or a nondegenerate numerical equality, flagged
+  `ENDPOINT`; both branches for a degenerate arc or a straddling enclosure, or `UNKNOWN`; unwitnessed conventions ACE-defined)
+  ratified; O1 closed (W2's example private). The verification counts were rerun: 350 comparisons and 141 consistency checks with
+  0 disagreements, 5 of 5 seeded disagreements detected, 40 of 45 against W2's printed table.
+- **s9 (Claude's freeze, before code):** the reconciled table; the rule of s9.2; enclosures on P1's rate bounds with three add-one
+  surfaces; `STABLE`, `BRANCHED`, `UNKNOWN`; the API; gates S1 to S10, controls NC1 to NC14, mutants MU1 to MU36; holdout seed the
+  commit's SHA. `reports/saham_v1/freeze.json` and `derive_freeze.py` (engine-free).
+- **Disclosed deviation from s7 N6:** the module holds its own sign lords and exaltation points, gated equal to TAJIKA_DIGNITY_V1's,
+  because importing P2 would require amending P2's consumer gate and re-pinning P3 to P5, against the lineage pin.
+- Not authorized: merge, the integrated exit, backend, real data, prediction, deployment.
 
 ### 2026-12-15 - `ADR-0159` s7: P6 second transcription reconciled; two material points for the CEO
 

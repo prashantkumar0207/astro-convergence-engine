@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | **ACCEPTED (`ADR-0062`) - canonical, machine-checkable current-state record.** Regenerate/refresh on every meaningful implementation task, same discipline as `reports/AI_HANDOFF_CURRENT.md`. |
-| Version | 8.37.0 |
+| Version | 8.38.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-15 (**`ADR-0159` s7: P6 second transcription reconciled, 0 formula disagreements; R-a and R-b await the CEO.**) |
+| Last updated | 2026-12-15 (**`ADR-0159` s8 and s9: R-a and R-b ratified; P6 design frozen before code.**) |
 | Review cadence | Refresh at the start of a session if stale; not load-bearing if it isn't. |
 
 # ACE execution state
@@ -43,21 +43,21 @@ independently is in these fields plus the pointers they name.
 | Field | Value |
 |---|---|
 | `CURRENT_PHASE` | **VARSHAPHAL entered** (`ADR-0150` s1). CONVERGENCE V1 exited (`ADR-0147`); INTERPRETATION exited (`ADR-0138`). P1 `VARSHA_RECORD_V1`, P2 `TAJIKA_DIGNITY_V1`, P3 `TAJIKA_ASPECT_V1`, P4 `VARSHESH_V1` and P5 `MUDDA_DASHA_V1` in force on `main` (P5 from `ed05464`). P6 `SAHAM_V1` authorized (`ADR-0159`). No phase change. |
-| `CURRENT_MILESTONE` | P6 `SAHAM_V1` (`ADR-0159`): second transcription received and reconciled (s7: 491 formula fields, 0 disagreements); two material points (R-a saham 44, R-b endpoint treatment) await the CEO's disposition before the freeze. 5 of 6 Varshaphal packages ratified and in force. **Schedule (current forecast, judgment-based, not deadlines):** overall completion 35 to 45 percent (2026-12-12, not effort-weighted; row S11); P6 2 to 3 working days from its authorization, the second transcription and decisions excluded; the integrated exit 1 (not authorized; rows S15, S16). Backend: 24 to 50 person-weeks (rows S8, S10). Whole-project ETA: TBD. |
+| `CURRENT_MILESTONE` | P6 `SAHAM_V1` (`ADR-0159`): R-a and R-b ratified, O1 closed (s8); design frozen before code (s9); implementation and certification next, to one consolidated CEO checkpoint. 5 of 6 Varshaphal packages ratified and in force. **Schedule (current forecast, judgment-based, not deadlines):** overall completion 35 to 45 percent (2026-12-12, not effort-weighted; row S11); P6 2 to 3 working days from its authorization, the second transcription and decisions excluded; the integrated exit 1 (not authorized; rows S15, S16). Backend: 24 to 50 person-weeks (rows S8, S10). Whole-project ETA: TBD. |
 | `CURRENT_AUTHORIZED_TASK` | P6 `SAHAM_V1` under `DP-045` ss9 and 12 with D10 H1 and D11 the 45 (`ADR-0159` s1, s2): the second transcription, the reveal and reconciliation, material source conflicts resolved, the design freeze, then implementation and certification to one consolidated CEO checkpoint. Not authorized: merge, the integrated exit, backend, real data, prediction, deployment. |
-| `TASK_OWNER` | The CEO (R-a, R-b and the private reveal, `ADR-0159` s7.8); then CLAUDE (freeze to the consolidated checkpoint); the owner (ratification). |
+| `TASK_OWNER` | CLAUDE (implementation to the consolidated checkpoint, `ADR-0159` s9); then the CEO (checkpoint); the owner (ratification). |
 | `STATUS` | Two certified analytical systems (Parashari; KP, `ADR-0139`). Certified support, not declared: `MUDDA_DASHA_V1` (owner-ratified, `ADR-0158` s8; in force on `main` from `ed05464`), `PARASHARI_HOUSE_LORD_V1`, `SOLAR_RETURN_V1`, `SUPPORT_PATHS_V1`, `TAJIKA_ASPECT_V1`, `TAJIKA_DIGNITY_V1`, `VARSHA_RECORD_V1`, `VARSHESH_V1`. Domain calculation certification is not product release or predictive validity. |
-| `LAST_COMPLETED_ACTION` | `ADR-0159` s7: the CEO's second transcription (SHA-256 `72bc894e...03db8`) and both sealed files hash-verified; rights check (none enters the repository; private reveal); reconciliation 491 formula fields, 0 disagreements; W2 table and prose discrepancies settled on the page; corrections C1 to C3; dispositions R-a and R-b recommended. |
+| `LAST_COMPLETED_ACTION` | `ADR-0159` s8: the owner ratified R-a and R-b and closed O1, accepting the CEO's reconciliation PASS at `9b07181`; the verification counts rerun (350 + 141 checks, 0 disagreements, 5 of 5 detections, 40 of 45). s9: the design frozen before code (formula table, the add-one rule with R-b, enclosures, API, S1 to S10, NC1 to NC14, MU1 to MU36); `reports/saham_v1/freeze.json` and its derivation. |
 | `LAST_COMMIT` (main) | `ed05464748a0981b9efcb5f667b56ff00c48e5db` (PR #86 merge, `ADR-0158`; parents `4b9c689` and `f51913c`; tree `583bd72`, equal to the CEO-verified head's; post-merge CI `49343426964`, 4/4; closure checkpoint comment `7708279722`; CEO closure PASS accepted by the owner, `ADR-0159` s1). |
 | `LAST_COMMIT` (branches) | `saham-v1` (`ADR-0159`, from `ed05464`): live Git gives its tip. `mudda-dasha-v1` merged at `f51913c` and kept. |
 | `LAST_CI_RUN` | On `main`: `49343426964` at `ed05464`, 4/4 (post-merge of PR #86). On `saham-v1`: reported in the P6 pull request. |
 | `LAST_CEO_DECISION` | The P5 closure PASS at `ed05464`, accepted by the owner (`ADR-0159` s1); the final-delta verdict is PR #86 comment `7707211495`. |
-| `NEXT_AUTHORIZED_ACTION` | On the CEO's disposition of R-a and R-b: the design freeze (`ADR-0159` s5 step 4), then implementation and certification to one consolidated CEO checkpoint. |
-| `WAITING_FOR` | The CEO's disposition of R-a (saham 44) and R-b (endpoint and degenerate add-one), `ADR-0159` s7.5. |
+| `NEXT_AUTHORIZED_ACTION` | `ADR-0159` s5 step 5 under s9: the module, its tests and the validator, then the holdout, the certifier, the mutation audit, registrations, Linux evidence, records, CI and one consolidated CEO checkpoint. |
+| `WAITING_FOR` | Nothing; Claude proceeds under `ADR-0159` s8.1. |
 | `BLOCKER` | None. |
-| `CEO_APPROVAL_REQUIRED` | R-a and R-b (`ADR-0159` s7.5), before the freeze. |
-| `CLAUDE_ACTION_REQUIRED` | None until R-a and R-b are decided; then `ADR-0159` s5 steps 4 and 5. |
-| `CHATGPT_ACTION_REQUIRED` | Decide R-a and R-b, or refer them to the owner; check the privately revealed sealed files against their hashes. |
+| `CEO_APPROVAL_REQUIRED` | The consolidated P6 checkpoint (`ADR-0159` s5 step 5). |
+| `CLAUDE_ACTION_REQUIRED` | `ADR-0159` s9: implement, certify, self-audit and return one consolidated checkpoint. |
+| `CHATGPT_ACTION_REQUIRED` | None until the consolidated checkpoint. |
 | `USER_ACTION_REQUIRED` | None. The historical machine-path issue stays a separate owner decision. |
 | `HANDOFF_REQUIRED` | None beyond this file and the latest entry in `reports/AI_HANDOFF_CURRENT.md`. |
 ## How to independently verify every field above
@@ -108,6 +108,7 @@ exactly as `reports/AI_HANDOFF_CURRENT.md` already requires of itself.
 | 8.35.0 | 2026-12-14 | **`ADR-0158` s8: P5 CEO PASS and owner ratification; independent source verification recorded; `ENGINE_STATUS` 3.10.1; schedule row S15.** Current-status fields reconciled. |
 | 8.36.0 | 2026-12-14 | **`ADR-0159` s1 to s6: P6 authorized; P5 merge closure reconciled; W2 verification complete and sealed; transcription form; `ENGINE_STATUS` 3.10.2; schedule row S16.** Current-status fields reconciled. |
 | 8.37.0 | 2026-12-15 | **`ADR-0159` s7: reveal, hash verification and reconciliation; corrections C1 to C3; R-a and R-b recommended.** Current-status fields reconciled. |
+| 8.38.0 | 2026-12-15 | **`ADR-0159` s8: R-a and R-b ratified, O1 closed; s9: P6 design frozen before code.** Current-status fields reconciled. |
 | 8.24.0 | 2026-12-11 | **`ADR-0155` s7: the CEO's HOLD disposed (A0(c), B1, E3); evidence regenerated; the delta checkpoint (draft PR #84).** Current-status fields reconciled. |
 | 8.23.0 | 2026-12-10 | **`ADR-0155` s6: P3 implemented, validated, certified by the builder's run and self-audited; the consolidated CEO checkpoint (draft PR #84).** Current-status fields reconciled. |
 | 8.22.0 | 2026-12-10 | **`ADR-0155` s5: P3 design frozen before code.** Current-status fields reconciled. |
