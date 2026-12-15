@@ -21808,6 +21808,93 @@ through P2's, P3's, P4's and P5's own pin sets and 10 new pins, P1's certifier a
   confidence (R-a); H1's (D10).
 - **Not done, by instruction.** No merge, no integrated phase exit, no backend, no real data, no prediction, no deployment.
 
+### 11. CEO HOLD P6-B1 (S6 enforcement): disposition (2026-12-15; Claude's record for the CEO's delta checkpoint, not a ratification)
+
+#### 11.1 The CEO's verdict at `99114dc`
+
+- **Verdict:** HOLD at `99114dc810d6dba2c83d82d0a4076a0804d87c16`, solely for P6-B1.
+- **Accepted:** s10.3 items 1 to 3, with no refreeze and no new holdout:
+  - S8 is case-sensitive;
+  - X2's exception coverage is conditional;
+  - S6(b)'s radii are exact, and fixed points get an exact tolerance.
+- **P6-B1:** S6 must enforce s9.4's existing state contract.
+  - `STABLE` has exactly one branch, and `BRANCHED` at least two.
+  - Every branch radius is in `[0, 180)`.
+  - `UNKNOWN` has a reason and no branches. It rests on a dependency of that saham that is genuinely unavailable, or on an
+    unbounded enclosure.
+  - The global empty-category exemption is replaced with verification that is specific to each saham's dependencies.
+- **The CEO's two demonstrations, from the extracted gate logic:**
+  - Saham 49 with an invalid 180-degree `STABLE` radius passed `check_scan`, as a valid 3-degree radius does.
+  - An unrelated Mars unavailability let saham 49 be `UNKNOWN` without justification.
+
+#### 11.2 The defect and its repair (certifier only)
+
+**The defect.** S6 had three gaps against s9.4:
+- It relied on the validator's scan for `STABLE` and `BRANCHED`. A sample is always inside a 180-degree enclosure, so the scan
+  cannot reject an enclosure that is too wide.
+- It never checked branch counts.
+- For `UNKNOWN`, any empty base category (day or night, the Lagna, or any planet's sign) exempted every saham.
+
+**The repair** (`scripts/certify_saham.py`, S6(a), S6(b) and S6(d)). A new `check_states` applies s9.4's contract to every saham:
+- **`STABLE`:** exactly one branch.
+- **`BRANCHED`:** two or more branches, with the surfaces that branch it.
+- **Both:** no reason. Every branch has a center in `[0, 360)` and a radius in `[0, 180)`, no larger than s9.4's construction. The
+  construction bound is the sum of the term radii: 0 for a fixed point, and a nested saham's own bound plus half a sign.
+- **Never an enclosure over an unavailable dependency** of that saham.
+- **`UNKNOWN`:** a reason, no branch, no surface, and at least one ground specific to that saham:
+  - day or night has no possible value (for a saham that reads it);
+  - a sign category the saham's formula reads has no possible value;
+  - an input or nested saham it reads cannot be bounded;
+  - its s9.4 bound is not under 180 degrees.
+
+**Where the dependencies come from.** Each saham's dependencies come from the validator's own resolved formulas, not from the
+module: `formula_of` over every lagna, Sun and Moon sign, and the categories whose change can change the formula. The bases' context
+comes from P1's states. The S6(a) boxes use the validator's day or night and sign sets, with every input available.
+
+**What did not change:**
+- the module, its tests and the frozen design;
+- the validator, its independence and the holdout;
+- S6(c)'s floor.
+
+**The S10 binding.** S10 now also requires that the committed mutation record names this certifier's hash, which binds the mutation
+evidence to the current certifier.
+
+#### 11.3 Results (the builder's run; the verdict is the CEO's)
+
+- **The production module under the new contract: no production defect.** It passes on:
+  - all 2 000 S6(a) boxes;
+  - the 24 holdout births;
+  - X1 to X3.
+
+  S6's states are unchanged: `STABLE` 840, `BRANCHED` 232, `UNKNOWN` 8, of which 715 of 720 second- and minute-precision outputs are `STABLE`.
+- **The new negative controls** (S9 now 17 of 17 rejected):
+  - **NC15:** saham 49 `STABLE` with a 180-degree branch radius. It is rejected by S6(b).
+  - **NC16:** the first holdout birth's component, with Mars made unavailable.
+    - Positive control: every saham whose dependencies then fail is `UNKNOWN` (10 sahams). It is accepted with no failure.
+    - Control: saham 49, which reads no Mars, is also `UNKNOWN` on Mars's reason. It is rejected, for saham 49 alone.
+  - **NC17:** every state labelled `STABLE` however many branches it has. It is rejected by S6(b) and S6(d).
+- **The pre-B1 S6, run at `99114dc` against the same three controls, accepts each one** (NC15 passes S6(b); NC17 passes S6(b) and S6(d); NC16's `UNKNOWN` for saham 49 is accepted under the empty-category exemption), confirming the CEO's
+  demonstration.
+- **Mutation audit, rerun against the final certifier:** 36 of 36 killed, each by the same checks as in s10's record; the record names certifier SHA-256 `c07c667e8d24baecb4a124c91ee366508b70bbe9fe13ee90ad6aa6ae413f5609`; its baseline pytest is 56 passed. `mutations.json` records the certifier's SHA-256, and S10
+  verifies it.
+- **The certifier:** S1 to S10 PASS on Windows (Python 3.12.10, at the working tree that became `1dda308`) and natively on Linux (Python 3.11.17, a native clone at `1dda308`; the drift gate then passed with 100 evidence files identical outside the volatile fields).
+- **Gates:** the governance gates, capability state, scope coverage and reachability: `check_adr_numbering`, `check_retired_identifiers`, `check_identifier_families`, `check_capability_state`, `check_scope_coverage`, `check_reachability`, `check_entity_identifiers`, `check_event_identifiers`, `check_evidence_identifiers` and `check_rule_registry` all exit 0.
+- **pytest:** the SAHAM tests, certification preconditions, Stage B coverage gates, Stage C containment evidence and evidence-foundation registration suites: 235 passed.
+- **CI:** the run on this branch's head (read live on draft PR #87; the checkpoint comment names the run).
+
+#### 11.4 Commits
+
+| Commit | What |
+|---|---|
+| `1dda308` | P6-B1: S6 enforces s9.4's state contract per saham; NC15 to NC17; S10 binds the mutation record to the certifier; mutations rerun; SAHAM_V1 evidence regenerated (Windows) |
+| (the next commit) | The Linux evidence for SAHAM_V1 (it also restores LF line endings: `1dda308` stored the Windows run's CRLF in the three certification artifacts; outside line endings they differ only in the volatile interpreter version); this section, the state and the handoff |
+
+#### 11.5 Not done, by instruction
+
+- No merge, integrated phase exit, or any other phase authorization.
+- No refreeze, new holdout or tuning.
+- The module, its tests, the frozen design and the validator are unchanged.
+
 ---
 
 ## ADR template (copy, do not edit above the line)

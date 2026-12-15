@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | INDEX ONLY - navigation aid, not evidence. See "What this file is" below. |
-| Version | 10.39.0 |
+| Version | 10.40.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-15 (`ADR-0159` s10: P6 `SAHAM_V1` implemented and certified by the builder; CEO checkpoint.) |
+| Last updated | 2026-12-15 (`ADR-0159` s11: CEO HOLD P6-B1 dispositioned; delta checkpoint.) |
 | Review cadence | Regenerate at the start of a session if stale; not load-bearing if it isn't. |
 
 # AI handoff: current state index
@@ -123,6 +123,19 @@ times are UTC; Git's author times are +05:30.
   - unestimated scope: as listed in S4.
 
 ## Task handoff log (Claude -> ChatGPT, most recent first)
+
+### 2026-12-15 - `ADR-0159` s11: CEO HOLD P6-B1 (S6 enforcement) dispositioned; delta checkpoint
+
+- **HOLD at `99114dc`, solely P6-B1:** S6 did not enforce s9.4's state contract. A 180-degree `STABLE` radius passed the scan, branch
+  counts were unchecked, and any empty base category exempted every saham's `UNKNOWN`. s10.3 items 1 to 3 accepted.
+- **Repair (certifier only, `1dda308`):** `check_states` applies s9.4 per saham in S6(a), S6(b) and S6(d): `STABLE` one branch,
+  `BRANCHED` two or more, radii in `[0, 180)` and within the construction bound; `UNKNOWN` only on that saham's own unavailable
+  dependency or an unbounded enclosure. S10 binds `mutations.json` to the certifier's SHA-256.
+- **Controls:** NC15 (180-degree radius), NC16 (saham 49 `UNKNOWN` on unrelated Mars) and NC17 (every state `STABLE`) are rejected; the
+  pre-B1 S6 accepts all three. S9 17 of 17; mutants 36 of 36.
+- **Unchanged:** the module, tests, frozen design, validator, holdout and S6 states (840 / 232 / 8). No production defect found.
+- Certifier PASS on Windows and Linux; gates exit 0; targeted pytest 235 passed.
+- Not authorized: merge, the integrated exit, any other phase.
 
 ### 2026-12-15 - `ADR-0159` s10: P6 `SAHAM_V1` implemented and certified by the builder; consolidated CEO checkpoint
 
