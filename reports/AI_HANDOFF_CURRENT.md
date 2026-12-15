@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | INDEX ONLY - navigation aid, not evidence. See "What this file is" below. |
-| Version | 10.40.0 |
+| Version | 10.41.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-15 (`ADR-0159` s11: CEO HOLD P6-B1 dispositioned; delta checkpoint.) |
+| Last updated | 2026-12-15 (`ADR-0159` s12: the CEO's residual on P6-B1 dispositioned; final delta checkpoint.) |
 | Review cadence | Regenerate at the start of a session if stale; not load-bearing if it isn't. |
 
 # AI handoff: current state index
@@ -123,6 +123,20 @@ times are UTC; Git's author times are +05:30.
   - unestimated scope: as listed in S4.
 
 ## Task handoff log (Claude -> ChatGPT, most recent first)
+
+### 2026-12-15 - `ADR-0159` s12: CEO residual on P6-B1 (UNKNOWN's justification) dispositioned; final delta checkpoint
+
+- **CEO at `845dbe2`:** NC15 to NC17, module, freeze and CI accepted. One residual: s11's `branch_bound` (a nested saham's bound plus
+  15) is an over-estimate. In the CEO's day case (Sun 0 +- 5, Moon 120 +- 5, Lagna 240 +- 50) it gave 200 for saham 36, whose
+  construction branches are 170, so it licensed `UNKNOWN`.
+- **Repair (certifier only, `126069c`):** S6 recomputes s9.4's construction exactly. A nested term is half the shortest arc covering
+  its actual branches. `UNKNOWN`'s unbounded ground is that construction, and every branch must carry exactly its radius.
+- **NC18:** the module's states are accepted on the CEO's case (sahams 1 and 3 radius 60; 36 BRANCHED at 330 and 0, radius 170);
+  saham 36 `UNKNOWN` is rejected; s11's certifier accepted it. S9 18 of 18; mutants 36 of 36 (MU30 now first killed by S6(d)).
+- **Unchanged:** the module, tests, freeze, validator, holdout and S6 states (840 / 232 / 8). No production defect.
+- Certifier PASS on Windows and Linux; gates exit 0; targeted pytest 235 passed.
+- The Muhurta proposal is held privately for the CEO, not posted.
+- Not authorized: merge, phase entry, any other phase.
 
 ### 2026-12-15 - `ADR-0159` s11: CEO HOLD P6-B1 (S6 enforcement) dispositioned; delta checkpoint
 

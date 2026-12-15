@@ -21895,6 +21895,91 @@ evidence to the current certifier.
 - No refreeze, new holdout or tuning.
 - The module, its tests, the frozen design and the validator are unchanged.
 
+### 12. CEO delta review at `845dbe2`: the residual on UNKNOWN's justification, dispositioned (2026-12-15; Claude's record for the CEO's final delta checkpoint, not a ratification)
+
+#### 12.1 The CEO's review at `845dbe2`
+
+- **Accepted:**
+  - the original P6-B1 controls, NC15 to NC17;
+  - the module and freeze, verified unchanged;
+  - CI, 4 of 4.
+- **One residual:** `branch_bound >= 180` does not prove that the frozen construction is unbounded.
+  - **The CEO's synthetic day case:** Sun 0 +- 5, Moon 120 +- 5, Lagna 240 +- 50.
+  - **What the construction gives:** sahams 1 and 3 each have one branch of radius 60. Saham 36 (Saham3 - Saham1 + Lagna) therefore
+    has two branches, centered at 330 and 0, each of radius 170.
+  - **What s11's certifier computed:** a bound of 75 + 75 + 50 = 200. That bound wrongly permits `UNKNOWN`.
+- **Directed:**
+  - correct the dependency-specific justification for `UNKNOWN`;
+  - add the corresponding negative control;
+  - preserve the freeze, module, validator and holdout;
+  - regenerate the affected evidence.
+
+#### 12.2 The defect and its repair (certifier only)
+
+**The defect.** s11's `branch_bound` charged each nested saham its own bound plus half a sign, on the assumption that the add-one
+choice is always open. In the frozen construction, s9.4 builds a nested term from the hull of that saham's actual branches. Where
+its enclosures decide the add-one choice, the hull is the single branch. So the bound was an over-estimate. As the ground for
+`UNKNOWN`, an over-estimate licenses `UNKNOWN` wherever the bound reaches 180 degrees and the construction does not.
+
+**The repair** (`scripts/certify_saham.py`). The certifier now recomputes s9.4's construction exactly. It reads the validator's
+resolved formulas, as before, and the box's or base's centers and radii.
+- **A branch's radius:** the sum of its term radii. A fixed point counts 0.
+- **A nested saham's term radius:** half the shortest arc covering all of that saham's branches.
+  - Each branch is one of its formulas, at each add-one value its enclosures leave open.
+  - The open add-one values come from s9.4's strict-avoidance test, in which touching counts as crossing.
+  - The covering arc is found independently of the module, as the shortest arc that starts at some branch's start and reaches every
+    branch's far end.
+- **`UNKNOWN`'s "unbounded" ground** is that recomputed construction: a branch that is not narrower than the circle, or a nested
+  saham without an enclosure. An upper bound is no longer used.
+- **The hard grounds are unchanged:**
+  - day or night has no possible value;
+  - a sign category the saham's formula reads has no possible value;
+  - an input it reads, directly or through a nested saham, is unavailable.
+- **The radius check is tightened.** Every `STABLE` or `BRANCHED` branch must be a formula of the construction for its day or night,
+  with exactly the construction's radius. s11 checked only that the radius did not exceed the bound. A state that claims an
+  enclosure where the construction is unbounded is also rejected.
+- **The S6(b) and S6(d) bases** supply their return-moment positions as centers.
+
+**What did not change:**
+- the module, its tests and the frozen design;
+- the validator, its independence and the holdout;
+- S6(c)'s floor, and s11's NC15 to NC17.
+
+#### 12.3 Results (the builder's run; the verdict is the CEO's)
+
+- **The production module under the exact construction: no production defect.** It passes on:
+  - the 2 000 S6(a) boxes;
+  - the 24 holdout births;
+  - X1 to X3.
+
+  Every branch radius equals the recomputed construction's. S6's states are unchanged: `STABLE` 840, `BRANCHED` 232, `UNKNOWN` 8; 715 of 720 second- and minute-precision outputs `STABLE`.
+- **NC18 (new)** is the CEO's day case. The other four planets are bounded with radius 1 and play no part.
+  - **Positive control:** the module's states are accepted, with sahams 1 and 3 `STABLE` at radius 60 and saham 36 `BRANCHED` with two
+    branches of radius 170. This reproduces the CEO's case.
+  - **Control:** the same states with saham 36 `UNKNOWN` are rejected, for saham 36 alone.
+- **The s11 certifier at `845dbe2`, run on the same case,** computes a bound of 200 and accepts NC18's `UNKNOWN`. This confirms the
+  residual.
+- **NC15 to NC17** are still rejected by the same gates. S9 now has 18 of 18 rejected.
+- **Mutation audit, rerun against the final certifier:** 36 of 36 killed; the record names certifier SHA-256 `5fa1a298750eb87f4032ca37fdf8d6b090f0b440bb5cf344526fb25e286e5f6f` and S10 verifies it; baseline pytest 56 passed. 35 mutants are killed by the same checks as s11's record; MU30 (a nested saham's hull without its second branch) is now killed first by S6(d)'s exact-radius check (X1, saham 4), where s11's record had S6(a)'s scan.
+- **The certifier:** S1 to S10 PASS on Windows (Python 3.12.10, at the working tree that became `126069c`) and natively on Linux (Python 3.11.17, a native clone at `126069c`; the drift gate then passed with 100 evidence files identical outside the volatile fields).
+- **Gates:** `check_adr_numbering`, `check_retired_identifiers`, `check_identifier_families`, `check_capability_state`, `check_scope_coverage`, `check_reachability`, `check_entity_identifiers`, `check_event_identifiers`, `check_evidence_identifiers` and `check_rule_registry` all exit 0.
+- **pytest:** the SAHAM tests, certification preconditions, Stage B coverage gates, Stage C containment evidence and evidence-foundation registration suites: 235 passed.
+- **CI:** the run on this branch's head (read live on draft PR #87; the checkpoint comment names the run).
+
+#### 12.4 Commits
+
+| Commit | What |
+|---|---|
+| `126069c` | s12: UNKNOWN's unboundedness and every branch radius are s9.4's construction recomputed exactly; NC18; mutations rerun; SAHAM_V1 evidence regenerated |
+| (the next commit) | The Linux evidence for SAHAM_V1 (LF; `126069c` carried the Windows run's CRLF, as `1dda308` did, and they differ only in the volatile interpreter version); this section, the state and the handoff |
+
+#### 12.5 Not done, by instruction
+
+- No merge, phase entry or other phase authorization.
+- No refreeze, new holdout or tuning.
+- The module, its tests, the frozen design and the validator are unchanged.
+- The Muhurta readiness proposal is not posted. It is held for the CEO's private review.
+
 ---
 
 ## ADR template (copy, do not edit above the line)
