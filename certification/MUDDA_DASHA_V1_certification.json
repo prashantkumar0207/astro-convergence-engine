@@ -1,7 +1,7 @@
 {
  "schema": "mudda_dasha_v1_certification",
  "adr": "ADR-0158",
- "date": "2026-12-14",
+ "date": "2026-12-15",
  "scope": "MUDDA_DASHA_V1 (engine/varshaphal/mudda_dasha.py; ADR-0158 s5): W1 7.9's Gauri mudda periods with D12 Y1 (a day is one degree of the true Sun from SR(n)), D13 TF (the natal Moon's time fraction in its nakshatra, from the crossing kernel), D14 G (the multipliers over 60) and D15 2 (period and subperiod), and the ACE conventions C1 and C2; exact rational weights, numerical crossing instants within the kernel's tolerance; an unpersisted component record of a verified VARSHA_RECORD_V1 annual base, with one or two seed cells and sound enclosures of the fraction and every boundary across the birth-time interval.",
  "holdout_seed": "eb84c5e797d4f04cf3858e6b7820d80e2630b90d",
  "gates": {
@@ -304,7 +304,7 @@
    "residual_limitation": "coordinated edits to every repository-held trust record cannot be cryptographically prevented by an in-repository trust anchor; only upstream provenance would anchor this, and it is out of M1 scope"
   },
   "anti_fitting": {
-   "modules_scanned": 262,
+   "modules_scanned": 265,
    "findings": [],
    "justified_exceptions": [
     "Frozen holdout declarations and oracle imports are permitted only outside engine/; all scanned sources remain subject to suspicious-identifier detection."
