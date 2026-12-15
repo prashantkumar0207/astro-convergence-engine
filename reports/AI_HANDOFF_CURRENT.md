@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | INDEX ONLY - navigation aid, not evidence. See "What this file is" below. |
-| Version | 10.36.0 |
+| Version | 10.37.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-14 (`ADR-0159`: P6 `SAHAM_V1` authorized; P5 merge closure reconciled; the second transcription requested.) |
+| Last updated | 2026-12-15 (`ADR-0159` s7: P6 second transcription reconciled; R-a and R-b await the CEO.) |
 | Review cadence | Regenerate at the start of a session if stale; not load-bearing if it isn't. |
 
 # AI handoff: current state index
@@ -123,6 +123,19 @@ times are UTC; Git's author times are +05:30.
   - unestimated scope: as listed in S4.
 
 ## Task handoff log (Claude -> ChatGPT, most recent first)
+
+### 2026-12-15 - `ADR-0159` s7: P6 second transcription reconciled; two material points for the CEO
+
+- **Hashes:** the CEO's transcription `72bc894e...03db8` (as relayed), Claude's sealed files `fdc56696...d089` and
+  `0b59649f...ac2c` (as in s4), the witnesses as in `DP-045` s2.1.
+- **Rights:** all three files carry W2 quotations or W2 example numbers; none enters the repository; the reveal is private to the
+  CEO through the owner.
+- **Reconciliation:** 491 formula fields over all 50 sahams, 0 disagreements. W2's table and prose differ at 19, 39 and 43 (settled
+  on the page); W2's arithmetic is wrong at 5, 11 and 12; recomputation equals the table at 40 of 45 and the prose at 41 of 45.
+- **For the CEO:** R-a saham 44 (W1 Sun - Jupiter recommended, W2's Saturn - Jupiter recorded as V44-S); R-b endpoint treatment (one
+  closed-arc rule with an `ENDPOINT` flag; both branches under uncertainty and for a degenerate A = B arc).
+- **Disclosed:** Claude's stage report unblinded saham 44 and the structural rule; corrections C1 to C3 to Claude's own records.
+- **Records only.** No freeze, no code. Not authorized: merge, the integrated exit, backend, real data, prediction, deployment.
 
 ### 2026-12-14 - `ADR-0159`: P6 `SAHAM_V1` authorized; P5 merge closure reconciled; second transcription requested
 

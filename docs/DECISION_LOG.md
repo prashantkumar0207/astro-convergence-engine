@@ -21191,6 +21191,133 @@ check of s5:
 - **Unchanged:** the integrated exit (1 working day, not authorized), overall 35 to 45 percent, and the whole-project ETA (TBD).
   No new overall estimate is inferred. Row S16.
 
+### 7. The second transcription, the reveal and the reconciliation (2026-12-15)
+
+**Not a freeze.** This section records the reconciliation and the dispositions Claude recommends. Nothing is frozen and no code is
+written until R-a and R-b below are decided.
+
+#### 7.1 Inputs and hashes
+
+| Item | SHA-256 | Check |
+|---|---|---|
+| The CEO's second transcription, `SAHAM_V1_CEO_SECOND_TRANSCRIPTION.json`, 52132 bytes | `72bc894e2c51a1b799083fc4588f5a4612d79cb1cb44d3f8d95ebb7ef5603db8` | Recomputed by Claude; equal to the value the owner relayed |
+| The witnesses the CEO used | W1 `d2c4eff1...f4215`, W2 `d0825100...8ddf` | Equal to s4 and `DP-045` s2.1 |
+| Claude's sealed `transcription_claude.json` | `fdc56696df9bc27be1d796afb75fbe53e1764e362cfa1a53b595be2a7457d089` | Recomputed; equal to s4. Read-only, last modified 17:56Z on 2026-12-14, before PR #87 (18:02Z) |
+| Claude's sealed `sealed_register.md` | `0b59649fc8697f5378511dc36fe2418251384de5b9ecda7d4a054a02977dac2c` | Recomputed; equal to s4. Read-only, last modified 17:53Z |
+| The reconciler (scratch, `reconcile.py`) and its output | `b91eaf50...709558`, `fcf86bd8...a532e` | - |
+
+The CEO's transcription was delivered in the builder's session by the owner, not posted on PR #87; this entry records its hash.
+
+#### 7.2 The reveal, after the rights check
+
+- **The check.** Both sealed files and the CEO's form were checked against `DP-045` s2.1, the reading of `ADR-0151` s5 and s7, and
+  the CEO's own note that its file is a private verification artifact.
+- **Barred material found in all three:**
+  - short verse and commentary quotations from W2;
+  - W2's worked-example inputs and printed results, held back pending O1.
+- **Consequence.** None of the three enters the repository. The reveal is private: the two sealed files go to the CEO through the
+  owner, and the CEO checks them against the hashes above.
+- **What enters the repository** is limited to these records: formula facts in ACE's words, locators, counts and dispositions.
+  W1's facts are attributed under CC BY 4.0.
+
+#### 7.3 Field-by-field result
+
+- **Formulas.** The reconciler compares the day formula, the night rule, the effective night formula (a reverse or always rule
+  expanded) and each form's internal consistency.
+  - Result: **491 formula fields compared over all 50 sahams, 0 disagreements**, exit 0.
+  - Negative control: two altered fields give 5 disagreements and exit 1.
+- **Descriptive fields.** 200 are listed side by side and read, not counted.
+- **Both transcriptions read W1's edited text for saham 44.** The variant is recorded in the variant fields of both.
+
+#### 7.4 Points settled against the page
+
+| Id | Point | Settled reading | Disposition |
+|---|---|---|---|
+| N1 | W2's printed results: the p69 table and the worked prose (p62 to 70) differ at sahams 19, 39 and 43 | Page images checked by Claude. 19: the table's minutes differ from the prose's; the prose equals its own stated terms. 39: the prose's minutes are wrong; the table is right. 43: the table's seconds differ; the prose equals its own terms (the table appears to repeat the seconds of 42 beside it) | W2 printing errors. No formula affected |
+| N2 | W2 arithmetic wrong in both forms | 5 (one sign stated but not added); 11 and 12 (the sum of the prose's own two terms misadded in degrees and minutes, in both forms) | W2 arithmetic. No formula affected |
+| N3 | Recomputation with the reconciled formulas, H1 and W2's own reading for 44 | Equal to the table at 40 of 45 in-scope values (CEO and Claude agree) and to the prose at 41 of 45 | Corrects s4, which counted against the prose only (C1 below) |
+| N4 | Saham 24's night form in W1 | Balabhadra's Sanskrit (printed 378) says "by day" Moon - Mercury; W1's English (printed 379) renders it "by night". W2's verse and commentary agree with the Sanskrit | A translation slip. Formula: day Moon - Mercury, night Mercury - Moon (both readers). Corrects the sealed register and `DP-045` s9.4's note, which call it Balabhadra's gloss (C2) |
+| N5 | Saham 8: Tajikamuktavali 27, quoted at W1 printed 376 to 377, gives Mars - Jupiter when Mars is lagna lord, in both its Sanskrit and its English | ST 3.9's verse and Balabhadra's gloss, W2's commentary and W2's example (Aries lagna) give Jupiter - Mars | V1 follows ST. TM 27 is recorded as another text's variant, not implemented |
+| N6 | Saham 46's exaltation points | Aries 10 and Taurus 3, equal to `TAJIKA_DIGNITY_V1`'s certified `EXALTATION` table | The implementation reads the certified table; the validator holds its own copy |
+| N7 | W1's Fortune example, B and N manuscripts (printed 358 apparatus) | The edited 11s 14 by day is the value the H1 recomputation gives | S2 uses the edited values |
+| N8 | Saham 23, manuscript N's "dinesam" (printed 378 apparatus) | The edited "day and night" agrees with W2's verse | Always |
+| N9 | Saham names | Spelling variants and alternative names only | `DP-045` s9.4's names |
+
+#### 7.5 Material points: Claude's recommended dispositions (for the CEO's decision, and the owner's if the CEO refers them)
+
+**R-a. Saham 44 (Means).**
+- **The readings:**
+  - W1's edited quotation of ST 3.21 reads ravito: by day Sun - Jupiter, at night Jupiter - Sun.
+  - W2's verse reads sanito: by day Saturn - Jupiter, at night Jupiter - Saturn. Visvanatha's commentary and his worked example
+    agree.
+- **A correction to the sealed register's framing (C3).** W1's six sigla are manuscripts of the *Hayanaratna*, which quotes ST;
+  they are not witnesses of ST itself (W1 introduction, printed 58 to 61).
+  - So "five of six" measures Balabhadra's text: ravito stands in both of W1's manuscript groups (B N, K T M), and the dissenting G
+    belongs to the B N G group, which W1 notes shows contamination with T.
+  - W2 is a separate transmission of ST itself, with its own commentary and example. It is not one more manuscript.
+- **Neither reading is internally refuted.** Both give a well-formed saham. W2's reading makes Means identical to saham 15 (Life),
+  an identity the text does not declare. The text does leave at least one identity undeclared (43 equals 6), so this is weak
+  evidence.
+- **Recommendation (confidence low to medium):**
+  - V1 uses W1's edited reading (Sun - Jupiter, reverse at night), for consistency with V1's single base text (`DP-045` s9.4 and
+    D11).
+  - The sanito reading is recorded as variant V44-S, with its witnesses (W2's verse, commentary and example; W1's manuscript G). It
+    is not computed.
+  - **The alternative** is W2's reading, on the strength of a direct ST witness with a worked example. Either choice is
+    disclosed in the certificate.
+
+**R-b. Endpoint and degenerate add-one treatment.**
+- **Structural identity (witnessed, no dispute).** No sign is added when the addend is by formula the same point as the minuend or
+  the subtrahend.
+  - Always so: 18 by day and night (C is A); 45 by day (C is B) and by night (C is A).
+  - Conditionally so: 31 when the lord of the Sun's (by day) or the Moon's (by night) sign is Saturn (C is A) or the luminary itself
+    (C is B).
+  - Witnesses: W1 383; W2 65, 68 and 69 (18, 45); W2 66 to 67 (31). Both readers agree.
+- **Numerical coincidence of distinct points (not witnessed).** `DP-045` s9.2 assumed BOUNDARY [A].
+  - Recommendation: apply the same closed arc, so a coincident addend is on the arc and no sign is added, and flag the result
+    `ENDPOINT`. One rule then governs structural and numerical equality, and the witnessed cases are its instances.
+  - S3 tests C at A, at B and one ULP either side.
+  - The alternative is to keep `DP-045`'s BOUNDARY (both values, no single result) for numerical equality.
+- **Uncertainty.** When the enclosure of the addend's position relative to the arc ends straddles an end, both branches are
+  reported with their sub-intervals: one sign apart, never a single value. The same holds for a day or night flip and a lagna-lord
+  change inside the birth-time interval.
+- **Degenerate A = B.**
+  - Structurally this never arises in V1: 8 and 19, the only formulas where A and B could be the same body, have stated exceptions
+    for exactly that case.
+  - Numerically, a zero arc (C on the arc only at B) and a full circle (C always on it) are both readings of "between", and the
+    sources do not choose.
+  - Recommendation: report both branches and flag `DEGENERATE_ARC`, never a single value.
+
+**O1** (W2's example as a committed fixture) is still open. The CEO's note ("not authorization to commit witness transcription") is
+read as no, so the stricter default holds: verification evidence only.
+
+#### 7.6 Independence, its limits disclosed (adds to s4)
+
+- **Partial unblinding, caused by Claude.** Claude's P6 stage report to the owner, after the request for the second transcription,
+  stated the saham 44 readings and the structural add-one rule. It reached the CEO before the transcription. The CEO's form
+  declares this.
+  - Those two points are therefore not blind.
+  - The CEO's readings of them are located on the page (W1 382 apparatus; W2 68's verse, commentary and example; W1 383; W2 65 and
+    68), and Claude rechecked those locators.
+  - **Correction of practice:** sealed findings stay out of every chat report until the reveal.
+- **Otherwise.** The CEO declares that it consulted neither `DP-045` s9.4 nor the sealed files. Two readers of one edition of each
+  witness guard against misreading, not against an error in the edition. The CEO is also P6's auditor.
+
+#### 7.7 Corrections to Claude's earlier records (append-only; s4 is not edited)
+
+- **C1.** s4 says the W2 results "agree ... except four". That holds for the worked prose. Against the p69 table it is 40 of 45, as
+  N1 to N3 show. The sealed register's R3 says it compared with "the printed 69 table and the commentary"; its values were the
+  prose's.
+- **C2.** The sealed register (R2 P2) and `DP-045` s9.4's note attribute W1's saham 24 inconsistency to Balabhadra's gloss. It is
+  W1's English translation (N4).
+- **C3.** The sealed register (R2 P1) counts W1's manuscripts as if they were witnesses of ST (R-a).
+
+#### 7.8 Next
+
+1. The CEO decides R-a and R-b, refers them to the owner if it judges them owner decisions, and checks the private reveal.
+2. Then the design freeze (s5 step 4), then implementation and certification to one consolidated CEO checkpoint (s5 step 5).
+3. Not authorized: merge, the integrated exit, backend, real data, prediction, deployment.
+
 ---
 
 ## ADR template (copy, do not edit above the line)
