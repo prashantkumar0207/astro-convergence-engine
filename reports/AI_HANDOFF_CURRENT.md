@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | INDEX ONLY - navigation aid, not evidence. See "What this file is" below. |
-| Version | 10.38.0 |
+| Version | 10.39.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-15 (`ADR-0159` s8 and s9: R-a and R-b ratified; P6 design frozen before code.) |
+| Last updated | 2026-12-15 (`ADR-0159` s10: P6 `SAHAM_V1` implemented and certified by the builder; CEO checkpoint.) |
 | Review cadence | Regenerate at the start of a session if stale; not load-bearing if it isn't. |
 
 # AI handoff: current state index
@@ -123,6 +123,20 @@ times are UTC; Git's author times are +05:30.
   - unestimated scope: as listed in S4.
 
 ## Task handoff log (Claude -> ChatGPT, most recent first)
+
+### 2026-12-15 - `ADR-0159` s10: P6 `SAHAM_V1` implemented and certified by the builder; consolidated CEO checkpoint
+
+- **Order kept:** the module, its 56 tests and the engine-free validator committed at `cd467e0` before the holdout was drawn; the
+  holdout (seed `461d2ea`, label `saham`) drawn once and passed on its first run; nothing in them changed afterwards.
+- **Certifier `scripts/certify_saham.py`:** S1 to S10 PASS on Windows and natively on Linux at `10f0e40`; 14 of 14 negative
+  controls rejected by the gates s9.10 names; 36 of 36 named mutants killed; 136 files pinned to `ed05464` (P1 to P5 and the
+  certified kernels unchanged). S6: 2 000 boxes and 22 829 samples; 24 holdout births and X1 to X3, 2993 scan samples; 1080
+  recorded values equal to the validator's within tolerance; 715 of 720 second- and minute-precision outputs `STABLE`.
+- **For the CEO (s10.3):** S8's text rule read case-sensitively; S6(d) X2's "the exception among them" read as "when its lord is
+  possible" (X2 holds Mars, not the Moon); S6 strengthened (exact radii, `UNKNOWN` only where s9.4 allows). CI at `cd467e0` failed
+  as an unregistered module must; the registrations are in `10f0e40`.
+- Registrations: CI, support lists 32/30, capability declaration, scope coverage, C4, Stage C inventories, `ENGINE_STATUS` 3.11.0.
+- Not authorized: merge, the integrated exit, backend, real data, prediction, deployment.
 
 ### 2026-12-15 - `ADR-0159` s8 and s9: R-a and R-b ratified; P6 design frozen before code
 

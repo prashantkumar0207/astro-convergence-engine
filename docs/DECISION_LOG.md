@@ -21704,6 +21704,110 @@ The enclosures are **sound, not tight**: the terms are bounded independently, th
 Core design, implementation and certification, so Claude's. No Codex interface is available in this session, and no task is
 assigned.
 
+### 10. Implementation record and self-audit (2026-12-15; Claude's record for the CEO's checkpoint, not a ratification)
+
+#### 10.1 Commits, in order (branch `saham-v1`, from `main` `ed05464`)
+
+| Commit | What |
+|---|---|
+| `9b07181` | s7: the reconciliation of the two transcriptions (and its earlier s1 to s6) |
+| `461d2ea` | s8 and s9: R-a and R-b ratified, O1 closed; the design frozen before code; its full SHA is the holdout seed |
+| `cd467e0` | The module, its tests and the independent validator, committed before the holdout was drawn |
+| `10f0e40` | The certifier (S1 to S10, NC1 to NC14), the mutation audit (MU1 to MU36), the registrations, `ENGINE_STATUS` 3.11.0, C4 |
+| `de1c0cb` | Linux evidence: every certifier regenerated natively at `10f0e40` |
+| (the next commit) | This section, the state and the handoff |
+
+The engine module has not changed since `cd467e0`. No certified calculation kernel changed: every file of P1 to P5,
+SOLAR_RETURN_V1, the crossing kernel, VIMSHOTTARI_V1 and CONVERGENCE is byte-identical to `ed05464` (S10: 136 files pinned,
+through P2's, P3's, P4's and P5's own pin sets and 10 new pins, P1's certifier among them, since P5 excepted it).
+
+#### 10.2 Results (the builder's run; the verdict is the CEO's)
+
+- **Before the holdout, on non-holdout inputs only** (at `cd467e0`'s content, before its commit): S1(b)'s 20 000 charts equal to the
+  validator's digest; S6(a)'s 2 000 boxes, 22 829 samples, 0 containment failures; `test_saham.py` 56 passed.
+- **The holdout was drawn once** (validator at `cd467e0`, `python validate_saham_holdout.py`, 2026-12-15) and passed on its first
+  run: 24 synthetic births (8 each at second, minute and hour precision) and X1 to X3, 2993 scan samples, every value inside a
+  branch of its own day or night, formula and sign. Nothing in the module, its tests or the validator was changed after the draw.
+- **The certifier:** S1 to S10 PASS on Windows and natively on Linux at `10f0e40`.
+  - S1: the 50 rows, every term, equal across the module, `freeze.json` and the validator's transcription; 20 000 charts x 45,
+    values and flags, by digest.
+  - S2: K1 to K4 exact. S3: the 21 boundary cases exact; 18, 45 and 31 through `evaluate` on 200 seeded charts.
+  - S4: 155 520 resolutions (45 sahams x 2 x 12^3 signs), three routes equal.
+  - S5: 25, 26, 27, 34 and 50 refused with D11's message, and 0, 51, -1, `True`, `8.0` and `"8"` with another.
+  - S6: (a) 2 000 boxes, 22 829 samples. (b) The 24 births: states STABLE 840, BRANCHED 232, UNKNOWN 8 (second precision 360 of
+    360 STABLE; minute 355 and 5 BRANCHED; hour 125, 227 and 8); all 24 recorded births clear, 1080 recorded values compared,
+    each equal to the validator's within the tolerance. (c) 715 of 720 second- and minute-precision outputs STABLE (99.3
+    percent; the floor is 75). (d) X1, X2 and X3 as s9.6 requires (X2: see 10.3 item 2).
+  - S7: 27 components; 8 refusals, each with its own message. S8: imports `engine.varshaphal` and `engine.varshaphal.record`
+    only; no engine module imports it; `LORDS` and `FIXED_POINTS` equal P2's `DOMICILE` and `EXALTATION`.
+  - S9: 14 of 14 controls rejected by the gates s9.10 names. S10: 136 files pinned; 36 of 36 mutants killed, none
+    claimed equivalent; `test_saham.py` 56 passed, none skipped.
+- **Linux** (`acemut` WSL, Ubuntu 24.04, Python 3.11.17, native clone at `10f0e40`): all 32 certifiers exit 0 with PASS (14 base
+  and 18 oracle-tier, `certify_saham` among them); tier-0 pytest 5 passed. Against the committed Windows artifacts,
+  `check_artifact_drift` reported only run metadata and one understood change in 66 files: the anti-fitting scan's count, 265
+  production modules (262 before P6) with 0 findings, s9.6's declared consequence of the new module, certifier and validator.
+  `SAHAM_V1`'s own artifacts differ in volatile fields only; every other value, count and verdict is identical. Committed at
+  `de1c0cb`).
+- **pytest:** the full suite on Windows on `10f0e40`'s tree, 3716 passed, none skipped (1 h 57 min, run beside the Linux
+  regeneration). The governance gates exit 0, and the drift gate passes on the committed
+  evidence.
+- **CI.** `461d2ea` (the freeze): run `49490834141`, 4 of 4. `cd467e0` was pushed before its registrations and its run
+  `49493766941` failed, as an unregistered validator and module must: the validator-discovery count, C4's coverage of the new public
+  functions and C4's committed report (three jobs), and the drift step of the oracle job. `10f0e40` adds the registrations; its
+  head's run is in 10.4.
+- **W2's worked example (O1):** not used in the implementation or certification. Nothing from W2 entered the repository.
+
+#### 10.3 Deviations from the frozen text, each disclosed
+
+1. **S8's text rule is case-sensitive.** The first certifier draft lower-cased the module's text before looking for P2 to P5's module
+   names, and so matched the capability name `TAJIKA_DIGNITY_V1` in the docstring. s9.5 says the text names none of P2 to P5's
+   *modules*; their own reach gates (P2's G2 and its successors) read module names case-sensitively, and they pass on the module.
+   The check now matches case-sensitively. It also rejects `cusp`, `.houses`, `houses_ex`, `bhava` and `swisseph`, for s9.6's "no
+   house or cusp computation". Found on the certifier's first development run; the module unchanged.
+2. **S6(d) X2: "the exception among them".** X2's frozen selection (freeze.json) is a birth whose scan shows two or more Varsha
+   Lagna signs, one of them Aries, Cancer or Scorpio and one not. It guarantees one exception's lord, not both. X2's possible
+   signs are Aries, Aquarius and Pisces: Mars is a possible lagna lord (8's exception), the Moon is not (19's). The module lists, for
+   8 and for 19, a branch for each possible lord, exactly; 19 has no exception branch because none is possible. The first draft
+   required an exception branch in both and failed on 19. The check now requires, for each of 8 and 19, exactly the branches of
+   the possible lords, the exception's branch exactly when its lord is possible, and at least one of the two holding it. Found on
+   the certifier's first development run on the constructed births; the module unchanged. **For the CEO:** this reads the frozen
+   sentence; if the CEO reads it as requiring both, X2 needs a new construction, which would be a new freeze item.
+3. **S6(b) strengthened.** Beyond the scan, each component's radii must equal s9.4's exactly (computed in the certifier from the
+   base's return interval and the validator's statement of P1's rates and `ETA`), and a state may be `UNKNOWN` only where s9.4
+   allows it: a category the base cannot bound, or a branch bound (nested terms counted in full, each with half a sign for its two
+   add-one branches) not under 180 degrees. The same rule applies to S6(a)'s boxes. The radii check is what kills MU25 (`ETA`
+   dropped) and MU31 (one-sided `delta`), which the scan did not reach first. Stricter, not looser.
+4. **S6(b)'s tolerance** counts fixed points as exact (no `ETA`), which is stricter than the frozen sum.
+5. **NC7** is a substitution (the module accepting an `AnnualBase` object as given), rejected by S7's refusal of a sealed
+   `AnnualBase` never stored; S7 also refuses an identity with no stored record. **NC8** plants three import forms (`from
+   engine.varshaphal import saham`, `from .saham import ...`, `import engine.varshaphal.saham`); S8's reach check reads imports by
+   syntax tree, since `record.py` names sahams in its text.
+6. **NC4 and S5.** NC4's first rejection was a crash in S5's enclosure step, which hid S5's explicit findings. S5 now records each
+   part's failure separately; the control is rejected either way.
+7. **The controls and the mutants stop early.** Each named gate runs, and stops at its first failure; S1(b) compares the
+   validator's per-1 000-chart digests, so a control stops at the first differing chunk. The baseline runs every check in full.
+8. **Mutant readings.** MU23 ("360 not reduced") keeps a sum of exactly 360 as 360; MU31 ("delta from one side only") keeps the
+   later side; MU22 computes a nested saham as `A - B + C` without its own rule.
+9. **`.gitattributes`:** `freeze.json` and `derive_freeze.py` are never line-ending converted. Blobs unchanged.
+10. **s9.5's N6 deviation** (the lords and exaltations held in the module, gated equal) is as frozen; S8 and NC10 are its gate.
+
+#### 10.4 Self-audit
+
+- **Exactness.** Every value is an exact `Fraction` at exact positions; the add-one test is exact. The validator's test is a
+  different expression (the forward-distance sum), and the two agree on every chart, box sample and holdout sample.
+- **Uncertainty.** Every enclosure is sound by construction (s9.4) and was checked against independent samples: 22 829 in boxes
+  (including points exactly on each surface the box holds) and 2993 in the holdout and constructed scans. `BRANCHED` lists every
+  possible branch and claims none attained; `UNKNOWN` gives its reason.
+- **Independence.** The validator imports nothing from `engine` (`engine_imported: false`). Its table is the CEO's transcription,
+  read by its own parser; its lords P2's validator's; its positions, returns, day or night and signs P1's validator's. It shares the
+  ephemeris files with the engine (disclosed).
+- **Lineage.** No file of P1 to P5 or their certifiers, validators, freezes and audits changed; the module is read by nothing in
+  `engine`.
+- **Not shown.** S10's CI 4 of 4 is the CI run on this branch's head (read live on draft PR #87; the checkpoint comment names the run).
+- **Open for the CEO.** 10.3 items 1 to 3; R-b's ACE-defined conventions and the union and hull rules (s9.8); 44's source
+  confidence (R-a); H1's (D10).
+- **Not done, by instruction.** No merge, no integrated phase exit, no backend, no real data, no prediction, no deployment.
+
 ---
 
 ## ADR template (copy, do not edit above the line)
