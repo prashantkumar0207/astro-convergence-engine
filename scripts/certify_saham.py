@@ -1,5 +1,6 @@
 """SAHAM_V1 CERTIFICATION RUNNER (ADR-0159 s9: the table, the add-one rule with R-b, the enclosures, S1 to S10, NC1 to NC14 and
-MU1 to MU36 frozen at 461d2ea before this file existed).
+MU1 to MU36 frozen at 461d2ea before this file existed; ADR-0159 s11, P6-B1: S6 enforces s9.4's state contract per saham,
+with NC15 to NC17).
 
 Regenerates certification/SAHAM_V1_certification.json FROM SCRATCH on every run; the stored JSON is never accepted as proof. The
 expected values come from the independent validator, run as its own process with the engine never imported (S1(b)'s digests, the
@@ -251,15 +252,25 @@ def references():
     return results
 
 
-def resolutions():
-    """{(n, day or night): the validator's resolved formulas over every lagna, Sun and Moon sign}, in the freeze's notation."""
+def resolved_formulas():
+    """The validator's resolved formula, in the freeze's notation, for every saham, day or night and lagna, Sun and Moon sign; and,
+    per saham and day or night, the sign categories its formula reads (those whose change can change it)."""
 
-    found = {}
+    formula_of, depends = {}, {}
     for number in independent.IN_SCOPE:
         for night in sh_day_night():
-            found[(number, night)] = {tuple(independent.freeze_name(w) for w in independent.resolve(number, night, a, b, c))
-                                      for a, b, c in itertools.product(range(12), repeat=3)}
-    return found
+            for a, b, c in itertools.product(range(12), repeat=3):
+                formula_of[(number, night, a, b, c)] = tuple(independent.freeze_name(w)
+                                                              for w in independent.resolve(number, night, a, b, c))
+            reads = set()
+            for position, k in enumerate(CATEGORIES):
+                for fixed in itertools.product(range(12), repeat=2):
+                    seen = {formula_of[(number, night, *fixed[:position], x, *fixed[position:])] for x in range(12)}
+                    if len(seen) > 1:
+                        reads.add(k)
+                        break
+            depends[(number, night)] = frozenset(reads)
+    return formula_of, depends
 
 
 def sh_day_night():
@@ -280,7 +291,7 @@ class Context:
         self.s1 = list(independent.s1_charts())
         self.boxes = [(k, centers, radii, nights, signs, [(pos, night, independent.values_at(pos, night)) for pos, night in samples])
                       for k, centers, radii, nights, signs, samples in independent.s6_boxes()]
-        self.resolutions = resolutions()
+        self.formula_of, self.depends = resolved_formulas()
         self.fx = Fixture()
         self.bases = {"holdout": [(item, issued(self.fx, item)[1]) for item in self.refs["births"]],
                       "constructed": [(item, issued(self.fx, item)[1]) for item in self.refs["constructed"]]}
@@ -519,24 +530,105 @@ def check_s5(ctx):
     return found
 
 
-def term_bound(ctx, word, night, radii):
-    if word in ("Aries10", "Taurus3", "Cancer15"):
-        return F(0)
-    if word.startswith("Saham"):
-        return saham_bound(ctx, int(word[5:]), night, radii) + 15
-    return F(radii[word])
+FIXED_WORDS = ("Aries10", "Taurus3", "Cancer15")
+CATEGORIES = ("Lagna", "Sun", "Moon")
 
 
-def saham_bound(ctx, number, night, radii):
-    """An upper bound on a branch's radius (nested terms counted in full, each with half a sign for its two add-one branches):
-    below 180 degrees, s9.4 claims an enclosure and UNKNOWN is a failure."""
+def formulas_over(ctx, number, night, categories):
+    """The validator's resolved formulas for saham `number` by `night` over the possible signs (s9.4); a category with no possible
+    sign is varied over all twelve, so the result bounds every formula the saham could read."""
 
-    return max(sum(term_bound(ctx, w, night, radii) for w in terms) for terms in ctx.resolutions[(number, night)])
+    sets = [sorted(categories[k]) or range(12) for k in CATEGORIES]
+    return {ctx.formula_of[(number, night, a, b, c)] for a, b, c in itertools.product(*sets)}
 
 
-def unknown_unjustified(ctx, state, nights, radii, empty):
-    return state.state == "UNKNOWN" and (not state.reason or (not empty and
-                                                              all(saham_bound(ctx, state.number, d, radii) < 180 for d in nights)))
+def branch_bound(ctx, number, night, categories, radii):
+    """An upper bound on a branch's radius under s9.4's construction: the sum of the term radii, a fixed point 0, a nested saham
+    its own bound plus half a sign (the hull of its two add-one branches)."""
+
+    def term(word):
+        if word in FIXED_WORDS:
+            return F(0)
+        if word.startswith("Saham"):
+            return branch_bound(ctx, int(word[5:]), night, categories, radii) + 15
+        return F(radii[word])
+
+    return max(sum(term(w) for w in terms) for terms in formulas_over(ctx, number, night, categories))
+
+
+def grounds(ctx, number, categories, available, radii, nights=None):
+    """(the dependencies of saham `number` that the base cannot bound, whether its s9.4 bound reaches 180 degrees): the grounds on
+    which s9.4 allows UNKNOWN, for this saham only (ADR-0159 s11, P6-B1)."""
+
+    if number in DAY_NIGHT_FREE:
+        nights = ("day",)
+    elif nights is None:
+        nights = tuple(d for d in ("day", "night") if d in categories["day_night"])
+    if not nights:
+        return ["day or night has no possible value"], False
+    hard, unbounded = set(), False
+    for night in nights:
+        hard.update(f"the {k}'s sign has no possible value" for k in sorted(ctx.depends[(number, night)]) if not categories[k])
+        for terms in formulas_over(ctx, number, night, categories):
+            for word in terms:
+                if word in FIXED_WORDS:
+                    continue
+                if word.startswith("Saham"):
+                    inner, _inner_unbounded = grounds(ctx, int(word[5:]), categories, available, radii, (night,))
+                    hard.update(f"saham {word[5:]}: {g}" for g in inner)
+                elif word not in available:
+                    hard.add(f"{word} has no enclosure")
+        unbounded = unbounded or branch_bound(ctx, number, night, categories, radii) >= 180
+    return sorted(hard), unbounded
+
+
+def check_states(ctx, states, categories, available, radii, label):
+    """s9.4's state contract, per saham (ADR-0159 s11, P6-B1): STABLE exactly one branch, BRANCHED at least two with the surfaces
+    that branch it, every branch radius in [0, 180) and within s9.4's construction, no reason; UNKNOWN a reason, no branch and no
+    surface, and only on a dependency of that saham the base cannot bound or a bound not under 180 degrees; never an enclosure
+    claimed over a dependency the base cannot bound."""
+
+    found = []
+    for s in states:
+        hard, unbounded = grounds(ctx, s.number, categories, available, radii)
+        if s.state == "UNKNOWN":
+            if not s.reason or s.branches or s.surfaces:
+                found.append(f"{label}: saham {s.number} UNKNOWN without a reason, or with a branch or surface")
+            if not hard and not unbounded:
+                found.append(f"{label}: saham {s.number} UNKNOWN although every dependency is bounded and its enclosure is "
+                             f"under 180 degrees")
+            continue
+        if s.state not in ("STABLE", "BRANCHED"):
+            found.append(f"{label}: saham {s.number} has the state {s.state!r}")
+            continue
+        n = len(s.branches)
+        if s.reason or (s.state == "STABLE" and n != 1) or (s.state == "BRANCHED" and (n < 2 or not s.surfaces)):
+            found.append(f"{label}: saham {s.number} {s.state} with {n} branch(es), surfaces {list(s.surfaces)}, reason "
+                         f"{s.reason!r}")
+        if hard:
+            found.append(f"{label}: saham {s.number} {s.state} although {hard[0]}")
+            continue
+        for b in s.branches:
+            limit = max(branch_bound(ctx, s.number, d, categories, radii) for d in b.day_night) if b.day_night else None
+            if not 0 <= b.radius < 180 or not 0 <= b.center < 360:
+                found.append(f"{label}: saham {s.number} {s.state} branch center {b.center}, radius {b.radius} outside "
+                             f"[0, 360) and [0, 180)")
+            elif limit is None or b.radius > limit:
+                found.append(f"{label}: saham {s.number} branch radius {b.radius} exceeds s9.4's construction ({limit})")
+    return found
+
+
+def base_context(base):
+    """(categories, available) from the P1 base's states: the possible sets of day or night and of the Lagna's, the Sun's and the
+    Moon's signs; the inputs whose position the base bounds."""
+
+    states = {s.output: s for s in base.states}
+    categories = {"day_night": set(states["day_night"].possible), "Lagna": set(states["varsha_lagna"].possible),
+                  "Sun": set(states["sign.Sun"].possible), "Moon": set(states["sign.Moon"].possible)}
+    available = {p for p in independent.PLANETS if states[f"sign.{p}"].possible}
+    if states["varsha_lagna"].possible:
+        available.add("Lagna")
+    return categories, available
 
 
 def check_s6a(ctx):
@@ -546,9 +638,9 @@ def check_s6a(ctx):
     found = []
     for k, centers, radii, nights, signs, samples in ctx.boxes:
         states = {s.number: s for s in sh.enclose(centers, radii, nights, signs["Lagna"], signs["Sun"], signs["Moon"])}
-        for s in states.values():
-            if unknown_unjustified(ctx, s, nights, radii, empty=False):
-                found.append(f"S6(a) box {k}: saham {s.number} UNKNOWN where s9.4 claims an enclosure")
+        categories = {"day_night": set(nights), "Lagna": set(signs["Lagna"]), "Sun": set(signs["Sun"]),
+                      "Moon": set(signs["Moon"])}
+        found += check_states(ctx, states.values(), categories, set(independent.INPUTS), radii, f"S6(a) box {k}")
         for pos, night, expected in samples:
             for n, (terms, pairs, _flags, _margin) in expected.items():
                 s = states[n]
@@ -590,18 +682,14 @@ def tolerance(central, terms, dt):
 
 
 def scan_and_states(ctx, item, base, component, label):
-    """The validator's scan inside the branches; the radii s9.4's; UNKNOWN only with a reason and where s9.4 allows it."""
+    """The validator's scan inside the branches; the radii s9.4's; every state under s9.4's contract (check_states)."""
 
     found = independent.check_scan(component, item, label)
     radii = expected_radii(base)
     if dict(component.radii) != radii:
         found.append(f"{label}: the radii are not s9.4's")
-    states = {s.output: s for s in base.states}
-    empty = any(not states[o].possible for o in ("day_night", "varsha_lagna") + tuple(f"sign.{p}" for p in independent.PLANETS))
-    nights = tuple(states["day_night"].possible) or ("day", "night")
-    for s in component.states:
-        if unknown_unjustified(ctx, s, nights, radii, empty):
-            found.append(f"{label}: saham {s.number} UNKNOWN where s9.4 claims an enclosure")
+    categories, available = base_context(base)
+    found += check_states(ctx, component.states, categories, available, radii, label)
     return found
 
 
@@ -977,6 +1065,8 @@ _LOAD = ("        annual, _binding = record._load_base(store, entities, base)\n"
          "        if record.superseded(store, entities, annual.identity):\n")
 _F44 = "    44: ((\"Sun\", \"Jupiter\", \"Lagna\"), (\"Jupiter\", \"Sun\", \"Lagna\")),\n"
 _F24 = "    24: ((\"Moon\", \"Mercury\", \"Lagna\"), (\"Mercury\", \"Moon\", \"Lagna\")),\n"
+_BRANCHES = "        branches = tuple(Branch(tuple(d for d in DAY_NIGHT if d in labels), *terms, add, center, radius)\n"
+_STATE_LABEL = '        state = "STABLE" if len(branches) == 1 else "BRANCHED"\n'
 
 NEGATIVE_CONTROLS = (
     ("NC1 H2 (no add-one) in place of H1", ["S2", "S1b"], {"replacements": [(_ADD_ONE, "        values = {raw}\n")]}),
@@ -1005,6 +1095,11 @@ NEGATIVE_CONTROLS = (
     ("NC13 the day formula used by night", ["S4", "S2"], {"replacements": [_NIGHT]}),
     ("NC14 saham 24's night form as W1's English (Moon - Mercury)", ["S1a", "S4"],
      {"replacements": [(_F24, "    24: ((\"Moon\", \"Mercury\", \"Lagna\"), (\"Moon\", \"Mercury\", \"Lagna\")),\n")]}),
+    # ADR-0159 s11 (P6-B1): s9.4's state contract in S6.
+    ("NC15 saham 49 STABLE with a 180-degree branch radius (contains every sample)", ["S6b"],
+     {"replacements": [(_BRANCHES, _BRANCHES.replace(", center, radius)", ", center, Fraction(180) if number == 49 else radius)"))]}),
+    ("NC17 every state labelled STABLE, however many branches", ["S6b", "S6d"],
+     {"replacements": [(_STATE_LABEL, '        state = "STABLE"\n')]}),
 )
 
 
@@ -1032,6 +1127,33 @@ def planted_tree(name, text):
     return root
 
 
+def context_control(ctx):
+    """NC16 (ADR-0159 s11, P6-B1): the first holdout birth's component and base context, with Mars made unavailable; every saham
+    whose dependencies then fail is UNKNOWN (the positive control, which must pass); then saham 49, which reads no Mars, is also
+    UNKNOWN on Mars's reason (the control, which must be rejected, and for saham 49 only)."""
+
+    item, base, component = components(ctx, "holdout")[0]
+    categories, available = base_context(base)
+    available = available - {"Mars"}
+    radii = dict(component.radii)
+    reason = "the base could not bound sign.Mars: planted"
+
+    def unknown(s):
+        return dataclasses.replace(s, state="UNKNOWN", branches=(), surfaces=(), reason=reason)
+
+    positive = [unknown(s) if grounds(ctx, s.number, categories, available, radii)[0] else s for s in component.states]
+    if any(s.number == 49 and s.state == "UNKNOWN" for s in positive) or not any(s.state == "UNKNOWN" for s in positive):
+        fail("S9: NC16's positive control is not built as specified")
+    accepted = check_states(ctx, positive, categories, available, radii, "NC16 positive")
+    if accepted:
+        fail(f"S9: NC16's positive control (UNKNOWN only where Mars is read) is rejected: {accepted[0]}")
+    control = [unknown(s) if s.number == 49 else s for s in positive]
+    rejected = check_states(ctx, control, categories, available, radii, "NC16")
+    if not rejected or any("saham 49 " not in r for r in rejected):
+        fail(f"S9: NC16 is not rejected for saham 49 alone: {rejected}")
+    return {"positive_control_unknown": sum(s.state == "UNKNOWN" for s in positive), "rejection": rejected[0][:160]}
+
+
 def gate_s9(ctx):
     rejected = {}
     for label, gates, spec in NEGATIVE_CONTROLS:
@@ -1053,6 +1175,7 @@ def gate_s9(ctx):
         if planted[name] != [f"engine/varshaphal/{name}"]:
             fail(f"S9: NC8 ({name}) is not rejected by S8's reach check: {planted[name]}")
     rejected["NC8 an engine module importing saham (planted, three import forms)"] = {"S8": planted}
+    rejected["NC16 saham 49 UNKNOWN on an unrelated unavailable input (Mars)"] = {"S6b": context_control(ctx)}
     return {"controls": len(rejected), "rejected_by": dict(sorted(rejected.items(), key=lambda kv: int(kv[0].split()[0][2:])))}
 
 
@@ -1077,6 +1200,9 @@ def gate_s10():
     module_digest = hashlib.sha256(MODULE.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
     if data["module_sha256"] != module_digest or data["runner_sha256"] != sha256(MUTATION_RUNNER):
         fail("S10: the committed mutation results are not for this module and runner")
+    # ADR-0159 s11 (P6-B1): the mutation evidence is bound to this certifier, whose checks killed the mutants.
+    if data["certifier_sha256"] != sha256(Path(__file__)):
+        fail("S10: the committed mutation results were not produced by this certifier")
     unresolved = [r["id"] for r in data["results"] if not (r["killed"] or r.get("equivalent_proof"))]
     if data["count"] < MIN_MUTANTS or len(data["results"]) != data["count"] or unresolved or not data["baseline_passed"]:
         fail(f"S10: the mutation audit is incomplete: {data['count']} mutants, unresolved {unresolved}")

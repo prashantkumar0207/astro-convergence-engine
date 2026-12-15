@@ -174,7 +174,7 @@
    ]
   },
   "S9_negative_controls": {
-   "controls": 14,
+   "controls": 17,
    "rejected_by": {
     "NC1 H2 (no add-one) in place of H1": {
      "S2": "S2 K1: ['314'], not 344",
@@ -232,6 +232,19 @@
     "NC14 saham 24's night form as W1's English (Moon - Mercury)": {
      "S1a": "S1(a) saham 24: the module's formula differs from the freeze",
      "S4": "S4 saham 24 night signs (0, 0, 0): ('Moon', 'Mercury', 'Lagna')"
+    },
+    "NC15 saham 49 STABLE with a 180-degree branch radius (contains every sample)": {
+     "S6b": "S6(b) birth 0: saham 49 STABLE branch center 446631300992405/35184372088832, radius 180 outside [0, 360) and [0, 180)"
+    },
+    "NC16 saham 49 UNKNOWN on an unrelated unavailable input (Mars)": {
+     "S6b": {
+      "positive_control_unknown": 10,
+      "rejection": "NC16: saham 49 UNKNOWN although every dependency is bounded and its enclosure is under 180 degrees"
+     }
+    },
+    "NC17 every state labelled STABLE, however many branches": {
+     "S6b": "S6(b) birth 1: saham 4 STABLE with 2 branch(es), surfaces ['add_one'], reason ''",
+     "S6d": "S6(d) X1: saham 1 STABLE with 4 branch(es), surfaces ['day_night', 'add_one'], reason ''"
     }
    },
    "exercises": [],
@@ -260,7 +273,7 @@
   "UNKNOWN is not BRANCHED; the component record is not persisted; synthetic births only; no real record"
  ],
  "environment": {
-  "python": "3.11.17"
+  "python": "3.12.10"
  },
  "preconditions": {
   "data_assets": {
