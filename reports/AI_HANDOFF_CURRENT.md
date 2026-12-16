@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | INDEX ONLY - navigation aid, not evidence. See "What this file is" below. |
-| Version | 10.41.0 |
+| Version | 10.42.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-15 (`ADR-0159` s12: the CEO's residual on P6-B1 dispositioned; final delta checkpoint.) |
+| Last updated | 2026-12-16 (`ADR-0159` s13: P6 `SAHAM_V1` CEO final PASS and owner-ratified at `c8730b9`; records closure; merge of PR #87.) |
 | Review cadence | Regenerate at the start of a session if stale; not load-bearing if it isn't. |
 
 # AI handoff: current state index
@@ -92,6 +92,7 @@ times are UTC; Git's author times are +05:30.
 | S14 | 2026-12-14 | 2026-12-14 | P5 `MUDDA_DASHA_V1` actuals to the consolidated checkpoint | Estimate in force unchanged: **2 to 3 working days** (S13). Actuals, evidenced by timestamps: the owner's authorization at 2026-12-13T15:40:44Z; the first P5 commit `1b77fe9` at 2026-12-13T15:54:43Z; the design freeze `eb84c5e` at 16:00:54Z; the implementation `a396931` at 16:31:05Z; the certifier `fc8c633` at 19:09:13Z; E2 `0fd9bea` at 2026-12-14T05:18:37Z; E3 `2251731` at 2026-12-14T10:49:34Z; the Linux evidence `33a3142` at 2026-12-14T11:08:38Z. Calendar elapsed to the Linux evidence about 19.5 hours, including unattended certifier, mutation and Linux runs and an overnight gap; working days are not evidenced, so variance against the estimate is not computed. P6 and the integrated exit not re-estimated; overall 35 to 45 percent and the ETA TBD unchanged (S11). Closure actuals, if a merge is authorized | Git commit times; PR #85 comment `7675206726`; `ADR-0158` s7 |
 | S15 | 2026-12-14 | 2026-12-14 | P5 `MUDDA_DASHA_V1` ratification (completes S14); remaining Varshaphal | P5 actuals, evidenced: the consolidated checkpoint at 2026-12-14T12:26:00Z (comment `7698821960`, CI `49274576708` 4/4 at `4e09188`); the CEO's PASS at 12:35:17Z (comment `7699067087`); the owner's ratification in the builder's session after it (no comment id; `ADR-0158` s8.3). Elapsed from the authorization (2026-12-13T15:40:44Z) to the CEO's PASS about 20.9 calendar hours; working days not evidenced, variance against 2 to 3 working days not computed. Merge SHA and post-merge CI at the next authorized update. Remaining Varshaphal, as the CEO restates it: P6 2 to 3 working days plus the integrated exit 1, 3 to 4 in all, judgment-based, not authorized. Overall 35 to 45 percent and the whole-project ETA TBD unchanged; no new overall estimate inferred | PR #86 comments; `ADR-0158` s8 |
 | S16 | 2026-12-14 | 2026-12-14 | P5 actuals completed; P6 `SAHAM_V1` start | P5, evidenced: the merge `ed05464` at 2026-12-14T17:06:32Z, post-merge CI `49343426964` 4/4 ending 17:42:00Z; from the authorization (2026-12-13T15:40:44Z) to the merge about 25.4 calendar hours; working days not evidenced, variance not computed. P6 authorized in the builder's session after 17:42:23Z (`ADR-0159` s1). Estimate in force unchanged: P6 2 to 3 working days (S15), the CEO's second transcription excluded; the integrated exit 1, not authorized. Overall 35 to 45 percent and the whole-project ETA TBD unchanged; no new overall estimate inferred | `ADR-0159` s3, s6; PR #86 comments |
+| S17 | 2026-12-16 | 2026-12-16 | P6 `SAHAM_V1` ratification (completes S16) | Estimate in force: P6 2 to 3 working days (S15, S16), the CEO's second transcription excluded. Actuals, evidenced by timestamps: the authorization after 2026-12-14T17:42:23Z; the first P6 commit `2aeb21f` at 18:01:37Z; the reconciliation `9b07181` at 2026-12-15T05:33:39Z; the freeze `461d2ea` at 07:45:02Z; the module `cd467e0` at 08:04:05Z; the certifier `10f0e40` at 10:26:17Z; the consolidated checkpoint at 12:58:43Z (comment `7735729021`); P6-B1's delta checkpoint at 15:13:13Z (`7739656230`); the final delta checkpoint at 18:44:49Z (`7745948321`); the CEO's final PASS and the owner's ratification on 2026-12-16 (no comment id; `ADR-0159` s13). Elapsed from the authorization to the final delta checkpoint about 25.0 calendar hours, including the CEO's second transcription; working days not evidenced, variance not computed. Two HOLD cycles (P6-B1 and its residual). Merge SHA and post-merge CI in the closure checkpoint. Remaining: the integrated exit 1 working day, not authorized. Overall 35 to 45 percent and the whole-project ETA TBD unchanged; no new overall estimate inferred | `ADR-0159` s10 to s13; PR #87 comments |
 
 **P3 closure record (S5).**
 - **Scope:** P3 `TAJIKA_ASPECT_V1` (`ADR-0155`): geometry and freeze, implementation, certification, one HOLD cycle.
@@ -123,6 +124,20 @@ times are UTC; Git's author times are +05:30.
   - unestimated scope: as listed in S4.
 
 ## Task handoff log (Claude -> ChatGPT, most recent first)
+
+### 2026-12-16 - `ADR-0159` s13: P6 `SAHAM_V1` CEO final PASS and owner-ratified at `c8730b9`; records closure; merge of PR #87
+
+- **CEO final PASS** at `c8730b9` (CI `49603351150` 4/4), conveyed by the owner (no comment id). Recorded as the owner gives it:
+  the CEO's independent NC18 arithmetic check, 4,136 circular-hull comparisons, three matching mutation-source hashes and CI 4/4.
+  P6-B1 and its residual are closed.
+- **Owner ratification** of `SAHAM_V1` under `ADR-0159`, transcribed in s13.2. It authorizes the normal merge of PR #87 after the
+  approved lineage is verified and CI is green.
+- **Lineage check, builder (s13.3):** each file is changed only by its own commits (the freeze in `461d2ea`; the module, tests and
+  validator in `cd467e0`). The mutation record's three hashes equal the sources. Existing certification JSONs differ only in
+  volatile fields and the anti-fitting count, 262 to 265.
+- **Records only:** `ADR-0159` s13, `ENGINE_STATUS` 3.11.1, state 8.42.0, this handoff 10.42.0, schedule row S17. The merge SHA
+  and post-merge CI are in the closure checkpoint on PR #87.
+- **Not authorized:** the integrated Varshaphal exit, a Muhurta phase entry, backend, real data, prediction, deployment.
 
 ### 2026-12-15 - `ADR-0159` s12: CEO residual on P6-B1 (UNKNOWN's justification) dispositioned; final delta checkpoint
 

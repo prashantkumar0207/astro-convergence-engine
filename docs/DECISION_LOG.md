@@ -21980,6 +21980,101 @@ resolved formulas, as before, and the box's or base's centers and radii.
 - The module, its tests, the frozen design and the validator are unchanged.
 - The Muhurta readiness proposal is not posted. It is held for the CEO's private review.
 
+### 13. CEO final PASS and owner ratification of P6 at `c8730b9`; records-only closure; normal merge of PR #87 authorized (2026-12-16)
+
+#### 13.1 The CEO's final verdict (conveyed by the owner in the builder's session, 2026-12-16; no PR comment carries it)
+
+- **P6 `SAHAM_V1`: PASS** at the exact head `c8730b92839f4286033f495d49365fa989cc8623`, the final P6-B1 delta checkpoint (PR #87
+  comment `7745948321`; CI `49603351150`, 4 of 4).
+- **The CEO's independent verification, as the owner records it:**
+  - NC18's arithmetic, checked independently. The day case has Sun 0 +-5, Moon 120 +-5 and Lagna 240 +-50. Sahams 1 and 3 each
+    have one branch of radius 60. Saham 36 has two branches, centred at 330 and 0, each of radius 170. Its construction is
+    therefore bounded, and an `UNKNOWN` for it must be rejected.
+  - 4,136 circular-hull comparisons.
+  - Three matching mutation-source hashes: the module, the runner and the certifier named in `reports/saham_v1/mutations.json`.
+  - CI 4 of 4.
+- These are the CEO's figures as the owner relays them. The builder has not reproduced the count of 4,136 and does not restate its
+  breakdown.
+- **P6-B1 (s11) and its residual (s12) are closed.**
+
+#### 13.2 Owner ratification and merge authorization (given in the builder's session, 2026-12-16; ASCII transcription)
+
+No PR comment carries it; the closure checkpoint on PR #87 quotes it.
+
+> I accept the CEO's final PASS at `c8730b92839f4286033f495d49365fa989cc8623`.
+>
+> Ratify SAHAM_V1 under ADR-0159. P6-B1 and its residual are closed. Record the CEO's independent NC18 arithmetic verification,
+> 4,136 circular-hull comparisons, three matching mutation-source hashes and CI 4/4.
+>
+> Authorize normal merge of PR #87 after verifying the approved implementation lineage and green CI. Record ratification in
+> ADR-0159, update the canonical execution state and handoff, verify the merged tree and post-merge CI.
+>
+> Preserve all certified lineage, variants, scope limitations and uncertainty conventions.
+>
+> Return one concise closure checkpoint. No integrated Varshaphal exit, Muhurta phase entry, backend, real data, prediction or
+> deployment authorized.
+
+#### 13.3 The builder's verification of the approved lineage, before the merge (2026-12-16)
+
+- **Heads.**
+  - PR #87's head is `c8730b9`; its base is `main` at `ed05464`, which is also the merge base. `main` has not moved since P5's
+    merge.
+  - The head's tree is `96eb2150e504df3ba9303a1a1c1f3cf54302aae1`.
+- **Commit order:**
+  - `2aeb21f`: authorization.
+  - `9b07181`: reconciliation of the second transcription.
+  - `461d2ea`: the design freeze, which also seeds the holdout.
+  - `cd467e0`: the module, tests and validator, committed before the holdout was drawn.
+  - `10f0e40`: the certifier and mutation audit.
+  - `de1c0cb`: Linux evidence.
+  - `99114dc`: the s10 record.
+  - `1dda308` and `845dbe2`: P6-B1.
+  - `126069c` and `c8730b9`: the residual.
+- **Each file is touched on the branch only by its own commits:**
+  - `reports/saham_v1/freeze.json` and `derive_freeze.py`: `461d2ea` only.
+  - `engine/varshaphal/saham.py`, `engine/tests/test_saham.py` and `validate_saham_holdout.py`: `cd467e0` only.
+  - `reports/saham_v1/mutations.py`: `10f0e40` only.
+  - `scripts/certify_saham.py` and `reports/saham_v1/mutations.json`: `10f0e40`, `1dda308` and `126069c`.
+- **Mutation-source hashes.** The record's `module_sha256` `564e5e47...ce4a6`, `runner_sha256` `3881eb4b...d056f3` and
+  `certifier_sha256` `5fa1a298...286e5f6f` equal the SHA-256 of `saham.py`, `mutations.py` and `certify_saham.py` at `c8730b9`.
+  This is the builder's own check, separate from the CEO's.
+- **No pre-existing engine source changed.**
+  - The engine-tree changes are the new `saham.py` and `test_saham.py`, plus four existing registration and gate test files.
+  - The 31 pre-existing certification JSON files differ from `main` only in volatile run metadata (`date`, and the current engine
+    run's `executed_utc` and `source_revision`) and in the anti-fitting scan's count, which goes from 262 to 265 (s10).
+- **CI:**
+  - `49603351150` at `c8730b9`: 4 of 4 (both no-oracle gates, the oracle gate and the governance gate).
+  - The run for this records commit is read live and named in the closure checkpoint.
+
+#### 13.4 Effect
+
+- **`SAHAM_V1` is ratified.** Its technical lineage is closed at `c8730b9`. The ratification covers the following, each with its
+  certification and stated confidence:
+  - the 45 sahams of D11 (25, 26, 27, 34 and 50 are refused, never approximated);
+  - D10 = H1;
+  - R-a: saham 44 as W1 reads it;
+  - R-b: endpoint treatment with `ENDPOINT` and `DEGENERATE_ARC`, ACE-defined where unwitnessed;
+  - the `STABLE` / `BRANCHED` / `UNKNOWN` uncertainty convention under s9.4's construction.
+  - It is certified support, not a production analytical input. It interprets nothing and predicts nothing.
+- **When it takes effect.**
+  - It comes into force on `main` with the normal merge of PR #87.
+  - That merge happens after this records commit's exact-head CI passes.
+  - The merge SHA, the merged-tree check and post-merge CI go in the closure checkpoint now, and into the repository at the next
+    authorized update.
+- **This closure commit is records only:**
+  - this section;
+  - `docs/ENGINE_STATUS.md` 3.11.1, with no list or count change;
+  - the state, 8.42.0;
+  - the handoff, 10.42.0, with schedule row S17.
+  - No engine, validator, certifier, mutation, test or certification-artifact bytes change.
+- **What is preserved:**
+  - all certified lineage, P1 to P5 and earlier;
+  - the variants, scope limitations and uncertainty conventions recorded in s9 to s12;
+  - `DP-045` stays PROPOSED except D10 and D11 (s1, s2) and D12 to D15 (`ADR-0158`); R-a and R-b are ratified (s8).
+- **Varshaphal:** 6 of 6 packages are ratified. The integrated Varshaphal exit is not authorized.
+- **Not authorized:** the integrated Varshaphal exit, a Muhurta phase entry, backend, real data, prediction and deployment. The
+  Muhurta readiness proposal stays private.
+
 ---
 
 ## ADR template (copy, do not edit above the line)
