@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | **ACCEPTED (`ADR-0062`) - canonical, machine-checkable current-state record.** Regenerate/refresh on every meaningful implementation task, same discipline as `reports/AI_HANDOFF_CURRENT.md`. |
-| Version | 8.43.0 |
+| Version | 8.44.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-16 (**`ADR-0160`: VARSHAPHAL integrated exit audit authorized; P6 merge reconciled; VX1 to VX8 frozen before code. The exit is not declared.**) |
+| Last updated | 2026-12-16 (**`ADR-0160` s5: VARSHAPHAL integrated exit audit implemented and run; builder's result PASS. The exit is not declared.**) |
 | Review cadence | Refresh at the start of a session if stale; not load-bearing if it isn't. |
 
 # ACE execution state
@@ -43,21 +43,21 @@ independently is in these fields plus the pointers they name.
 | Field | Value |
 |---|---|
 | `CURRENT_PHASE` | **VARSHAPHAL entered** (`ADR-0150` s1). CONVERGENCE V1 exited (`ADR-0147`); INTERPRETATION exited (`ADR-0138`). All six packages in force on `main`: P1 `VARSHA_RECORD_V1`, P2 `TAJIKA_DIGNITY_V1`, P3 `TAJIKA_ASPECT_V1`, P4 `VARSHESH_V1`, P5 `MUDDA_DASHA_V1` and P6 `SAHAM_V1` (P6 from `d0ae1f5`). The integrated exit audit is authorized (`ADR-0160`); **the phase exit is not declared**. |
-| `CURRENT_MILESTONE` | VARSHAPHAL integrated exit audit (`ADR-0160`): VX1 to VX8 and NC-1 to NC-19 frozen before code (s4); implementation, run and one consolidated CEO exit checkpoint follow. **Schedule (current forecast, judgment-based, not deadlines):** overall completion 35 to 45 percent (2026-12-12, not effort-weighted; row S11); the integrated exit 1 working day (rows S15 to S18). Backend: 24 to 50 person-weeks (rows S8, S10). Whole-project ETA: TBD. |
+| `CURRENT_MILESTONE` | VARSHAPHAL integrated exit audit (`ADR-0160`): implemented and run (s5); builder's result PASS on Windows and Linux at `17a2694`; CI at the records commit and the CEO exit checkpoint follow. **Schedule (current forecast, judgment-based, not deadlines):** overall completion 35 to 45 percent (2026-12-12, not effort-weighted; row S11); the integrated exit 1 working day (rows S15 to S19). Backend: 24 to 50 person-weeks (rows S8, S10). Whole-project ETA: TBD. |
 | `CURRENT_AUTHORIZED_TASK` | The integrated VARSHAPHAL phase-exit audit under Q8 s9, `ADR-0150` and the P1 to P6 decisions (`ADR-0160` s1): the frozen VX1 to VX8 with their controls, certified lineage preserved, one consolidated CEO exit checkpoint. Not authorized: declaring the exit, any certified-component change, Muhurta implementation, backend, real data, prediction, deployment. |
 | `TASK_OWNER` | CLAUDE (the audit and the checkpoint); then the CEO (exit approval) and the owner (ratification). |
 | `STATUS` | Two certified analytical systems (Parashari; KP, `ADR-0139`). Certified support, not declared: `MUDDA_DASHA_V1` (`ADR-0158` s8; in force on `main` from `ed05464`), `PARASHARI_HOUSE_LORD_V1`, `SAHAM_V1` (`ADR-0159` s13; in force on `main` from `d0ae1f5`), `SOLAR_RETURN_V1`, `SUPPORT_PATHS_V1`, `TAJIKA_ASPECT_V1`, `TAJIKA_DIGNITY_V1`, `VARSHA_RECORD_V1`, `VARSHESH_V1`. Domain calculation certification is not product release or predictive validity. |
-| `LAST_COMPLETED_ACTION` | `ADR-0160` s3 and s4: the P6 merge reconciled (`d0ae1f5`, post-merge CI `49718404947` 4/4); `ENGINE_STATUS` 3.11.2; the exit audit's criteria VX1 to VX8 and controls NC-1 to NC-19 frozen before code; schedule row S18. |
+| `LAST_COMPLETED_ACTION` | `ADR-0160` s5: the exit audit `engine/tests/varshaphal_exit_audit.py` implemented to the frozen VX1 to VX8 and NC-1 to NC-19; PASS on the builder's Windows and Linux runs with a byte-identical report; four implementation findings and F1 (host-dependent identities, pre-existing, reported only) disclosed; schedule row S19. |
 | `LAST_COMMIT` (main) | `d0ae1f51d32483e1ba4ffc52d5ec58944cea8973` (PR #87 merge, `ADR-0159`; parents `ed05464` and `8ba2808`; tree `c2fee04`, equal to the approved head's; post-merge CI `49718404947`, 4/4; closure checkpoint comment `7762263004`; CEO closure PASS accepted by the owner, `ADR-0160` s1). |
 | `LAST_COMMIT` (branches) | `varshaphal-exit` (`ADR-0160`, from `d0ae1f5`): live Git gives its tip. `saham-v1` merged at `8ba2808` and kept. |
 | `LAST_CI_RUN` | On `main`: `49718404947` at `d0ae1f5`, 4/4 (post-merge of PR #87). On `varshaphal-exit`: reported in the exit checkpoint. |
 | `LAST_CEO_DECISION` | The P6 closure PASS at `d0ae1f5`, accepted by the owner (`ADR-0160` s1). |
-| `NEXT_AUTHORIZED_ACTION` | Implement and run the frozen exit audit; return one consolidated CEO exit checkpoint. No exit declaration, merge or other phase. |
-| `WAITING_FOR` | Nothing external; the audit is in progress. |
+| `NEXT_AUTHORIZED_ACTION` | Push `varshaphal-exit`, open a draft PR, obtain CI 4/4, and return one consolidated CEO exit checkpoint. No exit declaration, merge or other phase. |
+| `WAITING_FOR` | CI on `varshaphal-exit`; then the CEO's review of the exit checkpoint. |
 | `BLOCKER` | None. |
-| `CEO_APPROVAL_REQUIRED` | The consolidated VARSHAPHAL exit checkpoint (`ADR-0160`), when it is returned. |
-| `CLAUDE_ACTION_REQUIRED` | The audit (`ADR-0160` s4) and its checkpoint. |
-| `CHATGPT_ACTION_REQUIRED` | None until the exit checkpoint is returned. |
+| `CEO_APPROVAL_REQUIRED` | The consolidated VARSHAPHAL exit checkpoint (`ADR-0160` s5), including the s5.3 findings and F1 (s5.4). |
+| `CLAUDE_ACTION_REQUIRED` | CI and the exit checkpoint. |
+| `CHATGPT_ACTION_REQUIRED` | Review the exit checkpoint when it is returned: PASS, HOLD or FAIL. |
 | `USER_ACTION_REQUIRED` | None. The historical machine-path issue stays a separate owner decision. |
 | `HANDOFF_REQUIRED` | None beyond this file and the latest entry in `reports/AI_HANDOFF_CURRENT.md`. |
 ## How to independently verify every field above
@@ -114,6 +114,7 @@ exactly as `reports/AI_HANDOFF_CURRENT.md` already requires of itself.
 | 8.41.0 | 2026-12-15 | **`ADR-0159` s12: P6-B1 residual (UNKNOWN's justification) disposition.** Current-status fields reconciled. |
 | 8.42.0 | 2026-12-16 | **`ADR-0159` s13: P6 CEO final PASS and owner ratification; lineage verified; `ENGINE_STATUS` 3.11.1; schedule row S17.** Current-status fields reconciled. |
 | 8.43.0 | 2026-12-16 | **`ADR-0160` s1 to s4: the exit audit authorized; P6 merge reconciled; `ENGINE_STATUS` 3.11.2; VX1 to VX8 frozen; schedule row S18.** Current-status fields reconciled. |
+| 8.44.0 | 2026-12-16 | **`ADR-0160` s5: the exit audit implemented and run, PASS on Windows and Linux at `17a2694`; findings s5.3 and F1 disclosed; schedule row S19.** Current-status fields reconciled. |
 | 8.24.0 | 2026-12-11 | **`ADR-0155` s7: the CEO's HOLD disposed (A0(c), B1, E3); evidence regenerated; the delta checkpoint (draft PR #84).** Current-status fields reconciled. |
 | 8.23.0 | 2026-12-10 | **`ADR-0155` s6: P3 implemented, validated, certified by the builder's run and self-audited; the consolidated CEO checkpoint (draft PR #84).** Current-status fields reconciled. |
 | 8.22.0 | 2026-12-10 | **`ADR-0155` s5: P3 design frozen before code.** Current-status fields reconciled. |

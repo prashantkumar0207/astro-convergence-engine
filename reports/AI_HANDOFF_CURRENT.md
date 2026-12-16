@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | INDEX ONLY - navigation aid, not evidence. See "What this file is" below. |
-| Version | 10.43.0 |
+| Version | 10.44.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-16 (`ADR-0160`: VARSHAPHAL integrated exit audit authorized; P6 merge reconciled; VX1 to VX8 frozen before code.) |
+| Last updated | 2026-12-16 (`ADR-0160` s5: VARSHAPHAL integrated exit audit implemented and run; builder's result PASS; the exit is not declared.) |
 | Review cadence | Regenerate at the start of a session if stale; not load-bearing if it isn't. |
 
 # AI handoff: current state index
@@ -94,6 +94,7 @@ times are UTC; Git's author times are +05:30.
 | S16 | 2026-12-14 | 2026-12-14 | P5 actuals completed; P6 `SAHAM_V1` start | P5, evidenced: the merge `ed05464` at 2026-12-14T17:06:32Z, post-merge CI `49343426964` 4/4 ending 17:42:00Z; from the authorization (2026-12-13T15:40:44Z) to the merge about 25.4 calendar hours; working days not evidenced, variance not computed. P6 authorized in the builder's session after 17:42:23Z (`ADR-0159` s1). Estimate in force unchanged: P6 2 to 3 working days (S15), the CEO's second transcription excluded; the integrated exit 1, not authorized. Overall 35 to 45 percent and the whole-project ETA TBD unchanged; no new overall estimate inferred | `ADR-0159` s3, s6; PR #86 comments |
 | S17 | 2026-12-16 | 2026-12-16 | P6 `SAHAM_V1` ratification (completes S16) | Estimate in force: P6 2 to 3 working days (S15, S16), the CEO's second transcription excluded. Actuals, evidenced by timestamps: the authorization after 2026-12-14T17:42:23Z; the first P6 commit `2aeb21f` at 18:01:37Z; the reconciliation `9b07181` at 2026-12-15T05:33:39Z; the freeze `461d2ea` at 07:45:02Z; the module `cd467e0` at 08:04:05Z; the certifier `10f0e40` at 10:26:17Z; the consolidated checkpoint at 12:58:43Z (comment `7735729021`); P6-B1's delta checkpoint at 15:13:13Z (`7739656230`); the final delta checkpoint at 18:44:49Z (`7745948321`); the CEO's final PASS and the owner's ratification on 2026-12-16 (no comment id; `ADR-0159` s13). Elapsed from the authorization to the final delta checkpoint about 25.0 calendar hours, including the CEO's second transcription; working days not evidenced, variance not computed. Two HOLD cycles (P6-B1 and its residual). Merge SHA and post-merge CI in the closure checkpoint. Remaining: the integrated exit 1 working day, not authorized. Overall 35 to 45 percent and the whole-project ETA TBD unchanged; no new overall estimate inferred | `ADR-0159` s10 to s13; PR #87 comments |
 | S18 | 2026-12-16 | 2026-12-16 | P6 actuals completed; VARSHAPHAL exit audit start | P6, evidenced: the merge `d0ae1f5` at 2026-12-16T04:27:39Z, post-merge CI `49718404947` 4/4 ending 05:30:56Z; from the authorization (after 2026-12-14T17:42:23Z) to the merge about 34.8 calendar hours, including the CEO's second transcription and two HOLD cycles; working days not evidenced, variance against 2 to 3 working days not computed. The exit audit authorized in the builder's session after 05:30:56Z (`ADR-0160` s1). Estimate in force unchanged: the integrated exit 1 working day (S15), judgment-based. Overall 35 to 45 percent and the whole-project ETA TBD unchanged; no new overall estimate inferred | `ADR-0160` s3; PR #87 comments |
+| S19 | 2026-12-16 | 2026-12-16 | VARSHAPHAL exit audit implemented and run | Evidenced: s4 frozen at `5bb2fef` (07:29:13Z), the audit at `7749b84` (07:45:17Z), the last audit change `17a2694` (08:01:53Z); the authorization came after 05:30:56Z (S18), its exact time not evidenced. Builder's work to the records commit is within the same calendar day; working days not evidenced. Estimate in force unchanged: the integrated exit 1 working day (S15), judgment-based, now waiting on CI and the CEO's review. Overall 35 to 45 percent and the whole-project ETA TBD unchanged; no new overall estimate inferred | `ADR-0160` s5 |
 
 **P3 closure record (S5).**
 - **Scope:** P3 `TAJIKA_ASPECT_V1` (`ADR-0155`): geometry and freeze, implementation, certification, one HOLD cycle.
@@ -125,6 +126,25 @@ times are UTC; Git's author times are +05:30.
   - unestimated scope: as listed in S4.
 
 ## Task handoff log (Claude -> ChatGPT, most recent first)
+
+### 2026-12-16 - `ADR-0160` s5: VARSHAPHAL integrated exit audit implemented and run; builder's result PASS; the exit is not declared
+
+- **The audit:** `engine/tests/varshaphal_exit_audit.py`, implemented to the frozen s4 (VX1 to VX8, NC-1 to NC-19). It is
+  verification only, and its report is `reports/varshaphal_exit/`. CI runs it in the no-oracle job, then checks
+  `git diff --exit-code` on the report.
+- **The builder's runs at `17a2694`:** PASS on Windows (Python 3.12.10) and on Linux (Python 3.11.17), with a byte-identical
+  report.
+  - VX1: 7 certificates; 16 blobs at their ratified heads.
+  - VX2: one base and five components; NC-3 to NC-8 refused.
+  - VX3: a 53-module closure at the frozen hash; D17 holds (1 item, 1 rule).
+  - VX4: 3368 containment comparisons; NC-13 and NC-14 caught for every component.
+  - VX5: X1 I 1 at 7 units; X2 I 2; X4 I 2; all 10 figures as frozen.
+- **Found in implementation** (s5.3): the CRLF blob rule; the move into the verification surface (C4); the no-claim rule, which
+  covers saham 36 at `hour` only; `<identity>` in refusal texts.
+- **F1** (s5.4, pre-existing in `SOLAR_RETURN_V1`, reported only): record identities are host-dependent. Pluto's snapshot floats
+  differ by a few ULP between hosts, and the parent identity hashes the whole snapshot.
+- **Not done:** the exit declaration, any merge, Muhurta, backend, real data, prediction and deployment. The exit needs CI 4/4,
+  the CEO's approval and the owner's ratification.
 
 ### 2026-12-16 - `ADR-0160`: VARSHAPHAL integrated exit audit authorized; P6 merge reconciled; VX1 to VX8 frozen before code
 
