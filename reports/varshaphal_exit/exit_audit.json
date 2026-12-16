@@ -1,0 +1,477 @@
+{
+  "VX1": {
+    "capabilities": {
+      "MUDDA_DASHA_V1": {
+        "adr": "ADR-0158",
+        "gates": [
+          "M1",
+          "M2",
+          "M3",
+          "M4",
+          "M5",
+          "M6",
+          "M7",
+          "M8",
+          "M9",
+          "M10",
+          "M11"
+        ],
+        "ratified_head": "4e09188c0ab4e2eaf4ec201b367fa49add4085c4"
+      },
+      "SAHAM_V1": {
+        "adr": "ADR-0159",
+        "gates": [
+          "S1",
+          "S2",
+          "S3",
+          "S4",
+          "S5",
+          "S6",
+          "S7",
+          "S8",
+          "S9",
+          "S10"
+        ],
+        "ratified_head": "c8730b92839f4286033f495d49365fa989cc8623"
+      },
+      "SOLAR_RETURN_V1": {
+        "adr": "ADR-0148",
+        "gates": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E",
+          "F",
+          "G",
+          "H",
+          "I",
+          "J"
+        ],
+        "ratified_head": "fd0c03b3c71eabc70909da247fb19daec6d87fd7"
+      },
+      "TAJIKA_ASPECT_V1": {
+        "adr": "ADR-0155",
+        "gates": [
+          "A0",
+          "A1",
+          "A2",
+          "A3",
+          "A4",
+          "A5",
+          "A6",
+          "A7",
+          "A8"
+        ],
+        "ratified_head": "32a1b997239b7180674b5823bcab73a0d03ae49d"
+      },
+      "TAJIKA_DIGNITY_V1": {
+        "adr": "ADR-0151",
+        "gates": [
+          "G1",
+          "G2",
+          "G3",
+          "G4",
+          "G5",
+          "G6",
+          "G7"
+        ],
+        "ratified_head": "979f93ca90bf4734b673b7e913408d40a43faeb6"
+      },
+      "VARSHA_RECORD_V1": {
+        "adr": "ADR-0150",
+        "gates": [
+          "R1",
+          "R2",
+          "R3",
+          "R4",
+          "R5",
+          "R6",
+          "R7",
+          "R8"
+        ],
+        "ratified_head": "e9b7b17570f5c2b49584c3af0fb0b22b061f1853"
+      },
+      "VARSHESH_V1": {
+        "adr": "ADR-0156",
+        "gates": [
+          "V1",
+          "V2",
+          "V3",
+          "V4",
+          "V5",
+          "V6",
+          "V7",
+          "V8"
+        ],
+        "ratified_head": "46190e8ab20aeab87052cb1292ca7d104182d20f"
+      }
+    },
+    "controls": {
+      "NC-1": [
+        "engine/varshaphal/saham.py differs from its ratified blob"
+      ],
+      "NC-2": [
+        "SAHAM_V1: result 'FAIL'",
+        "SAHAM_V1: gates missing ['S6']"
+      ]
+    },
+    "crossing_kernel": {
+      "blob": "96435aeacf3b475dc2732d64042662d46748aa9b",
+      "lineage": "changed after fd0c03b only under ADR-0152 and ADR-0153; P1's re-pin"
+    },
+    "p1_frozen_blobs_equal": 57,
+    "ratified_blobs_equal": 16
+  },
+  "VX2": {
+    "cases": [
+      "hour",
+      "second"
+    ],
+    "components_per_base": 5,
+    "controls": {
+      "NC-3": {
+        "MUDDA_DASHA_V1": "the base record is superseded; a component is issued only on a current base",
+        "SAHAM_V1": "the base record is superseded; a component is issued only on a current base",
+        "TAJIKA_ASPECT_V1": "the base record is superseded; a component is issued only on a current base",
+        "TAJIKA_DIGNITY_V1": "the base record is superseded; a component is issued only on a current base",
+        "VARSHESH_V1": "the base record is superseded; a component is issued only on a current base"
+      },
+      "NC-4": {
+        "MUDDA_DASHA_V1": "the base record does not verify: no such binding: 859eaf130a98104acee90822efb4d9a47564cca7def17dc79f0e220c098c54f7",
+        "SAHAM_V1": "the base record does not verify: no such binding: 859eaf130a98104acee90822efb4d9a47564cca7def17dc79f0e220c098c54f7",
+        "TAJIKA_ASPECT_V1": "the base record does not verify: no such binding: 859eaf130a98104acee90822efb4d9a47564cca7def17dc79f0e220c098c54f7",
+        "TAJIKA_DIGNITY_V1": "the base record does not verify: no such binding: 859eaf130a98104acee90822efb4d9a47564cca7def17dc79f0e220c098c54f7",
+        "VARSHESH_V1": "the base record does not verify: no such binding: 859eaf130a98104acee90822efb4d9a47564cca7def17dc79f0e220c098c54f7"
+      },
+      "NC-5": {
+        "engine": {
+          "MUDDA_DASHA_V1": "issued (the store is the authority; ADR-0150 s2)",
+          "SAHAM_V1": "issued (the store is the authority; ADR-0150 s2)",
+          "TAJIKA_ASPECT_V1": "issued (the store is the authority; ADR-0150 s2)",
+          "TAJIKA_DIGNITY_V1": "issued (the store is the authority; ADR-0150 s2)",
+          "VARSHESH_V1": "issued (the store is the authority; ADR-0150 s2)"
+        },
+        "resolver": {
+          "MUDDA_DASHA_V1": "its base does not recompute from its H0 binding",
+          "SAHAM_V1": "its base does not recompute from its H0 binding",
+          "TAJIKA_ASPECT_V1": "its base does not recompute from its H0 binding",
+          "TAJIKA_DIGNITY_V1": "its base does not recompute from its H0 binding",
+          "VARSHESH_V1": "its base does not recompute from its H0 binding"
+        }
+      },
+      "NC-6": {
+        "MUDDA_DASHA_V1": "reissuing on its named base does not reproduce it",
+        "SAHAM_V1": "reissuing on its named base does not reproduce it",
+        "TAJIKA_ASPECT_V1": "reissuing on its named base does not reproduce it",
+        "TAJIKA_DIGNITY_V1": "reissuing on its named base does not reproduce it",
+        "VARSHESH_V1": "reissuing on its named base does not reproduce it"
+      },
+      "NC-7": {
+        "MUDDA_DASHA_V1": "reissuing on its named base does not reproduce it",
+        "SAHAM_V1": "reissuing on its named base does not reproduce it",
+        "TAJIKA_ASPECT_V1": "reissuing on its named base does not reproduce it",
+        "TAJIKA_DIGNITY_V1": "reissuing on its named base does not reproduce it",
+        "VARSHESH_V1": "reissuing on its named base does not reproduce it"
+      },
+      "NC-8": "reissuing on its named base does not reproduce it"
+    },
+    "edge_chain": "component -> base -> binding -> H0 entity revision 1, chart natal; 11 output keys"
+  },
+  "VX3": {
+    "certificate_isolation_gates": [
+      "TAJIKA_DIGNITY_V1 G2",
+      "TAJIKA_ASPECT_V1 A5",
+      "VARSHESH_V1 V5",
+      "MUDDA_DASHA_V1 M8",
+      "SAHAM_V1 S8"
+    ],
+    "closure_modules": 53,
+    "closure_sha256": "03d59b625d55e8afc3a389d95c7e346abf1d030439f072d1dd576fd730ab7f85",
+    "controls": {
+      "NC-10": [
+        "the closure is 54 modules, hash 721d341397320618, not the frozen set",
+        "the closure reaches engine.kp"
+      ],
+      "NC-11": [
+        "saham reaches engine.dasha"
+      ],
+      "NC-12": [
+        "engine/astronomy/planted_reach.py imports engine.varshaphal"
+      ],
+      "NC-9": [
+        "the closure is 72 modules, hash ce8ac81afad5cef4, not the frozen set",
+        "the closure reaches engine.astrology",
+        "the closure reaches engine.astrology.longitude_utils",
+        "the closure reaches engine.astrology.sign",
+        "the closure reaches engine.astrology.sign_names",
+        "the closure reaches engine.astrology.signs",
+        "the closure reaches engine.astrology.varga_d12",
+        "the closure reaches engine.astrology.varga_d2",
+        "the closure reaches engine.astrology.varga_d20",
+        "the closure reaches engine.astrology.varga_d24",
+        "the closure reaches engine.astrology.varga_d3",
+        "the closure reaches engine.astrology.varga_d30",
+        "the closure reaches engine.astrology.varga_d40",
+        "the closure reaches engine.astrology.varga_d45",
+        "the closure reaches engine.astrology.varga_d7",
+        "the closure reaches engine.astrology.varga_registry",
+        "the closure reaches engine.astrology.varga_rules",
+        "the closure reaches engine.models.drishti",
+        "the closure reaches engine.parashari",
+        "the closure reaches engine.parashari.drishti"
+      ]
+    },
+    "engine_dasha_only_in": "engine.varshaphal.mudda_dasha",
+    "forbidden_modules": [
+      "engine.models.drishti",
+      "engine.evidence.evidence",
+      "engine.evidence.evidence_store"
+    ],
+    "forbidden_prefixes": [
+      "engine.parashari",
+      "engine.kp",
+      "engine.kp_interpretation",
+      "engine.interpretation",
+      "engine.projection",
+      "engine.convergence",
+      "engine.astrology",
+      "engine.knowledge",
+      "engine.api"
+    ],
+    "producing_system": [
+      "bnn",
+      "kp",
+      "nakshatra_nadi",
+      "parashari",
+      "pythagorean_numerology"
+    ],
+    "reverse_isolation": "no engine module outside VARSHAPHAL reaches it"
+  },
+  "VX4": {
+    "controls": {
+      "NC-13": {
+        "MUDDA_DASHA_V1": 552,
+        "SAHAM_V1": 270,
+        "TAJIKA_ASPECT_V1": 249,
+        "TAJIKA_DIGNITY_V1": 56,
+        "VARSHA_RECORD_V1": 8,
+        "VARSHESH_V1": 12
+      },
+      "NC-14": {
+        "MUDDA_DASHA_V1": 552,
+        "SAHAM_V1": 270,
+        "TAJIKA_ASPECT_V1": 249,
+        "TAJIKA_DIGNITY_V1": 56,
+        "VARSHESH_V1": 12
+      }
+    },
+    "no_claim_rule": "an UNKNOWN with a failure reason and no possible set, or no enclosure, makes no claim; it is counted, not tested",
+    "summary": {
+      "comparisons": {
+        "aspect_value": 294,
+        "categorical": 1940,
+        "mudda_boundary": 637,
+        "mudda_fraction": 7,
+        "no_claim": 9,
+        "saham": 441,
+        "strength": 49
+      },
+      "hour_mudda_fraction": [
+        "1181129047743375479411/4842916403376354754560 to 314933807129501865449/968583280675270950912"
+      ],
+      "precisions": {
+        "hour": {
+          "non_stable": {
+            "MUDDA_DASHA_V1": 0,
+            "TAJIKA_ASPECT_V1": 37,
+            "TAJIKA_DIGNITY_V1": 5,
+            "VARSHA_RECORD_V1": 3,
+            "VARSHESH_V1": 5
+          },
+          "saham_non_stable": 31,
+          "unstable_base_outputs": [
+            "muntha",
+            "sign.Moon",
+            "varsha_lagna"
+          ]
+        },
+        "minute": {
+          "non_stable": {
+            "MUDDA_DASHA_V1": 0,
+            "TAJIKA_ASPECT_V1": 5,
+            "TAJIKA_DIGNITY_V1": 0,
+            "VARSHA_RECORD_V1": 0,
+            "VARSHESH_V1": 0
+          },
+          "saham_non_stable": 0,
+          "unstable_base_outputs": []
+        },
+        "second": {
+          "non_stable": {
+            "MUDDA_DASHA_V1": 0,
+            "TAJIKA_ASPECT_V1": 5,
+            "TAJIKA_DIGNITY_V1": 0,
+            "VARSHA_RECORD_V1": 0,
+            "VARSHESH_V1": 0
+          },
+          "saham_non_stable": 0,
+          "unstable_base_outputs": []
+        }
+      },
+      "samples": [
+        -3599,
+        -2400,
+        -1200,
+        0,
+        1200,
+        2400,
+        3599
+      ],
+      "unstable_base_at_hour": [
+        "muntha",
+        "sign.Moon",
+        "varsha_lagna"
+      ]
+    }
+  },
+  "VX5": {
+    "controls": {
+      "chart": {
+        "NC-15": "the unit differs from the resolver's output for its component",
+        "NC-15_counterfactual_independence": 1,
+        "NC-16": "the unit differs from the resolver's output for its component",
+        "NC-17": "the component is not admitted: its base does not issue: the base record does not verify: no such base record: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "NC-18": "the component is not admitted: reissuing on its named base does not reproduce it",
+        "NC-18_altered_base": "the component is not admitted: its base does not recompute from its H0 binding"
+      },
+      "factor": {
+        "NC-15": "the unit differs from the resolver's output for its component",
+        "NC-15_counterfactual_independence": 2,
+        "NC-16": "the unit differs from the resolver's output for its component",
+        "NC-17": "the component is not admitted: its base does not issue: the base record does not verify: no such base record: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "NC-18": "the component is not admitted: reissuing on its named base does not reproduce it",
+        "NC-18_altered_base": "the component is not admitted: its base does not recompute from its H0 binding"
+      }
+    },
+    "evidence_store": {
+      "items": 1,
+      "registered_rules": 1
+    },
+    "expected_equal": true,
+    "figures": {
+      "NC-19_chart": {
+        "independence": 1,
+        "pair_classes": {
+          "unknown": 1
+        },
+        "separation": 1,
+        "unavailable": 1
+      },
+      "NC-19_factor": {
+        "independence": 1,
+        "pair_classes": {
+          "unknown": 1
+        },
+        "separation": 1,
+        "unavailable": 1
+      },
+      "X1_chart": {
+        "independence": 1,
+        "pair_classes": {
+          "shared": 21
+        },
+        "separation": 1,
+        "unavailable": 0
+      },
+      "X1_factor": {
+        "independence": 1,
+        "pair_classes": {
+          "shared": 15,
+          "unknown": 6
+        },
+        "separation": 2,
+        "unavailable": 0
+      },
+      "X2_chart": {
+        "independence": 2,
+        "pair_classes": {
+          "independent": 6,
+          "shared": 15
+        },
+        "separation": 2,
+        "unavailable": 0
+      },
+      "X2_factor": {
+        "independence": 2,
+        "pair_classes": {
+          "independent": 6,
+          "shared": 15
+        },
+        "separation": 2,
+        "unavailable": 0
+      },
+      "X3_chart": {
+        "independence": 1,
+        "pair_classes": {
+          "shared": 1
+        },
+        "separation": 1,
+        "unavailable": 0
+      },
+      "X3_factor": {
+        "independence": 1,
+        "pair_classes": {
+          "unknown": 1
+        },
+        "separation": 2,
+        "unavailable": 0
+      },
+      "X4_chart": {
+        "independence": 2,
+        "pair_classes": {
+          "independent": 6,
+          "shared": 36,
+          "unknown": 36
+        },
+        "separation": 2,
+        "unavailable": 0
+      },
+      "X4_factor": {
+        "independence": 2,
+        "pair_classes": {
+          "independent": 6,
+          "shared": 30,
+          "unknown": 42
+        },
+        "separation": 3,
+        "unavailable": 0
+      }
+    },
+    "resolver": "verification-only, in this audit; nothing it makes is persisted"
+  },
+  "VX6": {
+    "derived_relationship_edges_to_the_parent_natal_chart": "VX2(c); VARSHA_RECORD_V1 R1 and R7 (VX1)",
+    "exit_path_count": "VX5 X1 to X4 with NC-15 to NC-19; VARSHA_RECORD_V1 R7 (VX1)",
+    "mudda_dasha_full_dasha_requirements": "MUDDA_DASHA_V1 M1 to M11 (VX1)",
+    "solar_return_external_reference": "SOLAR_RETURN_V1 gates C (IAE 2027) and D (Meeus VSOP87): PASS (VX1)",
+    "tajika_aspects_never_through_parashari_drishti": "TAJIKA_ASPECT_V1 A5 (VX1) and VX3"
+  },
+  "VX7": {
+    "branch_diff": "the audit script, its report, one CI step and the records (ADR-0160 s5)",
+    "holdouts": "none drawn or read",
+    "not_verified_here": [
+      "each certifier's regeneration (CI's same run and its drift gate)",
+      "predictive validity, any interpretation or prediction",
+      "statistical dependence of annual and natal evidence (a structural count only)",
+      "issuer authentication of a coherent forgery (ADR-0150 s2)",
+      "the classical sources beyond each package's own witnesses"
+    ]
+  },
+  "VX8": "no volatile field; CI reproduces this report byte for byte under Python 3.11 and 3.12",
+  "adr": "ADR-0160",
+  "frozen_in": "ADR-0160 s4",
+  "phase_exit_declared": false,
+  "result": "PASS",
+  "schema": "ace-varshaphal-exit-audit-v1"
+}
