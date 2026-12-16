@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | INDEX ONLY - navigation aid, not evidence. See "What this file is" below. |
-| Version | 10.42.0 |
+| Version | 10.43.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-16 (`ADR-0159` s13: P6 `SAHAM_V1` CEO final PASS and owner-ratified at `c8730b9`; records closure; merge of PR #87.) |
+| Last updated | 2026-12-16 (`ADR-0160`: VARSHAPHAL integrated exit audit authorized; P6 merge reconciled; VX1 to VX8 frozen before code.) |
 | Review cadence | Regenerate at the start of a session if stale; not load-bearing if it isn't. |
 
 # AI handoff: current state index
@@ -93,6 +93,7 @@ times are UTC; Git's author times are +05:30.
 | S15 | 2026-12-14 | 2026-12-14 | P5 `MUDDA_DASHA_V1` ratification (completes S14); remaining Varshaphal | P5 actuals, evidenced: the consolidated checkpoint at 2026-12-14T12:26:00Z (comment `7698821960`, CI `49274576708` 4/4 at `4e09188`); the CEO's PASS at 12:35:17Z (comment `7699067087`); the owner's ratification in the builder's session after it (no comment id; `ADR-0158` s8.3). Elapsed from the authorization (2026-12-13T15:40:44Z) to the CEO's PASS about 20.9 calendar hours; working days not evidenced, variance against 2 to 3 working days not computed. Merge SHA and post-merge CI at the next authorized update. Remaining Varshaphal, as the CEO restates it: P6 2 to 3 working days plus the integrated exit 1, 3 to 4 in all, judgment-based, not authorized. Overall 35 to 45 percent and the whole-project ETA TBD unchanged; no new overall estimate inferred | PR #86 comments; `ADR-0158` s8 |
 | S16 | 2026-12-14 | 2026-12-14 | P5 actuals completed; P6 `SAHAM_V1` start | P5, evidenced: the merge `ed05464` at 2026-12-14T17:06:32Z, post-merge CI `49343426964` 4/4 ending 17:42:00Z; from the authorization (2026-12-13T15:40:44Z) to the merge about 25.4 calendar hours; working days not evidenced, variance not computed. P6 authorized in the builder's session after 17:42:23Z (`ADR-0159` s1). Estimate in force unchanged: P6 2 to 3 working days (S15), the CEO's second transcription excluded; the integrated exit 1, not authorized. Overall 35 to 45 percent and the whole-project ETA TBD unchanged; no new overall estimate inferred | `ADR-0159` s3, s6; PR #86 comments |
 | S17 | 2026-12-16 | 2026-12-16 | P6 `SAHAM_V1` ratification (completes S16) | Estimate in force: P6 2 to 3 working days (S15, S16), the CEO's second transcription excluded. Actuals, evidenced by timestamps: the authorization after 2026-12-14T17:42:23Z; the first P6 commit `2aeb21f` at 18:01:37Z; the reconciliation `9b07181` at 2026-12-15T05:33:39Z; the freeze `461d2ea` at 07:45:02Z; the module `cd467e0` at 08:04:05Z; the certifier `10f0e40` at 10:26:17Z; the consolidated checkpoint at 12:58:43Z (comment `7735729021`); P6-B1's delta checkpoint at 15:13:13Z (`7739656230`); the final delta checkpoint at 18:44:49Z (`7745948321`); the CEO's final PASS and the owner's ratification on 2026-12-16 (no comment id; `ADR-0159` s13). Elapsed from the authorization to the final delta checkpoint about 25.0 calendar hours, including the CEO's second transcription; working days not evidenced, variance not computed. Two HOLD cycles (P6-B1 and its residual). Merge SHA and post-merge CI in the closure checkpoint. Remaining: the integrated exit 1 working day, not authorized. Overall 35 to 45 percent and the whole-project ETA TBD unchanged; no new overall estimate inferred | `ADR-0159` s10 to s13; PR #87 comments |
+| S18 | 2026-12-16 | 2026-12-16 | P6 actuals completed; VARSHAPHAL exit audit start | P6, evidenced: the merge `d0ae1f5` at 2026-12-16T04:27:39Z, post-merge CI `49718404947` 4/4 ending 05:30:56Z; from the authorization (after 2026-12-14T17:42:23Z) to the merge about 34.8 calendar hours, including the CEO's second transcription and two HOLD cycles; working days not evidenced, variance against 2 to 3 working days not computed. The exit audit authorized in the builder's session after 05:30:56Z (`ADR-0160` s1). Estimate in force unchanged: the integrated exit 1 working day (S15), judgment-based. Overall 35 to 45 percent and the whole-project ETA TBD unchanged; no new overall estimate inferred | `ADR-0160` s3; PR #87 comments |
 
 **P3 closure record (S5).**
 - **Scope:** P3 `TAJIKA_ASPECT_V1` (`ADR-0155`): geometry and freeze, implementation, certification, one HOLD cycle.
@@ -124,6 +125,29 @@ times are UTC; Git's author times are +05:30.
   - unestimated scope: as listed in S4.
 
 ## Task handoff log (Claude -> ChatGPT, most recent first)
+
+### 2026-12-16 - `ADR-0160`: VARSHAPHAL integrated exit audit authorized; P6 merge reconciled; VX1 to VX8 frozen before code
+
+- **Owner instruction** (s1): the CEO's P6 closure PASS at `d0ae1f5` accepted. The integrated phase-exit audit is authorized
+  under Q8 s9, `ADR-0150` and the P1 to P6 decisions; one consolidated CEO exit checkpoint follows. The exit is not declared
+  before the CEO's approval and the owner's ratification.
+- **P6 merge reconciled** (s3): `d0ae1f5`, with parents `ed05464` and `8ba2808`. Its tree `c2fee04` equals the head's.
+  Post-merge CI `49718404947` 4/4; closure checkpoint `7762263004`. `SAHAM_V1` is in force on `main`; 6 of 6 packages are in
+  force. `ENGINE_STATUS` 3.11.2.
+- **The exit audit design, frozen before code** (s4): `scripts/audit_varshaphal_exit.py`, verification only, with a
+  deterministic report checked by CI. It covers:
+  - VX1, per-component certification at the ratified bytes;
+  - VX2, shared annual-base lineage;
+  - VX3, school isolation (a 53-module closure pinned by hash; D17);
+  - VX4, uncertainty propagation (nesting, seven samples, the state contract, non-vacuity);
+  - VX5, the derived-path count (X1 to X4 with figures derived beforehand);
+  - VX6, Q8 s9's gates mapped;
+  - VX7, lineage;
+  - VX8, determinism.
+
+  Negative controls NC-1 to NC-19.
+- **Not authorized:** the exit declaration, any certified-component change, Muhurta, backend, real data, prediction and
+  deployment.
 
 ### 2026-12-16 - `ADR-0159` s13: P6 `SAHAM_V1` CEO final PASS and owner-ratified at `c8730b9`; records closure; merge of PR #87
 
