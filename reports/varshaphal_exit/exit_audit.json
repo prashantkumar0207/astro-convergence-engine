@@ -138,11 +138,11 @@
         "VARSHESH_V1": "the base record is superseded; a component is issued only on a current base"
       },
       "NC-4": {
-        "MUDDA_DASHA_V1": "the base record does not verify: no such binding: 859eaf130a98104acee90822efb4d9a47564cca7def17dc79f0e220c098c54f7",
-        "SAHAM_V1": "the base record does not verify: no such binding: 859eaf130a98104acee90822efb4d9a47564cca7def17dc79f0e220c098c54f7",
-        "TAJIKA_ASPECT_V1": "the base record does not verify: no such binding: 859eaf130a98104acee90822efb4d9a47564cca7def17dc79f0e220c098c54f7",
-        "TAJIKA_DIGNITY_V1": "the base record does not verify: no such binding: 859eaf130a98104acee90822efb4d9a47564cca7def17dc79f0e220c098c54f7",
-        "VARSHESH_V1": "the base record does not verify: no such binding: 859eaf130a98104acee90822efb4d9a47564cca7def17dc79f0e220c098c54f7"
+        "MUDDA_DASHA_V1": "the base record does not verify: no such binding: <identity>",
+        "SAHAM_V1": "the base record does not verify: no such binding: <identity>",
+        "TAJIKA_ASPECT_V1": "the base record does not verify: no such binding: <identity>",
+        "TAJIKA_DIGNITY_V1": "the base record does not verify: no such binding: <identity>",
+        "VARSHESH_V1": "the base record does not verify: no such binding: <identity>"
       },
       "NC-5": {
         "engine": {
@@ -341,7 +341,7 @@
         "NC-15": "the unit differs from the resolver's output for its component",
         "NC-15_counterfactual_independence": 1,
         "NC-16": "the unit differs from the resolver's output for its component",
-        "NC-17": "the component is not admitted: its base does not issue: the base record does not verify: no such base record: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "NC-17": "the component is not admitted: its base does not issue: the base record does not verify: no such base record: <identity>",
         "NC-18": "the component is not admitted: reissuing on its named base does not reproduce it",
         "NC-18_altered_base": "the component is not admitted: its base does not recompute from its H0 binding"
       },
@@ -349,7 +349,7 @@
         "NC-15": "the unit differs from the resolver's output for its component",
         "NC-15_counterfactual_independence": 2,
         "NC-16": "the unit differs from the resolver's output for its component",
-        "NC-17": "the component is not admitted: its base does not issue: the base record does not verify: no such base record: bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "NC-17": "the component is not admitted: its base does not issue: the base record does not verify: no such base record: <identity>",
         "NC-18": "the component is not admitted: reissuing on its named base does not reproduce it",
         "NC-18_altered_base": "the component is not admitted: its base does not recompute from its H0 binding"
       }
@@ -468,7 +468,7 @@
       "the classical sources beyond each package's own witnesses"
     ]
   },
-  "VX8": "no volatile field; CI reproduces this report byte for byte under Python 3.11 and 3.12",
+  "VX8": "no volatile field; CI reproduces this report byte for byte under Python 3.11 and 3.12. Record identities are host-dependent (ADR-0160 s5, F1: the natal parent's identity hashes the whole snapshot, whose Pluto differs by a few ULPs between hosts); refusal texts show them as <identity>",
   "adr": "ADR-0160",
   "frozen_in": "ADR-0160 s4",
   "phase_exit_declared": false,

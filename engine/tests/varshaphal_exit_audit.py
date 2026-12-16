@@ -12,6 +12,7 @@ import ast
 import dataclasses
 import hashlib
 import json
+import re
 import sqlite3
 import sys
 import tempfile
@@ -100,6 +101,16 @@ COMPONENTS = (("TAJIKA_DIGNITY_V1", tajika_dignity), ("TAJIKA_ASPECT_V1", tajika
               ("MUDDA_DASHA_V1", mudda_dasha), ("SAHAM_V1", saham))
 ERRORS = (VarshaRecordError, tajika_dignity.TajikaDignityError, tajika_aspect.TajikaAspectError, varshesh.VarsheshError,
           mudda_dasha.MuddaDashaError, saham.SahamError)
+
+
+#: Record identities hash the natal parent's whole snapshot, whose Pluto differs by a few ULPs between hosts (ADR-0160
+#: s5, F1). The report shows every refusal's text with each 64-hex identity written <identity>; every verdict, count and
+#: figure is unchanged and compared.
+IDENTITY = re.compile(r"\b[0-9a-f]{64}\b")
+
+
+def shown(text):
+    return None if text is None else IDENTITY.sub("<identity>", str(text))
 
 
 class AuditFailure(Exception):
@@ -254,7 +265,7 @@ def refusal(call):
     try:
         call()
     except ERRORS as error:
-        return str(error)
+        return shown(error)
     return None
 
 
@@ -376,7 +387,7 @@ def gate_vx2(folder: Path, w: dict) -> dict:
                 engine_outcome[capability] = "issued (the store is the authority; ADR-0150 s2)"
                 resolver[capability] = resolve_component(forged, capability, made, folder)
             except ERRORS as error:
-                engine_outcome[capability] = f"refused: {error}"
+                engine_outcome[capability] = shown(f"refused: {error}")
                 resolver[capability] = "not reached: the engine refused"
         controls["NC-5"] = {"engine": engine_outcome, "resolver": resolver}
     finally:
@@ -878,7 +889,7 @@ def gate_vx5(folder: Path) -> dict:
                     admit_component(unit, owner, capability, stores, cut, natal_system, path)
                     outcome[name] = None
                 except VarshaRecordError as error:
-                    outcome[name] = str(error)
+                    outcome[name] = shown(error)
             outcome["NC-15_counterfactual_independence"] = figure([natal_unit, relabelled], cut)["independence"]
             absent = recomputed(capability, component, base="b" * 64)
             try:
@@ -886,21 +897,21 @@ def gate_vx5(folder: Path) -> dict:
                                 stores, cut, natal_system, path)
                 outcome["NC-17"] = None
             except VarshaRecordError as error:
-                outcome["NC-17"] = str(error)
+                outcome["NC-17"] = shown(error)
             moved = recomputed(capability, component, base=bases["B"].identity)
             try:
                 admit_component(component_unit(found["A"], moved, capability, cut, polarity), moved, capability, stores,
                                 cut, natal_system, path)
                 outcome["NC-18"] = None
             except VarshaRecordError as error:
-                outcome["NC-18"] = str(error)
+                outcome["NC-18"] = shown(error)
             try:
                 made = saham.issue_component(forged.store, forged.entities, altered_base)
                 admit_component(component_unit(lineage(forged.store, entities, altered_base), made, capability, cut,
                                                polarity), made, capability, forged, cut, natal_system, path)
                 outcome["NC-18_altered_base"] = None
             except (VarshaRecordError, saham.SahamError) as error:
-                outcome["NC-18_altered_base"] = str(error)
+                outcome["NC-18_altered_base"] = shown(error)
             withheld = dataclasses.replace(honest, dependencies=None)
             admit_component(withheld, component, capability, stores, cut, natal_system, path)
             figures[f"NC-19_{cut.value}"] = figure([natal_unit, withheld], cut)
@@ -976,7 +987,9 @@ def main():
                                            "statistical dependence of annual and natal evidence (a structural count only)",
                                            "issuer authentication of a coherent forgery (ADR-0150 s2)",
                                            "the classical sources beyond each package's own witnesses"]}
-    report["VX8"] = "no volatile field; CI reproduces this report byte for byte under Python 3.11 and 3.12"
+    report["VX8"] = ("no volatile field; CI reproduces this report byte for byte under Python 3.11 and 3.12. Record "
+                     "identities are host-dependent (ADR-0160 s5, F1: the natal parent's identity hashes the whole snapshot, "
+                     "whose Pluto differs by a few ULPs between hosts); refusal texts show them as <identity>")
     report["result"] = "PASS"
     OUT.mkdir(parents=True, exist_ok=True)
     text = json.dumps(report, indent=2, sort_keys=True, default=str) + "\n"
