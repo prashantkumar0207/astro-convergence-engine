@@ -1,6 +1,6 @@
-#!/usr/bin/env python3
 """The VARSHAPHAL integrated phase-exit audit (ADR-0160 s4). Verification only: it certifies no capability, changes no
-engine byte and writes only reports/varshaphal_exit/. Every criterion and control is ADR-0160 s4.3's, frozen before this
+engine byte and writes only reports/varshaphal_exit/. Run as `python -m engine.tests.varshaphal_exit_audit`; it lives in
+ADR-0099 s3's verification surface (engine/tests/), not collected by pytest (python_files = test_*.py). Every criterion and control is ADR-0160 s4.3's, frozen before this
 file existed. Any failure exits 3.
 
 It does not declare the phase exit: that is the CEO's approval and the owner's ratification (ADR-0160 s1).
@@ -18,7 +18,7 @@ import tempfile
 from fractions import Fraction
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "scripts"))
 
