@@ -22565,6 +22565,142 @@ None of these changes a frozen criterion, figure or control outcome. Each is dis
   - the CEO's approval of the consolidated exit checkpoint;
   - the owner's ratification.
 
+
+### 6. Ratification: the VARSHAPHAL phase exit (owner decision)
+
+- **Date:** 2026-12-16.
+- **Status of this section:** **ACCEPTED** (owner decision).
+  - s1 to s5 above are not edited. Where they say the exit is not declared, they record the state before this section.
+
+#### 6.1 Owner instruction
+
+Given in the builder's session on 2026-12-16, after the exit checkpoint (PR #88 comment `7764970096`). No PR comment carries
+it, and this section is its first record. ASCII transcription; "ss" is the section sign:
+
+> I accept the CEO's integrated Varshaphal exit PASS at `fadf9d4247b341339529829a3ab133e9f9ee04fc`.
+>
+> Ratify the VARSHAPHAL phase exit under ADR-0160 and Q8 ss9, including R7/VX5 structural sufficiency within D17/D18. Record
+> the independent 16/16 historical blob verification, seven certificate checks, 10/10 recomputed path-count figures and CI 4/4.
+>
+> Accept all five disclosed findings. Record F1 separately as a mandatory cross-host persistence/portability remediation before
+> relevant backend or deployment use. No identity or kernel changes authorized.
+>
+> Authorize normal merge of PR #88 following records-only closure, verified lineage and green exact-head CI. Update canonical
+> state, handoff and roadmap status; verify merged tree and post-merge CI. Return one concise closure checkpoint.
+>
+> Preserve existing Muhurta M0 authorization. No Muhurta phase entry, Foundation implementation, backend, real data,
+> prediction or deployment authorized.
+
+#### 6.2 What is ratified
+
+- **The CEO's integrated exit PASS** at `fadf9d4247b341339529829a3ab133e9f9ee04fc` is accepted by the owner.
+- **The VARSHAPHAL phase is exited** under this entry and `docs/Q8_CLOSURE_MATRIX.md` s9. Both exit conditions are met:
+  - each component is individually certified (VX1);
+  - derived relationships reduce the independent path count, demonstrated by test (VX5).
+- **Within D17 and D18,** R7 and VX5 are ratified as structurally sufficient for Q8 s9's exit wording. This answers the question
+  DP-045 s11.4 left to the CEO and the owner.
+  - The count is structural only; s4.4 and s5.5 still apply.
+  - D17 stays in force: Tajika is not a `ProducingSystem` member, and no annual evidence is admitted.
+- **The five findings of s5.3 to s5.6 are accepted:**
+  - the CRLF blob rule;
+  - the audit's location, which amends s4.1's path;
+  - the no-claim rule;
+  - F1;
+  - NC-5, P1's boundary.
+- **F1 is recorded separately in `ADR-0161`,** as a mandatory remediation before relevant backend or deployment use.
+
+#### 6.3 The CEO's independent checks, as relayed
+
+The owner relays four checks by the CEO. No PR comment by the CEO carries them, and their method is as relayed:
+- an independent historical blob verification, 16 of 16;
+- seven certificate checks;
+- the path-count figures recomputed, 10 of 10;
+- CI 4 of 4.
+
+They agree with the builder's own results:
+- 16 of 16 ratified blobs and 7 certificates (s5.2, VX1);
+- 10 of 10 VX5 figures (s5.2);
+- exact-head CI `49751854730` at `fadf9d4`, 4 of 4 (08:18:05Z to 09:03:32Z), in which both no-oracle jobs ran the audit and its
+  report diff.
+
+The builder did not reproduce the CEO's work.
+
+#### 6.4 Authorized, and not authorized
+
+- **Authorized:**
+  - records-only closure on `varshaphal-exit`;
+  - the normal merge of PR #88 after the lineage is verified and exact-head CI is green;
+  - verification of the merged tree and of post-merge CI;
+  - one closure checkpoint.
+- **Not authorized:**
+  - any identity or kernel change (`ADR-0161`);
+  - a Muhurta phase entry;
+  - FOUNDATION implementation;
+  - backend, real data, prediction and deployment.
+- **Muhurta M0.** The owner instructs that the existing Muhurta M0 authorization be preserved.
+  - The builder finds no record of a Muhurta M0 authorization in the repository or in the builder's session. "M0" appears only as
+    a step in the builder's private Muhurta readiness proposal, which says that M0 needs separate authorization.
+  - This entry neither creates nor widens any Muhurta authorization. Whatever authorization the owner has given stands unchanged.
+  - Any recording of M0's scope is for the owner.
+
+#### 6.5 Effect
+
+- **Phase:** VARSHAPHAL is exited. No next phase is entered.
+- **Certified support, not declared:** the six packages and `SOLAR_RETURN_V1` keep that status.
+  - No capability is declared a production analytical input.
+  - `ENGINE_STATUS` lists and counts are unchanged.
+- **Records:**
+  - the state and the handoff, with schedule row S20;
+  - `docs/PROJECT_ROADMAP.md` 0.8.0: the section 5 phase status and the section 8 risk row R-004 for F1.
+
+
+## ADR-0161 - F1: cross-host persistence and portability of record identities, a mandatory remediation before relevant backend or deployment use (owner decision)
+
+- **Date:** 2026-12-16
+- **Status:** **ACCEPTED** (owner decision) for the requirement in s2.
+  - No remediation design and no identity or kernel change is authorized.
+  - s1 and s3 are Claude's record of the finding.
+
+### 1. The finding (`ADR-0160` s5.4)
+
+- **Observed:** on case W, at `second` precision, the natal-parent astronomy snapshot was computed on Windows (Python 3.12.10)
+  and on Linux (Python 3.11.17). 7 of its Pluto floats differ by 1 to 4 ULP between them:
+  - tropical longitude, latitude, distance, latitude speed and longitude speed;
+  - sidereal distance speed and latitude speed.
+
+  Every other field is bit-identical.
+- **Consequence:**
+  - `SOLAR_RETURN_V1`'s parent identity hashes the whole snapshot, so it differs between the hosts (`e6cda800...` against
+    `75444f4c...`).
+  - So do the VARSHAPHAL binding identity (`859eaf13...` against `216c03f4...`) and every identity derived from it: bases and the
+    five components.
+- **Effect:**
+  - a record store written on one host fails re-derivation on the other;
+  - on one host, CI included, identities are reproducible;
+  - no state, value or figure differs, and VARSHAPHAL reads no Pluto value.
+- **Not measured:**
+  - whether the cause is the floating-point library or the interpreter version (the two runs differ in both);
+  - which other bodies, charts or capabilities show such differences;
+  - whether other snapshot-hashing identities in the engine are affected.
+- **Pre-existing:** the identity definition is certified behaviour (`ADR-0148`, `ADR-0150`). The exit audit only stops printing
+  identities (`ADR-0160` s5.3(d)).
+
+### 2. The requirement (owner decision)
+
+- **Before any relevant backend or deployment use,** F1's cross-host persistence and portability must be remediated. Relevant
+  use is any use that persists, exchanges or re-derives these record identities across hosts or interpreter versions.
+- **The remediation needs its own authorization, design, certification and owner ratification.** It must:
+  - keep the certified identities' existing guarantees (Q8 s14: no certified behaviour changed without its own ADR; no gate
+    weakened);
+  - settle the measurements s1 leaves open.
+- **Now:** no identity, kernel or certified-component change is authorized.
+
+### 3. Where it is tracked
+
+- `docs/PROJECT_ROADMAP.md` section 8, row R-004.
+- `docs/ACE_EXECUTION_STATE.md`, current state.
+- The handoff.
+
 ---
 
 ## ADR template (copy, do not edit above the line)
