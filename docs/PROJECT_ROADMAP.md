@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | ACTIVE. **Section 3's dependency ordering is OWNER-RATIFIED (2026-08-13, ADR-0033 D3), Tier-0 is FORMALLY LOCKED (2026-08-13, ADR-0034), and Q8 is CLOSED (2026-08-17, ADR-0048: `docs/Q8_CLOSURE_MATRIX.md` ratified as written); every other section remains unratified.** This document distinguishes completed historical work, currently authorised work, future work and prerequisites, per ADR-0026 D5. It does NOT authorise implementation. Q8's ratification is of the governance framework only - no phase entry is authorised by it, and `ADR-0048` records that Phase G's own exit criteria are not independently confirmed met. |
-| Version | 0.7.0 |
+| Version | 0.8.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-08-17 |
+| Last updated | 2026-12-16 (`ADR-0160` s6: VARSHAPHAL exited; `ADR-0161`: F1) |
 | Review cadence | TBD |
 
 # Project Roadmap
@@ -95,6 +95,8 @@ KP significators, four-step, ruling planets and horary (ADR-0027 D2); panchanga 
 (`docs/EVIDENCE_INDEPENDENCE_DESIGN.md` prohibits implementation on its strength); BTR; and any
 Muhurta, Varshaphal, Prashna or Mundane capability.
 
+**Stale since 0.7.0 (noted 2026-12-16, 0.8.0).** Section 2 has not tracked later authorizations. The current authorized task is `CURRENT_AUTHORIZED_TASK` in `docs/ACE_EXECUTION_STATE.md`, and each authorization is its decision-log entry. Section 5 records the phase status.
+
 ## 3. Future work, in the OWNER-RATIFIED dependency order
 
 **RATIFIED BY THE OWNER, Prashant Kumar, 2026-08-13 (ADR-0033 D3).** This is the first
@@ -157,13 +159,24 @@ and neither authorises implementation.
 
 ## 5. Horizon overview
 
-The table below is a *structural template*, not a committed plan. Phase names and sequence await Q8.
+**Phase status (0.8.0, 2026-12-16).** Each row is taken from its decision-log entry, and that entry governs. The former structural
+template, "awaiting Q8", is retired: Q8 is closed (`ADR-0048`). Phase 0, repository foundation, was DONE on 2026-07-11.
 
-| Phase | Name | Entry criteria | Exit criteria (evidence) | Status |
-|---|---|---|---|---|
-| 0 | Repository foundation | - | Structure + governing skeletons merged | DONE 2026-07-11 |
-| 1 | TBD (see section 3, dependency order) | TBD, awaiting Q8 | TBD, awaiting Q8 | NOT STARTED |
-| 2 | TBD | TBD | TBD | NOT STARTED |
+| Phase (`docs/Q8_CLOSURE_MATRIX.md`) | Status | Record |
+|---|---|---|
+| FOUNDATION (s4) | EXITED 2026-08-22 | `ADR-0068` |
+| JATAKA (s5) | Entered 2026-08-24; EXITED 2026-11-06 | `ADR-0074`; `ADR-0110` |
+| EVIDENCE (s6) | Entered 2026-11-07; EXITED 2026-11-19 | `ADR-0114`; `ADR-0129` |
+| INTERPRETATION (s7) | Entered 2026-11-26; EXITED 2026-11-30 | `ADR-0133`; `ADR-0138` |
+| CONVERGENCE V1 (s8) | Entered with WP-C1, authorized 2026-12-01; EXITED 2026-12-03 | `ADR-0142`; `ADR-0147` |
+| VARSHAPHAL (s9) | Entered 2026-12-04; EXITED 2026-12-16 | `ADR-0150`; `ADR-0160` s6 |
+| MUHURTA (s10) | NOT ENTERED. Entry is not authorized | `ADR-0160` s6.4 |
+| PRASHNA (s11) | NOT ENTERED | - |
+| MUNDANE (s12) | NOT ENTERED | - |
+| BTR (s13, orthogonal) | NOT AUTHORIZED | - |
+
+An exited phase is not a production release. Its capabilities keep the status `docs/ENGINE_STATUS.md` gives them; for example,
+the VARSHAPHAL packages are certified support, not declared. Backend, real data, prediction and deployment are not authorized.
 
 ## 6. Milestone register
 | ID | Milestone | Target | Depends on | Evidence link |
@@ -184,6 +197,7 @@ validation.
 | R-001 | Foundational ambiguities resolved by assumption instead of decision | Architecture drift | OPEN_QUESTIONS.md discipline; PR checklist | TBD |
 | R-002 | Certification badges read as product readiness | Premature confidence; unsupported external claims | Section 0 of this document; ADR-0026 D2 | TBD |
 | R-003 | Q1 unresolved indefinitely, so the ADR register accumulates PROPOSED entries that are followed in practice as if ratified | Governance becomes decorative | Status vocabulary in OPEN_QUESTIONS.md; this row | TBD |
+| R-004 | F1: record identities differ across hosts (`ADR-0160` s5.4), so a store written on one host fails re-derivation on another | Backend persistence and deployment break or diverge across hosts | `ADR-0161`: a mandatory, separately authorized and certified remediation before relevant backend or deployment use; no identity or kernel change authorized now | Owner |
 
 ## 9. Change history
 | Version | Date | Change |
@@ -195,3 +209,4 @@ validation.
 | 0.5.0 | 2026-08-13 | ADR-0035: varga rows annotated as owner-ratified. Recorded that they are CERTIFIED, not Locked, and that ADR-0012, which defines their sign convention, remains PROPOSED. No numerical value changed. |
 | 0.6.0 | 2026-08-13 | ADR-0036: ADR-0012 ratified, closing the sign-convention asymmetry. Drishti row annotated; recorded that the conventions are locked in behaviour but not an s12 Locked artifact. No numerical value changed. |
 | 0.7.0 | 2026-08-17 | ADR-0048: `docs/Q8_CLOSURE_MATRIX.md` ratified as written. Q8 CLOSED. Status header, section 3's two Q8 status paragraphs, and section 4's Q8 gate row updated to reflect closure; the ratified ordering itself (unchanged since 0.3.0) is not altered. No phase declared entered; Phase G's own exit criteria separately noted as not independently confirmed met. No numerical value changed. |
+| 0.8.0 | 2026-12-16 | `ADR-0160` s6 and `ADR-0161`. Section 5: the structural template is replaced by the phase status (FOUNDATION to VARSHAPHAL exited; MUHURTA, PRASHNA and MUNDANE not entered), each row from its decision-log entry. Section 2 is marked stale since 0.7.0, with a pointer to the current authorization. Section 8 gains R-004 (F1). Section 3's ratified ordering is not altered. No numerical value changed. |

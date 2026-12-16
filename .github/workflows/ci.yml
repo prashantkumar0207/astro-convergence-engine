@@ -146,6 +146,10 @@ jobs:
           python scripts/certify_mudda_dasha.py
           # ADR-0159 s9: the committed freeze and the independent validator only; no swetest, no PyJHora, no network.
           python scripts/certify_saham.py
+          # ADR-0160 s4 and s5: the VARSHAPHAL integrated exit audit, in the verification surface. Not a certifier; no
+          # swetest, no PyJHora, no network. Its report has no volatile field, so the committed one must reproduce byte for byte.
+          python -m engine.tests.varshaphal_exit_audit
+          git diff --exit-code reports/varshaphal_exit/
 
       - name: Re-run a representative subset under the in-process network guard
         run: |

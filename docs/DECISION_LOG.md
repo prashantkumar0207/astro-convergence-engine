@@ -22075,6 +22075,632 @@ No PR comment carries it; the closure checkpoint on PR #87 quotes it.
 - **Not authorized:** the integrated Varshaphal exit, a Muhurta phase entry, backend, real data, prediction and deployment. The
   Muhurta readiness proposal stays private.
 
+## ADR-0160 - VARSHAPHAL integrated phase-exit audit authorized (Q8 s9); the P6 merge reconciled; exit criteria VX1 to VX8 frozen before the audit code (owner decision)
+
+- **Date:** 2026-12-16
+- **Status:** **ACCEPTED** (owner decision) for s1 only.
+  - s2 to s4 are Claude's record and design under that authority. They are frozen in this commit, before any audit code
+    exists.
+  - **The VARSHAPHAL phase exit is not declared.** It needs the CEO's approval and the owner's ratification of the audit's
+    result (Q8 s9: "CEO approval: entry, per component, exit").
+
+### 1. Owner instruction
+
+Given in the builder's session on 2026-12-16, after the P6 closure checkpoint (PR #87 comment `7762263004`). No PR comment
+carries it; this entry is its first record. ASCII transcription; "ss" is the section sign and "-" the dash:
+
+> Accept the CEO's P6 closure PASS at main `d0ae1f51d32483e1ba4ffc52d5ec58944cea8973`.
+>
+> Authorize the integrated Varshaphal phase-exit audit under Q8 ss9, ADR-0150 and applicable P1-P6 decisions. Reconcile PR #87
+> merge and post-merge CI into the canonical records.
+>
+> Verify all six certified components, shared annual-base lineage, school isolation, uncertainty propagation, and
+> derived-relationship/path-count requirements. Execute integrated positive and negative controls, preserve certified lineage,
+> and return one consolidated CEO exit checkpoint.
+>
+> Do not declare phase exit before CEO approval and owner ratification. No Muhurta implementation, backend, real data,
+> prediction or deployment.
+
+- **Authorized:** the integrated exit audit; the records reconciliation of PR #87's merge; one consolidated CEO exit checkpoint.
+- **Not authorized:**
+  - declaring the phase exit;
+  - any change to a certified component, certifier, validator, freeze, holdout or certification artifact;
+  - Muhurta implementation;
+  - backend, real data, prediction and deployment.
+
+### 2. What governs the exit
+
+- **`docs/Q8_CLOSURE_MATRIX.md` s9:**
+  - **Exit criteria:** "Each component individually certified. Derived relationships correctly reduce the independent path
+    count, demonstrated by test."
+  - **Certification gates:**
+    - solar return against an external reference;
+    - Tajika aspects certified independently of Parashari drishti and never routed through it;
+    - Mudda dasha against the full dasha requirements;
+    - derived-relationship edges to the parent natal chart present in the provenance graph.
+  - **CEO approval:** entry, per component, exit.
+- **`DP-045` s12.5:** "Exit: every component certified, and R7's path-reduction test passing with its negative control." Its
+  s11.4 adds: "Whether R7 meets Q8 s9's exit wording is the CEO's and the owner's call at exit."
+- **Q8 s14, the cross-phase invariants:**
+  - no gate weakened;
+  - no certified behaviour changed without its own ADR;
+  - no second convention;
+  - protected holdouts never reused;
+  - the completion report states what it could not verify.
+- **The decisions in force:**
+  - `ADR-0150`: D1 to D6 and D16 to D18;
+  - `ADR-0151`: D9 F4 and D19 T1;
+  - `ADR-0155`: D7 N3 and D8 orbs O1 with O2;
+  - `ADR-0156`: the D8 chain, L1;
+  - `ADR-0158`: D12 to D15;
+  - `ADR-0159`: D10 H1, D11 the 45, R-a and R-b;
+  - `ADR-0148`: SOLAR_RETURN_V1, the prerequisite.
+  - D17 (Tajika is not a `ProducingSystem` member; no annual evidence is admitted) and D20 stay deferred.
+- **The six components and the prerequisite, each at its ratified head:**
+
+| Capability | Package | Ratified head | Ratifying entry |
+|---|---|---|---|
+| `SOLAR_RETURN_V1` | prerequisite | `fd0c03b` | `ADR-0148` s13 |
+| `VARSHA_RECORD_V1` | P1 | `e9b7b17` | `ADR-0150` s13 |
+| `TAJIKA_DIGNITY_V1` | P2 | `979f93c` | `ADR-0151` s14 |
+| `TAJIKA_ASPECT_V1` | P3 | `32a1b99` | `ADR-0155` s8 |
+| `VARSHESH_V1` | P4 | `46190e8` | `ADR-0156` s12 |
+| `MUDDA_DASHA_V1` | P5 | `4e09188` | `ADR-0158` s8 |
+| `SAHAM_V1` | P6 | `c8730b9` | `ADR-0159` s13 |
+
+### 3. The P6 merge, reconciled (records only)
+
+- **Merge:** PR #87 merged normally at 2026-12-16T04:27:39Z, pinned to the head `8ba2808`.
+  - The merge commit is `d0ae1f51d32483e1ba4ffc52d5ec58944cea8973`, with parents `ed05464` and `8ba2808`.
+  - Its tree is `c2fee049defe895c2a936c3b117e261f468086ba`, equal to the head's (an empty diff).
+- **CI:**
+  - exact-head CI `49712175033`, 4 of 4;
+  - post-merge CI `49718404947` on `main`, 4 of 4 (04:27:41Z to 05:30:56Z).
+- **Closure:** the checkpoint is PR #87 comment `7762263004`. The owner has accepted the CEO's P6 closure PASS at `d0ae1f5`
+  (s1).
+- **`SAHAM_V1` is in force on `main` from `d0ae1f5`.** All six Varshaphal packages are ratified and in force.
+- **Records:** `ENGINE_STATUS` 3.11.2 (wording only, no list or count change), the state and the handoff, with schedule row
+  S18.
+
+### 4. The exit audit, frozen before code
+
+#### 4.1 Shape
+
+- **The audit script:** `scripts/audit_varshaphal_exit.py`.
+  - It is verification only. It imports `engine` read-only and changes no engine byte.
+  - Any failure exits 3.
+  - It writes `reports/varshaphal_exit/exit_audit.json` and `exit_audit.console.txt`. Neither has a date, time, interpreter
+    version or path, so a rerun on any host must reproduce them byte for byte.
+- **CI:** the audit runs in CI's no-oracle job after the last certifier, followed by `git diff --exit-code
+  reports/varshaphal_exit/`. Both Python 3.11 and 3.12 therefore reproduce the committed report.
+- **It is not a certifier.** It certifies no capability, writes no `certification/` artifact and is not in the anti-fitting
+  scan's declared sources (`certification_support.SCAN_TARGETS`). So no existing certification artifact changes.
+- **Everything else is unchanged:** no certifier, validator, freeze, holdout, mutation record, engine file or certification
+  artifact changes.
+- **Synthetic data only.**
+  - No protected holdout is drawn or read. The audit draws its own fixtures, frozen below.
+  - A feasibility probe of output shapes and run time was made on case W before this freeze. No expected figure, threshold or
+    control outcome below was taken from it.
+
+#### 4.2 Fixtures (frozen)
+
+- **Case W:** a synthetic natal chart at 1990-05-17T09:00:00, zone UTC, latitude 28.6, longitude 77.2. It is reported, with
+  completed years 30.
+  - **Three nested precisions** of the same recorded birth: `second` (+-1 s), `minute` (+-60 s) and `hour` (+-3600 s). Each is
+    its own synthetic entity.
+  - **Seven samples:** `second`-precision births at offsets -3599, -2400, -1200, 0, +1200, +2400 and +3599 s from 09:00:00,
+    each its own entity.
+    - Each sample's +-1 s interval lies inside the `hour` interval.
+    - The offset-0 sample is the `second` case.
+- **Case R:** P1's R7 fixture, unchanged (`ADR-0150` s3.7 and DP-045 s11.4).
+  - ENT-A is at `2021-01-28T05:40:00`, where RUL 1 fires and gives EVD-1; ENT-B is at `2021-01-29T05:40:00`. Both are at
+    13.0827, 80.2707, second precision, with completed years 30.
+  - The audit reuses P1's certifier helpers (`chart`, `person`, the R7 `adapter`, `admit` and `figures`), unchanged.
+
+#### 4.3 Exit criteria and controls (frozen)
+
+Every control must be rejected, or must give its stated figure. A control that does neither is a FAIL, and it is reported, never
+adjusted.
+
+**VX1 - Each component individually certified, at its ratified bytes** (Q8 s9 exit; DP-045 s12.5).
+- (a) Each of the seven capabilities in s2 has a committed `certification/<capability>_certification.json` whose `result` is
+  `PASS` and whose `adr` is its ratifying entry. It carries every gate named for it below:
+
+  | Capability | Gates required |
+  |---|---|
+  | `SOLAR_RETURN_V1` | A to J |
+  | `VARSHA_RECORD_V1` | R1 to R8 |
+  | `TAJIKA_DIGNITY_V1` | G1 to G7 |
+  | `TAJIKA_ASPECT_V1` | A0 to A8 |
+  | `VARSHESH_V1` | V1 to V8 |
+  | `MUDDA_DASHA_V1` | M1 to M11 |
+  | `SAHAM_V1` | S1 to S10 |
+
+- (b) `docs/ENGINE_STATUS.md` s6 lists all seven in `certified_support_not_declared`.
+- (c) Each component's module and independent validator equal, by Git blob, their files at the component's ratified head:
+  - `engine/varshaphal/record.py`, `store.py` and `__init__.py`, and `validate_varsha_record_holdout.py`, at `e9b7b17`;
+  - `tajika_dignity.py` and its validator at `979f93c`;
+  - `tajika_aspect.py` and its validator at `32a1b99`;
+  - `varshesh.py` and its validator at `46190e8`;
+  - `mudda_dasha.py` and its validator at `4e09188`;
+  - `saham.py` and its validator at `c8730b9`;
+  - `engine/transits/solar_return.py` and `validate_solar_return_holdout.py` at `fd0c03b`.
+- (d) **The crossing kernel** `engine/transits/crossing.py` changed after `fd0c03b`, only under the ratified `ADR-0152` and
+  `ADR-0153`. It is checked against P1's certifier pin, its re-pinned blob `96435ae`, and that lineage is reported.
+  - P1's `FROZEN_BLOBS` (H0, `engine/evidence/`, `engine/convergence/`, the Tier-0 files) all hold.
+- **Re-running each certifier** is CI's work, in the same run that executes the audit: every certifier, then the drift gate.
+  The audit does not re-run them.
+- **NC-1:** a planted copy of one component module with one byte changed fails (c).
+- **NC-2:** a planted certification JSON with `result` `FAIL`, or with a required gate missing, fails (a).
+
+**VX2 - Shared annual-base lineage** (Q8 s9's derived-relationship edges; DP-045 s4.2).
+- (a) **One base, five components.** On case W (`hour` and `second`), one binding and one base are issued. TAJIKA_DIGNITY,
+  TAJIKA_ASPECT, VARSHESH, MUDDA_DASHA and SAHAM components are issued on it. Each component's `base` equals the base's
+  identity. VARSHESH's `dignity_component` and `aspect_component` equal the identities of the dignity and aspect components on
+  the same base.
+- (b) **Byte-identical reissue,** in the same stores and in fresh stores rebuilt from the same H0 input. Base and component
+  identities, and whole records, are equal.
+- (c) **The edge chain:** `lineage(base)` resolves component -> base -> binding -> H0 entity, revision 1, chart `natal`. The
+  base's output keys are `varsha:<base>:<output>`, 11 of them.
+- **NC-3:** the H0 entity revised to revision 2. Each of the five components refuses the now-superseded base.
+- **NC-4:** a base record whose binding is absent from the store. Each of the five refuses.
+- **NC-5:** a base whose content is altered (one planet's longitude), resealed and stored in a separate store with a valid
+  binding. Each component's engine refuses or issues on it as it does.
+  - The audit's resolver must refuse it, because reissuing the base from its H0 binding in a fresh store gives a different
+    identity.
+  - P1 records that the store, not the seal, is the authority (`ADR-0150` s2: a coherent forgery is not issuer
+    authentication). What each component does is reported, and the resolver's refusal is the gated outcome.
+- **NC-6:** a component re-pointed at another base (its `base` replaced and its identity recomputed) is refused by the resolver.
+- **NC-7:** a component with one state altered, its identity recomputed, is refused by the resolver.
+- **NC-8:** a VARSHESH component naming the dignity component of another base is refused by the resolver.
+
+**VX3 - School isolation** (Q8 s9: Tajika never routed through Parashari drishti; `ADR-0150` s3.1; D17).
+- (a) **The import closure.** The transitive `engine` import closure of `engine/varshaphal/*.py` (each module and each parent
+  package it reaches) equals a frozen set of 53 modules.
+  - The SHA-256 of their sorted, newline-joined names is
+    `03d59b625d55e8afc3a389d95c7e346abf1d030439f072d1dd576fd730ab7f85`.
+  - No module of the closure is under `engine.parashari`, `engine.kp`, `engine.kp_interpretation`, `engine.interpretation`,
+    `engine.projection`, `engine.convergence`, `engine.astrology`, `engine.knowledge` or `engine.api`. Nor is it
+    `engine.models.drishti`, `engine.evidence.evidence` or `engine.evidence.evidence_store`.
+  - `engine.dasha` is in `mudda_dasha`'s closure only (`ADR-0158` s5.7). It is not in the closure of `record`,
+    `tajika_dignity`, `tajika_aspect`, `varshesh` or `saham`.
+  - `engine.models.aspect` is in the closure only through the `engine.models` package's `__init__`. It is an interpretation-free
+    data class.
+- (b) **Reverse isolation.** No `engine` module outside `engine/varshaphal/` and the tests imports `engine.varshaphal`.
+- (c) **D17.**
+  - `ProducingSystem` has no Tajika or Varshaphal member.
+  - After the whole audit, case R's evidence store holds exactly one item (EVD-1) and one registered rule (RUL 1). No annual
+    evidence is admitted.
+- (d) **The per-component isolation gates** are PASS in their certificates: P2 G2, P3 A5, P4 V5, P5 M8 and P6 S8 (VX1(a)).
+- **NC-9:** a planted tree in which `tajika_aspect.py` imports `engine.parashari.drishti` fails (a).
+- **NC-10:** a planted tree in which an allowed module (`engine/astronomy/profile.py`) imports `engine.kp` fails (a). The
+  closure is transitive.
+- **NC-11:** a planted tree in which `saham.py` imports `engine.dasha.tables` fails (a)'s per-module rule.
+- **NC-12:** a planted tree in which a module outside VARSHAPHAL imports `engine.varshaphal.record` fails (b).
+
+**VX4 - Uncertainty propagation** (DP-045 s4.5; each package's partition, through the chain).
+- **The containment rule.** If a value is proved attained over a narrower birth interval, then a birth in the wider interval
+  attains it. So that value must lie in the wider interval's possible set or enclosure.
+- (a) **Nesting.** For `second`, `minute` and `hour` of case W:
+  - for the base and each of the four components with categorical states (dignity, aspect, varshesh, mudda), every output's
+    attained values (`values`) at a narrower precision are among the wider precision's `possible`;
+  - for saham, the shared recorded value of each saham lies within some branch at each precision, at circular distance up to
+    that branch's radius.
+- (b) **Samples.** For each of the seven samples, against `hour`:
+  - **base and the four components:** the sample's attained values are among `hour`'s `possible`;
+  - **aspect values:** the sample's `at_recorded` lies in `[infimum, supremum]` of `hour`'s value for the same ordered pair,
+    wherever that state is not `UNKNOWN`;
+  - **dignity strengths:** the sample's `at_recorded_longitude` lies in `[infimum, supremum]` of `hour`'s strength for the same
+    planet, wherever known;
+  - **saham:** each value of the sample's recorded `SahamValue` lies within some `hour` branch of the same saham, wherever that
+    state is not `UNKNOWN`;
+  - **mudda:**
+    - the sample's recorded fraction lies in `[fraction_low, fraction_high]` of `hour`'s cell for the same nakshatra;
+    - each of the sample's boundaries with a `nominal` lies in `[low, high]` of the `hour` boundary with the same index, wherever
+      that one is `ENCLOSED`.
+  - Exact rationals are compared exactly, and instants as stored floats, with no tolerance added.
+- (c) **The state contract.** In the base and each component, at every precision:
+  - `STABLE` has one possible value, equal to `values`;
+  - `UNSTABLE` has at least two possible values;
+  - `UNKNOWN` has a reason;
+  - saham's `STABLE` has one branch, `BRANCHED` at least two, and `UNKNOWN` none, with a reason.
+- (d) **Non-vacuity** (else FAIL). At `hour`:
+  - the base has at least one `UNSTABLE` output;
+  - dignity, aspect, varshesh and saham each have at least one output that is not `STABLE`, and the samples realize at least two
+    distinct values of one output of each;
+  - mudda's recorded cell has a positive-width fraction enclosure and at least one `ENCLOSED` boundary with `high > low`, and the
+    samples' fractions are not all equal.
+- **NC-13 (uncertainty dropped at the base).** Case W at `hour` is rebound and reissued in fresh stores, with `hour`'s declared
+  half-width replaced by 1 s for that issuance only. Check (b) must fail for the base and, separately, for each of the five
+  components.
+- **NC-14 (uncertainty dropped in one component).** For each of the five in turn, the component is issued from the true `hour`
+  base, read through a loader that collapses the base to its recorded birth:
+  - every state becomes `STABLE` at its recorded value (a state whose recorded value is `None` is left as it is);
+  - the natal, return and next-return intervals become zero-width at their recorded instants;
+  - the cells collapse to one.
+
+  That component's check (b) must fail. NC-13 and NC-14 are the controls that VX4 can fail.
+
+**VX5 - Derived relationships reduce the independent path count** (Q8 s9 exit; DP-045 s11.4 and s12.5).
+- **Case R.** VAR-A and VAR-B are issued, and the five components are issued on each.
+- **The resolver is verification only.** It lives in the audit, is never in `engine/` and persists nothing.
+  - The base unit is P1's R7 adapter, unchanged: unit `annual:<base>`, origin `entity:<entity>`, dependencies the base's 11
+    output keys, plus `origin:entity:<entity>` at the chart cut.
+  - A component unit is named `annual:<CAPABILITY>:<identity>`. It has the same origin, and its dependencies are the base's
+    output keys plus its own key `component:<CAPABILITY>:<identity>` (VARSHESH also takes its dignity and aspect components'
+    keys), plus `origin:entity:<entity>` at the chart cut.
+  - A component unit is admitted only if:
+    - reissuing the component on its named base reproduces it byte for byte;
+    - reissuing the base from its H0 binding in a fresh store reproduces the base's identity;
+    - its origin and dependencies equal the resolver's;
+    - its system is the fixture label `tajika_fixture`, or the natal system for a C3-style variant.
+- **Figures.** S is separation and I is independence. Each is derived from `engine.convergence.independence`'s definitions, not
+  from a run:
+
+  | Case | Units | Factor cut: S, I, pair classes | Chart cut: S, I, pair classes |
+  |---|---|---|---|
+  | X1 reduction | EVD-1; VAR-A and its 5 components | 2, **1**: 6 unknown, 15 shared | **1**, **1**: 21 shared |
+  | X2 fresh-root positive | EVD-1; VAR-B and its 5 components | 2, 2: 6 independent, 15 shared | 2, 2: 6 independent, 15 shared |
+  | X3 each component alone (five) | EVD-1; one component of VAR-A | 2, 1: 1 unknown | 1, 1: 1 shared |
+  | X4 mixed | EVD-1; VAR-A's 6 units; VAR-B's 6 units | 3, 2: 42 unknown, 30 shared, 6 independent | 2, 2: 36 shared, 6 independent, 36 unknown |
+
+  In X4 the pair classes total 78 at each cut. At the factor cut the 42 unknown are EVD-1 with VAR-A's units (6) and VAR-A's
+  with VAR-B's (36, the same fixture system). The unit and universe bounds are 13 of 16 and at most 40 of 40.
+- **How the figures follow.**
+  - EVD-1 and an annual unit of ENT-A share the origin, so they are never independent. Two annual units of one base share its
+    keys, so they are shared.
+  - Six derived units therefore add no independent path: X1 gives I = 1 where seven units stand.
+  - A fresh root gives I = 2.
+  - In X4, VAR-A's units add nothing beyond VAR-B's one independent path.
+- **NC-15 (L-e for components):** a component unit of VAR-A relabelled `entity:ENT-Z` is refused. The figure it would have given
+  is computed on the unadmitted pair and reported: with EVD-1 it would give I = 2 at the factor cut. That is the reduction the
+  refusal protects.
+- **NC-16:** a component unit carrying only its own key (the base keys withheld while claimed complete) is refused.
+- **NC-17:** a component unit naming a base absent from the store is refused.
+- **NC-18:** NC-5's altered base and NC-6's re-pointed component, as units, are refused.
+- **NC-19 (C4 for a component):** a component unit with its dependencies withheld (`None`) is admitted and counted unavailable.
+  With EVD-1 it gives S 1, I 1, unknown and 1 unavailable at each cut. It is never a reduction.
+- **P1's own R7** (C1 to C4, L-a to L-f) is PASS in its certificate (VX1(a)).
+
+**VX6 - Q8 s9's certification gates, mapped** (reported, each to its evidence):
+- **solar return against an external reference:** `SOLAR_RETURN_V1` gates C (IAE 2027) and D (Meeus VSOP87), PASS (VX1);
+- **Tajika aspects independent of Parashari drishti:** P3 A5 and VX3;
+- **Mudda dasha against the full dasha requirements:** P5 M1 to M11 (VX1);
+- **derived-relationship edges to the parent natal chart:** VX2(c) and P1 R1 and R7.
+
+**VX7 - Lineage preserved and the invariants kept:**
+- The exit branch changes only the audit script, its report, one CI step and the records. This is verified on the branch diff
+  against `main` `d0ae1f5`, and by CI's drift gate.
+- No holdout is drawn or read.
+- The report lists what the audit could not verify.
+
+**VX8 - Determinism:** the report is byte-identical on Windows and on Linux under Python 3.11 and 3.12. CI checks this.
+
+#### 4.4 What the audit does not establish
+
+- predictive validity, a prediction, or any interpretation;
+- that annual and natal evidence are statistically dependent or independent by any measured amount (DP-045 s11.4: a structural
+  count only);
+- issuer authentication of a coherent forgery;
+- the correctness of the classical sources beyond each package's own witnesses.
+
+Muhurta, backend, real data and deployment are untouched.
+
+
+### 5. Implementation and run (Claude's record; the exit is not declared)
+
+This section is Claude's record of the audit frozen in s4. It decides nothing. Whether the result meets Q8 s9's exit wording is
+the CEO's and the owner's call (DP-045 s11.4).
+
+#### 5.1 Commits
+
+- **`5bb2fef`:** s1 to s4, frozen before any audit code.
+- **`7749b84`:** the audit, its report and the CI step, implemented to s4.
+- **`34eb502`:** the audit moved into the verification surface (s5.3(b)).
+- **`17a2694`:** identities in refusal texts shown as `<identity>` (s5.3(d) and s5.4).
+- **This records commit:** s5, the state and the handoff, with schedule row S19.
+- **CI step** (no-oracle job, after `python scripts/certify_saham.py`):
+  - `python -m engine.tests.varshaphal_exit_audit`;
+  - then `git diff --exit-code reports/varshaphal_exit/`.
+
+#### 5.2 Results
+
+**Builder's runs at `17a2694`.** Both report `PASS`, exit 0:
+- Windows, Python 3.12.10;
+- Linux (WSL), Python 3.11.17.
+
+On Linux the regenerated report has no diff against the committed one: Windows and Linux produce the same bytes. CI's Python 3.11
+and 3.12 runs at this records commit are reported in the exit checkpoint, not here.
+
+| Criterion | Result | Evidence (`reports/varshaphal_exit/exit_audit.json`) |
+|---|---|---|
+| VX1 per-component certification | PASS | 7 certificates `PASS` with their ratifying entry and every gate named in s4.3; `ENGINE_STATUS` s6 lists all 7; 16 of 16 ratified blobs equal; `crossing.py` at P1's re-pin `96435ae`; P1's `FROZEN_BLOBS` 57 of 57 equal |
+| VX2 shared base lineage | PASS | `hour` and `second`: 5 components per base; byte-identical reissue in the same and in fresh stores; edge chain component -> base -> binding -> H0 entity revision 1, chart `natal`, 11 output keys |
+| VX3 school isolation | PASS | closure 53 modules at the frozen hash `03d59b62...`; `engine.dasha` only in `mudda_dasha`'s closure; no reverse import; `ProducingSystem` = `bnn`, `kp`, `nakshatra_nadi`, `parashari`, `pythagorean_numerology`; certificate gates G2, A5, V5, M8, S8 `PASS` |
+| VX4 uncertainty propagation | PASS | comparisons: categorical 1940, saham 441, aspect value 294, strength 49, mudda fraction 7, mudda boundary 637; no claim 9 (s5.3(c)); no state-contract violation; non-vacuity met |
+| VX5 derived path count | PASS | all 10 figures equal s4.3's table (below) |
+| VX6 Q8 s9 gates mapped | reported | SOLAR_RETURN_V1 C and D; P3 A5 with VX3; P5 M1 to M11; VX2(c) with P1 R1 and R7 |
+| VX7 lineage and invariants | PASS | s5.5 |
+| VX8 determinism | PASS on the builder's two hosts; CI pending | s5.4 discloses the host-dependent identities |
+
+**VX4 non-vacuity at `hour`:**
+- the base is `UNSTABLE` in `muntha`, `sign.Moon` and `varsha_lagna`;
+- not `STABLE`: aspect 37, dignity 5, varshesh 5 and saham 31;
+- mudda's recorded cell has a positive-width fraction enclosure, from `1181129047743375479411/4842916403376354754560` to
+  `314933807129501865449/968583280675270950912`.
+
+At `second` and at `minute`, the only outputs that are not `STABLE` are 5 aspect outputs at each.
+
+**VX5 figures** (S separation, I independence, pair classes):
+
+| Case | Factor cut | Chart cut |
+|---|---|---|
+| X1 reduction | S 2, I 1: 15 shared, 6 unknown | S 1, I 1: 21 shared |
+| X2 fresh root | S 2, I 2: 6 independent, 15 shared | S 2, I 2: 6 independent, 15 shared |
+| X3 each component alone | S 2, I 1: 1 unknown | S 1, I 1: 1 shared |
+| X4 mixed | S 3, I 2: 42 unknown, 30 shared, 6 independent | S 2, I 2: 36 shared, 6 independent, 36 unknown |
+| NC-19 withheld | S 1, I 1: 1 unknown, 1 unavailable | S 1, I 1: 1 unknown, 1 unavailable |
+
+- X3 is the same for all five components at each cut; the audit requires it.
+- After the whole audit, case R's evidence store holds 1 item and 1 registered rule (D17).
+
+**Negative controls.** All 19 are rejected or give their stated figure:
+
+| Control | Outcome |
+|---|---|
+| NC-1 | rejected: `engine/varshaphal/saham.py differs from its ratified blob` |
+| NC-2 | rejected: `SAHAM_V1: result 'FAIL'`; `SAHAM_V1: gates missing ['S6']` |
+| NC-3 | all five refuse: the base record is superseded |
+| NC-4 | all five refuse: the base record does not verify, no such binding |
+| NC-5 | the engine issued all five; the resolver refused all five, because the base does not recompute from its H0 binding (s5.6) |
+| NC-6, NC-7 | resolver refuses each of the five: reissuing on its named base does not reproduce it |
+| NC-8 | resolver refuses: reissuing on its named base does not reproduce it |
+| NC-9 | rejected: closure 72 modules, reaching `engine.parashari.drishti`, `engine.models.drishti`, and the `engine.astrology` package with 15 of its modules |
+| NC-10 | rejected: closure 54 modules, reaching `engine.kp` (transitively, through `engine/astronomy/profile.py`) |
+| NC-11 | rejected: `saham reaches engine.dasha` |
+| NC-12 | rejected: `engine/astronomy/planted_reach.py imports engine.varshaphal` |
+| NC-13 | check (b) fails for each: base 8, dignity 56, aspect 249, varshesh 12, mudda 552, saham 270 |
+| NC-14 | check (b) fails for each of the five: dignity 56, aspect 249, varshesh 12, mudda 552, saham 270 |
+| NC-15 | refused at both cuts; the counterfactual is I 2 at the factor cut, the reduction the refusal protects (frozen), and I 1 at the chart cut (s5.3(e)) |
+| NC-16 | refused at both cuts: the unit differs from the resolver's output |
+| NC-17 | refused at both cuts: its base does not issue (no such base record) |
+| NC-18 | refused at both cuts: the re-pointed component (reissuing does not reproduce it) and NC-5's altered base (it does not recompute from its H0 binding) |
+| NC-19 | admitted and counted unavailable; never a reduction (figures above) |
+
+NC-14's counts equal NC-13's for the five components. That equality is reported, not interpreted.
+
+#### 5.3 Found in implementation
+
+None of these changes a frozen criterion, figure or control outcome. Each is disclosed for the CEO's review. s4 is not edited.
+
+- **(a) Blob comparison and line endings (VX1(c)).**
+  - `engine/varshaphal/record.py` is committed with CRLF: the index holds its 667 CRLF line ends. Its blob is `5b098d1` at
+    `e9b7b17` and at HEAD.
+  - The first implementation hashed LF-normalized bytes, which gives `e928d24` and failed.
+  - **The rule:** a file passes if its bytes as checked out, or those bytes with CRLF read as LF, give the ratified blob. The
+    second form serves a checkout that adds CRLF to an LF-committed file.
+  - Line endings are the only latitude; NC-1's one-byte change still fails.
+- **(b) The audit's location** (amends s4.1's path).
+  - At `7749b84` the audit was `scripts/audit_varshaphal_exit.py`. The C4 reachability gate (`ADR-0099`) counts any `scripts/`
+    module that is not `certify_*` or `validate_*` as a production entry point.
+  - The audit therefore made VARSHAPHAL functions reachable from production and changed C4's regenerated artifact. That
+    regenerated artifact was not committed.
+  - At `34eb502` the audit moved to `engine/tests/varshaphal_exit_audit.py`, inside `ADR-0099` s3's verification surface. CI runs
+    it with `python -m`.
+  - C4 then exits 0 with its committed artifact unchanged, on Windows and on Linux.
+  - No gate was changed.
+- **(c) The no-claim rule (VX4(a) and (b)).**
+  - A wider-interval output makes no claim, and is counted rather than tested, when it is:
+    - an `UNKNOWN` with a failure reason and no possible set; or
+    - an aspect value or strength with no enclosure; or
+    - a mudda boundary that is not `ENCLOSED`.
+  - All 9 counted cases are saham 36 at `hour`, which is `UNKNOWN` with the reason "an enclosure is not narrower than the circle".
+    They arise in 2 nesting comparisons and the 7 samples.
+  - s4.3(b) already exempts a saham whose state is `UNKNOWN`.
+  - The categorical branch of the rule was never taken. A read-only probe confirmed both points.
+- **(d) Identities in refusal texts.** Each 64-hex identity inside a refusal's text is written as `<identity>` (s5.4). The only
+  64-hex string left in the report is the frozen closure hash.
+- **(e) Reported beyond the freeze.** NC-15's chart-cut counterfactual is I 1, because the relabelled unit still carries
+  `origin:entity:ENT-A` among its chart-cut dependencies. s4.3 froze only the factor-cut figure, I 2, which the audit requires.
+
+#### 5.4 F1: host-dependent record identities (pre-existing, `SOLAR_RETURN_V1`; reported only)
+
+- **Found:** the first Linux run at `34eb502` passed, with every verdict, count and figure equal to Windows. The report differed
+  only in NC-4's refusal text, which quoted a binding identity.
+- **Traced** on case W at `second`, comparing the natal-parent snapshots:
+  - 7 of the snapshot's Pluto floats differ by 1 to 4 ULP between the Windows and the Linux run;
+  - they are the tropical longitude, latitude, distance, latitude speed and longitude speed, and the sidereal distance speed and
+    latitude speed;
+  - every other field is bit-identical.
+- **The consequence:**
+  - the parent identity hashes the whole snapshot, so it differs (`e6cda800...` against `75444f4c...`);
+  - so does the binding identity (`859eaf13...` against `216c03f4...`), and every identity derived from it.
+- **The effect:**
+  - a store written on one host fails re-derivation on the other;
+  - on one host, CI included, every identity is reproducible;
+  - VARSHAPHAL reads no Pluto value, and no state, value or figure differs.
+- **Not separated:** whether the cause is the host's floating-point library or the interpreter version. The two runs differ in
+  both.
+- **Not changed:**
+  - the identity definition is certified behaviour (`ADR-0148`, `ADR-0150`), and changing it needs its own ADR (Q8 s14);
+  - the audit only stops printing identities.
+- **Open for the CEO and the owner:** whether F1 should be raised as its own item.
+
+#### 5.5 VX7: lineage and the invariants
+
+- **The branch diff against `main` `d0ae1f5`** is 8 files:
+  - `.github/workflows/ci.yml` (+4 lines, the one step);
+  - `engine/tests/varshaphal_exit_audit.py`;
+  - `reports/varshaphal_exit/exit_audit.json` and `exit_audit.console.txt`;
+  - the records: `docs/DECISION_LOG.md`, `docs/ENGINE_STATUS.md`, `docs/ACE_EXECUTION_STATE.md` and
+    `reports/AI_HANDOFF_CURRENT.md`.
+  - Under `certification/`, `engine/`, `scripts/`, `tests/` and `data/`, the only changed path is the audit itself.
+- **No certified file changed.** No certifier, validator, freeze, holdout, mutation record, engine production file or
+  certification artifact changed.
+- **No holdout was drawn or read.**
+  - The validators' bytes are hashed for VX1(c) only.
+  - P1's certifier module is imported for its fixtures and harness, unchanged.
+- **Not verified by the audit:**
+  - each certifier's regeneration (CI's same run, then its drift gate);
+  - predictive validity, any interpretation or prediction;
+  - the statistical dependence of annual and natal evidence (a structural count only);
+  - issuer authentication of a coherent forgery;
+  - the classical sources beyond each package's own witnesses.
+
+#### 5.6 NC-5: P1's boundary
+
+- **Outcome:** the engine issued all five components on a coherently forged base held in a separate store.
+- **Why that is not a defect:** under `ADR-0150` s2 the store is the authority, and a coherent forgery is not issuer
+  authentication (s4.4).
+- **What the exit's count relies on:** the audit's resolver, which refused all five. VX5 admits a component only through that
+  resolver, and NC-18 shows the same base refused there.
+- **No component is changed.**
+
+#### 5.7 Not done, by instruction
+
+- The phase exit is not declared, and nothing is merged.
+- No Muhurta implementation, backend, real data, prediction or deployment.
+- The exit needs:
+  - CI 4 of 4 at this records commit;
+  - the CEO's approval of the consolidated exit checkpoint;
+  - the owner's ratification.
+
+
+### 6. Ratification: the VARSHAPHAL phase exit (owner decision)
+
+- **Date:** 2026-12-16.
+- **Status of this section:** **ACCEPTED** (owner decision).
+  - s1 to s5 above are not edited. Where they say the exit is not declared, they record the state before this section.
+
+#### 6.1 Owner instruction
+
+Given in the builder's session on 2026-12-16, after the exit checkpoint (PR #88 comment `7764970096`). No PR comment carries
+it, and this section is its first record. ASCII transcription; "ss" is the section sign:
+
+> I accept the CEO's integrated Varshaphal exit PASS at `fadf9d4247b341339529829a3ab133e9f9ee04fc`.
+>
+> Ratify the VARSHAPHAL phase exit under ADR-0160 and Q8 ss9, including R7/VX5 structural sufficiency within D17/D18. Record
+> the independent 16/16 historical blob verification, seven certificate checks, 10/10 recomputed path-count figures and CI 4/4.
+>
+> Accept all five disclosed findings. Record F1 separately as a mandatory cross-host persistence/portability remediation before
+> relevant backend or deployment use. No identity or kernel changes authorized.
+>
+> Authorize normal merge of PR #88 following records-only closure, verified lineage and green exact-head CI. Update canonical
+> state, handoff and roadmap status; verify merged tree and post-merge CI. Return one concise closure checkpoint.
+>
+> Preserve existing Muhurta M0 authorization. No Muhurta phase entry, Foundation implementation, backend, real data,
+> prediction or deployment authorized.
+
+#### 6.2 What is ratified
+
+- **The CEO's integrated exit PASS** at `fadf9d4247b341339529829a3ab133e9f9ee04fc` is accepted by the owner.
+- **The VARSHAPHAL phase is exited** under this entry and `docs/Q8_CLOSURE_MATRIX.md` s9. Both exit conditions are met:
+  - each component is individually certified (VX1);
+  - derived relationships reduce the independent path count, demonstrated by test (VX5).
+- **Within D17 and D18,** R7 and VX5 are ratified as structurally sufficient for Q8 s9's exit wording. This answers the question
+  DP-045 s11.4 left to the CEO and the owner.
+  - The count is structural only; s4.4 and s5.5 still apply.
+  - D17 stays in force: Tajika is not a `ProducingSystem` member, and no annual evidence is admitted.
+- **The five findings of s5.3 to s5.6 are accepted:**
+  - the CRLF blob rule;
+  - the audit's location, which amends s4.1's path;
+  - the no-claim rule;
+  - F1;
+  - NC-5, P1's boundary.
+- **F1 is recorded separately in `ADR-0161`,** as a mandatory remediation before relevant backend or deployment use.
+
+#### 6.3 The CEO's independent checks, as relayed
+
+The owner relays four checks by the CEO. No PR comment by the CEO carries them, and their method is as relayed:
+- an independent historical blob verification, 16 of 16;
+- seven certificate checks;
+- the path-count figures recomputed, 10 of 10;
+- CI 4 of 4.
+
+They agree with the builder's own results:
+- 16 of 16 ratified blobs and 7 certificates (s5.2, VX1);
+- 10 of 10 VX5 figures (s5.2);
+- exact-head CI `49751854730` at `fadf9d4`, 4 of 4 (08:18:05Z to 09:03:32Z), in which both no-oracle jobs ran the audit and its
+  report diff.
+
+The builder did not reproduce the CEO's work.
+
+#### 6.4 Authorized, and not authorized
+
+- **Authorized:**
+  - records-only closure on `varshaphal-exit`;
+  - the normal merge of PR #88 after the lineage is verified and exact-head CI is green;
+  - verification of the merged tree and of post-merge CI;
+  - one closure checkpoint.
+- **Not authorized:**
+  - any identity or kernel change (`ADR-0161`);
+  - a Muhurta phase entry;
+  - FOUNDATION implementation;
+  - backend, real data, prediction and deployment.
+- **Muhurta M0.** The owner instructs that the existing Muhurta M0 authorization be preserved.
+  - The builder finds no record of a Muhurta M0 authorization in the repository or in the builder's session. "M0" appears only as
+    a step in the builder's private Muhurta readiness proposal, which says that M0 needs separate authorization.
+  - This entry neither creates nor widens any Muhurta authorization. Whatever authorization the owner has given stands unchanged.
+  - Any recording of M0's scope is for the owner.
+
+#### 6.5 Effect
+
+- **Phase:** VARSHAPHAL is exited. No next phase is entered.
+- **Certified support, not declared:** the six packages and `SOLAR_RETURN_V1` keep that status.
+  - No capability is declared a production analytical input.
+  - `ENGINE_STATUS` lists and counts are unchanged.
+- **Records:**
+  - the state and the handoff, with schedule row S20;
+  - `docs/PROJECT_ROADMAP.md` 0.8.0: the section 5 phase status and the section 8 risk row R-004 for F1.
+
+
+## ADR-0161 - F1: cross-host persistence and portability of record identities, a mandatory remediation before relevant backend or deployment use (owner decision)
+
+- **Date:** 2026-12-16
+- **Status:** **ACCEPTED** (owner decision) for the requirement in s2.
+  - No remediation design and no identity or kernel change is authorized.
+  - s1 and s3 are Claude's record of the finding.
+
+### 1. The finding (`ADR-0160` s5.4)
+
+- **Observed:** on case W, at `second` precision, the natal-parent astronomy snapshot was computed on Windows (Python 3.12.10)
+  and on Linux (Python 3.11.17). 7 of its Pluto floats differ by 1 to 4 ULP between them:
+  - tropical longitude, latitude, distance, latitude speed and longitude speed;
+  - sidereal distance speed and latitude speed.
+
+  Every other field is bit-identical.
+- **Consequence:**
+  - `SOLAR_RETURN_V1`'s parent identity hashes the whole snapshot, so it differs between the hosts (`e6cda800...` against
+    `75444f4c...`).
+  - So do the VARSHAPHAL binding identity (`859eaf13...` against `216c03f4...`) and every identity derived from it: bases and the
+    five components.
+- **Effect:**
+  - a record store written on one host fails re-derivation on the other;
+  - on one host, CI included, identities are reproducible;
+  - no state, value or figure differs, and VARSHAPHAL reads no Pluto value.
+- **Not measured:**
+  - whether the cause is the floating-point library or the interpreter version (the two runs differ in both);
+  - which other bodies, charts or capabilities show such differences;
+  - whether other snapshot-hashing identities in the engine are affected.
+- **Pre-existing:** the identity definition is certified behaviour (`ADR-0148`, `ADR-0150`). The exit audit only stops printing
+  identities (`ADR-0160` s5.3(d)).
+
+### 2. The requirement (owner decision)
+
+- **Before any relevant backend or deployment use,** F1's cross-host persistence and portability must be remediated. Relevant
+  use is any use that persists, exchanges or re-derives these record identities across hosts or interpreter versions.
+- **The remediation needs its own authorization, design, certification and owner ratification.** It must:
+  - keep the certified identities' existing guarantees (Q8 s14: no certified behaviour changed without its own ADR; no gate
+    weakened);
+  - settle the measurements s1 leaves open.
+- **Now:** no identity, kernel or certified-component change is authorized.
+
+### 3. Where it is tracked
+
+- `docs/PROJECT_ROADMAP.md` section 8, row R-004.
+- `docs/ACE_EXECUTION_STATE.md`, current state.
+- The handoff.
+
 ---
 
 ## ADR template (copy, do not edit above the line)

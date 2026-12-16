@@ -1,0 +1,7 @@
+VARSHAPHAL integrated exit audit (ADR-0160 s4): PASS
+VX1 7 capabilities certified at their ratified bytes (16 blobs); NC-1, NC-2 rejected
+VX2 shared base lineage: 5 components per base, reissue identical; NC-3 to NC-8 rejected
+VX3 isolation: closure 53 modules 03d59b625d55e8af; NC-9 to NC-12 rejected
+VX4 propagation: {"aspect_value": 294, "categorical": 1940, "mudda_boundary": 637, "mudda_fraction": 7, "no_claim": 9, "saham": 441, "strength": 49}; NC-13 {"MUDDA_DASHA_V1": 552, "SAHAM_V1": 270, "TAJIKA_ASPECT_V1": 249, "TAJIKA_DIGNITY_V1": 56, "VARSHA_RECORD_V1": 8, "VARSHESH_V1": 12}; NC-14 {"MUDDA_DASHA_V1": 552, "SAHAM_V1": 270, "TAJIKA_ASPECT_V1": 249, "TAJIKA_DIGNITY_V1": 56, "VARSHESH_V1": 12}
+VX5 path count: NC-19_chart S1 I1; NC-19_factor S1 I1; X1_chart S1 I1; X1_factor S2 I1; X2_chart S2 I2; X2_factor S2 I2; X3_chart S1 I1; X3_factor S2 I1; X4_chart S2 I2; X4_factor S3 I2
+The phase exit is not declared (ADR-0160 s1).
