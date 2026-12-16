@@ -1,0 +1,451 @@
+{
+ "schema": "saham_v1_certification",
+ "adr": "ADR-0159",
+ "date": "2026-12-15",
+ "scope": "SAHAM_V1 (engine/varshaphal/saham.py; ADR-0159 s9): the 45 sahams of Samjnatantra 3.1 to 3.24 that need no house position (D11), S = A - B + C (mod 360) with the add-one rule D10 = H1 and the owner's R-b (structural identity and numerical endpoints add no sign, ENDPOINT flagged; a degenerate arc keeps both values), saham 44 as R-a; exact rational values at exact positions; an unpersisted component record of a verified VARSHA_RECORD_V1 annual base, with STABLE, BRANCHED or UNKNOWN states and sound enclosures across the birth-time interval.",
+ "holdout_seed": "461d2eaadb743e33b95b5728f851d8c5d57ad609",
+ "gates": {
+  "S1_formulas": {
+   "table": "the module, freeze.json and the validator's transcription (the CEO's), every term of all 50",
+   "charts": 20000,
+   "sahams": 45,
+   "digest": "97ad942439aed1a8d9119b645df099229e5c8e654153252d765e33d3c6d2e3ea",
+   "modes": "by day and night; every Varsha Lagna, Sun and Moon sign; a half-degree grid; the Lagna on a planet",
+   "exercises": [
+    "varshaphal.saham"
+   ]
+  },
+  "S2_known_answers": {
+   "known_answers": [
+    "K1",
+    "K2",
+    "K3",
+    "K4"
+   ],
+   "exercises": [
+    "varshaphal.saham"
+   ]
+  },
+  "S3_add_one_boundary": {
+   "boundary_cases": [
+    "E1",
+    "E2",
+    "E3",
+    "E4",
+    "E5",
+    "E6",
+    "W1",
+    "W2",
+    "W3",
+    "W4",
+    "W5",
+    "W6",
+    "W7",
+    "W8",
+    "W9",
+    "D1",
+    "D2",
+    "D3",
+    "T1",
+    "T2",
+    "T3"
+   ],
+   "through_evaluate": "18, 45 and 31 (Sun in Leo by day, Moon in Capricorn by night) on 200 seeded charts",
+   "exercises": [
+    "varshaphal.saham"
+   ]
+  },
+  "S4_day_night_exchange": {
+   "resolutions": 155520,
+   "routes": [
+    "the module",
+    "freeze.json",
+    "the validator"
+   ],
+   "exercises": [
+    "varshaphal.saham"
+   ]
+  },
+  "S5_scope_rejection": {
+   "d11_refused": [
+    25,
+    26,
+    27,
+    34,
+    50
+   ],
+   "other_refused": [
+    "0",
+    "51",
+    "-1",
+    "True",
+    "8.0",
+    "'8'"
+   ],
+   "in_scope": 45,
+   "exercises": [
+    "varshaphal.saham"
+   ]
+  },
+  "S6_enclosures_and_stability": {
+   "boxes": 2000,
+   "box_samples": 22829,
+   "births": 24,
+   "holdout": "seed 461d2eaadb743e33b95b5728f851d8c5d57ad609, label saham",
+   "scan_samples": 2993,
+   "states": {
+    "STABLE": 840,
+    "BRANCHED": 232,
+    "UNKNOWN": 8
+   },
+   "by_precision": {
+    "second": {
+     "STABLE": 360,
+     "BRANCHED": 0,
+     "UNKNOWN": 0
+    },
+    "minute": {
+     "STABLE": 355,
+     "BRANCHED": 5,
+     "UNKNOWN": 0
+    },
+    "hour": {
+     "STABLE": 125,
+     "BRANCHED": 227,
+     "UNKNOWN": 8
+    }
+   },
+   "clear_births": 24,
+   "recorded_values_compared": 1080,
+   "floor_outputs": 720,
+   "floor_stable": 715,
+   "floor": "3/4",
+   "clear_margin": 0.01,
+   "constructed": [
+    "X1",
+    "X2",
+    "X3"
+   ],
+   "exercises": [
+    "varshaphal.saham"
+   ]
+  },
+  "S7_component_and_lineage": {
+   "components": 27,
+   "refused": [
+    "a hand-built base: an identity with no stored record",
+    "a hand-built AnnualBase object never stored",
+    "a relabelled coherent base",
+    "a tampered stored base",
+    "a superseded base",
+    "a malformed identity",
+    "a wrong store",
+    "an AnnualBase object in place of an identity"
+   ],
+   "exercises": [
+    "varshaphal.saham"
+   ]
+  },
+  "S8_isolation": {
+   "imports": [
+    "engine.varshaphal",
+    "engine.varshaphal.record"
+   ],
+   "public_api": [
+    "Branch",
+    "Evaluation",
+    "SahamComponent",
+    "SahamError",
+    "SahamState",
+    "SahamValue",
+    "component_payload",
+    "enclose",
+    "evaluate",
+    "formula",
+    "issue_component",
+    "saham",
+    "saham_value"
+   ],
+   "no_engine_module_imports_it": true,
+   "lords": "equal to TAJIKA_DIGNITY_V1's DOMICILE",
+   "fixed_points": "Aries 10 and Taurus 3 its EXALTATION; Cancer 15",
+   "exercises": [
+    "varshaphal.saham"
+   ]
+  },
+  "S9_negative_controls": {
+   "controls": 18,
+   "rejected_by": {
+    "NC1 H2 (no add-one) in place of H1": {
+     "S2": "S2 K1: ['314'], not 344",
+     "S1b": "S1(b) charts 0 to 999: the 45 values or flags differ from the validator's"
+    },
+    "NC2 one sign always added": {
+     "S2": "S2 K2: ['40'], not 10"
+    },
+    "NC3 V44-S in place of R-a's 44": {
+     "S1a": "S1(a) saham 44: the module's formula differs from the freeze",
+     "S1b": "S1(b) charts 0 to 999: the 45 values or flags differ from the validator's"
+    },
+    "NC4 saham 50 computed with the eleventh sign house": {
+     "S5": "S5 raised KeyError: 'House11'"
+    },
+    "NC5 the Lagna, not the formula's own addend, in the add-one test": {
+     "S1b": "S1(b) charts 0 to 999: the 45 values or flags differ from the validator's"
+    },
+    "NC6 stability judged at the recorded positions only (radii zero)": {
+     "S6b": "S6(b) birth 0: saham 1 at 2484842.2272819867 (night, Sun|Moon|Lagna, 866158833424021/17592186044416) leaves its STABLE enclosures"
+    },
+    "NC7 a hand-built base accepted": {
+     "S7": "S7 not refused: a hand-built AnnualBase object never stored"
+    },
+    "NC8 an engine module importing saham (planted, three import forms)": {
+     "S8": {
+      "planted_a.py": [
+       "engine/varshaphal/planted_a.py"
+      ],
+      "planted_b.py": [
+       "engine/varshaphal/planted_b.py"
+      ],
+      "planted_c.py": [
+       "engine/varshaphal/planted_c.py"
+      ]
+     }
+    },
+    "NC9 an import of engine.varshaphal.varshesh planted in the module": {
+     "S8": "S8 the module imports engine.varshaphal.varshesh"
+    },
+    "NC10 a sign lord changed in LORDS (Taurus to Mars)": {
+     "S8": "S8 LORDS differ from TAJIKA_DIGNITY_V1's DOMICILE",
+     "S1a": "S1(a) the sign lords differ"
+    },
+    "NC11 the open arc: an addend equal to the minuend adds a sign": {
+     "S3": "S3 E1 (C at A): ['330'] ['ENDPOINT']"
+    },
+    "NC12 the degenerate arc resolved to one value": {
+     "S3": "S3 D1 (A = B, C elsewhere: both values): ['10'] ['DEGENERATE_ARC']"
+    },
+    "NC13 the day formula used by night": {
+     "S4": "S4 saham 1 night signs (0, 0, 0): ('Moon', 'Sun', 'Lagna')",
+     "S2": "S2 K2: ['168'], not 10"
+    },
+    "NC14 saham 24's night form as W1's English (Moon - Mercury)": {
+     "S1a": "S1(a) saham 24: the module's formula differs from the freeze",
+     "S4": "S4 saham 24 night signs (0, 0, 0): ('Moon', 'Mercury', 'Lagna')"
+    },
+    "NC15 saham 49 STABLE with a 180-degree branch radius (contains every sample)": {
+     "S6b": "S6(b) birth 0: saham 49 STABLE branch center 446631300992405/35184372088832, radius 180 outside [0, 360) and [0, 180)"
+    },
+    "NC16 saham 49 UNKNOWN on an unrelated unavailable input (Mars)": {
+     "S6b": {
+      "positive_control_unknown": 10,
+      "rejection": "NC16: saham 49 UNKNOWN although every dependency is bounded and its construction is narrower than the circle"
+     }
+    },
+    "NC17 every state labelled STABLE, however many branches": {
+     "S6b": "S6(b) birth 1: saham 4 STABLE with 2 branch(es), surfaces ['add_one'], reason ''",
+     "S6d": "S6(d) X1: saham 1 STABLE with 4 branch(es), surfaces ['day_night', 'add_one'], reason ''"
+    },
+    "NC18 saham 36 UNKNOWN in the CEO's day case (its branches 170 degrees; an upper bound of 200)": {
+     "S6a": {
+      "positive_control": "sahams 1 and 3 STABLE radius 60; saham 36 BRANCHED, two branches of radius 170",
+      "rejection": "NC18: saham 36 UNKNOWN although every dependency is bounded and its construction is narrower than the circle"
+     }
+    }
+   },
+   "exercises": [],
+   "exercises_note": "runs the other gates' checks against substituted copies of the module and its reach check on planted trees, so no production callable is the thing under test"
+  },
+  "S10_non_invasiveness_and_mutation": {
+   "pinned_files": 136,
+   "pins_commit": "ed05464748a0981b9efcb5f667b56ff00c48e5db",
+   "mutants": 36,
+   "killed": 36,
+   "equivalent": [],
+   "pytest": "56 passed",
+   "regression": "every certifier, validator and pytest: the CI run and the local regression record (ADR-0159)",
+   "exercises": [],
+   "exercises_note": "checks pinned blobs and the committed mutation audit; it calls no production callable"
+  }
+ },
+ "explicit_non_claims": [
+  "certified support pending the CEO's checkpoint and the owner's ratification; no P6 certification PASS is claimed by the builder",
+  "not a reading: sahams are computed points; no signification, prediction, timing or confidence",
+  "only the 45 of Samjnatantra 3.1 to 3.24 with D10 H1, D11 and R-a; 25, 26, 27, 34 and 50 refused; H2, V44-S and TM27 recorded, not computed",
+  "ACE-defined, not witnessed: the ENDPOINT and DEGENERATE_ARC rules (R-b), the union for nested sahams, the [start, end) sign convention and the hull of a nested saham's branches",
+  "the enclosures are sound, not tight; a BRANCHED state claims no branch attained",
+  "source confidence: 44 low to medium (R-a); H1 medium (D10)",
+  "the sign lords and exaltation points are held in the module and gated equal to TAJIKA_DIGNITY_V1's (s9.5's disclosed deviation from s7 N6)",
+  "UNKNOWN is not BRANCHED; the component record is not persisted; synthetic births only; no real record"
+ ],
+ "environment": {
+  "python": "3.11.17"
+ },
+ "preconditions": {
+  "data_assets": {
+   "assets_verified": 3,
+   "sha256": {
+    "seas_18.se1": "a2cd8fc33807c78ca9a700c91c2e042258b12fc4796519e00781440b5ad8b2e2",
+    "semo_18.se1": "1ca07bd67c24374d77226180c20a4f9996cba013697894810518e7eb582ca4f7",
+    "sepl_18.se1": "ca1393ceab3a44fbc895887cf789c68819ae6a1cbc9b22225872dbe4ccd99a66"
+   }
+  },
+  "trust_records": {
+   "reference_binary": "swetest",
+   "reference_binary_sha256_verified": "f53943bb6ede1575974270e0a01aff9affdabe58315c1cf69ed4d4738346dac5",
+   "reference_binary_bytes": 712872,
+   "manifest_sha256_verified": "74de363ec1d335ecce26e891634ca9358a4ac198c56c226f22c3d6b4c3401ad1",
+   "manifest_blob_id_verified": "0885f0446ba4306c7afa78eef06a0be2e7b6c5a7",
+   "manifest_anchor_commit": "a62a2c8f9e021575deeac7dee61f53aaae1bc265",
+   "cross_record_assets_agreed": 3,
+   "residual_limitation": "coordinated edits to every repository-held trust record cannot be cryptographically prevented by an in-repository trust anchor; only upstream provenance would anchor this, and it is out of M1 scope"
+  },
+  "anti_fitting": {
+   "modules_scanned": 265,
+   "findings": [],
+   "justified_exceptions": [
+    "Frozen holdout declarations and oracle imports are permitted only outside engine/; all scanned sources remain subject to suspicious-identifier detection."
+   ]
+  }
+ },
+ "result": "PASS",
+ "capability_schema": "ace-capability-enumeration-v1",
+ "capabilities": [
+  {
+   "id": "varshaphal.saham",
+   "members": [
+    {
+     "callable": "engine.varshaphal.saham.formula",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "S4_day_night_exchange",
+      "S5_scope_rejection"
+     ]
+    },
+    {
+     "callable": "engine.varshaphal.saham.saham_value",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "S3_add_one_boundary"
+     ]
+    },
+    {
+     "callable": "engine.varshaphal.saham.saham",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "S2_known_answers",
+      "S5_scope_rejection"
+     ]
+    },
+    {
+     "callable": "engine.varshaphal.saham.evaluate",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "S1_formulas",
+      "S3_add_one_boundary",
+      "S5_scope_rejection"
+     ]
+    },
+    {
+     "callable": "engine.varshaphal.saham.enclose",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "S5_scope_rejection",
+      "S6_enclosures_and_stability"
+     ]
+    },
+    {
+     "callable": "engine.varshaphal.saham.issue_component",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "S6_enclosures_and_stability",
+      "S7_component_and_lineage"
+     ]
+    },
+    {
+     "callable": "engine.varshaphal.saham.component_payload",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "S7_component_and_lineage"
+     ]
+    },
+    {
+     "callable": "engine.varshaphal.saham.FORMULAS",
+     "kind": "data",
+     "disposition": "GATED",
+     "exercised_by": [
+      "S1_formulas"
+     ]
+    },
+    {
+     "callable": "engine.varshaphal.saham.EXCEPTIONS",
+     "kind": "data",
+     "disposition": "GATED",
+     "exercised_by": [
+      "S1_formulas"
+     ]
+    },
+    {
+     "callable": "engine.varshaphal.saham.NAMES",
+     "kind": "data",
+     "disposition": "GATED",
+     "exercised_by": [
+      "S1_formulas"
+     ]
+    },
+    {
+     "callable": "engine.varshaphal.saham.SAHAMS",
+     "kind": "data",
+     "disposition": "GATED",
+     "exercised_by": [
+      "S1_formulas"
+     ]
+    },
+    {
+     "callable": "engine.varshaphal.saham.EXCLUDED",
+     "kind": "data",
+     "disposition": "GATED",
+     "exercised_by": [
+      "S1_formulas"
+     ]
+    },
+    {
+     "callable": "engine.varshaphal.saham.LORDS",
+     "kind": "data",
+     "disposition": "GATED",
+     "exercised_by": [
+      "S1_formulas",
+      "S8_isolation"
+     ]
+    },
+    {
+     "callable": "engine.varshaphal.saham.FIXED_POINTS",
+     "kind": "data",
+     "disposition": "GATED",
+     "exercised_by": [
+      "S1_formulas",
+      "S8_isolation"
+     ]
+    },
+    {
+     "callable": "engine.varshaphal.saham.CHOICES",
+     "kind": "data",
+     "disposition": "GATED",
+     "exercised_by": [
+      "S7_component_and_lineage"
+     ]
+    }
+   ]
+  }
+ ],
+ "scope_not_gated": [],
+ "_artifact_name": "SAHAM_V1_certification.json",
+ "_slug": "saham"
+}

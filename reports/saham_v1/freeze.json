@@ -1,0 +1,1174 @@
+{
+ "adr": "ADR-0159 s9",
+ "boundary_cases": [
+  {
+   "addend": "0x1.9000000000000p+7",
+   "case": "C at A",
+   "flags": [
+    "ENDPOINT"
+   ],
+   "id": "E1",
+   "minuend": "0x1.9000000000000p+7",
+   "structural": false,
+   "subtrahend": "0x1.9000000000000p+6",
+   "values": [
+    "300"
+   ]
+  },
+  {
+   "addend": "0x1.9000000000000p+6",
+   "case": "C at B",
+   "flags": [
+    "ENDPOINT"
+   ],
+   "id": "E2",
+   "minuend": "0x1.9000000000000p+7",
+   "structural": false,
+   "subtrahend": "0x1.9000000000000p+6",
+   "values": [
+    "200"
+   ]
+  },
+  {
+   "addend": "0x1.9000000000001p+7",
+   "case": "C one ULP beyond A (off the arc)",
+   "flags": [],
+   "id": "E3",
+   "minuend": "0x1.9000000000000p+7",
+   "structural": false,
+   "subtrahend": "0x1.9000000000000p+6",
+   "values": [
+    "11610842789314561/35184372088832"
+   ]
+  },
+  {
+   "addend": "0x1.8ffffffffffffp+7",
+   "case": "C one ULP inside A",
+   "flags": [],
+   "id": "E4",
+   "minuend": "0x1.9000000000000p+7",
+   "structural": false,
+   "subtrahend": "0x1.9000000000000p+6",
+   "values": [
+    "10555311626649599/35184372088832"
+   ]
+  },
+  {
+   "addend": "0x1.8ffffffffffffp+6",
+   "case": "C one ULP before B (off the arc)",
+   "flags": [],
+   "id": "E5",
+   "minuend": "0x1.9000000000000p+7",
+   "structural": false,
+   "subtrahend": "0x1.9000000000000p+6",
+   "values": [
+    "16184811160862719/70368744177664"
+   ]
+  },
+  {
+   "addend": "0x1.9000000000001p+6",
+   "case": "C one ULP inside B",
+   "flags": [],
+   "id": "E6",
+   "minuend": "0x1.9000000000000p+7",
+   "structural": false,
+   "subtrahend": "0x1.9000000000000p+6",
+   "values": [
+    "14073748835532801/70368744177664"
+   ]
+  },
+  {
+   "addend": "0x0.0p+0",
+   "case": "arc through 0: C at 0",
+   "flags": [],
+   "id": "W1",
+   "minuend": "0x1.4000000000000p+4",
+   "structural": false,
+   "subtrahend": "0x1.5e00000000000p+8",
+   "values": [
+    "30"
+   ]
+  },
+  {
+   "addend": "0x1.6300000000000p+8",
+   "case": "arc through 0: C at 355",
+   "flags": [],
+   "id": "W2",
+   "minuend": "0x1.4000000000000p+4",
+   "structural": false,
+   "subtrahend": "0x1.5e00000000000p+8",
+   "values": [
+    "25"
+   ]
+  },
+  {
+   "addend": "0x1.6800000000000p+7",
+   "case": "arc through 0: C opposite",
+   "flags": [],
+   "id": "W3",
+   "minuend": "0x1.4000000000000p+4",
+   "structural": false,
+   "subtrahend": "0x1.5e00000000000p+8",
+   "values": [
+    "240"
+   ]
+  },
+  {
+   "addend": "0x1.4000000000000p+4",
+   "case": "arc through 0: C at A",
+   "flags": [
+    "ENDPOINT"
+   ],
+   "id": "W4",
+   "minuend": "0x1.4000000000000p+4",
+   "structural": false,
+   "subtrahend": "0x1.5e00000000000p+8",
+   "values": [
+    "50"
+   ]
+  },
+  {
+   "addend": "0x1.67fffffffffffp+8",
+   "case": "arc through 0: C at the largest float below 360",
+   "flags": [],
+   "id": "W5",
+   "minuend": "0x1.4000000000000p+4",
+   "structural": false,
+   "subtrahend": "0x1.5e00000000000p+8",
+   "values": [
+    "527765581332479/17592186044416"
+   ]
+  },
+  {
+   "addend": "0x1.67fffffffffffp+8",
+   "case": "B at 0: C at the largest float below 360 (off the arc)",
+   "flags": [],
+   "id": "W6",
+   "minuend": "0x1.9000000000000p+6",
+   "structural": false,
+   "subtrahend": "0x0.0p+0",
+   "values": [
+    "2286984185774079/17592186044416"
+   ]
+  },
+  {
+   "addend": "0x1.0000000000000p-30",
+   "case": "A at 0: C at 2^-30, just past A (off the arc)",
+   "flags": [],
+   "id": "W7",
+   "minuend": "0x0.0p+0",
+   "structural": false,
+   "subtrahend": "0x1.2c00000000000p+8",
+   "values": [
+    "96636764161/1073741824"
+   ]
+  },
+  {
+   "addend": "0x1.67fffffffffffp+8",
+   "case": "A at 0: C at the largest float below 360 (on the arc)",
+   "flags": [],
+   "id": "W8",
+   "minuend": "0x0.0p+0",
+   "structural": false,
+   "subtrahend": "0x1.2c00000000000p+8",
+   "values": [
+    "1055531162664959/17592186044416"
+   ]
+  },
+  {
+   "addend": "0x1.4000000000000p+4",
+   "case": "the sum is 360: reduced to 0",
+   "flags": [],
+   "id": "W9",
+   "minuend": "0x1.5e00000000000p+8",
+   "structural": false,
+   "subtrahend": "0x1.4000000000000p+3",
+   "values": [
+    "0"
+   ]
+  },
+  {
+   "addend": "0x1.4000000000000p+3",
+   "case": "A = B, C elsewhere: both values",
+   "flags": [
+    "DEGENERATE_ARC"
+   ],
+   "id": "D1",
+   "minuend": "0x1.ed00000000000p+6",
+   "structural": false,
+   "subtrahend": "0x1.ed00000000000p+6",
+   "values": [
+    "10",
+    "40"
+   ]
+  },
+  {
+   "addend": "0x1.ed00000000000p+6",
+   "case": "A = B = C",
+   "flags": [
+    "DEGENERATE_ARC",
+    "ENDPOINT"
+   ],
+   "id": "D2",
+   "minuend": "0x1.ed00000000000p+6",
+   "structural": false,
+   "subtrahend": "0x1.ed00000000000p+6",
+   "values": [
+    "493/4"
+   ]
+  },
+  {
+   "addend": "0x1.67fffffffffffp+8",
+   "case": "A = B at 0, C one ULP below 360",
+   "flags": [
+    "DEGENERATE_ARC"
+   ],
+   "id": "D3",
+   "minuend": "0x0.0p+0",
+   "structural": false,
+   "subtrahend": "0x0.0p+0",
+   "values": [
+    "527765581332479/17592186044416",
+    "6333186975989759/17592186044416"
+   ]
+  },
+  {
+   "addend": "0x1.f400000000000p+7",
+   "case": "structural C = A (saham 18)",
+   "flags": [],
+   "id": "T1",
+   "minuend": "0x1.f400000000000p+7",
+   "structural": true,
+   "subtrahend": "0x1.9000000000000p+6",
+   "values": [
+    "40"
+   ]
+  },
+  {
+   "addend": "0x1.9000000000000p+5",
+   "case": "structural C = B (saham 45 by day)",
+   "flags": [],
+   "id": "T2",
+   "minuend": "0x1.2c00000000000p+8",
+   "structural": true,
+   "subtrahend": "0x1.9000000000000p+5",
+   "values": [
+    "300"
+   ]
+  },
+  {
+   "addend": "0x1.3400000000000p+6",
+   "case": "structural C = A with A = B numerically",
+   "flags": [
+    "DEGENERATE_ARC"
+   ],
+   "id": "T3",
+   "minuend": "0x1.3400000000000p+6",
+   "structural": true,
+   "subtrahend": "0x1.3400000000000p+6",
+   "values": [
+    "77"
+   ]
+  }
+ ],
+ "capability": "SAHAM_V1",
+ "constructions": [
+  {
+   "certainty": "reported",
+   "completed_years": 30,
+   "first_local": "2000-03-01T00:00:00",
+   "id": "X1",
+   "latitude": 20.0,
+   "longitude": 77.2,
+   "precision": "hour",
+   "select": "the first birth whose validator scan of its return interval shows both day and night",
+   "step_hours": 1,
+   "steps": 96,
+   "surface": "day or night"
+  },
+  {
+   "certainty": "reported",
+   "completed_years": 30,
+   "first_local": "2000-06-01T00:00:00",
+   "id": "X2",
+   "latitude": 20.0,
+   "longitude": 77.2,
+   "precision": "hour",
+   "select": "the first birth whose validator scan shows two or more Varsha Lagna signs, one of them Aries, Cancer or Scorpio (an exception's lord) and one not",
+   "step_hours": 1,
+   "steps": 96,
+   "surface": "the lagna lord (sahams 8 and 19)"
+  },
+  {
+   "certainty": "reported",
+   "completed_years": 20,
+   "id": "X3",
+   "latitude": 20.0,
+   "longitude": 77.2,
+   "precision": "hour",
+   "select": "for each year in turn, the natal Sun's entry into Leo found by bisection, the birth at the nearest whole hour UTC; the first whose validator scan shows day throughout its return interval",
+   "surface": "the lord of the Sun's sign (saham 31 by day)",
+   "years_searched": [
+    2001,
+    2010
+   ]
+  }
+ ],
+ "fixed_points": {
+  "Aries10": "10",
+  "Cancer15": "105",
+  "Taurus3": "33"
+ },
+ "formulas": {
+  "1": {
+   "day": [
+    "Moon",
+    "Sun",
+    "Lagna"
+   ],
+   "excluded": false,
+   "name": "Punya (Fortune)",
+   "night": [
+    "Sun",
+    "Moon",
+    "Lagna"
+   ]
+  },
+  "10": {
+   "day": [
+    "Jupiter",
+    "Moon",
+    "Sun"
+   ],
+   "excluded": false,
+   "name": "Gaurava (Honour)",
+   "night": [
+    "Jupiter",
+    "Sun",
+    "Moon"
+   ]
+  },
+  "11": {
+   "day": [
+    "Saturn",
+    "Sun",
+    "Lagna"
+   ],
+   "excluded": false,
+   "name": "Rajya (Dominion)",
+   "night": [
+    "Sun",
+    "Saturn",
+    "Lagna"
+   ]
+  },
+  "12": {
+   "day": [
+    "Saturn",
+    "Sun",
+    "Lagna"
+   ],
+   "excluded": false,
+   "name": "Pitr (Father)",
+   "night": [
+    "Sun",
+    "Saturn",
+    "Lagna"
+   ]
+  },
+  "13": {
+   "day": [
+    "Moon",
+    "Venus",
+    "Lagna"
+   ],
+   "excluded": false,
+   "name": "Matr (Mother)",
+   "night": [
+    "Venus",
+    "Moon",
+    "Lagna"
+   ]
+  },
+  "14": {
+   "day": [
+    "Jupiter",
+    "Moon",
+    "Lagna"
+   ],
+   "excluded": false,
+   "name": "Putra (Children)",
+   "night": [
+    "Jupiter",
+    "Moon",
+    "Lagna"
+   ]
+  },
+  "15": {
+   "day": [
+    "Saturn",
+    "Jupiter",
+    "Lagna"
+   ],
+   "excluded": false,
+   "name": "Jivita (Life)",
+   "night": [
+    "Jupiter",
+    "Saturn",
+    "Lagna"
+   ]
+  },
+  "16": {
+   "day": [
+    "Moon",
+    "Venus",
+    "Lagna"
+   ],
+   "excluded": false,
+   "name": "Jala (Water)",
+   "night": [
+    "Venus",
+    "Moon",
+    "Lagna"
+   ]
+  },
+  "17": {
+   "day": [
+    "Mars",
+    "Mercury",
+    "Lagna"
+   ],
+   "excluded": false,
+   "name": "Karma (Work)",
+   "night": [
+    "Mercury",
+    "Mars",
+    "Lagna"
+   ]
+  },
+  "18": {
+   "day": [
+    "Lagna",
+    "Moon",
+    "Lagna"
+   ],
+   "excluded": false,
+   "name": "Roga (Illness)",
+   "night": [
+    "Lagna",
+    "Moon",
+    "Lagna"
+   ]
+  },
+  "19": {
+   "day": [
+    "Moon",
+    "LagnaLord",
+    "Lagna"
+   ],
+   "exception": {
+    "formula": [
+     "Sun",
+     "Moon",
+     "Lagna"
+    ],
+    "if_lagna_lord": "Moon"
+   },
+   "excluded": false,
+   "name": "Manmatha (Desire)",
+   "night": [
+    "LagnaLord",
+    "Moon",
+    "Lagna"
+   ]
+  },
+  "2": {
+   "day": [
+    "Sun",
+    "Moon",
+    "Lagna"
+   ],
+   "excluded": false,
+   "name": "Guru (Teacher)",
+   "night": [
+    "Moon",
+    "Sun",
+    "Lagna"
+   ]
+  },
+  "20": {
+   "day": [
+    "Jupiter",
+    "Mars",
+    "Lagna"
+   ],
+   "excluded": false,
+   "name": "Kali (Strife)",
+   "night": [
+    "Mars",
+    "Jupiter",
+    "Lagna"
+   ]
+  },
+  "21": {
+   "day": [
+    "Jupiter",
+    "Mars",
+    "Lagna"
+   ],
+   "excluded": false,
+   "name": "Ksama (Forbearance)",
+   "night": [
+    "Mars",
+    "Jupiter",
+    "Lagna"
+   ]
+  },
+  "22": {
+   "day": [
+    "Jupiter",
+    "Saturn",
+    "Mercury"
+   ],
+   "excluded": false,
+   "name": "Sastra (Instruction)",
+   "night": [
+    "Saturn",
+    "Jupiter",
+    "Mercury"
+   ]
+  },
+  "23": {
+   "day": [
+    "Mercury",
+    "Moon",
+    "Lagna"
+   ],
+   "excluded": false,
+   "name": "Bandhu (Kinsmen)",
+   "night": [
+    "Mercury",
+    "Moon",
+    "Lagna"
+   ]
+  },
+  "24": {
+   "day": [
+    "Moon",
+    "Mercury",
+    "Lagna"
+   ],
+   "excluded": false,
+   "name": "Bhrtya (Serfs)",
+   "night": [
+    "Mercury",
+    "Moon",
+    "Lagna"
+   ]
+  },
+  "25": {
+   "day": [
+    "House8",
+    "Moon",
+    "Saturn"
+   ],
+   "excluded": true,
+   "name": "Mrtyu (Death)",
+   "needs": "House8 (the eighth house)",
+   "night": [
+    "House8",
+    "Moon",
+    "Saturn"
+   ]
+  },
+  "26": {
+   "day": [
+    "House9",
+    "LordOfHouse9",
+    "Lagna"
+   ],
+   "excluded": true,
+   "name": "Desantara (Foreign countries)",
+   "needs": "House9 and LordOfHouse9 (the ninth house and its lord)",
+   "night": [
+    "House9",
+    "LordOfHouse9",
+    "Lagna"
+   ]
+  },
+  "27": {
+   "day": [
+    "House2",
+    "LordOfHouse2",
+    "Lagna"
+   ],
+   "excluded": true,
+   "name": "Artha (Wealth)",
+   "needs": "House2 and LordOfHouse2 (the second house and its lord)",
+   "night": [
+    "House2",
+    "LordOfHouse2",
+    "Lagna"
+   ]
+  },
+  "28": {
+   "day": [
+    "Venus",
+    "Sun",
+    "Lagna"
+   ],
+   "excluded": false,
+   "name": "Paradara (Others' wives)",
+   "night": [
+    "Venus",
+    "Sun",
+    "Lagna"
+   ]
+  },
+  "29": {
+   "day": [
+    "Moon",
+    "Saturn",
+    "Lagna"
+   ],
+   "excluded": false,
+   "name": "Anyakarma (Others' work)",
+   "night": [
+    "Saturn",
+    "Moon",
+    "Lagna"
+   ]
+  },
+  "3": {
+   "day": [
+    "Sun",
+    "Moon",
+    "Lagna"
+   ],
+   "excluded": false,
+   "name": "Vidya (Knowledge)",
+   "night": [
+    "Moon",
+    "Sun",
+    "Lagna"
+   ]
+  },
+  "30": {
+   "day": [
+    "Moon",
+    "Mercury",
+    "Lagna"
+   ],
+   "excluded": false,
+   "name": "Vanij (Trade)",
+   "night": [
+    "Moon",
+    "Mercury",
+    "Lagna"
+   ]
+  },
+  "31": {
+   "day": [
+    "Saturn",
+    "Sun",
+    "LordOfSunSign"
+   ],
+   "excluded": false,
+   "name": "Karyasiddhi (Success)",
+   "night": [
+    "Saturn",
+    "Moon",
+    "LordOfMoonSign"
+   ]
+  },
+  "32": {
+   "day": [
+    "Venus",
+    "Saturn",
+    "Lagna"
+   ],
+   "excluded": false,
+   "name": "Vivaha (Marriage)",
+   "night": [
+    "Venus",
+    "Saturn",
+    "Lagna"
+   ]
+  },
+  "33": {
+   "day": [
+    "Jupiter",
+    "Mercury",
+    "Lagna"
+   ],
+   "excluded": false,
+   "name": "Prasava (Birth)",
+   "night": [
+    "Mercury",
+    "Jupiter",
+    "Lagna"
+   ]
+  },
+  "34": {
+   "day": [
+    "Saturn",
+    "Moon",
+    "House6"
+   ],
+   "excluded": true,
+   "name": "Santapa (Affliction)",
+   "needs": "House6 (the sixth house)",
+   "night": [
+    "Saturn",
+    "Moon",
+    "House6"
+   ]
+  },
+  "35": {
+   "day": [
+    "Venus",
+    "Mars",
+    "Lagna"
+   ],
+   "excluded": false,
+   "name": "Sraddha (Faith)",
+   "night": [
+    "Venus",
+    "Mars",
+    "Lagna"
+   ]
+  },
+  "36": {
+   "day": [
+    "Saham3",
+    "Saham1",
+    "Lagna"
+   ],
+   "excluded": false,
+   "name": "Priti (Love)",
+   "night": [
+    "Saham3",
+    "Saham1",
+    "Lagna"
+   ]
+  },
+  "37": {
+   "day": [
+    "Jupiter",
+    "Saham1",
+    "Lagna"
+   ],
+   "excluded": false,
+   "name": "Bala (Force)",
+   "night": [
+    "Saham1",
+    "Jupiter",
+    "Lagna"
+   ]
+  },
+  "38": {
+   "day": [
+    "Jupiter",
+    "Saham1",
+    "Lagna"
+   ],
+   "excluded": false,
+   "name": "Tanu (Body)",
+   "night": [
+    "Saham1",
+    "Jupiter",
+    "Lagna"
+   ]
+  },
+  "39": {
+   "day": [
+    "Mars",
+    "Saturn",
+    "Mercury"
+   ],
+   "excluded": false,
+   "name": "Jadya (Dullness)",
+   "night": [
+    "Saturn",
+    "Mars",
+    "Mercury"
+   ]
+  },
+  "4": {
+   "day": [
+    "Jupiter",
+    "Saham1",
+    "Lagna"
+   ],
+   "excluded": false,
+   "name": "Yasas (Renown)",
+   "night": [
+    "Saham1",
+    "Jupiter",
+    "Lagna"
+   ]
+  },
+  "40": {
+   "day": [
+    "Mars",
+    "Mercury",
+    "Lagna"
+   ],
+   "excluded": false,
+   "name": "Vyapara (Occupation)",
+   "night": [
+    "Mars",
+    "Mercury",
+    "Lagna"
+   ]
+  },
+  "41": {
+   "day": [
+    "Saturn",
+    "Moon",
+    "Lagna"
+   ],
+   "excluded": false,
+   "name": "Jalapatana (Falling into water)",
+   "night": [
+    "Moon",
+    "Saturn",
+    "Lagna"
+   ]
+  },
+  "42": {
+   "day": [
+    "Mars",
+    "Saturn",
+    "Lagna"
+   ],
+   "excluded": false,
+   "name": "Satru (Enemy)",
+   "night": [
+    "Saturn",
+    "Mars",
+    "Lagna"
+   ]
+  },
+  "43": {
+   "day": [
+    "Saham1",
+    "Mars",
+    "Lagna"
+   ],
+   "excluded": false,
+   "name": "Saurya (Valour)",
+   "night": [
+    "Mars",
+    "Saham1",
+    "Lagna"
+   ]
+  },
+  "44": {
+   "day": [
+    "Sun",
+    "Jupiter",
+    "Lagna"
+   ],
+   "excluded": false,
+   "name": "Upaya (Means)",
+   "night": [
+    "Jupiter",
+    "Sun",
+    "Lagna"
+   ]
+  },
+  "45": {
+   "day": [
+    "Saham1",
+    "Mercury",
+    "Mercury"
+   ],
+   "excluded": false,
+   "name": "Daridrya (Poverty)",
+   "night": [
+    "Mercury",
+    "Saham1",
+    "Mercury"
+   ]
+  },
+  "46": {
+   "day": [
+    "Aries10",
+    "Sun",
+    "Lagna"
+   ],
+   "excluded": false,
+   "name": "Mahatta (Dignity)",
+   "night": [
+    "Taurus3",
+    "Moon",
+    "Lagna"
+   ]
+  },
+  "47": {
+   "day": [
+    "Cancer15",
+    "Saturn",
+    "Lagna"
+   ],
+   "excluded": false,
+   "name": "Jalapatha (Travel by water)",
+   "night": [
+    "Saturn",
+    "Cancer15",
+    "Lagna"
+   ]
+  },
+  "48": {
+   "day": [
+    "Saham1",
+    "Saturn",
+    "Lagna"
+   ],
+   "excluded": false,
+   "name": "Bandhana (Imprisonment)",
+   "night": [
+    "Saturn",
+    "Saham1",
+    "Lagna"
+   ]
+  },
+  "49": {
+   "day": [
+    "Venus",
+    "Moon",
+    "Lagna"
+   ],
+   "excluded": false,
+   "name": "Duhitr (Daughters)",
+   "night": [
+    "Venus",
+    "Moon",
+    "Lagna"
+   ]
+  },
+  "5": {
+   "day": [
+    "Saham2",
+    "Saham1",
+    "Venus"
+   ],
+   "excluded": false,
+   "name": "Mitra (Friends)",
+   "night": [
+    "Saham1",
+    "Saham2",
+    "Venus"
+   ]
+  },
+  "50": {
+   "day": [
+    "Saham1",
+    "Sun",
+    "House11"
+   ],
+   "excluded": true,
+   "name": "Asva (Horses)",
+   "needs": "House11 (the eleventh house)",
+   "night": [
+    "Sun",
+    "Saham1",
+    "House11"
+   ]
+  },
+  "6": {
+   "day": [
+    "Saham1",
+    "Mars",
+    "Lagna"
+   ],
+   "excluded": false,
+   "name": "Mahatmya (Greatness)",
+   "night": [
+    "Mars",
+    "Saham1",
+    "Lagna"
+   ]
+  },
+  "7": {
+   "day": [
+    "Saturn",
+    "Venus",
+    "Lagna"
+   ],
+   "excluded": false,
+   "name": "Asa (Hope)",
+   "night": [
+    "Venus",
+    "Saturn",
+    "Lagna"
+   ]
+  },
+  "8": {
+   "day": [
+    "Mars",
+    "LagnaLord",
+    "Lagna"
+   ],
+   "exception": {
+    "formula": [
+     "Jupiter",
+     "Mars",
+     "Lagna"
+    ],
+    "if_lagna_lord": "Mars"
+   },
+   "excluded": false,
+   "name": "Samarthya (Ability)",
+   "night": [
+    "LagnaLord",
+    "Mars",
+    "Lagna"
+   ]
+  },
+  "9": {
+   "day": [
+    "Jupiter",
+    "Saturn",
+    "Lagna"
+   ],
+   "excluded": false,
+   "name": "Bhratr (Brothers)",
+   "night": [
+    "Jupiter",
+    "Saturn",
+    "Lagna"
+   ]
+  }
+ },
+ "holdout": {
+  "births": 24,
+  "label": "saham",
+  "seed": "the full SHA of the commit that adds ADR-0159 s9"
+ },
+ "in_scope": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  23,
+  24,
+  28,
+  29,
+  30,
+  31,
+  32,
+  33,
+  35,
+  36,
+  37,
+  38,
+  39,
+  40,
+  41,
+  42,
+  43,
+  44,
+  45,
+  46,
+  47,
+  48,
+  49
+ ],
+ "known_answers": [
+  {
+   "day_night": "day",
+   "expected": "344",
+   "h1_adds_a_sign": true,
+   "h2_would_give": "314",
+   "id": "K1",
+   "locator": "W1 printed 358 to 359 (by day)",
+   "positions": {
+    "Lagna": "250",
+    "Moon": "1153/6",
+    "Sun": "769/6"
+   },
+   "saham": 1
+  },
+  {
+   "day_night": "night",
+   "expected": "10",
+   "h1_adds_a_sign": false,
+   "h2_would_give": "10",
+   "id": "K2",
+   "locator": "W1 printed 358 to 359 (by night)",
+   "positions": {
+    "Lagna": "74",
+    "Moon": "1153/6",
+    "Sun": "769/6"
+   },
+   "saham": 1
+  },
+  {
+   "day_night": "day",
+   "expected": "40",
+   "h1_adds_a_sign": true,
+   "h2_would_give": "10",
+   "id": "K3",
+   "locator": "DP-045 s9.3 (synthetic, by day)",
+   "positions": {
+    "Lagna": "250",
+    "Moon": "220",
+    "Sun": "100"
+   },
+   "saham": 1
+  },
+  {
+   "day_night": "night",
+   "expected": "130",
+   "h1_adds_a_sign": false,
+   "h2_would_give": "130",
+   "id": "K4",
+   "locator": "DP-045 s9.3 (synthetic, by night)",
+   "positions": {
+    "Lagna": "250",
+    "Moon": "220",
+    "Sun": "100"
+   },
+   "saham": 1
+  }
+ ],
+ "sign_lords": [
+  "Mars",
+  "Venus",
+  "Mercury",
+  "Moon",
+  "Sun",
+  "Mercury",
+  "Venus",
+  "Mars",
+  "Jupiter",
+  "Saturn",
+  "Saturn",
+  "Jupiter"
+ ],
+ "variants": {
+  "H2": "No add-one: S = A - B + C only (Haribhatta, Kesava, Ganesa; Visvanatha as W1 printed 365 n. 15 quotes him); DP-045 s9.3. Recorded, not computed",
+  "TM27": "Saham 8 as Mars - Jupiter when Mars is the lagna lord (Tajikamuktavali 27, quoted at W1 printed 376 to 377); ADR-0159 s7.4 N5. Another text's rule, not computed",
+  "V44-S": "Saham 44 as Saturn - Jupiter by day, Jupiter - Saturn by night (W2's verse, commentary and example; W1's manuscript G); ADR-0159 s7.5 R-a. Recorded, not computed"
+ }
+}

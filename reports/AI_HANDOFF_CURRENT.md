@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | INDEX ONLY - navigation aid, not evidence. See "What this file is" below. |
-| Version | 10.35.0 |
+| Version | 10.42.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-14 (`ADR-0158` s8: P5 `MUDDA_DASHA_V1` CEO PASS and owner-ratified at `4e09188`; final records closure.) |
+| Last updated | 2026-12-16 (`ADR-0159` s13: P6 `SAHAM_V1` CEO final PASS and owner-ratified at `c8730b9`; records closure; merge of PR #87.) |
 | Review cadence | Regenerate at the start of a session if stale; not load-bearing if it isn't. |
 
 # AI handoff: current state index
@@ -91,6 +91,8 @@ times are UTC; Git's author times are +05:30.
 | S13 | 2026-12-13 | 2026-12-13 | P5 `MUDDA_DASHA_V1` start | Estimate in force: **2 to 3 working days**, judgment-based, as the owner restates it (comment `7675206726`; S3's P5 item). P6 2 to 3 and the integrated exit 1 are not re-estimated. Overall 35 to 45 percent and the whole-project ETA TBD unchanged (S11). Start, evidenced: the owner's authorization at 2026-12-13T15:40:44Z; the first P5 commit's author time follows. Actuals are recorded at P5's checkpoint and closure | `ADR-0158` s1 and s4; PR #85 comment time |
 | S14 | 2026-12-14 | 2026-12-14 | P5 `MUDDA_DASHA_V1` actuals to the consolidated checkpoint | Estimate in force unchanged: **2 to 3 working days** (S13). Actuals, evidenced by timestamps: the owner's authorization at 2026-12-13T15:40:44Z; the first P5 commit `1b77fe9` at 2026-12-13T15:54:43Z; the design freeze `eb84c5e` at 16:00:54Z; the implementation `a396931` at 16:31:05Z; the certifier `fc8c633` at 19:09:13Z; E2 `0fd9bea` at 2026-12-14T05:18:37Z; E3 `2251731` at 2026-12-14T10:49:34Z; the Linux evidence `33a3142` at 2026-12-14T11:08:38Z. Calendar elapsed to the Linux evidence about 19.5 hours, including unattended certifier, mutation and Linux runs and an overnight gap; working days are not evidenced, so variance against the estimate is not computed. P6 and the integrated exit not re-estimated; overall 35 to 45 percent and the ETA TBD unchanged (S11). Closure actuals, if a merge is authorized | Git commit times; PR #85 comment `7675206726`; `ADR-0158` s7 |
 | S15 | 2026-12-14 | 2026-12-14 | P5 `MUDDA_DASHA_V1` ratification (completes S14); remaining Varshaphal | P5 actuals, evidenced: the consolidated checkpoint at 2026-12-14T12:26:00Z (comment `7698821960`, CI `49274576708` 4/4 at `4e09188`); the CEO's PASS at 12:35:17Z (comment `7699067087`); the owner's ratification in the builder's session after it (no comment id; `ADR-0158` s8.3). Elapsed from the authorization (2026-12-13T15:40:44Z) to the CEO's PASS about 20.9 calendar hours; working days not evidenced, variance against 2 to 3 working days not computed. Merge SHA and post-merge CI at the next authorized update. Remaining Varshaphal, as the CEO restates it: P6 2 to 3 working days plus the integrated exit 1, 3 to 4 in all, judgment-based, not authorized. Overall 35 to 45 percent and the whole-project ETA TBD unchanged; no new overall estimate inferred | PR #86 comments; `ADR-0158` s8 |
+| S16 | 2026-12-14 | 2026-12-14 | P5 actuals completed; P6 `SAHAM_V1` start | P5, evidenced: the merge `ed05464` at 2026-12-14T17:06:32Z, post-merge CI `49343426964` 4/4 ending 17:42:00Z; from the authorization (2026-12-13T15:40:44Z) to the merge about 25.4 calendar hours; working days not evidenced, variance not computed. P6 authorized in the builder's session after 17:42:23Z (`ADR-0159` s1). Estimate in force unchanged: P6 2 to 3 working days (S15), the CEO's second transcription excluded; the integrated exit 1, not authorized. Overall 35 to 45 percent and the whole-project ETA TBD unchanged; no new overall estimate inferred | `ADR-0159` s3, s6; PR #86 comments |
+| S17 | 2026-12-16 | 2026-12-16 | P6 `SAHAM_V1` ratification (completes S16) | Estimate in force: P6 2 to 3 working days (S15, S16), the CEO's second transcription excluded. Actuals, evidenced by timestamps: the authorization after 2026-12-14T17:42:23Z; the first P6 commit `2aeb21f` at 18:01:37Z; the reconciliation `9b07181` at 2026-12-15T05:33:39Z; the freeze `461d2ea` at 07:45:02Z; the module `cd467e0` at 08:04:05Z; the certifier `10f0e40` at 10:26:17Z; the consolidated checkpoint at 12:58:43Z (comment `7735729021`); P6-B1's delta checkpoint at 15:13:13Z (`7739656230`); the final delta checkpoint at 18:44:49Z (`7745948321`); the CEO's final PASS and the owner's ratification on 2026-12-16 (no comment id; `ADR-0159` s13). Elapsed from the authorization to the final delta checkpoint about 25.0 calendar hours, including the CEO's second transcription; working days not evidenced, variance not computed. Two HOLD cycles (P6-B1 and its residual). Merge SHA and post-merge CI in the closure checkpoint. Remaining: the integrated exit 1 working day, not authorized. Overall 35 to 45 percent and the whole-project ETA TBD unchanged; no new overall estimate inferred | `ADR-0159` s10 to s13; PR #87 comments |
 
 **P3 closure record (S5).**
 - **Scope:** P3 `TAJIKA_ASPECT_V1` (`ADR-0155`): geometry and freeze, implementation, certification, one HOLD cycle.
@@ -122,6 +124,102 @@ times are UTC; Git's author times are +05:30.
   - unestimated scope: as listed in S4.
 
 ## Task handoff log (Claude -> ChatGPT, most recent first)
+
+### 2026-12-16 - `ADR-0159` s13: P6 `SAHAM_V1` CEO final PASS and owner-ratified at `c8730b9`; records closure; merge of PR #87
+
+- **CEO final PASS** at `c8730b9` (CI `49603351150` 4/4), conveyed by the owner (no comment id). Recorded as the owner gives it:
+  the CEO's independent NC18 arithmetic check, 4,136 circular-hull comparisons, three matching mutation-source hashes and CI 4/4.
+  P6-B1 and its residual are closed.
+- **Owner ratification** of `SAHAM_V1` under `ADR-0159`, transcribed in s13.2. It authorizes the normal merge of PR #87 after the
+  approved lineage is verified and CI is green.
+- **Lineage check, builder (s13.3):** each file is changed only by its own commits (the freeze in `461d2ea`; the module, tests and
+  validator in `cd467e0`). The mutation record's three hashes equal the sources. Existing certification JSONs differ only in
+  volatile fields and the anti-fitting count, 262 to 265.
+- **Records only:** `ADR-0159` s13, `ENGINE_STATUS` 3.11.1, state 8.42.0, this handoff 10.42.0, schedule row S17. The merge SHA
+  and post-merge CI are in the closure checkpoint on PR #87.
+- **Not authorized:** the integrated Varshaphal exit, a Muhurta phase entry, backend, real data, prediction, deployment.
+
+### 2026-12-15 - `ADR-0159` s12: CEO residual on P6-B1 (UNKNOWN's justification) dispositioned; final delta checkpoint
+
+- **CEO at `845dbe2`:** NC15 to NC17, module, freeze and CI accepted. One residual: s11's `branch_bound` (a nested saham's bound plus
+  15) is an over-estimate. In the CEO's day case (Sun 0 +- 5, Moon 120 +- 5, Lagna 240 +- 50) it gave 200 for saham 36, whose
+  construction branches are 170, so it licensed `UNKNOWN`.
+- **Repair (certifier only, `126069c`):** S6 recomputes s9.4's construction exactly. A nested term is half the shortest arc covering
+  its actual branches. `UNKNOWN`'s unbounded ground is that construction, and every branch must carry exactly its radius.
+- **NC18:** the module's states are accepted on the CEO's case (sahams 1 and 3 radius 60; 36 BRANCHED at 330 and 0, radius 170);
+  saham 36 `UNKNOWN` is rejected; s11's certifier accepted it. S9 18 of 18; mutants 36 of 36 (MU30 now first killed by S6(d)).
+- **Unchanged:** the module, tests, freeze, validator, holdout and S6 states (840 / 232 / 8). No production defect.
+- Certifier PASS on Windows and Linux; gates exit 0; targeted pytest 235 passed.
+- The Muhurta proposal is held privately for the CEO, not posted.
+- Not authorized: merge, phase entry, any other phase.
+
+### 2026-12-15 - `ADR-0159` s11: CEO HOLD P6-B1 (S6 enforcement) dispositioned; delta checkpoint
+
+- **HOLD at `99114dc`, solely P6-B1:** S6 did not enforce s9.4's state contract. A 180-degree `STABLE` radius passed the scan, branch
+  counts were unchecked, and any empty base category exempted every saham's `UNKNOWN`. s10.3 items 1 to 3 accepted.
+- **Repair (certifier only, `1dda308`):** `check_states` applies s9.4 per saham in S6(a), S6(b) and S6(d): `STABLE` one branch,
+  `BRANCHED` two or more, radii in `[0, 180)` and within the construction bound; `UNKNOWN` only on that saham's own unavailable
+  dependency or an unbounded enclosure. S10 binds `mutations.json` to the certifier's SHA-256.
+- **Controls:** NC15 (180-degree radius), NC16 (saham 49 `UNKNOWN` on unrelated Mars) and NC17 (every state `STABLE`) are rejected; the
+  pre-B1 S6 accepts all three. S9 17 of 17; mutants 36 of 36.
+- **Unchanged:** the module, tests, frozen design, validator, holdout and S6 states (840 / 232 / 8). No production defect found.
+- Certifier PASS on Windows and Linux; gates exit 0; targeted pytest 235 passed.
+- Not authorized: merge, the integrated exit, any other phase.
+
+### 2026-12-15 - `ADR-0159` s10: P6 `SAHAM_V1` implemented and certified by the builder; consolidated CEO checkpoint
+
+- **Order kept:** the module, its 56 tests and the engine-free validator committed at `cd467e0` before the holdout was drawn; the
+  holdout (seed `461d2ea`, label `saham`) drawn once and passed on its first run; nothing in them changed afterwards.
+- **Certifier `scripts/certify_saham.py`:** S1 to S10 PASS on Windows and natively on Linux at `10f0e40`; 14 of 14 negative
+  controls rejected by the gates s9.10 names; 36 of 36 named mutants killed; 136 files pinned to `ed05464` (P1 to P5 and the
+  certified kernels unchanged). S6: 2 000 boxes and 22 829 samples; 24 holdout births and X1 to X3, 2993 scan samples; 1080
+  recorded values equal to the validator's within tolerance; 715 of 720 second- and minute-precision outputs `STABLE`.
+- **For the CEO (s10.3):** S8's text rule read case-sensitively; S6(d) X2's "the exception among them" read as "when its lord is
+  possible" (X2 holds Mars, not the Moon); S6 strengthened (exact radii, `UNKNOWN` only where s9.4 allows). CI at `cd467e0` failed
+  as an unregistered module must; the registrations are in `10f0e40`.
+- Registrations: CI, support lists 32/30, capability declaration, scope coverage, C4, Stage C inventories, `ENGINE_STATUS` 3.11.0.
+- Not authorized: merge, the integrated exit, backend, real data, prediction, deployment.
+
+### 2026-12-15 - `ADR-0159` s8 and s9: R-a and R-b ratified; P6 design frozen before code
+
+- **s8 (owner decision):** the CEO's reconciliation PASS at `9b07181` accepted; R-a (W1's Sun - Jupiter for 44, V44-S recorded, not
+  computed, confidence low to medium) and R-b (no sign for structural identity or a nondegenerate numerical equality, flagged
+  `ENDPOINT`; both branches for a degenerate arc or a straddling enclosure, or `UNKNOWN`; unwitnessed conventions ACE-defined)
+  ratified; O1 closed (W2's example private). The verification counts were rerun: 350 comparisons and 141 consistency checks with
+  0 disagreements, 5 of 5 seeded disagreements detected, 40 of 45 against W2's printed table.
+- **s9 (Claude's freeze, before code):** the reconciled table; the rule of s9.2; enclosures on P1's rate bounds with three add-one
+  surfaces; `STABLE`, `BRANCHED`, `UNKNOWN`; the API; gates S1 to S10, controls NC1 to NC14, mutants MU1 to MU36; holdout seed the
+  commit's SHA. `reports/saham_v1/freeze.json` and `derive_freeze.py` (engine-free).
+- **Disclosed deviation from s7 N6:** the module holds its own sign lords and exaltation points, gated equal to TAJIKA_DIGNITY_V1's,
+  because importing P2 would require amending P2's consumer gate and re-pinning P3 to P5, against the lineage pin.
+- Not authorized: merge, the integrated exit, backend, real data, prediction, deployment.
+
+### 2026-12-15 - `ADR-0159` s7: P6 second transcription reconciled; two material points for the CEO
+
+- **Hashes:** the CEO's transcription `72bc894e...03db8` (as relayed), Claude's sealed files `fdc56696...d089` and
+  `0b59649f...ac2c` (as in s4), the witnesses as in `DP-045` s2.1.
+- **Rights:** all three files carry W2 quotations or W2 example numbers; none enters the repository; the reveal is private to the
+  CEO through the owner.
+- **Reconciliation:** 491 formula fields over all 50 sahams, 0 disagreements. W2's table and prose differ at 19, 39 and 43 (settled
+  on the page); W2's arithmetic is wrong at 5, 11 and 12; recomputation equals the table at 40 of 45 and the prose at 41 of 45.
+- **For the CEO:** R-a saham 44 (W1 Sun - Jupiter recommended, W2's Saturn - Jupiter recorded as V44-S); R-b endpoint treatment (one
+  closed-arc rule with an `ENDPOINT` flag; both branches under uncertainty and for a degenerate A = B arc).
+- **Disclosed:** Claude's stage report unblinded saham 44 and the structural rule; corrections C1 to C3 to Claude's own records.
+- **Records only.** No freeze, no code. Not authorized: merge, the integrated exit, backend, real data, prediction, deployment.
+
+### 2026-12-14 - `ADR-0159`: P6 `SAHAM_V1` authorized; P5 merge closure reconciled; second transcription requested
+
+- **Owner:** accepted the CEO's P5 closure PASS at `ed05464`; authorized P6 under `DP-045` ss9 and 12 with D10 H1 (H2 and the
+  dispute preserved) and D11 the 45 (25, 26, 27, 34 and 50 excluded and refused; D3 retained). Transcribed in `ADR-0159` s1.
+- **P5 closure:** merge `ed05464` (parents `4b9c689`, `f51913c`; tree equal to `f51913c`'s), post-merge CI `49343426964` 4/4;
+  `ENGINE_STATUS` 3.10.2.
+- **Source verification:** W1 and W2 rehashed, equal to `DP-045` s2.1; W2's saham commentary read in full and its worked example
+  recomputed (41 of 45 equal; four are W2's arithmetic). Findings sealed by hash (`ADR-0159` s4): one material textual conflict, to
+  be resolved before the freeze.
+- **Requested of the CEO:** fill `docs/SAHAM_V1_TRANSCRIPTION_FORM.json` from W1 and W2 without consulting `DP-045` s9.4, post it
+  on the P6 pull request; answer O1 (W2's example as a fixture).
+- **Records only:** no engine, validator, certifier, test or certification-artifact change. Not authorized: merge, the integrated
+  exit, backend, real data, prediction, deployment.
 
 ### 2026-12-14 - `ADR-0158` s8: P5 `MUDDA_DASHA_V1` CEO PASS and owner-ratified at `4e09188`; final records closure
 

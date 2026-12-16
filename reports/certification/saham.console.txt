@@ -1,0 +1,15 @@
+============================================================
+SAHAM_V1 CERTIFICATION
+============================================================
+S1 formulas        : 50 terms x 3 routes; 20000 charts x 45
+S2 known answers   : ['K1', 'K2', 'K3', 'K4']
+S3 add-one         : 21 boundary cases
+S4 day and night   : 155520 resolutions
+S5 scope           : [25, 26, 27, 34, 50] refused by D11
+S6 enclosures      : 2000 boxes, 22829 samples; 2993 scan samples; states {'STABLE': 840, 'BRANCHED': 232, 'UNKNOWN': 8}; floor 715 of 720 STABLE; 1080 recorded values compared
+S7 component       : 27 components; 8 refusals
+S8 isolation       : imports ['engine.varshaphal', 'engine.varshaphal.record']
+S9 controls        : 18 rejected
+S10 non-invasive   : 136 files pinned; 36 mutants, 36 killed
+archived           : certification/SAHAM_V1_certification.json
+RESULT             : PASS (the builder's run; the verdict is the CEO's)

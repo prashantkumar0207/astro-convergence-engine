@@ -39,3 +39,7 @@ docs/history/backend_planning/*.zip binary
 reports/mudda_dasha_v1/derive_freeze.py -text
 reports/mudda_dasha_v1/freeze.json -text
 reports/mudda_dasha_v1/baseline.json -text
+
+# ADR-0159 s9: P6's freeze derivation and output are pinned by SHA-256 in the certifier.
+reports/saham_v1/derive_freeze.py -text
+reports/saham_v1/freeze.json -text
