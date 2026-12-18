@@ -873,12 +873,13 @@
    "status": "IN_USE_COVERED"
   },
   "engine.astronomy.ephemeris.initialize_ephemeris": {
-   "caller_count": 4,
+   "caller_count": 5,
    "callers": [
     "engine.astronomy.astronomy_snapshot.astronomy_snapshot",
     "engine.astronomy.ephemeris.calc_ut_checked",
     "engine.astronomy.rise_set._rise_or_set",
-    "scripts.foundation_coverage_probe.main"
+    "scripts.foundation_coverage_probe.main",
+    "scripts.gap1_provider_nonsmooth_probe.main"
    ],
    "covered": true,
    "file": "engine/astronomy/ephemeris.py",
@@ -963,13 +964,13 @@
    "status": "IN_USE_COVERED"
   },
   "engine.astronomy.sidereal_planets.sidereal_planet_position": {
-   "caller_count": 6,
+   "caller_count": 8,
    "callers": [
     "engine.astrology.panchanga._sun_moon_sidereal_longitudes",
     "engine.astronomy.sidereal_planets.sidereal_planet_collection",
     "engine.transits.crossing._state",
     "engine.transits.solar_return._sun",
-    "scripts.investigate_h02_pyjhora_precision.investigate_longitude_bias"
+    "scripts.gap1_provider_nonsmooth_probe.history"
    ],
    "covered": true,
    "file": "engine/astronomy/sidereal_planets.py",

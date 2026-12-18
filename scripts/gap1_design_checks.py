@@ -1,5 +1,5 @@
 """
-GAP-1 design checks for the correction C1 of ADR-0164 (CEO HOLD, PR #89).
+GAP-1 design checks for corrections C1 and C2 of ADR-0164 (CEO HOLDs, PR #89).
 
 Design evidence only. Standard library only: no engine import, no ephemeris,
 no protected material. It is not a certification gate and certifies nothing.
@@ -16,7 +16,15 @@ answer is known independently:
       accepts a non-monotone function, the frozen procedure (a justified
       bound, then secant minus B h / 2) refuses it; mutant M11 is killed;
   D3  the arithmetic of the reference-relative angular budget and of the
-      planning envelope, from published constants and the planning inputs.
+      planning envelope, from published constants and the planning inputs;
+  C2  correction C2 (ADR-0164 s11): under the bounded-perturbation premise
+      PR-1 (the evaluated F is within A of a function g with g' >= r_min),
+      every classifier change lies in the band [lo - w, hi + w],
+      w = 2 A / r_min + ulp, checked by an exhaustive adjacent-float walk on
+      the CEO's exact counterexample and on a reversal staircase; the premise
+      monitor detects an injected 1-arcsecond plateau and measures the real
+      5.866e-6 deg plateau (liveness); mutant M16 (a data-derived monitor
+      threshold) is killed; the C2 closures of B, M3 and the budget.
 
 Usage:  python scripts/gap1_design_checks.py      (exit 0 = all checks pass)
 """
@@ -279,10 +287,122 @@ def d3_checks() -> None:
     check("dynamical B closes under the ceiling 1.0 deg/d^2", b_total <= B)
 
 
+# --------------------------------------------------------------------- C2
+
+def changes(F, centre: float, n: int, span: float, count: int, tol: float) -> list[tuple[float, float]]:
+    """Every adjacent-float pair (x, y) within n floats of centre where K changes (exhaustive walk)."""
+
+    t = centre
+    for _ in range(n):
+        t = math.nextafter(t, -INF)
+    out, k_prev, x = [], ordinal(F, t, span, count, tol), t
+    for _ in range(2 * n):
+        y = math.nextafter(x, INF)
+        k = ordinal(F, y, span, count, tol)
+        if k != k_prev:
+            out.append((x, y))
+        k_prev, x = k, y
+    return out
+
+
+def band_holds(F, t0: float, t1: float, A: float, r_min: float, walk: int) -> tuple[bool, int, float]:
+    """PR-1 band rule: every change found by the walk lies in [lo - w, hi + w]."""
+
+    ev = inventory(F, t0, t1, 0.5, 6.0, 60, 1e-10)
+    assert len(ev) == 1, ev
+    _, lo, hi = ev[0]
+    w = 2.0 * A / r_min + math.ulp(hi)
+    ch = changes(F, hi, walk, 6.0, 60, 1e-10)
+    inside = all(lo - w <= x and y <= hi + w for x, y in ch)
+    return inside and len(ch) >= 1, len(ch), w
+
+
+def monitor(samples: list[float], threshold: float) -> tuple[bool, float]:
+    """Premise monitor: step anomaly = step minus the median of the 101 neighbouring steps."""
+
+    steps = [b - a for a, b in zip(samples, samples[1:])]
+    worst = 0.0
+    for i in range(len(steps)):
+        nb = sorted(steps[max(0, i - 50):i + 51])
+        worst = max(worst, abs(steps[i] - nb[len(nb) // 2]))
+    return worst > threshold, worst
+
+
+def c2_checks() -> None:
+    print("C2  bounded-perturbation contract (PR-1): bands, monitor, M16, closures")
+    JD = 2451545.0
+    u = 2.0 ** -31
+    # 1. The CEO's exact counterexample (PR #89 comment 7850117575).
+    c, w4 = JD + 0.125 + 8 * u, 4 * u
+    F = lambda t: 6.0 - 1e-10 + 11.0 * (t - (c - 6 * u)) - 1e-7 * bump((t - c) / w4)
+    seq = [ordinal(F, c + i * u, 6.0, 60, 1e-10) for i in range(-8, 6)]
+    flips = sum(1 for a, b in zip(seq, seq[1:]) if a != b)
+    check("CEO counterexample reproduced: 3 classifier changes over i = -8..5, net 1",
+          flips == 3 and seq[-1] - seq[0] == 1, f"K {seq}")
+    ok, n, w = band_holds(F, JD, JD + 0.25, 1e-7, 11.0, 400)
+    check("CEO counterexample: every change lies in the PR-1 band (A = 1e-7, r_min = 11)", ok and n == 3,
+          f"{n} changes; band half-width {w / u:.1f} ulp")
+    bad, n_bad, _ = band_holds(F, JD, JD + 0.25, 1e-9, 11.0, 400)
+    check("negative control: with A understated (1e-9) the band check fails", not bad, f"{n_bad} changes")
+    # 2. A reversal staircase like the provider's (steps of -5e-8 every 25 floats), all phases.
+    r, step, period = 10.49, 5e-8, 25
+    A = step / 2.0
+    results = []
+    for k in range(50):
+        off = k * step / 50.0
+        def F(t, off=off):
+            m = round((t - JD) / u)
+            e = step * ((m % period) / period - 0.5)
+            return 6.0 - 1e-10 + r * (t - JD) - off + e
+        results.append(band_holds(F, JD - 0.1, JD + 0.1, A, r, 300))
+    flicker = sum(1 for ok, n, _ in results if n > 1)
+    check("staircase, 50 phases: every change lies in its band", all(ok for ok, _, _ in results),
+          f"{flicker} of 50 phases flicker (3 changes); band half-width {results[0][2] / u:.1f} ulp")
+    check("staircase: the band rule is not vacuous (some phases do flicker)", flicker > 0)
+    # 3. The premise monitor (h_m = 1e-5 d), its liveness control, and M16.
+    A1 = 1.0 / 3600.0
+    hm, n = 1e-5, 6000
+    def series(amp: float) -> list[float]:
+        out = []
+        for i in range(n):
+            t = i * hm
+            e = 5e-8 * ((int(t / 0.01) % 2) - 0.5)            # staircase like the provider's
+            e += amp if 0.03 <= t < 0.03 + 1.3553 / 86400 else 0.0   # light-time-length plateau
+            out.append(12.0 * t + e)
+        return out
+    fired, worst = monitor(series(A1), A1 / 2)
+    check("monitor detects an injected 1-arcsecond plateau (threshold A/2)", fired, f"anomaly {worst:.3e} deg")
+    fired_live, worst_live = monitor(series(5.866e-6), A1 / 2)
+    check("liveness: the real 5.866e-6 deg plateau is measured within 1% and stays below A/2",
+          (not fired_live) and abs(worst_live - 5.866e-6) <= 0.01 * 5.866e-6, f"measured {worst_live:.4e} deg")
+    data_threshold = 1.5 * monitor(series(A1), INF)[1]          # mutant M16: threshold from the sampled data
+    check("M16 (data-derived monitor threshold) killed: the mutant passes the injected plateau",
+          not monitor(series(A1), data_threshold)[0] and fired)
+    # 4. Closures with P4 withdrawn (B now bounds g) and 5% inflation of the provider-sampled inputs (PR-2).
+    for k in (1.0, 1.05):
+        lam1 = math.radians((15.3827 + 0.25) * k)
+        R1 = 0.01892 * k
+        mu_r3 = 403503.2 * 86400.0 ** 2 / 356511.0 ** 3 * k
+        pert2 = math.radians(2 * 0.0618) * k
+        f1 = max(lam1 ** 2, mu_r3) + pert2 + R1 ** 2
+        M3 = 2 * lam1 * math.radians(1.0) + 3 * mu_r3 * R1 + pert2 * (2 * lam1 + 2 * R1) + 2 * R1 * f1
+        Bg = math.degrees(2 * R1 * lam1) + math.degrees(pert2) + 0.002 + 0.002
+        check(f"inflation {k:.2f}: M3 <= 0.02 rad/d^3 and B(g) <= 1.0 deg/d^2", M3 <= 0.02 and Bg <= 1.0,
+              f"M3 {M3:.5f}, B {Bg:.4f}")
+    total = 43.72 + 1.0
+    check("budget with the PR-1 line (1 arcsec): <= 50 arcsec, unchanged eps_ref", total <= 50.0, f"{total:.2f}\"")
+    rg = 10.49 - 2 * A1 / 0.5 - 1e-9
+    tau = (50.0 / 3600.0 + 2 * A1) / rg + u
+    print(f"    E: r_min(g) {rg:.5f} deg/d; band <= {2 * (2 * A1 / rg + u) * 86400 + u * 86400:.2f} s; "
+          f"tau_max {tau * 86400:.2f} s")
+    check("PF-8 L check with tau_max", 12.0 / rg * 24.0 + 24.25 + 2 * tau * 24.0 <= 72.0)
+
+
 def main() -> int:
     d2_checks()
     d1_checks()
     d3_checks()
+    c2_checks()
     print("RESULT:", "PASS" if not FAILURES else f"FAIL ({len(FAILURES)}): {FAILURES}")
     return 0 if not FAILURES else 1
 

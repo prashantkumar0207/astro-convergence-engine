@@ -23527,6 +23527,178 @@ If the CI oracle runner exceeds 40 minutes, the design returns to the CEO. The s
   explicitly set.
 - **The 40-minute budget:** G-COV-6 adds well under a minute (5 short child processes).
 
+#### 11. Correction C2 after the CEO's delta HOLD (PR #89 comment `7850117575`; design only; 2026-12-19): G1-D1 only
+
+The entry stays **PROPOSED**. s1 to s10 are not edited. This section answers G1-D1, the open provider-proof blocker, and nothing
+else. **It needs an owner decision (s11.4) before the CEO re-reviews.**
+
+**Preserved:**
+- R4 is closed;
+- the accepted coverage, provenance, G1-D2 and G1-D3 corrections (s11.3 lists the consequential edits);
+- gates A to L, mutants M1 to M15, and the 40-minute budget;
+- the coverage, lineage and holdout protections;
+- the CEO's C0 requirements (s11.2 item 6).
+
+#### 11.1 Finding: the provider's evaluated function admits no defensible bound
+
+**Evidence.** `scripts/gap1_provider_nonsmooth_probe.py`, read-only, on the certified strict path (`sidereal_planet_position`,
+Lahiri), in local windows only (no domain sweep). The output is deterministic.
+
+- **Staircase reversals.**
+  - The sidereal Moon falls by 4.999e-8 deg between two adjacent floats (UT 2378500.0035940525 to the next float). The next 10
+    floats stay below the pre-step value.
+  - Apparent-minus-geometric longitude moves in steps:
+    - 434, 361 and 660 steps in three 4-day windows (near 1800, at J2000 and near 2399);
+    - outside the plateau, the largest step is 1.57e-7 to 1.79e-7 deg;
+    - the step sign follows the drift of the light-time term (48, 31 and 0 negative steps).
+  - A PANCHANGA_V1 boundary inside a negative step makes the classifier change three times.
+- **A light-time plateau.**
+  - Rise: +5.8663e-6 deg between adjacent floats at UT 2451547.50594699.
+  - Fall: -5.8551e-6 deg between adjacent floats at UT 2451547.5059626764.
+  - The plateau lasts 1.3553 s, which is the Moon's light time.
+  - TRUEPOS and Moshier show no step at the same floats. The source is therefore the light-time stage of the file-based apparent
+    pipeline: nutation, aberration, frame, Delta T and the ayanamsa were each excluded by toggling them.
+- **History dependence.**
+  - After any Moshier call, the first strict call returns a different value with a SWIEPH return flag: Moon -4.0573e-5 deg
+    (0.146 arcsec), Sun -3.5070e-6 deg.
+  - The next call is clean, and so is a call made after any intervening SWIEPH call.
+  - Strict mode cannot see this.
+
+**Consequences:**
+- P4 (s10.1), a second-derivative premise on the provider, is **false**, not merely unproved.
+- The CEO's counterexample class exists in the real provider. The real reversals are about half the synthetic's amplitude; the
+  plateau is 59 times it.
+- No derivative bound on the evaluated function can exclude these features, because the function is discontinuous. That includes
+  M11's control.
+
+**Why a proof-grade enclosure is infeasible within the authorized scope:**
+1. **Exhaustive evaluation** of every float in C means 4.7e14 floats, about 8,600 CPU-years on the strict path.
+2. **A white-box enclosure** would read the pinned files and re-evaluate the apparent pipeline in interval arithmetic. That encloses
+   a re-implementation, not the provider's own evaluation, and the provider departs from a clean computation (the plateau above).
+   Either a sup-norm premise on that departure is still needed, or GAP-1 must switch to the re-implementation. The second is a
+   certified-kernel change.
+3. **Black-box root isolation** is impossible without an a-priori regularity class. The CEO's counterexample is the standard
+   argument.
+
+An alternative contract follows, for owner decision.
+
+#### 11.2 The proposed contract (recommended): bounded perturbation, with flicker bands
+
+**Premises.** These are stated for owner acceptance, not certified.
+- **PR-1.** For E and for S, under each certified profile, over C:
+  - the evaluated value (certified strict path, clean state per s11.3) differs from g by at most **A = 1 arcsec**
+    (2.7778e-4 deg);
+  - g is the physical apparent sidereal value at TT = UT + Delta T(UT), with Delta T as the pinned provider computes it.
+
+  The basis for A:
+  - A is a sup-norm accuracy statement, the kind a position-precision figure can support, and it bounds no derivative of the
+    provider;
+  - A is 47 times the largest observed non-smooth step (5.87e-6 deg);
+  - it covers every non-smooth source at once: light-time steps and plateaus, segment joins and Delta T table joins.
+- **PR-2.** The provider's sampled kinematic inputs to the B derivation are within 5% of g's: longitude speed, rho'/rho and
+  distance.
+
+**What becomes rigorous under PR-1 and PR-2:**
+1. **The rate bound, for g.** g' >= r_min = min_i s_i - B h / 2 - 2 A / h - 1e-9.
+   - B bounds g from the dynamics alone; **P4 and B_num are withdrawn**.
+   - The A term: 2 A / h = 0.0011 deg/day at h = 0.5.
+   - **B(g):** 0.719 deg/day^2 at the planning values, and 0.786 with PR-2's 5% inflation, against the ceiling of 1.0.
+   - **M3 (the CEO asked for its derivation),** with f = rho'/rho:
+     - `abs f'' <= 2 lambda' lambda'' + 3 (mu / r^3) abs(rho'/rho) + abs(d(pert / rho)/dt) + 2 abs(f f')`;
+     - `abs f' <= max(lambda'^2, mu / r^3) + pert / rho + f^2`;
+     - the tidal perturbation turns at most at twice the synodic rate.
+
+     This gives M3 <= 0.0175 rad/day^3, or 0.0189 inflated, against the frozen 0.02. The fixed point closes.
+2. **The band theorem.** Take target j with the per-target bisection bracket (lo, hi). Every change of PANCHANGA_V1's
+   classification for that target lies in `Z_j = [lo - w, hi + w]`, with `w = 2 A / r_min + ulp`.
+   - *Proof:* a change between adjacent floats needs one of them where abs(g - theta_j) <= A, because g moves far less than 2 A
+     in one ulp. Since g is increasing, that set is an interval of length at most 2 A / r_min. The bracket itself contains such a
+     float.
+   - **Planning:** the E band is at most 9.15 s (w = 4.58 s), and the S band at most 7.70 s.
+   - **Outside every band,** the classification equals the reported timeline. Inside a band it may flicker, and the contract says
+     so.
+3. **Adjacent-float ordering is assumed nowhere.** Inside a band it may fail; outside, item 2 excludes any change.
+4. **Output.** Each transition carries `flicker_band = Z_j`. Provenance states "completeness conditional on PR-1 (ADR-0164 s11)".
+5. **The envelope** is `[hi - tau_j, hi + tau_j]`, with `tau_j = (eps_ref + 2 A) / r_min + ulp`.
+   - **The single conservative pre-guard bound** is `tau_max`, the maximum over E, S and both profiles. Planning value: 118.98 s,
+     set by E.
+6. **The C0 requirements** are kept, and C0 adopts these terms.
+   - The angular budget gains one line, "provider non-smooth component (PR-1), 1.00 arcsec". The sum becomes 44.72 arcsec, and
+     eps_ref stays 50 arcsec: nothing is widened. C0 confirms this together with the existing 1-arcsec ephemeris allowance.
+   - The signed conversion and the nonlinear remainder for C2 are unchanged requirements.
+   - tau_max takes its frozen value from Gate F's certified r_min, before any oracle case.
+
+#### 11.3 Design edits that follow (only if the owner chooses s11.2)
+
+- **H, the clean-state rule.**
+  - Each request starts with one discarded SWIEPH Sun call.
+  - The component makes no Moshier call, and a refused strict request ends the request.
+  - Gate G adds **G-COV-7**: after a Moshier call, the component's first result is bit-identical to a clean result.
+  - Mutant **M17**, with the priming call removed, is killed by G-COV-7.
+- **G1-D2's self-check, a consequential edit.** "K is non-decreasing at every evaluated instant" (s10.2) is replaced:
+  - outside every band, K is non-decreasing, and a violation refuses as a detected PR-1 violation;
+  - inside a band, a non-monotone K is recorded as `flicker_observed` and allowed.
+
+  The rest of s10.2 is kept: the representative is the per-target bisection's hi, and it lies in Z_j.
+  - **An endpoint inside a band:** for the closed-form count, an endpoint t0 or t1 that falls inside Z_j is moved to
+    `lo_j - w - ulp` if hi_j >= that endpoint, and otherwise to `hi_j + w + ulp`. Membership stays `t0 <= hi < t1`.
+- **Gate F** adds three conditions:
+  1. **the PR-2 check:** longitude speeds agree with central differences of positions at delta = 0.05 day to within 1%. The
+     position error allowed for is A / delta = 0.0056 deg/day;
+  2. **the stress second-difference check** uses `B + 4 A / h_f^2` at h_f = 0.25 (0.0178 deg/day^2 added). At h_f = 0.01 the A
+     term (11.1 deg/day^2) would swamp B;
+  3. **the premise monitor:**
+     - 32 one-day windows, seeded by the SHA-256 of the frozen implementation commit (label "monitor"), with both profiles;
+     - sampling at h_m = 1e-5 day, below the Moon's minimum light time of 1.376e-5 day;
+     - raw calls, checked bit-identical to the certified path on 1% of samples;
+     - **it fails if any step anomaly exceeds A / 2;**
+     - **liveness:** a fixed window containing the plateau at UT 2451547.506 must measure 5.866e-6 deg to within 1%.
+
+  Mutant **M16**, a monitor threshold derived from the data, is killed.
+- **Gate B:** an hourly instant inside a band passes if the class is j - 1 or j. This is a verification, not a skip, and the
+  number of such instants is recorded.
+- **Gate K:** bands and tau_j as in s11.2.
+- **Gate I:** M16 and M17 are added, so all 17 mutants must be killed. M11 is kept as a mutant of the B method.
+- **Runtime:** the monitor takes about 4 min, so the total stays under 34 min. The 40-minute budget is kept.
+- **Residual risk, disclosed:** a provider deviation above A outside the monitor windows would go undetected. Ruling that out is
+  exactly what PR-1 asserts, and the owner would be accepting it.
+
+#### 11.4 Owner decision required (one option)
+
+- **Option 1 (recommended): the bounded-perturbation contract (s11.2 and s11.3),** with A = 1 arcsec. PR-1, PR-2 and the residual
+  risk are accepted as stated premises.
+- **Option 2: the observed-classifier contract.**
+  - No completeness claim between evaluated instants: transitions are those seen on the h = 0.5 grid, located to adjacent floats.
+  - Consumers must not rely on the absence of a transition, and the monitor becomes information only.
+  - Fully provable, but Muhurta inherits the risk.
+- **Option 3: the white-box route.**
+  - A separate component under a new ADR: an independent reader of the pinned files and an interval evaluation of the apparent
+    pipeline.
+  - It is proof-grade only for the re-implementation, and using it in GAP-1 is a certified-kernel change.
+  - It is large, and GAP-1 waits.
+
+Exhaustive evaluation is not offered (s11.1).
+
+#### 11.5 Recorded, not changed (outside G1-D1)
+
+- **History dependence** affects any certified component that runs after a Moshier call in the same process. The legacy `compute()`
+  defaults to Moshier. The first Moon value can be off by up to 0.146 arcsec. Recorded as roadmap item R-007, for separate
+  remediation.
+- **The documented precision.** The plateau (0.021 arcsec) exceeds the provider's documented 0.001-arcsecond interpolation
+  precision, so that figure is not a sup bound on the apparent pipeline.
+
+#### 11.6 Evidence
+
+- `scripts/gap1_provider_nonsmooth_probe.py`: s11.1's numbers. It takes about 26 s and is not a gate.
+- `scripts/gap1_design_checks.py`, new section C2 (exit 0):
+  - the CEO's exact counterexample reproduced, with 3 changes and net 1, all inside its band;
+  - a reversal staircase over 50 phases, 19 of which flicker, every change inside its band;
+  - a negative control: with A understated, the band check fails;
+  - the monitor detects an injected 1-arcsecond plateau and measures the 5.866e-6 deg plateau within 1%;
+  - M16 killed;
+  - the B, M3, budget and PF-8 closures.
+- No GAP-1 implementation, no certified-file change, no protected access, no draw and no merge.
+
 ---
 
 ## ADR template (copy, do not edit above the line)

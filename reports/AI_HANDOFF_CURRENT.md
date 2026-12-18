@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | INDEX ONLY - navigation aid, not evidence. See "What this file is" below. |
-| Version | 10.48.0 |
+| Version | 10.49.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-18 (Correction C1 supplement: `ADR-0163` s6.8, `ADR-0164` s10.9; R-006.) |
+| Last updated | 2026-12-19 (Correction C2: `ADR-0164` s11, G1-D1; owner decision required; R-007.) |
 | Review cadence | Regenerate at the start of a session if stale; not load-bearing if it isn't. |
 
 # AI handoff: current state index
@@ -129,6 +129,24 @@ times are UTC; Git's author times are +05:30.
   - unestimated scope: as listed in S4.
 
 ## Task handoff log (Claude -> ChatGPT, most recent first)
+
+### 2026-12-19 - Correction C2 after the CEO's delta HOLD on PR #89: G1-D1 only (`ADR-0164` s11; owner decision required)
+
+- **Finding** (`scripts/gap1_provider_nonsmooth_probe.py`, local windows, certified strict path):
+  - the provider's evaluated Moon has adjacent-float reversals of about 5e-8 deg;
+  - it has a light-time plateau of 5.866e-6 deg lasting 1.3553 s;
+  - after a Moshier call, the first strict value is off (Moon 0.146 arcsec) with a SWIEPH flag.
+- **So P4 is false, and no proof-grade enclosure is feasible in scope.** Exhaustive evaluation would take about 8,600 CPU-years;
+  a white-box route encloses a re-implementation, not the provider.
+- **Proposed contract (Option 1):**
+  - PR-1, a 1-arcsec sup-norm premise, and PR-2, 5% on the kinematic inputs;
+  - B bounds the smooth component only (P4 withdrawn); M3 is derived (0.0175 against 0.02);
+  - flicker bands `[lo - w, hi + w]`, w = 2 A / r_min + ulp (E at most 9.15 s); tau_max 118.98 s;
+  - the premise monitor with a liveness control; the clean-state rule; M16 and M17.
+- **Options 2 (observed-classifier) and 3 (white-box)** are for the owner's choice.
+- **Recorded:** R-007, history dependence.
+- **Design checks** (section C2) pass: the CEO's counterexample, the staircase, the negative control, the monitor and M16.
+- **Not done:** no GAP-1 code and no draw; not pushed.
 
 ### 2026-12-18 - Correction C1 supplement: fallback tests and order-dependent results (`ADR-0163` s6.8, `ADR-0164` s10.9)
 
