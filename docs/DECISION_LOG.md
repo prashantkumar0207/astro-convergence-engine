@@ -22701,6 +22701,418 @@ The builder did not reproduce the CEO's work.
 - `docs/ACE_EXECUTION_STATE.md`, current state.
 - The handoff.
 
+
+## ADR-0162 - Muhurta M0 preparation closed (CEO PASS, owner-ratified); bounded FOUNDATION dependency package authorized; `ADR-0160` s6.4 corrected; PR #88 merge and post-merge CI reconciled (owner decision)
+
+- **Date:** 2026-12-18
+- **Status:** **ACCEPTED** (owner decision) for s1 to s5.
+  - s3, s4 and s6 are Claude's records of verified facts. s6.3 is Claude's reading of the instruction, stated for the CEO's and the
+    owner's correction.
+- **Phase:** none entered. MUHURTA stays NOT ENTERED (`docs/Q8_CLOSURE_MATRIX.md` s10).
+
+### 1. Owner instruction
+
+Given in the builder's session on 2026-12-18, after the CEO's private M0 closure disposition (s5.1). No PR comment carries it, and
+this section is its first record. ASCII transcription:
+
+> I ratify the CEO's final M0 preparation PASS and accept the pinned specification, A1 and E-1 closure baseline, including the
+> operational conventions. Authorize the bounded Foundation dependency package in ACE_M0_CLOSURE_CEO_PASS.md. Begin with provider
+> readiness and GAP-1 design. Establish component-specific ADRs, measurable certification gates and CEO design approval before
+> implementation. Continue subsequent dependencies within the approved scope without repeating M0 research. Reconcile the
+> outstanding canonical records at the next authorized update. Preserve certified lineage, H-02 and ADR-0161. No unapproved
+> certified-kernel changes, Muhurta phase entry, protected holdout access, prediction, deployment or merge to main.
+
+This entry is "the next authorized update" the instruction names.
+
+### 2. The M0 authority (PR #85 comment `7762504663`)
+
+- **The record:** PR #85 comment `7762504663`, posted by the owner at 2026-12-16T07:15:47Z, titled as the owner's ratification of
+  the Muhurta R1 planning closure and of bounded M0 preparation.
+- **What it decided, summarized:**
+  - it ratified the R1 planning decisions D1 to D12 and the mandatory pre-freeze conditions C1 to C4;
+  - it authorized bounded, private M0 specification preparation only, under `ADR-0140`, `ADR-0145` and Q8 s10;
+  - it asked for no separate records PR, and for the direction to be recorded by reference at the next appropriate canonical
+    records update. This entry is that record.
+- **Unchanged:** the comment authorized no phase entry, design freeze, implementation, protected draw or merge.
+
+### 3. Correction to `ADR-0160` s6.4 (s6.4 is not edited)
+
+- **What s6.4 says:** "The builder finds no record of a Muhurta M0 authorization in the repository or in the builder's session."
+- **Correction:** that statement was wrong. The authorization is PR #85 comment `7762504663` (s2). It was posted at
+  2026-12-16T07:15:47Z, before `ADR-0160` s6 was written the same day. The builder's search missed it.
+- **Still true:** s6.4's statements that `ADR-0160` neither created nor widened any Muhurta authorization, and that the owner's
+  authorization stood unchanged.
+- **Effect:** the "existing Muhurta M0 authorization" the owner asked `ADR-0160` s6 to preserve is that comment. M0 then ran under
+  it (s5).
+
+### 4. PR #88 merge and post-merge CI reconciled
+
+Verified with `git` and `gh` on 2026-12-18:
+- **Merge:** PR #88 merged at 2026-12-16T10:02:52Z as `f920f14e4eb1f71203cf89aa71aa767a270aac07`.
+  - Parents: `d0ae1f5` (the previous `main`) and `a2ae2e5` (the approved PR head).
+  - Tree `c738c40`, equal to the head's tree.
+- **Post-merge CI:** run `49770489198` (`engine-ci`, push, at `f920f14`), 10:02:55Z to 10:49:55Z, success.
+  - All 4 jobs passed: the oracle gate (PyJHora, hash-pinned), the no-oracle gates on Python 3.12 and 3.11, and the governance gate.
+- **Closure checkpoint:** PR #88 comment `7768037059` (2026-12-16T10:51:08Z).
+- **The CEO's final VARSHAPHAL closure PASS** was relayed by the owner in the builder's session. No PR comment carries it.
+- `ADR-0160` s6 is complete. `main` is `f920f14`.
+
+### 5. Muhurta M0 closure (owner-ratified)
+
+#### 5.1 Pinned, source-safe identifiers
+
+The M0 material stays private to the owner and the builder. It is not published, and no witness content, private path or full
+proposal is recorded here. Each item is identified by its SHA-256:
+
+| Item | SHA-256 |
+|---|---|
+| Base M0 specification (immutable) | `c96f4a1dca4d1699b91df0f39d988cdbc9a89a219f19f1b49232d8b697e12246` |
+| Amendment A1 | `794ad821f996ae1098aaa668f6ae1872f521eac5d2aee88acc8dd4faa0b496b6` |
+| E-1 closure note | `9c0c299c539c554b1afd15bdad772c854fd42350fc5bee522df9f652a37d0451` |
+| E-1 builder reading (sealed before the CEO's reveal) | `fcc831b898482d5127bc27e2d4a71ed8dfb7d8801b763d7e40fa472ea8eb1490` |
+| E-1 CEO reading (sealed) | `000150afd2577ecbf05d1ac8f88a0f38fb1ed2ed90d1cca75e388634a398a706` |
+| Frozen E-1 comparator | `3e9e109acea36a9e71e9d6a68869a0ad5e07a9f32ae6d5d7255769df2138de95` |
+| M0 closure archive (81 files) | `31f192ff7fa65a81dc83d4bff2a5cd81192ef6d971280c525e2f67005929a6f7` |
+| The CEO's final M0 disposition | `0fedb168cdeb704eb26ccd4467b5ccf630c8589d0f35a451adabbe923c284b4b` |
+| The CEO's M0 closure PASS | `792e659d413680718c7ed3797f6c95ebfa19357716108afa6830d06f8f627360` |
+
+#### 5.2 Decision summaries
+
+- **The CEO's closure PASS** covers bounded M0 preparation only. It is not a design freeze, a dependency certification or a
+  Muhurta entry. The CEO re-verified the archive manifest, reran the frozen comparator (36 of 36 agree, no discrepancy) and its
+  controls, enumerated the 648 P-03 cases independently, and reran the amendment check (the planning quotas).
+- **The accepted planning baseline** is the base specification, A1 and the E-1 note together. A1 supersedes the base where they
+  conflict. E-1 removes only the interim unmapped-lord uncertainty.
+- **Rules:** 17 active rules (10 general, 4 purpose, 3 personal), within the approved scope of the single witness W1 for
+  Vidyarambha. No other rule is admitted. There is no forced ranking and no empirical confidence. The Moon self-lord U and the node
+  alternatives are preserved.
+- **Closed:** C1 to C4, Bhadra and E-1 at the source and planning level; B2 to B4 at the specification level, pending provider
+  proof.
+- **PF-7** is accepted as dependency proposals, and **PF-8** as planning parameters. Neither is certified coverage or a certified
+  tolerance.
+- **E-1's limit:** it is agreement between two partially non-blind readers of one witness, not independent authorities and not
+  empirical evidence.
+- **The owner's ratification** (s1) accepts this baseline and its operational conventions.
+- **Not done:** no protected draw; protected validation material stays inaccessible to development.
+
+### 6. The bounded FOUNDATION dependency package (owner decision)
+
+#### 6.1 Authorized
+
+Bounded FOUNDATION dependencies for Muhurta only, in this order:
+1. ephemeris coverage and the provider contracts (readiness);
+2. GAP-1: tithi, karana and yoga ends;
+3. GAP-2: the local sunrise weekday and the sixteen daylight parts;
+4. GAP-3: lagna sign changes only;
+5. GAP-5: event Moon pada and navamsa crossings;
+6. GAP-8: natal nakshatra and sign enclosures only.
+
+#### 6.2 Conditions on every component
+
+- **Before code:** its own ADR, with the design and frozen, measurable exit gates. The gates cover the independent reference and
+  completeness, tolerance, supported domain, boundary, refusal, mutation, lineage and CI.
+- **Then:** the CEO's design and gate approval, recorded before any implementation of that component.
+- **Then:** implementation within the owner's authority, and independently reviewable evidence.
+- **During design:**
+  - the actual local file coverage, including stencil and band margins;
+  - proven positive lower rates, or station-aware safe enclosures;
+  - an invalid or unresolvable binding refuses; a valid binding with an uncertain enclosure gives U;
+  - root-finder error is kept in total enclosures; the boundary inventory and rule-vector validation stay independent; derived
+    transitions are exact per source.
+- **Certified contracts are retained and consumed, not changed:** TRANSIT, RISE_SET, PANCHANGA, TRIKALAM and PARASHARI_DRISHTI.
+  The station-aware enclosures and the geometry seam are specified in the components' own ADRs.
+- **Not added:** lagna navamsa or natal pada; 15-part or 8-part services; new purposes; rule implementations.
+- **No implicit change to a certified file**, including the Swiss Ephemeris boundary and the F1 remediation. A required change to a
+  certified contract needs its own authorization and ADR.
+
+#### 6.3 The builder's reading, for correction
+
+- The instruction authorizes each component's implementation once that component's ADR has the CEO's design and gate approval.
+  The builder will not start any component's code before that approval is recorded.
+- `ADR-0160` s6.4 listed "FOUNDATION implementation" as not authorized. This entry lifts that limit for the bounded package in
+  s6.1 only.
+- If the owner means each implementation to need a further go-ahead, a later entry should say so.
+
+#### 6.4 Not authorized
+
+- Muhurta phase entry, design freeze or implementation (a separate entry and freeze decision comes first).
+- Protected holdout access, or any protected draw.
+- Unapproved certified-kernel changes.
+- Prediction, backend, real data and deployment.
+- Any merge to `main` without the CEO's separate approval.
+
+### 7. Preserved
+
+- **Certified lineage** and Q8 s14: no certified behaviour changes without its own ADR; no second convention; protected holdouts
+  are never accessible.
+- **H-02:** its closure (`ADR-0064`, `ADR-0065`; `TransitEvent.declared_division`) is unchanged. Q8 s10 makes the H-02 seam a
+  Muhurta gate.
+- **F1 (`ADR-0161`):** a mandatory remediation before relevant backend or deployment use. Nothing here changes it.
+
+### 8. Effect
+
+- **Records:** the state, the handoff and `docs/PROJECT_ROADMAP.md` 0.9.0 (section 5 and section 8).
+- **Next:** the GAP-1 design (`ADR-0163`, PROPOSED) for the CEO's design and gate approval. It includes the coverage readiness
+  finding.
+
+
+## ADR-0163 - FOUNDATION provider readiness: the certified providers GAP-1 to GAP-8 consume, and the shared strict ephemeris coverage contract (PROPOSED, for CEO design approval)
+
+- **Date:** 2026-12-18
+- **Status:** **PROPOSED.** Claude's readiness findings (s2, s3) and a proposed shared contract (s4, s5), under `ADR-0162` s6.1 item 1.
+  Nothing here is binding until the CEO approves the design and gates and the owner ratifies.
+- **Changes nothing certified.** No engine file is edited. The one new file is a measurement script, `scripts/foundation_coverage_probe.py`,
+  which is not a gate.
+
+### 1. Scope
+
+- The certified providers the Muhurta dependencies consume, and what they do not supply (s2).
+- The actual strict coverage of the pinned ephemeris files, as A1 s4.2 (B3) requires (s3).
+- One coverage contract for every GAP component's domain guard (s4), with its gate (s5).
+- **Not in scope:** any certified-contract change, the separate Swiss Ephemeris boundary work, and the F1 remediation (`ADR-0161`).
+
+### 2. Provider readiness (read at `f920f14`)
+
+| Provider | What it supplies | What it does not supply |
+|---|---|---|
+| `calc_ut_checked` (`engine/astronomy/ephemeris.py`) | Strict mode raises `EphemerisFallbackError` whenever Swiss Ephemeris falls back to Moshier | No coverage guard; no file-hash check at run time (certifiers record the hashes) |
+| `sidereal_planet_position` | The sidereal longitude and speed PANCHANGA_V1 classifies | - |
+| TRANSIT_V1 `find_crossings` (`ADR-0008`, `ADR-0153`) | One body's sidereal longitude crossings: grid from `speeds.grid_step_days`, station isolation, the tangent rule, non-finite inputs refused, `TransitEvent.declared_division` (`ADR-0065`) | Elongation or sum crossings (it is body-specific); any node but the mean node; **any lower rate bound** (`speeds.MAX_SPEED_DEG_PER_DAY` holds upper bounds only) |
+| PANCHANGA_V1 (`ADR-0055`) | Tithi, karana and yoga at an instant: `division_index` with the 1e-10 promote-up, after `normalize_longitude` | Transition times: `ADR-0055` item 3 defers them to "a later FOUNDATION checkpoint". GAP-1 is that checkpoint |
+| RISE_SET_V1 | Sunrise and sunset; NO_RISE or NO_SET refuses | The local-day partition (GAP-2) |
+| TRIKALAM_V1 | `weekday_index`, the GAP-2 cross-check only | - |
+| PARASHARI_DRISHTI_V1 | Jupiter's aspects 5, 7 and 9 (the U8-d seam) | - |
+
+**Findings:**
+- **R-1, no certified lower rate bound exists.** Each GAP component that relies on monotonicity must certify its own interval-wide
+  lower rate (A1 s4.1 method i) or use station-aware isolation (method ii).
+- **R-2, TRANSIT_V1 cannot find elongation or sum roots** without a kernel change. GAP-1 is therefore a new component over
+  `sidereal_planet_position` (`ADR-0164`). TRANSIT_V1 is not edited.
+- **R-3, PANCHANGA_V1's change points are exact float predicates.** A change from index k-1 to k occurs where
+  `int((v + 1e-10) / span)` reaches k. The last element changes to the first where `normalize_longitude` wraps to 0, not at
+  360 - 1e-10. GAP-1's boundary inventory must reproduce both.
+
+### 3. The coverage finding (measured; reproduced by `scripts/foundation_coverage_probe.py`)
+
+Two runs gave byte-identical output (pyswisseph 2.10.03, the pinned files):
+
+| Quantity | Value |
+|---|---|
+| `sepl_18.se1` header | TT JD 2378496.5 to 2597651.3591467 (DE441) |
+| `semo_18.se1` header | TT JD 2378487.5553707 to 2597656.4574525 |
+| The Swiss Ephemeris 600-year block | TT 1800-01-01 0h (JD 2378496.5) to TT 2400-01-01 0h (JD 2597641.5) |
+| Delta-T at the block edges (engine's ephemeris path set) | 18.902 s; 519.577 s |
+| Sun, first strict OK (UT) | 2378496.505459834 (the block start in UT plus the solar light time, about 491 s) |
+| Moon, first strict OK (UT) | 2378496.499796400 (the block start plus the lunar light time, about 1.3 s) |
+| Sun and Moon, last strict OK in a fresh interpreter (UT) | 2597651.353132263 (the `sepl` header end converted to UT) |
+| Sun and Moon, last strict OK after one failed out-of-range call (UT) | 2597641.493986365 (the block end converted to UT) |
+
+- **The upper edge depends on call history.** Between the block end and the header end (about 9.86 days), strict calls succeed
+  only while the 1800 file is already open. After a failed out-of-range call they raise `EphemerisFallbackError` until a call
+  inside the block reopens it. The probe shows this in order: after a failure at 2597700.5, the Moon at 2597645.5 and 2597650.5
+  refuses; after one call at 2597641.0 the same instants succeed.
+- **Strict mode keeps this safe.** A history-dependent instant refuses; it never returns a Moshier value as Swiss Ephemeris. But a
+  refusal that depends on earlier calls breaks reproducibility. The guard must exclude that stretch.
+- **The lower edge is history-independent** in the probes (fresh, and after a failure at 2378400.5).
+- **Consequence for A1 s4.2 (B3):** A1 requires the coverage to be "read from the files themselves", never from nominal filename
+  dates. The header end is not safe. The history-independent end is the block end, which coincides with the nominal end. The
+  contract (s4) therefore uses the intersection of the header range and the block range, both bound to the pinned file hashes.
+  **This needs the CEO's ruling** as a clarification of A1 s4.2's wording; the builder does not amend A1.
+
+### 4. The proposed shared coverage contract
+
+- **C (UT) = [2378497.5, 2597640.5]**, that is, 1800-01-02 0h UT to 2399-12-31 0h UT.
+  - Lower margin: 0.994 days above the Sun's first strict instant.
+  - Upper margin: 0.994 days below the history-independent end.
+  - It applies to every body whose computation needs `sepl_18.se1` (the Sun to Saturn and the Moon).
+- **The guard (each GAP component, A1 s4.2):**
+  - before the search: `D_req = [t0 - s_lo, t1 + s_hi + tau_max]` must lie inside C. s_lo and s_hi are the component's grid,
+    bracketing and stencil margins; tau_max is its largest proved band half-width;
+  - after the search: every instant actually evaluated, and every proved band, must lie inside C;
+  - any excess refuses, with its own message. A band is never truncated.
+- **Lookback and lookahead** (L and R) belong to the consumer, which adds them to its own D_req. They are not GAP-1's.
+- **Pinning:**
+  - C is a constant of each component, derived from the pinned files;
+  - the certifier re-derives the header range and the block edges, checks the three file SHA-256 values and the pyswisseph
+    version, and fails on any mismatch;
+  - Delta-T is taken from the pinned library with the engine's ephemeris path set; s3 shows that this matters at 1800 (18.902 s
+    initialized against 18.605 s uninitialized).
+- **Not changed:** `calc_ut_checked`, `BUNDLED_RANGE_YEARS` and every certified caller. The contract binds the new components only.
+
+### 5. The coverage gate (part of each component's Gate G)
+
+- **G-COV-1:** the header ranges, the block edges and the file hashes match the pinned values.
+- **G-COV-2:** strict success at C's edges and at seeded instants inside C, in three histories: a fresh interpreter; after a failure
+  above C; after a failure below C.
+- **G-COV-3, negative controls, each refusing with its own message:**
+  - a request whose D_req crosses the lower edge;
+  - one that crosses the upper edge;
+  - one whose post-search band crosses C.
+- **G-COV-4:** a mutant guard using the header end (2597651.35) is killed by the after-failure history probe.
+
+
+## ADR-0164 - GAP-1 `PANCHANGA_TRANSITION_V1`: tithi, karana and yoga transitions - design and frozen exit gates, before code (PROPOSED, for CEO design approval)
+
+- **Date:** 2026-12-18
+- **Status:** **PROPOSED.** Claude's design under `ADR-0162` s6.1 item 2 and s6.2.
+  - No code is written before the CEO approves this design and its gates (`ADR-0162` s6.3).
+  - The numerical values in s3 are planning measurements, not certified values. Gate F certifies them.
+- **Consumes, does not change:** PANCHANGA_V1 (`ADR-0055`), `sidereal_planet_position`, `calc_ut_checked`, `division_index` and
+  `normalize_longitude`. The coverage contract is `ADR-0163` s4.
+- **Fills** the deferral in `ADR-0055` item 3: "element start/end transition timing ... deferred to a later FOUNDATION checkpoint".
+
+### 1. What it computes
+
+For a UT window `[t0, t1)` and a certified profile: every instant at which PANCHANGA_V1's tithi, karana or yoga index changes, the
+indices on both sides, and a proved enclosure of the true change.
+
+- **E(t)** = sidereal Moon minus sidereal Sun longitude (tithi, karana; the ayanamsa cancels).
+- **S(t)** = sidereal Moon plus sidereal Sun longitude (yoga; depends on the profile's ayanamsa).
+- Both come from `sidereal_planet_position(..., strict=True)`, the same call PANCHANGA_V1 makes, so the seam is exact.
+
+### 2. Boundary inventory (exact per source)
+
+- **Karana:** E crosses each value where `int((v + 1e-10) / 6)` changes (60 per cycle). The 60-to-1 change is the wrap of
+  `normalize_longitude` to 0 (`ADR-0163` R-3).
+- **Tithi:** derived, not searched. A tithi change is exactly a karana change from an even index 2m to 2m+1, or from 60 to 1.
+  - Exact in floating point: x/6 = 2(x/12) exactly, because 12 = 2 x 6, so `int((v + 1e-10)/12)` reaches m exactly where
+    `int((v + 1e-10)/6)` reaches 2m.
+  - Each tithi transition reuses its karana transition's bracket and enclosure, so they never disagree.
+- **Yoga:** S crosses each value where `int((v + 1e-10) / (360/27))` changes (27 per cycle). The 27-to-1 change is the wrap to 0.
+- **Counts:** in a window the number of karana (yoga) transitions equals the number of boundary values in the unwrapped interval
+  `(E(t0), E(t1)]` (likewise for S). This holds because both functions are strictly increasing (s3).
+
+### 3. Monotonicity and the enclosure (A1 s4.1, method i)
+
+**Planning measurement:** a sweep over C (`ADR-0163` s4) every 0.25 days (876,573 samples, Swiss Ephemeris speeds):
+
+| Quantity | Min | Max |
+|---|---|---|
+| E' (deg/day) | 10.7409 (UT JD 2419033.00) | 14.3928 |
+| S' (deg/day) | 12.7229 (UT JD 2437496.50) | 16.4194 |
+| abs E'' estimate (finite difference) | - | 0.5158 deg/day^2 |
+| abs S'' estimate | - | 0.5156 deg/day^2 |
+
+- **Certified lower rate:**
+  - `r_min = (min sampled rate) - B x h / 2`, where h is the sample step and B a proved bound on abs F'';
+  - by the mean value theorem, every instant is within h/2 of a sample, so F' >= r_min everywhere in C;
+  - with the planning numbers, B = 2 x 0.516 and h = 0.25 give r_min(E) about 10.61 and r_min(S) about 12.59 deg/day.
+- **B is proved, not assumed:**
+  - the coarse finite-difference maximum is doubled;
+  - a fine sweep (h/25) around the 50 largest coarse estimates and the 50 smallest rates must stay below B;
+  - otherwise the gate fails.
+- **The sidereal correction:** the sweep uses tropical speeds; sidereal S' differs by twice the ayanamsa rate. Gate F bounds that
+  rate per profile by sampling (it is about 0.00004 deg/day) and subtracts twice the bound.
+- **Strictly increasing:** r_min > 0 for E and S. So there are no stations and no near-tangents, and each boundary value is crossed
+  exactly once (method ii is not needed).
+- **The enclosure of each transition:**
+  - `tau = eps / r_min + w`, where eps = 50 arcsec: the TRANSIT_V1 astronomy bound of 25 arcsec per body, for two bodies;
+  - w is the final bracket width (at most 1e-9 day): the root-finder error, kept in the total (A1 s4.1);
+  - planning: tau_E about 113.1 s and tau_S about 95.3 s, both inside PF-8's proposed tau_GAP1 of 150 s.
+- **The certified tau_GAP1:**
+  - the larger of the two, rounded up to the next whole second, applied to all three kinds;
+  - the formula is frozen here, and its value is whatever Gate F produces from certified r_min;
+  - it replaces PF-8's 150 s only through this component's certification, as A1 s4.1 requires.
+- **Element durations,** bounded from the certified rates (an enclosure, not a sample):
+  - tithi: [12 / r_max(E), 12 / r_min(E)], planning [19.8 h, 27.1 h];
+  - karana: half of that, [9.9 h, 13.6 h];
+  - yoga: [(40/3) / r_max(S), (40/3) / r_min(S)], planning [19.3 h, 25.4 h].
+  - **PF-8 s9.2 check** with the planning numbers: 27.1 h + 24.25 h + 2 tau = 51.5 h, which is within L = 72 h. The Muhurta
+    consumer rechecks it with the certified figures.
+
+### 4. Algorithm
+
+1. **Validate** (s6), then run the pre-search guard: `[t0 - h, t1 + h + tau_GAP1]` must lie inside C.
+2. **Grid:** step h = 0.5 day. E and S each move less than 9 deg per step, so unwrapping is unambiguous (less than 180 deg). Each
+   step contains every boundary value in `(F(a), F(b)]` exactly once.
+3. **A bracket-preserving root finder** for each boundary value in each step: bisection, optionally accelerated by Newton steps
+   on the Swiss Ephemeris speeds that are accepted only inside the current bracket. It stops at a bracket of at most 1e-9 day.
+   - The side of every iterate is decided by PANCHANGA_V1's own classification: the old index on the left, the new one on the right.
+   - No tolerance-based test decides a side.
+4. **The transition instant** is the bracket's right end: the first evaluated instant PANCHANGA_V1 classifies as the new element. This
+   keeps `[start, end)`.
+5. **Self-checks:**
+   - the count equals the closed-form count of s2;
+   - the indices advance by exactly 1 (cyclically);
+   - each bracket's ends classify as claimed.
+   Any failure raises an internal-consistency error, never a partial result.
+6. **Post-search guard:** every evaluated instant and every enclosure `[t - tau, t + tau]` lies inside C.
+
+### 5. Output and lineage
+
+For each kind: the index at t0, then the transitions in `[t0, t1)` in order. Each transition carries:
+- the kind, the old and new index, and the bracket (lo, hi);
+- the instant (hi), and the enclosure (hi - tau, hi + tau).
+
+Provenance records: the component version, the profile, the three ephemeris file SHA-256 values, the pyswisseph version, C, h,
+tau_GAP1 and r_min.
+
+### 6. Supported domain and refusals
+
+Each refusal has its own exception class and message, and is never a truncation:
+- a non-finite t0 or t1;
+- t1 <= t0;
+- t1 - t0 > 40 days (the resource bound; Muhurta's extended window is 37 days);
+- strict=False (Moshier is never accepted);
+- a profile that is not certified;
+- the pre-search or post-search coverage guard (`ADR-0163` s4).
+
+An invalid binding refuses. A valid binding always returns finite proved enclosures; turning an enclosure into U is the consumer's
+job (A1 s4.1).
+
+### 7. Module, certifier and CI
+
+- **New files only:**
+  - `engine/astrology/panchanga_transitions.py`;
+  - `scripts/certify_panchanga_transitions.py`, which writes `certification/PANCHANGA_TRANSITION_V1_certification.json` and a report;
+  - `engine/tests/test_panchanga_transitions*.py`;
+  - registration in the scan lists of `scripts/certification_support.py` and in `ENGINE_STATUS` after certification.
+- **The certifier runs in the oracle job,** because Gate C needs PyJHora. This follows `certify_panchanga.py`'s precedent: one
+  artifact per certifier, and no degraded PASS without the oracle.
+- **pytest** (the no-oracle jobs) runs the unit tests and the negative controls.
+- **Capability names:** proposed `panchanga.tithi_transitions`, `panchanga.karana_transitions` and `panchanga.yoga_transitions`.
+  They are subject to the naming review: `ADR-0103`'s grammar is still PROPOSED.
+
+### 8. Frozen exit gates (measurable; all must pass; a skip is a failure)
+
+**Certification set:**
+- one 31-day window per year, 1800 to 2399, with its start seeded inside the year: 600 windows;
+- the profile alternates by year (300 windows per certified profile); E does not depend on the profile, S does;
+- plus the edge windows touching C, for both profiles.
+
+**Runtime budget:** the certifier must finish within 40 minutes on the CI oracle runner (planning: Gate F's full sweep about 20
+minutes on this host, Gates B and D about 7, the engine runs about 7). If it does not, the design returns to the CEO. The set is
+never reduced silently.
+
+| Gate | Requirement | Pass criterion |
+|---|---|---|
+| A, residual and bracket | Every transition | bracket width <= 1e-9 day; PANCHANGA_V1 gives the old index at lo and the new one at hi; 100% |
+| B, completeness against an independent sweep | PANCHANGA_V1 classified every hour across every window (an hour is shorter than the shortest karana bound of 9.9 h) | every index change the sweep sees matches exactly one engine transition in that hour, and there are no extra transitions; counts equal the s2 closed form; 0 discrepancies |
+| C, external oracle | PyJHora `drik` tithi, karana and yoga end times on 300 seeded instants (Linux oracle job) | abs(engine - oracle) <= tau_GAP1 for every case. The interface and any frame offset of the oracle are established before the run and recorded; the tolerance is never widened to fit (`ADR-0064` records a PyJHora longitude bias) |
+| D, seam at interior witnesses | PANCHANGA_V1 at the exact midpoint of every element interval | equals the engine's index; 0 disagreements |
+| E, durations | Every element in the certification set | within the s3 duration enclosure; the empirical extremes are reported |
+| F, rates | r_min and r_max for E and S over all of C (s3), B proved by the fine sweep, the ayanamsa-rate bound per profile | r_min > 0 for both; tau_GAP1 derived by the frozen formula and recorded |
+| G, coverage | G-COV-1 to G-COV-4 (`ADR-0163` s5) | all pass |
+| H, refusals | Each s6 refusal triggered | its own class and message, 100% |
+| I, mutations (each must be killed) | M1 drop one root; M2 shift one root by 3 tau; M3 a 30-day grid (E moves more than 180 deg per step, so unwrapping is ambiguous); M4 yoga from tropical longitudes; M5 tithi from odd karana changes; M6 the 60-to-1 and 27-to-1 wrap changes omitted from the inventory; M7 strict=False accepted; M8 an out-of-coverage request accepted; M9 an enclosure truncated at C; M10 tau from the instantaneous rate at the event (the withdrawn local quotient) | 10 of 10 killed |
+| J, non-invasiveness | The blob hashes of the certified files consumed (s1) and of every existing certifier and artifact | unchanged against `f920f14` |
+| K, lineage and enclosure | The provenance fields of s5; every enclosure's half-width | present and equal to the pinned values; every half-width equals tau_GAP1 |
+| L, CI | The certifier in the oracle job; the unit tests and negative controls in both no-oracle jobs; the report diff-checked | 4 of 4 green at the exact head |
+
+**Holdout:**
+- 100 further windows, drawn by the certifier only after the implementation is frozen;
+- the seed is the SHA-256 of the frozen implementation's commit;
+- they must pass Gates A, B and D with no change to the code.
+
+### 9. Not claimed or done
+
+- No local-day, vara or daylight division (GAP-2).
+- No Muhurta rule and no U assignment.
+- No nakshatra transitions (they are not in GAP-1's scope).
+- No change to PANCHANGA_V1's classification or to TRANSIT_V1.
+- No protected Muhurta material is used.
+- The 50 arcsec eps is relative to the reference standard TRANSIT_V1 certifies, not an absolute astronomical accuracy claim.
+
 ---
 
 ## ADR template (copy, do not edit above the line)

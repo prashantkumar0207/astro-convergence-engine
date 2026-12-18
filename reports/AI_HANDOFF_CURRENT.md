@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | INDEX ONLY - navigation aid, not evidence. See "What this file is" below. |
-| Version | 10.45.0 |
+| Version | 10.46.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-16 (`ADR-0160` s6: VARSHAPHAL phase exited, owner-ratified; `ADR-0161` (F1); merge of PR #88.) |
+| Last updated | 2026-12-18 (`ADR-0162`: M0 closed, FOUNDATION dependency package authorized, `ADR-0160` s6.4 corrected, PR #88 reconciled; `ADR-0163` and `ADR-0164` PROPOSED.) |
 | Review cadence | Regenerate at the start of a session if stale; not load-bearing if it isn't. |
 
 # AI handoff: current state index
@@ -96,6 +96,7 @@ times are UTC; Git's author times are +05:30.
 | S18 | 2026-12-16 | 2026-12-16 | P6 actuals completed; VARSHAPHAL exit audit start | P6, evidenced: the merge `d0ae1f5` at 2026-12-16T04:27:39Z, post-merge CI `49718404947` 4/4 ending 05:30:56Z; from the authorization (after 2026-12-14T17:42:23Z) to the merge about 34.8 calendar hours, including the CEO's second transcription and two HOLD cycles; working days not evidenced, variance against 2 to 3 working days not computed. The exit audit authorized in the builder's session after 05:30:56Z (`ADR-0160` s1). Estimate in force unchanged: the integrated exit 1 working day (S15), judgment-based. Overall 35 to 45 percent and the whole-project ETA TBD unchanged; no new overall estimate inferred | `ADR-0160` s3; PR #87 comments |
 | S19 | 2026-12-16 | 2026-12-16 | VARSHAPHAL exit audit implemented and run | Evidenced: s4 frozen at `5bb2fef` (07:29:13Z), the audit at `7749b84` (07:45:17Z), the last audit change `17a2694` (08:01:53Z); the authorization came after 05:30:56Z (S18), its exact time not evidenced. Builder's work to the records commit is within the same calendar day; working days not evidenced. Estimate in force unchanged: the integrated exit 1 working day (S15), judgment-based, now waiting on CI and the CEO's review. Overall 35 to 45 percent and the whole-project ETA TBD unchanged; no new overall estimate inferred | `ADR-0160` s5 |
 | S20 | 2026-12-16 | 2026-12-16 | VARSHAPHAL exit actuals | Evidenced: the exit audit authorized after 05:30:56Z (S18); s4 frozen at 07:29:13Z; the audit's last change at 08:01:53Z; exact-head CI `49751854730` 08:18:05Z to 09:03:32Z; the exit checkpoint posted afterwards; owner ratification in the builder's session on the same day. The integrated exit was estimated at 1 working day (S15); its actual falls within one calendar day, working time not evidenced. Overall 35 to 45 percent and the whole-project ETA TBD unchanged; no new overall estimate inferred | `ADR-0160` s5 and s6 |
+| S21 | 2026-12-18 | 2026-12-18 | FOUNDATION dependency package: readiness and the GAP-1 design | No estimate for the package or for GAP-1 was recorded before it started, and none is inferred now. Evidenced: the records and designs are on `foundation-gap1-design` (local; its commit times are in Git). Overall 35 to 45 percent and the whole-project ETA TBD unchanged | `ADR-0162` to `ADR-0164` |
 
 **P3 closure record (S5).**
 - **Scope:** P3 `TAJIKA_ASPECT_V1` (`ADR-0155`): geometry and freeze, implementation, certification, one HOLD cycle.
@@ -127,6 +128,28 @@ times are UTC; Git's author times are +05:30.
   - unestimated scope: as listed in S4.
 
 ## Task handoff log (Claude -> ChatGPT, most recent first)
+
+### 2026-12-18 - `ADR-0162`: Muhurta M0 closed and the FOUNDATION dependency package authorized; `ADR-0163` and `ADR-0164` PROPOSED for CEO design approval
+
+- **`ADR-0162` (owner decision):**
+  - the owner ratified the CEO's private M0 closure PASS; M0 is recorded by SHA-256 and decision summaries only (s5);
+  - the M0 authority is PR #85 comment `7762504663` (s2), which corrects `ADR-0160` s6.4's "no record" statement (s3; s6.4 is not
+    edited);
+  - PR #88: merge `f920f14` (parents `d0ae1f5`, `a2ae2e5`; tree equal to the head's), post-merge CI `49770489198` 4/4 (s4);
+  - the bounded FOUNDATION dependency package is authorized: coverage and provider contracts, then GAP-1, -2, -3, -5 and -8, each
+    with its own ADR and gates and the CEO's approval before code (s6). s6.3 is the builder's reading, for correction.
+- **`ADR-0163` (PROPOSED), provider readiness:**
+  - no certified lower rate bound exists; TRANSIT_V1 cannot find elongation or sum roots; PANCHANGA_V1's wrap boundary is at the
+    normalized 0;
+  - **the coverage finding:** strict coverage beyond 2400-01-01 TT depends on call history (the file header reaches about 9.86 days
+    further, but only while the 1800 file is open). Reproduce with `python scripts/foundation_coverage_probe.py`;
+  - the proposed contract C = UT [2378497.5, 2597640.5]; **a CEO ruling is asked** on A1 s4.2's "read from the files" wording.
+- **`ADR-0164` (PROPOSED), GAP-1 `PANCHANGA_TRANSITION_V1`:**
+  - monotone E and S (planning sweep: E' >= 10.74, S' >= 12.72 deg/day), so the enclosure is eps / r_min plus the bracket width;
+    planning tau about 113 s (PF-8 proposed 150 s);
+  - tithi transitions derived exactly from karana transitions; the bracket ends classified by PANCHANGA_V1 itself;
+  - gates A to L, 10 named mutants, and a holdout drawn after the freeze.
+- **Not done:** no GAP-1 code, no certified file changed, no push. Muhurta stays NOT ENTERED.
 
 ### 2026-12-16 - `ADR-0160` s6: VARSHAPHAL phase exit ratified by the owner; `ADR-0161` (F1) recorded; merge of PR #88
 

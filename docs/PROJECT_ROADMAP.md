@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | ACTIVE. **Section 3's dependency ordering is OWNER-RATIFIED (2026-08-13, ADR-0033 D3), Tier-0 is FORMALLY LOCKED (2026-08-13, ADR-0034), and Q8 is CLOSED (2026-08-17, ADR-0048: `docs/Q8_CLOSURE_MATRIX.md` ratified as written); every other section remains unratified.** This document distinguishes completed historical work, currently authorised work, future work and prerequisites, per ADR-0026 D5. It does NOT authorise implementation. Q8's ratification is of the governance framework only - no phase entry is authorised by it, and `ADR-0048` records that Phase G's own exit criteria are not independently confirmed met. |
-| Version | 0.8.0 |
+| Version | 0.9.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-16 (`ADR-0160` s6: VARSHAPHAL exited; `ADR-0161`: F1) |
+| Last updated | 2026-12-18 (`ADR-0162`: Muhurta M0 closed; bounded FOUNDATION dependency package authorized; `ADR-0163`, `ADR-0164` PROPOSED) |
 | Review cadence | TBD |
 
 # Project Roadmap
@@ -170,7 +170,7 @@ template, "awaiting Q8", is retired: Q8 is closed (`ADR-0048`). Phase 0, reposit
 | INTERPRETATION (s7) | Entered 2026-11-26; EXITED 2026-11-30 | `ADR-0133`; `ADR-0138` |
 | CONVERGENCE V1 (s8) | Entered with WP-C1, authorized 2026-12-01; EXITED 2026-12-03 | `ADR-0142`; `ADR-0147` |
 | VARSHAPHAL (s9) | Entered 2026-12-04; EXITED 2026-12-16 | `ADR-0150`; `ADR-0160` s6 |
-| MUHURTA (s10) | NOT ENTERED. Entry is not authorized | `ADR-0160` s6.4 |
+| MUHURTA (s10) | NOT ENTERED. Entry is not authorized. M0 preparation closed (private, recorded by hash); its bounded FOUNDATION dependency package is authorized, each component designed and gated before code | `ADR-0160` s6.4, corrected by `ADR-0162` s3; `ADR-0162` s5 and s6 |
 | PRASHNA (s11) | NOT ENTERED | - |
 | MUNDANE (s12) | NOT ENTERED | - |
 | BTR (s13, orthogonal) | NOT AUTHORIZED | - |
@@ -198,6 +198,7 @@ validation.
 | R-002 | Certification badges read as product readiness | Premature confidence; unsupported external claims | Section 0 of this document; ADR-0026 D2 | TBD |
 | R-003 | Q1 unresolved indefinitely, so the ADR register accumulates PROPOSED entries that are followed in practice as if ratified | Governance becomes decorative | Status vocabulary in OPEN_QUESTIONS.md; this row | TBD |
 | R-004 | F1: record identities differ across hosts (`ADR-0160` s5.4), so a store written on one host fails re-derivation on another | Backend persistence and deployment break or diverge across hosts | `ADR-0161`: a mandatory, separately authorized and certified remediation before relevant backend or deployment use; no identity or kernel change authorized now | Owner |
+| R-005 | Strict ephemeris coverage between 2400-01-01 TT and the file header end depends on call history (`ADR-0163` s3), so a refusal there can depend on earlier calls | Non-reproducible refusals near the upper coverage edge | `ADR-0163` s4: new components guard against a fixed interval inside the history-independent range; certified callers are unchanged and still refuse rather than return Moshier values | Owner |
 
 ## 9. Change history
 | Version | Date | Change |
@@ -210,3 +211,4 @@ validation.
 | 0.6.0 | 2026-08-13 | ADR-0036: ADR-0012 ratified, closing the sign-convention asymmetry. Drishti row annotated; recorded that the conventions are locked in behaviour but not an s12 Locked artifact. No numerical value changed. |
 | 0.7.0 | 2026-08-17 | ADR-0048: `docs/Q8_CLOSURE_MATRIX.md` ratified as written. Q8 CLOSED. Status header, section 3's two Q8 status paragraphs, and section 4's Q8 gate row updated to reflect closure; the ratified ordering itself (unchanged since 0.3.0) is not altered. No phase declared entered; Phase G's own exit criteria separately noted as not independently confirmed met. No numerical value changed. |
 | 0.8.0 | 2026-12-16 | `ADR-0160` s6 and `ADR-0161`. Section 5: the structural template is replaced by the phase status (FOUNDATION to VARSHAPHAL exited; MUHURTA, PRASHNA and MUNDANE not entered), each row from its decision-log entry. Section 2 is marked stale since 0.7.0, with a pointer to the current authorization. Section 8 gains R-004 (F1). Section 3's ratified ordering is not altered. No numerical value changed. |
+| 0.9.0 | 2026-12-18 | `ADR-0162` to `ADR-0164`. Section 5: the MUHURTA row records the M0 closure and the bounded FOUNDATION dependency package (`ADR-0162`); MUHURTA stays NOT ENTERED. Section 8 gains R-005 (the coverage finding, `ADR-0163` s3). Section 3's ratified ordering is not altered. No numerical value changed. |
