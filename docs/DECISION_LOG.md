@@ -22855,6 +22855,15 @@ Bounded FOUNDATION dependencies for Muhurta only, in this order:
 - **Next:** the GAP-1 design (`ADR-0163`, PROPOSED) for the CEO's design and gate approval. It includes the coverage readiness
   finding.
 
+### 9. Later confirmations (2026-12-18, after PR #89 was opened)
+
+- **The owner confirmed s6.3** in the builder's session (ASCII transcription): "ADR-0162 s6.3 interpretation confirmed: approved
+  in-scope component designs may proceed to implementation after CEO design PASS."
+- **The CEO's design review** (PR #89 comment `7847481896`, 2026-12-18T17:01:32Z) accepted this entry's records reconciliation. It
+  also states that no extra per-component owner go-ahead is required within the ratified scope.
+- s6.3's last bullet is therefore answered: no further per-component go-ahead is needed. Coding still starts only after the CEO's
+  design PASS for that component, and nothing merges without the CEO's separate approval.
+
 
 ## ADR-0163 - FOUNDATION provider readiness: the certified providers GAP-1 to GAP-8 consume, and the shared strict ephemeris coverage contract (PROPOSED, for CEO design approval)
 
@@ -22949,6 +22958,103 @@ Two runs gave byte-identical output (pyswisseph 2.10.03, the pinned files):
   - one that crosses the upper edge;
   - one whose post-search band crosses C.
 - **G-COV-4:** a mutant guard using the header end (2597651.35) is killed by the after-failure history probe.
+
+### 6. Correction C1 after the CEO's HOLD (PR #89 comment `7847481896`; design only; 2026-12-18)
+
+The entry stays **PROPOSED**. This section supersedes s4 and s5 where they differ. s1 to s5 are not edited.
+
+#### 6.1 The CEO's coverage ruling (A1 s4.2), as given
+
+- **Necessary, not sufficient:** coverage derived from the file headers (declared, in TT) is necessary but not sufficient.
+- **Support** is the conservative intersection of the declared coverage with the demonstrated history-independent operational
+  coverage, converted to UT and reduced by provider-specific margins.
+- **C = UT [2378497.5, 2597640.5]** is accepted only as a provisional Sun and Moon candidate. It is not a certified all-body
+  contract.
+- **Kept:** the original pins and strict rejection of any fallback.
+- No certified-file change is authorized. M0 is not reopened, and interior GAP-1 work is not blocked by the separate remediation in
+  s6.6.
+
+#### 6.2 Three kinds of coverage, kept distinct
+
+| Kind | What it is | Values (pyswisseph 2.10.03, the pinned files) |
+|---|---|---|
+| Declared | What the files and the engine state; not measured | `ephemeris.py`: "1800-01-01 through 2399-12-31 CE", no time scale. `sepl_18.se1` header TT 2378496.5 to 2597651.3591467; `semo_18.se1` header TT 2378487.5553707 to 2597656.4574525; the file block TT 2378496.5 to 2597641.5 |
+| Verified operational | Where strict calls succeed **in every tested history**, with reproducible outputs (s6.5, G-COV-2). Sun and Moon only | UT [2378496.505459834, 2597641.493986365]. The fresh-process upper edge 2597651.353132263 is **not** operational, because it depends on call history |
+| Supported (provisional) | What a component may serve: the operational range less provider-specific margins | Sun and Moon: C = UT [2378497.5, 2597640.5]. Other bodies: none until their own evidence exists |
+
+#### 6.3 The guard, with both margins (supersedes s4's guard)
+
+**D_req = [t0 - m_lo, t1 + m_hi]**, where each margin is the sum of:
+- the component's band half-width (tau_max) on that side;
+- its stencil margin on that side (any instant it evaluates outside `[t0, t1)`);
+- for a consumer, its lookback L or lookahead R.
+
+The provider's own internal stencil, such as the Sun's light-time evaluation, is already inside the operational edges, because
+those edges were measured per requested instant.
+
+- **Before execution:** the component computes the complete set of instants it will evaluate, and the extent of every band it
+  could produce, and refuses unless all of them lie inside the supported range. Nothing is evaluated first.
+- **After execution:** it verifies every instant actually evaluated, and every band actually produced, against the same range.
+- **Any excess refuses**, with its own message. A band is never truncated.
+
+#### 6.4 Provider identity is verified, not assumed (supersedes s4 "Pinning")
+
+Strict success does not establish file identity.
+
+**At first use in a process, each component:**
+- hashes the three ephemeris files at the path the engine initialized, and requires the pinned SHA-256 values;
+- requires `swe.version` = 2.10.03;
+- after its first strict call, reads the files actually opened (`swe.get_current_file_data`) and requires their names and header
+  ranges to equal the pinned values.
+
+**Any mismatch refuses** with a provider-identity error. The provenance records the **computed** hashes, version and header ranges,
+never the expected constants.
+
+#### 6.5 The coverage gate (supersedes s5)
+
+| Check | Requirement |
+|---|---|
+| G-COV-1 | The identity checks of s6.4 run on the actual files and library, and pass |
+| G-COV-2 | At the supported edges and at seeded interior instants, the Sun and the Moon are computed in three histories: a fresh interpreter, after a failure above C, after a failure below C. The six output values and the return flags must be **bit-identical** across the histories, and the flags must show Swiss Ephemeris. Success alone does not pass |
+| G-COV-3 | Negative controls, each refusing with its own message: D_req crossing the lower edge; D_req crossing the upper edge; a produced band crossing the range after execution |
+| G-COV-4 | A mutant guard using the header end (2597651.35) is killed by the after-failure history |
+| G-COV-5 (new) | A mutant that reports the expected hashes without hashing is killed: a byte-altered copy of one file, at a test path, must refuse |
+
+**Other bodies** need their own G-COV-2 evidence before any component serves them. C is a Sun and Moon contract only.
+
+#### 6.6 The 1800 and 2399 limitations (R-005); separate remediation
+
+Both edges are recorded in `docs/PROJECT_ROADMAP.md` R-005:
+- **The lower edge:** the declared start includes about 7.9 minutes (1800-01-01 00:00 to about 00:07:52 UT) in which the Sun, and
+  with it PANCHANGA_V1's inputs and RISE_SET_V1, refuse in strict mode.
+- **The upper edge:** the declared end includes the minutes after the block end (about 23:51:20 UT on 2399-12-31). The roughly 9.86
+  days after the block end succeed only in some histories.
+
+Certified providers refuse there; they never return a degraded value.
+
+A separate remediation of the certified providers' wording or behaviour needs its own authorization and ADR. It must come **before**
+any affected date guarantee is exposed, or any relevant release. It is not part of this package.
+
+#### 6.7 The CI failure R4 (run `50338446300`), cause and reconciliation
+
+- **The failure:**
+  - 1 of 4 jobs passed (the oracle gate);
+  - the governance gate's C4 reachability step and both no-oracle default gates failed one check, R4: `c4_reachability.json`
+    differs from this run;
+  - 4 tests failed on each Python version (3718 passed).
+- **The cause, reproduced locally:**
+  - `scripts/check_reachability.py` builds its call graph from git-tracked Python files, and the probe calls `calc_ut_checked` and
+    `initialize_ephemeris`;
+  - the builder's earlier local PASS was **not valid evidence**: it ran before the probe was tracked, so the scanner did not see it.
+- **The derived drift, and nothing else:** `--write` adds `scripts.foundation_coverage_probe.main` to the callers of those two
+  functions (`caller_count` 3 to 4 each).
+  - Both functions stay IN_USE_COVERED, and the summary is unchanged: IN_USE_COVERED 413, NOT_IN_USE 162, UNKNOWN 1. Exit clause 2
+    stays satisfied.
+  - Other scripts are already listed as callers in the same report (15 `scripts.` entries), so this is the scanner's ordinary
+    behaviour.
+- **Reconciled** under the owner's instruction to resolve R4: the regenerated report is committed. The scanner is not changed. The
+  probe stays as non-production verification evidence.
+- **The lesson, applied:** every gate in the correction checkpoint is run after `git add`, on the tree as committed.
 
 
 ## ADR-0164 - GAP-1 `PANCHANGA_TRANSITION_V1`: tithi, karana and yoga transitions - design and frozen exit gates, before code (PROPOSED, for CEO design approval)
@@ -23112,6 +23218,246 @@ never reduced silently.
 - No change to PANCHANGA_V1's classification or to TRANSIT_V1.
 - No protected Muhurta material is used.
 - The 50 arcsec eps is relative to the reference standard TRANSIT_V1 certifies, not an absolute astronomical accuracy claim.
+
+### 10. Correction C1 after the CEO's HOLD (PR #89 comment `7847481896`; design only; 2026-12-18)
+
+The entry stays **PROPOSED**. s1 to s9 are not edited. This section supersedes:
+- s2's count rule;
+- s3's rate method and enclosure;
+- s4 steps 3 to 6;
+- s5's output fields;
+- the requirement text of gates A, B, C, F, G and K.
+
+Kept: gates A to L by name, mutants M1 to M10, the 40-minute runtime budget, H-02 and `ADR-0161`. New mutants are numbered from
+M11.
+
+**Design evidence:** `scripts/gap1_design_checks.py`, standard library only, with no engine or ephemeris import. It checks the rules
+below on synthetic functions with independently known answers, and exits 0 only if all of its checks pass.
+
+#### 10.1 G1-D1: rate bounds by a justified acceleration bound (supersedes s3's method and Gate F)
+
+**The defect, accepted:** doubling observed finite differences, plus a local fine sweep, is not a proof. The CEO's synthetic (rate 11
+at the grid points, a compact bump of depth 12 and half-width 0.05 centred between them) has rate -1 at its centre. A sample-derived
+bound certifies it. The design check reproduces this at h = 0.25 and h = 0.5.
+
+**The frozen method.**
+1. **Rates from secants of positions, not from provider speeds.** On the grid (h = 0.5 day) Gate F computes E and S directly with
+   `sidereal_planet_position` for **each certified profile**. For each cell it forms the secant `s_i = (F(t_i+1) - F(t_i)) / h`.
+2. **The interval-wide bound.** If abs F'' <= B on a cell, then every instant in it satisfies
+   `abs(F'(t) - s_i) <= B h / 2` (the mean deviation of a B-Lipschitz function from its average). So:
+   - `r_min = min_i s_i - B h / 2`;
+   - `r_max = max_i s_i + B h / 2`;
+   - plus a numerical allowance of 1e-9 deg/day for rounding in F.
+3. **B is the frozen ceiling, 1.0 deg/day^2.** It must be justified by the derivation below, never taken from the samples.
+
+**The derivation of abs F'' <= B, with its premises.** E'' = lambda_M'' - lambda_S'' and S'' = lambda_M'' + lambda_S'', so
+B >= B_Moon + B_Sun + B_frame + B_num.
+- **Moon, an exact identity.** Project the geocentric position onto the ecliptic. In polar form (rho, lambda):
+  `lambda'' = a_perp / rho - 2 (rho' / rho) lambda'`. The central term of the two-body acceleration has no transverse component,
+  so a_perp is the perturbing acceleration only. Hence
+  `abs lambda'' <= P / rho_min + 2 R1 L1`, where:
+  - **P bounds the perturbing transverse acceleration:** the solar tide `3 GM_Sun r / (R - r)^3` at perihelion and lunar apogee,
+    with planets, oblateness and relativity well below it, and then doubled. Planning value 2 x 0.0618 deg/day^2;
+  - **rho_min** is the minimum projected distance: the sampled minimum distance, less its between-sample slack, times
+    cos(beta_max);
+  - **R1 = sup abs(rho' / rho)** and **L1 = sup lambda'**.
+- **R1 between samples, by Taylor closure:**
+  - `R1 <= max_i (abs f_i + abs f'_i h/2) + M3 (h/2)^2 / 2`, with f = rho'/rho;
+  - f' is computed at each sample from the identity `rho''/rho = lambda'^2 - mu / r^3 + (perturbation) / rho`;
+  - M3 = 0.02 rad/day^3 bounds abs f'' from the same quantities.
+- **L1:** `L1 <= max_i lambda'_i + B h / 2`, a fixed point in B that closes when the derived bound is at most B.
+- **Sun:** the same identity applied to Earth's orbit (e = 0.0168; the Moon's pull on Earth as the perturbation) gives under
+  0.001 deg/day^2. Frozen at B_Sun = 0.002.
+- **Frame:** aberration, light time, nutation, precession and the ayanamsa are bounded by sum(abs A x omega^2) over their published
+  terms, well under 0.001 deg/day^2. Frozen at B_frame = 0.002.
+- **The provider premise (P4, stated, not proved):** the Swiss Ephemeris interpolant of DE441 differs from a dynamically consistent
+  solution by a second-derivative residual of at most 0.01 deg/day^2 (B_num). The basis is its documented 0.001-arcsecond
+  representation precision.
+  - P4 is the one premise about the provider's construction. The stress sweep can contradict it, but cannot prove it.
+- **Provider speeds used as inputs** (lambda', rho' and beta' at the samples) carry the allowance of P4. Gate F compares them with
+  central differences of positions on the stress windows; any disagreement above 1e-4 deg/day or 1e-6 rad/day fails the gate.
+
+**Acceptance conditions (Gate F, all required):**
+- the derived B_Moon + B_Sun + B_frame + B_num is at most 1.0 deg/day^2, recomputed over all of C from the actual samples;
+- r_min > 0 for E and for S under each profile;
+- the stress evidence does not contradict the premises (the fine sweep, h = 0.01, on the 50 smallest secants and the 50 largest
+  second differences, with abs second difference <= B);
+- tau_GAP1 is derived by s10.3's formula.
+
+A failure of any condition fails certification. Nothing is widened.
+
+**Planning numbers** (one nodal cycle on the h = 0.5 grid; Gate F recomputes them):
+- per-sample closure R1 = 0.01892 rad/day;
+- derived B = 0.729 deg/day^2, against the ceiling of 1.0;
+- r_min(E) = 10.49 and r_max(E) = 14.64 deg/day; r_min(S) = 12.47 and r_max(S) = 16.67;
+- **planning tau_GAP1 = 115 s**;
+- durations: tithi up to 27.45 h; karana at least 9.83 h;
+- the PF-8 L check gives 51.77 h, within 72 h.
+
+**Stress evidence, not proof:** the 876,573-sample sweep of s3 and the fine sweeps.
+
+**New control and mutant:**
+- **M11:** a bound taken from sampled differences is used.
+- **The control:** the CEO's synthetic, with its true sup abs F'' (about 520.9 deg/day^2). The frozen procedure refuses it at
+  h = 0.25 and at h = 0.5 (r_min about -57.01 and -120.67). The mutant certifies it (r_min 11.0), so M11 is killed.
+
+#### 10.2 G1-D2: the event representative and window membership (supersedes s2's count and s4 steps 3 to 6)
+
+**The defect, accepted:** with output `[t0, t1)` and inventory `(F(t0), F(t1)]`, the CEO's synthetic (targets 6 and 12, F(t0) = 6,
+F(t1) = 12) returns 12 instead of 6.
+
+**Definitions, all on floating-point instants:**
+- **c(t):** PANCHANGA_V1's own classification at t, with its normalization, 1e-10 promotion and top clamp. The component calls the
+  certified functions; it does not copy them.
+- **K(t), the cumulative ordinal:** `count x cycle + (c(t) - 1)`. The cycle is the one consistent with c(t):
+  `round((F(t) - span (c - 1) - span / 2) / 360)`. This needs the unwrapped F to within half a cycle only, and it is exact through
+  the wrap (60 to 1, 27 to 1) and the top clamp.
+- **A transition with target ordinal j:**
+  - a pair of **adjacent floats** (lo, hi) with K(lo) < j <= K(hi);
+  - **its representative is hi:** the first float with K >= j;
+  - this is an exact classifier transition, with no tolerance. The float spacing near JD 2.4e6 is about 4.7e-10 day.
+- **Membership:** a transition belongs to `[t0, t1)` if and only if `t0 <= hi < t1`.
+- **The index at t0** is c(t0).
+- **The count:** the number of transitions equals `K(prev(t1)) - K(prev(t0))`, where prev is the next float below.
+
+**Search:**
+- the grid starts at prev(t0) and ends at prev(t1), with points t0 + k h in between (h = 0.5);
+- for every j in `(K(g_i), K(g_i+1)]` of each cell, a bisection over floats down to adjacent floats;
+- **the side is decided by the per-target ordinal comparison K(mid) >= j.** A third index is never a side of the current target;
+- the bisection is bracket-preserving, and Newton steps on the provider speeds are optional, accepted only inside the bracket;
+- a cell may hold several targets.
+
+**The self-checks (an internal-consistency error, never a partial result):**
+- the count equals the closed form;
+- the ordinals are consecutive;
+- every bracket is two adjacent floats with K(lo) < j <= K(hi);
+- K is non-decreasing at every evaluated instant.
+
+**No physical-root claim:** (lo, hi) locates the classifier's change, not a physical root. The physical position is claimed only
+within the reference-relative envelope (s10.3).
+
+**Design-check controls, all against an independent reference** (an analytic solve, then a walk over adjacent floats):
+- the CEO's counterexample, with tolerance 0 and with 1e-10: exactly the boundary 6, represented at t0;
+- a boundary reached exactly at t1, and exactly at t0;
+- a one-float and a two-float window;
+- two roots in one 0.5-day cell;
+- three roots in one cell (synthetic, 40 deg/day);
+- the karana wrap and top clamp, and the yoga wrap;
+- a 31-day window (64 events).
+
+All of them agree, with the closed-form count and adjacent-float brackets.
+
+**New mutants:**
+- **M12:** the old inventory `(F(t0), F(t1)]`. Killed: it returns 12.
+- **M14:** a "new index only" side test. Killed on the three-root cell.
+
+Real E and S move at most about 7.4 deg per cell, so a midpoint cannot land on a third index there. The rule is still general.
+
+#### 10.3 G1-D3: the bracket and the envelope kept apart; the reference budget and the oracle frozen (supersedes s3's enclosure, s5, Gates C and K)
+
+**Two different outputs:**
+- **The classifier transition** (lo, hi): exact and internal (s10.2).
+- **The reference-relative envelope** `[hi - tau, hi + tau]`, with `tau = eps_ref / r_min + (hi - lo)`. It encloses where an
+  admissible reference convention places the same transition (`ADR-0163`, A1 s4.1 method i). **It is not an absolute astronomical
+  accuracy claim.**
+
+**eps_ref = 50 arcsec for E and for S,** derived from published constants only, before any measurement (the `ADR-0097` method):
+- **The admissible conventions:** apparent or geometric positions for each body, on the same equinox and the same Swiss Ephemeris
+  ayanamsa mode.
+- **Their worst-case difference:**
+
+| Term | Value |
+|---|---|
+| Sun aberration, kappa / (1 - e_max) (kappa = 20.49552 arcsec; e_max = 0.016792 over 1800 to 2400) | 20.8456 arcsec |
+| Moon aberration, kappa / ((1 - e_max) cos 5.4 deg) | 20.9385 arcsec |
+| Moon light time, 1.36 s at 16.5 deg/day | 0.9350 arcsec |
+| Ephemeris and rounding | 1.00 arcsec |
+| **Sum** | **43.72 arcsec**, a margin of 6.28 to 50 |
+
+- The two aberrations can add in E (near full moon) and in S, so the sum is not halved.
+- The frozen per-body 25 arcsec of TRANSIT_V1 is **not** used: it is a Sun-anchored standard, and the Moon's terms exceed it.
+- **Applicability:** Sun and Moon only, over C. kappa is constant, and e_max is taken over the whole range. Both profiles are
+  covered, because the ayanamsa is the same in both conventions and cancels from the difference.
+- A convention outside this set (another ayanamsa formula, the mean equinox, another time base) is **not** covered by the envelope.
+  It is handled only by explicit conversion in Gate C2.
+
+**Gate C, frozen procedure:**
+- **C0, before any validation case is run:** a frame-establishment record, reviewed by the CEO and appended to this entry. From the
+  pinned PyJHora 4.8.7 source, it records:
+  - the flags for each body (apparent or geometric), the equinox and nutation handling, and the ayanamsa for each profile;
+  - the time base of the returned end times and the exact conversion to UT JD (the test place is longitude 0, offset 0);
+  - its root-finding method, and an analytic bound eps_or on its time error.
+
+  If eps_or cannot be bounded from the source, Gate C stops and returns to the CEO. It is not substituted or tuned.
+- **C1:** `abs(t_engine - t_oracle) <= tau_GAP1 + eps_or + eps_tc`, where eps_tc is the time-conversion bound. Applied only if C0
+  places the oracle's convention in the admissible set.
+- **C2 (the `ADR-0097` residual form):** `abs(t_engine - (t_oracle + dt_conv)) <= eps_or + eps_tc + 1 s`.
+  - dt_conv = dF / F' at the event, where dF is the convention difference computed exactly from Swiss Ephemeris in both
+    conventions.
+  - C2 is invariant to a bias common to both, so a bias injected into the engine is caught in either direction.
+- **The set:** 300 seeded instants, 150 per profile, from a generator independent of the engine.
+- **No bound is widened after any case is seen.**
+
+**Gate K adds:** every envelope's half-width equals `eps_ref / r_min + (hi - lo)` with the certified r_min, and every bracket is
+two adjacent floats.
+
+#### 10.4 Revised requirement text of gates A, B, C, F, G and K (names, order and pass/fail meaning kept)
+
+| Gate | Requirement (revised) | Pass criterion |
+|---|---|---|
+| A | Every transition: brackets of adjacent floats, K(lo) < j <= K(hi), representative hi, membership `[t0, t1)` | 100% |
+| B | The independent hourly sweep with PANCHANGA_V1. The shortest karana bound is 9.83 h. The prev(t0) and prev(t1) endpoints and the closed-form count are included | 0 discrepancies |
+| C | C0 recorded and approved before validation; C1 and C2 as in s10.3 | every case; nothing widened |
+| F | s10.1's method and acceptance conditions, per profile; M11's control refuses | all conditions hold |
+| G | G-COV-1 to G-COV-5 (`ADR-0163` s6.5); the s10.5 pre-execution and post-execution guard | all pass |
+| K | Provenance from computed identity values (`ADR-0163` s6.4); envelope half-widths and brackets as in s10.3 | all present and equal |
+
+D, E, H, I, J and L are unchanged in substance:
+- **E's duration enclosure** now uses r_min and r_max from s10.1;
+- **I's mutant list** is extended by M11 to M14.
+
+#### 10.5 The guard (applies `ADR-0163` s6.3)
+
+- **Before execution:** the component computes the evaluated set (prev(t0), the grid, prev(t1)) and its worst-case bands
+  `[t0 - tau_GAP1, t1 + tau_GAP1]`, and checks that all of them lie inside the supported range, so m_lo = m_hi = tau_GAP1 plus one
+  ulp. It also runs the provider identity checks (`ADR-0163` s6.4). Only then does it evaluate anything.
+- **After execution:** it verifies every instant actually evaluated (bisection included) and every envelope produced.
+- **Refusals:** each with its own class, adding the provider-identity refusal to s6's list.
+
+#### 10.6 Mutants added
+
+- **M11:** B taken from sampled differences (s10.1).
+- **M12:** the `(F(t0), F(t1)]` inventory (s10.2).
+- **M13:** provenance reports the expected hashes without hashing the files (`ADR-0163` G-COV-5).
+- **M14:** a third index treated as a side (s10.2).
+
+With M1 to M10, all 14 must be killed.
+
+#### 10.7 The holdout, clarified (s8)
+
+- **Authority:** `ADR-0162` s6.2 and the CEO's design PASS. It needs no protected material and no further go-ahead.
+- **Calculation-only:** 100 windows of dates and profiles. No Muhurta material, protected or otherwise, is read. Existing protected
+  material stays inaccessible to development.
+- **Independent generation:** a generator in the certifier, using only the standard library, seeded by the SHA-256 of the frozen
+  implementation commit's identifier. It is not derived from engine output.
+- **Drawn once, after the freeze.** There is no redraw and no tuning, and every result is recorded.
+  - A failure returns to the CEO.
+  - Any later code change needs a new freeze commit, and so a new holdout. The failed one stays on record.
+- **No draw now.**
+
+#### 10.8 The runtime budget (kept at 40 minutes)
+
+Planning on the builder's host (about 0.47 ms per strict call):
+
+| Item | Time |
+|---|---|
+| Gate F at h = 0.5 for 2 profiles and 2 bodies (1.75 million calls; the closure inputs come from the same calls) | about 14 min |
+| Gates B and D | about 7 min |
+| The engine runs | about 7 min |
+| Gate C and G-COV | a few minutes |
+| **Total** | **under 30 min** |
+
+If the CI oracle runner exceeds 40 minutes, the design returns to the CEO. The set is never reduced silently.
 
 ---
 

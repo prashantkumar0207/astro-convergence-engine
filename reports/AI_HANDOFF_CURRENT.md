@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | INDEX ONLY - navigation aid, not evidence. See "What this file is" below. |
-| Version | 10.46.0 |
+| Version | 10.47.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-18 (`ADR-0162`: M0 closed, FOUNDATION dependency package authorized, `ADR-0160` s6.4 corrected, PR #88 reconciled; `ADR-0163` and `ADR-0164` PROPOSED.) |
+| Last updated | 2026-12-18 (Correction C1 after the CEO's HOLD on PR #89: `ADR-0164` s10, `ADR-0163` s6, `ADR-0162` s9; R4 reconciled.) |
 | Review cadence | Regenerate at the start of a session if stale; not load-bearing if it isn't. |
 
 # AI handoff: current state index
@@ -97,6 +97,7 @@ times are UTC; Git's author times are +05:30.
 | S19 | 2026-12-16 | 2026-12-16 | VARSHAPHAL exit audit implemented and run | Evidenced: s4 frozen at `5bb2fef` (07:29:13Z), the audit at `7749b84` (07:45:17Z), the last audit change `17a2694` (08:01:53Z); the authorization came after 05:30:56Z (S18), its exact time not evidenced. Builder's work to the records commit is within the same calendar day; working days not evidenced. Estimate in force unchanged: the integrated exit 1 working day (S15), judgment-based, now waiting on CI and the CEO's review. Overall 35 to 45 percent and the whole-project ETA TBD unchanged; no new overall estimate inferred | `ADR-0160` s5 |
 | S20 | 2026-12-16 | 2026-12-16 | VARSHAPHAL exit actuals | Evidenced: the exit audit authorized after 05:30:56Z (S18); s4 frozen at 07:29:13Z; the audit's last change at 08:01:53Z; exact-head CI `49751854730` 08:18:05Z to 09:03:32Z; the exit checkpoint posted afterwards; owner ratification in the builder's session on the same day. The integrated exit was estimated at 1 working day (S15); its actual falls within one calendar day, working time not evidenced. Overall 35 to 45 percent and the whole-project ETA TBD unchanged; no new overall estimate inferred | `ADR-0160` s5 and s6 |
 | S21 | 2026-12-18 | 2026-12-18 | FOUNDATION dependency package: readiness and the GAP-1 design | No estimate for the package or for GAP-1 was recorded before it started, and none is inferred now. Evidenced: the records and designs are on `foundation-gap1-design` (local; its commit times are in Git). Overall 35 to 45 percent and the whole-project ETA TBD unchanged | `ADR-0162` to `ADR-0164` |
+| S22 | 2026-12-18 | 2026-12-18 | GAP-1 design correction C1 (CEO HOLD, PR #89 comment `7847481896`) | No estimate was recorded for the correction, and none is inferred. Evidenced: the HOLD at 17:01:32Z; the correction commit's time is in Git. Overall 35 to 45 percent and the whole-project ETA TBD unchanged | `ADR-0163` s6, `ADR-0164` s10 |
 
 **P3 closure record (S5).**
 - **Scope:** P3 `TAJIKA_ASPECT_V1` (`ADR-0155`): geometry and freeze, implementation, certification, one HOLD cycle.
@@ -128,6 +129,29 @@ times are UTC; Git's author times are +05:30.
   - unestimated scope: as listed in S4.
 
 ## Task handoff log (Claude -> ChatGPT, most recent first)
+
+### 2026-12-18 - Correction C1 after the CEO's HOLD on PR #89: G1-D1 to D3 and CI R4 (design only; both entries stay PROPOSED)
+
+- **G1-D1** (`ADR-0164` s10.1): rates from per-profile secants of directly computed sidereal E and S, minus B h / 2.
+  - B is a frozen 1.0 deg/day^2 ceiling, justified by a dynamical derivation (an exact polar identity for the Moon, a Taylor closure
+    between samples, stated premises including the provider premise P4), never by samples.
+  - Planning: derived B 0.729; r_min(E) 10.49; tau_GAP1 115 s.
+  - M11 (the hidden excursion) is killed.
+- **G1-D2** (s10.2): exact classifier transitions to adjacent floats.
+  - The representative is the first float with K >= j; membership is `t0 <= hi < t1`; the count is K(prev t1) - K(prev t0).
+  - The side test is per-target ordinal. M12 and M14 are killed. There is no physical-root claim from the bracket.
+- **G1-D3** (s10.3, `ADR-0163` s6):
+  - the bracket and the reference-relative envelope are kept apart; eps_ref = 50 arcsec from published constants (two-body sum
+    43.72 arcsec), with the 25 arcsec TRANSIT standard not reused;
+  - Gate C has a frozen C0 frame record before validation, then C1 and C2;
+  - D_req has both margins, checked before execution and verified after;
+  - provider identity is computed (M13);
+  - G-COV-2 requires bit-identical outputs and flags; C is a Sun and Moon contract only.
+- **CI R4:** the probe is a git-tracked caller of two engine functions. The derived reachability drift is regenerated; the scanner is
+  unchanged. The earlier local PASS was invalid, because it ran before the probe was tracked.
+- **Design evidence:** `python scripts/gap1_design_checks.py` (standard library only) exits 0.
+- **Kept:** gates A to L, M1 to M10, the 40-minute budget, H-02 and `ADR-0161`. The holdout is clarified (s10.7).
+- **Not done:** no GAP-1 code, no protected draw, no certified-file change, no merge.
 
 ### 2026-12-18 - `ADR-0162`: Muhurta M0 closed and the FOUNDATION dependency package authorized; `ADR-0163` and `ADR-0164` PROPOSED for CEO design approval
 

@@ -1,0 +1,291 @@
+"""
+GAP-1 design checks for the correction C1 of ADR-0164 (CEO HOLD, PR #89).
+
+Design evidence only. Standard library only: no engine import, no ephemeris,
+no protected material. It is not a certification gate and certifies nothing.
+It checks the frozen design rules on synthetic functions, where the right
+answer is known independently:
+
+  D2  the event representative and window membership: the inventory rule
+      (padded grid, per-target ordinal bisection to adjacent floats,
+      membership [t0, t1)) against an independent reference (analytic
+      solve, then a walk over adjacent floats), on the CEO's counterexample,
+      exact start and end, adjacent-float windows, two roots in one cell,
+      the wrap and the top clamp; mutants M12 and M14 must be killed;
+  D1  the hidden between-grid excursion: a sample-derived acceleration bound
+      accepts a non-monotone function, the frozen procedure (a justified
+      bound, then secant minus B h / 2) refuses it; mutant M11 is killed;
+  D3  the arithmetic of the reference-relative angular budget and of the
+      planning envelope, from published constants and the planning inputs.
+
+Usage:  python scripts/gap1_design_checks.py      (exit 0 = all checks pass)
+"""
+
+from __future__ import annotations
+
+import math
+import sys
+
+INF = math.inf
+FAILURES: list[str] = []
+
+
+def check(label: str, condition: bool, detail: str = "") -> None:
+    print(f"  {'PASS' if condition else 'FAIL'}  {label}" + (f"  ({detail})" if detail else ""))
+    if not condition:
+        FAILURES.append(label)
+
+
+# ---------------------------------------------------------------- classifier
+# Mirrors PANCHANGA_V1's rule for the synthetic checks: normalize to [0, 360),
+# promote-up by `tol`, clamp to count - 1. The component will call the
+# certified functions themselves; this copy exists only so the checks are
+# self-contained.
+
+def classify(value: float, span: float, count: int, tol: float) -> int:
+    v = value % 360.0
+    if v >= 360.0:
+        v = 0.0
+    index = int((v + tol) / span)
+    return min(index, count - 1) + 1
+
+
+def ordinal(F, t: float, span: float, count: int, tol: float) -> int:
+    """Cumulative ordinal K(t) = count * cycle + (index - 1). The cycle is
+    the one consistent with the classified index, so the unwrapped value
+    only has to be right to within half a cycle."""
+
+    value = F(t)
+    c = classify(value, span, count, tol)
+    cycle = round((value - span * (c - 1) - span / 2.0) / 360.0)
+    return cycle * count + (c - 1)
+
+
+# --------------------------------------------------------- the frozen rule
+
+def inventory(F, t0: float, t1: float, h: float, span: float, count: int, tol: float,
+              predicate: str = "ordinal") -> list[tuple[int, float, float]]:
+    """Events (target ordinal, lo, hi) with hi in [t0, t1); lo, hi adjacent floats."""
+
+    a = math.nextafter(t0, -INF)
+    b = math.nextafter(t1, -INF)
+    grid = [a]
+    k = 1
+    while t0 + k * h < b:
+        grid.append(t0 + k * h)
+        k += 1
+    grid.append(b)
+    events = []
+    for g_lo, g_hi in zip(grid, grid[1:]):
+        k_lo = ordinal(F, g_lo, span, count, tol)
+        k_hi = ordinal(F, g_hi, span, count, tol)
+        for j in range(k_lo + 1, k_hi + 1):
+            lo, hi = g_lo, g_hi
+            while math.nextafter(lo, INF) < hi:
+                mid = lo + (hi - lo) / 2.0
+                if not lo < mid < hi:
+                    mid = math.nextafter(lo, INF)
+                km = ordinal(F, mid, span, count, tol)
+                if predicate == "ordinal":
+                    right = km >= j
+                else:  # mutant M14: only the "new index" counts as the right side
+                    right = km == j
+                if right:
+                    hi = mid
+                else:
+                    lo = mid
+            events.append((j, lo, hi))
+    return [e for e in events if t0 <= e[2] < t1]
+
+
+def reference(F0: float, rate: float, tref: float, t0: float, t1: float,
+              span: float, count: int, tol: float) -> list[tuple[int, float, float]]:
+    """Independent: for linear F, solve each boundary analytically, then walk
+    adjacent floats to the exact first float at or beyond the target ordinal."""
+
+    F = lambda t: F0 + rate * (t - tref)
+    k_first = ordinal(F, math.nextafter(t0, -INF), span, count, tol)
+    k_last = ordinal(F, math.nextafter(t1, -INF), span, count, tol)
+    out = []
+    for j in range(k_first + 1, k_last + 1):
+        cycle, pos = divmod(j, count)
+        value = 360.0 * cycle + (span * pos - tol if pos else 0.0)
+        t = tref + (value - F0) / rate
+        while ordinal(F, t, span, count, tol) >= j:
+            t = math.nextafter(t, -INF)
+        while ordinal(F, t, span, count, tol) < j:
+            t = math.nextafter(t, INF)
+        if t0 <= t < t1:
+            out.append((j, math.nextafter(t, -INF), t))
+    return out
+
+
+def old_rule(F0: float, rate: float, tref: float, t0: float, t1: float, span: float) -> list[float]:
+    """Mutant M12, the withdrawn inventory: boundary values in (F(t0), F(t1)]."""
+
+    f0, f1 = F0 + rate * (t0 - tref), F0 + rate * (t1 - tref)
+    first = math.floor(f0 / span) + 1
+    return [k * span for k in range(first, math.floor(f1 / span) + 1)]
+
+
+def d2_checks() -> None:
+    print("D2  event representative and window membership")
+    JD = 2451545.0
+    ulp = math.nextafter(JD, INF) - JD
+    cases = []
+
+    # The CEO's counterexample: targets 6 and 12, F(t0) = 6, F(t1) = 12, monotone,
+    # read here with an exact (tol = 0) classifier.
+    rate = 12.0
+    t0, t1 = JD, JD + 0.5
+    cases.append(("CEO counterexample, tol 0", 6.0, rate, t0, t0, t1, 6.0, 60, 0.0))
+    # The same with the certified 1e-10 promotion.
+    cases.append(("CEO counterexample, tol 1e-10", 6.0, rate, t0, t0, t1, 6.0, 60, 1e-10))
+    # A boundary exactly at the window end, and exactly at its start.
+    cases.append(("boundary value reached exactly at t1", 0.5, rate, t0, t0, t0 + 11.5 / rate, 6.0, 60, 1e-10))
+    cases.append(("boundary value reached exactly at t0", 12.0 - 1e-10, rate, t0, t0, t0 + 0.25, 6.0, 60, 1e-10))
+    # Adjacent-float windows around an event.
+    cases.append(("one-float window [t, t + ulp)", 6.0 - 1e-10, rate, t0, t0, t0 + ulp, 6.0, 60, 1e-10))
+    cases.append(("two-float window ending at the event", 6.0 - 1e-10 - rate * ulp, rate, t0, t0, t0 + ulp, 6.0, 60, 1e-10))
+    # Two karana roots in one 0.5-day cell (15 deg/day crosses 6 and 12 in one cell).
+    cases.append(("two roots in one 0.5-day cell", 5.9, 15.0, t0, t0, t0 + 2.0, 6.0, 60, 1e-10))
+    # Synthetic only (real E and S move at most about 7.4 deg per cell): three
+    # roots in one cell, so a bisection midpoint lands on a third index.
+    cases.append(("three roots in one cell (synthetic 40 deg/day)", 5.9, 40.0, t0, t0, t0 + 2.0, 6.0, 60, 1e-10))
+    # The wrap (60 -> 1) and the top clamp just below 360; yoga's span too.
+    cases.append(("wrap and top clamp, karana", 359.0, 14.0, t0, t0, t0 + 1.0, 6.0, 60, 1e-10))
+    cases.append(("wrap, yoga span 40/3", 359.0, 16.0, t0, t0, t0 + 1.0, 360.0 / 27.0, 27, 1e-10))
+    cases.append(("long window, 31 days", 3.0, 12.3, t0, t0, t0 + 31.0, 6.0, 60, 1e-10))
+
+    for label, F0, r, tref, a, b, span, count, tol in cases:
+        F = lambda t, F0=F0, r=r, tref=tref: F0 + r * (t - tref)
+        got = inventory(F, a, b, 0.5, span, count, tol)
+        ref = reference(F0, r, tref, a, b, span, count, tol)
+        k_a = ordinal(F, math.nextafter(a, -INF), span, count, tol)
+        k_b = ordinal(F, math.nextafter(b, -INF), span, count, tol)
+        adjacent = all(math.nextafter(lo, INF) == hi for _, lo, hi in got)
+        check(f"{label}: inventory equals reference", got == ref, f"{len(got)} event(s)")
+        check(f"{label}: count equals K(prev t1) - K(prev t0)", len(got) == k_b - k_a)
+        check(f"{label}: every bracket is two adjacent floats", adjacent)
+
+    # The CEO's expected answer, stated independently: with an exact classifier
+    # the event at F = 6 starts at t0 and belongs to [t0, t1); F = 12 is at t1
+    # and does not.
+    F = lambda t: 6.0 + 12.0 * (t - JD)
+    got = inventory(F, JD, JD + 0.5, 0.5, 6.0, 60, 0.0)
+    check("CEO counterexample: exactly the boundary 6, represented at t0",
+          [(j % 60, hi) for j, _, hi in got] == [(1, JD)])
+    check("M12 (old inventory (F(t0), F(t1)]) killed: it returns 12, not 6",
+          old_rule(6.0, 12.0, JD, JD, JD + 0.5, 6.0) == [12.0])
+
+    # M14: the "new index only" predicate mis-sides a third index (three roots in a cell).
+    F = lambda t: 5.9 + 40.0 * (t - JD)
+    good = inventory(F, JD, JD + 2.0, 0.5, 6.0, 60, 1e-10)
+    bad = inventory(F, JD, JD + 2.0, 0.5, 6.0, 60, 1e-10, predicate="equality")
+    check("M14 (third index treated as a side) killed", bad != good,
+          f"ordinal {len(good)} events, mutant differs")
+
+
+# --------------------------------------------------------------------- D1
+
+def bump(x: float) -> float:
+    """C-infinity compact bump on (-1, 1), maximum 1 at 0."""
+
+    return math.exp(1.0 - 1.0 / (1.0 - x * x)) if abs(x) < 1.0 else 0.0
+
+
+def d1_checks() -> None:
+    print("D1  the hidden between-grid excursion (the CEO's synthetic)")
+    centre, half, depth, base = 100.125, 0.05, 12.0, 11.0
+    rate = lambda t: base - depth * bump((t - centre) / half)
+    # F by numerical integration of the rate (fine Simpson), exact enough here.
+    def F(t: float, n: int = 4000) -> float:
+        a = 99.0
+        hstep = (t - a) / n
+        s = rate(a) + rate(t)
+        for i in range(1, n):
+            s += (4 if i % 2 else 2) * rate(a + i * hstep)
+        return s * hstep / 3.0
+
+    check("true rate at the midpoint is -1 (non-monotone)", abs(rate(centre) + 1.0) < 1e-12, f"{rate(centre):.6f}")
+    killed = []
+    for h, grid in ((0.25, (100.0, 100.25)), (0.5, (100.0, 100.5))):
+        sampled = [rate(g) for g in grid]
+        # Rejected method: doubled observed finite difference of sampled rates.
+        b_obs = 2.0 * abs(sampled[1] - sampled[0]) / h
+        r_min_rejected = min(sampled) - b_obs * h / 2.0
+        # Frozen procedure: secant of F over the cell, minus a justified B h / 2.
+        # For a synthetic function the justified B is its true sup |F''|,
+        # computed analytically-dense here (the premises of the real bound do
+        # not hold for it).
+        xs = [centre - half + i * (2 * half) / 20000 for i in range(20001)]
+        b_true = max(abs(rate(x + 1e-7) - rate(x - 1e-7)) / 2e-7 for x in xs)
+        secant = (F(grid[1]) - F(grid[0])) / h
+        r_min_frozen = secant - b_true * h / 2.0
+        check(f"h={h}: the rejected sample-derived bound accepts it (the defect)", r_min_rejected > 0,
+              f"r_min {r_min_rejected:.3f}")
+        check(f"h={h}: the frozen procedure refuses it (r_min <= 0)", r_min_frozen <= 0,
+              f"B {b_true:.1f} deg/d^2, r_min {r_min_frozen:.2f}")
+        killed.append(r_min_rejected > 0 and r_min_frozen <= 0)
+    check("M11 (B from sampled differences) killed: the control expects refusal, the mutant accepts",
+          all(killed))
+
+
+# --------------------------------------------------------------------- D3
+
+def d3_checks() -> None:
+    print("D3  reference-relative angular budget and the planning envelope")
+    kappa = 20.49552                       # IAU 2009 constant of aberration, arcsec
+    e = lambda T: 0.016708634 - 0.000042037 * T - 0.0000001267 * T * T   # T: Julian centuries from J2000
+    e_max = max(e((year - 2000) / 100.0) for year in range(1800, 2401))
+    beta_max = 5.4                         # deg, bound on lunar latitude
+    sun = kappa / (1.0 - e_max)
+    moon = kappa / ((1.0 - e_max) * math.cos(math.radians(beta_max)))
+    light_time_moon = 1.36 / 86400.0 * 16.5 * 3600.0   # 1.36 s light time x 16.5 deg/day bound, arcsec
+    ephemeris_rounding = 1.00
+    total = sun + moon + light_time_moon + ephemeris_rounding
+    print(f"    e_max 1800-2400 {e_max:.6f}; Sun {sun:.4f}\"; Moon {moon:.4f}\"; light time {light_time_moon:.4f}\"; "
+          f"ephemeris/rounding {ephemeris_rounding:.2f}\"; sum {total:.4f}\"")
+    check("two-body budget <= 50 arcsec, margin >= 5 arcsec", total <= 45.0, f"margin {50.0 - total:.2f}\"")
+
+    # Planning envelope (planning inputs; Gate F recomputes everything).
+    B = 1.0
+    for name, sampled_min, sampled_max in (("E", 10.7409, 14.3928), ("S", 12.7229, 16.4194)):
+        r_min = sampled_min - B * 0.5 / 2.0
+        r_max = sampled_max + B * 0.5 / 2.0
+        tau_s = 50.0 / 3600.0 / r_min * 86400.0
+        print(f"    {name}: r_min {r_min:.4f}, r_max {r_max:.4f} deg/d; tau {tau_s:.1f} s")
+        check(f"{name}: r_min > 0 with B = 1.0 and h = 0.5", r_min > 0)
+    tau = math.ceil(50.0 / 3600.0 / (10.7409 - 0.25) * 86400.0)
+    tithi_max_h = 12.0 / (10.7409 - 0.25) * 24.0
+    karana_min_h = 6.0 / (14.3928 + 0.25) * 24.0
+    print(f"    tau_GAP1 (planning) {tau} s; tithi max {tithi_max_h:.2f} h; karana min {karana_min_h:.2f} h")
+    check("PF-8 L check: max tithi + 24.25 h + 2 tau <= 72 h", tithi_max_h + 24.25 + 2 * tau / 3600.0 <= 72.0,
+          f"{tithi_max_h + 24.25 + 2 * tau / 3600.0:.2f} h")
+    check("Gate B hourly sweep below the shortest karana", karana_min_h > 1.0)
+
+    # The dynamical acceleration closure (ADR-0164 s10.1) with planning inputs
+    # measured over one nodal cycle on the h = 0.5 grid (builder's run):
+    # sampled max lambda' 15.3827 deg/d; per-sample Taylor closure of
+    # |rho'/rho|: R1 = max_i(|f_i| + |f'_i| h/2) + M3 (h/2)^2 / 2 = 0.01892 rad/d,
+    # with M3 = 0.02 rad/d^3. Gate F recomputes these over all of C.
+    deg = math.degrees
+    L1 = math.radians(15.3827 + B * 0.25)            # sampled max plus B * h/2 (fixed point in B)
+    R1 = 0.01892
+    P = math.radians(0.0618) * 2.0                   # transverse perturbation term, doubled
+    b_moon = P + 2.0 * R1 * L1                       # |lambda''| <= |a_perp|/rho + 2 |rho'/rho| lambda'
+    b_total = deg(b_moon) + 0.002 + 0.002 + 0.01      # Sun, frame terms, provider premise P4
+    print(f"    B derived (planning inputs) {b_total:.4f} deg/d^2 against the ceiling {B}")
+    check("dynamical B closes under the ceiling 1.0 deg/d^2", b_total <= B)
+
+
+def main() -> int:
+    d2_checks()
+    d1_checks()
+    d3_checks()
+    print("RESULT:", "PASS" if not FAILURES else f"FAIL ({len(FAILURES)}): {FAILURES}")
+    return 0 if not FAILURES else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

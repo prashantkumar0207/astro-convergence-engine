@@ -843,11 +843,12 @@
    "status": "IN_USE_COVERED"
   },
   "engine.astronomy.ephemeris.calc_ut_checked": {
-   "caller_count": 3,
+   "caller_count": 4,
    "callers": [
     "engine.astronomy.planet_positions.planet_position",
     "engine.astronomy.rise_set._rise_or_set",
-    "engine.astronomy.sidereal_planets.sidereal_planet_position"
+    "engine.astronomy.sidereal_planets.sidereal_planet_position",
+    "scripts.foundation_coverage_probe.main"
    ],
    "covered": true,
    "file": "engine/astronomy/ephemeris.py",
@@ -872,11 +873,12 @@
    "status": "IN_USE_COVERED"
   },
   "engine.astronomy.ephemeris.initialize_ephemeris": {
-   "caller_count": 3,
+   "caller_count": 4,
    "callers": [
     "engine.astronomy.astronomy_snapshot.astronomy_snapshot",
     "engine.astronomy.ephemeris.calc_ut_checked",
-    "engine.astronomy.rise_set._rise_or_set"
+    "engine.astronomy.rise_set._rise_or_set",
+    "scripts.foundation_coverage_probe.main"
    ],
    "covered": true,
    "file": "engine/astronomy/ephemeris.py",
