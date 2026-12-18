@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | INDEX ONLY - navigation aid, not evidence. See "What this file is" below. |
-| Version | 10.47.0 |
+| Version | 10.48.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-18 (Correction C1 after the CEO's HOLD on PR #89: `ADR-0164` s10, `ADR-0163` s6, `ADR-0162` s9; R4 reconciled.) |
+| Last updated | 2026-12-18 (Correction C1 supplement: `ADR-0163` s6.8, `ADR-0164` s10.9; R-006.) |
 | Review cadence | Regenerate at the start of a session if stale; not load-bearing if it isn't. |
 
 # AI handoff: current state index
@@ -129,6 +129,22 @@ times are UTC; Git's author times are +05:30.
   - unestimated scope: as listed in S4.
 
 ## Task handoff log (Claude -> ChatGPT, most recent first)
+
+### 2026-12-18 - Correction C1 supplement: fallback tests and order-dependent results (`ADR-0163` s6.8, `ADR-0164` s10.9)
+
+- **Source:** the owner asked for a cross-check of a Swiss Ephemeris boundary package against `ADR-0163` and R-005. The package was
+  not found on the host. The findings are the builder's own reproduction, to be cross-checked against the package.
+- **Two fallback tests fail when `SE_EPHE_PATH` is set:** the engine's empty-path test and the tier-0 strict-fallback test.
+  `SE_EPHE_PATH` overrides `set_ephe_path`. Unset, all 9 pass in every order.
+- **Order and environment routes:**
+  - R-a, the upper-edge history;
+  - R-b, a third-party `set_ephe_path` with the engine's initialization cache (only `force=True` recovers);
+  - R-c, `SE_EPHE_PATH` naming an empty directory (refuses);
+  - **R-d, `SE_EPHE_PATH` naming another directory: strict success with files the engine did not choose.**
+- **Strict rejection holds** where a fallback occurs. R-d is an identity issue.
+- **Design:** identity is verified on the files actually opened, before and after each request; G-COV-6; M15. No certified file is
+  changed; R-006 is added.
+- **Not done:** no GAP-1 code, no push of the supplement yet.
 
 ### 2026-12-18 - Correction C1 after the CEO's HOLD on PR #89: G1-D1 to D3 and CI R4 (design only; both entries stay PROPOSED)
 

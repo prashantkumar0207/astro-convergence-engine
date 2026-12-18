@@ -23056,6 +23056,62 @@ any affected date guarantee is exposed, or any relevant release. It is not part 
   probe stays as non-production verification evidence.
 - **The lesson, applied:** every gate in the correction checkpoint is run after `git add`, on the tree as committed.
 
+#### 6.8 Fallback tests and order-dependent results (owner instruction, 2026-12-18; part of correction C1)
+
+**Source.** The owner asked for a cross-check of a Swiss Ephemeris boundary package against this entry and R-005. The builder could
+not locate the package on the host. The findings below come from the builder's own reproduction, using `scripts/foundation_coverage_probe.py`
+section 6 and pytest. They are to be cross-checked against the package when it is available.
+
+**The two fallback test failures, reproduced.** Two tests fail when the environment variable `SE_EPHE_PATH` is set to the bundle:
+- `engine/tests/test_ephemeris.py::test_strict_mode_detects_fallback_from_empty_path`;
+- `test_tier0_certification.py::test_ephemeris_bundle_present_and_strict_mode_blocks_fallback`.
+
+The other 7 tests in that file pass. Both tests assume that `swe.set_ephe_path(empty)` controls which files are read, but Swiss
+Ephemeris gives `SE_EPHE_PATH` precedence over `set_ephe_path`.
+- **Without the variable:** both pass, in file order, in reverse order and alone (9 of 9), on this host. CI does not set it, since no
+  tracked file names it.
+- **Environment-dependent, not order-dependent:** the failure follows the variable, not the test order.
+
+**Order-dependent and environment-dependent results, reproduced** (probe section 6; strict; Moon at UT 2451545.0):
+
+| Route | Result | Strict rejection |
+|---|---|---|
+| R-a, the upper-edge history (s3) | After a failed call beyond the block end, strict calls up to the header end refuse until an in-block call | Refuses; never degrades |
+| R-b, a third party calls `swe.set_ephe_path` (an empty path; or the legacy `configure_ephemeris(None)`) | Strict calls refuse. `initialize_ephemeris()` without `force` does **not** recover, because it caches the path it set; only `force=True` does | Refuses; never degrades |
+| R-c, `SE_EPHE_PATH` names an empty directory | Strict calls refuse, even after `initialize_ephemeris(force=True)` | Refuses; never degrades |
+| R-d, `SE_EPHE_PATH` names another directory holding files | Strict calls **succeed using that directory's files**, even after `initialize_ephemeris(force=True)`. Here the bytes were identical copies; different bytes would be used silently | **Not a fallback, so strict mode cannot see it** |
+
+**What this means.**
+- **Strict fallback rejection is preserved** wherever a fallback occurs (R-a to R-c).
+- **R-d is the material case:** strict success does not establish file identity, as the CEO's D3 states. Checking the initialized
+  path is not enough, because the files opened can come from elsewhere.
+- R-a and R-b make **refusals** depend on call order, but never values. They affect reproducibility, not correctness.
+- **No certified file is changed.** The two tests and `initialize_ephemeris`' cache are certified behaviour. Fixing their
+  environment assumption needs the separate, separately authorized remediation (R-005, R-006).
+
+**Supersedes s6.4's first bullet.** Each new component's identity check runs **before and after each request**, on the files
+**actually opened**:
+- the paths come from `swe.get_current_file_data` for every file slot in use, after a strict probe call;
+- each opened file is hashed, and must equal its pinned SHA-256;
+- the opened names and header ranges must equal the pins;
+- `swe.version` must be 2.10.03.
+
+The initialized path is never trusted on its own. A mismatch before the request refuses with the provider-identity error. A mismatch
+after the request discards the result and refuses. The provenance records the computed hashes and file names, never paths.
+
+**G-COV-6 (new):** process-state and environment controls, run by the certifier in child processes:
+1. `SE_EPHE_PATH` naming a **byte-altered** copy refuses with the provider-identity error. This kills M13 and the "initialized-path
+   only" variant, M15.
+2. `SE_EPHE_PATH` naming an empty directory refuses through strict fallback rejection.
+3. A third-party `set_ephe_path` to a byte-altered copy **between** two requests makes the second request refuse.
+4. **Order independence:** for in-range requests, the component's outputs are bit-identical across:
+   - a fresh process;
+   - after the tier-0 empty-path test's actions;
+   - after R-b followed by `force=True`;
+   - after an R-a failure.
+
+**M15 (new):** an identity check that hashes the initialized path rather than the files opened. Killed by G-COV-6 item 1.
+
 
 ## ADR-0164 - GAP-1 `PANCHANGA_TRANSITION_V1`: tithi, karana and yoga transitions - design and frozen exit gates, before code (PROPOSED, for CEO design approval)
 
@@ -23458,6 +23514,18 @@ Planning on the builder's host (about 0.47 ms per strict call):
 | **Total** | **under 30 min** |
 
 If the CI oracle runner exceeds 40 minutes, the design returns to the CEO. The set is never reduced silently.
+
+#### 10.9 Fallback tests and order dependence (applies `ADR-0163` s6.8; part of correction C1)
+
+- **Gate G** adds G-COV-6. **Gate K's** provenance is computed from the files actually opened.
+- **Gate I's** list adds M15, the initialized-path-only identity check; all 15 mutants must be killed.
+- **s10.5's guard:** the identity checks run before and after each request, on the files actually opened. A post-request mismatch
+  discards the result and refuses.
+- **The component never calls `swe.set_ephe_path`** and never relies on `initialize_ephemeris`' cache. It uses the engine's
+  initialization, then verifies.
+- **Certifier environment:** it records whether `SE_EPHE_PATH` is set, and runs G-COV-6 with the variable explicitly unset and
+  explicitly set.
+- **The 40-minute budget:** G-COV-6 adds well under a minute (5 short child processes).
 
 ---
 

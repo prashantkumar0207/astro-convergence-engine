@@ -11,7 +11,10 @@ ADR-0163 s3, so that an auditor can rerun it:
      each probe in a fresh interpreter;
   3. the same edges after a failed out-of-range call, which shows that
      the upper edge depends on call history;
-  4. Delta-T at the file edges, which converts the TT edges to UT.
+  4. Delta-T at the file edges, which converts the TT edges to UT;
+  5. (ADR-0163 s6.8) process-state and environment dependence: the
+     SE_EPHE_PATH override, a third-party set_ephe_path, the engine's
+     initialization cache, and which files are actually opened.
 
 Every probe that needs a clean Swiss Ephemeris state runs in its own
 child process, because the library keeps internal file state between
@@ -47,6 +50,56 @@ for item in json.loads(sys.argv[2]):
         out.append(type(exc).__name__)
 print(json.dumps(out))
 """
+
+
+_STATE_CHILD = r"""
+import os, sys, tempfile
+sys.path.insert(0, sys.argv[1])
+import swisseph as swe
+from engine.astronomy.ephemeris import calc_ut_checked, initialize_ephemeris, default_ephemeris_path
+scenario = sys.argv[2]
+def probe():
+    try:
+        calc_ut_checked(2451545.0, swe.MOON, swe.FLG_SWIEPH, strict=True)
+        result = "OK"
+    except Exception as exc:
+        result = type(exc).__name__
+    opened = swe.get_current_file_data(1)[0].replace(chr(92), "/")
+    bundle = str(default_ephemeris_path()).replace(chr(92), "/")
+    where = "none" if not opened else ("bundle" if opened.startswith(bundle) else "elsewhere")
+    return result + ", files opened from " + where
+initialize_ephemeris(force=True)
+if scenario == "plain":
+    print(probe())
+elif scenario == "third_party_path":
+    empty = tempfile.mkdtemp()
+    out = [probe()]
+    swe.set_ephe_path(empty); out.append(probe())
+    initialize_ephemeris(); out.append(probe())
+    initialize_ephemeris(force=True); out.append(probe())
+    print(" | ".join(out))
+elif scenario == "legacy_default_path":
+    from legacy.engine import configure_ephemeris
+    configure_ephemeris(None)
+    initialize_ephemeris()
+    a = probe()
+    initialize_ephemeris(force=True)
+    print(a + " | after force: " + probe())
+"""
+
+
+def _state(scenario: str, env_path: str | None = None) -> str:
+    """Run one process-state scenario in a fresh interpreter."""
+
+    import os
+    env = {k: v for k, v in os.environ.items() if k != "SE_EPHE_PATH"}
+    if env_path is not None:
+        env["SE_EPHE_PATH"] = env_path
+    result = subprocess.run(
+        [sys.executable, "-I", "-c", _STATE_CHILD, str(ROOT), scenario],
+        capture_output=True, text=True, check=True, env=env,
+    )
+    return result.stdout.strip()
 
 
 def _run(calls: list[tuple[str, float]]) -> list[str]:
@@ -124,6 +177,18 @@ def main() -> int:
     for body in ("sun", "moon"):
         good, bad = _edge(body, 2378497.0, 2378496.0, prior=(body, 2378400.5))
         print(f"   {body}: first OK {good:.9f}")
+
+    import shutil
+    import tempfile
+    print("6. Process state and environment (Moon, UT 2451545.0, strict; after initialize_ephemeris(force=True)):")
+    print(f"   SE_EPHE_PATH unset: {_state('plain')}")
+    with tempfile.TemporaryDirectory() as copy, tempfile.TemporaryDirectory() as empty:
+        for name in ("sepl_18.se1", "semo_18.se1", "seas_18.se1"):
+            shutil.copy2(ROOT / name, Path(copy) / name)
+        print(f"   SE_EPHE_PATH = a copy of the files elsewhere: {_state('plain', copy)}")
+        print(f"   SE_EPHE_PATH = an empty directory: {_state('plain', empty)}")
+    print(f"   third-party set_ephe_path(empty), then initialize_ephemeris() and force=True: {_state('third_party_path')}")
+    print(f"   legacy configure_ephemeris(None), then initialize_ephemeris(): {_state('legacy_default_path')}")
     return 0
 
 
