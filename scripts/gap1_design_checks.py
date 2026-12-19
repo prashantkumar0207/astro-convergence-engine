@@ -24,7 +24,14 @@ answer is known independently:
       the CEO's exact counterexample and on a reversal staircase; the premise
       monitor detects an injected 1-arcsecond plateau and measures the real
       5.866e-6 deg plateau (liveness); mutant M16 (a data-derived monitor
-      threshold) is killed; the C2 closures of B, M3 and the budget.
+      threshold) is killed; the C2 closures of B, M3 and the budget;
+  R1  refinement R1 (ADR-0164 s11.7 to s11.12): band claim (ii) (inside a
+      band only the two adjacent classes occur); the separate plateau
+      detector (pairing by the Moon's light time) finds plateaus and ignores
+      a lone staircase step; mutant M18 (pairing by the Sun's light time) is
+      killed; the non-plateau monitor fails on a real-size plateau unless
+      census intervals are excluded, and still fires on a 0.1-arcsecond
+      unpaired jump; the closure A_P + A_NP <= A.
 
 Usage:  python scripts/gap1_design_checks.py      (exit 0 = all checks pass)
 """
@@ -317,12 +324,16 @@ def band_holds(F, t0: float, t1: float, A: float, r_min: float, walk: int) -> tu
     return inside and len(ch) >= 1, len(ch), w
 
 
-def monitor(samples: list[float], threshold: float) -> tuple[bool, float]:
-    """Premise monitor: step anomaly = step minus the median of the 101 neighbouring steps."""
+def monitor(samples: list[float], threshold: float, skip=lambda i: False) -> tuple[bool, float]:
+    """Premise monitor: step anomaly = step minus the median of the 101 neighbouring steps. Steps for
+    which skip(i) is true (those touching a census plateau interval) are not judged; no sample is
+    removed, so no artificial gap step is created."""
 
     steps = [b - a for a, b in zip(samples, samples[1:])]
     worst = 0.0
     for i in range(len(steps)):
+        if skip(i):
+            continue
         nb = sorted(steps[max(0, i - 50):i + 51])
         worst = max(worst, abs(steps[i] - nb[len(nb) // 2]))
     return worst > threshold, worst
@@ -398,11 +409,100 @@ def c2_checks() -> None:
     check("PF-8 L check with tau_max", 12.0 / rg * 24.0 + 24.25 + 2 * tau * 24.0 <= 72.0)
 
 
+# --------------------------------------------------------------------- R1
+
+def pair_plateau(D: list[float], dt: float, width: float) -> tuple[float, int] | None:
+    """Separate plateau detector: the largest step anomaly paired with an opposite-sign anomaly one
+    `width` later (+-2 samples). Returns (amplitude, rise index) or None."""
+
+    st = [b - a for a, b in zip(D, D[1:])]
+    med = sorted(st)[len(st) // 2]
+    an = [x - med for x in st]
+    n = width / dt
+    best = None
+    for q in sorted(range(len(an)), key=lambda q: -abs(an[q]))[:6]:
+        for r in range(int(q + n) - 2, int(q + n) + 3):
+            if 0 <= r < len(an) and an[q] * an[r] < 0 and (best is None or abs(an[q]) > abs(best[0])):
+                best = (an[q], q)
+    return best
+
+
+def r1_checks() -> None:
+    print("R1  band semantics, separate plateau detection, M18, non-plateau monitor, PR-1 closure")
+    JD = 2451545.0
+    u = 2.0 ** -31
+    # Band claim (ii) on the CEO's counterexample: inside the band only classes j-1 and j occur.
+    c, w4 = JD + 0.125 + 8 * u, 4 * u
+    F = lambda t: 6.0 - 1e-10 + 11.0 * (t - (c - 6 * u)) - 1e-7 * bump((t - c) / w4)
+    (j, lo, hi), = inventory(F, JD, JD + 0.25, 0.5, 6.0, 60, 1e-10)
+    w = 2.0 * 1e-7 / 11.0 + u
+    t, seen = lo - w, set()
+    while t <= hi + w:
+        seen.add(ordinal(F, t, 6.0, 60, 1e-10))
+        t = math.nextafter(t, INF)
+    check("band claim (ii): inside Z_j only the classes j-1 and j occur", seen == {j - 1, j},
+          f"classes {sorted(seen)}")
+    # The separate plateau detector on apparent-minus-geometric samples (dt = 0.01 s, +-10 s window).
+    dt, lt_moon, lt_sun = 0.01, 1.2145, 490.8
+
+    def D(amp: float, stair: bool) -> list[float]:
+        out = []
+        for q in range(2001):
+            x = -10.0 + q * dt
+            v = -3.9e-3 + 1e-9 * x                         # smooth light-time term
+            v += amp if 0.0 <= x < lt_moon else 0.0         # the plateau
+            v += 5e-8 if (stair and x >= 4.0) else 0.0      # one staircase step, unpaired
+            out.append(v)
+        return out
+
+    found = pair_plateau(D(0.6876 / 3600, True), dt, lt_moon)
+    check("detector finds a 0.6876-arcsecond plateau beside a staircase step",
+          found is not None and abs(found[0] * 3600 - 0.6876) < 1e-6,
+          f"{found[0] * 3600:.4f} arcsec" if found else "none")
+    small = pair_plateau(D(1.11e-4 / 3600, True), dt, lt_moon)
+    check("detector finds the smallest census plateau (0.000111 arcsec) beside a larger staircase step",
+          small is not None and abs(small[0] * 3600 - 1.11e-4) < 1e-9)
+    check("detector specificity: a lone staircase step is not a plateau",
+          pair_plateau(D(0.0, True), dt, lt_moon) is None)
+    mutant = pair_plateau(D(0.6876 / 3600, True), dt, lt_sun)
+    check("M18 (pairing by the Sun's light time) killed: the mutant misses the plateau",
+          mutant is None and found is not None)
+    # The non-plateau monitor (threshold A_NP / 2 = 0.05 arcsec) and census-interval exclusion.
+    A, A_NP = 1.0 / 3600, 0.10 / 3600
+    hm = 1e-5
+
+    def series(plateau: float, jump: float) -> list[float]:
+        out = []
+        for q in range(6000):
+            x = q * hm
+            e = 5e-8 * ((int(x / 0.01) % 2) - 0.5)
+            e += plateau if 0.03 <= x < 0.03 + 1.2145 / 86400 else 0.0
+            e += jump if x >= 0.045 else 0.0
+            out.append(12.0 * x + e)
+        return out
+
+    def touches(i: int) -> bool:  # step i spans samples i and i + 1
+        a, b = i * hm, (i + 1) * hm
+        return b >= 0.03 and a < 0.03 + 1.2145 / 86400
+
+    fired_raw, _ = monitor(series(0.6876 / 3600, 0.0), A_NP / 2)
+    fired_ex, worst_ex = monitor(series(0.6876 / 3600, 0.0), A_NP / 2, touches)
+    fired_jump, worst_jump = monitor(series(0.6876 / 3600, 0.10 / 3600), A_NP / 2, touches)
+    check("without census exclusion the non-plateau monitor fails on a real-size plateau", fired_raw)
+    check("with census intervals excluded it passes the staircase", not fired_ex,
+          f"worst {worst_ex * 3600:.5f} arcsec")
+    check("with exclusion it still fires on a 0.1-arcsecond unpaired jump", fired_jump,
+          f"{worst_jump * 3600:.4f} arcsec")
+    check("closure: census A_P (0.6876) + A_NP (0.10) <= A (1 arcsec)", 0.6876 / 3600 + A_NP <= A,
+          f"margin {(A - 0.6876 / 3600 - A_NP) * 3600:.4f} arcsec")
+
+
 def main() -> int:
     d2_checks()
     d1_checks()
     d3_checks()
     c2_checks()
+    r1_checks()
     print("RESULT:", "PASS" if not FAILURES else f"FAIL ({len(FAILURES)}): {FAILURES}")
     return 0 if not FAILURES else 1
 

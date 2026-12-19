@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | INDEX ONLY - navigation aid, not evidence. See "What this file is" below. |
-| Version | 10.49.0 |
+| Version | 10.50.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-19 (Correction C2: `ADR-0164` s11, G1-D1; owner decision required; R-007.) |
+| Last updated | 2026-12-19 (Refinement R1 of `ADR-0164` s11: census, band semantics, premises, plateau detection, post-Moshier reproducibility.) |
 | Review cadence | Regenerate at the start of a session if stale; not load-bearing if it isn't. |
 
 # AI handoff: current state index
@@ -129,6 +129,30 @@ times are UTC; Git's author times are +05:30.
   - unestimated scope: as listed in S4.
 
 ## Task handoff log (Claude -> ChatGPT, most recent first)
+
+### 2026-12-19 - Refinement R1 of `ADR-0164` s11: Option 1 made precise (design only; both entries stay PROPOSED)
+
+- **The plateau census** (probe section 3): the provider's light-time plateaus sit at a fixed TT cadence of 365.2596312 days.
+  - All 599 boundaries in C have a paired Moon plateau.
+  - Maximum 0.6876 arcsec (median 0.1187); six exceed 0.5 arcsec.
+  - **s11.2's "47 times" basis and the A / 2 monitor are withdrawn.** A = 1 arcsec survives, with a margin of 0.31 arcsec.
+- **Band semantics** (s11.8):
+  - Z_j = [RD(lo - w), RU(hi + w)];
+  - outside the bands the class equals the timeline; inside a band it is j-1 or j;
+  - bands are disjoint and contained in the envelope; the consumer interface and gates A, B and K are defined.
+- **Premises** (s11.9): each is classed as measured, enforced, assumed or monitored.
+  - Certification covers the implication and the enforced and measured premises.
+  - PR-1b (non-plateau, 0.10 arcsec) and PR-2 remain stated premises.
+- **Separate plateau detection** (s11.10):
+  - a census detector, with pairing by the Moon's light time and liveness at k = 0 and k = 170;
+  - a non-plateau monitor at 0.05 arcsec, with census steps excluded;
+  - M18.
+- **Post-Moshier reproducibility** (s11.11):
+  - the mechanism is the tidal-acceleration setting (-25.936 against -25.8), which shifts Delta T before 1955;
+  - the battery: 16 of 80 first calls are stale, and 0 of 480 after priming;
+  - the guard checks the setting; G-COV-7 and M17 are sharpened.
+- **Design checks** (section R1) pass.
+- **Not done:** no GAP-1 code and no draw; R1 not pushed.
 
 ### 2026-12-19 - Correction C2 after the CEO's delta HOLD on PR #89: G1-D1 only (`ADR-0164` s11; owner decision required)
 

@@ -23699,6 +23699,203 @@ Exhaustive evaluation is not offered (s11.1).
   - the B, M3, budget and PF-8 closures.
 - No GAP-1 implementation, no certified-file change, no protected access, no draw and no merge.
 
+#### 11.7 Refinement R1 (2026-12-19): new evidence that corrects s11.1 to s11.3
+
+**Status of Option 1:** the CEO prefers it, subject to the CEO's independent review and the owner's ratification. This entry stays
+**PROPOSED**.
+
+**Scope of R1.** The CEO asked for four things within s11:
+- uncertainty-band semantics (s11.8);
+- the conditional proof premises (s11.9);
+- separate plateau detection (s11.10);
+- post-Moshier reproducibility (s11.11).
+
+s11.1 to s11.6 are not edited; where R1 contradicts them, R1 supersedes them, as stated below.
+
+**Evidence.** `scripts/gap1_provider_nonsmooth_probe.py`, sections 3 and 6 (new); the output is deterministic.
+
+- **Provider time boundaries.**
+  - The light-time plateaus recur at a fixed TT cadence of 365.2596312 days. The located boundary is TT 2451547.5066857846, and
+    C contains 599 boundaries.
+  - At each boundary:
+    - the apparent Moon has a plateau lasting exactly its light time;
+    - the apparent Sun has one lasting its light time (490.8 s at J2000), starting at the same instant.
+  - TRUEPOS shows none.
+- **The census, covering all 599 boundaries.** Each plateau is located within 10 s of its predicted instant and paired with its
+  opposite edge one Moon light time later.
+  - Every boundary has a paired Moon plateau.
+  - **Moon plateau amplitudes (absolute values):**
+
+    | Statistic | Value | Where |
+    |---|---|---|
+    | Maximum | 0.6876 arcsec | k = 170, UT 2513641.642410 |
+    | p99 | 0.5033 arcsec | |
+    | p90 | 0.2850 arcsec | |
+    | Median | 0.1187 arcsec | |
+    | Minimum | 0.000111 arcsec | |
+
+  - Six exceed 0.5 arcsec, and none exceeds 0.75 arcsec.
+  - The Sun's plateaus are at most 5.8e-7 deg (0.0021 arcsec), and some are below 1e-13 deg.
+- **Corrections.**
+  - **s11.2's basis** ("47 times the largest observed non-smooth step") **is withdrawn.** The J2000 plateau sampled in s11.1 is
+    among the smallest.
+  - **PR-1, with A = 1 arcsec, survives the census** with a margin of 0.31 arcsec. A is not changed.
+  - **s11.3's monitor threshold of A / 2 is withdrawn**, because six real plateaus exceed it. s11.10 replaces it.
+- **The post-Moshier mechanism, identified through the public API.**
+  - The provider's tidal-acceleration setting (`swe.get_tid_acc()`) is -25.936 after a file-based call and -25.8 after a Moshier
+    call.
+  - The first file-based `calc_ut` after a Moshier call converts UT to TT with the stale setting. That shifts Delta T before about
+    1955: by -0.2716 s at 1808, equal to about -0.15 arcsec of Moon longitude.
+  - **The battery:** 40 seeded instants x 6 histories x Sun and Moon, comparing all six output values.
+    - After any Moshier call, the first call differs in 16 of 80 cases, all before 1941 (Moon up to 0.1633 arcsec, Sun up to
+      0.0114 arcsec).
+    - A refused strict request leaves no stale state.
+    - After one file-based priming call, 0 of 480 cases differ.
+
+#### 11.8 Uncertainty-band semantics (makes s11.2 items 2 to 5 precise)
+
+**Definition.** For each reported transition j:
+- `w = RU(2 A / r_min) + ulp`;
+- `a_j = RD(lo_j - w)`;
+- `b_j = RU(hi_j + w)`;
+- `Z_j = [a_j, b_j]`, closed, on float instants.
+
+RD and RU round outward by one float.
+
+**The claims** hold under the premises of s11.9:
+1. **Outside the bands:** for every float t in the request window outside all Z_j, PANCHANGA_V1's class equals the class the
+   ordered transition list implies.
+2. **Inside a band:** for t in Z_j, the class is j-1 or j. No other class occurs.
+   - *Proof:* inside Z_j, abs(F - theta_j) <= r_max (b_j - a_j) + 2 A, about 0.002 deg. That is far below the 6-deg minimum
+     distance to any other threshold.
+3. **Disjoint bands:** bands of different transitions do not overlap, because the shortest karana, 9.83 h, is far longer than 2 w.
+   If two bands would overlap, the component refuses.
+
+**What the band is not:**
+- It is not a physical uncertainty and not the envelope. It is the provider classifier's indeterminacy under PR-1.
+- The envelope `[hi - tau_j, hi + tau_j]` contains Z_j, because eps_ref / r_min >= ulp.
+
+**The consumer interface:**
+- Within Z_j the class is "j-1 or j". A consumer that needs a single value must treat the band as both, or refuse.
+- hi is a deterministic member of Z_j, not a best estimate.
+- **Flags:**
+  - `flicker_observed`: a non-monotone K seen during the bisection;
+  - `endpoint_in_band`: as in s11.3.
+
+**Gates:**
+- **Gate A:** lo and hi are adjacent floats, and both lie in Z_j.
+- **Gate B:** an instant in Z_j passes if its class is j-1 or j.
+- **Gate K:** recomputes w, a_j and b_j.
+
+#### 11.9 Conditional proof premises: what is proved, enforced, measured or assumed
+
+| Premise | Content | Status | Checked by | If false |
+|---|---|---|---|---|
+| P1 to P3 | s10.1's dynamical identity and perturbation bound, for g | physics, assumed | published constants; not a provider claim | B(g) is invalid |
+| PR-1a | The plateau component: at each of the 599 boundaries, the absolute amplitude is at most A_P | measured, complete for the cadence | the Gate F census (s11.10) | the census fails |
+| PR-1b | The non-plateau component (staircase, fit, rounding, any boundary off the cadence): at most A_NP = 0.10 arcsec | assumed, monitored | the s11.10 monitor; observed maximum 0.00065 arcsec | undetected outside the monitored windows |
+| PR-1 | A_P + A_NP <= A = 1 arcsec | derived | Gate F (planning: 0.6876 + 0.10 = 0.79) | certification refused |
+| PR-2 | The sampled kinematic inputs are within 5% | assumed, checked | Gate F central differences (s11.3) | B(g) may be invalid |
+| H | Clean state: the tidal-acceleration setting equals the pinned file value at every evaluation | enforced | the guard and G-COV-7 (s11.11) | the request is refused |
+| I | Provider identity and coverage | enforced | G-COV-1 to G-COV-6 | the request is refused |
+| M | PANCHANGA_V1's class is non-decreasing in the unwrapped value | property of the certified code | gates A and B; design checks | the band theorem fails |
+
+**The theorem:** if P1 to P3, PR-1, PR-2, H, I and M hold, then s11.8's claims hold.
+
+**What certification covers:**
+- the implication: the design checks and gates A, F and K;
+- the enforced premises, H and I;
+- the measured premise, PR-1a;
+- the non-falsification of PR-1b and PR-2 in the monitored sample.
+
+**What it does not cover:** PR-1b or PR-2 everywhere.
+
+**The wording rule** (Gate K): provenance says "complete outside the reported bands, conditional on PR-1b and PR-2 (ADR-0164
+s11.9)". It never says "complete" without qualification.
+
+**Residual risk:** a non-plateau deviation above 0.10 arcsec outside the monitored windows.
+
+#### 11.10 Separate plateau detection (Gate F; replaces s11.3's single monitor)
+
+**1. The census detector.** It has its own signal and its own rule.
+- **The signal:** D = apparent minus geometric longitude, tropical and file-based, for the Sun and the Moon.
+- **Per boundary k in C:**
+  - the predicted TT is `T_0 + k P`. P is refitted each run by least squares to the located rises; the planning P drifts by up to
+    2.2 s;
+  - the search covers 10 s either side, at 0.01 s;
+  - the rise is the largest step anomaly, and its pair is the opposite-sign anomaly one Moon light time later, to within 0.02 s;
+  - both edges are bisected to adjacent floats, and the amplitude is the rise step.
+- **Pass:**
+  - every boundary is paired;
+  - A_P, the largest absolute amplitude, is at most `A - A_NP = 0.90` arcsec.
+- **Records:** every boundary's edges and amplitude.
+- **Liveness:** the census reproduces two boundaries exactly:
+  - k = 0, UT 2451547.50594699, +5.8663e-6 deg;
+  - k = 170, 0.6876 arcsec.
+- **Cost:** about 8 s of raw calls, each rise checked bit-identical on the certified path.
+
+**2. The non-plateau monitor.**
+- It keeps s11.3's windows: 32 one-day windows, h_m = 1e-5 day, both profiles.
+- Anomalies are computed on the full series. **Only steps that touch a census plateau interval are not judged.** No sample is
+  removed, so no artificial gap step is created.
+- It fails if any judged anomaly exceeds `A_NP / 2 = 0.05` arcsec. The observed staircase maximum is 0.00065 arcsec.
+
+**Why the two are separate.** A plateau is a known feature class, and it is completely measurable. Folding it into the generic
+monitor would do one of two things:
+- with a threshold above the plateaus, it would mask the non-plateau premise;
+- with a threshold below them, it would fail on real plateaus.
+
+The design checks show the second case.
+
+**Not adopted:** a full Sun scan to prove the cadence complete. At some boundaries the Sun's jump is below 1e-13 deg, so such a scan
+cannot see every boundary. Boundaries off the cadence are therefore covered by PR-1b.
+
+**Mutant M18:** the census pairs by the Sun's light time. Killed in the design checks.
+
+#### 11.11 Post-Moshier reproducibility (makes s11.3's clean-state rule precise)
+
+**Requirement:** each result is a function of the inputs and the pinned provider identity only. It must not depend on earlier calls
+in the process.
+
+**Mechanism:** the stale tidal-acceleration setting (s11.7).
+
+**The rule:**
+- **Before each request,** the guard reads `swe.get_tid_acc()`.
+  - The expected value (-25.936 for the pinned files) is added to the computed identity record (`ADR-0163` s6.4).
+  - If the value differs, the guard makes one file-based priming call and reads it again. If it still differs, the request is
+    refused.
+- **After the request,** a different value discards the result and refuses.
+- The component makes no Moshier call.
+- A refused strict request ends the request. The battery shows it leaves no stale state.
+
+**G-COV-7 (sharpened):** for 40 seeded instants and the six histories of s11.7, the component's first result after the history is
+bit-identical to a fresh-process result, on all six values.
+
+**M17 (sharpened):** the tidal-acceleration check and the priming call are removed. G-COV-7 kills it: 16 of 80 cases differ.
+
+**R-007 is updated:** dates before about 1955; the mechanism.
+
+#### 11.12 Budget, mutants and preserved items
+
+- **Runtime:** the census takes under 1 min and the monitor about 4 min, so the total is under 35 min. The 40-minute budget is kept.
+- **Mutants:** M16 (a monitor threshold derived from the data, now for the non-plateau monitor), M17 and M18. With M1 to M15, all
+  18 must be killed.
+- **Preserved:**
+  - gates A to L and mutants M1 to M15;
+  - the CEO's C0 approval before any oracle case;
+  - the 40-minute budget;
+  - H-02 and `ADR-0161`.
+- `ADR-0163` and `ADR-0164` stay **PROPOSED**.
+- No implementation, no certified-kernel change, no protected draw and no merge.
+- **Pending, no longer a prerequisite:** the cross-check against the original Swiss Ephemeris boundary package, when it becomes
+  available.
+- **Design evidence:** `scripts/gap1_design_checks.py` section R1 (exit 0):
+  - band claim (ii);
+  - the detector's sensitivity (down to the smallest census plateau, 0.000111 arcsec) and its specificity;
+  - M18 killed;
+  - the non-plateau monitor with and without census exclusion, and its detection of a 0.1-arcsecond jump;
+  - the PR-1 closure.
+
 ---
 
 ## ADR template (copy, do not edit above the line)
