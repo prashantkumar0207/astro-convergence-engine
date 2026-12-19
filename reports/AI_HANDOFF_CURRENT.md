@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | INDEX ONLY - navigation aid, not evidence. See "What this file is" below. |
-| Version | 10.45.0 |
+| Version | 10.50.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-16 (`ADR-0160` s6: VARSHAPHAL phase exited, owner-ratified; `ADR-0161` (F1); merge of PR #88.) |
+| Last updated | 2026-12-19 (Refinement R1 of `ADR-0164` s11: census, band semantics, premises, plateau detection, post-Moshier reproducibility.) |
 | Review cadence | Regenerate at the start of a session if stale; not load-bearing if it isn't. |
 
 # AI handoff: current state index
@@ -96,6 +96,8 @@ times are UTC; Git's author times are +05:30.
 | S18 | 2026-12-16 | 2026-12-16 | P6 actuals completed; VARSHAPHAL exit audit start | P6, evidenced: the merge `d0ae1f5` at 2026-12-16T04:27:39Z, post-merge CI `49718404947` 4/4 ending 05:30:56Z; from the authorization (after 2026-12-14T17:42:23Z) to the merge about 34.8 calendar hours, including the CEO's second transcription and two HOLD cycles; working days not evidenced, variance against 2 to 3 working days not computed. The exit audit authorized in the builder's session after 05:30:56Z (`ADR-0160` s1). Estimate in force unchanged: the integrated exit 1 working day (S15), judgment-based. Overall 35 to 45 percent and the whole-project ETA TBD unchanged; no new overall estimate inferred | `ADR-0160` s3; PR #87 comments |
 | S19 | 2026-12-16 | 2026-12-16 | VARSHAPHAL exit audit implemented and run | Evidenced: s4 frozen at `5bb2fef` (07:29:13Z), the audit at `7749b84` (07:45:17Z), the last audit change `17a2694` (08:01:53Z); the authorization came after 05:30:56Z (S18), its exact time not evidenced. Builder's work to the records commit is within the same calendar day; working days not evidenced. Estimate in force unchanged: the integrated exit 1 working day (S15), judgment-based, now waiting on CI and the CEO's review. Overall 35 to 45 percent and the whole-project ETA TBD unchanged; no new overall estimate inferred | `ADR-0160` s5 |
 | S20 | 2026-12-16 | 2026-12-16 | VARSHAPHAL exit actuals | Evidenced: the exit audit authorized after 05:30:56Z (S18); s4 frozen at 07:29:13Z; the audit's last change at 08:01:53Z; exact-head CI `49751854730` 08:18:05Z to 09:03:32Z; the exit checkpoint posted afterwards; owner ratification in the builder's session on the same day. The integrated exit was estimated at 1 working day (S15); its actual falls within one calendar day, working time not evidenced. Overall 35 to 45 percent and the whole-project ETA TBD unchanged; no new overall estimate inferred | `ADR-0160` s5 and s6 |
+| S21 | 2026-12-18 | 2026-12-18 | FOUNDATION dependency package: readiness and the GAP-1 design | No estimate for the package or for GAP-1 was recorded before it started, and none is inferred now. Evidenced: the records and designs are on `foundation-gap1-design` (local; its commit times are in Git). Overall 35 to 45 percent and the whole-project ETA TBD unchanged | `ADR-0162` to `ADR-0164` |
+| S22 | 2026-12-18 | 2026-12-18 | GAP-1 design correction C1 (CEO HOLD, PR #89 comment `7847481896`) | No estimate was recorded for the correction, and none is inferred. Evidenced: the HOLD at 17:01:32Z; the correction commit's time is in Git. Overall 35 to 45 percent and the whole-project ETA TBD unchanged | `ADR-0163` s6, `ADR-0164` s10 |
 
 **P3 closure record (S5).**
 - **Scope:** P3 `TAJIKA_ASPECT_V1` (`ADR-0155`): geometry and freeze, implementation, certification, one HOLD cycle.
@@ -127,6 +129,109 @@ times are UTC; Git's author times are +05:30.
   - unestimated scope: as listed in S4.
 
 ## Task handoff log (Claude -> ChatGPT, most recent first)
+
+### 2026-12-19 - Refinement R1 of `ADR-0164` s11: Option 1 made precise (design only; both entries stay PROPOSED)
+
+- **The plateau census** (probe section 3): the provider's light-time plateaus sit at a fixed TT cadence of 365.2596312 days.
+  - All 599 boundaries in C have a paired Moon plateau.
+  - Maximum 0.6876 arcsec (median 0.1187); six exceed 0.5 arcsec.
+  - **s11.2's "47 times" basis and the A / 2 monitor are withdrawn.** A = 1 arcsec survives, with a margin of 0.31 arcsec.
+- **Band semantics** (s11.8):
+  - Z_j = [RD(lo - w), RU(hi + w)];
+  - outside the bands the class equals the timeline; inside a band it is j-1 or j;
+  - bands are disjoint and contained in the envelope; the consumer interface and gates A, B and K are defined.
+- **Premises** (s11.9): each is classed as measured, enforced, assumed or monitored.
+  - Certification covers the implication and the enforced and measured premises.
+  - PR-1b (non-plateau, 0.10 arcsec) and PR-2 remain stated premises.
+- **Separate plateau detection** (s11.10):
+  - a census detector, with pairing by the Moon's light time and liveness at k = 0 and k = 170;
+  - a non-plateau monitor at 0.05 arcsec, with census steps excluded;
+  - M18.
+- **Post-Moshier reproducibility** (s11.11):
+  - the mechanism is the tidal-acceleration setting (-25.936 against -25.8), which shifts Delta T before 1955;
+  - the battery: 16 of 80 first calls are stale, and 0 of 480 after priming;
+  - the guard checks the setting; G-COV-7 and M17 are sharpened.
+- **Design checks** (section R1) pass.
+- **Not done:** no GAP-1 code and no draw; R1 not pushed.
+
+### 2026-12-19 - Correction C2 after the CEO's delta HOLD on PR #89: G1-D1 only (`ADR-0164` s11; owner decision required)
+
+- **Finding** (`scripts/gap1_provider_nonsmooth_probe.py`, local windows, certified strict path):
+  - the provider's evaluated Moon has adjacent-float reversals of about 5e-8 deg;
+  - it has a light-time plateau of 5.866e-6 deg lasting 1.3553 s;
+  - after a Moshier call, the first strict value is off (Moon 0.146 arcsec) with a SWIEPH flag.
+- **So P4 is false, and no proof-grade enclosure is feasible in scope.** Exhaustive evaluation would take about 8,600 CPU-years;
+  a white-box route encloses a re-implementation, not the provider.
+- **Proposed contract (Option 1):**
+  - PR-1, a 1-arcsec sup-norm premise, and PR-2, 5% on the kinematic inputs;
+  - B bounds the smooth component only (P4 withdrawn); M3 is derived (0.0175 against 0.02);
+  - flicker bands `[lo - w, hi + w]`, w = 2 A / r_min + ulp (E at most 9.15 s); tau_max 118.98 s;
+  - the premise monitor with a liveness control; the clean-state rule; M16 and M17.
+- **Options 2 (observed-classifier) and 3 (white-box)** are for the owner's choice.
+- **Recorded:** R-007, history dependence.
+- **Design checks** (section C2) pass: the CEO's counterexample, the staircase, the negative control, the monitor and M16.
+- **Not done:** no GAP-1 code and no draw; not pushed.
+
+### 2026-12-18 - Correction C1 supplement: fallback tests and order-dependent results (`ADR-0163` s6.8, `ADR-0164` s10.9)
+
+- **Source:** the owner asked for a cross-check of a Swiss Ephemeris boundary package against `ADR-0163` and R-005. The package was
+  not found on the host. The findings are the builder's own reproduction, to be cross-checked against the package.
+- **Two fallback tests fail when `SE_EPHE_PATH` is set:** the engine's empty-path test and the tier-0 strict-fallback test.
+  `SE_EPHE_PATH` overrides `set_ephe_path`. Unset, all 9 pass in every order.
+- **Order and environment routes:**
+  - R-a, the upper-edge history;
+  - R-b, a third-party `set_ephe_path` with the engine's initialization cache (only `force=True` recovers);
+  - R-c, `SE_EPHE_PATH` naming an empty directory (refuses);
+  - **R-d, `SE_EPHE_PATH` naming another directory: strict success with files the engine did not choose.**
+- **Strict rejection holds** where a fallback occurs. R-d is an identity issue.
+- **Design:** identity is verified on the files actually opened, before and after each request; G-COV-6; M15. No certified file is
+  changed; R-006 is added.
+- **Not done:** no GAP-1 code, no push of the supplement yet.
+
+### 2026-12-18 - Correction C1 after the CEO's HOLD on PR #89: G1-D1 to D3 and CI R4 (design only; both entries stay PROPOSED)
+
+- **G1-D1** (`ADR-0164` s10.1): rates from per-profile secants of directly computed sidereal E and S, minus B h / 2.
+  - B is a frozen 1.0 deg/day^2 ceiling, justified by a dynamical derivation (an exact polar identity for the Moon, a Taylor closure
+    between samples, stated premises including the provider premise P4), never by samples.
+  - Planning: derived B 0.729; r_min(E) 10.49; tau_GAP1 115 s.
+  - M11 (the hidden excursion) is killed.
+- **G1-D2** (s10.2): exact classifier transitions to adjacent floats.
+  - The representative is the first float with K >= j; membership is `t0 <= hi < t1`; the count is K(prev t1) - K(prev t0).
+  - The side test is per-target ordinal. M12 and M14 are killed. There is no physical-root claim from the bracket.
+- **G1-D3** (s10.3, `ADR-0163` s6):
+  - the bracket and the reference-relative envelope are kept apart; eps_ref = 50 arcsec from published constants (two-body sum
+    43.72 arcsec), with the 25 arcsec TRANSIT standard not reused;
+  - Gate C has a frozen C0 frame record before validation, then C1 and C2;
+  - D_req has both margins, checked before execution and verified after;
+  - provider identity is computed (M13);
+  - G-COV-2 requires bit-identical outputs and flags; C is a Sun and Moon contract only.
+- **CI R4:** the probe is a git-tracked caller of two engine functions. The derived reachability drift is regenerated; the scanner is
+  unchanged. The earlier local PASS was invalid, because it ran before the probe was tracked.
+- **Design evidence:** `python scripts/gap1_design_checks.py` (standard library only) exits 0.
+- **Kept:** gates A to L, M1 to M10, the 40-minute budget, H-02 and `ADR-0161`. The holdout is clarified (s10.7).
+- **Not done:** no GAP-1 code, no protected draw, no certified-file change, no merge.
+
+### 2026-12-18 - `ADR-0162`: Muhurta M0 closed and the FOUNDATION dependency package authorized; `ADR-0163` and `ADR-0164` PROPOSED for CEO design approval
+
+- **`ADR-0162` (owner decision):**
+  - the owner ratified the CEO's private M0 closure PASS; M0 is recorded by SHA-256 and decision summaries only (s5);
+  - the M0 authority is PR #85 comment `7762504663` (s2), which corrects `ADR-0160` s6.4's "no record" statement (s3; s6.4 is not
+    edited);
+  - PR #88: merge `f920f14` (parents `d0ae1f5`, `a2ae2e5`; tree equal to the head's), post-merge CI `49770489198` 4/4 (s4);
+  - the bounded FOUNDATION dependency package is authorized: coverage and provider contracts, then GAP-1, -2, -3, -5 and -8, each
+    with its own ADR and gates and the CEO's approval before code (s6). s6.3 is the builder's reading, for correction.
+- **`ADR-0163` (PROPOSED), provider readiness:**
+  - no certified lower rate bound exists; TRANSIT_V1 cannot find elongation or sum roots; PANCHANGA_V1's wrap boundary is at the
+    normalized 0;
+  - **the coverage finding:** strict coverage beyond 2400-01-01 TT depends on call history (the file header reaches about 9.86 days
+    further, but only while the 1800 file is open). Reproduce with `python scripts/foundation_coverage_probe.py`;
+  - the proposed contract C = UT [2378497.5, 2597640.5]; **a CEO ruling is asked** on A1 s4.2's "read from the files" wording.
+- **`ADR-0164` (PROPOSED), GAP-1 `PANCHANGA_TRANSITION_V1`:**
+  - monotone E and S (planning sweep: E' >= 10.74, S' >= 12.72 deg/day), so the enclosure is eps / r_min plus the bracket width;
+    planning tau about 113 s (PF-8 proposed 150 s);
+  - tithi transitions derived exactly from karana transitions; the bracket ends classified by PANCHANGA_V1 itself;
+  - gates A to L, 10 named mutants, and a holdout drawn after the freeze.
+- **Not done:** no GAP-1 code, no certified file changed, no push. Muhurta stays NOT ENTERED.
 
 ### 2026-12-16 - `ADR-0160` s6: VARSHAPHAL phase exit ratified by the owner; `ADR-0161` (F1) recorded; merge of PR #88
 
