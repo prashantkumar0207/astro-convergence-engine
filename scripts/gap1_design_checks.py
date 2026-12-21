@@ -31,7 +31,12 @@ answer is known independently:
       a lone staircase step; mutant M18 (pairing by the Sun's light time) is
       killed; the non-plateau monitor fails on a real-size plateau unless
       census intervals are excluded, and still fires on a 0.1-arcsecond
-      unpaired jump; the closure A_P + A_NP <= A.
+      unpaired jump; the closure A_P + A_NP <= A;
+  R2  correction R2 (ADR-0164 s11.13): a transition whose representative
+      lies outside the window but whose band intersects it is reported as
+      an edge band (mutant M19, membership only, is killed); the E/S plateau
+      accounting; the PR-2 box closure (the global |f'| bound fails M3 under
+      the nonlinear box, the R2 closure passes).
 
 Usage:  python scripts/gap1_design_checks.py      (exit 0 = all checks pass)
 """
@@ -496,6 +501,52 @@ def r1_checks() -> None:
     check("closure: census A_P (0.6876) + A_NP (0.10) <= A (1 arcsec)", 0.6876 / 3600 + A_NP <= A,
           f"margin {(A - 0.6876 / 3600 - A_NP) * 3600:.4f} arcsec")
 
+# --------------------------------------------------------------------- R2
+
+def edge_bands(F, t0: float, t1: float, w: float) -> tuple[list, list]:
+    """Correction R2's search: transitions found over [t0 - w, t1 + w); members have t0 <= hi < t1;
+    edge bands are the non-members whose band [lo - w, hi + w] intersects [t0, t1)."""
+
+    found = inventory(F, t0 - w, t1 + w, 0.5, 6.0, 60, 1e-10)
+    members = [e for e in found if t0 <= e[2] < t1]
+    edges = [e for e in found if not t0 <= e[2] < t1 and e[1] - w < t1 and e[2] + w >= t0]
+    return members, edges
+
+
+def r2_checks() -> None:
+    print("R2  edge-band visibility (M19), E/S plateau accounting, PR-2 box closure")
+    JD = 2451545.0
+    u = 2.0 ** -31
+    F = lambda t: 6.0 - 1e-10 + 11.0 * (t - JD)            # a transition at JD
+    (_, lo, hi), = inventory(F, JD - 0.1, JD + 0.1, 0.5, 6.0, 60, 1e-10)
+    w = 2.0 * 1e-7 / 11.0 + u                              # band half-width for A = 1e-7, r_min = 11
+    # Window starting just after hi (hi outside), and one ending at lo (hi = t1 outside).
+    for label, t0, t1 in (("start just after hi", hi + 2 * u, hi + 0.2), ("end at hi", hi - 0.2, hi)):
+        members, edges = edge_bands(F, t0, t1, w)
+        mutant = inventory(F, t0, t1, 0.5, 6.0, 60, 1e-10)  # M19: membership only
+        check(f"{label}: the band intersects the window, the transition is reported as an edge band",
+              not members and len(edges) == 1 and edges[0][2] == hi)
+        check(f"{label}: M19 (membership only) killed: the mutant reports nothing", not mutant)
+    members, edges = edge_bands(F, hi + w + 2 * u, hi + 0.2, w)
+    check("a band ending before the window is not reported", not members and not edges)
+    # E/S plateau accounting (probe section 3): alignment-free |M| + |S| against A - A_NP.
+    moon, sun, a_np, A = 0.6876, 0.00208, 0.10, 1.0
+    check("E/S: max(|M| + |S|) + A_NP <= A (census inputs)", moon + sun + a_np <= A,
+          f"{moon + sun:.4f} + {a_np:.2f} = {moon + sun + a_np:.4f} arcsec")
+    # PR-2 box closure (probe section 4 planning inputs): the global |f'| bound fails, R2 closes.
+    lam1 = math.radians((15.3827 + 0.25) * 1.05)
+    mm = 0.06647 * 0.95 ** -3
+    pert = math.radians(2 * 0.0618) * 1.05 / 0.95
+    R1, R2 = 0.02356, 0.02946
+    common = 2 * lam1 * math.radians(1.0) + 3 * mm * R1 + pert * (2 * lam1 + 2 * R1)
+    m3_global = common + 2 * R1 * (max(lam1 ** 2, mm) + pert + R1 ** 2)
+    m3_r2 = common + 2 * R1 * R2
+    bg = math.degrees(2 * R1 * lam1) + math.degrees(pert) + 0.004
+    check("negative control: the global |f'| bound exceeds M3 = 0.02 under the nonlinear PR-2 box", m3_global > 0.02,
+          f"M3 {m3_global:.5f}")
+    check("with R2 (per-sample closure of sup |f'|) M3 <= 0.02 and B(g) <= 1.0", m3_r2 <= 0.02 and bg <= 1.0,
+          f"M3 {m3_r2:.5f}, B {bg:.4f}")
+
 
 def main() -> int:
     d2_checks()
@@ -503,6 +554,7 @@ def main() -> int:
     d3_checks()
     c2_checks()
     r1_checks()
+    r2_checks()
     print("RESULT:", "PASS" if not FAILURES else f"FAIL ({len(FAILURES)}): {FAILURES}")
     return 0 if not FAILURES else 1
 

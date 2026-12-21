@@ -12,15 +12,21 @@ certified strict path (`sidereal_planet_position`, Lahiri):
 3. the plateau census (ADR-0164 s11.7, s11.10): the provider has time boundaries at a fixed TT cadence
    (365.2596312 d). At each of the 599 boundaries in C the apparent Moon has a plateau lasting its light
    time; each is located from the predicted instant (+-10 s), paired with its opposite edge one light
-   time later, and its amplitude measured. Uses apparent minus geometric longitude only;
-4. a light-time plateau in detail: the apparent Moon jumps between two adjacent floats, holds for
+   time later, and its amplitude measured. Uses apparent minus geometric longitude only. The Sun's
+   plateau at the same boundary is measured too, E = Moon - Sun and S = Moon + Sun are accounted
+   alignment-free (|M| + |S|), and the sidereal plateau (Lahiri, Krishnamurti) is compared with the
+   tropical one (ADR-0164 s11.13);
+4. the PR-2 box propagated nonlinearly (s11.13): over one nodal cycle on the h = 0.5 grid, longitude
+   speed and rho'/rho x[0.95, 1.05], distance x[0.95, 1.05] so mu/r^3 x[1/1.05^3, 1/0.95^3], the worst
+   corner at every sample; R1, R2 (the per-sample closure of sup |f'|), M3 and B(g);
+5. a light-time plateau in detail: the apparent Moon jumps between two adjacent floats, holds for
    exactly the Moon's light time, and jumps back. TRUEPOS (no light time) and Moshier have no such step;
-5. history dependence: after any Moshier call, the FIRST strict Sun or Moon call returns a different
+6. history dependence: after any Moshier call, the FIRST strict Sun or Moon call returns a different
    value with a SWIEPH return flag, so strict mode cannot see it; the next call is clean, and any
    intervening SWIEPH call clears it;
-6. its mechanism and a battery: the tidal-acceleration setting differs after a Moshier call, which
+7. its mechanism and a battery: the tidal-acceleration setting differs after a Moshier call, which
    changes Delta T before about 1955; 40 seeded instants x 6 histories, first call versus clean versus
-   after one priming call. Sections 4 to 6 make Moshier calls, so they run last.
+   after one priming call. Sections 5 to 7 make Moshier calls, so they run last.
 
 These are local windows, not a domain sweep. The output is deterministic for the pinned provider.
 Exit 0 if every check runs; the numbers are evidence for the design, not a gate.
@@ -78,7 +84,7 @@ def plateau() -> None:
     r0, r1 = bisect_floats(on, lo, mid)
     f0, f1 = bisect_floats(lambda t: not on(t), mid, hi)
     lt = swe.calc_ut(lo, swe.MOON, F_APP)[0][2] * 149597870.7 / 299792.458
-    print("4. Light-time plateau (strict sidereal Moon):")
+    print("5. Light-time plateau (strict sidereal Moon):")
     print(f"   rise between adjacent floats UT {r0!r} -> {r1!r}: {moon(r1) - moon(r0):+.4e} deg")
     print(f"   fall between adjacent floats UT {f0!r} -> {f1!r}: {moon(f1) - moon(f0):+.4e} deg")
     print(f"   plateau length {(f1 - r1) * 86400:.4f} s; Moon light time {lt:.4f} s")
@@ -128,7 +134,7 @@ def window_stats(t0: float, days: float = 4.0, h: float = 1.0e-5, thr: float = 1
 
 
 def history() -> None:
-    print("5. History dependence (strict path; a Moshier call made just before):")
+    print("6. History dependence (strict path; a Moshier call made just before):")
     t = 2378500.0035940525
     for body, name in ((swe.MOON, "Moon"), (swe.SUN, "Sun")):
         swe.calc_ut(J2000, swe.SUN, swe.FLG_SWIEPH)  # clear any earlier Moshier state first
@@ -158,7 +164,7 @@ def ut_of_tt(tt: float) -> float:
 def census() -> None:
     print("3. Plateau census at every provider time boundary in C (Moon, apparent minus geometric):")
     s = 1.0 / 86400.0
-    rows = []
+    rows, sid_diff = [], []
     for k in range(-201, 402):
         u = ut_of_tt(T_BOUNDARY + k * P_BOUNDARY)
         if not (2378497.5 <= u <= 2597640.5):
@@ -168,13 +174,24 @@ def census() -> None:
         st = [ys[q + 1] - ys[q] for q in range(2000)]
         med = sorted(st)[1000]
         an = [x - med for x in st]
+        ysun = [light_time_term(swe.SUN, x) for x in xs]
+        ssun = [ysun[q + 1] - ysun[q] for q in range(2000)]
+        msun = sorted(ssun)[1000]
+        sun_amp = max((x - msun for x in ssun), key=abs)
         lt = swe.calc_ut(u, swe.MOON, F_APP)[0][2] * 149597870.7 / 299792.458
         best = None
         for q in sorted(range(2000), key=lambda q: -abs(an[q]))[:6]:
             for r in range(int(q + lt / 0.01) - 2, int(q + lt / 0.01) + 3):
                 if 0 <= r < 2000 and an[q] * an[r] < 0 and (best is None or abs(an[q]) > best[0]):
                     best = (abs(an[q]), q)
-        rows.append((k, u, an[best[1]] if best else None, (xs[best[1] + 1] - u) / s if best else None))
+        if best:
+            q = best[1]
+            for mode in (swe.SIDM_LAHIRI, swe.SIDM_KRISHNAMURTI):
+                swe.set_sid_mode(mode)
+                sid = [light_time_term_sid(swe.MOON, xs[i]) for i in (q - 1, q, q + 1)]
+                trop = [ys[i] for i in (q - 1, q, q + 1)]
+                sid_diff.append(abs((sid[2] - 2 * sid[1] + sid[0]) - (trop[2] - 2 * trop[1] + trop[0])))
+        rows.append((k, u, an[best[1]] if best else None, (xs[best[1] + 1] - u) / s if best else None, sun_amp))
     paired = [r for r in rows if r[2] is not None]
     amps = sorted(abs(r[2]) * 3600 for r in paired)
     top = max(paired, key=lambda r: abs(r[2]))
@@ -184,6 +201,50 @@ def census() -> None:
           f"median {amps[len(amps) // 2]:.4f}, min {amps[0]:.6f}")
     print(f"   above 0.5 arcsec: {sum(a > 0.5 for a in amps)}; above 0.75: {sum(a > 0.75 for a in amps)}; "
           f"rise offset from the predicted instant {min(offs):+.2f} to {max(offs):+.2f} s")
+    sun_max = max(abs(r[4]) for r in rows)
+    es = max(abs(r[2]) + abs(r[4]) for r in paired)
+    print(f"   Sun plateau max {sun_max * 3600:.5f} arcsec; E and S, alignment-free max(|M| + |S|) = {es * 3600:.4f} arcsec "
+          f"(pass limit A - A_NP = 0.90); sidereal minus tropical (Lahiri, Krishnamurti) max {max(sid_diff):.1e} deg")
+
+
+def light_time_term_sid(body: int, t: float) -> float:
+    a = swe.calc_ut(t, body, F_APP | swe.FLG_SIDEREAL)[0][0]
+    g = swe.calc_ut(t, body, F_GEO | swe.FLG_SIDEREAL)[0][0]
+    return (a - g + 180.0) % 360.0 - 180.0
+
+
+def pr2_box() -> None:
+    from engine.astronomy.ephemeris import calc_ut_checked
+
+    print("4. PR-2 box propagated nonlinearly through mu/r^3 (one nodal cycle, h = 0.5; Moon, strict):")
+    au, mu = 149597870.7, 403503.2 * 86400.0 ** 2
+    h, B, M3c = 0.5, 1.0, 0.02
+    d = h / 2
+    pert = math.radians(2 * 0.0618)
+    flags = swe.FLG_SWIEPH | swe.FLG_SPEED
+    samples = []
+    for i in range(int(18.61 * 365.25 / h)):
+        lon, lat, dist, vlon, vlat, vdist = calc_ut_checked(J2000 + i * h, swe.MOON, flags, strict=True)[0]
+        b, r = math.radians(lat), dist * au
+        f = (vdist * au * math.cos(b) - r * math.sin(b) * math.radians(vlat)) / (r * math.cos(b))
+        samples.append((math.radians(vlon), mu / r ** 3, f, vlon))
+    lam_max = max(x[3] for x in samples)
+    m_max = max(x[1] for x in samples)
+    for name, kl, kf, m_hi, m_lo, kp in (("nominal", 1.0, 1.0, 1.0, 1.0, 1.0),
+                                         ("PR-2 box", 1.05, 1.05, 0.95 ** -3, 1.05 ** -3, 1.05 / 0.95)):
+        lo_l, hi_l = ((2 - kl) ** 2, kl ** 2)
+        R1 = R2 = 0.0
+        for lam, m, f, _ in samples:
+            fp = max(abs(lam * lam * a - m * c) for a in (lo_l, hi_l) for c in (m_hi, m_lo)) + pert * kp + (kf * f) ** 2
+            R1, R2 = max(R1, kf * abs(f) + fp * d), max(R2, fp)
+        R1 += 0.5 * M3c * d * d
+        R2 += M3c * d
+        lam1, mm = math.radians((lam_max + B * d) * kl), m_max * m_hi
+        f1_global = max(lam1 ** 2, mm) + pert * kp + R1 ** 2
+        common = 2 * lam1 * math.radians(B) + 3 * mm * R1 + pert * kp * (2 * lam1 + 2 * R1)
+        bg = math.degrees(2 * R1 * lam1) + math.degrees(pert) * kp + 0.004
+        print(f"   {name:9s}: R1 {R1:.5f}, R2 {R2:.5f}; M3 with the global |f'| bound {common + 2 * R1 * f1_global:.5f}, "
+              f"with R2 {common + 2 * R1 * R2:.5f} (ceiling 0.02); B(g) {bg:.4f} (ceiling 1.0)")
 
 
 def battery() -> None:
@@ -191,7 +252,7 @@ def battery() -> None:
     import random
     from engine.astronomy.ephemeris import EphemerisFallbackError, calc_ut_checked
 
-    print("6. Mechanism and battery (40 seeded instants x 6 histories; all six output values):")
+    print("7. Mechanism and battery (40 seeded instants x 6 histories; all six output values):")
     t18 = 2381000.0
     prime = lambda: swe.calc_ut(J2000, swe.SUN, swe.FLG_SWIEPH)  # noqa: E731
     prime()
@@ -247,6 +308,7 @@ def main() -> int:
     for t0 in (2378500.0, J2000, 2597560.0):
         window_stats(t0)
     census()
+    pr2_box()
     plateau()
     history()
     battery()

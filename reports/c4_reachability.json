@@ -843,7 +843,7 @@
    "status": "IN_USE_COVERED"
   },
   "engine.astronomy.ephemeris.calc_ut_checked": {
-   "caller_count": 5,
+   "caller_count": 6,
    "callers": [
     "engine.astronomy.planet_positions.planet_position",
     "engine.astronomy.rise_set._rise_or_set",

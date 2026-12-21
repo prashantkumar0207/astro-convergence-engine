@@ -23896,6 +23896,85 @@ bit-identical to a fresh-process result, on all six values.
   - the non-plateau monitor with and without census exclusion, and its detection of a 0.1-arcsecond jump;
   - the PR-1 closure.
 
+#### 11.13 Correction R2 (2026-12-19): three review findings against R1 (design only; one focused correction)
+
+The CEO asked for three findings to be reviewed against R1. The entry stays **PROPOSED**. s11.1 to s11.12 are not edited; this
+section supersedes them where stated.
+
+**Frozen thresholds preserved:**
+- A = 1 arcsec, A_NP = 0.10 arcsec, the census pass limit A - A_NP = 0.90 arcsec, and the monitor threshold of 0.05 arcsec;
+- PR-2 at 5%;
+- B = 1.0 deg/day^2 and M3 = 0.02 rad/day^3;
+- the band formula.
+
+**Evidence:**
+- `scripts/gap1_provider_nonsmooth_probe.py`: section 3 is extended, and section 4 is new (later sections renumbered);
+- `scripts/gap1_design_checks.py`: section R2.
+
+**1. Combined plateau and residual accounting for E and S under both profiles: confirmed, and corrected.**
+- **The defect:** R1's census measured the Moon's plateau only. E = Moon - Sun and S = Moon + Sun also carry the Sun's plateau, which
+  lasts 490 s from the same boundary.
+- **The measurement** (all 599 boundaries):
+  - the Sun's plateau is at most 0.00208 arcsec;
+  - per boundary, max(|M_k| + |S_k|) = 0.6884 arcsec, at k = 170;
+  - the sidereal plateau under Lahiri and under Krishnamurti equals the tropical one to within 4.5e-13 deg, so the profiles do not
+    change the accounting.
+  - The Sun's rise could be located at the Moon's index for 278 boundaries. At most of the others the Sun's jump is near rounding
+    level. **The accounting is therefore alignment-free:** |M_k| + |S_k| bounds every combination (M - S and M + S during the Moon's
+    plateau, plus or minus S during the rest of the Sun's).
+- **The correction:**
+  - PR-1a is stated for E and for S under each profile, as `A_P = max_k (|M_k| + |S_k|)`;
+  - Gate F's census measures both bodies at every boundary and passes if A_P <= 0.90 arcsec;
+  - PR-1b's A_NP bounds the combined non-plateau deviation of E and of S directly, because the monitor samples E and S;
+  - **PR-1:** `|e| <= A_P + A_NP = 0.6884 + 0.10 = 0.79 <= A = 1 arcsec`, per E and S and per profile;
+  - the monitor also skips the steps at the Sun's plateau edges, which the census accounts for. They are at most 0.0021 arcsec and
+    would not trip the threshold anyway.
+
+**2. Nonlinear propagation of PR-2's distance uncertainty through mu/r^3: confirmed; the derivation is corrected, no threshold is
+changed.**
+- **The defect.** R1 inflated mu/r^3 and the outcome R1 by a linear 1.05. A 5% distance error makes 1/r^3 range over
+  [1/1.05^3, 1/0.95^3] = [0.8638, 1.1664]. Inside rho''/rho = lambda'^2 - mu/r^3 + pert/rho, lambda'^2 and mu/r^3 largely cancel,
+  so the error can be amplified.
+- **The measurement:** one nodal cycle on the h = 0.5 grid, taking the worst corner of the box at every sample (longitude speed and
+  rho'/rho x[0.95, 1.05], mu/r^3 as above, perturbation over rho x 1.05/0.95).
+
+  | Case | R1 (rad/day) | M3 (rad/day^3) | B(g) (deg/day^2) |
+  |---|---|---|---|
+  | Nominal | 0.01918 | 0.01756 | 0.7274 |
+  | Nonlinear PR-2 box, s11.2's form | 0.02356 | **0.02096 (exceeds 0.02)** | 0.9139 |
+  | Nonlinear PR-2 box, R2's form | 0.02356 | **0.01835** | 0.9139 |
+
+  R1's stated figures (M3 0.0189, B 0.786) understated the box.
+- **The correction.** s11.2 item 1's bound on abs f' was the global `max(lambda'^2, mu/r^3) + pert/rho + f^2`. It is replaced by
+  the per-sample closure `R2 = max_i abs(f'_i) + M3 h/2`, with each abs(f'_i) taken at the worst corner of the box. This is the
+  same kind of fixed point as R1 and L1, closed by M3 itself.
+  - So `abs f'' <= 2 lambda' lambda'' + 3 (mu / r^3) R1 + abs(d(pert/rho)/dt) + 2 R1 R2`.
+  - The result is M3 = 0.01835 against 0.02 and B(g) = 0.9139 against 1.0. Both close under the nonlinear box.
+  - Gate F computes R1, R2, M3 and B(g) this way over all of C.
+
+**3. Bands that intersect the window's endpoints: confirmed; they are now always visible.**
+- **The defect.** With membership by `t0 <= hi < t1` (s10.2), a transition whose hi lies just outside the window, but whose band Z_j
+  overlaps it, was not reported. A consumer would then take the class near t0 or t1 as determined when it may flicker. s11.3's
+  endpoint rule covered only the count. The design checks show the defect at both ends.
+- **The correction:**
+  - **The search** runs over `[t0 - w_max, t1 + w_max)`.
+  - **Members** (`t0 <= hi < t1`) are unchanged, and so is the closed-form count, which counts members only.
+  - **Every non-member whose band intersects `[t0, t1)`** is returned in a separate list, `edge_bands`, with its full band, its
+    representative, and the flag `representative_outside_window`.
+  - **The class at t0** is reported as the pair (j-1, j) when t0 lies in some Z_j, and likewise at prev(t1).
+  - **The guard is unchanged.** w_max <= tau_max, so the extended evaluated set stays within the pre-guard bands.
+  - **Gates A and K** check the edge bands, and **Gate B** treats sweep instants inside them as in s11.8.
+  - **Mutant M19:** membership-only reporting. The design checks kill it at both ends, and a band that ends before the window is
+    correctly not reported.
+
+**Mutants:** M1 to M18 are kept and M19 is added, so all 19 must be killed.
+
+**Runtime:** the census now samples both bodies, and takes about 2 min against R1's estimate of under 1 min. The total stays under
+37 min, so the 40-minute budget is kept.
+
+**Preserved:** gates A to L, the CEO's C0 approval before any oracle case, H-02 and `ADR-0161`. No implementation, no certified-file
+change, no protected access, no draw and no merge.
+
 ---
 
 ## ADR template (copy, do not edit above the line)

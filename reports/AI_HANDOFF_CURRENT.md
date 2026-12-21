@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | INDEX ONLY - navigation aid, not evidence. See "What this file is" below. |
-| Version | 10.50.0 |
+| Version | 10.51.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-19 (Refinement R1 of `ADR-0164` s11: census, band semantics, premises, plateau detection, post-Moshier reproducibility.) |
+| Last updated | 2026-12-19 (Correction R2 of `ADR-0164` s11: E/S accounting, nonlinear PR-2, edge bands.) |
 | Review cadence | Regenerate at the start of a session if stale; not load-bearing if it isn't. |
 
 # AI handoff: current state index
@@ -129,6 +129,21 @@ times are UTC; Git's author times are +05:30.
   - unestimated scope: as listed in S4.
 
 ## Task handoff log (Claude -> ChatGPT, most recent first)
+
+### 2026-12-19 - Correction R2 of `ADR-0164` s11: three review findings against R1 (design only; thresholds frozen)
+
+- **E/S accounting: confirmed, and corrected.**
+  - The Sun's plateau, at most 0.00208 arcsec, shares the Moon's boundaries.
+  - Per boundary, max(|M| + |S|) = 0.6884 arcsec; the profiles are invariant to 4.5e-13 deg.
+  - PR-1a is now stated per E and S and per profile, alignment-free: 0.6884 + 0.10 <= 1 arcsec.
+- **Nonlinear PR-2 through mu/r^3: confirmed.**
+  - s11.2's global |f'| bound gives M3 = 0.02096, over the 0.02 ceiling, under the box.
+  - Replaced by the per-sample closure R2: M3 = 0.01835 and B(g) = 0.9139. No threshold changed.
+- **Endpoint bands: confirmed.**
+  - Non-members whose band intersects the window are now returned as `edge_bands`, and the search extends by w_max.
+  - The class at an endpoint inside a band is reported as the pair; M19 is added.
+- **Design checks** (section R2) pass.
+- **Not done:** no GAP-1 code and no draw; R2 not pushed.
 
 ### 2026-12-19 - Refinement R1 of `ADR-0164` s11: Option 1 made precise (design only; both entries stay PROPOSED)
 
