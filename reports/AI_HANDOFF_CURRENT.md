@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | INDEX ONLY - navigation aid, not evidence. See "What this file is" below. |
-| Version | 10.52.0 |
+| Version | 10.53.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-21 (Correction R3 of `ADR-0164` s11: sup abs(r'/r) in M3, edge-band margin and rounding, the Sun's sidereal equivalence.) |
+| Last updated | 2026-12-21 (`ADR-0165`: `ADR-0163` and `ADR-0164` ratified at `52c95bc`; GAP-1 implementation authorized.) |
 | Review cadence | Regenerate at the start of a session if stale; not load-bearing if it isn't. |
 
 # AI handoff: current state index
@@ -129,6 +129,20 @@ times are UTC; Git's author times are +05:30.
   - unestimated scope: as listed in S4.
 
 ## Task handoff log (Claude -> ChatGPT, most recent first)
+
+### 2026-12-21 - `ADR-0165`: `ADR-0163` and `ADR-0164` ratified at `52c95bc`; GAP-1 implementation authorized (owner decision)
+
+- **The owner's instruction** (builder's session; transcribed in `ADR-0165` s1): ratifies Option 1 of `ADR-0164` s11 with R3
+  (s11.14) at `52c95bc`; accepts the documented conditional assumptions and residual risks; accepts the CEO's design and gate PASS
+  for both entries; authorizes GAP-1 implementation under `ADR-0162` s6.3 and s9.
+- **Conditions:** C0 to the CEO before Gate C; full-domain Gate F with no threshold relaxation; frozen thresholds, gates A to L,
+  M1 to M19, the identity and state controls, the band semantics, the 40-minute budget, H-02 and `ADR-0161` preserved.
+- **Records:** `ADR-0165` appended. The Status lines of `ADR-0163` and `ADR-0164` now read ACCEPTED, citing `ADR-0165`; nothing else in
+  either entry changed (precedent `ffd7184`). State 8.53.0.
+- **The builder's readings** (`ADR-0165` s6): C0's source-derived items wait for the PyJHora 4.8.7 source (owner-controlled
+  acquisition, `ADR-0143`); Gate C is NOT RUN until C0 is approved; the calculation-only holdout is drawn once at the freeze commit;
+  no registration before certification.
+- **Not done:** no push, no merge, no protected access or draw, no certified-file change.
 
 ### 2026-12-21 - Correction R3 of `ADR-0164` s11: the CEO's R2 HOLD (design only; thresholds frozen)
 

@@ -22868,8 +22868,10 @@ Bounded FOUNDATION dependencies for Muhurta only, in this order:
 ## ADR-0163 - FOUNDATION provider readiness: the certified providers GAP-1 to GAP-8 consume, and the shared strict ephemeris coverage contract (PROPOSED, for CEO design approval)
 
 - **Date:** 2026-12-18
-- **Status:** **PROPOSED.** Claude's readiness findings (s2, s3) and a proposed shared contract (s4, s5), under `ADR-0162` s6.1 item 1.
-  Nothing here is binding until the CEO approves the design and gates and the owner ratifies.
+- **Status:** **ACCEPTED** (2026-12-21), on the owner's ratification recorded in `ADR-0165` (the CEO's design and gate PASS, relayed
+  by the owner). Originally drafted "**PROPOSED.** Claude's readiness findings (s2, s3) and a proposed shared contract (s4, s5), under
+  `ADR-0162` s6.1 item 1. Nothing here is binding until the CEO approves the design and gates and the owner ratifies." Per the "change
+  only the status" discipline, this Status line is the only text in this entry that the ratification altered.
 - **Changes nothing certified.** No engine file is edited. The one new file is a measurement script, `scripts/foundation_coverage_probe.py`,
   which is not a gate.
 
@@ -23116,7 +23118,10 @@ after the request discards the result and refuses. The provenance records the co
 ## ADR-0164 - GAP-1 `PANCHANGA_TRANSITION_V1`: tithi, karana and yoga transitions - design and frozen exit gates, before code (PROPOSED, for CEO design approval)
 
 - **Date:** 2026-12-18
-- **Status:** **PROPOSED.** Claude's design under `ADR-0162` s6.1 item 2 and s6.2.
+- **Status:** **ACCEPTED** (2026-12-21) at `52c95bc`, Option 1 of s11 with R1 to R3 (s11.7 to s11.14), on the owner's ratification
+  recorded in `ADR-0165` (the CEO's design and gate PASS, relayed by the owner). Originally drafted "**PROPOSED.** Claude's design
+  under `ADR-0162` s6.1 item 2 and s6.2." Per the "change only the status" discipline, this Status line is the only text in this
+  entry that the ratification altered.
   - No code is written before the CEO approves this design and its gates (`ADR-0162` s6.3).
   - The numerical values in s3 are planning measurements, not certified values. Gate F certifies them.
 - **Consumes, does not change:** PANCHANGA_V1 (`ADR-0055`), `sidereal_planet_position`, `calc_ut_checked`, `division_index` and
@@ -24058,6 +24063,91 @@ wider by 2 tau_max (about 4 min of instants) per request. The total stays under 
 **Preserved:** Option 1, gates A to L, M1 to M19, every frozen ceiling, the 40-minute budget, C0, H-02, `ADR-0161` and the holdout
 protections. `ADR-0163` and `ADR-0164` stay PROPOSED. No implementation, no certified-file change, no protected access, no draw and
 no merge.
+
+---
+
+## ADR-0165 - `ADR-0163` and `ADR-0164` (Option 1 of s11, with R1 to R3) ratified at `52c95bc`; GAP-1 implementation authorized under `ADR-0162` s6.3 and s9 (owner decision)
+
+- **Date:** 2026-12-21
+- **Status:** **ACCEPTED** (owner decision) for s1 to s5.
+  - s6 is the builder's reading of the instruction, stated for the CEO's and the owner's correction.
+  - s7 records what this entry changed in other entries.
+- **Phase:** none entered. MUHURTA stays NOT ENTERED (`docs/Q8_CLOSURE_MATRIX.md` s10).
+
+### 1. Owner instruction
+
+Given in the builder's session on 2026-12-21, after the R3 checkpoint (PR #89 comment `7910982927`). No PR comment carries it, and
+this section is its first record. ASCII transcription (section signs written "s", en dashes written "to"):
+
+> I ratify Option 1 under ADR-0164 s11, including R3 s11.14, at 52c95bc712ca15e0f8c143f5b414d67f0eec0ca3. I accept the explicitly
+> documented conditional assumptions and residual risks.
+> I accept the CEO's design and gate PASS for ADR-0163 and ADR-0164. Record this decision in the canonical Git records, update
+> execution state and handoff, and proceed with GAP-1 implementation under ADR-0162 s6.3 and s9.
+> Preserve all frozen thresholds, gates A to L, mutants M1 to M19, provider identity and state controls, uncertainty-band semantics,
+> the 40-minute budget, H-02 and ADR-0161.
+> Submit C0 for CEO approval before GAP-1 oracle validation. Full-domain Gate F must pass without threshold relaxation. No protected
+> access or draw, certified-kernel modification, Muhurta phase entry or merge without the applicable separate authorization.
+> Return a concise implementation and certification checkpoint for independent CEO audit.
+
+### 2. What is ratified
+
+- **The ratified text:** `ADR-0163` and `ADR-0164` as they stand at `52c95bc712ca15e0f8c143f5b414d67f0eec0ca3` (branch
+  `foundation-gap1-design`, draft PR #89). CI on that commit: run `50783792441`, 4/4.
+- **The contract:** Option 1 of `ADR-0164` s11, the bounded-perturbation contract with A = 1 arcsec, as refined by R1 (s11.7 to
+  s11.12), R2 (s11.13) and R3 (s11.14).
+- **The CEO's design and gate PASS** for `ADR-0163` and `ADR-0164`, relayed by the owner in the same instruction. No PR comment
+  carries it. The last comment on PR #89 when this was written is the builder's R3 checkpoint `7910982927`.
+
+### 3. Accepted conditional assumptions and residual risks
+
+The owner accepts these as documented. This list points to them; it adds and widens nothing.
+- **The conditional premises** (`ADR-0164` s11.9): P1 to P3 (physics, assumed), PR-1b (assumed, monitored), PR-2 (assumed,
+  checked). Certification does not cover PR-1b or PR-2 everywhere.
+- **The wording rule** (s11.9, Gate K): "complete outside the reported bands, conditional on PR-1b and PR-2 (ADR-0164 s11.9)".
+- **The uncertainty-band semantics** (s11.8): outside every band the class equals the reported timeline; inside Z_j it is j-1 or j
+  and may flicker, which the result reports.
+- **The envelope** (s10.3, s11.2 item 5) is reference-relative. It is not an absolute astronomical accuracy claim.
+- **The plateau census** (s11.10, s11.13): complete for the cadence it measures; boundaries off the cadence are covered by PR-1b.
+- **The coverage contract** (`ADR-0163` s4 to s6): the provisional Sun and Moon range [2378497.5, 2597640.5] UT, the history
+  dependence outside it, and the refusal classes.
+- **The runtime** is planned under the 40-minute budget; it is measured on the CI runner, not on the builder's host.
+
+### 4. Authorized
+
+- GAP-1 `PANCHANGA_TRANSITION_V1` implementation and certification under `ADR-0162` s6.3 and s9, within `ADR-0164` as ratified.
+- The records this entry names (s7).
+
+### 5. Not authorized, and conditions
+
+- **GAP-1 oracle validation (Gate C)** before the CEO approves C0, the frame-establishment record of `ADR-0164` s10.3.
+- **Threshold relaxation:** full-domain Gate F must pass with every frozen value unchanged.
+- Without the applicable separate authorization: protected access or draw, certified-kernel modification, Muhurta phase entry, and
+  merge.
+- **Preserved:** every frozen threshold; gates A to L; mutants M1 to M19; the provider identity and state controls; the
+  uncertainty-band semantics; the 40-minute budget; H-02; `ADR-0161`.
+
+### 6. The builder's reading, for correction
+
+- **C0 and PyJHora 4.8.7.** C0 records facts "from the pinned PyJHora 4.8.7 source" (`ADR-0164` s10.3). That source is not on the
+  builder's host. Under `ADR-0143` material acquisition is owner-controlled, so the builder does not fetch it. C0 is drafted from the
+  repository's own records, and the items that need the source are marked pending until the owner provides it or authorizes the
+  hash-pinned install in `requirements-oracle.lock`.
+- **Gate C** is reported NOT RUN until C0 is approved. A certification run without it is INCOMPLETE, not PASS.
+- **The GAP-1 holdout** (`ADR-0164` s8, s10.7) is calculation-only and reads no protected material; s10.7 records its authority as
+  `ADR-0162` s6.2 and the CEO's design PASS. The builder reads it as outside "protected access or draw". It is drawn once, only at
+  the freeze commit, seeded by that commit's SHA-256, and never redrawn. If the owner or the CEO reads it otherwise, the builder
+  draws nothing until told.
+- **Registration.** `PANCHANGA_TRANSITION_V1` is not added to `ENGINE_STATUS` or the certification-support scan lists before
+  certification completes (`ADR-0164` s7).
+- **Gate F's monitor seed:** provisional runs use `52c95bc`; the final run uses the freeze commit (`ADR-0164` s11.3 Gate F item 3).
+- **Artifacts.** `certification/PANCHANGA_TRANSITION_V1_certification.json` (`ADR-0164` s7) is written only by a complete run, which
+  needs Gate C. Until then the certifier writes interim run records under `reports/panchanga_transition_v1/`, which certify nothing.
+
+### 7. Records changed
+
+- **`ADR-0163` and `ADR-0164`:** only their Status lines, changed to ACCEPTED with a citation of this entry. Their titles and every
+  other line are unchanged (the "change only the status" discipline; precedent `ffd7184`).
+- `docs/ACE_EXECUTION_STATE.md` 8.53.0 and `reports/AI_HANDOFF_CURRENT.md` 10.53.0.
 
 ---
 
