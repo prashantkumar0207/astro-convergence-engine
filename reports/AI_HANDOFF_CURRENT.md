@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | INDEX ONLY - navigation aid, not evidence. See "What this file is" below. |
-| Version | 10.51.0 |
+| Version | 10.52.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-19 (Correction R2 of `ADR-0164` s11: E/S accounting, nonlinear PR-2, edge bands.) |
+| Last updated | 2026-12-21 (Correction R3 of `ADR-0164` s11: sup abs(r'/r) in M3, edge-band margin and rounding, the Sun's sidereal equivalence.) |
 | Review cadence | Regenerate at the start of a session if stale; not load-bearing if it isn't. |
 
 # AI handoff: current state index
@@ -129,6 +129,23 @@ times are UTC; Git's author times are +05:30.
   - unestimated scope: as listed in S4.
 
 ## Task handoff log (Claude -> ChatGPT, most recent first)
+
+### 2026-12-21 - Correction R3 of `ADR-0164` s11: the CEO's R2 HOLD (design only; thresholds frozen)
+
+- **M3: confirmed, and corrected.**
+  - R2 bounded the mu/r^3 derivative with abs(rho'/rho). But r'/r = rho'/rho + tan(beta) beta'.
+  - Now: sup abs(r'/r) <= R1 + tan(beta_int) sup abs(beta'), with the beta bounds closed by the latitude equation, and mu/r^3
+    carries exp(3 sup abs(r'/r) h/2) slack.
+  - M3 = 0.01918 under the PR-2 box (R2's form gave 0.01835); B(g) = 0.9139 is unchanged. No threshold changed.
+- **Edge bands: the CEO's 3 misses in 66 reproduced.**
+  - There are two defects, each sufficient alone: the search margin w, and the unrounded intersection test.
+  - Now the search runs over tau_max (any margin of at least w + 4 ulp suffices, as proved), with a_j < t1 and b_j >= t0 on the
+    outward-rounded band.
+  - R3 equals the reference on all 66 cases. The count stays members-only. R2's implementation is killed as a negative control.
+- **The Sun's sidereal equivalence:** 2.3e-13 deg over 1198 cases (the Moon's is 4.5e-13). Justified: the same ayanamsa(t) is
+  subtracted from the apparent and the geometric longitude. The state typo is corrected.
+- **Design checks** (section R3) pass.
+- **Not done:** no GAP-1 code and no draw.
 
 ### 2026-12-19 - Correction R2 of `ADR-0164` s11: three review findings against R1 (design only; thresholds frozen)
 

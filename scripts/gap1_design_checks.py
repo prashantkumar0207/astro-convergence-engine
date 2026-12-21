@@ -36,7 +36,14 @@ answer is known independently:
       lies outside the window but whose band intersects it is reported as
       an edge band (mutant M19, membership only, is killed); the E/S plateau
       accounting; the PR-2 box closure (the global |f'| bound fails M3 under
-      the nonlinear box, the R2 closure passes).
+      the nonlinear box, the R2 closure passes);
+  R3  correction R3 (ADR-0164 s11.14): the M3 closure with sup |r'/r| from
+      r'/r = rho'/rho + tan(beta) beta' and between-sample slack in mu/r^3;
+      the edge-band search over [t0 - tau_max, t1 + tau_max) with the
+      outward-rounded intersection rule, on the CEO's 66 endpoint cases
+      (+-16 floats around both band endpoints), against an independent
+      reference; R2's search (margin w, rule without outward rounding) is
+      killed as a negative control; members-only counting is preserved.
 
 Usage:  python scripts/gap1_design_checks.py      (exit 0 = all checks pass)
 """
@@ -47,6 +54,7 @@ import math
 import sys
 
 INF = math.inf
+B_MAX_DEG, BP_MAX = 5.3021, 0.02465     # R3 planning inputs (probe section 4): sampled max |beta| (deg), |beta'| (rad/d)
 FAILURES: list[str] = []
 
 
@@ -544,8 +552,97 @@ def r2_checks() -> None:
     bg = math.degrees(2 * R1 * lam1) + math.degrees(pert) + 0.004
     check("negative control: the global |f'| bound exceeds M3 = 0.02 under the nonlinear PR-2 box", m3_global > 0.02,
           f"M3 {m3_global:.5f}")
-    check("with R2 (per-sample closure of sup |f'|) M3 <= 0.02 and B(g) <= 1.0", m3_r2 <= 0.02 and bg <= 1.0,
-          f"M3 {m3_r2:.5f}, B {bg:.4f}")
+    check("R2's form (per-sample closure of sup |f'|; rho'/rho stood for r'/r, superseded by R3): "
+          "M3 <= 0.02 and B(g) <= 1.0", m3_r2 <= 0.02 and bg <= 1.0, f"M3 {m3_r2:.5f}, B {bg:.4f}")
+
+
+# --------------------------------------------------------------------- R3
+
+def edge_bands_r3(F, t0: float, t1: float, w: float, margin: float) -> tuple[list, list]:
+    """Correction R3's search: transitions found over [t0 - margin, t1 + margin), margin >= w + 4 ulp
+    (tau_max in the design). Members have t0 <= hi < t1 and are the only ones counted. Edge bands are the
+    non-members whose outward-rounded band [RD(lo - w), RU(hi + w)] intersects [t0, t1)."""
+
+    found = inventory(F, t0 - margin, t1 + margin, 0.5, 6.0, 60, 1e-10)
+    members = [e for e in found if t0 <= e[2] < t1]
+    edges = [e for e in found if not t0 <= e[2] < t1
+             and math.nextafter(e[1] - w, -INF) < t1 and math.nextafter(e[2] + w, INF) >= t0]
+    return members, edges
+
+
+def r3_checks() -> None:
+    print("R3  M3 with sup |r'/r| and slack; edge bands on the CEO's 66 endpoint cases")
+    # 1. M3 (probe section 4 planning inputs, one nodal cycle, h = 0.5, nonlinear PR-2 box).
+    kl, kp, B, d = 1.05, 1.05 / 0.95, 1.0, 0.25
+    lam1 = math.radians((15.3827 + B * d) * kl)
+    mm = 0.06647 * 0.95 ** -3
+    pert = math.radians(2 * 0.0618) * kp
+    R1, R2 = 0.02356, 0.02946
+    b_max, bp_max = math.radians(B_MAX_DEG), BP_MAX
+    bp1 = bp_max * kl
+    for _ in range(100):
+        b_int = b_max * kl + bp1 * d
+        Rr = R1 + math.tan(b_int) * bp1
+        bp2 = 2 * Rr * bp1 + lam1 ** 2 * math.sin(b_int) + pert
+        bp1 = bp_max * kl + bp2 * d
+    mm_r3 = mm * math.exp(3 * Rr * d)
+    m3_sub = 2 * lam1 * math.radians(B) + 3 * mm * R1 + pert * (2 * lam1 + 2 * R1) + 2 * R1 * R2
+    m3 = 2 * lam1 * math.radians(B) + 3 * mm_r3 * Rr + pert * (2 * lam1 + 2 * R1) + 2 * R1 * R2
+    check("sup |rho'/rho| does not bound |r'/r|: the tan(beta) beta' term makes sup |r'/r| exceed R1", Rr > R1,
+          f"R1 {R1:.5f}, sup |r'/r| {Rr:.5f}")
+    check("between-sample slack raises the mu/r^3 bound", mm_r3 > mm, f"{mm:.5f} -> {mm_r3:.5f}")
+    check("R3 closure: M3 <= 0.02 with sup |r'/r| and slack (the substituted form understated it)",
+          m3 <= 0.02 and m3 > m3_sub, f"M3 {m3:.5f}; substituted form {m3_sub:.5f}")
+    # 2. Edge bands: the CEO's construction (PR #89, R2 review).
+    JD = 2451545.0
+    u = math.ulp(JD)                                     # one ulp over all of C (2^21 <= JD < 2^22)
+    F0, rate = 6.0 - 1e-10, 11.0
+    F = lambda t: F0 + rate * (t - JD)
+    A, r_min = 1.0 / 3600.0, 10.49
+    w = math.nextafter(2 * A / r_min, INF) + u
+    tau_max = math.nextafter((50.0 / 3600.0 + 2 * A) / r_min, INF) + u
+    check("tau_max >= w + 4 ulp (sufficient search margin)", tau_max >= w + 4 * u,
+          f"w {w * 86400:.4f} s, tau_max {tau_max * 86400:.3f} s")
+    (j, lo, hi), = reference(F0, rate, JD, JD - 0.1, JD + 0.1, 6.0, 60, 1e-10)
+    a, b = math.nextafter(lo - w, -INF), math.nextafter(hi + w, INF)
+
+    def expected(t0, t1):
+        if t0 <= hi < t1:
+            return [(j, lo, hi)], []
+        return [], ([(j, lo, hi)] if a < t1 and b >= t0 else [])
+
+    def step(x, k):
+        for _ in range(abs(k)):
+            x = math.nextafter(x, INF if k > 0 else -INF)
+        return x
+
+    cases = ([(2451544.9, step(a, k)) for k in range(-16, 17)]
+             + [(step(b, k), 2451545.1) for k in range(-16, 17)])
+    n_edge = sum(bool(expected(*c)[1]) for c in cases)
+    miss_r2 = sum(edge_bands(F, *c, w) != expected(*c) for c in cases)
+    miss_r3 = sum(edge_bands_r3(F, *c, w, tau_max) != expected(*c) for c in cases)
+    miss_tight = sum(edge_bands_r3(F, *c, w, w + 4 * u) != expected(*c) for c in cases)
+    count_ok = all(len(edge_bands_r3(F, *c, w, tau_max)[0]) == len(expected(*c)[0]) for c in cases)
+    check("66 endpoint cases: R3 equals the independent reference (members and edge bands)",
+          len(cases) == 66 and miss_r3 == 0, f"{n_edge} cases with an edge band; R3 misses {miss_r3}")
+    check("the margin w + 4 ulp already suffices (the bound in the argument)", miss_tight == 0)
+    check("members-only counting preserved on all 66 cases", count_ok)
+    check("negative control: R2's search (margin w, no outward rounding) is killed", miss_r2 > 0,
+          f"R2 misses {miss_r2} of 66")
+    miss_margin = sum(edge_bands_r3(F, *c, w, w) != expected(*c) for c in cases)
+
+    def unrounded(t0, t1):                               # R3's margin with R2's rule (no outward rounding)
+        found = inventory(F, t0 - tau_max, t1 + tau_max, 0.5, 6.0, 60, 1e-10)
+        return ([e for e in found if t0 <= e[2] < t1],
+                [e for e in found if not t0 <= e[2] < t1 and e[1] - w < t1 and e[2] + w >= t0])
+
+    miss_rule = sum(unrounded(*c) != expected(*c) for c in cases)
+    check("each R2 defect alone is killed: margin w (outward rule) and the unrounded rule (margin tau_max)",
+          miss_margin > 0 and miss_rule > 0, f"misses {miss_margin} and {miss_rule} of 66")
+    t0, t1 = 2451544.9, 2451544.999947039
+    check("the CEO's named case (t1 = 2451544.999947039): R3 reports the edge band, R2 does not",
+          edge_bands_r3(F, t0, t1, w, tau_max) == expected(t0, t1) == ([], [(j, lo, hi)])
+          and edge_bands(F, t0, t1, w) == ([], []))
 
 
 def main() -> int:
@@ -555,6 +652,7 @@ def main() -> int:
     c2_checks()
     r1_checks()
     r2_checks()
+    r3_checks()
     print("RESULT:", "PASS" if not FAILURES else f"FAIL ({len(FAILURES)}): {FAILURES}")
     return 0 if not FAILURES else 1
 

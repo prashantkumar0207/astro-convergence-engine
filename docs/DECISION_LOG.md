@@ -23975,6 +23975,90 @@ changed.**
 **Preserved:** gates A to L, the CEO's C0 approval before any oracle case, H-02 and `ADR-0161`. No implementation, no certified-file
 change, no protected access, no draw and no merge.
 
+#### 11.14 Correction R3 (2026-12-21): the CEO's R2 review (HOLD at d6f8d0e; design only; one focused correction)
+
+The CEO held R2 on three items. The entry stays **PROPOSED**. s11.1 to s11.13 are not edited; this section supersedes them where
+stated.
+
+**Frozen thresholds preserved:**
+- A = 1 arcsec, A_NP = 0.10 arcsec, the census pass limit of 0.90 arcsec and the monitor threshold of 0.05 arcsec;
+- PR-2 at 5%;
+- B = 1.0 deg/day^2 and M3 = 0.02 rad/day^3;
+- the band formula of s11.8, and the 40-minute budget.
+
+**Evidence:**
+- `scripts/gap1_provider_nonsmooth_probe.py`: sections 3 and 4 are extended;
+- `scripts/gap1_design_checks.py`: section R3 is new. R2's last check is relabelled as superseded, and is otherwise unchanged.
+
+**1. M3 needs an interval-wide bound on abs(r'/r), not on abs(rho'/rho): confirmed, and corrected.**
+- **The defect.** f'' contains the derivative of mu/r^3, which is -3 (mu/r^3)(r'/r). R2 bounded that term with R1, a bound on
+  abs(rho'/rho). Since rho = r cos(beta), `r'/r = rho'/rho + tan(beta) beta'`. R1 is therefore not a bound on abs(r'/r), and the
+  substitution was not justified. R2 also took mu/r^3 at the samples only, with no allowance between them.
+- **The correction:**
+  - `sup abs(r'/r) <= R1 + tan(beta_int) sup abs(beta')`, from the identity itself, so no bound on (r'/r)'' is needed;
+  - sup abs(beta') and sup abs(beta'') are closed by the latitude equation `r beta'' + 2 r' beta' + r lambda'^2 sin(beta) cos(beta)
+    = a_beta`. This gives `abs(beta'') <= 2 sup abs(r'/r) sup abs(beta') + lambda'^2 sin(beta_int) + pert`, with
+    `sup abs(beta') <= max_i abs(beta'_i) + sup abs(beta'') h/2` and `beta_int = max_i abs(beta_i) + sup abs(beta') h/2`. It is a
+    fixed point of the same kind as R1, R2 and L1;
+  - under the PR-2 box, latitude, latitude speed and longitude speed are each taken x1.05;
+  - **the slack between samples:** abs(d ln(mu/r^3)/dt) <= 3 sup abs(r'/r). So within h/2 of a sample,
+    `m_max = max_i (mu/r^3)_i x exp(3 sup abs(r'/r) h/2)`, then x1/0.95^3 under the box;
+  - `abs f'' <= 2 lambda' lambda'' + 3 m_max sup abs(r'/r) + abs(d(pert/rho)/dt) + 2 R1 R2`. B(g) is unchanged, because
+    lambda'' = a_lambda/rho - 2 (rho'/rho) lambda' does involve rho'/rho.
+- **The measurement** (one nodal cycle, h = 0.5; sampled max abs(beta) 5.3021 deg, abs(beta') 0.02465 rad/day, abs(r'/r)
+  0.01694 rad/day):
+
+  | Case | sup abs(r'/r) | m_max with slack | M3 (R2's form) | M3 (R3) | B(g) |
+  |---|---|---|---|---|---|
+  | Nominal | 0.02191 | 0.06758 | 0.01510 | **0.01572** | 0.7274 |
+  | Nonlinear PR-2 box | 0.02660 | 0.07909 | 0.01835 | **0.01918** | 0.9139 |
+
+  Both close under the frozen ceilings, which are not widened. The margin under the box is 0.00082 rad/day^3. Gate F computes
+  this closure over all of C, and fails if it does not close.
+
+**2. Edge bands: the CEO's three misses reproduced, and corrected.**
+- **The reproduction:** F(t) = 6 - 1e-10 + 11 (t - 2451545), A = 1 arcsec, r_min = 10.49,
+  `w = nextafter(2/3600/10.49, +inf) + ulp`. The 66 cases are t1 at a_j +-16 floats (with t0 = 2451544.9), and t0 at b_j +-16
+  floats (with t1 = 2451545.1). They are compared with an independent reference, which uses lo and hi from the analytic solve and
+  float walk plus the interval rule. **R2's search misses 3 of the 66:** t1 = a_j + 1 and a_j + 2 floats, and t0 = b_j. The CEO's
+  named case, t1 = 2451544.999947039 (a_j + 2 floats), is one of them.
+- **Two defects, each sufficient by itself:**
+  - **the search margin w is too small:** with the correct rule, a margin of w still misses 3;
+  - **the rule was not rounded outward:** with margin tau_max, R2's unrounded test still misses 2.
+- **The correction:**
+  - **The search** runs over `[t0 - tau_max, t1 + tau_max)`.
+    - *Sufficiency:* if Z_j meets [t0, t1), then a_j < t1 and b_j >= t0. Rounding makes a_j >= lo - w - 1.5 ulp and
+      b_j <= hi + w + 1.5 ulp, so t0 - w - 1.5 ulp <= hi < t1 + w + 2.5 ulp. The search endpoints are each within half an ulp of
+      exact. So any margin of at least w + 4 ulp finds every such transition.
+    - The ulp is constant over C (2^-31 day). tau_max - w is about 114 s.
+    - The design checks also pass with the margin w + 4 ulp itself.
+  - **The rule:** a non-member is an edge band if and only if `a_j < t1` and `b_j >= t0`. Here `a_j = RD(lo - w)` and
+    `b_j = RU(hi + w)`, each rounded outward by one float as in s11.8. The test uses these values, not lo - w and hi + w.
+  - **The count is unchanged:** members (`t0 <= hi < t1`) only.
+  - **The guard is unchanged:** s6.3's margin already reserves tau_max on each side.
+- **The result:** R3 equals the reference on all 66 cases (33 with an edge band, 33 without), and on the named case. Counting is
+  members-only on all 66. **Negative control:** R2's implementation, kept unchanged in the design checks, is killed (3 misses), and
+  so is each of its two defects alone. M19 is kept; the mutant count stays 19.
+
+**3. The Sun's sidereal-profile equivalence: measured, and justified.**
+- **The measurement:** at every one of the 599 boundaries, at the Sun's own largest step in the +-10 s window, under Lahiri and
+  under Krishnamurti. The sidereal step of apparent minus geometric longitude equals the tropical one to within 2.3e-13 deg
+  (1198 cases). The Moon's figure is 4.5e-13 deg (1198 cases).
+- **Why.** In the default sidereal mode the provider subtracts the same ayanamsa(t), a function of t alone, from the apparent and
+  from the geometric longitude. Their difference, and any step in it, therefore does not depend on the profile, apart from rounding.
+  - In the sidereal longitude itself, the step at a boundary is the tropical step less ayanamsa(t2) - ayanamsa(t1) between
+    adjacent samples. ayanamsa changes by about 50 arcsec a year, which over 0.01 s is about 1.6e-11 arcsec.
+  - So the E/S accounting of s11.13 (A_P = max_k (|M_k| + |S_k|) = 0.6884 arcsec) holds unchanged for both profiles and both
+    bodies.
+- **The state typo** in `docs/ACE_EXECUTION_STATE.md` (".;") is corrected.
+
+**Runtime:** the extra work is negligible. It is four Sun calls per boundary in the census, an arithmetic closure, and a search
+wider by 2 tau_max (about 4 min of instants) per request. The total stays under 37 min.
+
+**Preserved:** Option 1, gates A to L, M1 to M19, every frozen ceiling, the 40-minute budget, C0, H-02, `ADR-0161` and the holdout
+protections. `ADR-0163` and `ADR-0164` stay PROPOSED. No implementation, no certified-file change, no protected access, no draw and
+no merge.
+
 ---
 
 ## ADR template (copy, do not edit above the line)

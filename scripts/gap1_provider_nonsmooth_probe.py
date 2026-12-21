@@ -15,10 +15,12 @@ certified strict path (`sidereal_planet_position`, Lahiri):
    time later, and its amplitude measured. Uses apparent minus geometric longitude only. The Sun's
    plateau at the same boundary is measured too, E = Moon - Sun and S = Moon + Sun are accounted
    alignment-free (|M| + |S|), and the sidereal plateau (Lahiri, Krishnamurti) is compared with the
-   tropical one (ADR-0164 s11.13);
+   tropical one for the Moon (ADR-0164 s11.13) and for the Sun, at the Sun's own jump (s11.14);
 4. the PR-2 box propagated nonlinearly (s11.13): over one nodal cycle on the h = 0.5 grid, longitude
    speed and rho'/rho x[0.95, 1.05], distance x[0.95, 1.05] so mu/r^3 x[1/1.05^3, 1/0.95^3], the worst
-   corner at every sample; R1, R2 (the per-sample closure of sup |f'|), M3 and B(g);
+   corner at every sample; R1, R2 (the per-sample closure of sup |f'|), M3 and B(g). Correction R3
+   (s11.14): the mu/r^3 term of f'' uses sup |r'/r| from r'/r = rho'/rho + tan(beta) beta', with sup
+   |beta'| and sup |beta''| closed by the latitude equation, and mu/r^3 carries between-sample slack;
 5. a light-time plateau in detail: the apparent Moon jumps between two adjacent floats, holds for
    exactly the Moon's light time, and jumps back. TRUEPOS (no light time) and Moshier have no such step;
 6. history dependence: after any Moshier call, the FIRST strict Sun or Moon call returns a different
@@ -164,7 +166,7 @@ def ut_of_tt(tt: float) -> float:
 def census() -> None:
     print("3. Plateau census at every provider time boundary in C (Moon, apparent minus geometric):")
     s = 1.0 / 86400.0
-    rows, sid_diff = [], []
+    rows, sid_diff, sun_sid_diff = [], [], []
     for k in range(-201, 402):
         u = ut_of_tt(T_BOUNDARY + k * P_BOUNDARY)
         if not (2378497.5 <= u <= 2597640.5):
@@ -177,7 +179,12 @@ def census() -> None:
         ysun = [light_time_term(swe.SUN, x) for x in xs]
         ssun = [ysun[q + 1] - ysun[q] for q in range(2000)]
         msun = sorted(ssun)[1000]
-        sun_amp = max((x - msun for x in ssun), key=abs)
+        qs = max(range(2000), key=lambda q: abs(ssun[q] - msun))
+        sun_amp = ssun[qs] - msun
+        for mode in (swe.SIDM_LAHIRI, swe.SIDM_KRISHNAMURTI):
+            swe.set_sid_mode(mode)
+            sid = [light_time_term_sid(swe.SUN, xs[i]) for i in (qs, qs + 1)]
+            sun_sid_diff.append(abs((sid[1] - sid[0]) - (ysun[qs + 1] - ysun[qs])))
         lt = swe.calc_ut(u, swe.MOON, F_APP)[0][2] * 149597870.7 / 299792.458
         best = None
         for q in sorted(range(2000), key=lambda q: -abs(an[q]))[:6]:
@@ -204,7 +211,10 @@ def census() -> None:
     sun_max = max(abs(r[4]) for r in rows)
     es = max(abs(r[2]) + abs(r[4]) for r in paired)
     print(f"   Sun plateau max {sun_max * 3600:.5f} arcsec; E and S, alignment-free max(|M| + |S|) = {es * 3600:.4f} arcsec "
-          f"(pass limit A - A_NP = 0.90); sidereal minus tropical (Lahiri, Krishnamurti) max {max(sid_diff):.1e} deg")
+          f"(pass limit A - A_NP = 0.90)")
+    print(f"   sidereal minus tropical jump (Lahiri, Krishnamurti): Moon max {max(sid_diff):.1e} deg over "
+          f"{len(sid_diff)} cases; Sun max {max(sun_sid_diff):.1e} deg over {len(sun_sid_diff)} cases, at the Sun's own "
+          f"largest step in each window")
 
 
 def light_time_term_sid(body: int, t: float) -> float:
@@ -227,14 +237,17 @@ def pr2_box() -> None:
         lon, lat, dist, vlon, vlat, vdist = calc_ut_checked(J2000 + i * h, swe.MOON, flags, strict=True)[0]
         b, r = math.radians(lat), dist * au
         f = (vdist * au * math.cos(b) - r * math.sin(b) * math.radians(vlat)) / (r * math.cos(b))
-        samples.append((math.radians(vlon), mu / r ** 3, f, vlon))
+        samples.append((math.radians(vlon), mu / r ** 3, f, vlon, abs(b), abs(math.radians(vlat)), abs(vdist / dist)))
     lam_max = max(x[3] for x in samples)
     m_max = max(x[1] for x in samples)
+    b_max, bp_max, rr_max = (max(x[k] for x in samples) for k in (4, 5, 6))
+    print(f"   sampled: max lambda' {lam_max:.4f} deg/d, max mu/r^3 {m_max:.5f}, max |beta| {math.degrees(b_max):.4f} deg, "
+          f"max |beta'| {bp_max:.5f}, max |r'/r| {rr_max:.5f} rad/d")
     for name, kl, kf, m_hi, m_lo, kp in (("nominal", 1.0, 1.0, 1.0, 1.0, 1.0),
                                          ("PR-2 box", 1.05, 1.05, 0.95 ** -3, 1.05 ** -3, 1.05 / 0.95)):
         lo_l, hi_l = ((2 - kl) ** 2, kl ** 2)
         R1 = R2 = 0.0
-        for lam, m, f, _ in samples:
+        for lam, m, f, *_ in samples:
             fp = max(abs(lam * lam * a - m * c) for a in (lo_l, hi_l) for c in (m_hi, m_lo)) + pert * kp + (kf * f) ** 2
             R1, R2 = max(R1, kf * abs(f) + fp * d), max(R2, fp)
         R1 += 0.5 * M3c * d * d
@@ -243,8 +256,21 @@ def pr2_box() -> None:
         f1_global = max(lam1 ** 2, mm) + pert * kp + R1 ** 2
         common = 2 * lam1 * math.radians(B) + 3 * mm * R1 + pert * kp * (2 * lam1 + 2 * R1)
         bg = math.degrees(2 * R1 * lam1) + math.degrees(pert) * kp + 0.004
+        # R3: rho = r cos(beta) gives r'/r = rho'/rho + tan(beta) beta'. sup |beta'| and sup |beta''| come from
+        # r beta'' + 2 r' beta' + r lambda'^2 sin(beta) cos(beta) = a_beta (fixed point, like R1 and L1).
+        bp1 = bp_max * kl
+        for _ in range(100):
+            b_int = b_max * kl + bp1 * d
+            Rr = R1 + math.tan(b_int) * bp1
+            bp2 = 2 * Rr * bp1 + lam1 ** 2 * math.sin(b_int) + pert * kp
+            bp1 = bp_max * kl + bp2 * d
+        mm_r3 = mm * math.exp(3 * Rr * d)          # between-sample slack: |d ln(mu/r^3)/dt| <= 3 sup |r'/r|
+        m3_r3 = (2 * lam1 * math.radians(B) + 3 * mm_r3 * Rr + pert * kp * (2 * lam1 + 2 * R1) + 2 * R1 * R2)
         print(f"   {name:9s}: R1 {R1:.5f}, R2 {R2:.5f}; M3 with the global |f'| bound {common + 2 * R1 * f1_global:.5f}, "
-              f"with R2 {common + 2 * R1 * R2:.5f} (ceiling 0.02); B(g) {bg:.4f} (ceiling 1.0)")
+              f"R2's form (rho'/rho for r'/r, no slack) {common + 2 * R1 * R2:.5f}; B(g) {bg:.4f} (ceiling 1.0)")
+        print(f"   {'':9s}  R3: sup |beta'| {bp1:.5f}, sup |beta''| {bp2:.5f}, sup |beta| {math.degrees(b_int):.4f} deg; "
+              f"sup |r'/r| {Rr:.5f} (sampled max x{kl:g} {rr_max * kl:.5f}); mu/r^3 with slack {mm_r3:.5f}; "
+              f"M3 {m3_r3:.5f} (ceiling 0.02)")
 
 
 def battery() -> None:
