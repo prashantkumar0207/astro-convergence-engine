@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | **ACCEPTED (`ADR-0062`) - canonical, machine-checkable current-state record.** Regenerate/refresh on every meaningful implementation task, same discipline as `reports/AI_HANDOFF_CURRENT.md`. |
-| Version | 8.45.0 |
+| Version | 8.53.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-16 (**`ADR-0160` s6: VARSHAPHAL phase EXITED, owner-ratified; `ADR-0161`: F1 a mandatory remediation before relevant backend or deployment use.**) |
+| Last updated | 2026-12-21 (**`ADR-0165`: the owner ratified `ADR-0163` and `ADR-0164` (Option 1 of s11 with R1 to R3) at `52c95bc` and accepted the CEO's design and gate PASS; GAP-1 implementation authorized under `ADR-0162` s6.3 and s9. Both Status lines changed to ACCEPTED; nothing else in them.**) |
 | Review cadence | Refresh at the start of a session if stale; not load-bearing if it isn't. |
 
 # ACE execution state
@@ -42,23 +42,23 @@ independently is in these fields plus the pointers they name.
 
 | Field | Value |
 |---|---|
-| `CURRENT_PHASE` | **VARSHAPHAL EXITED** (`ADR-0160` s6, 2026-12-16; owner-ratified after the CEO's integrated exit PASS at `fadf9d4`). No next phase entered. Earlier exits: CONVERGENCE V1 (`ADR-0147`), INTERPRETATION (`ADR-0138`). Phase status: `docs/PROJECT_ROADMAP.md` s5. |
-| `CURRENT_MILESTONE` | VARSHAPHAL exit closure: the records (`ADR-0160` s6, `ADR-0161`), the normal merge of PR #88 after green exact-head CI, and post-merge verification. **Schedule (current forecast, judgment-based, not deadlines):** overall completion 35 to 45 percent (2026-12-12, not effort-weighted; row S11; no new estimate inferred). Backend: 24 to 50 person-weeks (rows S8, S10). Whole-project ETA: TBD. |
-| `CURRENT_AUTHORIZED_TASK` | Records-only closure of the VARSHAPHAL exit (`ADR-0160` s6.4): the normal merge of PR #88 after verified lineage and green exact-head CI; verification of the merged tree and post-merge CI; one closure checkpoint. Not authorized: any identity or kernel change (`ADR-0161`), a Muhurta phase entry, FOUNDATION implementation, backend, real data, prediction, deployment. The owner's Muhurta M0 authorization is preserved as instructed; no record of it is found (`ADR-0160` s6.4). |
-| `TASK_OWNER` | CLAUDE (records closure, merge and post-merge verification); the owner (ratified). |
-| `STATUS` | Two certified analytical systems (Parashari; KP, `ADR-0139`). Certified support, not declared: `MUDDA_DASHA_V1`, `PARASHARI_HOUSE_LORD_V1`, `SAHAM_V1`, `SOLAR_RETURN_V1`, `SUPPORT_PATHS_V1`, `TAJIKA_ASPECT_V1`, `TAJIKA_DIGNITY_V1`, `VARSHA_RECORD_V1`, `VARSHESH_V1`. VARSHAPHAL exited (`ADR-0160` s6). Open: F1, cross-host identity portability, a mandatory remediation before relevant backend or deployment use (`ADR-0161`). Domain calculation certification is not product release or predictive validity. |
-| `LAST_COMPLETED_ACTION` | `ADR-0160` s6: the VARSHAPHAL phase exit ratified by the owner; `ADR-0161` (F1) recorded; `docs/PROJECT_ROADMAP.md` 0.8.0 (phase status, R-004); schedule row S20. |
-| `LAST_COMMIT` (main) | `d0ae1f51d32483e1ba4ffc52d5ec58944cea8973` (PR #87 merge, `ADR-0159`; parents `ed05464` and `8ba2808`; tree `c2fee04`, equal to the approved head's; post-merge CI `49718404947`, 4/4; closure checkpoint comment `7762263004`; CEO closure PASS accepted by the owner, `ADR-0160` s1). |
-| `LAST_COMMIT` (branches) | `varshaphal-exit` (`ADR-0160`, from `d0ae1f5`): live Git gives its tip. `saham-v1` merged at `8ba2808` and kept. |
-| `LAST_CI_RUN` | On `main`: `49718404947` at `d0ae1f5`, 4/4. On `varshaphal-exit`: `49751854730` at `fadf9d4`, 4/4; the records head's CI is reported in the closure checkpoint. |
-| `LAST_CEO_DECISION` | The integrated VARSHAPHAL exit PASS at `fadf9d4`, accepted by the owner (`ADR-0160` s6). |
-| `NEXT_AUTHORIZED_ACTION` | Green exact-head CI on the records head; the normal merge of PR #88; verification of the merged tree and post-merge CI; one closure checkpoint. No other phase or work. |
-| `WAITING_FOR` | Exact-head CI on `varshaphal-exit`. |
+| `CURRENT_PHASE` | **VARSHAPHAL EXITED** (`ADR-0160` s6, 2026-12-16). No next phase entered; MUHURTA NOT ENTERED. Under `ADR-0162` s6: the bounded FOUNDATION dependency package for Muhurta (coverage and provider contracts, GAP-1, -2, -3, -5, -8), each component designed and gated before code. Phase status: `docs/PROJECT_ROADMAP.md` s5. |
+| `CURRENT_MILESTONE` | FOUNDATION dependency package: GAP-1 `PANCHANGA_TRANSITION_V1` implementation and certification under `ADR-0164` as ratified (`ADR-0165`). **Schedule (current forecast, judgment-based, not deadlines):** overall completion 35 to 45 percent (2026-12-12, row S11; no new estimate inferred). Whole-project ETA: TBD. |
+| `CURRENT_AUTHORIZED_TASK` | GAP-1 implementation and certification under `ADR-0162` s6.3 and s9 (`ADR-0165` s4). Conditions (`ADR-0165` s5): C0 to the CEO before Gate C (oracle validation); full-domain Gate F with no threshold relaxation; every frozen threshold, gates A to L, M1 to M19, the identity and state controls, the band semantics, the 40-minute budget, H-02 and `ADR-0161` preserved. Not authorized without separate authorization: protected access or draw, certified-kernel modification, Muhurta phase entry, merge. |
+| `TASK_OWNER` | CLAUDE (designs, and after approval implementation and certification); CHATGPT (design and gate approval); the owner (ratification). |
+| `STATUS` | Two certified analytical systems (Parashari; KP, `ADR-0139`). Certified support, not declared: `MUDDA_DASHA_V1`, `PARASHARI_HOUSE_LORD_V1`, `SAHAM_V1`, `SOLAR_RETURN_V1`, `SUPPORT_PATHS_V1`, `TAJIKA_ASPECT_V1`, `TAJIKA_DIGNITY_V1`, `VARSHA_RECORD_V1`, `VARSHESH_V1`. VARSHAPHAL exited (`ADR-0160` s6). Muhurta M0 preparation closed (`ADR-0162` s5; private, recorded by hash). Open: F1 (`ADR-0161`). Domain calculation certification is not product release or predictive validity. |
+| `LAST_COMPLETED_ACTION` | `ADR-0165` recorded (the owner's ratification and GAP-1 authorization); the Status lines of `ADR-0163` and `ADR-0164` changed to ACCEPTED. Earlier: `52c95bc` (correction R3) pushed to PR #89; CI `50783792441`, 4/4; checkpoint comment `7910982927`. |
+| `LAST_COMMIT` (main) | `f920f14e4eb1f71203cf89aa71aa767a270aac07` (PR #88 merge, `ADR-0160` s6; parents `d0ae1f5` and `a2ae2e5`; tree `c738c40`, equal to the head's; post-merge CI `49770489198`, 4/4; closure checkpoint comment `7768037059`; reconciled in `ADR-0162` s4). |
+| `LAST_COMMIT` (branches) | `foundation-gap1-design` (PR #89, draft; `ADR-0162` to `ADR-0164`, from `f920f14`): live Git gives its tip. |
+| `LAST_CI_RUN` | On `main`: `49770489198` at `f920f14`, 4/4. On PR #89: `50338446300` at `e037bf4`, 1/4 (R4, reconciled); `50352151694` at `6112c87`, 4/4; `50442544220` at `4f8ccf2`, 4/4; `50448523342` at `ddc3a28`, 4/4; `50461057524` at `9e49134`, 4/4; `50758004595` at `d6f8d0e`, 4/4; `50783792441` at `52c95bc`, 4/4. |
+| `LAST_CEO_DECISION` | The CEO's design and gate PASS for `ADR-0163` and `ADR-0164` (Option 1 of s11 with R1 to R3), relayed by the owner and accepted in `ADR-0165`; no PR comment carries it. Earlier: the R2 HOLD at `d6f8d0e`, which authorized R3. |
+| `NEXT_AUTHORIZED_ACTION` | Implement GAP-1; run full-domain Gate F and freeze its rates; run every runnable gate; draft C0 for the CEO; return the implementation and certification checkpoint. |
+| `WAITING_FOR` | Nothing for the implementation. For C0's source-derived items: the PyJHora 4.8.7 source, or the owner's authorization of its hash-pinned install (`ADR-0165` s6). |
 | `BLOCKER` | None. |
-| `CEO_APPROVAL_REQUIRED` | None pending beyond the closure checkpoint. |
-| `CLAUDE_ACTION_REQUIRED` | CI, the merge, post-merge verification and the closure checkpoint. |
-| `CHATGPT_ACTION_REQUIRED` | None until the closure checkpoint is returned. |
-| `USER_ACTION_REQUIRED` | None. The historical machine-path issue stays a separate owner decision. |
+| `CEO_APPROVAL_REQUIRED` | C0, the frame record of `ADR-0164` s10.3, before Gate C; then the implementation and certification audit. |
+| `CLAUDE_ACTION_REQUIRED` | Implement and certify GAP-1 (Gate C after C0's approval); then the GAP-2, -3, -5 and -8 designs. |
+| `CHATGPT_ACTION_REQUIRED` | The audit of the GAP-1 implementation and certification checkpoint; the review of C0. |
+| `USER_ACTION_REQUIRED` | For C0: provide the PyJHora 4.8.7 source, or authorize its hash-pinned install (`ADR-0143`, `ADR-0165` s6). The historical machine-path issue stays a separate owner decision. |
 | `HANDOFF_REQUIRED` | None beyond this file and the latest entry in `reports/AI_HANDOFF_CURRENT.md`. |
 ## How to independently verify every field above
 
@@ -116,6 +116,14 @@ exactly as `reports/AI_HANDOFF_CURRENT.md` already requires of itself.
 | 8.43.0 | 2026-12-16 | **`ADR-0160` s1 to s4: the exit audit authorized; P6 merge reconciled; `ENGINE_STATUS` 3.11.2; VX1 to VX8 frozen; schedule row S18.** Current-status fields reconciled. |
 | 8.44.0 | 2026-12-16 | **`ADR-0160` s5: the exit audit implemented and run, PASS on Windows and Linux at `17a2694`; findings s5.3 and F1 disclosed; schedule row S19.** Current-status fields reconciled. |
 | 8.45.0 | 2026-12-16 | **`ADR-0160` s6: VARSHAPHAL exit ratified; `ADR-0161` (F1) recorded; roadmap 0.8.0; schedule row S20.** Current-status fields reconciled. |
+| 8.46.0 | 2026-12-18 | **`ADR-0162`: M0 closed and the FOUNDATION dependency package authorized; `ADR-0160` s6.4 corrected; PR #88 reconciled. `ADR-0163` and `ADR-0164` PROPOSED; roadmap 0.9.0; schedule row S21.** Current-status fields reconciled. |
+| 8.47.0 | 2026-12-18 | **Correction C1 after the CEO's HOLD on PR #89: `ADR-0164` s10, `ADR-0163` s6, `ADR-0162` s9; R4 reachability drift reconciled; roadmap 0.10.0; schedule row S22.** Current-status fields reconciled. |
+| 8.48.0 | 2026-12-18 | **Correction C1 supplement: `ADR-0163` s6.8, `ADR-0164` s10.9; roadmap 0.11.0 (R-006).** Current-status fields reconciled. |
+| 8.49.0 | 2026-12-19 | **Correction C2: `ADR-0164` s11 (G1-D1; owner decision required); roadmap 0.12.0 (R-007).** Current-status fields reconciled. |
+| 8.50.0 | 2026-12-19 | **Refinement R1: `ADR-0164` s11.7 to s11.12; roadmap 0.13.0.** Current-status fields reconciled. |
+| 8.51.0 | 2026-12-19 | **Correction R2: `ADR-0164` s11.13.** Current-status fields reconciled. |
+| 8.52.0 | 2026-12-21 | **Correction R3: `ADR-0164` s11.14; `LAST_CI_RUN` typo corrected.** Current-status fields reconciled. |
+| 8.53.0 | 2026-12-21 | **`ADR-0165`: `ADR-0163` and `ADR-0164` ratified at `52c95bc`; GAP-1 implementation authorized.** Current-status fields reconciled. |
 | 8.24.0 | 2026-12-11 | **`ADR-0155` s7: the CEO's HOLD disposed (A0(c), B1, E3); evidence regenerated; the delta checkpoint (draft PR #84).** Current-status fields reconciled. |
 | 8.23.0 | 2026-12-10 | **`ADR-0155` s6: P3 implemented, validated, certified by the builder's run and self-audited; the consolidated CEO checkpoint (draft PR #84).** Current-status fields reconciled. |
 | 8.22.0 | 2026-12-10 | **`ADR-0155` s5: P3 design frozen before code.** Current-status fields reconciled. |
