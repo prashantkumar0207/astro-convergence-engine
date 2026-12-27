@@ -29,6 +29,11 @@ import check_reachability as c4  # noqa: E402
 import check_scope_coverage as c3  # noqa: E402
 import coverage_static  # noqa: E402
 
+
+#: ADR-0166 s2 (owner decision, Option A): the suspension is defined once, in `engine/tests/adr0166_scope.py`, as a
+#: literal list of the thirteen GAP-1 callables. With no tracked finding open, every assertion below is the original one.
+from engine.tests import adr0166_scope as scope  # noqa: E402
+
 SUPPORT = "SUPPORT_PATHS_V1_certification.json"
 BACKLOG = ROOT / "docs" / "CERTIFICATION_REMEDIATION_BACKLOG.json"
 
@@ -426,13 +431,165 @@ def test_each_original_finding_is_covered_and_still_counted_as_in_use(name):
 
 
 def test_no_finding_is_open_and_the_clause_is_established():
+    """Stage C's closure. Under ADR-0166 s2 the only permitted exception is exactly the tracked GAP-1 set S."""
+
     errors, report = c4.check()
-    assert errors == []
-    clause = report["exit_clause_2"]
-    assert clause["live_path_uncovered"] == [] and clause["dead_path_uncovered"] == []
-    assert clause["material_unknown"] == []
-    assert clause["satisfied"] is True
-    assert c4.open_findings(json.loads(BACKLOG.read_text(encoding="utf-8"))) == {}
+    backlog = json.loads(BACKLOG.read_text(encoding="utf-8"))
+    scope.closure(errors, report["exit_clause_2"], c4.open_findings(backlog), backlog)
+
+
+# --------------------------------------------------------------------------- ADR-0166 s2 negative controls NC1 to NC9
+
+
+def _gap1_entry(name, **changes):
+    entry = {"id": "PLANTED-" + name.rsplit(".", 1)[-1], "artifact": scope.ARTIFACT, "callable": name,
+             "status": "OPEN", "disposition": c4.FINDING_DISPOSITION, "evidence": scope.CITATION + " (planted)"}
+    entry.update(changes)
+    return entry
+
+
+def _planted_backlog(*entries, drop=()):
+    backlog = json.loads(BACKLOG.read_text(encoding="utf-8"))
+    backlog["entries"] = [e for e in backlog["entries"] if e.get("callable") not in drop] + list(entries)
+    return backlog
+
+
+def _real_state():
+    errors, report = c4.check()
+    backlog = json.loads(BACKLOG.read_text(encoding="utf-8"))
+    return errors, copy.deepcopy(report["exit_clause_2"]), backlog
+
+
+def _baseline(names=None):
+    """A self-contained passing state with S = names (two of the thirteen by default), independent of the real backlog,
+    so the controls below stay meaningful after GAP-1 certification empties the real S."""
+
+    names = sorted(scope.CALLABLES)[:2] if names is None else names
+    backlog = {"entries": [_gap1_entry(name) for name in names]}
+    clause = {"live_path_uncovered": [], "material_unknown": [], "dead_path_uncovered": sorted(names),
+              "satisfied": not names}
+    assert scope.closure([], clause, c4.open_findings(backlog), backlog, certification_dir=ROOT / "no-such-dir") \
+        == frozenset(names)
+    return [], clause, backlog
+
+
+def test_adr0166_the_list_is_literal_and_matches_the_backlog():
+    assert len(scope.CALLABLES) == 13
+    assert all(name.startswith("engine.astrology.panchanga_transitions.") for name in scope.CALLABLES)
+    assert scope.suspended() <= scope.CALLABLES
+
+
+def test_adr0166_nc1_a_fourteenth_same_module_callable_is_rejected():
+    planted = _planted_backlog(_gap1_entry("engine.astrology.panchanga_transitions.planted_fourteenth"))
+    with pytest.raises(scope.ScopeViolation, match="not one of its thirteen"):
+        scope.suspended(planted)
+
+
+def test_adr0166_nc2_a_foreign_module_callable_citing_the_decision_is_rejected():
+    planted = _planted_backlog(_gap1_entry("engine.core.timezone_engine.to_utc"))
+    with pytest.raises(scope.ScopeViolation, match="not one of its thirteen"):
+        scope.suspended(planted)
+
+
+def test_adr0166_nc3_one_of_the_thirteen_with_another_artifact_is_rejected():
+    name = sorted(scope.CALLABLES)[0]
+    planted = _planted_backlog(_gap1_entry(name, artifact="SUPPORT_PATHS_V1_certification.json"), drop={name})
+    with pytest.raises(scope.ScopeViolation, match="artifact"):
+        scope.suspended(planted)
+
+
+def test_adr0166_nc4_one_of_the_thirteen_without_the_citation_is_rejected():
+    name = sorted(scope.CALLABLES)[1]
+    planted = _planted_backlog(_gap1_entry(name, evidence="no decision"), drop={name})
+    with pytest.raises(scope.ScopeViolation, match="does not cite"):
+        scope.suspended(planted)
+
+
+def test_adr0166_nc5_a_duplicate_open_entry_is_rejected_before_any_collapse():
+    name = sorted(scope.CALLABLES)[2]
+    planted = _planted_backlog(_gap1_entry(name), _gap1_entry(name), drop={name})
+    assert len(c4.open_findings(planted)) == len(c4.open_findings(_planted_backlog())), "the dictionary collapses it"
+    with pytest.raises(scope.ScopeViolation, match="2 OPEN entries"):
+        scope.suspended(planted)
+
+
+def test_adr0166_nc6_one_of_the_thirteen_live_path_uncovered_is_rejected():
+    errors, clause, backlog = _baseline()
+    clause["live_path_uncovered"] = [sorted(scope.CALLABLES)[3]]
+    with pytest.raises(AssertionError):
+        scope.closure(errors, clause, c4.open_findings(backlog), backlog, certification_dir=ROOT / "no-such-dir")
+
+
+def test_adr0166_nc7_a_material_unknown_is_rejected():
+    errors, clause, backlog = _baseline()
+    clause["material_unknown"] = ["engine.knowledge.cache.KnowledgeCache.get"]
+    with pytest.raises(AssertionError):
+        scope.closure(errors, clause, c4.open_findings(backlog), backlog, certification_dir=ROOT / "no-such-dir")
+
+
+def test_adr0166_nc8_covered_with_an_open_finding_or_uncovered_with_a_closed_one_is_rejected():
+    errors, clause, backlog = _baseline()
+    covered = copy.deepcopy(clause)
+    covered["dead_path_uncovered"] = covered["dead_path_uncovered"][1:]
+    with pytest.raises(AssertionError):
+        scope.closure(errors, covered, c4.open_findings(backlog), backlog, certification_dir=ROOT / "no-such-dir")
+    closed = copy.deepcopy(backlog)
+    closed["entries"][0]["status"] = "CLOSED"
+    with pytest.raises(AssertionError):
+        scope.closure(errors, clause, c4.open_findings(closed), closed, certification_dir=ROOT / "no-such-dir")
+
+
+def test_adr0166_nc9_a_passing_artifact_with_findings_still_open_is_rejected(tmp_path):
+    errors, clause, backlog = _baseline()
+    (tmp_path / scope.ARTIFACT).write_text(json.dumps({"result": "PASS"}), encoding="utf-8")
+    with pytest.raises(AssertionError, match="passes but"):
+        scope.closure(errors, clause, c4.open_findings(backlog), backlog, certification_dir=tmp_path)
+    (tmp_path / scope.ARTIFACT).write_text(json.dumps({"result": "FAIL"}), encoding="utf-8")
+    assert scope.closure(errors, clause, c4.open_findings(backlog), backlog, certification_dir=tmp_path)
+    errors, clause, backlog = _baseline([])
+    (tmp_path / scope.ARTIFACT).write_text(json.dumps({"result": "PASS"}), encoding="utf-8")
+    assert scope.closure(errors, clause, c4.open_findings(backlog), backlog, certification_dir=tmp_path) == frozenset()
+
+
+@pytest.mark.parametrize("token", ["ADR-0166 s20", "ADR-0166 s21", "ADR-0166 s2.1", "XADR-0166 s2", "ADR-0166 s2x",
+                                   "ADR-0166-s2", "ADR-0166 S2"])
+def test_adr0166_nc10_a_near_miss_citation_in_every_entry_is_rejected(token):
+    """CEO 7962708964 item 5: substituting "ADR-0166 s20" for s2 in all citations passed a substring match. The
+    citation is an exact token, so every near miss leaves the thirteen uncited and the scope check raises."""
+
+    backlog = json.loads(BACKLOG.read_text(encoding="utf-8"))
+    swapped = 0
+    for entry in backlog["entries"]:
+        if entry.get("status") == "OPEN" and scope.CITATION in str(entry.get("evidence", "")):
+            entry["evidence"] = entry["evidence"].replace(scope.CITATION, token)
+            swapped += 1
+    assert swapped == len(scope.CALLABLES)
+    assert not any(scope.cites_citation(e.get("evidence")) for e in backlog["entries"] if e.get("status") == "OPEN")
+    with pytest.raises(scope.ScopeViolation, match="does not cite"):
+        scope.suspended(backlog)
+
+
+@pytest.mark.parametrize("evidence, cites", [
+    ("ADR-0166 s2 (owner decision, Option A): Stage C exit clause 2 is suspended", True),
+    ("under ADR-0166 s2, until GAP-1 certification", True),
+    ("(ADR-0166 s2)", True),
+    ("ADR-0166 s2", True),
+    ("ADR-0166 s20 (owner decision)", False),
+    ("ADR-0166 s2.1", False),
+    ("ADR-0166 s2_a", False),
+    ("ADR-0166  s2", False),
+    (None, False),
+    (["ADR-0166 s2"], False),
+])
+def test_adr0166_the_citation_is_an_exact_token(evidence, cites):
+    assert scope.cites_citation(evidence) is cites
+
+
+def test_adr0166_the_real_state_passes_every_control_target():
+    """The controls above are rejections of planted departures from this exact state."""
+
+    errors, clause, backlog = _real_state()
+    assert scope.closure(errors, clause, c4.open_findings(backlog), backlog) == scope.suspended(backlog)
 
 
 def test_the_three_transit_overclaims_are_closed_only_by_adr_0152():
@@ -481,6 +638,13 @@ def test_a_failed_support_artifact_is_not_coverage(tmp_path):
 def test_the_exit_command_answers_clause_2_and_never_jataka_exit():
     result = subprocess.run([sys.executable, str(ROOT / "scripts" / "check_reachability.py"), "--exit-criterion"],
                             capture_output=True, text=True)
-    assert result.returncode == 0, result.stdout
-    assert "clause 2 satisfied" in result.stdout
-    assert "not JATAKA exit" in result.stdout
+    suspended = scope.suspended()
+    if not suspended:
+        assert result.returncode == 0, result.stdout
+        assert "clause 2 satisfied" in result.stdout
+        assert "not JATAKA exit" in result.stdout
+        return
+    # ADR-0166 s2: refused, and refused for exactly the tracked GAP-1 callables and nothing else.
+    assert result.returncode == 1 and "EXIT CRITERION: REFUSED" in result.stdout
+    refusals = [line.strip() for line in result.stdout.splitlines() if line.startswith("    ")]
+    assert refusals == [f"dead-path uncovered: {name}" for name in sorted(suspended)], result.stdout

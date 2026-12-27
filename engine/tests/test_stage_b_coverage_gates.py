@@ -24,6 +24,10 @@ import capability_declarations as declarations  # noqa: E402
 import check_reachability as c4  # noqa: E402
 import check_scope_coverage as c3  # noqa: E402
 import coverage_static  # noqa: E402
+
+
+#: ADR-0166 s2 (owner decision, Option A): defined once, as a literal list, in `engine/tests/adr0166_scope.py`.
+from engine.tests import adr0166_scope as scope  # noqa: E402
 from scripts import check_capability_state as c2  # noqa: E402
 
 BACKLOG = ROOT / "docs" / "CERTIFICATION_REMEDIATION_BACKLOG.json"
@@ -652,7 +656,9 @@ def test_c4_real_tree_with_a_planted_unknown_refuses_on_unknown_alone(graph):
     planted = copy.deepcopy(graph)
     planted.escaping.add("engine.knowledge.cache.KnowledgeCache")
     members, _errors = c4.gated_members(ROOT / "certification")
-    clause = c4.exit_clause_2(c4.analyse(planted, members))
+    # ADR-0166 s2: the tracked set S (validated by `scope.suspended`, which raises outside the scope) is treated as
+    # covered here, so the control still isolates UNKNOWN.
+    clause = c4.exit_clause_2(c4.analyse(planted, members | scope.suspended()))
     assert clause["live_path_uncovered"] == [] and clause["dead_path_uncovered"] == []
     assert clause["no_confirmed_violations"] is True
     assert clause["material_unknown"], "this control needs at least one real UNKNOWN"
@@ -664,8 +670,15 @@ def test_c4_the_ordinary_gate_states_the_exit_clause():
     result = subprocess.run([sys.executable, str(ROOT / "scripts" / "check_reachability.py")],
                             capture_output=True, text=True)
     assert result.returncode == 0, result.stdout
-    assert "coverage established: True" in result.stdout
-    assert "exit clause 2 satisfied: True" in result.stdout
+    suspended = scope.suspended()
+    if not suspended:
+        assert "coverage established: True" in result.stdout
+        assert "exit clause 2 satisfied: True" in result.stdout
+        return
+    # ADR-0166 s2: not established, and only because of the tracked GAP-1 callables.
+    assert "coverage established: False" in result.stdout and "exit clause 2 satisfied: False" in result.stdout
+    assert f"(0 live-path, {len(suspended)} dead-path uncovered)" in result.stdout
+    assert "(0 material UNKNOWN of" in result.stdout
 
 
 def test_c4_a_new_unknown_is_reported_as_not_reviewed(graph, tmp_path):

@@ -43,3 +43,7 @@ reports/mudda_dasha_v1/baseline.json -text
 # ADR-0159 s9: P6's freeze derivation and output are pinned by SHA-256 in the certifier.
 reports/saham_v1/derive_freeze.py -text
 reports/saham_v1/freeze.json -text
+
+# The strict count reconciliation (owner-approved strict Option A, CEO disposition 7980775960): the inventory is loaded
+# only if its raw bytes hash to the pin in scripts/verify_count_reconciliation.py. Never line-ending mangled.
+scripts/count_inventory.json -text

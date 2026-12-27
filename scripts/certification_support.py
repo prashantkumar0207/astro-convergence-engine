@@ -94,7 +94,7 @@ CERTIFIER_SOURCES = (
     "scripts/certify_d45.py", "scripts/certify_d7.py", "scripts/certify_evidence_foundations.py",
     "scripts/certify_kp_chain.py",
     "scripts/certify_kp_significator.py", "scripts/certify_mudda_dasha.py",
-    "scripts/certify_panchanga.py", "scripts/certify_parashari_drishti.py",
+    "scripts/certify_panchanga.py", "scripts/certify_panchanga_transitions.py", "scripts/certify_parashari_drishti.py",
     "scripts/certify_parashari_house_lord.py", "scripts/certify_parashari_yoga.py",
     "scripts/certify_rise_set.py", "scripts/certify_saham.py", "scripts/certify_sign_convention.py",
     "scripts/certify_solar_return.py",

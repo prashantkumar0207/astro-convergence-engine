@@ -1,0 +1,220 @@
+# GAP-1 timing: a separate, non-oracle measurement of the full PANCHANGA_TRANSITION_V1 workload on Linux, Python 3.11
+# (CEO 7987045117, 7987548656, 7992631413). NOT required CI and NOT certification: the run is INCOMPLETE by design, Gate C is NOT RUN
+# (this job is not the `oracle` job and installs no oracle package) and the holdout is never drawn or read. It runs
+# only on a push to gap1-timing/** and is never merged; ci.yml is unchanged. The 2,400 s official budget, which also
+# covers Gate C and holdout verification, is unchanged: this measures the non-oracle part only.
+#
+# The certifier's raw output is kept in the runner's temporary directory and never printed or uploaded; only bounded
+# phase, timing and status fields are printed. The timed commit (this commit) is recorded separately from the monitor
+# seed (the reviewed consolidated candidate commit, its own seed per CEO 7992631413, which is not pushed).
+name: GAP-1 timing (non-oracle, INCOMPLETE by design; not required CI)
+
+on:
+  push:
+    branches: ["gap1-timing/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  gap1_timing:
+    name: GAP-1 timing (non-oracle, Linux, Python 3.11)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      GAP1_TIMING_SEED: 7391dd5143a79fcf7b8547c3926d86486b34e246
+      GAP1_TIMING_PARENT: cf722e0429b77aeecd3f6dbb6892911423b87193
+      GAP1_TIMING_TREE: 7c97b822f04d6aad7c377938552ea35ee213d26e
+      GAP1_TIMING_BASE: f920f14e4eb1f71203cf89aa71aa767a270aac07
+      GAP1_TIMING_WORKFLOW: .github/workflows/gap1-timing.yml
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install the hermetic lock (no oracle packages)
+        shell: bash
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.lock
+
+      - name: Assert that no oracle package is installed
+        shell: bash
+        run: |
+          python - <<'PY'
+          import importlib.metadata as m
+          import sys
+          try:
+              m.distribution("PyJHora")
+          except m.PackageNotFoundError:
+              print("PyJHora: not installed, as required")
+              sys.exit(0)
+          print("REFUSED: PyJHora is installed; the timing job must not have an oracle")
+          sys.exit(1)
+          PY
+
+      - name: Assert the timed commit is exactly the reviewed tree plus this workflow, on the approved parent
+        shell: bash
+        run: |
+          python - <<'PY'
+          import os, re, subprocess, sys, tempfile
+          env = os.environ
+          HEX = re.compile(r"[0-9a-f]{40}")
+          def git(*args, extra=None):
+              done = subprocess.run(["git", *args], capture_output=True, text=True, env={**env, **(extra or {})})
+              return done.returncode, done.stdout.strip()
+          problems = []
+          head = git("rev-parse", "HEAD")[1]
+          if not HEX.fullmatch(head) or env.get("GITHUB_SHA") != head:
+              problems.append("the checked-out HEAD is not the commit this run reports")
+          parents = git("rev-list", "--parents", "-n", "1", "HEAD")[1].split()[1:]
+          if parents != [env["GAP1_TIMING_PARENT"]]:
+              problems.append("the timed commit's parent is not the approved published head")
+          with tempfile.TemporaryDirectory() as folder:
+              index = {"GIT_INDEX_FILE": os.path.join(folder, "index")}
+              rc1, _ = git("read-tree", "HEAD", extra=index)
+              rc2, _ = git("rm", "--cached", "-q", "--", env["GAP1_TIMING_WORKFLOW"], extra=index)
+              rc3, without = git("write-tree", extra=index)
+          if (rc1, rc2, rc3) != (0, 0, 0) or without != env["GAP1_TIMING_TREE"]:
+              problems.append("the timed tree without this workflow is not the reviewed tree")
+          if git("cat-file", "-e", env["GAP1_TIMING_BASE"] + "^{commit}")[0] != 0:
+              problems.append("the pinned base is not available (Gate J needs it)")
+          if os.path.exists("reports/panchanga_transition_v1/holdout_record.json"):
+              problems.append("a holdout record exists: the timing job never reads or draws a holdout")
+          if env["GAP1_TIMING_SEED"] == head:
+              problems.append("the timed commit is the seed commit: only the separate timing commit may be timed")
+          print(f"timing commit (timed): {head if HEX.fullmatch(head) else '<unreadable>'}")
+          print(f"monitor seed (not timed, not pushed): {env['GAP1_TIMING_SEED']}")
+          for p in problems:
+              print(f"REFUSED: {p}")
+          sys.exit(1 if problems else 0)
+          PY
+
+      - name: Time the full non-oracle workload (INCOMPLETE expected; raw output private)
+        shell: bash
+        env:
+          GAP1_TIMING_DIR: ${{ runner.temp }}/gap1-timing-${{ github.run_id }}-${{ github.run_attempt }}
+        run: |
+          python - <<'PY'
+          import json, os, re, subprocess, sys, time
+          env = os.environ
+          HEX = re.compile(r"[0-9a-f]{40}")
+          SEED, folder = env["GAP1_TIMING_SEED"], env["GAP1_TIMING_DIR"]
+          if not HEX.fullmatch(SEED):
+              print("REFUSED: the monitor seed is not a full commit id"); sys.exit(1)
+          try:
+              os.makedirs(folder)                               # fresh; an existing folder refuses
+          except OSError:
+              print("REFUSED: the private output folder already exists or cannot be created"); sys.exit(1)
+          out, raw = os.path.join(folder, "out"), os.path.join(folder, "raw.log")
+          head = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+          cmd = [sys.executable, "scripts/certify_panchanga_transitions.py", "--seed-commit", SEED, "--out-dir", out]
+          started = time.monotonic()
+          with open(raw, "wb") as sink:                         # private: never printed, never uploaded
+              status = subprocess.run(cmd, stdout=sink, stderr=subprocess.STDOUT,
+                                      env={**env, "PYTHONUNBUFFERED": "1"}).returncode
+          wall = time.monotonic() - started
+          try:
+              import resource
+              peak = f"{resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss / 1024:.0f} MiB"
+          except Exception:                                     # noqa: BLE001 - not available on every platform
+              peak = "unavailable"
+
+          # Phase lines: only these fixed forms are printed, with the certifier's own HH:MM:SS stamp.
+          PHASES = [r"Gate F: sweep over all of C", r"Gate F sweep: (parashari_lahiri|kp_krishnamurti) done \(\d{1,7} instants\)",
+                    r"Gate F sweep: Moon kinematic samples done", r"Gate F: stress and PR-2", r"Gate F: plateau census",
+                    r"Gate F: non-plateau monitor", r"engine runs: \d{1,5} windows",
+                    r"independent hourly sweep \(\d{1,6} s for the engine\)", r"synthetic controls, refusals, coverage",
+                    r"mutants", r"Gate C: the PyJHora oracle \(C0 s12, revision 4\)"]
+          STAMP = re.compile(r"\[(\d\d):(\d\d):(\d\d)\] (.{1,120})")
+          phases, withheld, holdout_lines, sweeps = [], 0, 0, []
+          with open(raw, "rb") as source:
+              for line in source.read().decode("utf-8", "replace").splitlines():
+                  m = STAMP.fullmatch(line.strip())
+                  if m and m.group(4).startswith("holdout"):
+                      holdout_lines += 1
+                  if m and any(re.fullmatch(p, m.group(4)) for p in PHASES) and len(phases) < 24:
+                      phases.append((int(m.group(1)) * 3600 + int(m.group(2)) * 60 + int(m.group(3)), m.group(4)))
+                      s = re.fullmatch(r"Gate F sweep: (parashari_lahiri|kp_krishnamurti) done \((\d+) instants\)", m.group(4))
+                      if s:
+                          sweeps.append((s.group(1), int(s.group(2))))
+                  else:
+                      withheld += 1
+
+          problems = []
+          if status != 0:
+              problems.append(f"the certifier exited with status {int(status)}, not 0")
+          if holdout_lines:
+              problems.append("a holdout step ran")
+          if sorted(sweeps) != [("kp_krishnamurti", 438287), ("parashari_lahiri", 438287)]:
+              problems.append("the Gate F sweep did not cover 438287 grid instants for each of the two profiles")
+
+          def load(name):
+              try:
+                  with open(os.path.join(out, name), "rb") as f:
+                      value = json.loads(f.read())
+                  if isinstance(value, dict):
+                      return value
+              except Exception:                                 # noqa: BLE001 - reported as a fixed message only
+                  pass
+              problems.append(f"{name} is missing or not a JSON object")
+              return {}
+
+          VOCAB = {"PASS", "FAIL", "NOT RUN", "NOT DRAWN", "PENDING (CI)", "INCOMPLETE", "PASS_PENDING_L"}
+          def word(v):
+              return v if isinstance(v, str) and v in VOCAB else "<other>"
+          def count(v):
+              return v if type(v) is int else "<other>"
+
+          report, gate_f = load("run_report.json"), load("gate_f.json")
+          gates = report.get("gates")
+          shown = {}
+          if not isinstance(gates, dict) or sorted(gates) != list("ABCDEFGHIJK"):
+              problems.append("the run report's gates are not exactly A to K")
+          if isinstance(gates, dict):
+              for key in "ABCDEFGHIJK":
+                  g = gates.get(key)
+                  result = g.get("result") if isinstance(g, dict) else None
+                  shown[key] = word(result)
+                  want = "NOT RUN" if key == "C" else "PASS"
+                  if result != want:
+                      problems.append(f"gate {key} is {word(result)}, not {want}")
+              a = gates.get("A")
+              windows = a.get("windows") if isinstance(a, dict) else None
+              if not (type(windows) is int and windows == 604):
+                  problems.append(f"gate A covered {count(windows)} windows, not 604")
+          if count(gate_f.get("grid_instants")) != 438287:
+              problems.append(f"Gate F's grid has {count(gate_f.get('grid_instants'))} instants, not 438287")
+          for label, value, want in (("holdout", (report.get("holdout") or {}).get("result") if isinstance(report.get("holdout"), dict) else None, "NOT DRAWN"),
+                                     ("L", (report.get("L") or {}).get("result") if isinstance(report.get("L"), dict) else None, "PENDING (CI)"),
+                                     ("verdict", report.get("verdict"), "INCOMPLETE")):
+              if value != want:
+                  problems.append(f"{label} is {word(value)}, not {want}")
+          if report.get("mode") != "certification":
+              problems.append("the mode is not 'certification' (a development flag or an official run)")
+
+          print("GAP-1 timing: non-oracle workload, INCOMPLETE by design (not certification)")
+          print(f"timing commit (timed): {head if HEX.fullmatch(head) else '<unreadable>'}")
+          print(f"monitor seed (not timed): {SEED}")
+          print(f"certifier exit status: {int(status)}")
+          print(f"wall time: {wall:.1f} s; peak memory of the certifier: {peak}")
+          print(f"against the 2,400 s official budget (which also covers Gate C and holdout verification, both excluded "
+                f"here): {'within' if wall <= 2400 else 'OVER'}")
+          print("phases (certifier clock; seconds until the next phase line):")
+          for i, (t, text) in enumerate(phases):
+              nxt = phases[i + 1][0] if i + 1 < len(phases) else None
+              span = f"{(nxt - t) % 86400:>6d} s" if nxt is not None else "     - "
+              print(f"  {t // 3600:02d}:{t // 60 % 60:02d}:{t % 60:02d}  {span}  {text}")
+          print(f"other output lines withheld: {withheld}")
+          print("gates: " + ", ".join(f"{k} {v}" for k, v in shown.items()))
+          if problems:
+              for p in problems:
+                  print(f"FAILED: {p}")
+              sys.exit(1)
+          print("all required fields as expected: A-K exactly, C NOT RUN, others PASS, 604 windows, 438287 instants per "
+                "profile, holdout NOT DRAWN, L PENDING (CI), mode certification, verdict INCOMPLETE")
+          PY

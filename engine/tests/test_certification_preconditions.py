@@ -64,7 +64,9 @@ def test_anti_fitting_scan_covers_every_declared_certification_source():
     # SOLAR_RETURN_V1 added (ADR-0148); VARSHA_RECORD_V1 added (ADR-0150); TAJIKA_DIGNITY_V1 added (ADR-0151 s10);
     # TAJIKA_ASPECT_V1 added (ADR-0155 s5); VARSHESH_V1 added (ADR-0156 s5); MUDDA_DASHA_V1 added (ADR-0158 s5);
     # SAHAM_V1 added (ADR-0159 s9).
-    assert len(support.CERTIFIER_SOURCES) == 32
+    # PANCHANGA_TRANSITION_V1's certifier added at implementation (ADR-0165 s8), so the anti-fitting scan covers it before
+    # certification completes; its ENGINE_STATUS registration waits for certification (ADR-0164 s7).
+    assert len(support.CERTIFIER_SOURCES) == 33
     assert len(support.VALIDATOR_SOURCES) == 30
     assert support.FIXTURE_SOURCES == ("brihat_fixtures.py", "solar_return_references.py")
     discovered_certifiers = {

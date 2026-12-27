@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | CURRENT - regenerate on every certified change. Reconciled against live repository evidence 2026-09-05 per `ADR-0093`. Section 6's machine-readable capability block is now mechanically enforced against live sources by `scripts/check_capability_state.py` (`ADR-0094`); **the prose in sections 1-5 is not machine-checked and remains a manual discipline.** |
-| Version | 3.11.2 |
+| Version | 3.11.3 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-16 (`ADR-0160` s3: `SAHAM_V1` in force on `main` from the merge of PR #87, `d0ae1f5`.) |
+| Last updated | 2026-12-22 (`ADR-0166` s2: the certifier-source count 32 -> 33 for `scripts/certify_panchanga_transitions.py`, scanned before certification; no capability added.) |
 | Review cadence | TBD (see docs/OPEN_QUESTIONS.md Q1) |
 
 # Consolidated engine status
@@ -150,7 +150,7 @@ gates its capability and cites an ACCEPTED decision entry.
     "numerology"
   ],
   "counts": {
-    "certifier_sources": 32,
+    "certifier_sources": 33,
     "validator_sources": 30
   }
 }
@@ -164,6 +164,7 @@ gates its capability and cites an ACCEPTED decision entry.
 | 3.11.0 | 2026-12-15 | Section 6: `SAHAM_V1` joins `certified_support_not_declared` (`ADR-0159` s9): the 45 sahams with D10 H1, D11, R-a and R-b, not a production analytical input. Counts 31/29 -> 32/30. Section 2 gains one paragraph. **Effective only on the CEO's checkpoint, the owner's ratification and the merge.** |
 | 3.11.1 | 2026-12-16 | `SAHAM_V1`: CEO final PASS and owner ratification recorded (`ADR-0159` s13); in force on `main` with the merge of PR #87. No list or count changes. |
 | 3.11.2 | 2026-12-16 | `SAHAM_V1` in force on `main` from the merge of PR #87, `d0ae1f5`, post-merge CI `49718404947` 4/4 (`ADR-0160` s3). No list or count changes. |
+| 3.11.3 | 2026-12-22 | `ADR-0166` s2: `counts.certifier_sources` 32 -> 33. GAP-1's certifier joins the anti-fitting scan before certification. `PANCHANGA_TRANSITION_V1` is **not** added to any capability list: it is uncertified until Gate C (`ADR-0164` s7). |
 | 3.10.0 | 2026-12-13 | Section 6: `MUDDA_DASHA_V1` joins `certified_support_not_declared` (`ADR-0158` s5): the Gauri mudda periods with D12 Y1, D13 TF, D14 G and D15 2 and the conventions C1 and C2, not a production analytical input. Counts 30/28 -> 31/29. Section 2 gains one paragraph. **Effective only on the CEO's checkpoint, the owner's ratification and the merge.** |
 | 3.10.1 | 2026-12-14 | `MUDDA_DASHA_V1`: CEO PASS and owner ratification recorded (`ADR-0158` s8); in force on `main` with the merge of PR #86. No list or count changes. |
 | 3.10.2 | 2026-12-14 | `MUDDA_DASHA_V1` in force on `main` from the merge of PR #86, `ed05464`, post-merge CI `49343426964` 4/4 (`ADR-0159` s3). No list or count changes. |
