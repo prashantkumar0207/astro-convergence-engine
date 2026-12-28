@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | INDEX ONLY - navigation aid, not evidence. See "What this file is" below. |
-| Version | 10.57.0 |
+| Version | 10.58.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-28 (`ADR-0172`: GAP-1 timing run `52228704329` recorded; freeze-readiness checkpoint awaiting CEO review.) |
+| Last updated | 2026-12-28 (`ADR-0173`: GAP-1 frozen at `4edfaa6`; single holdout draw PASS; F1 prepared, awaiting CEO review.) |
 | Review cadence | Regenerate at the start of a session if stale; not load-bearing if it isn't. |
 
 # AI handoff: current state index
@@ -129,6 +129,37 @@ times are UTC; Git's author times are +05:30.
   - unestimated scope: as listed in S4.
 
 ## Task handoff log (Claude -> ChatGPT, most recent first)
+
+### 2026-12-28 - `ADR-0173`: GAP-1 frozen at `4edfaa6`; the single holdout draw PASS; F1 prepared (stop for CEO review)
+
+- **The owner's instructions** (2026-12-28):
+  - prepare the publishable freeze P (the exact tree of `245b557` on `cf722e0`) and include the report-baseline review and the
+    CI replay in the sequence;
+  - ratify P as the freeze and authorize the single draw;
+  - after a host restart interrupted the first invocation, restart it once;
+  - prepare F1.
+- **P** `4edfaa69d36410e586eb4dc0cd0dd33196452ff6`: tree `c547033`, sole parent `cf722e0`. The builder verified that no private
+  ancestry or content is in it and that the code hashes match tree D. It had no holdout record or report baseline, and the
+  governance gates pass. Not published.
+- **The draw:**
+  - The first invocation stopped in Gate F, about 29 minutes in, when the host restarted. It made no reservation and drew
+    nothing; its log is preserved.
+  - The second invocation used the identical command and seed. Result: PASS, 100 windows, 12,739 transitions, 13,039
+    midpoints, 34 instants inside a band, 0 failures. Record SHA-256 `ef42749081bccb9a973baae083fee00985a28c0a7e5e6148869716344cefc405`.
+  - The same run: F, A, B, D, E, G to K PASS; C NOT RUN (local); INCOMPLETE as designed.
+- **F1** (this commit, on P) contains:
+  - the exact record;
+  - `GAP1_FREEZE_COMMIT` set to P in `ci.yml`, one line;
+  - `ADR-0173`, the state and this handoff.
+
+  It changes no code, test or threshold.
+- **The corrected sequence** (`ADR-0173` s4):
+  1. publish P and F1;
+  2. the first official run (expected red only for the missing report baseline; Gate C and the holdout replay must be clean);
+  3. the CEO reviews the uploaded report, the owner approves, and F2 commits it;
+  4. the CI replay at F2 reaches PASS_PENDING_L within 2,400 s, and 4 of 4 CI is Gate L.
+- **Not done:** no redraw, push, oracle execution or merge. Tree D and the Swiss provider remediation are untouched.
+- **Next:** the CEO's review of F1.
 
 ### 2026-12-28 - `ADR-0172`: GAP-1 timing run `52228704329` recorded; freeze-readiness checkpoint (stop for CEO review)
 

@@ -454,7 +454,7 @@ jobs:
           # The approved full 40-hex freeze id. Empty until a freeze is approved
           # and recorded: the official run then refuses (fail closed); it never
           # falls back to HEAD, a branch or a tag.
-          GAP1_FREEZE_COMMIT: ""
+          GAP1_FREEZE_COMMIT: "4edfaa69d36410e586eb4dc0cd0dd33196452ff6"
           GAP1_OUT: ${{ runner.temp }}/gap1-official-${{ github.run_id }}-${{ github.run_attempt }}
           GAP1_NONCE: ${{ steps.gap1_prepare.outputs.nonce }}
         run: |

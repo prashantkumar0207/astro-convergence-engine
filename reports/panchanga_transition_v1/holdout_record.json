@@ -1,0 +1,9 @@
+{
+ "result": "PASS",
+ "freeze_commit": "4edfaa69d36410e586eb4dc0cd0dd33196452ff6",
+ "windows": 100,
+ "transitions": 12739,
+ "midpoints": 13039,
+ "instants_inside_a_band": 34,
+ "failure_count": 0
+}

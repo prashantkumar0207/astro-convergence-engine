@@ -24910,6 +24910,172 @@ Two consequences:
 
 No further timing run, freeze, draw, oracle execution, publication of the candidate or merge.
 
+## ADR-0173 - GAP-1 freeze `4edfaa6` ratified; the single holdout draw recorded (PASS); the certification sequence corrected (owner decision)
+
+- **Date:** 2026-12-28
+- **Status:** **ACCEPTED** (owner decision, 2026-12-28) for s1 to s4.
+  - s1 records the owner's instructions.
+  - s2 records the freeze, ratified by the owner.
+  - s3 records the single holdout draw and its interrupted first invocation.
+  - s4 corrects the certification sequence of `ADR-0172` s4 on the owner's instruction. `ADR-0172` itself is not edited.
+  - s5 is the builder's record of what the commit carrying this entry (F1) contains.
+  - s6 is **PROPOSED**. It lists the next steps, and each step still needs its own owner approval.
+- **Phase:** none entered. MUHURTA stays NOT ENTERED.
+
+### 1. Owner instructions
+
+Given in the builder's session on 2026-12-28, in this order. No PR comment carries them, and this section is their first
+record:
+
+> I authorize preparing the publishable freeze candidate P using the exact tree of 245b557 on sole parent cf722e0. Verify
+> private ancestry and content exclusions, code hashes, absence of a holdout record and governance. Include the mandatory
+> first-run report-baseline review and subsequent CI replay in the certification sequence. Return P's full SHA and concise
+> verification. Stop before freeze approval, draw or push.
+
+> I ratify 4edfaa69d36410e586eb4dc0cd0dd33196452ff6 as the GAP-1 freeze, subject to final verification of its approved tree
+> and exclusions. Authorize the single holdout draw at that exact commit. Preserve the attempt regardless of outcome. Report
+> aggregate results only. No redraw, code changes, push or oracle execution.
+
+> Authorized to restart the interrupted GAP-1 run at P (`4edfaa69d36410e586eb4dc0cd0dd33196452ff6`). First independently
+> reconfirm that no holdout reservation, draw or result exists. Preserve the interrupted run's evidence. Use the identical
+> command and seed with a fresh output directory. Authorize exactly one draw. If a reservation exists or the draw fails after
+> reservation, stop without retrying. No code changes, threshold changes, push or merge. Report the aggregate-only result for
+> CEO review.
+
+> Prepare F1 on freeze P, `4edfaa69d36410e586eb4dc0cd0dd33196452ff6`. Include only the exact aggregate holdout record, freeze
+> pin and authorized ADR-0173/state/handoff updates. Verify the record SHA-256, frozen code identity, publication exclusions
+> and governance gates. Preserve the interrupted-run evidence. No redraw, code modification, threshold change or push. Produce
+> a minimal CEO review package containing the aggregate record, run evidence and F1 diff. Do not repeat completed tests
+> unnecessarily.
+
+### 2. The freeze (ratified)
+
+**The freeze is P = `4edfaa69d36410e586eb4dc0cd0dd33196452ff6`.** It is the publishable freeze commit that `ADR-0172` s4
+requires.
+- **Tree:** `c547033119024739c80a2b421a79f9f2997af1fc`, exactly the tree of the consolidated candidate `245b557`, so it
+  contains `ADR-0001` to `ADR-0172`.
+- **Parent:** the sole parent is `cf722e0429b77aeecd3f6dbb6892911423b87193`, the published head of PR #89.
+
+The builder verified P before and after the ratification:
+- **Private lineage excluded:** none of `a5ac79f`, `cff43e5`, `52b54a3`, `45ab66f`, `75186b2`, `425ea9d`, `7391dd5`,
+  `245b557` or `1f80c01` is an ancestor.
+- **Private content excluded:** no private file version is in its tree.
+- **No timing workflow:** its 89 changed paths against `cf722e0` are those of the timing commit `1f80c01`, minus the timing
+  workflow.
+- **Code identity with tree D (the reviewed candidate code):**
+  - the four GAP-1 files match the reviewed tree D byte for byte (SHA-256 `4b0e7ce5...`, `c17ca02b...`, `d553efb2...`,
+    `fe6d6a31...`);
+  - their change against `45ab66f` is tree D's (diff SHA-256 `2e8b71e7...60358`).
+- **Nothing certified yet:** no holdout record, no committed report baseline, and the freeze pin is empty.
+- **Gates pass:** all governance and count gates pass at P.
+
+The calculation module and the certifier are frozen at P. Any change to either needs a new freeze and a new holdout
+(`ADR-0164` s10.7).
+
+### 3. The single holdout draw (recorded)
+
+**First invocation (interrupted; no draw).**
+- **Run:** started 2026-12-28 09:39:27 UTC in a clean worktree at P.
+- **Cause of the stop:** a host restart, started from the operating system's menu, stopped it at about 10:09 UTC. That was
+  in Gate F, about 29 minutes in, before Gates A to E and G to K.
+- **Holdout untouched:** the certifier reserves the holdout attempt only after Gates A to K. No reservation, record or
+  window was ever made, so the attempt was not consumed.
+- **Evidence:** its log and a note on the cause are preserved, outside the repository, with the builder's evidence.
+
+**Second invocation (the single draw), on the owner's restart authorization.**
+- **Checked first:**
+  - no holdout record or temporary record existed in the repository, in any worktree or on any ref;
+  - the module and certifier on disk were byte-identical to P;
+  - the first invocation's log was unchanged.
+- **Command:** identical to the first, from the worktree root at P:
+  `python -B scripts/certify_panchanga_transitions.py --seed-commit 4edfaa69d36410e586eb4dc0cd0dd33196452ff6 --holdout
+  --out-dir <a fresh directory outside the repository>`.
+- **Run:** 2026-12-28 12:09:53 to 13:18:26 UTC, exit 0. The certifier reports 4,110 s; this is a local run, and the 2,400 s
+  budget applies to the official CI run.
+- **Gates:** F, A, B, D, E, G, H, I, J and K PASS; C NOT RUN (local; Gate C runs only in the Linux oracle job); L PENDING
+  (CI). The verdict is INCOMPLETE, as designed for a draw run.
+
+**The holdout record** `reports/panchanga_transition_v1/holdout_record.json` (197 bytes, SHA-256
+`ef42749081bccb9a973baae083fee00985a28c0a7e5e6148869716344cefc405`) holds aggregates only:
+
+| Field | Value |
+|---|---|
+| result | PASS |
+| freeze_commit | `4edfaa69d36410e586eb4dc0cd0dd33196452ff6` |
+| windows | 100 |
+| transitions | 12739 |
+| midpoints | 13039 |
+| instants_inside_a_band | 34 |
+| failure_count | 0 |
+
+The builder checked the record independently:
+- it has exactly the seven aggregate keys and meets the certifier's acceptance rule for a committed record;
+- it carries no window, instant, profile or case detail.
+
+The draw is spent and is never redrawn. The official run verifies the draw by replaying it with the same seed (nothing is
+written) and requires the fresh aggregates to equal this record.
+
+### 4. The certification sequence, corrected (owner instruction)
+
+`ADR-0172` s4 listed the sequence without the report baseline. The certifier compares every run's report with the
+committed report `reports/panchanga_transition_v1/run_report.json` and treats a missing baseline as a failure. So the first
+official run cannot pass, by design.
+
+On the owner's instruction (s1, first quotation) the sequence is:
+
+1. P is prepared. (Done.)
+2. The owner approves P as the freeze. (Done, s2.)
+3. The single draw runs at P. (Done, s3.)
+4. F1 on P: the record, the freeze pin and the records (s5). (This commit.)
+5. P and F1 are published to PR #89 (owner approval).
+6. **The first official run (oracle job, at F1).** It is expected to fail only because no report baseline is committed, so
+   the oracle job is red by design. Every other official condition must be clean:
+   - Gate C;
+   - the holdout replay matching the record;
+   - the 2,400 s budget;
+   - nothing withheld.
+
+   Its screened run report is uploaded.
+7. **The mandatory report-baseline review.** The CEO reviews the uploaded report and the owner approves it. Then a commit F2
+   adds those exact uploaded bytes as `reports/panchanga_transition_v1/run_report.json`, with the records. F2 changes no code.
+8. **The CI replay at F2.** The official run must reproduce the committed report exactly, reach PASS_PENDING_L and stay
+   within the 2,400 s budget. 4 of 4 CI jobs green at F2 is Gate L.
+9. The certification checkpoint: the CEO, then the owner.
+
+The sequence above replaces the sequence in `ADR-0172` s4. Every remaining step needs its own approval.
+
+### 5. What F1 contains (builder's record)
+
+F1's sole parent is P. It changes only:
+- `reports/panchanga_transition_v1/holdout_record.json` (new): the exact bytes the draw wrote (SHA-256 `ef427490...cefc405`);
+- `.github/workflows/ci.yml`: one line, `GAP1_FREEZE_COMMIT` set from empty to
+  `4edfaa69d36410e586eb4dc0cd0dd33196452ff6`;
+- `docs/DECISION_LOG.md`: this entry, inserted with no other line changed;
+- `docs/ACE_EXECUTION_STATE.md` and `reports/AI_HANDOFF_CURRENT.md`: the state and handoff updates.
+
+F1 changes no calculation code, certifier, test or threshold, so the frozen files at F1 are those at P.
+
+### 6. Next steps (PROPOSED; each needs its own approval)
+
+- the CEO's review of F1;
+- the publication of P and F1 to PR #89 (s4 step 5);
+- then the first official run and the report-baseline review (s4 steps 6 and 7).
+
+**Not blocking, recorded:**
+- the open provider items of `ADR-0169` s3;
+- the deferred payload robustness item of `ADR-0170`;
+- the uncovered callables tracked under `ADR-0166`;
+- the historical machine-path issue (a separate owner decision);
+- the separate Swiss provider remediation, untouched.
+
+**Evidence.**
+- commits P (`4edfaa6`) and F1 (the commit carrying this entry);
+- the holdout record's SHA-256 above;
+- the draw review package for the CEO;
+- the owner's instructions of 2026-12-28.
+
+No redraw, code change, threshold change, push, oracle execution or merge.
+
 ---
 
 ## ADR template (copy, do not edit above the line)
