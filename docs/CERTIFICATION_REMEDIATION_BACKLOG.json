@@ -417,6 +417,149 @@
    "disposition": "RESOLVED_CERTIFIED",
    "owner": "Project Owner (ADR-0051 D4; ADR-0107 Q-C)",
    "evidence": "SUPPORT_PATHS_V1 D_knowledge_access_fidelity. Current state: reports/c4_reachability.json."
+  },
+  {
+   "id": "REACHABILITY-astrology-panchanga_transitions-_Core-bands",
+   "artifact": "PANCHANGA_TRANSITION_V1_certification.json",
+   "callable": "engine.astrology.panchanga_transitions._Core.bands",
+   "deficiency": "GAP-1 PANCHANGA_TRANSITION_V1 is implemented but not yet certified: ADR-0099 s3's counting rule finds a call site inside the uncertified component, and no certification artifact covers it until Gate C runs after the CEO approves C0 (ADR-0164 s10.3).",
+   "required_remediation": "Certify PANCHANGA_TRANSITION_V1 (ADR-0164 s7, s8). Its certification artifact must cover this callable; this entry then closes (check_reachability R2 reports it stale until it does).",
+   "status": "OPEN",
+   "disposition": "OPEN_REACHABILITY_FINDING",
+   "owner": "Project Owner (ADR-0051 D4; ADR-0107 Q-C)",
+   "evidence": "ADR-0166 s2 (owner decision, Option A): Stage C exit clause 2 is suspended for exactly the GAP-1 callables tracked here, until GAP-1 certification. Current state: reports/c4_reachability.json."
+  },
+  {
+   "id": "REACHABILITY-astrology-panchanga_transitions-_Core-finish",
+   "artifact": "PANCHANGA_TRANSITION_V1_certification.json",
+   "callable": "engine.astrology.panchanga_transitions._Core.finish",
+   "deficiency": "GAP-1 PANCHANGA_TRANSITION_V1 is implemented but not yet certified: ADR-0099 s3's counting rule finds a call site inside the uncertified component, and no certification artifact covers it until Gate C runs after the CEO approves C0 (ADR-0164 s10.3).",
+   "required_remediation": "Certify PANCHANGA_TRANSITION_V1 (ADR-0164 s7, s8). Its certification artifact must cover this callable; this entry then closes (check_reachability R2 reports it stale until it does).",
+   "status": "OPEN",
+   "disposition": "OPEN_REACHABILITY_FINDING",
+   "owner": "Project Owner (ADR-0051 D4; ADR-0107 Q-C)",
+   "evidence": "ADR-0166 s2 (owner decision, Option A): Stage C exit clause 2 is suspended for exactly the GAP-1 callables tracked here, until GAP-1 certification. Current state: reports/c4_reachability.json."
+  },
+  {
+   "id": "REACHABILITY-astrology-panchanga_transitions-_Core-locate",
+   "artifact": "PANCHANGA_TRANSITION_V1_certification.json",
+   "callable": "engine.astrology.panchanga_transitions._Core.locate",
+   "deficiency": "GAP-1 PANCHANGA_TRANSITION_V1 is implemented but not yet certified: ADR-0099 s3's counting rule finds a call site inside the uncertified component, and no certification artifact covers it until Gate C runs after the CEO approves C0 (ADR-0164 s10.3).",
+   "required_remediation": "Certify PANCHANGA_TRANSITION_V1 (ADR-0164 s7, s8). Its certification artifact must cover this callable; this entry then closes (check_reachability R2 reports it stale until it does).",
+   "status": "OPEN",
+   "disposition": "OPEN_REACHABILITY_FINDING",
+   "owner": "Project Owner (ADR-0051 D4; ADR-0107 Q-C)",
+   "evidence": "ADR-0166 s2 (owner decision, Option A): Stage C exit clause 2 is suspended for exactly the GAP-1 callables tracked here, until GAP-1 certification. Current state: reports/c4_reachability.json."
+  },
+  {
+   "id": "REACHABILITY-astrology-panchanga_transitions-_Core-ordinal",
+   "artifact": "PANCHANGA_TRANSITION_V1_certification.json",
+   "callable": "engine.astrology.panchanga_transitions._Core.ordinal",
+   "deficiency": "GAP-1 PANCHANGA_TRANSITION_V1 is implemented but not yet certified: ADR-0099 s3's counting rule finds a call site inside the uncertified component, and no certification artifact covers it until Gate C runs after the CEO approves C0 (ADR-0164 s10.3).",
+   "required_remediation": "Certify PANCHANGA_TRANSITION_V1 (ADR-0164 s7, s8). Its certification artifact must cover this callable; this entry then closes (check_reachability R2 reports it stale until it does).",
+   "status": "OPEN",
+   "disposition": "OPEN_REACHABILITY_FINDING",
+   "owner": "Project Owner (ADR-0051 D4; ADR-0107 Q-C)",
+   "evidence": "ADR-0166 s2 (owner decision, Option A): Stage C exit clause 2 is suspended for exactly the GAP-1 callables tracked here, until GAP-1 certification. Current state: reports/c4_reachability.json."
+  },
+  {
+   "id": "REACHABILITY-astrology-panchanga_transitions-_Core-run",
+   "artifact": "PANCHANGA_TRANSITION_V1_certification.json",
+   "callable": "engine.astrology.panchanga_transitions._Core.run",
+   "deficiency": "GAP-1 PANCHANGA_TRANSITION_V1 is implemented but not yet certified: ADR-0099 s3's counting rule finds a call site inside the uncertified component, and no certification artifact covers it until Gate C runs after the CEO approves C0 (ADR-0164 s10.3).",
+   "required_remediation": "Certify PANCHANGA_TRANSITION_V1 (ADR-0164 s7, s8). Its certification artifact must cover this callable; this entry then closes (check_reachability R2 reports it stale until it does).",
+   "status": "OPEN",
+   "disposition": "OPEN_REACHABILITY_FINDING",
+   "owner": "Project Owner (ADR-0051 D4; ADR-0107 Q-C)",
+   "evidence": "ADR-0166 s2 (owner decision, Option A): Stage C exit clause 2 is suspended for exactly the GAP-1 callables tracked here, until GAP-1 certification. Current state: reports/c4_reachability.json."
+  },
+  {
+   "id": "REACHABILITY-astrology-panchanga_transitions-_Core-sample",
+   "artifact": "PANCHANGA_TRANSITION_V1_certification.json",
+   "callable": "engine.astrology.panchanga_transitions._Core.sample",
+   "deficiency": "GAP-1 PANCHANGA_TRANSITION_V1 is implemented but not yet certified: ADR-0099 s3's counting rule finds a call site inside the uncertified component, and no certification artifact covers it until Gate C runs after the CEO approves C0 (ADR-0164 s10.3).",
+   "required_remediation": "Certify PANCHANGA_TRANSITION_V1 (ADR-0164 s7, s8). Its certification artifact must cover this callable; this entry then closes (check_reachability R2 reports it stale until it does).",
+   "status": "OPEN",
+   "disposition": "OPEN_REACHABILITY_FINDING",
+   "owner": "Project Owner (ADR-0051 D4; ADR-0107 Q-C)",
+   "evidence": "ADR-0166 s2 (owner decision, Option A): Stage C exit clause 2 is suspended for exactly the GAP-1 callables tracked here, until GAP-1 certification. Current state: reports/c4_reachability.json."
+  },
+  {
+   "id": "REACHABILITY-astrology-panchanga_transitions-_Core-search",
+   "artifact": "PANCHANGA_TRANSITION_V1_certification.json",
+   "callable": "engine.astrology.panchanga_transitions._Core.search",
+   "deficiency": "GAP-1 PANCHANGA_TRANSITION_V1 is implemented but not yet certified: ADR-0099 s3's counting rule finds a call site inside the uncertified component, and no certification artifact covers it until Gate C runs after the CEO approves C0 (ADR-0164 s10.3).",
+   "required_remediation": "Certify PANCHANGA_TRANSITION_V1 (ADR-0164 s7, s8). Its certification artifact must cover this callable; this entry then closes (check_reachability R2 reports it stale until it does).",
+   "status": "OPEN",
+   "disposition": "OPEN_REACHABILITY_FINDING",
+   "owner": "Project Owner (ADR-0051 D4; ADR-0107 Q-C)",
+   "evidence": "ADR-0166 s2 (owner decision, Option A): Stage C exit clause 2 is suspended for exactly the GAP-1 callables tracked here, until GAP-1 certification. Current state: reports/c4_reachability.json."
+  },
+  {
+   "id": "REACHABILITY-astrology-panchanga_transitions-_Core-unwrap_grid",
+   "artifact": "PANCHANGA_TRANSITION_V1_certification.json",
+   "callable": "engine.astrology.panchanga_transitions._Core.unwrap_grid",
+   "deficiency": "GAP-1 PANCHANGA_TRANSITION_V1 is implemented but not yet certified: ADR-0099 s3's counting rule finds a call site inside the uncertified component, and no certification artifact covers it until Gate C runs after the CEO approves C0 (ADR-0164 s10.3).",
+   "required_remediation": "Certify PANCHANGA_TRANSITION_V1 (ADR-0164 s7, s8). Its certification artifact must cover this callable; this entry then closes (check_reachability R2 reports it stale until it does).",
+   "status": "OPEN",
+   "disposition": "OPEN_REACHABILITY_FINDING",
+   "owner": "Project Owner (ADR-0051 D4; ADR-0107 Q-C)",
+   "evidence": "ADR-0166 s2 (owner decision, Option A): Stage C exit clause 2 is suspended for exactly the GAP-1 callables tracked here, until GAP-1 certification. Current state: reports/c4_reachability.json."
+  },
+  {
+   "id": "REACHABILITY-astrology-panchanga_transitions-_Core-unwrapped",
+   "artifact": "PANCHANGA_TRANSITION_V1_certification.json",
+   "callable": "engine.astrology.panchanga_transitions._Core.unwrapped",
+   "deficiency": "GAP-1 PANCHANGA_TRANSITION_V1 is implemented but not yet certified: ADR-0099 s3's counting rule finds a call site inside the uncertified component, and no certification artifact covers it until Gate C runs after the CEO approves C0 (ADR-0164 s10.3).",
+   "required_remediation": "Certify PANCHANGA_TRANSITION_V1 (ADR-0164 s7, s8). Its certification artifact must cover this callable; this entry then closes (check_reachability R2 reports it stale until it does).",
+   "status": "OPEN",
+   "disposition": "OPEN_REACHABILITY_FINDING",
+   "owner": "Project Owner (ADR-0051 D4; ADR-0107 Q-C)",
+   "evidence": "ADR-0166 s2 (owner decision, Option A): Stage C exit clause 2 is suspended for exactly the GAP-1 callables tracked here, until GAP-1 certification. Current state: reports/c4_reachability.json."
+  },
+  {
+   "id": "REACHABILITY-astrology-panchanga_transitions-band_half_width",
+   "artifact": "PANCHANGA_TRANSITION_V1_certification.json",
+   "callable": "engine.astrology.panchanga_transitions.band_half_width",
+   "deficiency": "GAP-1 PANCHANGA_TRANSITION_V1 is implemented but not yet certified: ADR-0099 s3's counting rule finds a call site inside the uncertified component, and no certification artifact covers it until Gate C runs after the CEO approves C0 (ADR-0164 s10.3).",
+   "required_remediation": "Certify PANCHANGA_TRANSITION_V1 (ADR-0164 s7, s8). Its certification artifact must cover this callable; this entry then closes (check_reachability R2 reports it stale until it does).",
+   "status": "OPEN",
+   "disposition": "OPEN_REACHABILITY_FINDING",
+   "owner": "Project Owner (ADR-0051 D4; ADR-0107 Q-C)",
+   "evidence": "ADR-0166 s2 (owner decision, Option A): Stage C exit clause 2 is suspended for exactly the GAP-1 callables tracked here, until GAP-1 certification. Current state: reports/c4_reachability.json."
+  },
+  {
+   "id": "REACHABILITY-astrology-panchanga_transitions-envelope_half_width",
+   "artifact": "PANCHANGA_TRANSITION_V1_certification.json",
+   "callable": "engine.astrology.panchanga_transitions.envelope_half_width",
+   "deficiency": "GAP-1 PANCHANGA_TRANSITION_V1 is implemented but not yet certified: ADR-0099 s3's counting rule finds a call site inside the uncertified component, and no certification artifact covers it until Gate C runs after the CEO approves C0 (ADR-0164 s10.3).",
+   "required_remediation": "Certify PANCHANGA_TRANSITION_V1 (ADR-0164 s7, s8). Its certification artifact must cover this callable; this entry then closes (check_reachability R2 reports it stale until it does).",
+   "status": "OPEN",
+   "disposition": "OPEN_REACHABILITY_FINDING",
+   "owner": "Project Owner (ADR-0051 D4; ADR-0107 Q-C)",
+   "evidence": "ADR-0166 s2 (owner decision, Option A): Stage C exit clause 2 is suspended for exactly the GAP-1 callables tracked here, until GAP-1 certification. Current state: reports/c4_reachability.json."
+  },
+  {
+   "id": "REACHABILITY-astrology-panchanga_transitions-provider_evaluator",
+   "artifact": "PANCHANGA_TRANSITION_V1_certification.json",
+   "callable": "engine.astrology.panchanga_transitions.provider_evaluator",
+   "deficiency": "GAP-1 PANCHANGA_TRANSITION_V1 is implemented but not yet certified: ADR-0099 s3's counting rule finds a call site inside the uncertified component, and no certification artifact covers it until Gate C runs after the CEO approves C0 (ADR-0164 s10.3).",
+   "required_remediation": "Certify PANCHANGA_TRANSITION_V1 (ADR-0164 s7, s8). Its certification artifact must cover this callable; this entry then closes (check_reachability R2 reports it stale until it does).",
+   "status": "OPEN",
+   "disposition": "OPEN_REACHABILITY_FINDING",
+   "owner": "Project Owner (ADR-0051 D4; ADR-0107 Q-C)",
+   "evidence": "ADR-0166 s2 (owner decision, Option A): Stage C exit clause 2 is suspended for exactly the GAP-1 callables tracked here, until GAP-1 certification. Current state: reports/c4_reachability.json."
+  },
+  {
+   "id": "REACHABILITY-astrology-panchanga_transitions-tau_max",
+   "artifact": "PANCHANGA_TRANSITION_V1_certification.json",
+   "callable": "engine.astrology.panchanga_transitions.tau_max",
+   "deficiency": "GAP-1 PANCHANGA_TRANSITION_V1 is implemented but not yet certified: ADR-0099 s3's counting rule finds a call site inside the uncertified component, and no certification artifact covers it until Gate C runs after the CEO approves C0 (ADR-0164 s10.3).",
+   "required_remediation": "Certify PANCHANGA_TRANSITION_V1 (ADR-0164 s7, s8). Its certification artifact must cover this callable; this entry then closes (check_reachability R2 reports it stale until it does).",
+   "status": "OPEN",
+   "disposition": "OPEN_REACHABILITY_FINDING",
+   "owner": "Project Owner (ADR-0051 D4; ADR-0107 Q-C)",
+   "evidence": "ADR-0166 s2 (owner decision, Option A): Stage C exit clause 2 is suspended for exactly the GAP-1 callables tracked here, until GAP-1 certification. Current state: reports/c4_reachability.json."
   }
  ]
 }

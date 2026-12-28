@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | INDEX ONLY - navigation aid, not evidence. See "What this file is" below. |
-| Version | 10.53.0 |
+| Version | 10.57.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-21 (`ADR-0165`: `ADR-0163` and `ADR-0164` ratified at `52c95bc`; GAP-1 implementation authorized.) |
+| Last updated | 2026-12-28 (`ADR-0172`: GAP-1 timing run `52228704329` recorded; freeze-readiness checkpoint awaiting CEO review.) |
 | Review cadence | Regenerate at the start of a session if stale; not load-bearing if it isn't. |
 
 # AI handoff: current state index
@@ -129,6 +129,111 @@ times are UTC; Git's author times are +05:30.
   - unestimated scope: as listed in S4.
 
 ## Task handoff log (Claude -> ChatGPT, most recent first)
+
+### 2026-12-28 - `ADR-0172`: GAP-1 timing run `52228704329` recorded; freeze-readiness checkpoint (stop for CEO review)
+
+- **The owner's instructions** (2026-12-28): push only the timing commit `1f80c01` to `gap1-timing/7391dd5`, reconfirming the
+  exclusions first, and report the run; then record the successful run on the candidate branch, preserving the reviewed
+  calculation code and all thresholds, and prepare the freeze-readiness checkpoint for CEO approval.
+- **The push:** only `1f80c01` was sent (sole parent `cf722e0`; tree = candidate tree `7c97b82` plus the timing workflow; seed
+  `7391dd5`). No excluded commit is an ancestor or on any remote ref.
+- **Run `52228704329`:** success. Certifier wall time 244.9 s (exit 0, peak 605 MiB); A, B, D to K PASS; C NOT RUN; holdout
+  NOT DRAWN; L PENDING (CI); INCOMPLETE as designed; 604 windows; 438,287 instants per profile. Gate C and the holdout replay
+  are not measured; the 2,400 s budget covers them too.
+- **`ADR-0172`** (ACCEPTED for the record; s4 PROPOSED) records the run. This commit changes no code, threshold or `ci.yml`.
+- **Freeze readiness (s4):** the freeze commit must be published (the certifier requires it in the repository and at or behind
+  HEAD), and the candidate's lineage cannot be published. A publishable commit with the same tree, on `cf722e0`, is needed. s4
+  gives a sequence for the CEO to review; every step needs its own owner approval.
+- **Not done:** no further timing run, publication of the candidate, freeze, draw, oracle or merge. Tree D and the Swiss
+  provider remediation are untouched.
+- **Next:** the CEO's review of the checkpoint.
+
+### 2026-12-27 - `ADR-0171`: `ADR-0169` ratified; the GAP-1 local consolidated candidate prepared (stop for CEO review)
+
+- **The owner's instruction** (2026-12-27 19:30 UTC): ratify `ADR-0169` as recorded in `75186b2`, record its ACCEPTED status, and
+  prepare a local consolidated candidate. That candidate holds exactly the reviewed tree D code and the approved records.
+  Then stop for CEO review before publication, timing, freeze or draw.
+- **`ADR-0171`** (ACCEPTED) records the ratification. `ADR-0169`'s text is not edited; this follows the `ADR-0165` precedent.
+  `ADR-0169`'s "not decided here" provider items stay open.
+- **The candidate,** branch `gap1-consolidated` (local), with this lineage:
+  - `45ab66f`;
+  - `75186b2`: the records, `ADR-0167` to `ADR-0170`. It is byte-identical to the reviewed diff `99080714...b99d5`.
+  - `425ea9d`: the code, exactly the four tree D files. Their SHA-256s are `4b0e7ce5...`, `c17ca02b...`, `d553efb2...` and
+    `fe6d6a31...`. The change against `45ab66f` is identical to tree D's (diff SHA-256 `2e8b71e7...60358`).
+  - this records commit.
+- **Checks:**
+  - on `425ea9d`: GAP-1 modules 305 passed, exit 0; C4 reachability PASS (13 tracked);
+  - on the tip: the governance gates, listed in the checkpoint report.
+  - Tree D's full local regression (CEO 8122873021) tested the same code.
+- **Not done:** no push, timing, freeze, draw, oracle or merge. The tree D worktree and the Swiss provider remediation are
+  untouched.
+- **Next:** the CEO's review of the candidate. Then owner decisions on publication, timing and the freeze.
+
+### 2026-12-27 - GAP-1 records: `ADR-0167` to `ADR-0170` recorded with their actual status; tree D full local regression PASS (CEO 8122873021)
+
+- **Authority:** the owner's records authorization of 2026-12-27 under CEO 8122873021. This is a records-only change, returned
+  as a diff for review before any commit. Tree D and the separate Swiss provider remediation are untouched.
+- **Decision log** (append-only; the numbering gate passes, ADR-0001..0170):
+  - `ADR-0167` ACCEPTED: the owner's acceptance of PR-or-1 and P-or-T under C0 revision 4 (2026-12-22).
+  - `ADR-0168` ACCEPTED: strict Option A, 265 -> 267 (2026-12-23). Executed as the local commit `45ab66f` (tree `0852636`).
+  - `ADR-0169` PROPOSED: the Delta T clarification of `ADR-0164` s11.11. It is implemented in tree D on the owner's
+    instructions, but the owner has not accepted the clarification.
+  - `ADR-0170` ACCEPTED: the owner ratified the qualified Option 1 of 8005387085 (2026-12-23 19:11 UTC). Its item 5 (the
+    reviewed draft's s6) restates the scope of the auxiliary records as CEO 8114894941 directed:
+    - rows and witnesses are required throughout;
+    - M17 also needs its tidal-setting and open-files records;
+    - the twin needs its open-files record;
+    - production uses neither.
+  - **Deferred, logged in `ADR-0170`:** a list or object success payload raises `TypeError` at the signature cache. It fails
+    closed, but is reported as a crash, not as invalid evidence.
+- **Tree D** (local base `45ab66f` plus the four round-4 files; module `4b0e7ce5...`, certifier `c17ca02b...`; uncommitted):
+  - **full default pytest:** 4136 passed, exit 0 (2,566 s);
+  - **full local non-oracle certifier,** with a fresh Gate F and no development flags: A, B and D to K PASS, C NOT RUN,
+    holdout NOT DRAWN, L PENDING (CI), INCOMPLETE, exit 0 (2,183 s);
+  - Gate F is byte-identical to tree A's;
+  - **Gate I:** 22 of 22, provisional. M17 is valid and killed: 160 credited losses, 80 uncredited identity refusals,
+    0 value differences.
+  - **Evidence ZIP:** SHA-256 `f2bb015823da4e67448d0fc1004c6107ebdd4d3b44394f3ec40c05f8929858f6` (private).
+- **Pending:**
+  - the records commit;
+  - `ADR-0169` acceptance;
+  - the tree D code commit;
+  - timing on the reviewed candidate, which needs separate authorization (the 2,400 s budget is unmeasured);
+  - the freeze;
+  - Gate C in the Linux oracle job;
+  - the holdout;
+  - Gate L;
+  - the official certification.
+
+  Formal M17 credit starts at `ADR-0170`'s recording. PR #89 stays at `cf722e0` (CI `51008930060`, 4/4, on that head only).
+- **Local checks on the records worktree** (`45ab66f` plus this diff):
+  - **Governance gates:** `check_adr_numbering` (ADR-0001..0170), retired identifiers, identifier families,
+    artifact drift, ENT, EVR, EVD and RUL identifiers, capability state, scope coverage, reachability, and the rule
+    registry against `45ab66f`. All PASS.
+  - **The CI status-header step:** PASS.
+  - **The count verifier:** both the one-time and the strict standing rule PASS.
+  - **Full default pytest:** 3991 passed, exit 0, with no skips or failures.
+    - The run's elapsed time includes a host standby, so it is not timing evidence.
+    - It tests `45ab66f`'s code. Tree D's 4136 include the later test additions.
+- **Not done:** no push, freeze, draw, oracle or merge.
+
+### 2026-12-22 - GAP-1 `PANCHANGA_TRANSITION_V1` implemented and frozen; `ADR-0166` (owner decision)
+
+- **Files:** `engine/astrology/panchanga_transitions.py`, `scripts/certify_panchanga_transitions.py`,
+  `engine/tests/test_panchanga_transitions.py` (24 tests), `reports/panchanga_transition_v1/gate_f_freeze_source.json`.
+- **Gate F, full domain:** PASS with every frozen value unchanged (438287 instants per profile; closure M3 0.01924, B(g) 0.9191;
+  census 599 of 599 paired, A_P 0.688 arcsec; monitor maximum 0.00074 arcsec). The rates are frozen into the module exactly; Gate K
+  checks equality.
+- **`ADR-0166` (owner decision, Option A):** 13 uncovered GAP-1 callables tracked as OPEN backlog findings; Stage C exit clause 2
+  suspended for exactly those until certification; four closure tests narrowed with a negative control; `ENGINE_STATUS`
+  certifier count 33, no capability added. Also: the PyJHora 4.8.7 retrieval for C0 (hash verified, source read only, nothing
+  installed or committed) and the push of `cf722e0`.
+- **The certifier is in the anti-fitting scan list now** (M-03 requires it); this corrects `ADR-0165` s6.
+- **Pinning tests:** the module's `getattr` and `.get` calls were refactored out (containment tests unchanged); AC13 lists the new
+  file as a pure addition on `ADR-0164` s7.
+- **Local gates:** governance gates all PASS; full pytest 3738 passed with 3 failures from a stale `reports/c4_reachability.json`,
+  regenerated and staged; the 225 reachability-dependent tests then passed.
+- **Next:** the certification run at this commit, with the holdout drawn once; C0 to the CEO; the checkpoint.
 
 ### 2026-12-21 - `ADR-0165`: `ADR-0163` and `ADR-0164` ratified at `52c95bc`; GAP-1 implementation authorized (owner decision)
 

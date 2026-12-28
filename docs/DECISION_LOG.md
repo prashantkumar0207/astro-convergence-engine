@@ -24151,6 +24151,767 @@ The owner accepts these as documented. This list points to them; it adds and wid
 
 ---
 
+## ADR-0166 - GAP-1 lands before certification with its uncovered callables tracked (Stage C exit clause 2 suspended for exactly those); PyJHora 4.8.7 hash-pinned retrieval for C0 authorized; `cf722e0` pushed (owner decision)
+
+- **Date:** 2026-12-22
+- **Status:** **ACCEPTED** (owner decision) for s1 to s4.
+  - s5 is the builder's record of what was executed under s3 and s4.
+- **Phase:** none entered. MUHURTA stays NOT ENTERED.
+
+### 1. Why a decision was needed
+
+- **The conflict.** With the GAP-1 implementation staged, 12 tests failed. The main one was
+  `engine/tests/test_stage_c_exit_closure.py::test_no_finding_is_open_and_the_clause_is_established`. It asserts that Stage C's exit
+  clause 2 always holds: every engine function in use is covered by a certification artifact, and no reachability finding is open.
+- **Why GAP-1 meets it first.** Every earlier component landed together with its certification artifact. GAP-1 cannot: its
+  certification needs Gate C, and Gate C needs the CEO's approval of C0 (`ADR-0164` s10.3; `ADR-0165` s5).
+- **The other failures:** the `check_capability_state` count of certifier sources (32 in `docs/ENGINE_STATUS.md`, 33 live), and the
+  Stage B tests that state the same clause.
+
+### 2. Decision 1: Option A, land GAP-1 with its pre-certification status tracked
+
+Given by the owner in the builder's session on 2026-12-22, choosing among three options put by the builder (A, recommended: land and
+track; B: keep GAP-1 off the branch until Gate C can run; C: an interim certification artifact, not recommended). The owner chose A.
+- **Tracking.** One OPEN `OPEN_REACHABILITY_FINDING` entry in `docs/CERTIFICATION_REMEDIATION_BACKLOG.json` for each GAP-1 callable
+  that `scripts/check_reachability.py` reports uncovered: 13 entries, each citing this section. Each closes when the GAP-1
+  certification artifact covers its callable; `check_reachability` R2 reports any entry left open after that.
+- **Stage C exit clause 2 is suspended for exactly those callables** until GAP-1 certification. It is not satisfied in the meantime,
+  and the gate says so. The suspension admits nothing else: another module, or a finding that does not cite this section, is not
+  covered by it.
+- **Tests narrowed, not removed.** Four tests that assert the clause now accept exactly the tracked GAP-1 set and nothing else. With no
+  such finding open, each reduces exactly to its earlier assertion. A new negative control
+  (`test_adr0166_suspension_admits_nothing_outside_gap1`) proves a foreign or uncited finding is not admitted.
+- **`docs/ENGINE_STATUS.md`:** `counts.certifier_sources` 32 to 33 (3.11.3). `PANCHANGA_TRANSITION_V1` is not added to any capability
+  list; it stays uncertified until Gate C (`ADR-0164` s7).
+- **Not changed:** no gate script, threshold or certified file.
+
+### 3. Decision 2: PyJHora 4.8.7 retrieval for C0
+
+The owner authorized the hash-pinned retrieval the builder proposed: `pyjhora==4.8.7` with the SHA-256 recorded in
+`requirements-oracle.lock`, into an isolated directory, reading only its source, to draft C0. This is an owner-controlled acquisition
+under `ADR-0143`, limited to that package and that purpose.
+
+### 4. Decision 3: push
+
+The owner authorized the push of `cf722e0` (`ADR-0165`) to draft PR #89.
+
+### 5. Executed
+
+- **Push:** `52c95bc..cf722e0`, fast-forward, to `foundation-gap1-design`.
+- **Retrieval:** `pip download --no-deps --require-hashes --only-binary=:all:` into an empty directory outside the repository.
+  - The wheel `pyjhora-4.8.7-py3-none-any.whl` has SHA-256 `d8d8014573a38ddefedcae57d3b8d84687cac2ad31bb5b1dd70d945906a4d54d`, equal
+    to the lock.
+  - Only its `jhora/const.py`, `jhora/utils.py` and `jhora/panchanga/*.py` were extracted, into a second empty directory, with path
+    checks. Nothing was installed, imported or run. Nothing from it is committed.
+- **Correction to `ADR-0165` s6 (s6 is not edited).** s6 said GAP-1 is not added to "the certification-support scan lists" before
+  certification. The certifier is added to `scripts/certification_support.py`'s `CERTIFIER_SOURCES` now, because the existing test
+  M-03 (`test_anti_fitting_scan_covers_every_declared_certification_source`) requires every `scripts/certify_*.py` to be listed. The
+  effect is stricter: the anti-fitting scan covers the certifier before certification. `ENGINE_STATUS` capability registration still
+  waits for certification.
+- **Two other pinning tests, met without widening one of them.**
+  - The Stage C containment tests pin every `getattr` and `.get` call in engine code. The GAP-1 module's were removed by a refactor
+    with no change in behaviour (direct field accessors and explicit membership tests). The tests are unchanged.
+  - `test_ac13_no_certified_rule_table_is_touched` allows a change inside `engine/astrology` only on an owner decision with its own
+    proof. `engine/astrology/panchanga_transitions.py` is added to its list on `ADR-0164` s7 (ratified under `ADR-0165`), with the proof
+    that the file is absent on `origin/main`: a pure addition that changes no existing file and no certified rule table. A later change
+    to it, once it is on `main`, is not covered by this entry.
+
+---
+
+## ADR-0167 - GAP-1 Gate C: the owner accepts PR-or-1 and P-or-T under C0 revision 4 (owner decision)
+
+- **Date:** 2026-12-22
+- **Status:** **ACCEPTED** (owner decision, 2026-12-22 12:57 UTC, given in the builder's session).
+  - Recorded on 2026-12-27 under the owner's records authorization (CEO 8122873021).
+  - CEO 7962708964 had noted this acceptance as "evidenced by the builder's transcript, pending canonical recording".
+- **Phase:** none entered. MUHURTA stays NOT ENTERED.
+
+### 1. Context
+
+`ADR-0164` s10.3 requires the frame-establishment record (C0) to be approved before any Gate C case. C0 revision 4 (PR #89
+comment 7951599244) received the CEO's technical PASS with a binding interpretation (7951726145). That PASS was conditional
+on the owner alone accepting two assumptions.
+
+### 2. Decision
+
+The owner's words: "I accept PR-or-1 and P-or-T under CEO disposition 7951726145, including its binding interpretation and
+documented residual risks. Proceed with local implementation items 2-6 and local non-oracle testing. Preserve all frozen
+thresholds and restrictions. Stop for CEO candidate review before committing, pushing, freezing or drawing."
+
+The two assumptions accepted:
+- **PR-or-1:** abs(F_ev - g_or) <= A_or = 1 arcsec, for the oracle's geometric E and S under each certified profile. It is
+  unmeasured; it is assumed.
+- **P-or-T, as used in 7951726145:**
+  - Both smooth conventions share the same underlying physical Moon and Sun motion. They differ only by the stated apparent
+    corrections (aberration, light time, negligible deflection), within the existing frame budget.
+  - It carries the controlling proof that Gate F's B_Moon + B_Sun + B_frame <= 1 bounds the smooth geometric phase
+    (`ADR-0164` s10.1's absolute term sum). No samples are transferred into PR-2, and P4 stays withdrawn.
+
+Neither assumption is certified by the CEO's review or by this entry.
+
+### 3. The binding interpretation carried forward (7951726145)
+
+- the six admission checks B1 to B6;
+- the per-case eps_or of revision 3, with r_cert substituted;
+- A_or/V counted once in each of C1 and C2;
+- R_conv is a diagnostic only: never added to C2, and never excusing a failure;
+- C1 closes as 44.72 arcsec / r_min + ulp within tau; eps_or and eps_tc are then added separately;
+- whole cells (one back, 38 forward) inside checked provider coverage;
+- actual representable JD separations, with conservative rounding, for every secant and central difference;
+- fixed admission thresholds;
+- matching, ties, exact identity and the fail-closed rules as in revision 3.
+
+### 4. Scope and limits
+
+**What it authorized:** the local implementation of items 2 to 6 of 7950730545 and local non-oracle testing, then a stop for
+the CEO's candidate review.
+
+**What it did not grant:** any commit, push, acquisition, oracle case, freeze, draw, protected access, certified-file change,
+Muhurta entry or merge.
+
+**Preserved:**
+- `cff43e5` and its spent draw;
+- `a5ac79f` stays out of every published ancestry.
+
+Gate C NOT RUN; Gate L pending (CI).
+
+### 5. Reconciliation with Git (builder's record, 2026-12-27)
+
+- **Where the implementation is.** The Gate C implementation this entry authorized, with the pre-freeze corrections from the
+  CEO's candidate reviews (7961769461 to 7980775960), is in the local commit `45ab66fc7e1d9093ae6dc61f342b3d950f69489f`.
+  That commit's tree was reviewed in the R5 package (CEO 7987045117), and its commit was authorized under `ADR-0168`. It is
+  not pushed.
+- **Gate C has not run anywhere.** It counts only in the Linux oracle job, at an approved freeze.
+- **Text changes from the reviewed draft:**
+  - the owner's words are quoted;
+  - the "draft only" banner is removed;
+  - the time is given in UTC;
+  - this section is added.
+
+**Evidence.**
+- CEO disposition 7951726145 on PR #89;
+- C0 revision 4 at 7951599244;
+- the owner's instruction of 2026-12-22;
+- CEO 7962708964.
+
+---
+
+## ADR-0168 - Anti-fitting count reconciliation 265 -> 267: the owner approves strict Option A (owner decision)
+
+- **Date:** 2026-12-23
+- **Status:** **ACCEPTED** (owner decision, 2026-12-23 05:28 UTC) for s2 and s3.
+  - The owner authorized the reconciliation commit at 09:23 UTC (CEO 7987045117).
+  - s4 is the builder's record of what was executed.
+  - Recorded on 2026-12-27 under the owner's records authorization (CEO 8122873021).
+- **Phase:** none entered. MUHURTA stays NOT ENTERED.
+
+### 1. Context
+
+**The conflict.** Since `f920f14` the anti-fitting scan counts 267 production modules. But 65 lines of committed
+certification evidence, under `certification/` and `reports/certification/`, still recorded 265:
+- 32 certification JSON files;
+- 32 reports;
+- 1 console record.
+
+Gate J1 required that evidence to equal `f920f14` byte for byte. So the GAP-1 certifier and the drift gate could not both
+pass.
+
+**The CEO's recommendation.** CEO disposition 7980775960 on PR #89 gave the strict Option A proposal (revision 3 of the
+count-reconciliation proposal, R4 package) a technical PASS and recommended it to the owner.
+
+### 2. Decision
+
+The owner's words: "I accept CEO disposition 7980775960 and approve strict Option A." The approval covers:
+- **The substitutions:** exactly the 65 inventoried substitutions 265 -> 267, against base
+  `f920f14e4eb1f71203cf89aa71aa767a270aac07`.
+  - The inventory is `scripts/count_inventory.json`, pinned at SHA-256
+    `ba7b3860c1b9621a898efff2dbe17c1ada2ef3b36127313c2904e8f49f5cd139`.
+  - It has 65 entries: 32 json, 32 report and 1 console.
+- **The strict standing rule** (`scripts/verify_count_reconciliation.py --standing`), enabled in the same change:
+  - every base path in the two evidence scopes keeps its base mode;
+  - every inventoried path carries exactly its one substitution, so a file left at, or reverted to, 265 fails;
+  - every other legacy path stays byte-identical;
+  - removal fails;
+  - new paths are governed separately (J2).
+- **Gate J1** of the GAP-1 certifier judges the evidence scopes by that rule at the committed HEAD. It reads the pinned
+  inventory from HEAD and requires the pinned base.
+- **Both CI jobs** run the strict rule with the pinned base available. The hermetic job fetches `f920f14`; the oracle job
+  already checks out the full history.
+
+**Preserved:**
+- J2 and its VOLATILE-field comparison;
+- the anti-fitting scan scope;
+- every other certified byte and mode;
+- every frozen threshold.
+
+### 3. Scope and limits
+
+**What it authorized:** local integration and non-oracle verification, returned for the CEO's review. The owner's second
+instruction (2026-12-23 09:23 UTC) authorized the local reconciliation commit only, on parent `cff43e5`, with the exact
+reviewed tree.
+
+**What it did not grant:** any push, freeze, draw, acquisition, oracle run, baseline acceptance, Muhurta entry or merge.
+
+**Preserved:**
+- `cff43e5` and its spent draw;
+- `a5ac79f` stays out of every published ancestry.
+
+GAP-1 remains uncertified.
+
+### 4. Executed (builder's record; reconciled with Git on 2026-12-27)
+
+- **The commit:** `45ab66fc7e1d9093ae6dc61f342b3d950f69489f`.
+  - Parent `cff43e5ad3c2e2fb711c48aeb3ab186822382586`; tree `0852636ecd2b21e6566c11611bbaec2a5b5616e3`, which is the tree
+    reviewed in the R5 package (CEO 7987045117).
+  - The same tree carries the reviewed GAP-1 candidate it was integrated with, including the Gate C implementation under
+    `ADR-0167`.
+  - It is not pushed.
+- **Its message** says the ADR-0167 and ADR-0168 drafts are not recorded there. They are recorded here and in `ADR-0167`.
+- **Checks re-run on 2026-12-27:**
+  - the inventory at `45ab66f` hashes to the pinned SHA-256 and has 65 entries;
+  - `scripts/verify_count_reconciliation.py` passes both the one-time and the strict standing rule (base `f920f14`,
+    265 -> 267, target `45ab66f`).
+
+**Evidence.**
+- CEO dispositions 7980775960 and 7987045117 on PR #89;
+- the R4 review package (SHA-256 `70b32d6f2c9c656abf3b357c48cd25b282879d9602bdecb85b423ed82dcf8f5d`);
+- the R5 integrated review package;
+- the owner's instructions of 2026-12-23;
+- commit `45ab66f`.
+
+---
+
+## ADR-0169 - `ADR-0164` s11.11 clarified: the clean-state rule covers the effective Delta T (PROPOSED)
+
+- **Date:** 2026-12-23
+- **Status:** **PROPOSED.** It is a clarification of `ADR-0164` s11.11, and the owner has not yet accepted it.
+  - **What the owner has directed:**
+    - the investigation and a proposed clarification (2026-12-23 11:00 UTC, on CEO 7989883940);
+    - the implementation and correction of the guard (12:34 UTC, CEO 7992631413);
+    - preservation of the 22-of-22 mutant requirement (19:11 UTC).
+  - **What the owner has not done:** accepted this clarification.
+  - **Until it is accepted,** `ADR-0164` s11.11 as ratified (`ADR-0165`) governs, and this entry decides nothing.
+  - Recorded on 2026-12-27, with this status, under the owner's records authorization (CEO 8122873021).
+- **Phase:** none entered. MUHURTA stays NOT ENTERED.
+
+### 1. Context
+
+`ADR-0164` s11.11 requires each `PANCHANGA_TRANSITION_V1` result to be a function of the inputs and the pinned provider
+identity only. Its mechanism names one stale state: the tidal-acceleration setting.
+
+**The second stale state.** CEO disposition 7989883940 on PR #89 found one the R5 guard did not see: a user-defined Delta T
+(`swe.set_delta_t_userdef`). It leaves the pinned files and the tidal setting unchanged, but changes the UT-to-TT conversion
+of every Swiss Ephemeris call.
+
+**How large the effect was:**
+- A Linux probe supplied with the disposition showed a 7.9737 arcsec Moon error under a zero override after priming.
+- A local reproduction on the pinned provider (pyswisseph 2.10.03, Windows) showed 31.97 arcsec at 2000.0, and the R5
+  pre-check accepted it.
+- A check at one date also accepts a constant override equal to that date's expected value.
+
+The disposition claims no measured transition error in R5 and reports no live Swiss rerun.
+
+### 2. Proposed clarification
+
+In s11.11, "the pinned provider identity" includes the effective Delta T.
+
+1. **Pre-check.** Priming stays unconditional and comes first. Then, before anything is computed for the request, the guard
+   reads the effective Delta T that `calc_ut` applies to a Swiss Ephemeris call (`swe.deltat_ex(jd, FLG_SWIEPH)`).
+   - **When:** at four distinct reference dates, 1900.0, 1940.0, 1980.0 and 2000.0 UT.
+   - **Expected values,** pinned from the pinned provider and files with automatic Delta T: -1.9533257607576775 s,
+     24.427761460718465 s, 50.5387 s and 63.8285 s.
+   - **Refusal:** any read that differs by more than 1e-6 s refuses the request (`StaleProviderStateError`).
+   - **One read:** the values the identity record carries are the ones this read checked. No second, unchecked read supplies
+     the record (CEO 7992631413 item 2).
+   - **Internal:** the check is internal to the module (`_delta_t_read`, not a public callable). So `ADR-0166` s2's scope of
+     exactly 13 callables is unchanged (CEO 7992631413 item 4).
+2. **Post-check.** The same read after the request discards the result and refuses it.
+3. **Why four dates.** Any two expected values differ by at least 13.29 s, and none is within 1.95 s of zero. So no constant
+   override matches all four, whether zero or a constant equal to any one reference value.
+4. **Independent check.** Each expected value agrees with the IAE table already transcribed in the repository
+   (`solar_return_references.DELTA_T`), within the 2 s allowance that `scripts/certify_solar_return.py` already uses. The
+   largest difference is 0.76 s, at 1900.0.
+5. **Tolerance.** 1e-6 s moves the Moon by under 1e-6 arcsec, far inside A = 1 arcsec. It only absorbs rounding in the
+   provider's own arithmetic.
+6. **The certifier's raw calls.** These phases make raw provider calls: Gate F's sweep, census and monitor; the independent
+   hourly sweep; the holdout's hourly sweep; and Gate C's conversion.
+   - Each such phase is preceded and followed by an observation-only check of the tidal setting and of the effective
+     Delta T, both flagged (`deltat_ex`) and unflagged (`deltat`, which the certifier calls itself).
+   - The check comes before any of the phase's output is retained or used.
+   - This holds on every path (CEO 7992631413 item 2):
+     - in a full run, a failure fails Gate H and ends the run;
+     - standalone `--gate-f` and `--quick` write nothing and exit 3;
+     - Gate C checks before its raw calls and before the oracle child runs, and again before its case output is retained; a
+       failure fails Gate C and retains nothing;
+     - the holdout's failure is aggregate-only, carries the window count, and consumes the single attempt (`ADR-0164`
+       s10.7).
+7. **The oracle child.** The oracle child's provider check (C0 s12.4) adds the effective Delta T to its observed state.
+   - The pre-check rejects an override, judged against the pins.
+   - Each post-check rejects one, judged against the pins and against the pre-check snapshot.
+   - The read is not a repair.
+
+### 3. Controls proposed with it
+
+No threshold changes. M1 to M19 and G-COV-1 to G-COV-6 are unchanged. G-COV-7 was later made exact by `ADR-0170`.
+
+- **Gate H.**
+  - For a zero override, and for a constant equal to each reference value in turn, the guard refuses before anything is
+    computed.
+  - For an override set during the request, the post-check refuses.
+  - Each refusal has a clean twin, accepted and bit-identical to the untouched result.
+- **G-COV-8.** On real requests under both certified profiles (10 seeded one-day windows each, so 20 rows), the first result
+  after each of these histories is bit-identical to a fresh process's:
+  - a TT Moshier Moon call;
+  - TT Moshier calls for bodies 0 to 9;
+  - `swe.close()`;
+  - `swe.close()` then a TT Moshier call;
+  - an override reset to automatic.
+
+  In fresh processes, every override above is refused under both profiles, and its clean twin is accepted and equals the
+  fresh result.
+
+  The judgement is exact (CEO 7992631413 item 3): 20 accepted fresh rows; exactly these five histories, each with 20 rows
+  equal to the fresh rows in order; and the full 20-row override battery. Anything empty, truncated, missing or extra
+  fails. `ADR-0170` item 5 further requires every override row to be the measured discrepancy.
+- **Mutants.**
+  - M20 removes the guard (the guard-removal control).
+  - M21 reduces it to one reference date: the single-date check, which accepts a constant equal to its own expected value.
+  - M22 removes the post-check.
+
+  Gate H's Delta T controls kill all three. Gate I then requires 22 of 22 mutants killed.
+- **Unit tests** cover the module and the oracle child's check, each with clean twins and a negative control showing what
+  the guard closes.
+
+**Unchanged:**
+- all frozen thresholds and the Gate F rates;
+- the existing certified engine files, including the shared `engine/astronomy/ephemeris.py`;
+- the 2,400 s official budget, which includes Gate C and the holdout verification.
+
+**Not decided here** (CEO 7989883940; separate provider work, still open):
+- byte re-verification on reopen;
+- direct callers;
+- rise/set search coverage;
+- the solar-return diagnostic.
+
+The later remediation of the shared engine needs explicit Gate J lineage treatment for both consumed modules, and
+recertification. No existing certificate is withdrawn.
+
+### 4. Reconciliation with Git (builder's record, 2026-12-27)
+
+**The implementation is in no commit.** It exists only in the uncommitted candidate on top of `45ab66f` (tree D):
+- module `engine/astrology/panchanga_transitions.py`, SHA-256 `4b0e7ce5...`;
+- certifier `scripts/certify_panchanga_transitions.py`, SHA-256 `c17ca02b...`.
+
+The pinned values and the tolerance above equal tree D's `DELTA_T_REFERENCES` and `DELTA_T_TOLERANCE_S`.
+
+**CEO verification:**
+- 7992631413: the four-date guard passed priming and 14 simulated pre- and post-refusals;
+- 8114894941: the round-4 tree, local regression PASS;
+- 8122873021: the full local non-oracle run on tree D. Gate H passed with its six Delta T refusals, and Gate I reached 22 of
+  22, provisional.
+
+**Text changes from the reviewed draft:**
+- the status explanation;
+- the cross-references to `ADR-0170`;
+- this section.
+
+**Evidence.**
+- the private review packages for CEO 7989883940 and 7992631413;
+- the tree D evidence named in `ADR-0170`.
+
+No commit, push, freeze, draw, oracle execution or merge.
+
+---
+
+## ADR-0170 - `ADR-0164` s11.11 clarified: G-COV-7's exact evidence, its witnessed histories, and how M17 is scored (owner decision)
+
+- **Date:** 2026-12-23
+- **Status:** **ACCEPTED** (owner decision, 2026-12-23 19:11 UTC). The owner's words: "I ratify the qualified Option 1 in CEO
+  disposition 8005387085." Items 1 to 4 and 6 record it.
+  - **Item 5** records the evidence-validity conditions of CEO disposition 8006559292.
+    - They were implemented under the owner's instruction of 2026-12-23 19:54 UTC and verified by the CEO (8114894941).
+    - They only narrow what item 4 may credit.
+    - Its scope is worded as CEO 8114894941 directed.
+  - **The observations and the deferred item** are the builder's record, not decisions.
+  - **Effective from this entry's recording.** CEO 8005387085 states the rule is "effective only after owner ratification
+    and ADR recording". So formal M17 credit applies to runs after this entry is recorded. Tree D's local run of
+    2026-12-27 came before that, and its 22 of 22 is provisional (CEO 8122873021).
+  - Recorded on 2026-12-27 under the owner's records authorization (CEO 8122873021).
+  - The reviewed draft dated the ratification 2026-12-24, which is the same moment at +05:30. This entry uses UTC.
+- **Phase:** none entered. MUHURTA stays NOT ENTERED.
+
+### Context
+
+- **CEO 8004759839** found that G-COV-7 passed incomplete evidence. An empty map, a single history, and 39- and 41-row
+  histories each returned zero failures, because the check iterated only the returned keys and paired rows with `zip`.
+- **Applying `ADR-0164` s11.11 literally** showed that M17's earlier G-COV-7 "kill" consisted entirely of refusals.
+  - At `45ab66f`: "required files not open", because M17 also removes the priming calls.
+  - In the corrected candidate: the Delta T pre-check, or "an unpinned ephemeris file is open".
+  - No first result was ever a differing value. s11.11's "16 of 80 cases differ" describes the provider experiment (the
+    committed probe, s7), not the end-to-end certifier.
+- **CEO 8005387085** proposed a narrowly qualified scoring, and the owner ratified it.
+- **CEO 8006559292** found three ways in which incomplete or invalid evidence could still pass or earn credit:
+  - an unreadable, nonfinite or unrelated "effective Delta T" refusal;
+  - a malformed or null success row;
+  - a misaligned or mistyped witness, or a child process that printed a result and then failed.
+
+  Item 5 closes them.
+
+### Clarification
+
+1. **G-COV-7 is exact.**
+   - It requires 40 successful fresh rows and exactly the six histories.
+   - Each history must have run 40 times as witnessed (item 2), with 40 successful first results equal, in seeded order, to
+     the fresh rows.
+   - Missing, extra, malformed or refused evidence fails the check and is never a mismatch.
+   - No production refusal passes.
+   - The seeds, the 40 instants and the six-value result comparison are unchanged.
+2. **The six histories are the committed probe's battery (s7).** Each is witnessed in the child process by body, flags,
+   instant and outcome:
+   - Moshier Sun (flags 4);
+   - Moshier Moon (260);
+   - Moshier Mars (4);
+   - Moshier bodies 0-9 (260), each with the Moshier return flag;
+   - a strict Sun request at JD 2300000.0 (flags 258) that is refused (`EphemerisFallbackError`);
+   - the same strict request for the Moon.
+
+   A history that did not run as specified counts as missing evidence. The previous certifier's "refused strict sun"
+   history was in fact a strict Moon request; that is corrected. G-COV-2, G-COV-3 and G-COV-6 keep their own unchanged
+   edge-control helpers.
+3. **M17 is unchanged, and G-COV-7 stays its killer.** A genuine value difference still kills it: a successful first result
+   that differs from the fresh row.
+4. **M17 may also be killed by a separately labelled credit: a history-dependent loss of a required result.**
+   - **Valid evidence first.** Nothing is scored unless all of these hold:
+     - production passes G-COV-7 exactly (item 1);
+     - M17's fresh rows and history block are complete under item 5;
+     - its restored-priming twin block is complete under item 5.
+   - **Credit for one case** (one history at one instant) requires all of:
+     - M17 succeeds on the matched clean input (its fresh row);
+     - the normal component succeeds and matches after the witnessed history;
+     - M17's request alone returns the expected guard refusal caused by missing priming;
+     - the restored-priming twin succeeds and equals the fresh row. In that twin, the component's own two priming calls run
+       after the same history and before the request.
+   - **The expected guard refusal** follows s11.11's stated mechanism, the stale tidal-acceleration setting.
+     - It is the Delta T pre-check's **measured** discrepancy, with the stale setting witnessed before the request.
+     - The `StaleProviderStateError` message must consist only of readings at reference dates: in reference order, each at
+       most once, each finite, and each differing from its pin by more than the tolerance.
+   - **Never credited:**
+     - a blanket refusal or a failed clean twin;
+     - an unreadable, nonfinite or unrelated Delta T failure, whatever its prefix;
+     - an arbitrary exception;
+     - an identity refusal, including one the restored-priming twin removes;
+     - a missing witness, or malformed or incomplete evidence.
+   - **Reporting.** Value differences, credited losses, typed refusals and invalid runs are reported separately.
+   - **Not retroactive.** Earlier runs are not re-scored, including the earlier full non-oracle run's "22 of 22". If
+     causation cannot be shown, M17 stays uncredited.
+5. **Complete valid evidence (CEO 8006559292; scope as directed by CEO 8114894941).** Evidence that fails a requirement below
+   is rejected before anything is compared or scored. It never passes G-COV-7 or G-COV-8, and never counts as a value
+   difference or a credited loss.
+   - **Result integrity.** Every success row that is compared or scored carries a valid result signature. This covers
+     G-COV-8's rows and, in G-COV-7 and M17's scoring, the fresh and history rows of production and M17 and the
+     restored-priming twin's rows. A valid signature has:
+     - the Sun and the Moon at t0, six finite floats each;
+     - three timelines, each with integer classes and two boolean endpoint flags;
+     - transitions that are 8-tuples with finite floats.
+
+     Any row that is not a success must be a typed refusal (exactly an error and a message). The comparison itself stays
+     bit-exact on the signature text.
+   - **Rows and witnesses: required throughout.**
+     - Production, M17 and the restored-priming twin each require exactly the six histories, with 40 rows per history.
+     - Each also requires a witness record with exactly the six history keys and 40 entries per history.
+     - Each witness entry must equal the specification, in value and in type, at its own position (`True` is not `1`;
+       `2451545.0` is not `2451545`).
+     - Production's fresh rows and history rows must all succeed. M17's 40 fresh rows and the M17 and twin history rows
+       may be successes or typed refusals. The twin has no fresh rows of its own.
+   - **Auxiliary diagnostics: narrower scope.** Two further records are collected after each history: the
+     tidal-acceleration setting, and the open ephemeris files.
+     - M17's evidence must carry both, each with exactly the six history keys and 40 entries per history (finite floats;
+       lists of file names).
+     - The restored-priming twin's evidence must carry the open-files record in the same form. Its tidal-setting record is
+       not required.
+     - Production's G-COV-7 judgement uses neither record.
+     - In scoring, only M17's tidal-setting record is used: a credited loss needs the stale setting witnessed (item 4). The
+       open-files records are completeness requirements only and enter no score.
+     - These auxiliary records do not replace any required row or witness.
+   - **Process integrity.** A child process is used only if it exits 0 and prints exactly one result line holding a JSON
+     object. A failed or ambiguous child is missing evidence.
+   - **G-COV-8's override rows** must be the same measured discrepancy (item 4).
+6. **Unchanged:**
+   - every guard, threshold and seed;
+   - Gate I's requirement that all 22 mutants are killed;
+   - otherwise, mutants M1 to M22 and G-COV-1 to G-COV-8. G-COV-8 and M20 to M22 are those of `ADR-0169`, which is
+     PROPOSED.
+
+### Observations recorded, not corrections to `ADR-0164`
+
+These were made with pyswisseph 2.10.03 and the pinned files, on the builder's host. The value `swe.get_tid_acc()` returns
+depends on what ran in between:
+- **Immediately after a Moshier call,** it reads -25.58.
+- **After the same Moshier call followed by `swe.deltat` or `swe.deltat_ex`,** it reads -25.8. That is the probe's order (a
+  Moshier call, then `deltat`, then the read), and it is the value s11.7 states.
+- **A refused strict Sun or Moon request at JD 2300000.0** falls back to Moshier internally (the Moshier return flag is set).
+  It leaves `sepl_12.se1` open. The setting reads -25.58 immediately, but -25.936 after a following `swe.deltat`.
+- **The ADR's statement** that "a refused strict request leaves no stale state" rests on equal recovered outputs (the
+  probe's value comparison). Equal recovered outputs do not establish unchanged internal state. The normal component still
+  succeeds and matches after both strict histories, because its own priming and guards restore the pinned state.
+- **M17's 240 refusals:**
+  - The 80 after the strict histories are identity refusals ("an unpinned ephemeris file is open"). They are uncredited,
+    even though the restored-priming twin removes them.
+  - The 160 after the Moshier histories are the expected Delta T refusal, and are credited.
+
+### Deferred, logged on 2026-12-27 (nonblocking; CEO 8114894941)
+
+**The defect.** `valid_signature` is memoised with `functools.lru_cache`. A success payload that is a list or a JSON object
+is unhashable, so it raises `TypeError` at the cache before validation runs. `_successful` therefore raises instead of
+returning False.
+
+**What happens then.** The exception is not caught inside G-COV-7, G-COV-8 or M17's scoring, so the run stops with an error
+instead of a verdict. Such a payload cannot pass a check or earn credit, because the run fails closed. But it is reported as
+a crash, not as invalid evidence.
+
+**Reproduction on tree D:**
+- `_successful({"ok": [1, 2]})` raises `TypeError`;
+- `_successful({"ok": {"a": 1}})` raises `TypeError`;
+- a tuple payload returns False.
+
+**Remediation is deferred** to a later authorized change: check the type before the cached call, with a negative control.
+Tree D is unchanged.
+
+### Reconciliation with Git (builder's record, 2026-12-27)
+
+**The implementation is in no commit.** It exists only in the uncommitted candidate on top of `45ab66f` (tree D):
+- module SHA-256 `4b0e7ce5e22213745b42d2df9bde07ad60d3ae92b5e628a9e844e31599d60bcb`;
+- certifier SHA-256 `c17ca02b1086f14a2b288d09277d107357204ef938514e2fc14b2cd89a01f112`.
+
+**Text changes from the reviewed draft (round 4):**
+- **Item 5:** it was numbered 6 there, because that draft skipped 5. CEO 8114894941's "s6" is this item 5. Its scope is
+  restated as directed.
+- **Item 6:** it was numbered 7 there.
+- **The status,** with its date given in UTC.
+- **The deferred item and this section** are added.
+
+**Evidence.**
+- **Round-4 package:** the private round-4 review package of tree D, with before-and-after controls; CEO 8114894941 PASS
+  for local regression.
+- **Tree D full local regression** (CEO 8122873021; evidence ZIP SHA-256
+  `f2bb015823da4e67448d0fc1004c6107ebdd4d3b44394f3ec40c05f8929858f6`):
+  - the full default pytest suite gave 4,136 passed, exit 0;
+  - the full non-oracle certifier ran with a fresh Gate F, byte-identical to tree A's run. It covered 604 windows and
+    76,871 transitions.
+  - A to K passed except C (NOT RUN);
+  - G-COV-1 to G-COV-8 passed;
+  - Gate I reached 22 of 22, provisional. Only M17 changed from tree A: 160 credited losses, 80 uncredited identity
+    refusals and 0 value differences.
+  - holdout NOT DRAWN, L PENDING, verdict INCOMPLETE, exit 0;
+  - the certifier's wall time was 2,183 s, which is local and is not the CI budget.
+
+No commit, push, freeze, draw, oracle execution or merge.
+
+---
+
+## ADR-0171 - `ADR-0169` ratified as recorded in `75186b2`; the GAP-1 consolidated candidate prepared (owner decision)
+
+- **Date:** 2026-12-27
+- **Status:** **ACCEPTED** (owner decision, 2026-12-27 19:30 UTC) for s1 and s2.
+  - s3 is the builder's record of what was prepared under s1.
+  - s4 records what this entry changes in other entries.
+- **Phase:** none entered. MUHURTA stays NOT ENTERED.
+
+### 1. Owner instruction
+
+Given in the builder's session on 2026-12-27. No PR comment carries it, and this section is its first record:
+
+> I ratify ADR-0169 as recorded in 75186b2. Record its ACCEPTED status and prepare a local consolidated candidate containing
+> exactly the reviewed tree D code and approved records. Verify its lineage, file hashes and governance gates. Report the
+> candidate SHA and stop for CEO review before publication, timing, freeze or draw.
+
+At 2026-12-27 19:17 UTC, the owner had also accepted the CEO's review of the records diff (SHA-256
+`99080714e5f63ae6a8f208688da9fa01a57fa9eb127c543d19fc8cfcf75b99d5`) and authorized the records commit `75186b2`. That
+review was relayed by the owner; no PR comment carries it.
+
+### 2. What is ratified
+
+- **The ratified text:** `ADR-0169` as it stands in commit `75186b219e60ef1bb6efc350496b9e297498134e`. `docs/DECISION_LOG.md`
+  there has SHA-256 `123925d4be9715566fa377e1617ec2c538c132396ffa89cf940f16a5ea345752`.
+- **Its status is ACCEPTED** from this entry. `ADR-0164` s11.11 governs as clarified by it: the clean-state rule covers the
+  effective Delta T, checked at four reference dates before and after each request.
+- **Its controls are part of the ratified design:**
+  - the Gate H Delta T controls;
+  - G-COV-8;
+  - mutants M20 to M22;
+  - Gate I's requirement that all 22 mutants are killed.
+- **Not decided by it, and still open** (`ADR-0169` s3, CEO 7989883940; separate provider work):
+  - byte re-verification on reopen;
+  - direct callers;
+  - rise/set search coverage;
+  - the solar-return diagnostic.
+
+### 3. The consolidated candidate (builder's record)
+
+**Branch** `gap1-consolidated`, local, with this lineage:
+- **`45ab66f`:** the reconciliation, `ADR-0168`.
+- **`75186b2`:** records only. `ADR-0167` to `ADR-0170`, as reviewed by the CEO and accepted by the owner.
+- **`425ea9db6da091b77a9b68700c927db095f9582e`:** code only. Exactly the four files of reviewed tree D, byte for byte:
+  - `engine/astrology/panchanga_transitions.py`, SHA-256 `4b0e7ce5e22213745b42d2df9bde07ad60d3ae92b5e628a9e844e31599d60bcb`;
+  - `scripts/certify_panchanga_transitions.py`, SHA-256 `c17ca02b1086f14a2b288d09277d107357204ef938514e2fc14b2cd89a01f112`;
+  - `engine/tests/test_panchanga_transitions.py`, SHA-256 `d553efb24bdc5db710e4377d9d0e922d438dcc1cf20eb4b5662d3dc5c7dd4260`;
+  - `engine/tests/test_panchanga_gate_c.py`, SHA-256 `fe6d6a314ec928727a9bf773725f2daa71088f2d8be4049f237720611c6ce244`.
+
+  Its change against `45ab66f` is byte-identical to tree D's (diff SHA-256
+  `2e8b71e7f8ec9a3001a082df1d544fda6f5ea73505ee8e4b79653676c7960358`).
+- **This entry's commit:** records only; it is the candidate's tip.
+
+**What has run on the code commit `425ea9d`:**
+- the GAP-1 test modules: 305 passed, exit 0;
+- C4 reachability: PASS, with 13 dead-path functions uncovered, all tracked under `ADR-0166`.
+
+The full suite and the full non-oracle run were not repeated. Tree D's full local regression (CEO 8122873021) tested the
+same four files on `45ab66f`, and the records commit between `45ab66f` and the code commit changes no code.
+
+The candidate is not pushed, timed, frozen or drawn.
+
+### 4. Effect on other entries (none edited)
+
+- **`ADR-0169`** keeps its recorded text and its "PROPOSED" status lines. Its status is ACCEPTED from this entry. This follows
+  `ADR-0165`'s precedent for `ADR-0163` and `ADR-0164`.
+- **`ADR-0170`** item 6 says G-COV-8 and M20 to M22 are "those of `ADR-0169`, which is PROPOSED". From this entry, they are
+  those of `ADR-0169` as ratified.
+
+**Evidence.**
+- commit `75186b2`;
+- commit `425ea9d`;
+- tree D's evidence ZIP (SHA-256 `f2bb015823da4e67448d0fc1004c6107ebdd4d3b44394f3ec40c05f8929858f6`);
+- the owner's instructions of 2026-12-27.
+
+No push, timing, freeze, draw, oracle execution or merge.
+
+## ADR-0172 - GAP-1 timing run `52228704329` recorded on the consolidated candidate; freeze-readiness checkpoint (owner decision)
+
+- **Date:** 2026-12-28
+- **Status:** **ACCEPTED** (owner decision, 2026-12-28) for s1 and s2: the timing run is recorded as evidence.
+  - s3 is the builder's record that this commit changes no calculation code and no threshold.
+  - s4 is the builder's freeze-readiness checkpoint. It is **PROPOSED, for CEO review**, and decides nothing: the freeze, the
+    draw, publication and the official certification each still need their own owner approval.
+- **Phase:** none entered. MUHURTA stays NOT ENTERED.
+
+### 1. Owner instructions
+
+Given in the builder's session on 2026-12-28. No PR comment carries them, and this section is their first record:
+
+> I authorize pushing only timing commit 1f80c0178bc50e60d7824928584ed3273c9f68bb to gap1-timing/7391dd5. Reconfirm the
+> publication exclusions immediately before pushing. Monitor the Linux timing run through completion and report actual
+> elapsed time and gate results. No freeze, holdout draw, oracle run or merge.
+
+> Record successful timing run 52228704329 on the candidate branch, preserving the exact reviewed calculation code and all
+> thresholds. Prepare the final freeze-readiness checkpoint for CEO approval. No further timing run, freeze, draw or oracle
+> execution.
+
+No PR comment records a CEO review of the consolidated candidate (`ADR-0171`) or of the timing package. The timing workflow
+itself is the one the CEO passed in 7992631413 (as corrected under 7987548656), re-pinned to the candidate.
+
+### 2. The timing run (recorded)
+
+**The timed commit** `1f80c0178bc50e60d7824928584ed3273c9f68bb`, pushed alone to `gap1-timing/7391dd5`:
+- sole parent `cf722e0429b77aeecd3f6dbb6892911423b87193`, the published head of PR #89;
+- tree `a9dce352085a4db2b09dc490958d0808ad48160d`: exactly the candidate tree `7c97b822f04d6aad7c377938552ea35ee213d26e`
+  (commit `7391dd5`) plus `.github/workflows/gap1-timing.yml` (SHA-256
+  `6e094f34aa1149284a518a58c6bbd451e2108ff365fea884468cecc6b87db406`);
+- monitor seed `7391dd5143a79fcf7b8547c3926d86486b34e246`, the candidate's own seed (CEO 7992631413), not pushed.
+
+Checked immediately before the push: it was the only commit sent; none of `a5ac79f`, `cff43e5`, `52b54a3`, `45ab66f`,
+`75186b2`, `425ea9d` or `7391dd5` is an ancestor; no holdout record; no private content. After it, none of those commits is on
+any remote ref. The review package is `GAP1_timing_commit_1f80c01_review_2026-12-28.zip` (SHA-256
+`be7e4e836ecf6cfd1dedcc60f95c7859a8f1c3a66972a308d135a54072567474`).
+
+**Run `52228704329`** (workflow "GAP-1 timing", ubuntu-24.04, Python 3.11.18): **success**.
+- **Job:** 2026-12-28 05:04:20 to 05:08:37 UTC.
+- **The certifier:** wall time **244.9 s**, exit status 0, peak memory 605 MiB.
+- **Preconditions:** no oracle package installed; the timed tree is exactly the reviewed tree plus the workflow, on the
+  approved parent; the seed is recorded separately from the timed commit.
+- **Results:** gates A, B, D, E, F, G, H, I, J and K PASS; C NOT RUN; holdout NOT DRAWN; L PENDING (CI); mode certification;
+  verdict INCOMPLETE.
+- **Workload:** 604 windows; 438,287 grid instants for each of the two profiles; no holdout step; 2 output lines withheld.
+
+| Phase (certifier clock) | Seconds |
+|---|---|
+| Gate F sweep, `parashari_lahiri` | 29 |
+| Gate F sweep, `kp_krishnamurti` | 29 |
+| Moon kinematic samples, stress and PR-2 | 18 |
+| Plateau census | 34 |
+| Non-plateau monitor | 36 |
+| Engine runs, 604 windows | 23 |
+| Independent hourly sweep (22 s for the engine) | 68 |
+| Synthetic controls, refusals, coverage | 3 |
+| Mutants | 5 |
+
+**What it measures, and what it does not.**
+- **Measured:** the non-oracle workload on the CI runner type, 244.9 s. The same workload took 2,183 s on the builder's
+  Windows host (tree D, CEO 8122873021).
+- **Not measured:** Gate C (300 clean cases, oracle job only) and the replay of the committed 100-window holdout. The 2,400 s
+  budget (`ADR-0164` s10.8; the official step's 40-minute timeout) covers them too. If the official run exceeds it, the design
+  returns to the CEO.
+- **Not certification.** The verdict INCOMPLETE is by design.
+
+### 3. This commit changes no calculation code and no threshold (builder's record)
+
+This commit changes only `docs/DECISION_LOG.md`, `docs/ACE_EXECUTION_STATE.md` and `reports/AI_HANDOFF_CURRENT.md`. The four
+reviewed tree D files, every other engine and certifier file, `.github/workflows/ci.yml` and the Gate F freeze source are
+byte-identical to `7391dd5`, so every threshold, seed rule and gate stays as reviewed.
+
+### 4. Freeze-readiness checkpoint (PROPOSED, for CEO review; decides nothing)
+
+**In place:**
+- the reviewed tree D code, byte for byte, with its full local regression (CEO 8122873021: 4,136 tests passed; non-oracle
+  run INCOMPLETE as expected, 22 of 22 mutants killed);
+- `ADR-0167` to `ADR-0171` recorded with their actual status; `ADR-0169` ACCEPTED (`ADR-0171`); formal M17 credit under
+  `ADR-0170`;
+- the governance and count gates, passing on `7391dd5` and on `1f80c01`;
+- the non-oracle timing on the CI runner type, s2;
+- no holdout record in the candidate. The certifier reserves the single draw atomically before generating any window
+  (CEO 7992631413 item 1).
+
+**Still pending:** the freeze; the single holdout draw; Gate C and the holdout replay in the oracle job, within the budget;
+Gate L (4 of 4 CI at the exact head); the official certification checkpoint.
+
+**A constraint on the freeze commit** (from the reviewed certifier and `ci.yml`, not a new rule):
+- The certifier accepts a freeze only as a full commit id that exists in the repository and is HEAD or an ancestor of HEAD.
+  The official run in CI checks this, and that the module and certifier are byte-identical to the freeze.
+- The freeze commit must therefore be published.
+- The candidate's own lineage descends from `cff43e5`, which must stay local; the local publication guard refuses it. So
+  neither `7391dd5` nor this commit can be the freeze commit.
+- A publishable commit with the same reviewed tree is needed. One example is a single commit on parent `cf722e0` whose tree is
+  this commit's tree, the pattern already used for the timing commit.
+
+**A sequence the CEO may review** (each step needs its own owner approval):
+1. Create that publishable commit, P, and verify it the same way as the timing commit.
+2. The owner approves P as the freeze.
+3. The single draw runs at P, writing the aggregate-only holdout record.
+4. A commit on P adds the record and sets `GAP1_FREEZE_COMMIT` in `ci.yml` to P.
+5. Both commits are published to PR #89.
+6. The oracle job runs the official certification: Gate C, the holdout replay and the budget.
+7. CI at that head is Gate L.
+
+Two consequences:
+- Publishing P before step 4 leaves the oracle job red, because the official step refuses an empty freeze pin (CEO
+  7987045117).
+- Any code change after step 2 needs a new freeze and a new holdout (`ADR-0164` s10.7).
+
+**Not blocking, recorded:**
+- the open provider items of `ADR-0169` s3 (separate provider work);
+- the deferred payload robustness item of `ADR-0170`;
+- the uncovered callables tracked under `ADR-0166`;
+- the historical machine-path issue (a separate owner decision).
+
+**Evidence.**
+- commits `1f80c01` and `7391dd5`;
+- CI run `52228704329`;
+- the timing review package above;
+- the owner's instructions of 2026-12-28.
+
+No further timing run, freeze, draw, oracle execution, publication of the candidate or merge.
+
+---
+
 ## ADR template (copy, do not edit above the line)
 
 ## ADR-XXXX - <title>
