@@ -25076,6 +25076,111 @@ F1 changes no calculation code, certifier, test or threshold, so the frozen file
 
 No redraw, code change, threshold change, push, oracle execution or merge.
 
+## ADR-0174 - GAP-1 first official run `52589206383` recorded; its report ratified as the baseline; F2 for the CI replay (owner decision)
+
+- **Date:** 2026-12-30
+- **Status:** **ACCEPTED** (owner decision, 2026-12-30) for s1 to s3.
+  - s1 records the owner's instructions.
+  - s2 records the first official run.
+  - s3 records the report baseline, ratified by the owner after the CEO's baseline review.
+  - s4 is the builder's record of what the commit carrying this entry (F2) contains.
+  - s5 is **PROPOSED**. It lists the acceptance conditions of the CI replay and the next steps, and decides nothing.
+- **Phase:** none entered. MUHURTA stays NOT ENTERED.
+
+### 1. Owner instructions
+
+Given in the builder's session, in this order. No PR comment carries them, and this section is their first record:
+
+> CEO F1 review PASS. I authorize publication of P and exact F1 `700a4b94734834b6f155c838600b2d3bc506f2ed` to draft PR #89.
+> Reconfirm ancestry, tree identity, private exclusions, freeze pin, holdout checksum and current remote head before pushing.
+> Run official CI. The only acceptable official-certifier failure is the missing report baseline. Gate C, holdout replay, all
+> calculation gates, privacy checks and the 2,400-second budget must pass. Return the exact-head CI evidence and screened
+> report for CEO review. No redraw, code correction, F2 commit or merge without further approval.
+
+> CEO baseline review PASS. I ratify the report with SHA-256
+> `ddc2852ce1883d1f7a749b3afc4e841469e7c33c219ec8a3259ff4a12cce9706`. Authorize F2 on F1
+> (`700a4b94734834b6f155c838600b2d3bc506f2ed`), committing the exact approved report bytes and necessary records only.
+> Reconfirm frozen code, holdout, ancestry and governance. Authorize fast-forward publication to PR #89 for the official CI
+> replay. Require PASS_PENDING_L, exact report reproduction, all four CI jobs green and runtime within 2,400 seconds. Report
+> concise evidence. No redraw, code changes or merge.
+
+The CEO's F1 review and baseline review were relayed by the owner. No PR comment carries them.
+
+### 2. The publication and the first official run (recorded)
+
+**Publication.** The conditions were reconfirmed immediately before the push:
+- the remote head was `cf722e0`;
+- the push was a fast-forward;
+- the trees of P and F1 were the reviewed trees;
+- none of the private or local-only commits was an ancestor;
+- no private-only file content was present;
+- the freeze pin was P, and the holdout record's SHA-256 was `ef427490...cefc405`.
+
+Then P `4edfaa6` and F1 `700a4b94734834b6f155c838600b2d3bc506f2ed` were pushed, alone, to `foundation-gap1-design` (draft
+PR #89), as the fast-forward `cf722e0..700a4b9`.
+
+**CI run `52589206383`** (pull_request, head `700a4b9`). The run checked out the merge ref
+`2f82f5a37b99f1db0192cb681aaaf87cd0bbf4bc`. Its parents are `f920f14` and F1, and its tree `f698351` is identical to F1's.
+- **Jobs:** the governance gate and both no-oracle gates (3.11, 3.12) succeeded.
+- **The oracle gate failed, as expected, at the GAP-1 certifier step only (exit 3).**
+  - Its other certification steps succeeded: the eighteen oracle runners, the standing count reconciliation, the artifact
+    drift check and both uploads.
+  - The H-02 investigation step (not a certifier) was skipped, because it runs only when every earlier step succeeded.
+- **The official certifier:**
+  - Gates F, A, B, D, E, G, H, I, J and K: PASS.
+  - Gate C: PASS, 300 cases and 0 failed (PyJHora 4.8.7; worst residual over allowance C1 0.436, C2 0.443; 4.8 s).
+  - Holdout: PASS. It is a verified replay matching the committed record: 100 windows, 12739 transitions, 13039 midpoints,
+    34 instants inside a band, 0 failures.
+  - Runtime: 316.7 s, within the 2,400 s budget. Nothing was withheld.
+  - The only official problem: `run report: reports/panchanga_transition_v1/run_report.json is not committed at HEAD, so
+    GAP-1 report drift cannot be assessed`.
+  - Verdict before the official decision: PASS_PENDING_L. Final verdict: FAIL, only because of that problem, as
+    `ADR-0173` s4 step 6 expects.
+- **Artifact:** `gap1-panchanga-transition-run` (id 18171804550). Its files match its manifest, and the upload handoff binds
+  that manifest.
+
+### 3. The report baseline (ratified)
+
+The screened run report of run `52589206383` is ratified as the GAP-1 report baseline. It is
+`reports/panchanga_transition_v1/run_report.json`: 8,457 bytes, SHA-256
+`ddc2852ce1883d1f7a749b3afc4e841469e7c33c219ec8a3259ff4a12cce9706`, byte for byte as uploaded.
+
+It carries no volatile fields. Every later official run must reproduce it exactly, outside the certifier's volatile fields
+(date, source revision, interpreter, runtimes, CI, the official decision and Gate C's seconds). Otherwise the run fails on
+report drift.
+
+### 4. What F2 contains (builder's record)
+
+F2's sole parent is F1. It changes only:
+- `reports/panchanga_transition_v1/run_report.json` (new): the exact ratified bytes;
+- `docs/DECISION_LOG.md`: this entry, inserted with no other line changed;
+- `docs/ACE_EXECUTION_STATE.md` and `reports/AI_HANDOFF_CURRENT.md`: the state and handoff updates.
+
+F2 changes no calculation code, certifier, test, threshold, workflow or holdout record.
+- **The freeze stays P.** The pin and the record are those of F1.
+- **Gate J is unaffected.** The new report lies outside the evidence scope (`certification/*.json`, `reports/certification/*`)
+  that Gate J counts.
+
+### 5. The CI replay at F2 (PROPOSED; acceptance as the owner set it)
+
+F2 is published to PR #89 as a fast-forward. The official run at F2 must:
+- reach PASS_PENDING_L;
+- reproduce the committed report exactly (no report drift);
+- stay within the 2,400 s budget;
+- withhold nothing.
+
+All four CI jobs must be green at the exact head (Gate L).
+
+Then the certification checkpoint: the CEO, then the owner. Recording GAP-1 as certified needs its own decision entry.
+
+**Evidence.**
+- commits P, F1 and F2 (the commit carrying this entry);
+- CI run `52589206383` and its artifact;
+- the ratified report's SHA-256 above;
+- the owner's instructions.
+
+No redraw, code change or merge.
+
 ---
 
 ## ADR template (copy, do not edit above the line)

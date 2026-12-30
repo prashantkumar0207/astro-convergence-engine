@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | INDEX ONLY - navigation aid, not evidence. See "What this file is" below. |
-| Version | 10.58.0 |
+| Version | 10.59.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-28 (`ADR-0173`: GAP-1 frozen at `4edfaa6`; single holdout draw PASS; F1 prepared, awaiting CEO review.) |
+| Last updated | 2026-12-30 (`ADR-0174`: GAP-1 first official run recorded; report baseline ratified; F2 for the CI replay.) |
 | Review cadence | Regenerate at the start of a session if stale; not load-bearing if it isn't. |
 
 # AI handoff: current state index
@@ -129,6 +129,27 @@ times are UTC; Git's author times are +05:30.
   - unestimated scope: as listed in S4.
 
 ## Task handoff log (Claude -> ChatGPT, most recent first)
+
+### 2026-12-30 - `ADR-0174`: GAP-1 first official run recorded; report baseline ratified; F2 for the CI replay
+
+- **The owner's instructions:**
+  - after the CEO's F1 review, publish P and F1 to PR #89 and run the official CI;
+  - after the CEO's baseline review, ratify the report `ddc2852ce1883d1f7a749b3afc4e841469e7c33c219ec8a3259ff4a12cce9706`
+    and authorize F2 and its fast-forward publication for the CI replay.
+- **The publication:** P and F1 were pushed, alone, as the fast-forward `cf722e0..700a4b9`. All conditions were reconfirmed
+  first.
+- **Run `52589206383`** (the merge ref's tree equals F1's):
+  - the governance job and both no-oracle jobs were green;
+  - the oracle job was red at the GAP-1 step only, for the missing report baseline, as designed;
+  - Gates A to K PASS, Gate C included (300 cases, 0 failed); the holdout replay PASS, matching the record;
+  - 316.7 s; nothing withheld.
+- **F2** (this commit, on F1) contains:
+  - the exact ratified report as `reports/panchanga_transition_v1/run_report.json`;
+  - `ADR-0174`, the state and this handoff.
+
+  It changes no code, test, threshold, workflow or holdout record.
+- **Required of the replay at F2:** PASS_PENDING_L, exact report reproduction, within 2,400 s, and 4 of 4 CI (Gate L).
+- **Not done:** no redraw, code change or merge. Tree D and the Swiss provider remediation are untouched.
 
 ### 2026-12-28 - `ADR-0173`: GAP-1 frozen at `4edfaa6`; the single holdout draw PASS; F1 prepared (stop for CEO review)
 
