@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | INDEX ONLY - navigation aid, not evidence. See "What this file is" below. |
-| Version | 10.59.0 |
+| Version | 10.60.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-30 (`ADR-0174`: GAP-1 first official run recorded; report baseline ratified; F2 for the CI replay.) |
+| Last updated | 2026-12-30 (`ADR-0175`: GAP-1 certification ratified at F2; registration F3; new report baseline pending CEO review.) |
 | Review cadence | Regenerate at the start of a session if stale; not load-bearing if it isn't. |
 
 # AI handoff: current state index
@@ -129,6 +129,29 @@ times are UTC; Git's author times are +05:30.
   - unestimated scope: as listed in S4.
 
 ## Task handoff log (Claude -> ChatGPT, most recent first)
+
+### 2026-12-30 - `ADR-0175`: GAP-1 certification ratified at F2; the registration F3
+
+- **The replay at F2** (run `52677067534`, merge ref tree equal to F2's): 4 of 4 jobs green; PASS_PENDING_L; official PASS;
+  the uploaded report byte-identical to `ddc2852c...`; 447.5 s. After the CEO's final PASS the owner ratified the
+  certification.
+- **Why a generator:** the frozen certifier writes no certification artifact, and coverage counts only from one. A new
+  tracked artifact changes Gate J `evidence_checked` (100 -> 101), so the report baseline must be re-reviewed. The owner
+  chose controlled Option B.
+- **F3** (this commit, on F2):
+  - the F2 run record (`e1b1104b...`) and `scripts/register_panchanga_transition_certification.py`, which re-derives the
+    ratified report from it and refuses on any departure (R1 to R9);
+  - `certification/PANCHANGA_TRANSITION_V1_certification.json` (14896 bytes, `a4d3d6a6...305c9d6`), its declaration,
+    and its registration in the scope-coverage and capability-state gates and `ENGINE_STATUS` 3.12.0;
+  - the thirteen `ADR-0166` findings closed; C4 413 -> 426 covered, exactly those thirteen; exit clause 2 satisfied;
+  - 34 tests (reproducibility and negative controls); three existing tests follow the registration (two support-list
+    anchors, the scope universe pin 32 -> 33, Stage C NC5 and NC10 re-planted on the pre-certification entries, each
+    rejecting the same violation); `ADR-0175`, the state and this handoff.
+
+  No change to the frozen module, certifier, tests, thresholds, holdout, ratified report or workflow.
+- **Expected at F3:** the oracle job red only for report drift, with `gates.J.evidence_checked: 100 -> 101` as the only
+  difference, subject to verification. The new baseline is for CEO review and owner decision; it is not pre-approved.
+- **Not done:** no redraw or merge. Tree D and the Swiss provider remediation are untouched.
 
 ### 2026-12-30 - `ADR-0174`: GAP-1 first official run recorded; report baseline ratified; F2 for the CI replay
 

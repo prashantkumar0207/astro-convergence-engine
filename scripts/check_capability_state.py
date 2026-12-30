@@ -100,7 +100,8 @@ FROZEN_EVIDENCE = frozenset({
 # VARSHESH_V1 joins it under ADR-0156 s5, pending the CEO's checkpoint and the owner's ratification.
 # MUDDA_DASHA_V1 joins it under ADR-0158 s5, pending the CEO's checkpoint and the owner's ratification.
 # SAHAM_V1 joins it under ADR-0159 s9, pending the CEO's checkpoint and the owner's ratification.
-NON_DECLARING_SUPPORT = frozenset({"MUDDA_DASHA_V1", "PARASHARI_HOUSE_LORD_V1", "SAHAM_V1", "SOLAR_RETURN_V1", "SUPPORT_PATHS_V1", "TAJIKA_ASPECT_V1", "TAJIKA_DIGNITY_V1", "VARSHA_RECORD_V1", "VARSHESH_V1"})
+# PANCHANGA_TRANSITION_V1 (GAP-1) joins it under ADR-0175 (ADR-0164 s7): no production path calls it.
+NON_DECLARING_SUPPORT = frozenset({"MUDDA_DASHA_V1", "PANCHANGA_TRANSITION_V1", "PARASHARI_HOUSE_LORD_V1", "SAHAM_V1", "SOLAR_RETURN_V1", "SUPPORT_PATHS_V1", "TAJIKA_ASPECT_V1", "TAJIKA_DIGNITY_V1", "VARSHA_RECORD_V1", "VARSHESH_V1"})
 
 # Structural certification of the EVIDENCE foundations (ADR-0115 s4). It is NOT astrological-calculation
 # certification and NOT a production analytical input, so it has its own list, apart from certified

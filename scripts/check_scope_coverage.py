@@ -23,7 +23,8 @@ The gate reads the 22 scope-bearing artifacts named by ADR-0102 s2, plus SUPPORT
 which ADR-0108 s4 item 5's certification route added later, and EVIDENCE_FOUNDATIONS_V1, the
 structural EVIDENCE certification ADR-0115 s4 added, and PARASHARI_HOUSE_LORD_V1, the certified
 support ADR-0133 D5 (PROPOSED) adds, SOLAR_RETURN_V1 (ADR-0148), VARSHA_RECORD_V1 (ADR-0150), TAJIKA_DIGNITY_V1
-(ADR-0151 s10), TAJIKA_ASPECT_V1 (ADR-0155 s5), VARSHESH_V1 (ADR-0156 s5), MUDDA_DASHA_V1 (ADR-0158 s5) and SAHAM_V1 (ADR-0159 s9). The four
+(ADR-0151 s10), TAJIKA_ASPECT_V1 (ADR-0155 s5), VARSHESH_V1 (ADR-0156 s5), MUDDA_DASHA_V1 (ADR-0158 s5), SAHAM_V1 (ADR-0159 s9) and
+PANCHANGA_TRANSITION_V1 (ADR-0175; its certifier is the frozen GAP-1 certifier, read statically). The four
 frozen artifacts carry
 no such content; their dispositions live in the backlog.
 
@@ -51,6 +52,7 @@ SCOPE_BEARING_ARTIFACTS = (
     "EVIDENCE_FOUNDATIONS_V1_certification.json",
     "current_engine_certification.json", "KP_CHAIN_V1_certification.json",
     "KP_SIGNIFICATOR_V1_certification.json", "PANCHANGA_V1_certification.json",
+    "PANCHANGA_TRANSITION_V1_certification.json",
     "PARASHARI_DRISHTI_V1_certification.json", "PARASHARI_HOUSE_LORD_V1_certification.json",
     "PARASHARI_YOGA_V1_certification.json",
     "RISE_SET_V1_certification.json", "SIGN_CONVENTION_V1_certification.json",
@@ -72,6 +74,7 @@ CERTIFIERS = {
     "KP_CHAIN_V1_certification.json": "certify_kp_chain.py",
     "KP_SIGNIFICATOR_V1_certification.json": "certify_kp_significator.py",
     "PANCHANGA_V1_certification.json": "certify_panchanga.py",
+    "PANCHANGA_TRANSITION_V1_certification.json": "certify_panchanga_transitions.py",
     "PARASHARI_DRISHTI_V1_certification.json": "certify_parashari_drishti.py",
     "PARASHARI_HOUSE_LORD_V1_certification.json": "certify_parashari_house_lord.py",
     "PARASHARI_YOGA_V1_certification.json": "certify_parashari_yoga.py",

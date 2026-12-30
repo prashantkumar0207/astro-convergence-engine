@@ -21,26 +21,12 @@
   ]
  },
  "exit_clause_2": {
-  "coverage_established": false,
-  "dead_path_uncovered": [
-   "engine.astrology.panchanga_transitions._Core.bands",
-   "engine.astrology.panchanga_transitions._Core.finish",
-   "engine.astrology.panchanga_transitions._Core.locate",
-   "engine.astrology.panchanga_transitions._Core.ordinal",
-   "engine.astrology.panchanga_transitions._Core.run",
-   "engine.astrology.panchanga_transitions._Core.sample",
-   "engine.astrology.panchanga_transitions._Core.search",
-   "engine.astrology.panchanga_transitions._Core.unwrap_grid",
-   "engine.astrology.panchanga_transitions._Core.unwrapped",
-   "engine.astrology.panchanga_transitions.band_half_width",
-   "engine.astrology.panchanga_transitions.envelope_half_width",
-   "engine.astrology.panchanga_transitions.provider_evaluator",
-   "engine.astrology.panchanga_transitions.tau_max"
-  ],
+  "coverage_established": true,
+  "dead_path_uncovered": [],
   "live_path_uncovered": [],
   "material_unknown": [],
-  "no_confirmed_violations": false,
-  "satisfied": false,
+  "no_confirmed_violations": true,
+  "satisfied": true,
   "unknown_not_established_either_way": [
    "engine.evidence.store.EntityStore.load"
   ]
@@ -524,27 +510,27 @@
    "callers": [
     "engine.astrology.panchanga_transitions._Core.run"
    ],
-   "covered": false,
+   "covered": true,
    "file": "engine/astrology/panchanga_transitions.py",
-   "status": "DEAD_PATH_UNCOVERED"
+   "status": "IN_USE_COVERED"
   },
   "engine.astrology.panchanga_transitions._Core.finish": {
    "caller_count": 1,
    "callers": [
     "engine.astrology.panchanga_transitions._Core.run"
    ],
-   "covered": false,
+   "covered": true,
    "file": "engine/astrology/panchanga_transitions.py",
-   "status": "DEAD_PATH_UNCOVERED"
+   "status": "IN_USE_COVERED"
   },
   "engine.astrology.panchanga_transitions._Core.locate": {
    "caller_count": 1,
    "callers": [
     "engine.astrology.panchanga_transitions._Core.search"
    ],
-   "covered": false,
+   "covered": true,
    "file": "engine/astrology/panchanga_transitions.py",
-   "status": "DEAD_PATH_UNCOVERED"
+   "status": "IN_USE_COVERED"
   },
   "engine.astrology.panchanga_transitions._Core.ordinal": {
    "caller_count": 4,
@@ -554,9 +540,9 @@
     "engine.astrology.panchanga_transitions._Core.locate",
     "engine.astrology.panchanga_transitions._Core.search"
    ],
-   "covered": false,
+   "covered": true,
    "file": "engine/astrology/panchanga_transitions.py",
-   "status": "DEAD_PATH_UNCOVERED"
+   "status": "IN_USE_COVERED"
   },
   "engine.astrology.panchanga_transitions._Core.planned_instants": {
    "covered": false,
@@ -568,9 +554,9 @@
    "callers": [
     "engine.astrology.panchanga_transitions.panchanga_transitions"
    ],
-   "covered": false,
+   "covered": true,
    "file": "engine/astrology/panchanga_transitions.py",
-   "status": "DEAD_PATH_UNCOVERED"
+   "status": "IN_USE_COVERED"
   },
   "engine.astrology.panchanga_transitions._Core.sample": {
    "caller_count": 6,
@@ -581,27 +567,27 @@
     "engine.astrology.panchanga_transitions._Core.unwrapped",
     "engine.astrology.panchanga_transitions._derive_tithi"
    ],
-   "covered": false,
+   "covered": true,
    "file": "engine/astrology/panchanga_transitions.py",
-   "status": "DEAD_PATH_UNCOVERED"
+   "status": "IN_USE_COVERED"
   },
   "engine.astrology.panchanga_transitions._Core.search": {
    "caller_count": 1,
    "callers": [
     "engine.astrology.panchanga_transitions._Core.run"
    ],
-   "covered": false,
+   "covered": true,
    "file": "engine/astrology/panchanga_transitions.py",
-   "status": "DEAD_PATH_UNCOVERED"
+   "status": "IN_USE_COVERED"
   },
   "engine.astrology.panchanga_transitions._Core.unwrap_grid": {
    "caller_count": 1,
    "callers": [
     "engine.astrology.panchanga_transitions._Core.search"
    ],
-   "covered": false,
+   "covered": true,
    "file": "engine/astrology/panchanga_transitions.py",
-   "status": "DEAD_PATH_UNCOVERED"
+   "status": "IN_USE_COVERED"
   },
   "engine.astrology.panchanga_transitions._Core.unwrapped": {
    "caller_count": 2,
@@ -609,18 +595,18 @@
     "engine.astrology.panchanga_transitions._Core.locate",
     "engine.astrology.panchanga_transitions._Core.ordinal"
    ],
-   "covered": false,
+   "covered": true,
    "file": "engine/astrology/panchanga_transitions.py",
-   "status": "DEAD_PATH_UNCOVERED"
+   "status": "IN_USE_COVERED"
   },
   "engine.astrology.panchanga_transitions.band_half_width": {
    "caller_count": 1,
    "callers": [
     "engine.astrology.panchanga_transitions._Core.bands"
    ],
-   "covered": false,
+   "covered": true,
    "file": "engine/astrology/panchanga_transitions.py",
-   "status": "DEAD_PATH_UNCOVERED"
+   "status": "IN_USE_COVERED"
   },
   "engine.astrology.panchanga_transitions.envelope_half_width": {
    "caller_count": 2,
@@ -628,12 +614,12 @@
     "engine.astrology.panchanga_transitions._Core.bands",
     "engine.astrology.panchanga_transitions.tau_max"
    ],
-   "covered": false,
+   "covered": true,
    "file": "engine/astrology/panchanga_transitions.py",
-   "status": "DEAD_PATH_UNCOVERED"
+   "status": "IN_USE_COVERED"
   },
   "engine.astrology.panchanga_transitions.panchanga_transitions": {
-   "covered": false,
+   "covered": true,
    "file": "engine/astrology/panchanga_transitions.py",
    "status": "NOT_IN_USE"
   },
@@ -642,18 +628,18 @@
    "callers": [
     "engine.astrology.panchanga_transitions.panchanga_transitions"
    ],
-   "covered": false,
+   "covered": true,
    "file": "engine/astrology/panchanga_transitions.py",
-   "status": "DEAD_PATH_UNCOVERED"
+   "status": "IN_USE_COVERED"
   },
   "engine.astrology.panchanga_transitions.tau_max": {
    "caller_count": 1,
    "callers": [
     "engine.astrology.panchanga_transitions.panchanga_transitions"
    ],
-   "covered": false,
+   "covered": true,
    "file": "engine/astrology/panchanga_transitions.py",
-   "status": "DEAD_PATH_UNCOVERED"
+   "status": "IN_USE_COVERED"
   },
   "engine.astrology.planet_element.planet_element": {
    "covered": false,
@@ -5449,8 +5435,7 @@
  },
  "schema": "ace-c4-reachability-v1",
  "summary": {
-  "DEAD_PATH_UNCOVERED": 13,
-  "IN_USE_COVERED": 413,
+  "IN_USE_COVERED": 426,
   "NOT_IN_USE": 164,
   "UNKNOWN": 1
  },

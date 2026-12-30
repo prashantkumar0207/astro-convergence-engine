@@ -135,6 +135,7 @@ _SIGNIFICATORS = "engine.kp.significators"
 _YOGA = "engine.parashari.mahapurusha_yoga"
 _HOUSE_LORD = "engine.parashari.house_lord"
 _PANCHANGA = "engine.astrology.panchanga"
+_TRANSITIONS = "engine.astrology.panchanga_transitions"
 _RISE_SET = "engine.astronomy.rise_set"
 _SOLAR_RETURN = "engine.transits.solar_return"
 _VARSHA = "engine.varshaphal.record"
@@ -511,6 +512,27 @@ ARTIFACT_DECLARATIONS = {
                   "C_boundary_ulp_and_circumpolar", "E_independent_validator", "F_external_oracle"),
             _data("engine.astrology.trikalam.PERIOD_FRACTION", "A_convention_integrity", "B_dense_sweep"),
         )],
+    },
+    # ADR-0175 (ADR-0164 s7): GAP-1, written by scripts/register_panchanga_transition_certification.py from the verified
+    # F2 run. One public call returns all three timelines, so each capability has the same members.
+    "PANCHANGA_TRANSITION_V1_certification.json": {
+        "capabilities": [
+            _cap(f"panchanga.{kind}_transitions",
+                 _fn(f"{_TRANSITIONS}.panchanga_transitions", "A", "B", "C", "D", "G", "H", "K", "holdout"),
+                 _fn(f"{_TRANSITIONS}.provider_evaluator", "C"))
+            for kind in ("tithi", "karana", "yoga")
+        ],
+        "empty_exercises": {
+            "E": "judges the durations of the elements of the engine runs that Gates A, B and D judge; no capability "
+                 "is claimed for it, because the S10 static reading cannot attribute it (the certifier's key E also "
+                 "names the elongation function)",
+            "F": "measures the provider's rates over all of C with its own sweep and calls no production callable; "
+                 "Gate K compares the module's frozen rates with its output",
+            "I": "kills mutants of copies of the module; it judges the gates' strength and certifies no production "
+                 "callable",
+            "J": "non-invasiveness: committed blobs and evidence against f920f14; it calls no production callable",
+            "L": "4 of 4 CI jobs green at the exact head; it calls no production callable",
+        },
     },
     "SUPPORT_PATHS_V1_certification.json": {
         "capabilities": [

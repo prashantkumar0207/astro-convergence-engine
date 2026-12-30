@@ -454,6 +454,14 @@ def _planted_backlog(*entries, drop=()):
     return backlog
 
 
+def _tracked(*entries, drop=()):
+    """The real backlog with the thirteen OPEN entries of the pre-certification state planted back (ADR-0175 closed the
+    real ones), so the controls that act on tracked entries keep acting on them."""
+
+    tracked = [_gap1_entry(name) for name in sorted(scope.CALLABLES) if name not in drop]
+    return _planted_backlog(*tracked, *entries, drop=scope.CALLABLES)
+
+
 def _real_state():
     errors, report = c4.check()
     backlog = json.loads(BACKLOG.read_text(encoding="utf-8"))
@@ -507,8 +515,8 @@ def test_adr0166_nc4_one_of_the_thirteen_without_the_citation_is_rejected():
 
 def test_adr0166_nc5_a_duplicate_open_entry_is_rejected_before_any_collapse():
     name = sorted(scope.CALLABLES)[2]
-    planted = _planted_backlog(_gap1_entry(name), _gap1_entry(name), drop={name})
-    assert len(c4.open_findings(planted)) == len(c4.open_findings(_planted_backlog())), "the dictionary collapses it"
+    planted = _tracked(_gap1_entry(name), _gap1_entry(name), drop={name})
+    assert len(c4.open_findings(planted)) == len(c4.open_findings(_tracked())), "the dictionary collapses it"
     with pytest.raises(scope.ScopeViolation, match="2 OPEN entries"):
         scope.suspended(planted)
 
@@ -557,7 +565,8 @@ def test_adr0166_nc10_a_near_miss_citation_in_every_entry_is_rejected(token):
     """CEO 7962708964 item 5: substituting "ADR-0166 s20" for s2 in all citations passed a substring match. The
     citation is an exact token, so every near miss leaves the thirteen uncited and the scope check raises."""
 
-    backlog = json.loads(BACKLOG.read_text(encoding="utf-8"))
+    backlog = _tracked()
+    assert scope.suspended(backlog) == scope.CALLABLES
     swapped = 0
     for entry in backlog["entries"]:
         if entry.get("status") == "OPEN" and scope.CITATION in str(entry.get("evidence", "")):

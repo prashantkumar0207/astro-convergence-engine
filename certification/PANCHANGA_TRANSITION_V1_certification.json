@@ -1,0 +1,495 @@
+{
+ "schema": "panchanga_transition_v1_certification",
+ "adr": "ADR-0175",
+ "component": "PANCHANGA_TRANSITION_V1",
+ "design": "ADR-0164 as ratified under ADR-0165",
+ "date": "2026-12-30",
+ "scope": "Tithi, karana and yoga transition instants (ADR-0164 as ratified under ADR-0165), for windows of at most 40 days inside the supported coverage C, under the two certified profiles parashari_lahiri and kp_krishnamurti, with every reported instant enclosed by its uncertainty band. Certified from the official CI replay at F2.",
+ "freeze_commit": "4edfaa69d36410e586eb4dc0cd0dd33196452ff6",
+ "certifier": "scripts/certify_panchanga_transitions.py",
+ "pyswisseph": "2.10.03",
+ "completeness": "complete outside the reported bands, conditional on PR-1b and PR-2 (ADR-0164 s11.9)",
+ "source": {
+  "derivation": "derived exclusively from the verified complete certification run at F2; nothing recomputed",
+  "generator": "scripts/register_panchanga_transition_certification.py",
+  "ci_run_id": "52677067534",
+  "head_sha": "b8aeea81bfab96889998cd21a708145c1505eb6a",
+  "merge_sha": "aef2ebf59ebc194df8fea0f7135a4d57096f0f17",
+  "run_record": "reports/panchanga_transition_v1/official_run_52677067534.json",
+  "run_record_sha256": "e1b1104b8f7541460612577772fbd6bde7734d2c4e409729b66025e0eff04a7c",
+  "run_report_sha256": "ddc2852ce1883d1f7a749b3afc4e841469e7c33c219ec8a3259ff4a12cce9706",
+  "run_manifest_sha256": "d59895533c5f4e51602a73f09f33120e2c4ac8a9a5eb5190327c185d5a37b8e3",
+  "holdout_record": "reports/panchanga_transition_v1/holdout_record.json",
+  "holdout_record_sha256": "ef42749081bccb9a973baae083fee00985a28c0a7e5e6148869716344cefc405",
+  "module_blob": "79eef14b413401050ac5b8de222dfd823bf9ee51",
+  "certifier_blob": "6f9d75f90a77f3e51b91fef6a682d88bb3b359da"
+ },
+ "run": {
+  "verdict": "PASS_PENDING_L",
+  "official": {
+   "result": "PASS",
+   "problems": []
+  },
+  "runtime_seconds": 447.5,
+  "budget_seconds": 2400,
+  "python": "3.11.18"
+ },
+ "gates": {
+  "F": {
+   "result": "PASS",
+   "failures": [],
+   "rates": {
+    "E/parashari_lahiri": [
+     10.490988606428864,
+     14.640479808715035
+    ],
+    "S/parashari_lahiri": [
+     12.472417879342238,
+     16.664443498984774
+    ],
+    "E/kp_krishnamurti": [
+     10.490988606428864,
+     14.640479808715035
+    ],
+    "S/kp_krishnamurti": [
+     12.472417879342238,
+     16.664443498984774
+    ]
+   },
+   "tau_max": 0.001376843486498514,
+   "exercises": [],
+   "exercises_note": "measures the provider's rates over all of C with its own sweep and calls no production callable; Gate K compares the module's frozen rates with its output"
+  },
+  "A": {
+   "result": "PASS",
+   "failures": [],
+   "windows": 604,
+   "transitions": 76871,
+   "edge_bands": 0,
+   "flicker_observed": 0,
+   "exercises": [
+    "panchanga.karana_transitions",
+    "panchanga.tithi_transitions",
+    "panchanga.yoga_transitions"
+   ]
+  },
+  "B": {
+   "result": "PASS",
+   "failures": [],
+   "sweep_instants": 450584,
+   "instants_inside_a_band": 179,
+   "exercises": [
+    "panchanga.karana_transitions",
+    "panchanga.tithi_transitions",
+    "panchanga.yoga_transitions"
+   ]
+  },
+  "D": {
+   "result": "PASS",
+   "failures": [],
+   "midpoints": 78683,
+   "exercises": [
+    "panchanga.karana_transitions",
+    "panchanga.tithi_transitions",
+    "panchanga.yoga_transitions"
+   ]
+  },
+  "E": {
+   "result": "PASS",
+   "failures": [],
+   "duration_extremes": {
+    "karana": {
+     "min_h": 10.00753640010953,
+     "max_h": 13.401575423777103
+    },
+    "tithi": {
+     "min_h": 20.030969817191362,
+     "max_h": 26.79862580448389
+    },
+    "yoga": {
+     "min_h": 19.509077344089746,
+     "max_h": 25.14145404472947
+    }
+   },
+   "exercises": [],
+   "exercises_note": "judges the durations of the elements of the engine runs that Gates A, B and D judge; no capability is claimed for it, because the S10 static reading cannot attribute it (the certifier's key E also names the elongation function)"
+  },
+  "H": {
+   "result": "PASS",
+   "failures": [],
+   "refusals": [
+    "D_req above C",
+    "D_req below C",
+    "Delta T override equal to the 2415020.5 value",
+    "Delta T override equal to the 2429629.5 value",
+    "Delta T override equal to the 2444239.5 value",
+    "Delta T override equal to the 2451544.5 value",
+    "Delta T override equal to zero",
+    "Delta T override set during the request",
+    "forged profile name",
+    "infinite t1",
+    "non-finite t0",
+    "over 40 days",
+    "stale state",
+    "strict=False",
+    "t1 < t0",
+    "t1 == t0",
+    "uncertified profile"
+   ],
+   "synthetic_controls": "three roots in a cell, boundary at t0, a wrap through 360 deg, secant overshoot (fourth root), PR-1 violation, band overlap, range crossing",
+   "exercises": [
+    "panchanga.karana_transitions",
+    "panchanga.tithi_transitions",
+    "panchanga.yoga_transitions"
+   ]
+  },
+  "G": {
+   "result": "PASS",
+   "checks": {
+    "G-COV-1": [],
+    "G-COV-2": [],
+    "G-COV-3": [],
+    "G-COV-4": [],
+    "G-COV-5": [],
+    "G-COV-6": [],
+    "G-COV-7": [],
+    "G-COV-8": []
+   },
+   "exercises": [
+    "panchanga.karana_transitions",
+    "panchanga.tithi_transitions",
+    "panchanga.yoga_transitions"
+   ]
+  },
+  "I": {
+   "result": "PASS",
+   "mutants": {
+    "M1": {
+     "killed": true,
+     "by": "parashari_lahiri [2378518.8375605033, 2378549.8375605033): refused InternalConsistencyError: E: 62 transitions; the closed form gives 63"
+    },
+    "M2": {
+     "killed": true,
+     "by": "karana 2378519.7231083885: not adjacent floats"
+    },
+    "M3": {
+     "killed": true,
+     "by": "parashari_lahiri [2378518.8375605033, 2378549.8375605033): refused PR1ViolationError: E: class ordinal 58 outside every band at 2378519.8306488665; the timeline"
+    },
+    "M4": {
+     "killed": true,
+     "by": "yoga parashari_lahiri 2378518.8375605033: sweep class 14, timeline 17"
+    },
+    "M5": {
+     "killed": true,
+     "by": "parashari_lahiri [2378518.8375605033, 2378549.8375605033): refused InternalConsistencyError: tithi at the bracket of 2378519.263882569 is not (28, 29)"
+    },
+    "M6": {
+     "killed": true,
+     "by": "parashari_lahiri [2378518.8375605033, 2378549.8375605033): refused InternalConsistencyError: E: target ordinals are not consecutive: [57, 58, 59, 61, 62, 63, 64"
+    },
+    "M7": {
+     "killed": true,
+     "by": "strict=False: not refused"
+    },
+    "M8": {
+     "killed": true,
+     "by": "D_req below C: PostSearchCoverageError (coverage: an evaluated instant 2378497.498623156 lies outside the supported range), not PreSearchCoverageError"
+    },
+    "M9": {
+     "killed": true,
+     "by": "a produced envelope crossing the supported range was not refused"
+    },
+    "M10": {
+     "killed": true,
+     "by": "karana 2378519.263882569: envelope half-width 0.0010923392937055736 != 0.001376843486498514"
+    },
+    "M11": {
+     "killed": true,
+     "by": "Gate F's M11 control (the CEO's synthetic)"
+    },
+    "M12": {
+     "killed": true,
+     "by": "endpoint case [2378519.718977858, 2378520.718977858): refused InternalConsistencyError: E: 2 transitions; the closed form gives 3"
+    },
+    "M13": {
+     "killed": true,
+     "by": "a byte-altered file was not refused: {'ok': '((256.51569618387066, 0.00022735347587071988, 0.9833276253625054, 1.0193939443767452, -6.201664980741126e-06, -7.35"
+    },
+    "M14": {
+     "killed": true,
+     "by": "synthetic secant overshoot (fourth root): engine [(2451545.5989999995, 2451545.599), (2451545.5989999995, 2451545.599), (2451545.1882531247, 2451545.188253125)]"
+    },
+    "M15": {
+     "killed": true,
+     "by": "a byte-altered file was not refused: {'ok': '((256.51569618387066, 0.00022735347587071988, 0.9833276253625054, 1.0193939443767452, -6.201664980741126e-06, -7.35"
+    },
+    "M16": {
+     "killed": true,
+     "by": "Gate F's monitor control (injected jump)"
+    },
+    "M17": {
+     "killed": true,
+     "by": "history-dependent loss of a required result (credited separately, CEO 8005387085): 160 of 240 cases; uncredited typed refusals: 80",
+     "scoring": {
+      "valid": true,
+      "killed": true,
+      "problems": [],
+      "tally": {
+       "moshier sun": {
+        "match": 0,
+        "value_difference": 0,
+        "credited_loss": 40,
+        "typed_refusal": 0
+       },
+       "moshier moon": {
+        "match": 0,
+        "value_difference": 0,
+        "credited_loss": 40,
+        "typed_refusal": 0
+       },
+       "moshier mars": {
+        "match": 0,
+        "value_difference": 0,
+        "credited_loss": 40,
+        "typed_refusal": 0
+       },
+       "moshier bodies 0-9": {
+        "match": 0,
+        "value_difference": 0,
+        "credited_loss": 40,
+        "typed_refusal": 0
+       },
+       "refused strict sun": {
+        "match": 0,
+        "value_difference": 0,
+        "credited_loss": 0,
+        "typed_refusal": 40
+       },
+       "refused strict moon": {
+        "match": 0,
+        "value_difference": 0,
+        "credited_loss": 0,
+        "typed_refusal": 40
+       }
+      },
+      "uncredited_refusals": {
+       "ProviderIdentityError: provider identity: an unpinned ephemeris file is open: sepl_12.se1": 80
+      }
+     }
+    },
+    "M18": {
+     "killed": true,
+     "by": "boundary k=0 (UT 2451547.505947) has no paired plateau"
+    },
+    "M19": {
+     "killed": true,
+     "by": "endpoint case [2378518.718977858, 2378519.718977858) wants edge 2378519.718977858: members [2378518.811252861, 2378519.263882569], edges []"
+    },
+    "M20": {
+     "killed": true,
+     "by": "Delta T override equal to zero: not refused"
+    },
+    "M21": {
+     "killed": true,
+     "by": "Delta T override equal to the 2451544.5 value: not refused"
+    },
+    "M22": {
+     "killed": true,
+     "by": "Delta T override set during the request: not refused by the post-check"
+    }
+   },
+   "exercises": [],
+   "exercises_note": "kills mutants of copies of the module; it judges the gates' strength and certifies no production callable"
+  },
+  "J": {
+   "result": "PASS",
+   "J1_pristine": [],
+   "J2_regenerated_drift": [],
+   "paths_checked": 146,
+   "evidence_checked": 100,
+   "base": "f920f14",
+   "evidence_rule": "J1: the strict standing rule of the count reconciliation, 265 -> 267 (65 lines)",
+   "exercises": [],
+   "exercises_note": "non-invasiveness: committed blobs and evidence against f920f14; it calls no production callable"
+  },
+  "K": {
+   "result": "PASS",
+   "failures": [],
+   "exercises": [
+    "panchanga.karana_transitions",
+    "panchanga.tithi_transitions",
+    "panchanga.yoga_transitions"
+   ]
+  },
+  "C": {
+   "result": "PASS",
+   "cases": 300,
+   "failed_cases": 0,
+   "failures": [],
+   "seed_label": "PANCHANGA_TRANSITION_V1 Gate C cases (ADR-0164 s10.3)",
+   "pyjhora": "4.8.7",
+   "setup": {
+    "planet_flags": 65810,
+    "swe_version": "2.10.03"
+   },
+   "worst_residual_over_allowance": {
+    "C1": 0.4361616818465377,
+    "C2": 0.4433344267476078
+   },
+   "max_r_conv_diagnostic_s": 0.3527745350810255,
+   "max_eps_tc_s": 2.0109997811893122e-05,
+   "case_records": "reports/panchanga_transition_v1/gate_c_cases.json",
+   "seconds": 6.0,
+   "exercises": [
+    "panchanga.karana_transitions",
+    "panchanga.tithi_transitions",
+    "panchanga.yoga_transitions"
+   ]
+  },
+  "holdout": {
+   "result": "PASS",
+   "freeze_commit": "4edfaa69d36410e586eb4dc0cd0dd33196452ff6",
+   "windows": 100,
+   "transitions": 12739,
+   "midpoints": 13039,
+   "instants_inside_a_band": 34,
+   "failure_count": 0,
+   "verified": true,
+   "matches_record": true,
+   "mode": "verification",
+   "exercises": [
+    "panchanga.karana_transitions",
+    "panchanga.tithi_transitions",
+    "panchanga.yoga_transitions"
+   ]
+  },
+  "L": {
+   "result": "PASS",
+   "requirement": "4 of 4 CI jobs green at the exact head (ADR-0164 s8)",
+   "ci_run_id": "52677067534",
+   "head_sha": "b8aeea81bfab96889998cd21a708145c1505eb6a",
+   "merge_sha": "aef2ebf59ebc194df8fea0f7135a4d57096f0f17",
+   "jobs": [
+    {
+     "job": "governance gate (identifier families, document structure)",
+     "conclusion": "success"
+    },
+    {
+     "job": "no-oracle gate (network guard on a subset, see header) (3.11)",
+     "conclusion": "success"
+    },
+    {
+     "job": "no-oracle gate (network guard on a subset, see header) (3.12)",
+     "conclusion": "success"
+    },
+    {
+     "job": "oracle gate (PyJHora, hash-pinned)",
+     "conclusion": "success"
+    }
+   ],
+   "exercises": [],
+   "exercises_note": "4 of 4 CI jobs green at the exact head; it calls no production callable"
+  }
+ },
+ "explicit_non_claims": [
+  "No local-day, vara or daylight division (GAP-2).",
+  "No Muhurta rule and no U assignment.",
+  "No nakshatra transitions (outside GAP-1's scope).",
+  "No change to PANCHANGA_V1's classification or to TRANSIT_V1.",
+  "No protected Muhurta material is used.",
+  "The 50 arcsec reference budget is relative to the reference standard TRANSIT_V1 certifies, not an absolute astronomical accuracy claim.",
+  "Completeness holds outside the reported uncertainty bands only, conditional on PR-1b and PR-2 (ADR-0164 s11.9).",
+  "Not a production analytical input: no production path calls panchanga_transitions (certified support)."
+ ],
+ "result": "PASS",
+ "capability_schema": "ace-capability-enumeration-v1",
+ "capabilities": [
+  {
+   "id": "panchanga.tithi_transitions",
+   "members": [
+    {
+     "callable": "engine.astrology.panchanga_transitions.panchanga_transitions",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "G",
+      "H",
+      "K",
+      "holdout"
+     ]
+    },
+    {
+     "callable": "engine.astrology.panchanga_transitions.provider_evaluator",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "C"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "panchanga.karana_transitions",
+   "members": [
+    {
+     "callable": "engine.astrology.panchanga_transitions.panchanga_transitions",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "G",
+      "H",
+      "K",
+      "holdout"
+     ]
+    },
+    {
+     "callable": "engine.astrology.panchanga_transitions.provider_evaluator",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "C"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "panchanga.yoga_transitions",
+   "members": [
+    {
+     "callable": "engine.astrology.panchanga_transitions.panchanga_transitions",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "G",
+      "H",
+      "K",
+      "holdout"
+     ]
+    },
+    {
+     "callable": "engine.astrology.panchanga_transitions.provider_evaluator",
+     "kind": "callable",
+     "disposition": "GATED",
+     "exercised_by": [
+      "C"
+     ]
+    }
+   ]
+  }
+ ],
+ "scope_not_gated": [],
+ "_artifact_name": "PANCHANGA_TRANSITION_V1_certification.json"
+}

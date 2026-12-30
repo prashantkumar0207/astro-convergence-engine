@@ -25181,6 +25181,177 @@ Then the certification checkpoint: the CEO, then the owner. Recording GAP-1 as c
 
 No redraw, code change or merge.
 
+## ADR-0175 - GAP-1 `PANCHANGA_TRANSITION_V1` certification ratified at F2 (run `52677067534`); the certification registration F3 (owner decision)
+
+- **Date:** 2026-12-30
+- **Status:** **ACCEPTED** (owner decision, 2026-12-30) for s1 to s3.
+  - s1 records the owner's instructions.
+  - s2 records the CI replay at F2 and the certification the owner ratified.
+  - s3 records why the registration needs a generator and a new report baseline, and the owner's choice.
+  - s4 is the builder's record of what the commit carrying this entry (F3) contains.
+  - s5 is **PROPOSED**. It states the report-baseline consequence and the next steps, and ratifies no new baseline.
+- **Phase:** none entered. MUHURTA stays NOT ENTERED.
+
+### 1. Owner instructions
+
+Given in the builder's session, in this order. No PR comment carries them, and this section is their first record. The
+arrow in the second quotation is written here in ASCII (`->`):
+
+> CEO final GAP-1 certification PASS at F2 `b8aeea81bfab96889998cd21a708145c1505eb6a`, CI run `52677067534`. I ratify the
+> certification.
+>
+> Authorize ADR-0175, final certification registration, exact reachability reconciliation, Stage C closure restoration and
+> canonical state/handoff updates under ADR-0164 and ADR-0166.
+>
+> Preserve frozen code, thresholds, holdout and approved report. No redraw or unrelated changes. Verify governance, publish
+> the certification-record commit to PR #89 and obtain exact-head CI 4/4. Stop before merge and report concise evidence.
+
+The builder stopped before any change and reported the conflict recorded in s3. The owner then instructed:
+
+> Authorize controlled Option B.
+>
+> Record the F2 certification PASS in ADR-0175. In the same change, implement the minimal registration generator, deriving
+> the artifact exclusively from the verified F2 complete certification run. Add reproducibility checks and negative
+> controls.
+>
+> Preserve the frozen module, certifier, thresholds, holdout and existing CI gates. Reconcile exactly the covered callables
+> and restore Stage C closure.
+>
+> Run governance checks and CI. The only permitted report-baseline difference is Gate J evidence_checked 100 -> 101,
+> subject to actual verification.
+>
+> Return the generated artifact and actual report delta for CEO review. Do not pre-approve or fabricate the new baseline.
+> No redraw or merge.
+
+The CEO's final certification review was relayed by the owner. No PR comment carries it.
+
+### 2. The CI replay at F2 and the certification (recorded; ratified)
+
+**CI run `52677067534`** (pull_request, head F2 `b8aeea81bfab96889998cd21a708145c1505eb6a`). The run checked out the merge
+ref `aef2ebf59ebc194df8fea0f7135a4d57096f0f17`. Its parents are `f920f14` and F2, and its tree `61295ed` is identical to
+F2's.
+- **Jobs:** all four succeeded: the governance gate, both no-oracle gates (3.11, 3.12) and the oracle gate.
+- **The official certifier:**
+  - Gates F, A, B, D, E, G, H, I, J and K: PASS.
+  - Gate C: PASS, 300 cases and 0 failed (PyJHora 4.8.7).
+  - Holdout: PASS. It is a verified replay matching the committed record: 100 windows, 0 failures.
+  - Verdict PASS_PENDING_L; official result PASS, with no problems; runtime 447.5 s, within the 2,400 s budget; nothing
+    withheld.
+  - The uploaded run report is byte-identical to the committed baseline (SHA-256 `ddc2852c...cdc9706`): exact
+    reproduction.
+- **Gate L:** 4 of 4 CI jobs green at the exact head.
+
+Every acceptance condition of `ADR-0174` s5 is met. **After the CEO's final PASS, the owner ratified the GAP-1
+`PANCHANGA_TRANSITION_V1` certification at F2.**
+
+### 3. Why the registration needs a generator and a new baseline, and the owner's choice
+
+- **Registration needs an artifact.** `scripts/check_reachability.py` counts coverage only from a passing
+  `certification/*.json` artifact that enumerates capabilities. The thirteen findings tracked under `ADR-0166` s2 close only
+  when such an artifact covers their callables.
+- **The frozen certifier does not write it.** `ADR-0164` s7 and `ADR-0165` s6 expected the certifier to write
+  `certification/PANCHANGA_TRANSITION_V1_certification.json`. The certifier frozen at P writes only its run record and run
+  report. This is recorded here; those entries are not edited. A certification artifact is never written by hand.
+- **A new artifact changes the report.** Gate J's `evidence_checked` counts the tracked `certification/*.json` and
+  `reports/certification/*` files, and it is not a volatile report field. The certifier's own drift comparison of the
+  ratified report with that count changed gives exactly `gates.J.evidence_checked: 100 -> 101`. So the official run at the
+  registration commit reports drift and fails, until a new baseline is reviewed and ratified.
+- **The owner's choice:** controlled Option B (s1, second quotation). A minimal generator derives the artifact from the
+  verified F2 run in the same change as this entry. The resulting report delta goes to the CEO for review; no baseline is
+  pre-approved.
+
+### 4. What F3 contains (builder's record)
+
+F3's sole parent is F2. It changes only:
+- `reports/panchanga_transition_v1/official_run_52677067534.json` (new): the exact screened run record that the F2 replay
+  uploaded (8822 bytes, SHA-256 `e1b1104b8f7541460612577772fbd6bde7734d2c4e409729b66025e0eff04a7c`, as listed in the run's
+  manifest `d5989553...`, which the run's upload handoff pins). Aggregates only; no path, link or address.
+- `scripts/register_panchanga_transition_certification.py` (new): the generator. It writes the artifact only, refusing on
+  any departure from the verified F2 run:
+  - R1: the run record's exact bytes;
+  - R2: the record is public-safe as committed;
+  - R3: the ratified report `ddc2852c...` is re-derived from the record, byte for byte, by the frozen certifier's own
+    `run_report` and `public_safe`;
+  - R4: component, certifier, official mode, PASS_PENDING_L, official PASS with no problems, runtime within the budget, the
+    oracle job of run `52677067534` at the merge ref, freeze and source revision P, Gate L pending inside the run;
+  - R5: exactly the gates F, A, B, D, E, H, G, I, J, K and C, each PASS; Gate C 300 cases, none failed;
+  - R6: the holdout record's SHA-256 `ef427490...`, its validity, and the run's verified replay matching it;
+  - R7: the module and certifier on disk are P's blobs; the CI freeze pin is exactly P;
+  - R8: the pinned Gate L record is 4 of 4 green;
+  - R9: the capability declaration agrees with the gates.
+
+  The artifact has no generation date, environment or timing of its own: the same inputs give the same bytes. Unlike
+  `certification_support.emit`, it writes no `reports/certification/` file, so it adds exactly one tracked evidence file.
+- `certification/PANCHANGA_TRANSITION_V1_certification.json` (new): 14896 bytes, SHA-256 `a4d3d6a662919d5a16a642f75604c4ec0ce3f2a3b8e671d9b2a029880305c9d6`.
+  - Result PASS, citing this entry; the F2 run's gates, the holdout replay, and Gate L (4 of 4 at `b8aeea8`).
+  - Three capabilities, `panchanga.tithi_transitions`, `panchanga.karana_transitions` and `panchanga.yoga_transitions`
+    (`ADR-0164` s7). Their GATED members are `panchanga_transitions` (gates A, B, C, D, G, H, K and the holdout) and
+    `provider_evaluator` (Gate C).
+  - Gates E, F, I, J and L declare empty `exercises`, each with its reason.
+- `scripts/capability_declarations.py`: that declaration.
+- `scripts/check_scope_coverage.py`: the artifact joins the scope-bearing artifacts, with the frozen certifier for the S10
+  static reading. S1 to S10 now cover it.
+- `scripts/check_capability_state.py`: `PANCHANGA_TRANSITION_V1` joins the pinned certified-support set (the `SAHAM_V1`
+  precedent, `ADR-0159` s9).
+- `docs/ENGINE_STATUS.md` 3.12.0: `PANCHANGA_TRANSITION_V1` joins `certified_support_not_declared`; counts unchanged
+  (33/30); section 2 gains one paragraph.
+- `docs/CERTIFICATION_REMEDIATION_BACKLOG.json`: the thirteen `ADR-0166` entries CLOSED as RESOLVED_CERTIFIED, citing this
+  entry. No other entry changes.
+- `reports/c4_reachability.json`, regenerated:
+  - exactly the thirteen callables move from DEAD_PATH_UNCOVERED to IN_USE_COVERED (413 to 426);
+  - the entry point's covered flag becomes true (it stays NOT_IN_USE: no production path calls it);
+  - exit clause 2 is satisfied;
+  - nothing else changes.
+- `engine/tests/test_panchanga_transition_registration.py` (new): 34 tests.
+  - The committed artifact reproduces exactly, and the ratified report is re-derived from the run record.
+  - Negative controls refuse each of R1 to R9 on its own.
+  - Without a passing artifact, exactly the thirteen are uncovered again.
+  - S10 rejects a gate the static reading cannot support; S6 rejects an unknown gate.
+  - The capability-state gate rejects a missing registration.
+- `engine/tests/test_evidence_foundations_registration.py` and `engine/tests/test_stage_b_coverage_gates.py`: the
+  full support-list string their negative controls replace gains `PANCHANGA_TRANSITION_V1` (two literals in each; the
+  `SAHAM_V1` precedent, `10f0e40`). Each control plants the same violation and expects the same failure as before.
+- `engine/tests/test_stage_b_coverage_gates.py`: the scope-bearing universe pin 32 to 33, naming the new artifact.
+- `engine/tests/test_stage_c_exit_closure.py`: NC5 and NC10 planted their violations into the real backlog's OPEN
+  `ADR-0166` entries, which this commit closes. They now plant into the real backlog with the thirteen entries of the
+  pre-certification state planted back (`_tracked`), as `_baseline` already does for NC6 to NC9. Each still plants
+  the same violation and expects the same rejection; NC1 to NC4 are unchanged.
+- this entry, `docs/ACE_EXECUTION_STATE.md` and `reports/AI_HANDOFF_CURRENT.md`.
+
+**Not changed:**
+- the frozen module, certifier and tests, every threshold, and the holdout record;
+- the ratified run report (`ddc2852c...`) and `.github/workflows/ci.yml`;
+- every existing certification artifact;
+- the logic of every gate. The two gate-script changes are registrations: they bring the artifact into the scope and the
+  pinned lists of existing gates.
+
+**Stage C closure.** With the artifact passing and no `ADR-0166` finding open, `engine/tests/adr0166_scope.py` requires
+the suspended set to be empty, and the Stage B and Stage C closure tests reduce exactly to their pre-`ADR-0166` assertions.
+`check_reachability --exit-criterion` reports clause 2 satisfied. The suspension of `ADR-0166` s2 has ended.
+
+**Recorded, not changed:** S10 maps a gate to a certifier function by a dictionary key equal to the gate's name. In the
+GAP-1 certifier the key `E` also names the elongation function, so S10 attributes Gate E to `unwrap`. No capability is
+claimed for Gate E (it judges the durations of the same engine runs as Gates A, B and D); the gate is not changed.
+
+### 5. The report baseline and the next steps (PROPOSED)
+
+- **At F3** the official run is expected to fail only on report drift. Every other official condition must hold: all
+  calculation gates, Gate C, the holdout replay, the 2,400 s budget, and nothing withheld. The only permitted report
+  difference is `gates.J.evidence_checked: 100 -> 101`, subject to actual verification.
+- **The CEO reviews** the generated artifact and the actual report delta. Then the owner decides. No new baseline is
+  ratified or committed by this entry.
+- **If approved:** a commit F4 adds the exact uploaded report bytes with the records. The replay at F4 must reproduce the
+  report exactly, reach PASS_PENDING_L within 2,400 s, and give 4 of 4 CI jobs green.
+- The registration is in force only after that replay and the merge, each with its own approval.
+
+**Evidence.**
+- commits F2 (`b8aeea8`) and F3 (the commit carrying this entry);
+- CI run `52677067534`, its uploaded files and their manifest;
+- the SHA-256 values above;
+- the owner's instructions of 2026-12-30.
+
+No redraw, frozen-code change, threshold change or merge.
+
 ---
 
 ## ADR template (copy, do not edit above the line)
