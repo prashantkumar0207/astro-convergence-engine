@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | INDEX ONLY - navigation aid, not evidence. See "What this file is" below. |
-| Version | 10.60.0 |
+| Version | 10.61.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-30 (`ADR-0175`: GAP-1 certification ratified at F2; registration F3; new report baseline pending CEO review.) |
+| Last updated | 2026-12-30 (`ADR-0176`: GAP-1 registration artifact and new report baseline ratified; F4 for the replay.) |
 | Review cadence | Regenerate at the start of a session if stale; not load-bearing if it isn't. |
 
 # AI handoff: current state index
@@ -129,6 +129,17 @@ times are UTC; Git's author times are +05:30.
   - unestimated scope: as listed in S4.
 
 ## Task handoff log (Claude -> ChatGPT, most recent first)
+
+### 2026-12-30 - `ADR-0176`: GAP-1 registration artifact and new report baseline ratified; F4 for the replay
+
+- **The run at F3** (`52724504354`, merge ref tree equal to F3's): governance and both no-oracle jobs green; the oracle job
+  red at the GAP-1 step only, with the single problem `gates.J.evidence_checked: 100 -> 101`. Every gate and the holdout
+  replay PASS; 270.0 s. The uploaded report `fca0230c...` differs from `ddc2852c...` in that one field only.
+- **Ratified** by the owner after the CEO's review: the artifact `a4d3d6a6...` and the new report baseline `fca0230c...`.
+- **F4** (this commit, on F3): `reports/panchanga_transition_v1/run_report.json` replaced by the approved bytes;
+  `ADR-0176`, the state and this handoff. No code, test, threshold, holdout, workflow or artifact change.
+- **Required at F4:** 4 of 4 CI at the exact head, PASS_PENDING_L, official PASS, zero report drift.
+- **Not done:** no redraw or merge. Tree D and the Swiss provider remediation are untouched.
 
 ### 2026-12-30 - `ADR-0175`: GAP-1 certification ratified at F2; the registration F3
 

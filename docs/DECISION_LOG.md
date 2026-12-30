@@ -25352,6 +25352,89 @@ claimed for Gate E (it judges the durations of the same engine runs as Gates A, 
 
 No redraw, frozen-code change, threshold change or merge.
 
+## ADR-0176 - GAP-1 registration F3 reviewed (run `52724504354`); the registration artifact and the new report baseline ratified; F4 for the replay (owner decision)
+
+- **Date:** 2026-12-30
+- **Status:** **ACCEPTED** (owner decision, 2026-12-30) for s1 to s3.
+  - s1 records the owner's instruction.
+  - s2 records the CI run at F3 and the actual report delta.
+  - s3 records the registration artifact and the new report baseline, ratified by the owner after the CEO's review.
+  - s4 is the builder's record of what the commit carrying this entry (F4) contains.
+  - s5 is **PROPOSED**. It lists the acceptance conditions of the replay at F4 and the next steps, and decides nothing.
+- **Phase:** none entered. MUHURTA stays NOT ENTERED.
+
+### 1. Owner instruction
+
+Given in the builder's session. No PR comment carries it, and this section is its first record:
+
+> CEO F3 registration review PASS. I ratify the registration artifact and new report baseline SHA-256
+> `fca0230ce4c80d3cce90c5d5afdfa2e81af52781b2a2d8118e644319af435196`.
+>
+> Authorize F4 on `9986584a22809f86785b797361fab5bf1c40c228`, committing only the exact approved report and necessary
+> ratification records.
+>
+> Publish to PR #89 and require exact-head CI 4/4, PASS_PENDING_L, official PASS and zero report drift. No code changes,
+> redraw or merge. Return the final SHA and CI run ID only.
+
+The CEO's F3 registration review was relayed by the owner. No PR comment carries it.
+
+### 2. The CI run at F3 and the report delta (recorded)
+
+**CI run `52724504354`** (pull_request, head F3 `9986584a22809f86785b797361fab5bf1c40c228`). The run checked out the merge
+ref `6c341184a55d7660378e80dfb89f7df6c1612a80`. Its parents are `f920f14` and F3, and its tree `a018a8f` is identical to
+F3's.
+- **Jobs:** the governance gate and both no-oracle gates (3.11, 3.12) succeeded. The oracle gate failed at the GAP-1 step
+  only (exit 3); every earlier step of that job succeeded.
+- **The official certifier:**
+  - Gates F, A, B, D, E, G, H, I, J and K: PASS. Gate J: 146 paths, 101 evidence files, no pristine or regenerated drift.
+  - Gate C: PASS, 300 cases and 0 failed (PyJHora 4.8.7).
+  - Holdout: PASS. It is a verified replay matching the committed record.
+  - Official result FAIL, with exactly one problem: `run report: gates.J.evidence_checked: 100 -> 101`. Runtime 270.0 s.
+- **The report delta:** the uploaded run report (8457 bytes, SHA-256 `fca0230c...f435196`) differs from the ratified
+  baseline `ddc2852c...cdc9706` in exactly one field, `gates.J.evidence_checked`, 100 to 101, on one line. This is the only
+  difference `ADR-0175` s1 permitted, and it is the one `ADR-0175` s3 predicted. The run's manifest and upload handoff
+  verify.
+
+### 3. The ratification
+
+After the CEO's F3 registration review PASS, **the owner ratified:**
+- the registration artifact `certification/PANCHANGA_TRANSITION_V1_certification.json` (14896 bytes, SHA-256
+  `a4d3d6a662919d5a16a642f75604c4ec0ce3f2a3b8e671d9b2a029880305c9d6`), as committed at F3; and
+- the new report baseline, SHA-256 `fca0230ce4c80d3cce90c5d5afdfa2e81af52781b2a2d8118e644319af435196`. It replaces
+  `ddc2852c...` (`ADR-0174` s3) as the report the official run must reproduce.
+
+`ADR-0175` s5's review condition is met. That entry is not edited.
+
+### 4. What F4 contains (builder's record)
+
+F4's sole parent is F3. It changes only:
+- `reports/panchanga_transition_v1/run_report.json`: replaced by the exact report uploaded by run `52724504354` (8457
+  bytes, SHA-256 `fca0230c...f435196`);
+- this entry, `docs/ACE_EXECUTION_STATE.md` and `reports/AI_HANDOFF_CURRENT.md`.
+
+**Not changed:**
+- all code, the frozen module, certifier and tests, every threshold, the holdout record, and `.github/workflows/ci.yml`;
+- the registration artifact, its generator and the committed F2 run record. The generator pins the report re-derived from
+  the F2 run record (`ddc2852c...`), which remains that run's report. It does not read the committed baseline, so the new
+  baseline leaves it unchanged;
+- every other certification artifact. The tracked evidence count stays 101.
+
+### 5. The replay at F4 and the next steps (PROPOSED)
+
+- **Acceptance conditions at F4:**
+  - 4 of 4 CI jobs green at the exact head, the merge ref's tree equal to F4's;
+  - verdict PASS_PENDING_L, official result PASS with no problems, runtime within 2,400 s;
+  - zero report drift: the uploaded report byte-identical to `fca0230c...f435196`.
+- **Then:** the CEO's review, and the merge only with its own approval. The registration is in force after the merge.
+
+**Evidence.**
+- commits F3 (`9986584`) and F4 (the commit carrying this entry);
+- CI run `52724504354`, its uploaded files and their manifest;
+- the SHA-256 values above;
+- the owner's instruction of 2026-12-30.
+
+No redraw, code change or merge.
+
 ---
 
 ## ADR template (copy, do not edit above the line)
