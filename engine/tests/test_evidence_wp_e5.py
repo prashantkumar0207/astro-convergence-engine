@@ -337,8 +337,11 @@ def test_ac12_nothing_is_applied_and_no_calculation_is_imported():
 
 #: Files an owner decision later changed inside these trees. Each is allowed only with its own proof that the
 #: certified rule content AC13 protects is unchanged (ADR-0152 D4: the TRIKALAM local-day contract keeps the
-#: PYJHORA_TRIKALAM_V1 offsets and PERIOD_FRACTION; ADR-0152 D2: one additive NOT_AN_INDEX declaration).
-AC13_DECIDED_CHANGES = {"engine/astrology/trikalam.py", "engine/astrology/sign_conventions.py"}
+#: PYJHORA_TRIKALAM_V1 offsets and PERIOD_FRACTION; ADR-0152 D2: one additive NOT_AN_INDEX declaration;
+#: ADR-0164 s7, ratified under ADR-0165: the new GAP-1 module, allowed only as a pure addition, absent on origin/main,
+#: so it changes no existing file and no certified rule table).
+AC13_DECIDED_CHANGES = {"engine/astrology/trikalam.py", "engine/astrology/sign_conventions.py",
+                        "engine/astrology/panchanga_transitions.py"}
 
 
 def _assigned_literal(source: str, name: str):
@@ -356,6 +359,11 @@ def test_ac13_no_certified_rule_table_is_touched():
     if changed.returncode != 0:
         return
     assert set(changed.stdout.split()) <= AC13_DECIDED_CHANGES, changed.stdout
+    if "engine/astrology/panchanga_transitions.py" in changed.stdout.split():
+        # ADR-0164 s7: a new file only. If origin/main already holds it, any change to it is not covered here.
+        on_main = subprocess.run(["git", "-C", str(ROOT), "cat-file", "-e", "origin/main:engine/astrology/panchanga_transitions.py"],
+                                 capture_output=True, text=True)
+        assert on_main.returncode != 0, "panchanga_transitions.py exists on origin/main: a change to it needs its own proof"
     for path, names in (("engine/astrology/trikalam.py", ("_OFFSETS", "PERIOD_FRACTION")),):
         if path in changed.stdout.split():
             before = subprocess.run(["git", "-C", str(ROOT), "show", f"origin/main:{path}"], capture_output=True,

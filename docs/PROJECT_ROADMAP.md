@@ -4,9 +4,9 @@ Document status header - keep current on every edit.
 | Field | Value |
 |---|---|
 | Status | ACTIVE. **Section 3's dependency ordering is OWNER-RATIFIED (2026-08-13, ADR-0033 D3), Tier-0 is FORMALLY LOCKED (2026-08-13, ADR-0034), and Q8 is CLOSED (2026-08-17, ADR-0048: `docs/Q8_CLOSURE_MATRIX.md` ratified as written); every other section remains unratified.** This document distinguishes completed historical work, currently authorised work, future work and prerequisites, per ADR-0026 D5. It does NOT authorise implementation. Q8's ratification is of the governance framework only - no phase entry is authorised by it, and `ADR-0048` records that Phase G's own exit criteria are not independently confirmed met. |
-| Version | 0.8.0 |
+| Version | 0.13.0 |
 | Owner | TBD (see docs/OPEN_QUESTIONS.md Q1) |
-| Last updated | 2026-12-16 (`ADR-0160` s6: VARSHAPHAL exited; `ADR-0161`: F1) |
+| Last updated | 2026-12-19 (`ADR-0164` s11.7, s11.11: R-007's mechanism, the tidal-acceleration setting) |
 | Review cadence | TBD |
 
 # Project Roadmap
@@ -170,7 +170,7 @@ template, "awaiting Q8", is retired: Q8 is closed (`ADR-0048`). Phase 0, reposit
 | INTERPRETATION (s7) | Entered 2026-11-26; EXITED 2026-11-30 | `ADR-0133`; `ADR-0138` |
 | CONVERGENCE V1 (s8) | Entered with WP-C1, authorized 2026-12-01; EXITED 2026-12-03 | `ADR-0142`; `ADR-0147` |
 | VARSHAPHAL (s9) | Entered 2026-12-04; EXITED 2026-12-16 | `ADR-0150`; `ADR-0160` s6 |
-| MUHURTA (s10) | NOT ENTERED. Entry is not authorized | `ADR-0160` s6.4 |
+| MUHURTA (s10) | NOT ENTERED. Entry is not authorized. M0 preparation closed (private, recorded by hash); its bounded FOUNDATION dependency package is authorized, each component designed and gated before code | `ADR-0160` s6.4, corrected by `ADR-0162` s3; `ADR-0162` s5 and s6 |
 | PRASHNA (s11) | NOT ENTERED | - |
 | MUNDANE (s12) | NOT ENTERED | - |
 | BTR (s13, orthogonal) | NOT AUTHORIZED | - |
@@ -198,6 +198,9 @@ validation.
 | R-002 | Certification badges read as product readiness | Premature confidence; unsupported external claims | Section 0 of this document; ADR-0026 D2 | TBD |
 | R-003 | Q1 unresolved indefinitely, so the ADR register accumulates PROPOSED entries that are followed in practice as if ratified | Governance becomes decorative | Status vocabulary in OPEN_QUESTIONS.md; this row | TBD |
 | R-004 | F1: record identities differ across hosts (`ADR-0160` s5.4), so a store written on one host fails re-derivation on another | Backend persistence and deployment break or diverge across hosts | `ADR-0161`: a mandatory, separately authorized and certified remediation before relevant backend or deployment use; no identity or kernel change authorized now | Owner |
+| R-005 | Ephemeris edge limitations (`ADR-0163` s3, s6.6). Lower: the declared start 1800-01-01 includes about 7.9 minutes (to about 00:07:52 UT) in which the Sun, PANCHANGA_V1's inputs and RISE_SET_V1 refuse in strict mode. Upper: strict coverage after 2400-01-01 TT (about 23:51:20 UT on 2399-12-31) depends on call history for about 9.86 days | Declared date guarantees overstate what is computable; refusals near the upper edge are not reproducible | Certified providers refuse, never degrade. New components guard against the supported range (`ADR-0163` s6.2, s6.3; Sun and Moon only, provisional). A separate, separately authorized remediation of the certified providers' wording or behaviour must precede any affected date guarantee or relevant release | Owner |
+| R-006 | Swiss Ephemeris process state and environment (`ADR-0163` s6.8): `SE_EPHE_PATH` overrides the engine's path, so other files can be used with strict success; a third-party `set_ephe_path` makes strict calls refuse until `initialize_ephemeris(force=True)`, because of its cache; two fallback tests fail when `SE_EPHE_PATH` is set | Silent use of unpinned files (the override); order-dependent refusals; environment-dependent test results | New components verify the files actually opened, before and after each request (`ADR-0163` s6.8, G-COV-6). Certified files unchanged; their remediation belongs to the same separate authorization as R-005 | Owner |
+| R-007 | Provider history dependence (`ADR-0164` s11.5, s11.7, s11.11): after any Moshier call in the same process, the provider's tidal-acceleration setting is stale for the next file-based call, which shifts Delta T before about 1955 (-0.2716 s at 1808); the first strict Sun or Moon value is then off (Moon up to 0.163 arcsec) with a SWIEPH return flag, so strict mode cannot see it; legacy `compute()` defaults to Moshier | Certified results for dates before about 1955 can depend on what ran earlier in the process | New components check the setting and prime the provider, and never call Moshier (`ADR-0164` s11.11, G-COV-7). Certified files unchanged; their remediation belongs to the same separate authorization as R-005 | Owner |
 
 ## 9. Change history
 | Version | Date | Change |
@@ -210,3 +213,8 @@ validation.
 | 0.6.0 | 2026-08-13 | ADR-0036: ADR-0012 ratified, closing the sign-convention asymmetry. Drishti row annotated; recorded that the conventions are locked in behaviour but not an s12 Locked artifact. No numerical value changed. |
 | 0.7.0 | 2026-08-17 | ADR-0048: `docs/Q8_CLOSURE_MATRIX.md` ratified as written. Q8 CLOSED. Status header, section 3's two Q8 status paragraphs, and section 4's Q8 gate row updated to reflect closure; the ratified ordering itself (unchanged since 0.3.0) is not altered. No phase declared entered; Phase G's own exit criteria separately noted as not independently confirmed met. No numerical value changed. |
 | 0.8.0 | 2026-12-16 | `ADR-0160` s6 and `ADR-0161`. Section 5: the structural template is replaced by the phase status (FOUNDATION to VARSHAPHAL exited; MUHURTA, PRASHNA and MUNDANE not entered), each row from its decision-log entry. Section 2 is marked stale since 0.7.0, with a pointer to the current authorization. Section 8 gains R-004 (F1). Section 3's ratified ordering is not altered. No numerical value changed. |
+| 0.9.0 | 2026-12-18 | `ADR-0162` to `ADR-0164`. Section 5: the MUHURTA row records the M0 closure and the bounded FOUNDATION dependency package (`ADR-0162`); MUHURTA stays NOT ENTERED. Section 8 gains R-005 (the coverage finding, `ADR-0163` s3). Section 3's ratified ordering is not altered. No numerical value changed. |
+| 0.10.0 | 2026-12-18 | `ADR-0163` s6.6 (the CEO's coverage ruling, PR #89 comment `7847481896`): R-005 now records both the 1800 and the 2399 edge limitations and the required separate remediation. No other section changed. |
+| 0.11.0 | 2026-12-18 | `ADR-0163` s6.8: R-006 added (Swiss Ephemeris process state and environment). No other section changed. |
+| 0.12.0 | 2026-12-19 | `ADR-0164` s11.5: R-007 added (provider history dependence). No other section changed. |
+| 0.13.0 | 2026-12-19 | `ADR-0164` s11.7, s11.11: R-007 records its mechanism and date range. No other section changed. |

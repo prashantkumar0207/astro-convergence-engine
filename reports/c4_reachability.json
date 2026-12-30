@@ -328,7 +328,7 @@
    "status": "IN_USE_COVERED"
   },
   "engine.astrology.longitude_utils.normalize_longitude": {
-   "caller_count": 8,
+   "caller_count": 9,
    "callers": [
     "engine.astrology.house.equal_house_from_ascendant",
     "engine.astrology.longitude_utils.parent_sign",
@@ -428,9 +428,10 @@
    "status": "IN_USE_COVERED"
   },
   "engine.astrology.panchanga.karana_index": {
-   "caller_count": 1,
+   "caller_count": 2,
    "callers": [
-    "engine.astrology.panchanga.panchanga"
+    "engine.astrology.panchanga.panchanga",
+    "engine.astrology.panchanga_transitions.provider_evaluator"
    ],
    "covered": true,
    "file": "engine/astrology/panchanga.py",
@@ -451,9 +452,10 @@
    "status": "NOT_IN_USE"
   },
   "engine.astrology.panchanga.tithi_index": {
-   "caller_count": 1,
+   "caller_count": 2,
    "callers": [
-    "engine.astrology.panchanga.panchanga"
+    "engine.astrology.panchanga.panchanga",
+    "engine.astrology.panchanga_transitions.provider_evaluator"
    ],
    "covered": true,
    "file": "engine/astrology/panchanga.py",
@@ -469,9 +471,10 @@
    "status": "IN_USE_COVERED"
   },
   "engine.astrology.panchanga.yoga_index": {
-   "caller_count": 1,
+   "caller_count": 2,
    "callers": [
-    "engine.astrology.panchanga.panchanga"
+    "engine.astrology.panchanga.panchanga",
+    "engine.astrology.panchanga_transitions.provider_evaluator"
    ],
    "covered": true,
    "file": "engine/astrology/panchanga.py",
@@ -501,6 +504,142 @@
    "covered": false,
    "file": "engine/astrology/panchanga_names.py",
    "status": "NOT_IN_USE"
+  },
+  "engine.astrology.panchanga_transitions._Core.bands": {
+   "caller_count": 1,
+   "callers": [
+    "engine.astrology.panchanga_transitions._Core.run"
+   ],
+   "covered": true,
+   "file": "engine/astrology/panchanga_transitions.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.astrology.panchanga_transitions._Core.finish": {
+   "caller_count": 1,
+   "callers": [
+    "engine.astrology.panchanga_transitions._Core.run"
+   ],
+   "covered": true,
+   "file": "engine/astrology/panchanga_transitions.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.astrology.panchanga_transitions._Core.locate": {
+   "caller_count": 1,
+   "callers": [
+    "engine.astrology.panchanga_transitions._Core.search"
+   ],
+   "covered": true,
+   "file": "engine/astrology/panchanga_transitions.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.astrology.panchanga_transitions._Core.ordinal": {
+   "caller_count": 4,
+   "callers": [
+    "engine.astrology.panchanga_transitions._Core.bands",
+    "engine.astrology.panchanga_transitions._Core.finish",
+    "engine.astrology.panchanga_transitions._Core.locate",
+    "engine.astrology.panchanga_transitions._Core.search"
+   ],
+   "covered": true,
+   "file": "engine/astrology/panchanga_transitions.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.astrology.panchanga_transitions._Core.planned_instants": {
+   "covered": false,
+   "file": "engine/astrology/panchanga_transitions.py",
+   "status": "NOT_IN_USE"
+  },
+  "engine.astrology.panchanga_transitions._Core.run": {
+   "caller_count": 1,
+   "callers": [
+    "engine.astrology.panchanga_transitions.panchanga_transitions"
+   ],
+   "covered": true,
+   "file": "engine/astrology/panchanga_transitions.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.astrology.panchanga_transitions._Core.sample": {
+   "caller_count": 6,
+   "callers": [
+    "engine.astrology.panchanga_transitions._Core.finish",
+    "engine.astrology.panchanga_transitions._Core.ordinal",
+    "engine.astrology.panchanga_transitions._Core.unwrap_grid",
+    "engine.astrology.panchanga_transitions._Core.unwrapped",
+    "engine.astrology.panchanga_transitions._derive_tithi"
+   ],
+   "covered": true,
+   "file": "engine/astrology/panchanga_transitions.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.astrology.panchanga_transitions._Core.search": {
+   "caller_count": 1,
+   "callers": [
+    "engine.astrology.panchanga_transitions._Core.run"
+   ],
+   "covered": true,
+   "file": "engine/astrology/panchanga_transitions.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.astrology.panchanga_transitions._Core.unwrap_grid": {
+   "caller_count": 1,
+   "callers": [
+    "engine.astrology.panchanga_transitions._Core.search"
+   ],
+   "covered": true,
+   "file": "engine/astrology/panchanga_transitions.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.astrology.panchanga_transitions._Core.unwrapped": {
+   "caller_count": 2,
+   "callers": [
+    "engine.astrology.panchanga_transitions._Core.locate",
+    "engine.astrology.panchanga_transitions._Core.ordinal"
+   ],
+   "covered": true,
+   "file": "engine/astrology/panchanga_transitions.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.astrology.panchanga_transitions.band_half_width": {
+   "caller_count": 1,
+   "callers": [
+    "engine.astrology.panchanga_transitions._Core.bands"
+   ],
+   "covered": true,
+   "file": "engine/astrology/panchanga_transitions.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.astrology.panchanga_transitions.envelope_half_width": {
+   "caller_count": 2,
+   "callers": [
+    "engine.astrology.panchanga_transitions._Core.bands",
+    "engine.astrology.panchanga_transitions.tau_max"
+   ],
+   "covered": true,
+   "file": "engine/astrology/panchanga_transitions.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.astrology.panchanga_transitions.panchanga_transitions": {
+   "covered": true,
+   "file": "engine/astrology/panchanga_transitions.py",
+   "status": "NOT_IN_USE"
+  },
+  "engine.astrology.panchanga_transitions.provider_evaluator": {
+   "caller_count": 1,
+   "callers": [
+    "engine.astrology.panchanga_transitions.panchanga_transitions"
+   ],
+   "covered": true,
+   "file": "engine/astrology/panchanga_transitions.py",
+   "status": "IN_USE_COVERED"
+  },
+  "engine.astrology.panchanga_transitions.tau_max": {
+   "caller_count": 1,
+   "callers": [
+    "engine.astrology.panchanga_transitions.panchanga_transitions"
+   ],
+   "covered": true,
+   "file": "engine/astrology/panchanga_transitions.py",
+   "status": "IN_USE_COVERED"
   },
   "engine.astrology.planet_element.planet_element": {
    "covered": false,
@@ -843,11 +982,13 @@
    "status": "IN_USE_COVERED"
   },
   "engine.astronomy.ephemeris.calc_ut_checked": {
-   "caller_count": 3,
+   "caller_count": 7,
    "callers": [
+    "engine.astrology.panchanga_transitions._identity_before",
     "engine.astronomy.planet_positions.planet_position",
     "engine.astronomy.rise_set._rise_or_set",
-    "engine.astronomy.sidereal_planets.sidereal_planet_position"
+    "engine.astronomy.sidereal_planets.sidereal_planet_position",
+    "scripts.foundation_coverage_probe.main"
    ],
    "covered": true,
    "file": "engine/astronomy/ephemeris.py",
@@ -872,11 +1013,13 @@
    "status": "IN_USE_COVERED"
   },
   "engine.astronomy.ephemeris.initialize_ephemeris": {
-   "caller_count": 3,
+   "caller_count": 5,
    "callers": [
     "engine.astronomy.astronomy_snapshot.astronomy_snapshot",
     "engine.astronomy.ephemeris.calc_ut_checked",
-    "engine.astronomy.rise_set._rise_or_set"
+    "engine.astronomy.rise_set._rise_or_set",
+    "scripts.foundation_coverage_probe.main",
+    "scripts.gap1_provider_nonsmooth_probe.main"
    ],
    "covered": true,
    "file": "engine/astronomy/ephemeris.py",
@@ -961,13 +1104,13 @@
    "status": "IN_USE_COVERED"
   },
   "engine.astronomy.sidereal_planets.sidereal_planet_position": {
-   "caller_count": 6,
+   "caller_count": 10,
    "callers": [
     "engine.astrology.panchanga._sun_moon_sidereal_longitudes",
+    "engine.astrology.panchanga_transitions.provider_evaluator",
     "engine.astronomy.sidereal_planets.sidereal_planet_collection",
     "engine.transits.crossing._state",
-    "engine.transits.solar_return._sun",
-    "scripts.investigate_h02_pyjhora_precision.investigate_longitude_bias"
+    "engine.transits.solar_return._sun"
    ],
    "covered": true,
    "file": "engine/astronomy/sidereal_planets.py",
@@ -5292,8 +5435,8 @@
  },
  "schema": "ace-c4-reachability-v1",
  "summary": {
-  "IN_USE_COVERED": 413,
-  "NOT_IN_USE": 162,
+  "IN_USE_COVERED": 426,
+  "NOT_IN_USE": 164,
   "UNKNOWN": 1
  },
  "universe_exclusions": {

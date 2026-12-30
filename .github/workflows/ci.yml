@@ -55,6 +55,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Make the count reconciliation's pinned base available (f920f14)
+        # This job checks out at depth 1, so the base the strict standing rule
+        # and Gate J1 compare against is absent. Without it the verifier refuses,
+        # never passes. The oracle job already checks out with fetch-depth 0.
+        run: git fetch --no-tags origin f920f14e4eb1f71203cf89aa71aa767a270aac07
+
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
@@ -264,6 +270,16 @@ jobs:
             reports/certification/*.console.txt
           if-no-files-found: error
 
+      - name: Count reconciliation, strict standing rule (265 -> 267 in 65 lines; committed trees only)
+        # The owner's approval of strict Option A (CEO disposition 7980775960): at
+        # every checked head every legacy evidence file under certification/ and
+        # reports/certification/ keeps its f920f14 mode and bytes, except exactly
+        # the 65 pinned substitutions, which are all required. New evidence is
+        # separately governed; the drift check below (J2's comparison) and its
+        # VOLATILE list are unchanged. Reads git objects only, so the runners'
+        # regenerated files cannot affect it; refuses (exit 2) without the base.
+        run: python scripts/verify_count_reconciliation.py --root . --inventory scripts/count_inventory.json --target HEAD --standing
+
       - name: Assert regenerated artifacts did not drift, then that no source changed
         run: |
           # ORDER MATTERS, corrected 2026-08-13. The previous form ran
@@ -295,6 +311,11 @@ jobs:
     # recorded identity; it must never be obtained by relaxing hashes.
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Full history: the GAP-1 certifier's Gate J compares consumed files
+          # against f920f14, and its holdout verification checks the module and
+          # certifier against the recorded freeze commit (ADR-0164 s8, s10.7).
+          fetch-depth: 0
 
       - uses: actions/setup-python@v5
         with:
@@ -380,6 +401,16 @@ jobs:
             echo "::endgroup::"
           done
 
+      - name: Count reconciliation, strict standing rule (265 -> 267 in 65 lines; committed trees only)
+        # The owner's approval of strict Option A (CEO disposition 7980775960): at
+        # every checked head every legacy evidence file under certification/ and
+        # reports/certification/ keeps its f920f14 mode and bytes, except exactly
+        # the 65 pinned substitutions, which are all required. New evidence is
+        # separately governed; the drift check below (J2's comparison) and its
+        # VOLATILE list are unchanged. Reads git objects only, so the runners'
+        # regenerated files cannot affect it; refuses (exit 2) without the base.
+        run: python scripts/verify_count_reconciliation.py --root . --inventory scripts/count_inventory.json --target HEAD --standing
+
       - name: Assert regenerated artifacts drifted only in the volatile fields
         run: |
           # REPLACED 2026-08-13. This step previously ran `git --no-pager diff`,
@@ -389,6 +420,76 @@ jobs:
           # all have been printed into the log and the job would have gone green.
           git --no-pager diff --stat -- certification/ reports/certification/
           python scripts/check_artifact_drift.py
+
+      - name: Prepare the GAP-1 invocation (a fresh nonce for the upload handoff)
+        # CEO 7978823918 item 2: the nonce is made here, after any earlier
+        # content could have been placed, and only the certifier invocation
+        # below receives it. The upload decision accepts nothing without it.
+        id: gap1_prepare
+        run: echo "nonce=$(python -c 'import secrets; print(secrets.token_hex(16))')" >> "$GITHUB_OUTPUT"
+
+      - name: GAP-1 PANCHANGA_TRANSITION_V1 certifier (official run; ADR-0164 s8; Gate C under C0 s12 revision 4)
+        # ADR-0164 s8: "the certifier in the oracle job". --official (CEO
+        # dispositions 7961769461 item 9 and 7962708964 item 2) exits 0 ONLY on
+        # PASS_PENDING_L: Gates A to K all PASS (Gate C here, in this job, with
+        # 300 clean cases) and a verified replay of the committed 100-window
+        # holdout at the approved freeze, its code byte-identical, within the
+        # 40-minute budget (enforced twice: by the certifier and by this step's
+        # timeout), with no GAP-1 report drift and nothing withheld as private.
+        # INCOMPLETE, NOT RUN, FAIL, a missing or mismatched record, a mutable or
+        # conflicting freeze, any development flag or a draw all exit nonzero.
+        # The run never reports PASS: Gate L is this CI, 4 of 4 jobs green at the
+        # exact head, decided separately. Its outputs go ONLY to a fresh
+        # directory outside the checkout that the certifier itself creates (it
+        # refuses one that already exists), so the upload below can carry only
+        # files written and screened by this invocation, never a committed
+        # report left in the tree (CEO 7965180455 item 2). After its screened
+        # manifest is final it writes the upload handoff last, binding this
+        # step's nonce to the manifest; a refusal before its fresh directory
+        # exists, an interruption or a skipped run writes none (CEO 7978823918
+        # item 2).
+        id: gap1_run
+        timeout-minutes: 40
+        env:
+          # The approved full 40-hex freeze id. Empty until a freeze is approved
+          # and recorded: the official run then refuses (fail closed); it never
+          # falls back to HEAD, a branch or a tag.
+          GAP1_FREEZE_COMMIT: "4edfaa69d36410e586eb4dc0cd0dd33196452ff6"
+          GAP1_OUT: ${{ runner.temp }}/gap1-official-${{ github.run_id }}-${{ github.run_attempt }}
+          GAP1_NONCE: ${{ steps.gap1_prepare.outputs.nonce }}
+        run: |
+          set -e
+          start=$(date +%s)
+          python scripts/certify_panchanga_transitions.py --official --freeze-commit "$GAP1_FREEZE_COMMIT" --out-dir "$GAP1_OUT" --handoff-nonce "$GAP1_NONCE"
+          echo "GAP-1 certifier wall time: $(( $(date +%s) - start )) s"
+
+      - name: Decide the GAP-1 upload (a positive handoff from this invocation only)
+        # Runs always, decides only: upload=true solely when the certifier step
+        # ran to completion and left a handoff carrying this invocation's nonce
+        # and the SHA-256 of its final manifest, with exactly the listed files
+        # present and matching. Those verified files are copied to a fresh
+        # staging directory, the only path uploaded. A pre-existing directory,
+        # an interrupted or skipped run, or anything altered or extra uploads
+        # nothing. A fresh failure that finished (for example a missing
+        # committed baseline, exit 3) is uploaded, and its failing exit still
+        # fails the job: this step never turns a failure green, and fails the
+        # job itself if a successful run left no valid handoff.
+        id: gap1_upload
+        if: always()
+        env:
+          GAP1_OUT: ${{ runner.temp }}/gap1-official-${{ github.run_id }}-${{ github.run_attempt }}
+          GAP1_STAGE: ${{ runner.temp }}/gap1-upload-${{ github.run_id }}-${{ github.run_attempt }}
+          GAP1_NONCE: ${{ steps.gap1_prepare.outputs.nonce }}
+          GAP1_RUN_OUTCOME: ${{ steps.gap1_run.outcome }}
+        run: python -I scripts/gap1_upload_decision.py --out-dir "$GAP1_OUT" --nonce "$GAP1_NONCE" --stage-dir "$GAP1_STAGE" --run-outcome "$GAP1_RUN_OUTCOME"
+
+      - name: Upload the GAP-1 run record (this invocation's verified, screened files only; no holdout detail)
+        if: always() && steps.gap1_upload.outputs.upload == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: gap1-panchanga-transition-run
+          path: ${{ runner.temp }}/gap1-upload-${{ github.run_id }}-${{ github.run_attempt }}/
+          if-no-files-found: error
 
       - name: Upload regenerated artifacts, reports and transcripts
         if: always()
